@@ -49,6 +49,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c4086e75_687a922c",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-14T06:46:59Z",
+      "side": 1,
+      "message": "To support the following ones:\n```set(CONFIG_TFM_FP_ARCH \"fpv5-d16\")```\nUsing anything other than white space is much easier.",
+      "parentUuid": "4359ba01_1d6dad4c",
+      "range": {
+        "startLine": 37,
+        "startChar": 70,
+        "endLine": 37,
+        "endChar": 83
+      },
+      "revId": "d1dca47a6197000d01ebc7cb385e7255ad9f03d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17e69699_e3a25999",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-14T06:46:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f6c980cb_48777f7a",
+      "range": {
+        "startLine": 37,
+        "startChar": 32,
+        "endLine": 37,
+        "endChar": 42
+      },
+      "revId": "d1dca47a6197000d01ebc7cb385e7255ad9f03d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e953097d_8f11e6cd",
         "filename": "config/kconfig.cmake",
         "patchSetId": 11
@@ -60,6 +108,24 @@
       "writtenOn": "2023-03-14T05:37:37Z",
       "side": 1,
       "message": "A piece of concern on the search above.\nCan line 37 match the following pattern?\n\n    set(_VAR_\n        _VALUE_)\n\nAssume line 37 is able to match it. But line 34 and line 35 can only provide each line, which is \"set(_VAR_\" or \"_VALUE_)\".\nIf line 37 is unable, this pattern will be missed.",
+      "revId": "d1dca47a6197000d01ebc7cb385e7255ad9f03d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24b7b1a6_88e68867",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 11
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-14T06:46:59Z",
+      "side": 1,
+      "message": "I think you\u0027re right.\nThe regular expression should be able to match.\nThe problem is that it is parsing line by line.\nLet me check.",
+      "parentUuid": "e953097d_8f11e6cd",
       "revId": "d1dca47a6197000d01ebc7cb385e7255ad9f03d9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -87,6 +153,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f067e21b_faaed654",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 11
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-14T06:46:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3114b7b9_71f446f0",
+      "range": {
+        "startLine": 46,
+        "startChar": 10,
+        "endLine": 46,
+        "endChar": 21
+      },
+      "revId": "d1dca47a6197000d01ebc7cb385e7255ad9f03d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d0b96a8_44349ef1",
@@ -100,6 +190,30 @@
       "writtenOn": "2023-03-14T05:37:37Z",
       "side": 1,
       "message": "Don\u0027t forget preload_ns.cmake from some platforms",
+      "range": {
+        "startLine": 74,
+        "startChar": 67,
+        "endLine": 74,
+        "endChar": 74
+      },
+      "revId": "d1dca47a6197000d01ebc7cb385e7255ad9f03d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c556331_47b30215",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 11
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-14T06:46:59Z",
+      "side": 1,
+      "message": "I don\u0027t think preload_ns.cmake would matter because\n1. the Kconfig system only covers the SPE build\n2. the preload_ns.cmake is ```included``` as before (in fact both preload.cmake and preload_ns.cmake are)\n3. The purpose of parsing the preload.cmake is to set up correct dependencies between Kconfig options",
+      "parentUuid": "1d0b96a8_44349ef1",
       "range": {
         "startLine": 74,
         "startChar": 67,
