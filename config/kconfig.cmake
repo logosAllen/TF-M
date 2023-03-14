@@ -240,7 +240,7 @@ if(NOT ret EQUAL 0)
     message(FATAL_ERROR "Kconfig tool failed!")
 endif()
 
-if(DEFINED PROJECT_CONFIG_HEADER_FILE)
+if(NOT EXISTS ${DOTCONFIG_FILE} AND DEFINED PROJECT_CONFIG_HEADER_FILE)
     message(FATAL_ERROR "It is NOT supported to manually set PROJECT_CONFIG_HEADER_FILE while using Kconfig.")
 endif()
 
