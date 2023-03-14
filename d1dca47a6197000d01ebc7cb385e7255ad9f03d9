@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4359ba01_1d6dad4c",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-14T05:37:37Z",
+      "side": 1,
+      "message": "Why not ([A-Za-z0-9_]*)?",
+      "range": {
+        "startLine": 37,
+        "startChar": 70,
+        "endLine": 37,
+        "endChar": 83
+      },
+      "revId": "d1dca47a6197000d01ebc7cb385e7255ad9f03d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6c980cb_48777f7a",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-14T05:37:37Z",
+      "side": 1,
+      "message": "It can be rare that any whitespace exists between set and \"(\". It shall be considered as at least coding issue.\nI\u0027d skip matching it.",
+      "range": {
+        "startLine": 37,
+        "startChar": 32,
+        "endLine": 37,
+        "endChar": 42
+      },
+      "revId": "d1dca47a6197000d01ebc7cb385e7255ad9f03d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e953097d_8f11e6cd",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 11
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-14T05:37:37Z",
+      "side": 1,
+      "message": "A piece of concern on the search above.\nCan line 37 match the following pattern?\n\n    set(_VAR_\n        _VALUE_)\n\nAssume line 37 is able to match it. But line 34 and line 35 can only provide each line, which is \"set(_VAR_\" or \"_VALUE_)\".\nIf line 37 is unable, this pattern will be missed.",
+      "revId": "d1dca47a6197000d01ebc7cb385e7255ad9f03d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3114b7b9_71f446f0",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 11
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-14T05:37:37Z",
+      "side": 1,
+      "message": "Translate",
+      "range": {
+        "startLine": 46,
+        "startChar": 10,
+        "endLine": 46,
+        "endChar": 21
+      },
+      "revId": "d1dca47a6197000d01ebc7cb385e7255ad9f03d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d0b96a8_44349ef1",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 11
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-14T05:37:37Z",
+      "side": 1,
+      "message": "Don\u0027t forget preload_ns.cmake from some platforms",
+      "range": {
+        "startLine": 74,
+        "startChar": 67,
+        "endLine": 74,
+        "endChar": 74
+      },
+      "revId": "d1dca47a6197000d01ebc7cb385e7255ad9f03d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
