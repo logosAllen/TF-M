@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02a8fbe6_b1d5b759",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 11
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-14T05:52:09Z",
+      "side": 1,
+      "message": "It is reverse causality.\n\nThe command line argument\u0027s type is UNINITIALIZED because users rarely set the type in command line. But actually it is supported to add a type in \"-D\". Therefore it is unreliable to rely on this type to decide if a cache variable is set via command line. Some variable might be missed.\n\nPlease see my search in https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/17087/29",
+      "range": {
+        "startLine": 75,
+        "startChar": 8,
+        "endLine": 75,
+        "endChar": 47
+      },
+      "revId": "31d1e0b4d9ef54cff0fec5fc3793b74718e59394",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
