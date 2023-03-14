@@ -72,6 +72,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6615b3f9_da6658e2",
+        "filename": "platform/Kconfig",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-14T06:10:44Z",
+      "side": 1,
+      "message": "OK. Then it should be like the Kconfig.arch options for platforms to select.\nThe default should be CHIP_DEFAULT as it is not mandatory to be set by platforms.",
+      "parentUuid": "690d1264_b4a14d64",
+      "range": {
+        "startLine": 21,
+        "startChar": 11,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "eead29f62f4d4b2e2e7f7507eb640241f697a171",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0506935b_bb38f2a0",
@@ -109,6 +133,30 @@
       "side": 1,
       "message": "If this, we need to pass ENV of toolchain.",
       "parentUuid": "0506935b_bb38f2a0",
+      "range": {
+        "startLine": 29,
+        "startChar": 11,
+        "endLine": 29,
+        "endChar": 31
+      },
+      "revId": "eead29f62f4d4b2e2e7f7507eb640241f697a171",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01293e06_eba97b79",
+        "filename": "platform/Kconfig.fpu",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-14T06:10:44Z",
+      "side": 1,
+      "message": "Let\u0027s put a note here for the time being.",
+      "parentUuid": "9a6725fd_081ab0b4",
       "range": {
         "startLine": 29,
         "startChar": 11,
@@ -203,6 +251,30 @@
       "side": 1,
       "message": "I find:\n```\n        $\u003c$\u003cSTREQUAL:${CONFIG_TFM_FLOAT_ABI},hard\u003e:CONFIG_TFM_FLOAT_ABI\u003d2\u003e\n        $\u003c$\u003cSTREQUAL:${CONFIG_TFM_FLOAT_ABI},soft\u003e:CONFIG_TFM_FLOAT_ABI\u003d0\u003e\n```\n\nI guess your idea comes from here. I think as CMAKE is a middle layer, here we can keep it and in other patch, we can check more examples like this in CMakeLists.txt file, and refine them if possible.",
       "parentUuid": "9410ea7a_848730cb",
+      "range": {
+        "startLine": 49,
+        "startChar": 11,
+        "endLine": 49,
+        "endChar": 31
+      },
+      "revId": "eead29f62f4d4b2e2e7f7507eb640241f697a171",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af783608_9ba47fd2",
+        "filename": "platform/Kconfig.fpu",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-14T06:10:44Z",
+      "side": 1,
+      "message": "Please put a note (FIXME) here as a reminder.",
+      "parentUuid": "87a1658c_625382ce",
       "range": {
         "startLine": 49,
         "startChar": 11,
