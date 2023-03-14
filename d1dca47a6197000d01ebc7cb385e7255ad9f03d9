@@ -132,6 +132,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7638d3e0_badc6b76",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 11
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-14T09:54:27Z",
+      "side": 1,
+      "message": "Changed the whole implementation to support multi-line.",
+      "parentUuid": "24b7b1a6_88e68867",
+      "revId": "d1dca47a6197000d01ebc7cb385e7255ad9f03d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3114b7b9_71f446f0",
         "filename": "config/kconfig.cmake",
         "patchSetId": 11
