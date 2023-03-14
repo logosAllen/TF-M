@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e37092c4_c64053b6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-03-14T05:56:11Z",
+      "side": 1,
+      "message": "typo: being",
+      "range": {
+        "startLine": 9,
+        "startChar": 57,
+        "endLine": 9,
+        "endChar": 63
+      },
+      "revId": "f472f549229e623db0bbd7067bb195fdebd30035",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f6fc1a4_13a1f2cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-03-14T05:56:11Z",
+      "side": 1,
+      "message": "Do this patch need to be upstreamed into Mbed TLS repo?",
+      "revId": "f472f549229e623db0bbd7067bb195fdebd30035",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5735cb9b_5e95669c",
+        "filename": "lib/ext/mbedcrypto/0007-Fix-SE-key-usage-within-PSA-crypto.patch",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-03-14T05:56:11Z",
+      "side": 1,
+      "message": "currently, crypto has totally 6 patches. This patch have better to generate with other 6 patches together to keep this number aligned. something like：\n[PATCH 1/7] ... [PATCH 7/7]",
+      "range": {
+        "startLine": 4,
+        "startChar": 10,
+        "endLine": 4,
+        "endChar": 19
+      },
+      "revId": "f472f549229e623db0bbd7067bb195fdebd30035",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4558fded_ec84d833",
+        "filename": "lib/ext/mbedcrypto/0007-Fix-SE-key-usage-within-PSA-crypto.patch",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-03-14T05:56:11Z",
+      "side": 1,
+      "message": "seems it is different from other crypto patches:\n2.25.1\n\nare you generating in windows?",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 16
+      },
+      "revId": "f472f549229e623db0bbd7067bb195fdebd30035",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
