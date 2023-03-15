@@ -16,7 +16,10 @@ set(PLATFORM_HAS_NI_TOWER               ON       CACHE BOOL    "Enable NI-Tower 
 set(RSS_USE_HOST_UART                   OFF      CACHE BOOL    "Whether RSS should use the UART from the host system (opposed to dedicated UART private to RSS)")
 set(RSS_USE_HOST_FLASH                  OFF      CACHE BOOL    "Enable RSS using the host flash.")
 set(RSS_HAS_EXPANSION_PERIPHERALS       ON       CACHE BOOL    "Whether RSS has sub-platform specific peripherals in the expansion layer")
-set(PLAT_LCP_COUNT                      16       CACHE STRING  "Number of LCPs to load")
+if (TFM_PLATFORM_VARIANT STREQUAL "1")
+    set(PLAT_LCP_COUNT                          8        CACHE STRING  "Number of LCPs to load")
+else()
+    set(PLAT_LCP_COUNT                          16       CACHE STRING  "Number of LCPs to load")
 set(RSS_LOAD_NS_IMAGE                   OFF      CACHE BOOL    "Whether to load an NS image")
 
 # Once all cache options are set, set common options as fallback
