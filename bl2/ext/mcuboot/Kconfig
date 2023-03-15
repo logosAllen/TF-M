@@ -22,7 +22,7 @@ config CONFIG_TFM_BOOT_STORE_ENCODED_MEASUREMENTS
     default y
 
 config MCUBOOT_DATA_SHARING
-    bool
+    bool "Using the same shared data area"
     default n
     help
       Add sharing of application specific data using the same shared data area
@@ -89,7 +89,7 @@ choice
 endchoice
 
 config MCUBOOT_UPGRADE_STRATEGY
-    string
+    string "Upgrade strategy for images"
     default "OVERWRITE_ONLY" if MCUBOOT_UPGRADE_STRATEGY_OVERWRITE_ONLY
     default "SWAP_USING_SCRATCH" if MCUBOOT_UPGRADE_STRATEGY_SWAP_USING_SCRATCH
     default "SWAP_USING_MOVE" if MCUBOOT_UPGRADE_STRATEGY_SWAP_USING_MOVE

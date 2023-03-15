@@ -129,7 +129,8 @@ config TEST_S_ATTESTATION
 config TEST_S_CRYPTO
     bool "Crypto"
     default n
-    depends on TFM_PARTITION_CRYPTO
+    imply TFM_PARTITION_CRYPTO
+    imply TFM_PARTITION_INTERNAL_TRUSTED_STORAGE
     select TEST_FRAMEWORK_S
     select TFM_S_REG_TEST
 
@@ -209,7 +210,8 @@ config TEST_NS_QCBOR
 config TEST_NS_CRYPTO
     bool "Crypto"
     default n
-    depends on TFM_PARTITION_CRYPTO
+    imply TFM_PARTITION_CRYPTO
+    imply TFM_PARTITION_INTERNAL_TRUSTED_STORAGE
     imply TEST_FRAMEWORK_NS
     select TFM_NS_REG_TEST
 

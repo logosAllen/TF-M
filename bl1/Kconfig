@@ -34,7 +34,7 @@ config TFM_BL2_SIGNING_KEY_PATH
       Path to binary BL2 signing private key
 
 config TFM_BL1_MEMORY_MAPPED_FLASH
-    bool
+    bool "BL1 Access flash content"
     default y
     help
       Whether BL1 can directly access flash content

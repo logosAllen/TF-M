@@ -8,7 +8,8 @@
 ################################# Platform dependencies ########################
 
 config PLATFORM_SVC_HANDLERS
-    def_bool n
+    bool "Platform specific SVC handlers"
+    default n
 
 config PLATFORM_HAS_FIRMWARE_UPDATE_SUPPORT
     def_bool n
@@ -79,9 +80,8 @@ config DEBUG_AUTHENTICATION
 ################################# Platform default #############################
 
 config PLATFORM_DEFAULT_BL1
-    def_bool y
-    help
-      Use default BL1
+    bool "Use default BL1"
+    default y
 
 config PLATFORM_DEFAULT_ATTEST_HAL
     def_bool y
@@ -120,7 +120,8 @@ config PLATFORM_DEFAULT_NV_SEED
       Use default NV seed implementation
 
 config PLATFORM_DEFAULT_OTP
-    def_bool y
+    bool "Use trusted on-chip flash to implement OTP memory"
+    default y
     help
       Use trusted on-chip flash to implement OTP memory
 
