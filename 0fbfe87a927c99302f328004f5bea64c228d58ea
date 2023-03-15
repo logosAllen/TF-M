@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6c041c9_f08c9a8a",
+        "filename": "bl1/Kconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-15T08:54:18Z",
+      "side": 1,
+      "message": "Well, this has to be promptable as RSS sets it.",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 8
+      },
+      "revId": "0fbfe87a927c99302f328004f5bea64c228d58ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dd96994_53ec6e1b",
+        "filename": "bl1/Kconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-15T08:54:18Z",
+      "side": 1,
+      "message": "This needs to be user config as build type configs change it.",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 8
+      },
+      "revId": "0fbfe87a927c99302f328004f5bea64c228d58ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c96db19e_193e3bfe",
+        "filename": "bl2/ext/mcuboot/Kconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-15T08:54:18Z",
+      "side": 1,
+      "message": "Perhaps or ((BL1 and PLATFORM_DEFAULT_BL1)?",
+      "range": {
+        "startLine": 12,
+        "startChar": 3,
+        "endLine": 12,
+        "endChar": 6
+      },
+      "revId": "0fbfe87a927c99302f328004f5bea64c228d58ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6caa81c8_6e94d55b",
+        "filename": "bl2/ext/mcuboot/Kconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-15T08:54:18Z",
+      "side": 1,
+      "message": "I think it depends on TFM_PARTITION_MEASURED_BOOT",
+      "range": {
+        "startLine": 13,
+        "startChar": 7,
+        "endLine": 13,
+        "endChar": 41
+      },
+      "revId": "0fbfe87a927c99302f328004f5bea64c228d58ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d34fc30d_e753417b",
+        "filename": "bl2/ext/mcuboot/Kconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-15T08:54:18Z",
+      "side": 1,
+      "message": "depends on not TFM_PARTITION_FIRMWARE_UPDATE",
+      "range": {
+        "startLine": 85,
+        "startChar": 24,
+        "endLine": 85,
+        "endChar": 25
+      },
+      "revId": "0fbfe87a927c99302f328004f5bea64c228d58ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31b93aa4_2a255435",
+        "filename": "bl2/ext/mcuboot/Kconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-15T08:54:18Z",
+      "side": 1,
+      "message": "depends on not TFM_PARTITION_FIRMWARE_UPDATE",
+      "range": {
+        "startLine": 88,
+        "startChar": 22,
+        "endLine": 88,
+        "endChar": 23
+      },
+      "revId": "0fbfe87a927c99302f328004f5bea64c228d58ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
