@@ -58,6 +58,8 @@ set(CONFIG_TFM_HALT_ON_CORE_PANIC       OFF         CACHE BOOL       "On fatal e
 
 set(CONFIG_TFM_STACK_WATERMARKS         OFF         CACHE BOOL      "Whether to pre-fill partition stacks with a set value to help determine stack usage")
 
+set(CONFIG_TFM_SCHEDULE_WHEN_NS_INTERRUPTED  OFF    CACHE BOOL      "Whether to run the scheduler when an SPE interrupt pre-empts the NSPE")
+
 set(PROJECT_CONFIG_HEADER_FILE          ""          CACHE FILEPATH  "User defined header file for TF-M config")
 
 ############################ Platform ##########################################

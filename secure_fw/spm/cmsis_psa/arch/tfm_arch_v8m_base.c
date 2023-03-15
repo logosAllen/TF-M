@@ -104,8 +104,10 @@ __attribute__((naked)) void PendSV_Handler(void)
 #endif
         "   movs    r0, #"M2S(EXC_RETURN_S)"            \n"
         "   mov     r1, lr                              \n"
+#if !defined(CONFIG_TFM_SCHEDULE_WHEN_NS_INTERRUPTED)
         "   tst     r0, r1                              \n" /* NS interrupted */
         "   beq     v8b_pendsv_exit                     \n" /* No schedule */
+#endif
         "   push    {r0, lr}                            \n" /* Save R0, LR */
         "   bl      ipc_schedule                        \n"
         "   pop     {r2, r3}                            \n"
