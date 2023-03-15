@@ -85,8 +85,8 @@ if PSA_API_TEST_INITIAL_ATTESTATION
     config ATTEST_STACK_SIZE
         default 0x700
 
-    config ATTEST_TOKEN_PROFILE_PSA_IOT_1
-        default y
+    # config ATTEST_TOKEN_PROFILE_PSA_IOT_1
+    #     default y
 endif
 
 if TFM_PARTITION_INTERNAL_TRUSTED_STORAGE

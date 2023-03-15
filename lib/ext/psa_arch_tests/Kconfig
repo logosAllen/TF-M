@@ -53,6 +53,3 @@ config TEST_PSA_API
     default "STORAGE" if PSA_API_TEST_STORAGE
     default ""
 
-if TEST_PSA_API != ""
-    rsource "$(TFM_SOURCE_DIR)/config/tests/Kconfig.test_psa_api"
-endif

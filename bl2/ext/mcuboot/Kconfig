@@ -22,7 +22,7 @@ config CONFIG_TFM_BOOT_STORE_ENCODED_MEASUREMENTS
     default y
 
 config MCUBOOT_DATA_SHARING
-    bool
+    bool "Using the same shared data area"
     default n
     help
       Add sharing of application specific data using the same shared data area
