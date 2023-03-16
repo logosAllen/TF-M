@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2abd19b8_1df621a5",
+        "filename": "docs/getting_started/tfm_getting_started.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-03-16T08:37:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6d3688c7_e4ee37a7",
+      "range": {
+        "startLine": 220,
+        "startChar": 35,
+        "endLine": 220,
+        "endChar": 48
+      },
+      "revId": "a8f5e028af7d4c1336b80954629a984344a15489",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b971c9cd_ec0cd997",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-16T08:26:10Z",
       "side": 1,
       "message": "greater and equal?",
+      "range": {
+        "startLine": 174,
+        "startChar": 54,
+        "endLine": 174,
+        "endChar": 67
+      },
+      "revId": "a8f5e028af7d4c1336b80954629a984344a15489",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25426bc7_876da59c",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-03-16T08:37:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b971c9cd_ec0cd997",
       "range": {
         "startLine": 174,
         "startChar": 54,
