@@ -84,6 +84,9 @@ manifest)
 - ``tfm_internal_trusted_storage.h`` - TF-M ITS API (with client_id parameter)
 - ``tfm_internal_trusted_storage.c`` - TF-M ITS implementation, using the
   flash_fs as a backend
+- ``its_crypto_interface.h`` - TF-M encrypted ITS API used by ITS implementation
+  (optional)
+- ``its_crypto_interface.c`` - TF-M encrypted ITS implementation (optional)
 - ``flash_fs/`` - Filesystem
 - ``flash/`` - Flash interface
 
@@ -279,6 +282,77 @@ With this approach, mutual exclusion to the flash device would need to be
 implemented separately, as would some way of isolating static memory belonging
 to each partition but not the code. Because of these complications, this option
 has not been considered further at this time.
+
+
+Encrypted ITS
+=============
+
+The ITS can optionally be configured to encrypt the stored assets. This
+feature is transparent to the user, so the same PSA ITS API can be used.
+To be able to use encrypted ITS the target platform has to provide an
+implementation of the functions defined in
+``platform/include/tfm_hal_eits.h``
+
+
+    enum tfm_hal_status_t tfm_hal_its_aead_generate_nonce(uint8_t *nonce,
+                                                          const size_t nonce_size);
+
+    enum tfm_hal_status_t tfm_hal_its_aead_set_deriv_label(
+                                         struct tfm_hal_its_auth_crypt_ctx *ctx,
+                                         uint8_t *deriv_label,
+                                         const size_t deriv_label_size);
+
+    enum tfm_hal_status_t tfm_hal_its_aead_set_nonce(
+                                         struct tfm_hal_its_auth_crypt_ctx *ctx,
+                                         uint8_t *nonce,
+                                         const size_t nonce_size);
+
+    enum tfm_hal_status_t tfm_hal_its_aead_set_ad(
+                                         struct tfm_hal_its_auth_crypt_ctx *ctx,
+                                         uint8_t *ad,
+                                         const size_t ad_size);
+
+    enum tfm_hal_status_t tfm_hal_its_aead_encrypt(
+                                         struct tfm_hal_its_auth_crypt_ctx *ctx,
+                                         const uint8_t *plaintext,
+                                         const size_t plaintext_size,
+                                         uint8_t *ciphertext,
+                                         const size_t ciphertext_size,
+                                         uint8_t *tag,
+                                         const size_t tag_size);
+
+    enum tfm_hal_status_t tfm_hal_its_aead_decrypt(
+                                         struct tfm_hal_its_auth_crypt_ctx *ctx,
+                                         const uint8_t *ciphertext,
+                                         const size_t ciphertext_size,
+                                         uint8_t *tag,
+                                         const size_t tag_size,
+                                         uint8_t *plaintext,
+                                         const size_t plaintext_size);
+
+
+Then encryption can be enabled by setting the build option ``-DITS_ENCRYPTION=ON``.
+
+The figure :numref:`fig-tfm_eits` describes the encryption and decryption
+process happening when calling ``tfm_its_set`` and ``tfm_its_get``.
+
+.. figure:: /design_docs/media/tfm_eits.*
+    :align: center
+    :name: fig-tfm_eits
+    :width: 80%
+
+    En/Decryption of EITS
+
+By using an AEAD scheme, it is possible to not only encrypt the file data but
+also authenticate the file meta data, which include:
+
+- File id
+- File size
+- File flags
+
+The key used to perform the AEAD operation must be derived from a long-term
+key-derivation key and the file id, which is used as derivation label.
+The long-term key-derivation key has to be managed by the target platform.
 
 --------------
 
