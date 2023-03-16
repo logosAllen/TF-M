@@ -217,6 +217,10 @@ versions are:
           support. The bug is reported in `here <https://gcc.gnu.org/bugzilla/show_bug.cgi?id=99157>`__.
           Select other GNU Arm compiler versions instead.
 
+          GNU Arm compiler version greater equal than *11.3.Rel1* has a linker issue in syscall.
+          The bug is reported in `here <https://github.com/ARMmbed/DAPLink/issues/1003>`__.
+          Select other GNU Arm compiler versions instead.
+
     - IAR Arm compiler v8.42.x, v8.50.x
 
       .. tabs::
