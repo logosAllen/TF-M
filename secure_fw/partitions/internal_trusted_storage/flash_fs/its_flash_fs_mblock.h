@@ -150,7 +150,22 @@ struct its_block_meta_t {
  * \note This structure is programmed to flash, so its size must be padded
  *       to a multiple of the maximum required flash program unit.
  */
-#define _T3 \
+#ifdef TFM_ITS_ENCRYPTED
+    #define _T3 \
+    uint32_t lblock;               /*!< Logical datablock where file is \
+                                    *   stored \
+                                    */ \
+    size_t data_idx;               /*!< Offset in the logical data block */ \
+    size_t cur_size;               /*!< Size in storage system for this # \
+                                    *   fragment \
+                                    */ \
+    size_t max_size;               /*!< Maximum size of this file */ \
+    uint32_t flags;                /*!< Flags set when the file was created */ \
+    uint8_t id[ITS_FILE_ID_SIZE];  /*!< ID of this file */ \
+    uint8_t nonce[TFM_ITS_ENC_NONCE_LENGTH]; \
+    uint8_t tag[TFM_ITS_AUTH_TAG_LENGTH];
+#else
+    #define _T3 \
     uint32_t lblock;               /*!< Logical datablock where file is \
                                     *   stored \
                                     */ \
@@ -161,6 +176,7 @@ struct its_block_meta_t {
     size_t max_size;               /*!< Maximum size of this file */ \
     uint32_t flags;                /*!< Flags set when the file was created */ \
     uint8_t id[ITS_FILE_ID_SIZE];  /*!< ID of this file */
+#endif
 
 struct its_file_meta_t {
     _T3
