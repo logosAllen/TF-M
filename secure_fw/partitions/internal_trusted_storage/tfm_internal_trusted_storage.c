@@ -24,6 +24,10 @@
 #include "its_utils.h"
 #include "tfm_sp_log.h"
 
+#ifdef TFM_ITS_ENCRYPTED
+#include "its_crypto_interface.h"
+#endif
+
 #ifdef TFM_PARTITION_PROTECTED_STORAGE
 #include "ps_object_defs.h"
 #endif
@@ -34,7 +38,7 @@ extern uint8_t *p_psa_dest_data;
 #endif /* !TFM_PARTITION_INTERNAL_TRUSTED_STORAGE */
 
 static uint8_t g_fid[ITS_FILE_ID_SIZE];
-static struct its_file_info_t g_file_info;
+static struct its_flash_fs_file_info_t g_file_info;
 
 #if (PSA_FRAMEWORK_HAS_MM_IOVEC != 1) && defined(TFM_PARTITION_INTERNAL_TRUSTED_STORAGE)
 /* Buffer to store asset data from the caller.
@@ -44,6 +48,61 @@ static struct its_file_info_t g_file_info;
 static uint8_t __ALIGNED(4) asset_data[ITS_UTILS_ALIGN(ITS_BUF_SIZE,
                                           ITS_FLASH_MAX_ALIGNMENT)];
 #endif
+
+#ifdef TFM_ITS_ENCRYPTED
+/* Buffer to store the encrypted asset data before it is stored in the
+ * filesystem.
+ */
+static uint8_t enc_asset_data[ITS_UTILS_ALIGN(ITS_BUF_SIZE,
+                                              ITS_FLASH_MAX_ALIGNMENT)];
+
+static psa_status_t buffer_size_check(int32_t client_id, size_t buffer_size) {
+/* The buffer check is only need if we don't use the input buffer directly */
+#if PSA_FRAMEWORK_HAS_MM_IOVEC != 1
+#ifdef TFM_PARTITION_PROTECTED_STORAGE
+    if (client_id != TFM_SP_PS) {
+#else
+    {
+#endif /* TFM_PARTITION_PROTECTED_STORAGE */
+        /* When encryption is enabled the whole file needs to fit in the
+         * global buffer.
+         */
+        if(buffer_size > sizeof(enc_asset_data)){
+            return PSA_ERROR_BUFFER_TOO_SMALL;
+        }
+    }
+#endif /* PSA_FRAMEWORK_HAS_MM_IOVEC != 1 */
+    return PSA_SUCCESS;
+}
+
+static psa_status_t tfm_its_crypt_data(int32_t client_id,
+                                uint8_t **input,
+                                size_t input_size,
+                                bool is_encrypt){
+    psa_status_t status;
+#ifdef TFM_PARTITION_PROTECTED_STORAGE
+    if (client_id != TFM_SP_PS) {
+#else
+    {
+#endif /* TFM_PARTITION_PROTECTED_STORAGE */
+        status = tfm_its_crypt_file(&g_file_info,
+                                    g_fid,
+                                    sizeof(g_fid),
+                                    *input,
+                                    input_size,
+                                    enc_asset_data,
+                                    sizeof(enc_asset_data),
+                                    true);
+
+        if (status != PSA_SUCCESS) {
+            return status;
+        }
+        *input = enc_asset_data;
+    }
+    return PSA_SUCCESS;
+}
+#endif /* TFM_ITS_ENCRYPTED */
+
 
 #ifdef TFM_PARTITION_INTERNAL_TRUSTED_STORAGE
 static its_flash_fs_ctx_t fs_ctx_its;
@@ -287,12 +346,13 @@ psa_status_t tfm_its_set(int32_t client_id,
     size_t write_size;
     size_t offset;
 #endif
-    uint32_t flags;
+    uint8_t *buffer_pnt;
 
     /* Check that the UID is valid */
     if (uid == TFM_ITS_INVALID_UID) {
         return PSA_ERROR_INVALID_ARGUMENT;
     }
+
 
     /* Check that the create_flags does not contain any unsupported flags */
     if (create_flags & ~(PSA_STORAGE_FLAG_WRITE_ONCE |
@@ -300,6 +360,13 @@ psa_status_t tfm_its_set(int32_t client_id,
                          PSA_STORAGE_FLAG_NO_REPLAY_PROTECTION)) {
         return PSA_ERROR_NOT_SUPPORTED;
     }
+
+#ifdef TFM_ITS_ENCRYPTED
+    status = buffer_size_check(client_id, data_length);
+    if(status != PSA_SUCCESS) {
+        return status;
+    }
+#endif /* TFM_ITS_ENCRYPTED */
 
     /* Read file info */
     status = get_file_info(uid, client_id);
@@ -317,21 +384,26 @@ psa_status_t tfm_its_set(int32_t client_id,
         return status;
     }
 
-    flags = (uint32_t)create_flags |
-            ITS_FLASH_FS_FLAG_CREATE | ITS_FLASH_FS_FLAG_TRUNCATE;
+    g_file_info.size_max = data_length;
+    g_file_info.flags = (uint32_t)create_flags |
+                        ITS_FLASH_FS_FLAG_CREATE | ITS_FLASH_FS_FLAG_TRUNCATE;
+
 
 #ifndef TFM_PARTITION_INTERNAL_TRUSTED_STORAGE
-    /* Write to the file in the file system */
-    status = its_flash_fs_file_write(get_fs_ctx(client_id), g_fid, flags,
-                                     data_length, data_length, 0,
-                                     p_psa_src_data);
+    buffer_pnt = p_psa_src_data;
+#elif PSA_FRAMEWORK_HAS_MM_IOVEC == 1
+    buffer_pnt = its_req_mngr_get_vec_base();
+#ifdef TFM_ITS_ENCRYPTED
+    status = tfm_its_crypt_data(client_id, &buffer_pnt, data_length, true);
+    if (status != PSA_SUCCESS) {
+        return status;
+    }
+#endif /* TFM_ITS_ENCRYPTED */
 
-#elif (PSA_FRAMEWORK_HAS_MM_IOVEC == 1)
-    /* Write to the file in the file system */
-    status = its_flash_fs_file_write(get_fs_ctx(client_id), g_fid, flags,
-                                     data_length, data_length, 0,
-                                     its_req_mngr_get_vec_base());
-
+        status = its_flash_fs_file_write(get_fs_ctx(client_id),
+                                     g_fid,
+                                     &g_file_info,
+                                     data_length, 0, buffer_pnt);
 #else
     offset = 0;
 
@@ -345,23 +417,37 @@ psa_status_t tfm_its_set(int32_t client_id,
         /* Read asset data from the caller */
         (void)its_req_mngr_read(asset_data, write_size);
 
-        /* Write to the file in the file system */
-        status = its_flash_fs_file_write(get_fs_ctx(client_id), g_fid, flags,
-                                         data_length, write_size, offset,
-                                         asset_data);
+#ifdef TFM_ITS_ENCRYPTED
+        status = tfm_its_crypt_data(client_id, &buffer_pnt, write_size, true);
         if (status != PSA_SUCCESS) {
             return status;
         }
+#else /* TFM_ITS_ENCRYPTED */
+        buffer_pnt = asset_data;
+#endif /* TFM_ITS_ENCRYPTED */
 
+        /* Write to the file in the file system */
+        status = its_flash_fs_file_write(get_fs_ctx(client_id),
+                                        g_fid,
+                                        &g_file_info,
+                                        write_size, offset, buffer_pnt);
+
+#ifdef TFM_ITS_ENCRYPTED
+        memset(enc_asset_data, 0, sizeof(enc_asset_data));
+#endif /* TFM_ITS_ENCRYPTED */
+
+        if (status != PSA_SUCCESS) {
+                return status;
+        }
         /* Do not create or truncate after the first iteration */
-        flags &= ~(ITS_FLASH_FS_FLAG_CREATE | ITS_FLASH_FS_FLAG_TRUNCATE);
+        g_file_info.flags &= ~(ITS_FLASH_FS_FLAG_CREATE | ITS_FLASH_FS_FLAG_TRUNCATE);
 
         offset += write_size;
         data_length -= write_size;
     } while (data_length > 0);
-#endif
+#endif /* PSA_FRAMEWORK_HAS_MM_IOVEC */
 
-    return status;
+    return PSA_SUCCESS;
 }
 
 psa_status_t tfm_its_get(int32_t client_id,
@@ -390,6 +476,13 @@ psa_status_t tfm_its_get(int32_t client_id,
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
+#ifdef TFM_ITS_ENCRYPTED
+    status = buffer_size_check(client_id, data_offset + data_size);
+    if(status != PSA_SUCCESS) {
+        return status;
+    }
+#endif /* TFM_ITS_ENCRYPTED */
+
     /* Read file info */
     status = get_file_info(uid, client_id);
     if (status != PSA_SUCCESS) {
@@ -408,6 +501,99 @@ psa_status_t tfm_its_get(int32_t client_id,
     /* Update the size of the output data */
     *p_data_length = data_size;
 
+#ifdef TFM_ITS_ENCRYPTED
+     /* The PS may also encrypt the data */
+#ifdef TFM_PARTITION_PROTECTED_STORAGE
+    if (client_id != TFM_SP_PS) {
+#endif /* TFM_PARTITION_PROTECTED_STORAGE */
+        if ( g_file_info.size_max > sizeof(enc_asset_data) ){
+                return PSA_ERROR_BUFFER_TOO_SMALL;
+        }
+
+        /* When encryption is enabled we need to read the whole file */
+        status = its_flash_fs_file_read(get_fs_ctx(client_id),
+                                        g_fid,
+                                        g_file_info.size_current,
+                                        0,
+                                        enc_asset_data);
+        if (status != PSA_SUCCESS) {
+            *p_data_length = 0;
+            return status;
+        }
+
+        status = tfm_its_crypt_file(&g_file_info,
+                                    g_fid,
+                                    sizeof(g_fid),
+                                    enc_asset_data,
+                                    g_file_info.size_current,
+                                    asset_data,
+                                    sizeof(asset_data),
+                                    false);
+        if (status != PSA_SUCCESS) {
+            *p_data_length = 0;
+            return status;
+        }
+
+    #ifndef TFM_PARTITION_INTERNAL_TRUSTED_STORAGE
+        memcpy(p_psa_dest_data, asset_data + data_offset, data_size);
+    #elif (PSA_FRAMEWORK_HAS_MM_IOVEC == 1) /* TFM_PARTITION_INTERNAL_TRUSTED_STORAGE */
+        memcpy(its_req_mngr_get_vec_base(), asset_data + data_offset, data_size);
+
+    #else /* TFM_PARTITION_INTERNAL_TRUSTED_STORAGE & PSA_FRAMEWORK_HAS_MM_IOVEC */
+        /* Write asset data to the caller in one go as due to buffer check before
+        * it is ensured that all data fit into asset_data
+        */
+        its_req_mngr_write(asset_data + data_offset, data_size);
+    #endif /* PSA_FRAMEWORK_HAS_MM_IOVEC */
+#ifdef TFM_PARTITION_PROTECTED_STORAGE
+    /* Same logic as without encrypted ITS */
+    } else {
+#ifndef TFM_PARTITION_INTERNAL_TRUSTED_STORAGE
+        /* Read file data from the filesystem */
+        status = its_flash_fs_file_read(get_fs_ctx(client_id), g_fid, data_size,
+                                        data_offset, p_psa_dest_data);
+        if (status != PSA_SUCCESS) {
+            *p_data_length = 0;
+            return status;
+        }
+
+#elif (PSA_FRAMEWORK_HAS_MM_IOVEC == 1) /* TFM_PARTITION_INTERNAL_TRUSTED_STORAGE */
+        /* Read file data from the filesystem */
+        status = its_flash_fs_file_read(get_fs_ctx(client_id), g_fid, data_size,
+                                        data_offset, its_req_mngr_get_vec_base());
+        if (status != PSA_SUCCESS) {
+            *p_data_length = 0;
+            return status;
+        }
+#else /* TFM_PARTITION_INTERNAL_TRUSTED_STORAGE & PSA_FRAMEWORK_HAS_MM_IOVEC */
+
+        /* Iteratively read data from the filesystem and write it to the caller, in
+        * chunks no larger than the size of the asset_data buffer.
+        */
+        do {
+            /* Read as much of the data as will fit in the asset_data buffer */
+            read_size = ITS_UTILS_MIN(data_size, sizeof(asset_data));
+
+            /* Read file data from the filesystem */
+            status = its_flash_fs_file_read(get_fs_ctx(client_id), g_fid, read_size,
+                                            data_offset, asset_data);
+            if (status != PSA_SUCCESS) {
+                *p_data_length = 0;
+                return status;
+            }
+
+            /* Write asset data to the caller */
+            its_req_mngr_write(asset_data, read_size);
+
+            data_offset += read_size;
+            data_size -= read_size;
+        } while (data_size > 0);
+    }
+#endif /* TFM_PARTITION_INTERNAL_TRUSTED_STORAGE & PSA_FRAMEWORK_HAS_MM_IOVEC  */
+#endif /* TFM_PARTITION_PROTECTED_STORAGE */
+
+#else /* TFM_ITS_ENCRYPTED */
+
 #ifndef TFM_PARTITION_INTERNAL_TRUSTED_STORAGE
     /* Read file data from the filesystem */
     status = its_flash_fs_file_read(get_fs_ctx(client_id), g_fid, data_size,
@@ -417,7 +603,7 @@ psa_status_t tfm_its_get(int32_t client_id,
         return status;
     }
 
-#elif (PSA_FRAMEWORK_HAS_MM_IOVEC == 1)
+#elif (PSA_FRAMEWORK_HAS_MM_IOVEC == 1) /* TFM_PARTITION_INTERNAL_TRUSTED_STORAGE */
     /* Read file data from the filesystem */
     status = its_flash_fs_file_read(get_fs_ctx(client_id), g_fid, data_size,
                                     data_offset, its_req_mngr_get_vec_base());
@@ -426,7 +612,7 @@ psa_status_t tfm_its_get(int32_t client_id,
         return status;
     }
 
-#else
+#else /* TFM_PARTITION_INTERNAL_TRUSTED_STORAGE & PSA_FRAMEWORK_HAS_MM_IOVEC */
 
     /* Iteratively read data from the filesystem and write it to the caller, in
      * chunks no larger than the size of the asset_data buffer.
@@ -449,7 +635,9 @@ psa_status_t tfm_its_get(int32_t client_id,
         data_offset += read_size;
         data_size -= read_size;
     } while (data_size > 0);
-#endif
+#endif /* TFM_PARTITION_INTERNAL_TRUSTED_STORAGE & PSA_FRAMEWORK_HAS_MM_IOVEC */
+#endif /* TFM_ITS_ENCRYPTED */
+
     return PSA_SUCCESS;
 }
 
