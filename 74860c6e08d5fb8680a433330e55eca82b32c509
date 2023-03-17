@@ -211,6 +211,24 @@
       "parentUuid": "ece82ded_bf5820b1",
       "revId": "74860c6e08d5fb8680a433330e55eca82b32c509",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ab1ab5b_2ca71986",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_profile_medium.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-03-17T13:23:41Z",
+      "side": 1,
+      "message": "Agree it could be problematic in case the accelerator platform wants to define its own implementation for this profile. We can raise it though in a separate issue as I feel is a bit out of scope for this particular change.",
+      "parentUuid": "f57bceaf_9d7f8a4c",
+      "revId": "74860c6e08d5fb8680a433330e55eca82b32c509",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
