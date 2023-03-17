@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f37b637c_bd796bdd",
+        "filename": "lib/ext/tf-m-tests/Kconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-03-17T09:17:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "444b82d7_893288d9",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 11
+      },
+      "revId": "cfa27f2855b33d7621ac010ce589f0d8d7d17f76",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fc4c0ce_ddb580b9",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-17T03:43:40Z",
       "side": 1,
       "message": "Perhaps, you should align with the FWU part.\nif TEST_NS_CRYPTO || TEST_S_CRYPTO\nmenu \"Crypto Test Configs\"",
+      "range": {
+        "startLine": 300,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 46
+      },
+      "revId": "cfa27f2855b33d7621ac010ce589f0d8d7d17f76",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6585797a_4e5f158b",
+        "filename": "lib/ext/tf-m-tests/Kconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-03-17T09:17:03Z",
+      "side": 1,
+      "message": "No, this is deliberate as profile.defconfig will change the configs under this menu.",
+      "parentUuid": "6fc4c0ce_ddb580b9",
       "range": {
         "startLine": 300,
         "startChar": 0,
