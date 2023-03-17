@@ -175,6 +175,24 @@
       "parentUuid": "bf57de17_2fd94fa3",
       "revId": "74860c6e08d5fb8680a433330e55eca82b32c509",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ece82ded_bf5820b1",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_profile_medium.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-03-17T11:27:05Z",
+      "side": 1,
+      "message": "Ah yes, that is true. But this is an hack to reduce the software size of mbed TLS just for profile medium. In profile medium, these two functions are not really required so they are replaced with two empty stubs using the ALT implementations.",
+      "parentUuid": "27cd4288_b394e882",
+      "revId": "74860c6e08d5fb8680a433330e55eca82b32c509",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
