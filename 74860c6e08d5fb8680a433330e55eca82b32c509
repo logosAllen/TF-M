@@ -52,6 +52,42 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4fe362c_8ba3162d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-03-17T10:58:22Z",
+      "side": 1,
+      "message": "It\u0027s out of the scope of this particular change, but I can see that their contents is different. If you believe there is some issue in there, better to raise with David Hu who worked directly on the profiles.",
+      "parentUuid": "5dcad310_51b84247",
+      "revId": "74860c6e08d5fb8680a433330e55eca82b32c509",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d8d2ce8_6f41c565",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-03-17T10:58:22Z",
+      "side": 1,
+      "message": "Can you clarify what you mean here?",
+      "parentUuid": "6ea20010_654b3698",
+      "revId": "74860c6e08d5fb8680a433330e55eca82b32c509",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d0ed07b_1b0d3c32",
@@ -65,6 +101,24 @@
       "writtenOn": "2023-03-17T07:21:53Z",
       "side": 1,
       "message": "Guess, all these ALT definitions can be deleted.",
+      "revId": "74860c6e08d5fb8680a433330e55eca82b32c509",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf57de17_2fd94fa3",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_profile_medium.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-03-17T10:58:22Z",
+      "side": 1,
+      "message": "These are still supported in the current version of mbed TLS to provide alternative implementations of mbed tls functions, but eventually they will be deprecated and will be removed here as well.",
+      "parentUuid": "0d0ed07b_1b0d3c32",
       "revId": "74860c6e08d5fb8680a433330e55eca82b32c509",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
