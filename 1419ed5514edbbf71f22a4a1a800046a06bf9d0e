@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d59d0bb6_3122802e",
+        "filename": "lib/ext/psa_arch_tests/Kconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-17T04:01:14Z",
+      "side": 1,
+      "message": "This mechanism relies on the correct source oder and could be fragile.\nSo I\u0027d suggest doing this in the original definition of the config options.\nconfig CRYPTO_ENGINE_BUF_SIZE\n    hex \"Crypto engine buffer size\"\n    default 0x5000 if TEST_PSA_API !\u003d \"\"\n    default 0x4000 if CRYPTO_HW_ACCELERATOR_CC312\n    default 0x2080\n    help\n      The mbed TLS library requires to provide a static buffer to be used as\n      heap for its internal allocation CRYPTO_ENGINE_BUF_SIZE needs to be \u003e8KB\n      for EC signing by attest module",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 65
+      },
+      "revId": "1419ed5514edbbf71f22a4a1a800046a06bf9d0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
