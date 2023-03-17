@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "642ea78c_8058808c",
+        "filename": "docs/design_docs/ff_isolation.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-17T08:36:32Z",
+      "side": 1,
+      "message": "Hardware protection components MAY have the capability to apply default access rules to those regions not explicitly configured in static or runtime settings.\nThey may also apply the same access rule to non-contiguous regions.\nThis helps you to arrange the isolation regions more flexibly.",
+      "range": {
+        "startLine": 367,
+        "startChar": 0,
+        "endLine": 371,
+        "endChar": 61
+      },
+      "revId": "74de142ced90d0350fa7d293caa865c85567ebbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
