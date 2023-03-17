@@ -88,6 +88,42 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "234c7194_bffffe56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-03-17T11:17:54Z",
+      "side": 1,
+      "message": "Not an issue, just an improvement to avoid duplication.",
+      "parentUuid": "f4fe362c_8ba3162d",
+      "revId": "74860c6e08d5fb8680a433330e55eca82b32c509",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3b2e0a0_d4e65b6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-03-17T11:17:54Z",
+      "side": 1,
+      "message": "I have thought, that you are solving different content of TFM and Mbed-crypto PSA api files. OK. Probably, it will be solved later.",
+      "parentUuid": "6d8d2ce8_6f41c565",
+      "revId": "74860c6e08d5fb8680a433330e55eca82b32c509",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d0ed07b_1b0d3c32",
@@ -119,6 +155,24 @@
       "side": 1,
       "message": "These are still supported in the current version of mbed TLS to provide alternative implementations of mbed tls functions, but eventually they will be deprecated and will be removed here as well.",
       "parentUuid": "0d0ed07b_1b0d3c32",
+      "revId": "74860c6e08d5fb8680a433330e55eca82b32c509",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27cd4288_b394e882",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_profile_medium.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-03-17T11:17:54Z",
+      "side": 1,
+      "message": "Supported, but defining ALTs should be in a HW acceleration configuration, not in a common SW configuration. This is an idea of using ALTs.",
+      "parentUuid": "bf57de17_2fd94fa3",
       "revId": "74860c6e08d5fb8680a433330e55eca82b32c509",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
