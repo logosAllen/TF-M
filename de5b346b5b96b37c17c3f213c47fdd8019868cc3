@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "154c57e8_b0108616",
+        "filename": "secure_fw/spm/Kconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-17T02:30:16Z",
+      "side": 1,
+      "message": "1. You might need to add a PLATFORM_SUPPORT_CODE_SHARING option as it is only supported on 2 platforms.\n2. It depends on CRYPTO_HW_ACCELERATOR \u003d y\n3. Add a TO-DO/FIX-ME that it is not supported by IAR\n4. I don\u0027t think it belongs to SPM, any better place for it?",
+      "range": {
+        "startLine": 76,
+        "startChar": 7,
+        "endLine": 76,
+        "endChar": 23
+      },
+      "revId": "de5b346b5b96b37c17c3f213c47fdd8019868cc3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06b08548_c2c3cc81",
+        "filename": "secure_fw/spm/Kconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-17T02:30:16Z",
+      "side": 1,
+      "message": "Move this to \"Promptless (non-user) config options\" section.",
+      "range": {
+        "startLine": 110,
+        "startChar": 7,
+        "endLine": 110,
+        "endChar": 29
+      },
+      "revId": "de5b346b5b96b37c17c3f213c47fdd8019868cc3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
