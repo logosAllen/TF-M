@@ -16,6 +16,23 @@
       "message": "checkpatch failure is out of control of TF-M and related to the usage of MBEDTLS_PRIVATE macro",
       "revId": "74860c6e08d5fb8680a433330e55eca82b32c509",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d0ed07b_1b0d3c32",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/tfm_mbedcrypto_config_profile_medium.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-03-17T07:21:53Z",
+      "side": 1,
+      "message": "Guess, all these ALT definitions can be deleted.",
+      "revId": "74860c6e08d5fb8680a433330e55eca82b32c509",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
