@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "651a75b8_c538f332",
+        "filename": "bl2/ext/mcuboot/Kconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-20T02:56:34Z",
+      "side": 1,
+      "message": "Sorry for the confusion.\nI meant that this CONFIG_TFM_BOOT_STORE_MEASUREMENTS looks like being used by BL2 and BL1.",
+      "parentUuid": "34454b1b_b939c2d6",
+      "range": {
+        "startLine": 12,
+        "startChar": 3,
+        "endLine": 12,
+        "endChar": 6
+      },
+      "revId": "0fbfe87a927c99302f328004f5bea64c228d58ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6caa81c8_6e94d55b",
         "filename": "bl2/ext/mcuboot/Kconfig",
         "patchSetId": 4
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "And it needs MCUBOOT_DATA_SHARING when !CONFIG_TFM_BOOT_STORE_ENCODED_MEASURE\nMCUBOOT_DATA_SHARING should not be user config, please change it. (You\u0027ll need to change the CMake variable to normal ones.)\nMCUBOOT_DATA_SHARING is required by TFM_PARTITION_FIRMWARE_UPDATE and CONFIG_TFM_BOOT_STORE_MEASUREMENTS (when !CONFIG_TFM_BOOT_STORE_ENCODED_MEASURE), should be selected by these two.",
       "parentUuid": "6caa81c8_6e94d55b",
+      "range": {
+        "startLine": 13,
+        "startChar": 7,
+        "endLine": 13,
+        "endChar": 41
+      },
+      "revId": "0fbfe87a927c99302f328004f5bea64c228d58ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8c51e18_f8297ca2",
+        "filename": "bl2/ext/mcuboot/Kconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-20T02:56:34Z",
+      "side": 1,
+      "message": "Did you miss this one?",
+      "parentUuid": "f7b5af29_d485a82a",
       "range": {
         "startLine": 13,
         "startChar": 7,
