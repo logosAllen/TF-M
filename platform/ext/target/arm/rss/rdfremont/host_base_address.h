@@ -45,15 +45,175 @@
 #define RSS_ATU_BASE_ID 0
 
 enum rss_atu_ids {
+    /*
+     * ATU regions for loading firmware in BL2. Reused per firmware. Not used
+     * outside BL2.
+     */
+
+    /* ID to use for region loading the header of an image */
+    RSS_ATU_IMG_HDR_LOAD_ID = RSS_ATU_BASE_ID,
+    /* ID to use for region loading the rest of an image */
+    RSS_ATU_IMG_CODE_LOAD_ID,
+    /* ID to use for region initialising firmware */
+    RSS_ATU_FW_INIT_ID,
+
+    /*
+     * ATU regions left open after BL2 to allow continued access so cannot be
+     * reused.
+     */
+
     /* ATU region ID for programming NI-Tower */
-    RSS_ATU_NI_TOWER_ID = RSS_ATU_BASE_ID,
+    RSS_ATU_NI_TOWER_ID,
 };
 
 /* The ATU has a minimum size and all regions are restricted to align with it */
 #define RSS_ATU_PAGE_SIZE           0x2000U /* 8KB */
 
+/*
+ * In flash the image is layed out like so:
+ *
+ * ┌────────┬──────┬─────────┐
+ * │ HEADER │ CODE │ TRAILER │
+ * ├────────┴──────┴─────────┤
+ * │ Flash Image             │
+ * └─────────────────────────┘
+ *
+ * However, when the image is loaded the CODE region needs to be at the start
+ * of the memory for the host firmware to load.
+ *
+ * ┌──────┐
+ * │ CODE │
+ * ├──────┴─────────┐
+ * │ ITCM           │
+ * └────────────────┘
+ *
+ * MCU Boot requires a contiguous copy. To allow this while moving the header
+ * to a different memory region the ATU can be used to remap contigous logical
+ * addresses to different locations.
+ *
+ * The ATU has a fixed size page which limits where boundaries can be. In order
+ * to Gave the boundary match the header code boundary of the image, the image
+ * is aligned in logical memory so the boundaries match.
+ *
+ *                  ┌───────────┐         ┌─────────────────────────┐
+ * Physical Memory  │ Somewhere │         │ ITCM                    │
+ *                  └──┬────────┤         ├──────┬─────────┬────────┘
+ *                     │ HEADER │         │ CODE │ TRAILER │
+ *                     └───▲────┘         └──────┴─▲───────┘
+ *                         │                       │
+ *                         │                       │
+ *                  ┌──────┴─────┬─────────────────┴───────┐
+ *  Logical Memory  │ ATU HEADER │ ATU CODE                │
+ *                  └───┬────────┼──────┬─────────┬────────┘
+ *                      │ HEADER │ CODE │ TRAILER │
+ *                      └────────┴──────┴─────────┘
+ *
+ * If there is space at the end of the ITCM then the header can be placed there
+ * effectively wrapping the beging of the copy to end.
+ *
+ *                 ┌─────────────────────────┐
+ * Physical Memory │ ITCM                    │
+ *                 ├──────┬─────────┬────────┤
+ *                 │ CODE │ TRAILER │ HEADER │
+ *                 ├──────┴─────────┴────────┤
+ *                 │ ATU CODE                │
+ *                 └──────────▲─┬────────────┤
+ *                            │ │ ATU HEADER │
+ *                            │ └──────▲─────┘
+ *                        ┌───┼────────┘
+ *                        │   └────────────┐
+ *                 ┌──────┴─────┬──────────┴──────────────┐
+ * Logical Memory  │ ATU HEADER │ ATU CODE                │
+ *                 └───┬────────┼──────┬─────────┬────────┘
+ *                     │ HEADER │ CODE │ TRAILER │
+ *                     └────────┴──────┴─────────┘
+ *
+ * Alternatively the header and/or trailer could be mapped to a different
+ * memory such as the DTCM allowing the total image to be larger than the
+ * original memory as long as the code fits. Remapping the trailer as well will
+ * require an additional ATU region.
+ *
+ * Note: Regions not to scale
+ */
+
+
+#define RSS_IMG_HDR_ATU_SIZE    ALIGN_UP(BL2_HEADER_SIZE, RSS_ATU_PAGE_SIZE)
+
+/*
+ * RSS ATU Regions for image loading
+ * Note: these need to consistent with values used when signing the images.
+ * Note: MCU Boot requires that the logical addresses do not overlap.
+ */
+
+/* MCP ATU HEADER logical address start */
+#define HOST_MCP_HDR_ATU_BASE_S     HOST_ACCESS_BASE_S
+/* MCP Code region and MCP ATU CODE logical address start */
+#define HOST_MCP_CODE_BASE_S        \
+    (HOST_MCP_HDR_ATU_BASE_S + RSS_IMG_HDR_ATU_SIZE)
+/* MCP Image address start, offset so end of HEADER is at end of ATU HEADER */
+#define HOST_MCP_IMG_BASE_S         (HOST_MCP_CODE_BASE_S - BL2_HEADER_SIZE)
+/* MCP ITCM physical address start */
+#define HOST_MCP_PHYS_BASE          0x2000000000000ULL
+/* MCP ATU CODE size (aligned size of MCP image) */
+#define HOST_MCP_ATU_SIZE           \
+    ALIGN_UP(SIZE_DEF_MCP_IMAGE, RSS_ATU_PAGE_SIZE)
+/* MCP HEADER physical address start (mapped to end of MCP ITCM) */
+#define HOST_MCP_HDR_PHYS_BASE      \
+     (HOST_MCP_PHYS_BASE + HOST_MCP_ATU_SIZE - RSS_IMG_HDR_ATU_SIZE)
+/* ATU ID for MCP ATU HEADER region */
+#define HOST_MCP_IMG_HDR_ATU_ID     RSS_ATU_IMG_HDR_LOAD_ID
+/* ATU ID for MCP ATU CODE region */
+#define HOST_MCP_IMG_CODE_ATU_ID    RSS_ATU_IMG_CODE_LOAD_ID
+
+/* SCP ATU HEADER logical address start */
+#define HOST_SCP_HDR_ATU_BASE_S     (HOST_MCP_CODE_BASE_S + HOST_MCP_ATU_SIZE)
+/* SCP Code region and SCP ATU CODE logical address start */
+#define HOST_SCP_CODE_BASE_S        \
+    (HOST_SCP_HDR_ATU_BASE_S + RSS_IMG_HDR_ATU_SIZE)
+/* SCP Image address start, offset so end of HEADER is at end of ATU HEADER */
+#define HOST_SCP_IMG_BASE_S         (HOST_SCP_CODE_BASE_S - BL2_HEADER_SIZE)
+/* SCP ITCM physical address start */
+#define HOST_SCP_PHYS_BASE          0x1000000000000ULL
+/* SCP ATU CODE size (aligned size of SCP image) */
+#define HOST_SCP_ATU_SIZE           \
+    ALIGN_UP(SIZE_DEF_SCP_IMAGE, RSS_ATU_PAGE_SIZE)
+/* SCP HEADER physical address start (mapped to end of SCP ITCM) */
+#define HOST_SCP_HDR_PHYS_BASE      \
+     (HOST_SCP_PHYS_BASE + HOST_SCP_ATU_SIZE - RSS_IMG_HDR_ATU_SIZE)
+/* ATU ID for SCP ATU HEADER region */
+#define HOST_SCP_IMG_HDR_ATU_ID     RSS_ATU_IMG_HDR_LOAD_ID
+/* ATU ID for SCP ATU CODE region */
+#define HOST_SCP_IMG_CODE_ATU_ID    RSS_ATU_IMG_CODE_LOAD_ID
+
+/* Last rss logical address used for loading images */
+#define RSS_IMAGE_LOADING_END   (HOST_SCP_CODE_BASE_S + HOST_SCP_ATU_SIZE)
+
+/*
+ * RSS ATU Regions for accessing the mscp sysctrl registers.
+ * These will not be used at the same time so logical addresses can overlap.
+ */
+
+/* MCP sysctrl region logical address start */
+#define HOST_MCP_INIT_CTRL_BASE_S    RSS_IMAGE_LOADING_END
+/* MCP sysctrl region physical address start */
+#define HOST_MCP_INIT_CTRL_PHYS_BASE 0x2000050020000ULL
+/* MCP sysctrl region ATU size */
+#define HOST_MCP_INIT_CTRL_SIZE      ALIGN_UP(0x1000U, RSS_ATU_PAGE_SIZE)
+/* MCP sysctrl region ATU id */
+#define HOST_MCP_INIT_CTRL_ATU_ID    RSS_ATU_FW_INIT_ID
+
+/* SCP sysctrl region logical address start */
+#define HOST_SCP_INIT_CTRL_BASE_S    RSS_IMAGE_LOADING_END
+/* SCP sysctrl region physical address start */
+#define HOST_SCP_INIT_CTRL_PHYS_BASE 0x1000050050000ULL
+/* SCP sysctrl region ATU size */
+#define HOST_SCP_INIT_CTRL_SIZE      ALIGN_UP(0x1000U, RSS_ATU_PAGE_SIZE)
+/* SCP sysctrl region ATU id */
+#define HOST_SCP_INIT_CTRL_ATU_ID    RSS_ATU_FW_INIT_ID
+
 /* ATU region mapping to access System Control NI-Tower */
-#define HOST_SYSCTRL_NI_TOWER_BASE      HOST_ACCESS_BASE_S
+#define HOST_SYSCTRL_NI_TOWER_BASE     \
+    (HOST_SCP_INIT_CTRL_BASE_S + HOST_SCP_INIT_CTRL_SIZE)
 #define HOST_SYSCTRL_NI_TOWER_PHYS_BASE 0x000020000000ULL
 #define HOST_SYSCTRL_NI_TOWER_SIZE      ALIGN_UP(0x1000000U, RSS_ATU_PAGE_SIZE)
 #define HOST_SYSCTRL_NI_TOWER_ATU_ID    RSS_ATU_NI_TOWER_ID

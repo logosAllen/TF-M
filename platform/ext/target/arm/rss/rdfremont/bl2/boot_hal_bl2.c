@@ -10,12 +10,15 @@
 #include <string.h>
 
 #include "bootutil/bootutil_log.h"
+#include "cmsis.h"
 #include "device_definition.h"
 #include "flash_map/flash_map.h"
 #include "host_base_address.h"
+#include "mhu.h"
 #include "ni_tower_lib.h"
 #include "platform_base_address.h"
 #include "platform_regs.h"
+#include "rss_expansion_regs.h"
 #include "size_defs.h"
 
 #ifdef CRYPTO_HW_ACCELERATOR
@@ -116,6 +119,246 @@ static int boot_platform_post_load_non_secure(void)
 }
 
 /*
+ * =================================== SCP ====================================
+ */
+
+static int initialize_rss_scp_mhu(void)
+{
+    enum mhu_error_t err;
+    enum mhu_v3_x_error_t mhuv3err;
+    uint8_t ch;
+    uint8_t num_ch;
+
+    /* Initialize the RSS to SCP Sender MHU */
+    err = mhu_init_sender(&MHU_V3_RSS_TO_SCP_DEV);
+    if (err != MHU_ERR_NONE) {
+        BOOT_LOG_ERR("BL2: RSS to SCP MHU driver init failed: %d", err);
+        return 1;
+    }
+
+    /* Initialize the SCP to RSS Receiver MHU */
+    err = mhu_init_receiver(&MHU_V3_SCP_TO_RSS_DEV);
+    if (err != MHU_ERR_NONE) {
+        BOOT_LOG_ERR("BL2: SCP to RSS MHU driver init failed: %d", err);
+        return 1;
+    }
+
+    mhuv3err = mhu_v3_x_get_num_channel_implemented(&MHU_V3_SCP_TO_RSS_DEV,
+            MHU_V3_X_CHANNEL_TYPE_DBCH, &num_ch);
+    if (mhuv3err != MHU_V_3_X_ERR_NONE){
+        return 1;
+    }
+
+    for (ch=0; ch < num_ch; ch++) {
+        mhuv3err = mhu_v3_x_doorbell_mask_clear(&MHU_V3_SCP_TO_RSS_DEV, ch,
+                UINT32_MAX);
+        if (mhuv3err != MHU_V_3_X_ERR_NONE){
+            return 1;
+        }
+    }
+
+    /* Enable SCP to RSS MHUv3 Interrupt */
+    NVIC_ClearPendingIRQ(CMU_MHU4_Receiver_IRQn);
+    NVIC_EnableIRQ(CMU_MHU4_Receiver_IRQn);
+
+    BOOT_LOG_INF("BL2: RSS to SCP and SCP to RSS MHUs initialized");
+    return 0;
+}
+
+/* Fuction called before scp firmware is loaded. */
+static int boot_platform_pre_load_scp(void)
+{
+    enum atu_error_t atu_err;
+    int32_t mhu_err;
+    struct rss_integ_t *integ_layer =
+            (struct rss_integ_t *)RSS_INTEG_LAYER_BASE_S;
+
+    BOOT_LOG_INF("BL2: SCP pre load start");
+
+    /* Configure ATUs for loading to areas not directly addressable by RSS. */
+
+    /*
+     * Configure RSS ATU to access header region for SCP. The Header part of
+     * the region is loaded to a different location to the rest of the image so
+     * the start of the code aligns with the start of the memory.
+     */
+    atu_err = atu_initialize_region(&ATU_DEV_S,
+                                    HOST_SCP_IMG_HDR_ATU_ID,
+                                    HOST_SCP_HDR_ATU_BASE_S,
+                                    HOST_SCP_HDR_PHYS_BASE,
+                                    RSS_IMG_HDR_ATU_SIZE);
+    if (atu_err != ATU_ERR_NONE) {
+        return 1;
+    }
+    /* Configure RSS ATU to access SCP SRAM code region */
+    atu_err = atu_initialize_region(&ATU_DEV_S,
+                                    HOST_SCP_IMG_CODE_ATU_ID,
+                                    HOST_SCP_CODE_BASE_S,
+                                    HOST_SCP_PHYS_BASE,
+                                    HOST_SCP_ATU_SIZE);
+    if (atu_err != ATU_ERR_NONE) {
+        return 1;
+    }
+    /* Configure RSS ATU to access SCP INIT_CTRL region */
+    atu_err = atu_initialize_region(&ATU_DEV_S,
+                                    HOST_SCP_INIT_CTRL_ATU_ID,
+                                    HOST_SCP_INIT_CTRL_BASE_S,
+                                    HOST_SCP_INIT_CTRL_PHYS_BASE,
+                                    HOST_SCP_INIT_CTRL_SIZE);
+    if (atu_err != ATU_ERR_NONE) {
+        return 1;
+    }
+
+    /* Enable SCP's ATU Access Permission (ATU AP) */
+    integ_layer->atu_ap |= RSS_INTEG_ATU_AP_SCP_ATU;
+
+    /* Initialize RSS to SCP and SCP to RSS MHUs */
+    mhu_err = initialize_rss_scp_mhu();
+    if (mhu_err) {
+        return mhu_err;
+    }
+
+    BOOT_LOG_INF("BL2: SCP pre load complete");
+
+    return 0;
+}
+
+/* Fuction called after scp firmware is loaded. */
+static int boot_platform_post_load_scp(void)
+{
+    enum atu_error_t atu_err;
+    enum mscp_error_t mscp_err;
+
+    BOOT_LOG_INF("BL2: SCP post load start");
+
+    /*
+     * Clear the header from the header region. Don't clear the entire ATU
+     * region.
+     */
+    memset(HOST_SCP_IMG_BASE_S, 0, BL2_HEADER_SIZE);
+
+    mscp_err = mscp_driver_release_cpu(&HOST_SCP_DEV);
+    if (mscp_err != MSCP_ERR_NONE) {
+        BOOT_LOG_ERR("BL2: SCP release failed");
+        return 1;
+    }
+    BOOT_LOG_INF("BL2: SCP is released out of reset");
+
+    /* Close RSS ATU region configured to access RSS header region for SCP */
+    atu_err = atu_uninitialize_region(&ATU_DEV_S, HOST_SCP_IMG_HDR_ATU_ID);
+    if (atu_err != ATU_ERR_NONE) {
+        return 1;
+    }
+    /* Close RSS ATU region configured to access SCP SRAM code region */
+    atu_err = atu_uninitialize_region(&ATU_DEV_S, HOST_SCP_IMG_CODE_ATU_ID);
+    if (atu_err != ATU_ERR_NONE) {
+        return 1;
+    }
+    /* Close RSS ATU region configured to access SCP INIT_CTRL region */
+    atu_err = atu_uninitialize_region(&ATU_DEV_S, HOST_SCP_INIT_CTRL_ATU_ID);
+    if (atu_err != ATU_ERR_NONE) {
+        return 1;
+    }
+
+    BOOT_LOG_INF("BL2: SCP post load complete");
+
+    return 0;
+}
+
+/*
+ * =================================== MCP ====================================
+ */
+
+/* Fuction called before mcp firmware is loaded. */
+static int boot_platform_pre_load_mcp(void)
+{
+    enum atu_error_t atu_err;
+
+    BOOT_LOG_INF("BL2: MCP pre load start");
+
+
+    /* Configure ATUs for loading to areas not directly addressable by RSS. */
+
+    /*
+     * Configure RSS ATU to access header region for MCP. The Header part of
+     * the region is loaded to a different location to the rest of the image so
+     * the start of the code aligns with the start of the memory.
+     */
+    atu_err = atu_initialize_region(&ATU_DEV_S,
+                                    HOST_MCP_IMG_HDR_ATU_ID,
+                                    HOST_MCP_HDR_ATU_BASE_S,
+                                    HOST_MCP_HDR_PHYS_BASE,
+                                    RSS_IMG_HDR_ATU_SIZE);
+    if (atu_err != ATU_ERR_NONE) {
+        return 1;
+    }
+    /* Configure RSS ATU to access MCP SRAM code region */
+    atu_err = atu_initialize_region(&ATU_DEV_S,
+                                    HOST_MCP_IMG_CODE_ATU_ID,
+                                    HOST_MCP_CODE_BASE_S,
+                                    HOST_MCP_PHYS_BASE,
+                                    HOST_MCP_ATU_SIZE);
+    if (atu_err != ATU_ERR_NONE) {
+        return 1;
+    }
+    /* Configure RSS ATU to access MCP INIT_CTRL region */
+    atu_err = atu_initialize_region(&ATU_DEV_S,
+                                    HOST_MCP_INIT_CTRL_ATU_ID,
+                                    HOST_MCP_INIT_CTRL_BASE_S,
+                                    HOST_MCP_INIT_CTRL_PHYS_BASE,
+                                    HOST_MCP_INIT_CTRL_SIZE);
+    if (atu_err != ATU_ERR_NONE) {
+        return 1;
+    }
+
+    BOOT_LOG_INF("BL2: MCP pre load complete");
+
+    return 0;
+}
+
+/* Fuction called after mcp firmware is loaded. */
+static int boot_platform_post_load_mcp(void)
+{
+    enum atu_error_t atu_err;
+    enum mscp_error_t mscp_err;
+
+    BOOT_LOG_INF("BL2: MCP post load start");
+
+    /*
+     * Clear the header from the header region. Don't clear the entire ATU
+     * region.
+     */
+    memset(HOST_MCP_IMG_BASE_S, 0, BL2_HEADER_SIZE);
+
+    mscp_err = mscp_driver_release_cpu(&HOST_MCP_DEV);
+    if (mscp_err != MSCP_ERR_NONE) {
+        BOOT_LOG_ERR("BL2: MCP release failed");
+        return 1;
+    }
+    BOOT_LOG_INF("BL2: MCP is released out of reset");
+
+    /* Close RSS ATU region configured to access RSS header region for MCP */
+    atu_err = atu_uninitialize_region(&ATU_DEV_S, HOST_MCP_IMG_HDR_ATU_ID);
+    if (atu_err != ATU_ERR_NONE) {
+        return 1;
+    }
+    /* Close RSS ATU region configured to access MCP SRAM code region */
+    atu_err = atu_uninitialize_region(&ATU_DEV_S, HOST_MCP_IMG_CODE_ATU_ID);
+    if (atu_err != ATU_ERR_NONE) {
+        return 1;
+    }
+    /* Close RSS ATU region configured to access MCP INIT_CTRL region */
+    atu_err = atu_uninitialize_region(&ATU_DEV_S, HOST_MCP_INIT_CTRL_ATU_ID);
+    if (atu_err != ATU_ERR_NONE) {
+        return 1;
+    }
+
+    BOOT_LOG_INF("BL2: MCP post load complete");
+
+    return 0;
+}
+
+/*
  * ================================= VECTORS ==================================
  */
 
@@ -128,6 +371,8 @@ static int (*boot_platform_pre_load_vector[RSS_FIRMWARE_COUNT]) (void) = {
 #ifndef RSS_LOAD_NS_IMAGE
     [RSS_FIRMWARE_NON_SECURE_ID]    = boot_platform_pre_load_non_secure,
 #endif /* RSS_LOAD_NS_IMAGE */
+    [RSS_FIRMWARE_SCP_ID]           = boot_platform_pre_load_scp,
+    [RSS_FIRMWARE_MCP_ID]           = boot_platform_pre_load_mcp,
 };
 
 /*
@@ -139,6 +384,8 @@ static int (*boot_platform_post_load_vector[RSS_FIRMWARE_COUNT]) (void) = {
 #ifndef RSS_LOAD_NS_IMAGE
     [RSS_FIRMWARE_NON_SECURE_ID]    = boot_platform_post_load_non_secure,
 #endif /* RSS_LOAD_NS_IMAGE */
+    [RSS_FIRMWARE_SCP_ID]           = boot_platform_post_load_scp,
+    [RSS_FIRMWARE_MCP_ID]           = boot_platform_post_load_mcp,
 };
 
 /*

@@ -9,6 +9,7 @@
 
 #include "Driver_Flash.h"
 #include "bl2_image_id.h"
+#include "host_base_address.h"
 #include "target.h"
 
 #define ARRAY_SIZE(arr) (sizeof(arr)/sizeof((arr)[0]))
@@ -51,6 +52,34 @@ const struct flash_area flash_map[] = {
         .fa_off = FLASH_AREA_5_OFFSET,
         .fa_size = FLASH_AREA_5_SIZE,
     },
+    {
+        .fa_id = FLASH_AREA_6_ID,
+        .fa_device_id = FLASH_DEVICE_ID,
+        .fa_driver = &FLASH_DEV_NAME,
+        .fa_off = FLASH_AREA_6_OFFSET,
+        .fa_size = FLASH_AREA_6_SIZE,
+    },
+    {
+        .fa_id = FLASH_AREA_7_ID,
+        .fa_device_id = FLASH_DEVICE_ID,
+        .fa_driver = &FLASH_DEV_NAME,
+        .fa_off = FLASH_AREA_7_OFFSET,
+        .fa_size = FLASH_AREA_7_SIZE,
+    },
+    {
+        .fa_id = FLASH_AREA_8_ID,
+        .fa_device_id = FLASH_DEVICE_ID,
+        .fa_driver = &FLASH_DEV_NAME,
+        .fa_off = FLASH_AREA_8_OFFSET,
+        .fa_size = FLASH_AREA_8_SIZE,
+    },
+    {
+        .fa_id = FLASH_AREA_9_ID,
+        .fa_device_id = FLASH_DEVICE_ID,
+        .fa_driver = &FLASH_DEV_NAME,
+        .fa_off = FLASH_AREA_9_OFFSET,
+        .fa_size = FLASH_AREA_9_SIZE,
+    },
 };
 
 const int flash_map_entry_num = ARRAY_SIZE(flash_map);
@@ -68,6 +97,14 @@ int boot_get_image_exec_ram_info(uint32_t image_id,
     } else if (image_id == RSS_FIRMWARE_NON_SECURE_ID) {
         *exec_ram_start = NS_IMAGE_LOAD_ADDRESS;
         *exec_ram_size  = NON_SECURE_IMAGE_MAX_SIZE;
+        rc = 0;
+    } else if (image_id == RSS_FIRMWARE_SCP_ID) {
+        *exec_ram_start = HOST_SCP_IMG_BASE_S;
+        *exec_ram_size  = HOST_SCP_ATU_SIZE;
+        rc = 0;
+    } else if (image_id == RSS_FIRMWARE_MCP_ID) {
+        *exec_ram_start = HOST_MCP_IMG_BASE_S;
+        *exec_ram_size  = HOST_MCP_ATU_SIZE;
         rc = 0;
     }
 

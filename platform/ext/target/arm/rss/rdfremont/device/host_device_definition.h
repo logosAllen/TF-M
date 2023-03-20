@@ -55,6 +55,16 @@ extern struct mhu_v3_x_dev_t MHU_V3_RSS_TO_SCP_DEV;
 extern struct ni_tower_dev SYSCTRL_NI_TOWER_DEV;
 #endif
 
+#ifdef HOST_SCP
+#include "mscp_drv.h"
+extern struct mscp_dev_t HOST_SCP_DEV;
+#endif
+
+#ifdef HOST_MCP
+#include "mscp_drv.h"
+extern struct mscp_dev_t HOST_MCP_DEV;
+#endif
+
 #ifdef __cplusplus
 }
 #endif

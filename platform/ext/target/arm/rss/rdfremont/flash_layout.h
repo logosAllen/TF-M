@@ -30,6 +30,10 @@
  *  0xA_0000 Non-secure image primary slot (384 KB)
  * 0x10_0000 Secure image     secondary slot (384 KB)
  * 0x16_0000 Non-secure image secondary slot (384 KB)
+ * 0x1C_0000 SCP BL1 primary slot (512 KB)
+ * 0x24_0000 SCP BL1 secondary slot (512 KB)
+ * 0x2C_0000 MCP BL1 primary slot (512 KB)
+ * 0x34_0000 MCP BL1 secondary slot (512 KB)
  */
 
 /*
@@ -44,6 +48,8 @@
 #define FLASH_BL2_PARTITION_SIZE        (SIZE_DEF_BL2_IMAGE) /* BL2 partition */
 #define FLASH_S_PARTITION_SIZE          (SIZE_DEF_S_IMAGE)   /* S   partition */
 #define FLASH_NS_PARTITION_SIZE         (SIZE_DEF_NS_IMAGE)  /* NS  partition */
+#define FLASH_SCP_PARTITION_SIZE        (SIZE_DEF_SCP_IMAGE) /* SCP partition */
+#define FLASH_MCP_PARTITION_SIZE        (SIZE_DEF_MCP_IMAGE) /* MCP  partition */
 #define FLASH_MAX_PARTITION_SIZE        ((FLASH_S_PARTITION_SIZE >   \
                                           FLASH_NS_PARTITION_SIZE) ? \
                                          FLASH_S_PARTITION_SIZE :    \
@@ -91,22 +97,43 @@
 #define FLASH_AREA_5_OFFSET        (FLASH_AREA_4_OFFSET + FLASH_AREA_4_SIZE)
 #define FLASH_AREA_5_SIZE          (FLASH_NS_PARTITION_SIZE)
 
+/* SCP image primary slot */
+#define FLASH_AREA_6_ID            (FLASH_AREA_5_ID + 1)
+#define FLASH_AREA_6_OFFSET        (FLASH_AREA_5_OFFSET + FLASH_AREA_5_SIZE)
+#define FLASH_AREA_6_SIZE          (FLASH_SCP_PARTITION_SIZE)
+/* SCP image primary slot */
+#define FLASH_AREA_7_ID            (FLASH_AREA_6_ID + 1)
+#define FLASH_AREA_7_OFFSET        (FLASH_AREA_6_OFFSET + FLASH_AREA_6_SIZE)
+#define FLASH_AREA_7_SIZE          (FLASH_MCP_PARTITION_SIZE)
+/* MCP image secondary slot */
+#define FLASH_AREA_8_ID            (FLASH_AREA_7_ID + 1)
+#define FLASH_AREA_8_OFFSET        (FLASH_AREA_7_OFFSET + FLASH_AREA_7_SIZE)
+#define FLASH_AREA_8_SIZE          (FLASH_SCP_PARTITION_SIZE)
+/* MCP image secondary slot */
+#define FLASH_AREA_9_ID            (FLASH_AREA_8_ID + 1)
+#define FLASH_AREA_9_OFFSET        (FLASH_AREA_8_OFFSET + FLASH_AREA_8_SIZE)
+#define FLASH_AREA_9_SIZE          (FLASH_MCP_PARTITION_SIZE)
+
 /* Maximum number of image sectors supported by the bootloader. */
 #define MCUBOOT_MAX_IMG_SECTORS    (FLASH_MAX_PARTITION_SIZE / \
                                     FLASH_AREA_IMAGE_SECTOR_SIZE)
 
 /* Check that all the images can fit in the Flash area. */
-#if (FLASH_AREA_5_OFFSET + FLASH_AREA_5_SIZE > FLASH_TOTAL_SIZE)
+#if (FLASH_AREA_9_OFFSET + FLASH_AREA_9_SIZE > FLASH_TOTAL_SIZE)
 #error "Out of Flash memory!"
 #endif
 
 #define FLASH_AREA_IMAGE_PRIMARY(x) \
         (((x) == RSS_FIRMWARE_SECURE_ID)     ? FLASH_AREA_2_ID : \
          ((x) == RSS_FIRMWARE_NON_SECURE_ID) ? FLASH_AREA_3_ID : \
+         ((x) == RSS_FIRMWARE_SCP_ID)        ? FLASH_AREA_6_ID : \
+         ((x) == RSS_FIRMWARE_MCP_ID)        ? FLASH_AREA_8_ID : \
                                               255)
 #define FLASH_AREA_IMAGE_SECONDARY(x) \
         (((x) == RSS_FIRMWARE_SECURE_ID)     ? FLASH_AREA_4_ID : \
          ((x) == RSS_FIRMWARE_NON_SECURE_ID) ? FLASH_AREA_5_ID : \
+         ((x) == RSS_FIRMWARE_SCP_ID)        ? FLASH_AREA_7_ID : \
+         ((x) == RSS_FIRMWARE_MCP_ID)        ? FLASH_AREA_9_ID : \
                                               255)
 
 /* Scratch area is not used with RAM loading firmware upgrade */

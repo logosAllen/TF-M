@@ -26,6 +26,7 @@ endif()
 target_include_directories(platform_region_defs
     INTERFACE
         .
+        host_drivers
 )
 
 #========================= Platform Secure ====================================#
@@ -68,6 +69,7 @@ target_sources(platform_bl2
         cmsis_drivers/Driver_USART.c
         device/host_device_definition.c
         device/rss_expansion_device_definition.c
+        host_drivers/mscp_drv.c
         ${PLATFORM_DIR}/ext/target/arm/drivers/usart/pl011/uart_pl011_drv.c
 )
 

@@ -16,7 +16,10 @@
 /* RSS firmware */
 #define RSS_FIRMWARE_SECURE_ID       0
 #define RSS_FIRMWARE_NON_SECURE_ID   1
+/* Host Firmware */
+#define RSS_FIRMWARE_MCP_ID          2
+#define RSS_FIRMWARE_SCP_ID          3
 /* Number of firmware loaded by BL2 */
-#define RSS_FIRMWARE_COUNT           2
+#define RSS_FIRMWARE_COUNT           4
 
 #endif /* __BL2_IMAGE_ID_H__ */
