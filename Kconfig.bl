@@ -14,6 +14,8 @@ menu "BL options"
 config CONFIG_TFM_BOOT_STORE_MEASUREMENTS
     bool "Store measurement values from all the boot stages"
     default y
+    select MCUBOOT_DATA_SHARING if !CONFIG_TFM_BOOT_STORE_ENCODED_MEASUREMENTS && BL2
+    select TFM_PARTITION_MEASURED_BOOT if BL1 && PLATFORM_DEFAULT_BL1
     help
        Used for initial attestation token.
 
@@ -28,4 +30,8 @@ config MCUBOOT_DATA_SHARING
       Add sharing of application specific data using the same shared data area
       as for the measured boot
 
+config TFM_PARTITION_MEASURED_BOOT
+    def_bool n
+    help
+      Enable Measured boot partition
 endmenu
