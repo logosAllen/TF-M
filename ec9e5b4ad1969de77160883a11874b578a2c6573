@@ -168,6 +168,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "36341cc6_c45929cf",
+        "filename": "secure_fw/partitions/firmware_update/Kconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-03-20T05:31:00Z",
+      "side": 1,
+      "message": "https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/19841/5..7/bl2/ext/mcuboot/Kconfig#b78\n\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/19843/7/bl2/ext/mcuboot/Kconfig#61",
+      "parentUuid": "faea484a_e11a58c7",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 11
+      },
+      "revId": "ec9e5b4ad1969de77160883a11874b578a2c6573",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc27c43d_df6ba3f6",
         "filename": "secure_fw/partitions/firmware_update/Kconfig.comp",
         "patchSetId": 5
