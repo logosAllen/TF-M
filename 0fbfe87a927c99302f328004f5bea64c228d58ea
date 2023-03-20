@@ -168,6 +168,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "12f7fe0a_fb52581f",
+        "filename": "bl2/ext/mcuboot/Kconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-03-20T05:25:49Z",
+      "side": 1,
+      "message": "So I move them out.",
+      "parentUuid": "651a75b8_c538f332",
+      "range": {
+        "startLine": 12,
+        "startChar": 3,
+        "endLine": 12,
+        "endChar": 6
+      },
+      "revId": "0fbfe87a927c99302f328004f5bea64c228d58ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6caa81c8_6e94d55b",
         "filename": "bl2/ext/mcuboot/Kconfig",
         "patchSetId": 4
@@ -227,6 +251,30 @@
       "side": 1,
       "message": "Did you miss this one?",
       "parentUuid": "f7b5af29_d485a82a",
+      "range": {
+        "startLine": 13,
+        "startChar": 7,
+        "endLine": 13,
+        "endChar": 41
+      },
+      "revId": "0fbfe87a927c99302f328004f5bea64c228d58ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d0b83f5_bf8f265a",
+        "filename": "bl2/ext/mcuboot/Kconfig",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-03-20T05:25:49Z",
+      "side": 1,
+      "message": "DO it in another fix patch.",
+      "parentUuid": "c8c51e18_f8297ca2",
       "range": {
         "startLine": 13,
         "startChar": 7,
