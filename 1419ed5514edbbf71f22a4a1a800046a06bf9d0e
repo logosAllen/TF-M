@@ -94,6 +94,30 @@
       },
       "revId": "1419ed5514edbbf71f22a4a1a800046a06bf9d0e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8a01ac2_212c087c",
+        "filename": "lib/ext/psa_arch_tests/Kconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-20T07:19:57Z",
+      "side": 1,
+      "message": "OK.\nShould it be before rsource \"secure_fw/partitions/*/Kconfig.comp\"?\nThe safer place should be even right after the platform\u0027s Kconfig.",
+      "parentUuid": "9eff6754_043ad2a8",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 65
+      },
+      "revId": "1419ed5514edbbf71f22a4a1a800046a06bf9d0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
