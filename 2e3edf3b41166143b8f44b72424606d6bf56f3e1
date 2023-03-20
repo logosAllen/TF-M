@@ -34,6 +34,24 @@
       "parentUuid": "ee33acde_1a694c67",
       "revId": "2e3edf3b41166143b8f44b72424606d6bf56f3e1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6768e206_c2ee56fb",
+        "filename": "Kconfig.bl",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-20T07:13:25Z",
+      "side": 1,
+      "message": "I think it\u0027s just missed in the config_base.\nThe default value is OFF anyway.\nThe more important thing is that the CONFIG_TFM_BOOT_STORE_MEASUREMENTS has a clear dependency on it.",
+      "parentUuid": "b2d2f27a_f8a8b3e5",
+      "revId": "2e3edf3b41166143b8f44b72424606d6bf56f3e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
