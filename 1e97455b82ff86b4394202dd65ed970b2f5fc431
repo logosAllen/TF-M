@@ -70,6 +70,30 @@
       },
       "revId": "1e97455b82ff86b4394202dd65ed970b2f5fc431",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f3bde21_f45064a9",
+        "filename": "Kconfig",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-03-20T05:37:12Z",
+      "side": 1,
+      "message": "I think the filename has higher priority than the suffix. \u0027Kconfig.conf\u0027 means it is Kconfig file first and then it is configuration file. We don\u0027t have a rule that \u0027.conf\u0027 means defconfig. If you think it is confusing, I\u0027d like change it to Kconfig,cfg. I think \u0027misc\u0027 is not very well.",
+      "parentUuid": "f42258ce_58193c6c",
+      "range": {
+        "startLine": 20,
+        "startChar": 17,
+        "endLine": 20,
+        "endChar": 21
+      },
+      "revId": "1e97455b82ff86b4394202dd65ed970b2f5fc431",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
