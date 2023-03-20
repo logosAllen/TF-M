@@ -45,6 +45,7 @@ comment "Firmware update depends on Crypto and Platform, and FWU support"
 config TFM_PARTITION_FIRMWARE_UPDATE
     bool "Firmware update"
     depends on TFM_PARTITION_PLATFORM && TFM_PARTITION_CRYPTO && PLATFORM_HAS_FIRMWARE_UPDATE_SUPPORT
+    select MCUBOOT_DATA_SHARING
 
 ################################# PS ###########################################
 
