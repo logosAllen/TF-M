@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb03fc44_27490589",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-03-21T08:57:23Z",
+      "side": 1,
+      "message": "Perpatch test result:\n```\n1002491: stm32l562e_dk_GCC_2_Release_BL2_CRYPTO_ON FAILURE http://ci.trustedfirmware.org/job/tf-m-build-config/1002491/\n[Pipeline] error\n[Pipeline] }\n16:06:03  Failed in branch stm32l562e_dk_GCC_2_Release_BL2_CRYPTO_ON\n[Pipeline] echo\n16:06:03  1002486: RSS_GCC_2_Release_BL2_PSOFF FAILURE http://ci.trustedfirmware.org/job/tf-m-build-config/1002486/\n[Pipeline] error\n[Pipeline] }\n16:06:03  Failed in branch RSS_GCC_2_Release_BL2_PSOFF\n[Pipeline] echo\n16:06:03  1002496: psoc64_GCC_2_REG_Release FAILURE http://ci.trustedfirmware.org/job/tf-m-build-config/1002496/\n```\n\nThe three defects above are know issues:\n\n - stm32 build command has \u0027-DTEST-S/NS_CRYPTO\u0027 and this depends on CRYPTO secure partition.\n - Psoc64 test doesn\u0027t disable the TEST_BL2 when BL2 is not enabled in command line.\n - RSS\u0027s config.cmake and preload.cmake include the common config files, so Kconfig.cmake cannot parse correct platform Kconfig and defconfig files.\n",
+      "revId": "ba40c2b60e1b909439dfea3306890934f99d88d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
