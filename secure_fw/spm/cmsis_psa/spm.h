@@ -132,6 +132,7 @@ struct service_t {
 int32_t tfm_spm_partition_get_running_partition_id(void);
 
 /******************** Service handle management functions ********************/
+psa_status_t spm_init_connection_pool(void);
 
 struct connection_t *spm_allocate_connection(void);
 
