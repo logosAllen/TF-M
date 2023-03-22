@@ -253,6 +253,7 @@ def process_partition_manifests(manifest_lists, configs):
         'CONFIG_TFM_PSA_API_CROSS_CALL'           : '0',
         'CONFIG_TFM_PSA_API_SUPERVISOR_CALL'      : '0',
         'CONFIG_TFM_CONNECTION_BASED_SERVICE_API' : '0',
+        'CONFIG_TFM_CONNECTION_POOL_ENABLE'       : '0',
         'CONFIG_TFM_MMIO_REGION_ENABLE'           : '0',
         'CONFIG_TFM_FLIH_API'                     : '0',
         'CONFIG_TFM_SLIH_API'                     : '0'
@@ -429,6 +430,10 @@ def process_partition_manifests(manifest_lists, configs):
 
     if partition_statistics['connection_based_srv_num'] > 0:
         config_impl['CONFIG_TFM_CONNECTION_BASED_SERVICE_API'] = 1
+
+    if (config_impl['CONFIG_TFM_SPM_BACKEND_IPC'] == 1 or
+        config_impl['CONFIG_TFM_CONNECTION_BASED_SERVICE_API'] == 1):
+        config_impl['CONFIG_TFM_CONNECTION_POOL_ENABLE'] = 1
 
     if partition_statistics['mmio_region_num'] > 0:
         config_impl['CONFIG_TFM_MMIO_REGION_ENABLE'] = 1
