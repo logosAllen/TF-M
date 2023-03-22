@@ -20,6 +20,10 @@
 #error "Unsupported ARM Architecture."
 #endif
 
+#if CONFIG_TFM_CONNECTION_POOL_ENABLE == 0
+uint32_t psp_limit;
+#endif /* CONFIG_TFM_CONNECTION_POOL_ENABLE == 0 */
+
 /* Delcaraction flag to control the scheduling logic in PendSV. */
 uint32_t scheduler_lock = SCHEDULER_UNLOCKED;
 
