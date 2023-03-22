@@ -450,7 +450,7 @@ def process_partition_manifests(manifest_lists, configs):
             config_impl['CONFIG_TFM_PSA_API_CROSS_CALL'] = '1'
 
     if partition_statistics['connection_based_srv_num'] > 0:
-        config_impl['CONFIG_TFM_CONNECTION_BASED_SERVICE_API'] = 1
+        config_impl['CONFIG_TFM_CONNECTION_BASED_SERVICE_API'] = '1'
 
     if partition_statistics['mmio_region_num'] > 0:
         config_impl['CONFIG_TFM_MMIO_REGION_ENABLE'] = 1
