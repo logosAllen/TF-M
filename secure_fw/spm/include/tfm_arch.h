@@ -320,4 +320,16 @@ uint32_t tfm_arch_trigger_pendsv(void);
 void arch_non_preempt_call(uintptr_t fn_addr, uintptr_t frame_addr,
                            uint32_t stk_base, uint32_t stk_limit);
 
-#endif
+#if CONFIG_TFM_CONNECTION_POOL_ENABLE == 0
+/*
+ * Allocate space from the top of stack.
+ */
+void *arch_stack_allocate_bytes_from_top(size_t size);
+
+/*
+ * Free stack top space that is allocated by arch_stack_allocate_bytes_from_top.
+ */
+void arch_stack_free_bytes_from_top(size_t size);
+#endif /* CONFIG_TFM_CONNECTION_POOL_ENABLE == 0 */
+
+#endif /* __TFM_ARCH_H__ */

@@ -103,3 +103,21 @@ uint32_t tfm_arch_refresh_hardware_context(void *p_ctx_ctrl)
 
     return ctx_ctrl->exc_ret;
 }
+
+#if CONFIG_TFM_CONNECTION_POOL_ENABLE == 0
+inline void *arch_stack_allocate_bytes_from_top(size_t size)
+{
+    uint32_t stack_top = PSP_LIMIT;
+
+    tfm_arch_set_psplim(stack_top + size);
+
+    return (void *)stack_top;
+}
+
+inline void arch_stack_free_bytes_from_top(size_t size)
+{
+    uint32_t stack_top = PSP_LIMIT;
+
+    tfm_arch_set_psplim(stack_top - size);
+}
+#endif /* CONFIG_TFM_CONNECTION_POOL_ENABLE == 0 */
