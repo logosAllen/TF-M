@@ -14,6 +14,7 @@
 
 #include <stddef.h>
 #include <inttypes.h>
+#include "config_impl.h"
 #include "fih.h"
 #include "tfm_hal_device_header.h"
 #include "cmsis_compiler.h"
@@ -320,4 +321,16 @@ uint32_t tfm_arch_trigger_pendsv(void);
 void arch_non_preempt_call(uintptr_t fn_addr, uintptr_t frame_addr,
                            uint32_t stk_base, uint32_t stk_limit);
 
-#endif
+#if CONFIG_TFM_CONNECTION_POOL_ENABLE == 0
+/*
+ * Allocate space from the top of stack.
+ */
+void *arch_stack_alloc_top_bytes(size_t size);
+
+/*
+ * Free stack top space that is allocated by arch_stack_alloc_top_bytes.
+ */
+void arch_stack_free_top_bytes(size_t size);
+#endif /* CONFIG_TFM_CONNECTION_POOL_ENABLE == 0 */
+
+#endif /* __TFM_ARCH_H__ */

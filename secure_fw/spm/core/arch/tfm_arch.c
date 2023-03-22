@@ -103,3 +103,27 @@ uint32_t tfm_arch_refresh_hardware_context(void *p_ctx_ctrl)
 
     return ctx_ctrl->exc_ret;
 }
+
+#if CONFIG_TFM_CONNECTION_POOL_ENABLE == 0
+inline void *arch_stack_alloc_top_bytes(size_t size)
+{
+    uint32_t stack_top = tfm_arch_get_psplim();
+
+    /* Bits [2:0] of PSPLIM are reserved in v8m, so PSPLIM has to be 8 bytes aligned. */
+    tfm_arch_set_psplim((stack_top + size + 7) & ~0x7);
+
+    /*
+     * The allocated space will be more than required if "size" is not a multiple of 8.
+     * To make sure the accurate size of allocated space,
+     * returned pointer should be "new PSPLIM - size".
+     */
+    return (void *)(tfm_arch_get_psplim() - size);
+}
+
+inline void arch_stack_free_top_bytes(size_t size)
+{
+    uint32_t stack_top = tfm_arch_get_psplim();
+
+    tfm_arch_set_psplim(stack_top - size);
+}
+#endif /* CONFIG_TFM_CONNECTION_POOL_ENABLE == 0 */
