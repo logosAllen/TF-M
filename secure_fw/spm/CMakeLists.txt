@@ -41,6 +41,8 @@ target_sources(tfm_spm
         cmsis_psa/arch/tfm_arch.c
         cmsis_psa/main.c
         cmsis_psa/spm_ipc.c
+        $<$<NOT:${CONFIG_TFM_CONNECTION_POOL_ENABLE}>:cmsis_psa/spm_handle_local.c>
+        $<$<BOOL:${CONFIG_TFM_CONNECTION_POOL_ENABLE}>:cmsis_psa/spm_handle_pool.c>
         $<$<BOOL:${CONFIG_TFM_PSA_API_CROSS_CALL}>:cmsis_psa/spm_cross_call.c>
         cmsis_psa/rom_loader.c
         ffm/psa_api.c
