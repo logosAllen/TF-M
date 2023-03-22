@@ -16,6 +16,12 @@
 #error "Armv6-M/Armv7-M can only support multi-core TF-M now."
 #endif
 
+#if CONFIG_TFM_CONNECTION_POOL_ENABLE == 0
+extern uint32_t psp_limit;
+
+#define PSP_LIMIT   psp_limit
+#endif /* CONFIG_TFM_CONNECTION_POOL_ENABLE == 0 */
+
 #if defined(__ARM_ARCH_7M__) || defined(__ARM_ARCH_7EM__)
 #define EXC_RETURN_FTYPE                        (1 << 4)
 #endif
@@ -106,6 +112,14 @@ __STATIC_INLINE bool is_stack_alloc_fp_space(uint32_t lr)
  */
 __STATIC_INLINE void tfm_arch_set_psplim(uint32_t psplim)
 {
+#if CONFIG_TFM_CONNECTION_POOL_ENABLE == 0
+    if (psplim > __get_PSP()) {
+        tfm_core_panic();
+    }
+
+    psp_limit = psplim;
+#endif /* CONFIG_TFM_CONNECTION_POOL_ENABLE == 0 */
+
     /*
      * Defined as an empty function now.
      * The PSP limit value can be used in more strict memory check.

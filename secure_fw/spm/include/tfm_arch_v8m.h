@@ -47,6 +47,10 @@
 /* Enable NS exceptions by setting NS PRIMASK to 0 */
 #define TFM_NS_EXC_ENABLE()     __TZ_set_PRIMASK_NS(0)
 
+#if CONFIG_TFM_CONNECTION_POOL_ENABLE == 0
+#define PSP_LIMIT   __get_PSPLIM()
+#endif
+
 extern uint64_t __STACK_SEAL;
 
 /**
