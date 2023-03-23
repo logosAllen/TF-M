@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef487b65_f4ac76d4",
+        "filename": "bl2/ext/mcuboot/CMakeLists.txt",
+        "patchSetId": 37
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2023-03-23T09:58:50Z",
+      "side": 1,
+      "message": "typo: SPE",
+      "range": {
+        "startLine": 140,
+        "startChar": 43,
+        "endLine": 140,
+        "endChar": 47
+      },
+      "revId": "cbe3af62f5ba48f974f78d7b4964bf853a0afe0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04069d7c_ca6fb016",
+        "filename": "bl2/ext/mcuboot/config/mcuboot_ns_config.cmake.in",
+        "patchSetId": 37
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2023-03-23T09:58:50Z",
+      "side": 1,
+      "message": "MCUboot",
+      "range": {
+        "startLine": 12,
+        "startChar": 7,
+        "endLine": 12,
+        "endChar": 15
+      },
+      "revId": "cbe3af62f5ba48f974f78d7b4964bf853a0afe0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ad5e133_de769ef9",
+        "filename": "bl2/ext/mcuboot/config/mcuboot_secure_config.cmake.in",
+        "patchSetId": 37
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2023-03-23T09:58:50Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 13,
+        "startChar": 7,
+        "endLine": 13,
+        "endChar": 15
+      },
+      "revId": "cbe3af62f5ba48f974f78d7b4964bf853a0afe0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd3389f4_c957e854",
+        "filename": "platform/ext/target/arm/rss/common/CMakeLists.txt",
+        "patchSetId": 37
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2023-03-23T09:58:50Z",
+      "side": 1,
+      "message": "What does SIC stands for?",
+      "range": {
+        "startLine": 532,
+        "startChar": 18,
+        "endLine": 532,
+        "endChar": 21
+      },
+      "revId": "cbe3af62f5ba48f974f78d7b4964bf853a0afe0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
