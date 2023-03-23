@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6efd557b_2ff1b8cd",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-03-23T16:12:37Z",
+      "side": 1,
+      "message": "This case makes me wonder if it would make sense to support passing NULL as the final parameter if the actual metadata is not needed",
+      "revId": "acf11f7a79d784ab0bbbfb1679f0149ba1f02c1d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
