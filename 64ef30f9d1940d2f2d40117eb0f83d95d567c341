@@ -46,6 +46,30 @@
       },
       "revId": "64ef30f9d1940d2f2d40117eb0f83d95d567c341",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22e480d5_f34add55",
+        "filename": "cmake/utils.cmake",
+        "patchSetId": 32
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-24T05:46:38Z",
+      "side": 1,
+      "message": "OK, even so.\nIs the first condition still needed?\nWould there be any cases where help string of command line is empty?\nI thought the help string would be \"variable specified on the command line\" always.\nBut I couldn\u0027t find any documents. Do you have any?",
+      "parentUuid": "525a9ed2_0e34cbf3",
+      "range": {
+        "startLine": 67,
+        "startChar": 11,
+        "endLine": 67,
+        "endChar": 42
+      },
+      "revId": "64ef30f9d1940d2f2d40117eb0f83d95d567c341",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
