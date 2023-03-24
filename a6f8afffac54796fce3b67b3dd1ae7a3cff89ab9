@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36bbcfde_fd93c5a7",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-24T08:21:44Z",
+      "side": 1,
+      "message": "Why does it require \"extern\" attribute for funtions?",
+      "range": {
+        "startLine": 249,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 7
+      },
+      "revId": "a6f8afffac54796fce3b67b3dd1ae7a3cff89ab9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "512f1eda_2c6014c7",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_its_req_mngr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-24T08:21:44Z",
+      "side": 1,
+      "message": "Please move it to line 97",
+      "range": {
+        "startLine": 98,
+        "startChar": 25,
+        "endLine": 98,
+        "endChar": 33
+      },
+      "revId": "a6f8afffac54796fce3b67b3dd1ae7a3cff89ab9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
