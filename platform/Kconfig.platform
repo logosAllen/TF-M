@@ -136,9 +136,8 @@ config PLATFORM_DEFAULT_PROVISIONING
       Use default provisioning implementation
 
 config PLATFORM_DEFAULT_SYSTEM_RESET_HALT
-    def_bool y
-    help
-      Use default system reset/halt implementation
+    bool "Use default system reset/halt implementation"
+    default y
 
 config PLATFORM_DEFAULT_IMAGE_SIGNING
     def_bool y

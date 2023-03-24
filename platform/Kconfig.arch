@@ -75,6 +75,12 @@ config TFM_SYSTEM_PROCESSOR
     default "cortex-m85" if PROCESSOR_CM85
     default ""
 
+######################### TFM psa api test target ##############################
+
+config PSA_API_TEST_TARGET
+    string
+    default ""
+
 ######################### TFM system DSP #######################################
 
 config TFM_SYSTEM_DSP
