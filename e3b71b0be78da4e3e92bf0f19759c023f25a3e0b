@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d42e32bf_5df45170",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-24T06:45:08Z",
+      "side": 1,
+      "message": "A minor question: is it essential to split the conversion of command line arguments and normal cache variables?\nIIUC, you require a list of cache variables to override Kconfig default value. Command line arguments will automatically override cmake cache variables. If you convert cache variables after including a cmake file, you can get the final results and don\u0027t have to care about whether it is set via command line or default cmake file.",
+      "revId": "e3b71b0be78da4e3e92bf0f19759c023f25a3e0b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bdb741a_a6ca8d3f",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 19
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-24T06:45:08Z",
+      "side": 1,
+      "message": "\"the help string above by default\"",
+      "range": {
+        "startLine": 106,
+        "startChar": 42,
+        "endLine": 106,
+        "endChar": 78
+      },
+      "revId": "e3b71b0be78da4e3e92bf0f19759c023f25a3e0b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9df5d96_a5ed6ad9",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 19
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-24T06:45:08Z",
+      "side": 1,
+      "message": "Have your tried cache variable with empty string \"\" value?",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 42
+      },
+      "revId": "e3b71b0be78da4e3e92bf0f19759c023f25a3e0b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
