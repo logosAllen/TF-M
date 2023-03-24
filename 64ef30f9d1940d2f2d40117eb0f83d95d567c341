@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4e2b782_c204acce",
+        "filename": "cmake/utils.cmake",
+        "patchSetId": 32
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-24T02:48:50Z",
+      "side": 1,
+      "message": "I think this first condition could also match those non-command-line-variables that are set without help string intentionally, e.g. the variables in generated CMake config file by Kconfig tool do not help string.\n\nI couldn\u0027t find any documentations on the second condition, but it alone looks like reliable.",
+      "range": {
+        "startLine": 67,
+        "startChar": 11,
+        "endLine": 67,
+        "endChar": 42
+      },
+      "revId": "64ef30f9d1940d2f2d40117eb0f83d95d567c341",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
