@@ -16,6 +16,47 @@
       "message": "This patch addresses the issue described in https://lists.trustedfirmware.org/archives/list/tf-m@lists.trustedfirmware.org/thread/CEHFBMY6AG67GAVZJ2LY4OUHNBEDAMII/#CEHFBMY6AG67GAVZJ2LY4OUHNBEDAMII and https://lists.trustedfirmware.org/archives/list/tf-m@lists.trustedfirmware.org/thread/ZR3YLCXXOAE3IQSMZJIXHFWDNRDPL7I5/\n\nNote that the new option should not be enabled in the general case, but may be appropriate for certain NS codebases (for example, an NSPE that runs a single thread).\n\nI wanted to add suitable documentation for this new option, but I didn\u0027t find anywhere where it would fit well. Very open to suggestions.",
       "revId": "26dc70adb5210e116806cfc39bf0143cc007d447",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a09be973_23acd599",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-24T07:51:12Z",
+      "side": 1,
+      "message": "If it is fully configured according to NS scenarios, perhaps it can be specified in https://tf-m-user-guide.trustedfirmware.org/integration_guide/index.html.\nProbably it requires a section dedicated for SPM configuration.",
+      "parentUuid": "cd5965f9_6f92a554",
+      "revId": "26dc70adb5210e116806cfc39bf0143cc007d447",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8955094a_34bb104a",
+        "filename": "config/config_base.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-24T07:51:12Z",
+      "side": 1,
+      "message": "According to https://tf-m-user-guide.trustedfirmware.org/configuration/index.html, it looks like a \"Component configuration\". In theory, it should be placed in config_base.h as a macro.",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 45
+      },
+      "revId": "26dc70adb5210e116806cfc39bf0143cc007d447",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
