@@ -115,15 +115,17 @@ function(convert_cache_config_to_dotconfig convert_cl_var out_var)
         set(CACHE_VAR_VAL ${${CACHE_VAR}})
         STRING(TOUPPER "${CACHE_VAR_VAL}" CACHE_VAR_VAL_UPPER)
 
-        if(NOT CACHE_VAR MATCHES "^CONFIG_.+")
-            set(CACHE_VAR "CONFIG_${CACHE_VAR}")
-        endif()
+        set(CACHE_VAR "CONFIG_${CACHE_VAR}")
 
         set(KCONFIG_OPTION_ITEM "")
 
         # False CMAKE values
         if(CACHE_VAR_VAL_UPPER STREQUAL "OFF" OR CACHE_VAR_VAL_UPPER STREQUAL "FALSE")
-            set(KCONFIG_OPTION_ITEM "${CACHE_VAR}=n\r\n")
+            if(${CACHE_VAR} STREQUAL "CONFIG_TEST_PSA_API")
+                set(KCONFIG_OPTION_ITEM "${CACHE_VAR}=\"\"\r\n")
+            else()
+                set(KCONFIG_OPTION_ITEM "${CACHE_VAR}=n\r\n")
+            endif()
         # True CMAKE Values
         elseif(CACHE_VAR_VAL_UPPER STREQUAL "ON" OR CACHE_VAR_VAL_UPPER STREQUAL "TRUE")
             set(KCONFIG_OPTION_ITEM "${CACHE_VAR}=y\r\n")
@@ -132,7 +134,15 @@ function(convert_cache_config_to_dotconfig convert_cl_var out_var)
             set(KCONFIG_OPTION_ITEM "${CACHE_VAR}=${CACHE_VAR_VAL}\r\n")
         # Everything else is a quoted string
         else()
-            set(KCONFIG_OPTION_ITEM "${CACHE_VAR}=\"${CACHE_VAR_VAL}\"\r\n")
+            if(${CACHE_VAR} STREQUAL "CONFIG_TEST_PSA_API")
+                list(APPEND _LEGAL_PSA_API_TEST_LIST "IPC" "CRYPTO" "INITIAL_ATTESTATION" "INTERNAL_TRUSTED_STORAGE" "PROTECTED_STORAGE")
+                list(FIND _LEGAL_PSA_API_TEST_LIST ${CACHE_VAR_VAL_UPPER} _RET_VAL)
+                if(NOT ${_RET_VAL} EQUAL -1)
+                    set(KCONFIG_OPTION_ITEM "CONFIG_PSA_API_TEST_${CACHE_VAR_VAL_UPPER}=y\r\n")
+                endif()
+            else()
+                set(KCONFIG_OPTION_ITEM "${CACHE_VAR}=\"${CACHE_VAR_VAL}\"\r\n")
+            endif()
         endif()
 
         string(APPEND local_var ${KCONFIG_OPTION_ITEM})
