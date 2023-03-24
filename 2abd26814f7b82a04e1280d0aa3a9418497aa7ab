@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0acd01c3_e669857d",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 21
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-24T10:37:45Z",
+      "side": 1,
+      "message": "COMMAND_LINE_CONFIG_TO_FILE should always exists as line 177 always generate one.",
+      "range": {
+        "startLine": 180,
+        "startChar": 8,
+        "endLine": 180,
+        "endChar": 36
+      },
+      "revId": "2abd26814f7b82a04e1280d0aa3a9418497aa7ab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
