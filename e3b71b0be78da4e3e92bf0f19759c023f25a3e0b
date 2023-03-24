@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f47403c2_bb57c81f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-24T08:06:07Z",
+      "side": 1,
+      "message": "Aha, true. I can get the final result.\nBut the results consist of two parts: platform settings and user input from the command line.\nAnd they have different \"priorities\" - command line options override platforms.\nBut as you mentioned, this can be taken care of by the CACHE mechanism.\nHowever, there is a KCONFIG_CONFIG_FILE (which is a file collect config options) in the middle of them.\nSo I\u0027d keep this distinguishment for the time being.",
+      "parentUuid": "d42e32bf_5df45170",
+      "revId": "e3b71b0be78da4e3e92bf0f19759c023f25a3e0b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bdb741a_a6ca8d3f",
@@ -41,6 +59,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d01c0f2_57d65f00",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 19
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-24T08:06:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bdb741a_a6ca8d3f",
+      "range": {
+        "startLine": 106,
+        "startChar": 42,
+        "endLine": 106,
+        "endChar": 78
+      },
+      "revId": "e3b71b0be78da4e3e92bf0f19759c023f25a3e0b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9df5d96_a5ed6ad9",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-03-24T06:45:08Z",
       "side": 1,
       "message": "Have your tried cache variable with empty string \"\" value?",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 42
+      },
+      "revId": "e3b71b0be78da4e3e92bf0f19759c023f25a3e0b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a455e93_3908c90e",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 19
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-24T08:06:07Z",
+      "side": 1,
+      "message": "Well, it\u0027s treated as \"FALSE\".\nI think empty strings should be kept as is.\nChanged.",
+      "parentUuid": "b9df5d96_a5ed6ad9",
       "range": {
         "startLine": 116,
         "startChar": 0,
