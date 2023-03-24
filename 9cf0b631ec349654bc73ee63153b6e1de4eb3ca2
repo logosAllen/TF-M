@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "17d310b0_0065d5ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-24T10:08:19Z",
+      "side": 1,
+      "message": "Then perhaps it might cause less argue to just put common files under spm/ and move mailbox API into mailbox folder",
+      "parentUuid": "2ee5f809_932e3824",
+      "range": {
+        "startLine": 20,
+        "startChar": 15,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "9cf0b631ec349654bc73ee63153b6e1de4eb3ca2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "72a08a67_11fb1144",
@@ -120,6 +144,30 @@
       "side": 1,
       "message": "There is no ffm/main.c -- entry point is implementation-specific so did not being put in an abstracted logic (ffm).",
       "parentUuid": "28e1b4b4_3ba2fbe4",
+      "range": {
+        "startLine": 85,
+        "startChar": 27,
+        "endLine": 85,
+        "endChar": 31
+      },
+      "revId": "9cf0b631ec349654bc73ee63153b6e1de4eb3ca2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4489b0fc_fc26bb42",
+        "filename": "docs/contributing/code_review_guide.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-24T10:08:19Z",
+      "side": 1,
+      "message": "So is it still necessary to mention main.c in both line 85 and line 90?",
+      "parentUuid": "a13af51e_aed6181b",
       "range": {
         "startLine": 85,
         "startChar": 27,
