@@ -6,7 +6,9 @@
 #-------------------------------------------------------------------------------
 
 menu "PS component options"
-  depends on TFM_PARTITION_PROTECTED_STORAGE
+  # FIXME: When use profile medium and disable PS, set component options in
+  # profile will make an issue.
+  # depends on TFM_PARTITION_PROTECTED_STORAGE
 
 config PS_CREATE_FLASH_LAYOUT
     bool "Create flash FS"
