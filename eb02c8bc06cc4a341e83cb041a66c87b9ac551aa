@@ -81,6 +81,24 @@
       "parentUuid": "7d511bf4_ed288cd4",
       "revId": "eb02c8bc06cc4a341e83cb041a66c87b9ac551aa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3e25e5a_fcfcb82b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-27T08:22:02Z",
+      "side": 1,
+      "message": "Imo, it is better to focus on TF-M native features and configs.\nMeasurement boot partition is only used by few platforms and its dependencies are not clear according to cmake implementation. IIUC, it is not precise to enable this partition by default just because BL1 is enabled (See the discussion https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/15637/comment/123be746_1eafd831/)\n\nEither you can discuss with stakeholders to clarify the logic of measurement boot partition dependencies, or leave it to platform specific config.\nEven if you decide to implement them in Kconfig, it is better to maintain extra configs in another set of files.\n\n\u003e Does it make sense to put config options for extra repo to lib/ext/extra?\nIn theory, all the extra configs shall be put under lib/ext/extra. However, those configs belong to diverse extra modules/components and they can be totally independent from each other. So they shall be kept in different Kconfig files. But  it brings up another question: how to decide which extra kconfig file shall be included? It is very complex to implement, maintain and use those extra config in Kconfig.\nIt is another reason that I suggested to not touch those configs so far.",
+      "parentUuid": "44805150_e2564021",
+      "revId": "eb02c8bc06cc4a341e83cb041a66c87b9ac551aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
