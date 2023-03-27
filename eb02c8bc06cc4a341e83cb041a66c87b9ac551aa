@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "713ad7df_20274e99",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-27T05:53:37Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 7,
+        "startChar": 43,
+        "endLine": 7,
+        "endChar": 54
+      },
+      "revId": "eb02c8bc06cc4a341e83cb041a66c87b9ac551aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d511bf4_ed288cd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-27T05:53:37Z",
+      "side": 1,
+      "message": "Although it looks like measurement boot partition is tightly coupled with bootloader, it is confusing to really configure it under bootloader configuration.\nFurthermore, since it is not defined by PSA API and maintained in tf-m-extras, it is more reasonable to put it into platform specific config, rather than in TF-M common files.\n\nCan we just ignore it in Kconfig system? It is not a TF-M native partition.",
+      "revId": "eb02c8bc06cc4a341e83cb041a66c87b9ac551aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
