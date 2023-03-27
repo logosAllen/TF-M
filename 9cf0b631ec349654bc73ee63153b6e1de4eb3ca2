@@ -72,6 +72,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7552221_0df43d61",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-03-27T09:15:13Z",
+      "side": 1,
+      "message": "Yeah, but creating another dedicated folder would be in a following patch, this one just covers files moving.",
+      "parentUuid": "17d310b0_0065d5ad",
+      "range": {
+        "startLine": 20,
+        "startChar": 15,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "9cf0b631ec349654bc73ee63153b6e1de4eb3ca2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "72a08a67_11fb1144",
@@ -103,6 +127,23 @@
       "side": 1,
       "message": "\u003e sfds\n\nWell, keyboard stuck caused delay input.",
       "parentUuid": "72a08a67_11fb1144",
+      "revId": "9cf0b631ec349654bc73ee63153b6e1de4eb3ca2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f44fe5e_b8701a00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-03-27T09:15:13Z",
+      "side": 1,
+      "message": "Will update the commit message as well.",
       "revId": "9cf0b631ec349654bc73ee63153b6e1de4eb3ca2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -168,6 +209,30 @@
       "side": 1,
       "message": "So is it still necessary to mention main.c in both line 85 and line 90?",
       "parentUuid": "a13af51e_aed6181b",
+      "range": {
+        "startLine": 85,
+        "startChar": 27,
+        "endLine": 85,
+        "endChar": 31
+      },
+      "revId": "9cf0b631ec349654bc73ee63153b6e1de4eb3ca2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d4a2411_eaa7a23f",
+        "filename": "docs/contributing/code_review_guide.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-03-27T09:15:13Z",
+      "side": 1,
+      "message": "No, they are duplicated -- thanks.",
+      "parentUuid": "4489b0fc_fc26bb42",
       "range": {
         "startLine": 85,
         "startChar": 27,
