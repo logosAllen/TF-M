@@ -70,6 +70,30 @@
       },
       "revId": "2a03d92614c77601ae878f2643e5153f10d63879",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26dd79a3_5eccfa5d",
+        "filename": "platform/ext/common/template/otp_flash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-03-27T08:20:46Z",
+      "side": 1,
+      "message": "Yeah it\u0027s not ideal but it\u0027s okay. There\u0027s a check at least, so we\u0027ll catch any mismatch errors in CI.",
+      "parentUuid": "adbe823d_5645aa68",
+      "range": {
+        "startLine": 137,
+        "startChar": 19,
+        "endLine": 137,
+        "endChar": 21
+      },
+      "revId": "2a03d92614c77601ae878f2643e5153f10d63879",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
