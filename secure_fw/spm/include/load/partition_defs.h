@@ -26,10 +26,10 @@
 /*
  * Partition flag start
  *
- * 31       10  9   8   7          0
- * +---------+--+---+---+----------+
- * | RES[21] |NS|I/S|A/P| Priority |
- * +---------+--+---+---+----------+
+ * 31       11 10  9   8   7          0
+ * +---------+--+--+---+---+----------+
+ * | RES[20] |NS|NS|I/S|A/P| Priority |
+ * +---------+--+--+---+---+----------+
  *
  * Field      Desc                        Value
  * Priority:  Partition Priority          Lowest, low, normal, high, hightest
