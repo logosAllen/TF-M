@@ -117,6 +117,24 @@
       "parentUuid": "a3e25e5a_fcfcb82b",
       "revId": "eb02c8bc06cc4a341e83cb041a66c87b9ac551aa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29224868_b9502fa9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-27T09:34:15Z",
+      "side": 1,
+      "message": "I\u0027m discussing about `TFM_PARTITION_MEASURED_BOOT`. It looks good to me to involve more bootloader configs in Kconfig. But my point is that it is better to put extra configs at the end of patch list.\nI\u0027d suggest to split the setting of TFM_PARTITION_MEASURED_BOOT from this patch and leave it as it is so far. It is not a good example to put an extra config under TF-M common kconfig file. However, as I mentioned, it is also difficult to find another kconfig file for it.",
+      "parentUuid": "2ea62a2c_d3da8b9a",
+      "revId": "eb02c8bc06cc4a341e83cb041a66c87b9ac551aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
