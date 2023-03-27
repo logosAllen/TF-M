@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38bd8daa_0137a4a8",
+        "filename": "secure_fw/spm/include/load/partition_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-27T09:51:10Z",
+      "side": 1,
+      "message": "TZ",
+      "range": {
+        "startLine": 31,
+        "startChar": 17,
+        "endLine": 31,
+        "endChar": 19
+      },
+      "revId": "4bc0a44908a44c9efa337fdca1256538460f4a5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "717306bd_35664098",
+        "filename": "secure_fw/spm/include/load/partition_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-27T09:51:10Z",
+      "side": 1,
+      "message": "The index shall be adjusted as well.\n\nThe index number is put over `+`. It is confusing.\nFor example, flag NS looks between bit 10 and bit 11. What does it mean? How can I tell whether it is bit 10 or bit 11?\n\nThis table shall be refined as \n\n    31     12 11 10  9   8  7        0\n   +---------+--+--+---+---+----------+\n   | RES[20] |NS|TZ|I/S|A/P| Priority |\n   +---------+--+--+---+---+----------+",
+      "range": {
+        "startLine": 29,
+        "startChar": 3,
+        "endLine": 31,
+        "endChar": 39
+      },
+      "revId": "4bc0a44908a44c9efa337fdca1256538460f4a5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89c0c89c_f31d8a32",
+        "filename": "secure_fw/spm/include/load/partition_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-27T09:51:10Z",
+      "side": 1,
+      "message": "Better to use \"TZ\" to distinguish from NS",
+      "range": {
+        "startLine": 39,
+        "startChar": 3,
+        "endLine": 39,
+        "endChar": 5
+      },
+      "revId": "4bc0a44908a44c9efa337fdca1256538460f4a5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
