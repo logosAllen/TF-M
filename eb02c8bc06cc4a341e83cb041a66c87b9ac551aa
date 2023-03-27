@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6c7dc02b_4602701a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-27T07:39:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "713ad7df_20274e99",
+      "range": {
+        "startLine": 7,
+        "startChar": 43,
+        "endLine": 7,
+        "endChar": 54
+      },
+      "revId": "eb02c8bc06cc4a341e83cb041a66c87b9ac551aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7d511bf4_ed288cd4",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -37,6 +61,24 @@
       "writtenOn": "2023-03-27T05:53:37Z",
       "side": 1,
       "message": "Although it looks like measurement boot partition is tightly coupled with bootloader, it is confusing to really configure it under bootloader configuration.\nFurthermore, since it is not defined by PSA API and maintained in tf-m-extras, it is more reasonable to put it into platform specific config, rather than in TF-M common files.\n\nCan we just ignore it in Kconfig system? It is not a TF-M native partition.",
+      "revId": "eb02c8bc06cc4a341e83cb041a66c87b9ac551aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44805150_e2564021",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-27T07:39:54Z",
+      "side": 1,
+      "message": "I\u0027d suggest keeping it and finding a better place for it because it has clear dependencies with other config options.\nIf it is removed, then the whole dependency chain would be incomplete and it would rely on CMake to check the validness of dependencies.\nIt is OK currently as we mixed using CMake and Kconfig.\nWhen later we decided to use only the Kconfig, the dependency could be easily missed.\n\nDoes it make sense to put config options for extra repo to lib/ext/extra?",
+      "parentUuid": "7d511bf4_ed288cd4",
       "revId": "eb02c8bc06cc4a341e83cb041a66c87b9ac551aa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
