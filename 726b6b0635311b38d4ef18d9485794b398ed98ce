@@ -142,6 +142,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02256687_c4d23a28",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-28T03:11:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7100fff4_f974c77c",
+      "range": {
+        "startLine": 203,
+        "startChar": 4,
+        "endLine": 203,
+        "endChar": 39
+      },
+      "revId": "726b6b0635311b38d4ef18d9485794b398ed98ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31f15327_938fbe27",
@@ -226,6 +250,30 @@
       "side": 1,
       "message": "If the target file meta is found, then if file_meta is not NULL, this function returns. So the check would be checked multiple times. If file_meta is NULL, the file metadata is not filled while the function returns PSA_SUCCESS.",
       "parentUuid": "28bfc682_be8aaff2",
+      "range": {
+        "startLine": 1016,
+        "startChar": 12,
+        "endLine": 1016,
+        "endChar": 34
+      },
+      "revId": "726b6b0635311b38d4ef18d9485794b398ed98ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dd80d37_491f74c5",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-28T03:11:02Z",
+      "side": 1,
+      "message": "Sorry I don\u0027t get the point.\nMay I know if the following implementation has different behavior from the original one?\n\n   if (!file_meta) {\n        return PSA_ERROR_INVALID_ARGUMENT;\n   }\n\n   for (i \u003d 0; i \u003c fs_ctx-\u003ecfg-\u003emax_num_files; i++) {\n        err \u003d its_flash_fs_mblock_read_file_meta(fs_ctx, i, \u0026tmp_metadata);\n        if (err !\u003d PSA_SUCCESS) {\n            return PSA_ERROR_GENERIC_ERROR;\n        }\n\n        /* ID with value 0x00 means end of file meta section */\n        if (!memcmp(tmp_metadata.id, fid, ITS_FILE_ID_SIZE)) {\n            /* Found */\n            *idx \u003d i;\n            *file_meta \u003d tmp_metadata;\n            return PSA_SUCCESS;\n        }\n    }\n\n    return PSA_ERROR_DOES_NOT_EXIST;",
+      "parentUuid": "079ef2e5_791b9ec3",
       "range": {
         "startLine": 1016,
         "startChar": 12,
