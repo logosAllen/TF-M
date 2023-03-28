@@ -22,6 +22,30 @@
       },
       "revId": "d95b695290fcf41c926d37fda3c7f5474f11cc13",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4455572c_01404eb6",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 12
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-28T08:46:59Z",
+      "side": 1,
+      "message": "Oops, this check should be put above the execution of Kconfig tool.\nThis check is just check if the CMake config command is running for the second time because the first successful run will generate the DOTCONFIG_FILE always.",
+      "parentUuid": "1d008084_dac3f2f3",
+      "range": {
+        "startLine": 77,
+        "startChar": 16,
+        "endLine": 77,
+        "endChar": 30
+      },
+      "revId": "d95b695290fcf41c926d37fda3c7f5474f11cc13",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
