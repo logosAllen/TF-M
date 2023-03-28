@@ -286,6 +286,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d945d881_a2fa8ccb",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-03-28T09:24:42Z",
+      "side": 1,
+      "message": "file_meta NULL is a valid input. In this case, the file_meta is not filled. But idx is still filled. In some cases, file meta is not needed. But idx is always needed. See https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/20152/4/secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.h#227.",
+      "parentUuid": "2dd80d37_491f74c5",
+      "range": {
+        "startLine": 1016,
+        "startChar": 12,
+        "endLine": 1016,
+        "endChar": 34
+      },
+      "revId": "726b6b0635311b38d4ef18d9485794b398ed98ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c9ab275a_79ed632f",
         "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.h",
         "patchSetId": 3
