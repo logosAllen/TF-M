@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d008084_dac3f2f3",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 12
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-28T08:05:19Z",
+      "side": 1,
+      "message": "Why choose DOTCONFIG_FILE as the condition?\nIf I rebuild without cleaning up output folder, will the behavior work as it is expected?",
+      "range": {
+        "startLine": 77,
+        "startChar": 16,
+        "endLine": 77,
+        "endChar": 30
+      },
+      "revId": "d95b695290fcf41c926d37fda3c7f5474f11cc13",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
