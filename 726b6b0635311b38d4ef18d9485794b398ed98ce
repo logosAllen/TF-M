@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d2a4487_1f06438e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-03-28T02:42:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9006333a_953a3617",
+      "range": {
+        "startLine": 11,
+        "startChar": 41,
+        "endLine": 11,
+        "endChar": 56
+      },
+      "revId": "726b6b0635311b38d4ef18d9485794b398ed98ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4a4e449_80a64f7e",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73f5734d_7567babe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-03-28T02:42:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4a4e449_80a64f7e",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 10
+      },
+      "revId": "726b6b0635311b38d4ef18d9485794b398ed98ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc9c8b1b_e598a4c9",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-03-24T07:26:09Z",
       "side": 1,
       "message": "An off-topic question: can it be implemented as a pointer instead?",
+      "range": {
+        "startLine": 203,
+        "startChar": 4,
+        "endLine": 203,
+        "endChar": 39
+      },
+      "revId": "726b6b0635311b38d4ef18d9485794b398ed98ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7100fff4_f974c77c",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-03-28T02:42:38Z",
+      "side": 1,
+      "message": "The metadata is read from flash and needs a memory to hold the data.",
+      "parentUuid": "fc9c8b1b_e598a4c9",
       "range": {
         "startLine": 203,
         "startChar": 4,
@@ -116,6 +188,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efd71153_cc32b4a1",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-03-28T02:42:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31f15327_938fbe27",
+      "range": {
+        "startLine": 1016,
+        "startChar": 0,
+        "endLine": 1016,
+        "endChar": 61
+      },
+      "revId": "726b6b0635311b38d4ef18d9485794b398ed98ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "079ef2e5_791b9ec3",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-03-28T02:42:38Z",
+      "side": 1,
+      "message": "If the target file meta is found, then if file_meta is not NULL, this function returns. So the check would be checked multiple times. If file_meta is NULL, the file metadata is not filled while the function returns PSA_SUCCESS.",
+      "parentUuid": "28bfc682_be8aaff2",
+      "range": {
+        "startLine": 1016,
+        "startChar": 12,
+        "endLine": 1016,
+        "endChar": 34
+      },
+      "revId": "726b6b0635311b38d4ef18d9485794b398ed98ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9ab275a_79ed632f",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-03-24T07:26:09Z",
       "side": 1,
       "message": "doxygen only support in, out, in,out",
+      "range": {
+        "startLine": 232,
+        "startChar": 10,
+        "endLine": 232,
+        "endChar": 19
+      },
+      "revId": "726b6b0635311b38d4ef18d9485794b398ed98ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01cfc087_ae01dca5",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-03-28T02:42:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c9ab275a_79ed632f",
       "range": {
         "startLine": 232,
         "startChar": 10,
