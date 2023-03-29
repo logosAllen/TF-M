@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e053085_20c348d9",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 24
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-29T07:30:14Z",
+      "side": 1,
+      "message": "# PSA API IPC test requires IPC model to be enabled\n# while the CONFIG_TFM_SPM_BACKEND_IPC cannot be selected because it is a choice.\n# It can be only enabled in a Kconfig config file.\n# So append it here.",
+      "range": {
+        "startLine": 141,
+        "startChar": 24,
+        "endLine": 143,
+        "endChar": 60
+      },
+      "revId": "448264d67c861c6ce666b9645dacf375c5245c8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
