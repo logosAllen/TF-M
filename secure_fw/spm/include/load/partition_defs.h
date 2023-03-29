@@ -75,6 +75,10 @@
 #define IS_NS_AGENT_TZ(pldi)                    false
 #endif
 
+#define PARTITION_NS_AGENT_TZ_OFFSET            (11U)
+#define PARTITION_TYPE_TO_INDEX(type)           (((type) & PARTITION_NS_AGENT_TZ) \
+                                                     >> PARTITION_NS_AGENT_TZ_OFFSET)
+
 /* Partition flag end */
 
 /*
