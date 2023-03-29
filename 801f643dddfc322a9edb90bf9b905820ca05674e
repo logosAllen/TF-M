@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4869e8b_9028fde5",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 14
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-29T07:14:08Z",
+      "side": 1,
+      "message": "Can it be simplified as \n\n    if(DEFINED PROJECT_CONFIG_HEADER_FILE)\n        get_property(HELP_STRING CACHE PROJECT_CONFIG_HEADER_FILE PROPERTY HELPSTRING)\n        if((\"${HELP_STRING}\" MATCHES \"variable specified on the command line\")\n            message(FATAL_ERROR \"It is NOT supported to manually set PROJECT_CONFIG_HEADER_FILE while using Kconfig.\")\n        endif()\nendif()\n\nIs it still necessary to check dotconfig_file if you are able to check command line?",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 77
+      },
+      "revId": "801f643dddfc322a9edb90bf9b905820ca05674e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
