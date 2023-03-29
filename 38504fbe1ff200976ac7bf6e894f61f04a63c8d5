@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f86071d_b49fc1c3",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-03-29T13:23:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99bf2a9c_72b4d2d1",
+      "revId": "38504fbe1ff200976ac7bf6e894f61f04a63c8d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "290a1157_819edb1a",
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "it was complaining about the syntax not being the right one for a function call, i.e.\n\nret_type MACRO(func_name)(parameter_list ...) \n\nI think it get confused by the MACRO() being there. I can\u0027t remember the exact message now as the CI run has been removed!",
       "parentUuid": "290a1157_819edb1a",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 31
+      },
+      "revId": "38504fbe1ff200976ac7bf6e894f61f04a63c8d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03221015_94ca064c",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-03-29T13:23:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0dbd77d_dac6e08d",
       "range": {
         "startLine": 45,
         "startChar": 8,
@@ -132,6 +174,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2b024cf_61b07007",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-03-29T13:23:38Z",
+      "side": 1,
+      "message": "I tried to find a way to do this but my preprocessor skills are not reaching that high... if you have any suggestion though please do let me know!",
+      "parentUuid": "501d6858_8675c42e",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 54
+      },
+      "revId": "38504fbe1ff200976ac7bf6e894f61f04a63c8d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5256c687_d1ec001b",
         "filename": "interface/src/tfm_crypto_api.c",
         "patchSetId": 2
@@ -167,6 +233,30 @@
       "side": 1,
       "message": "will align all parameter list that now have shifted.",
       "parentUuid": "5256c687_d1ec001b",
+      "range": {
+        "startLine": 59,
+        "startChar": 26,
+        "endLine": 59,
+        "endChar": 44
+      },
+      "revId": "38504fbe1ff200976ac7bf6e894f61f04a63c8d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "140b7690_5e52a854",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-03-29T13:23:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "454764b5_5dd589ae",
       "range": {
         "startLine": 59,
         "startChar": 26,
