@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44d25964_7dfa0e88",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-29T05:42:21Z",
+      "side": 1,
+      "message": "Only .c implements the converted API while no those function definitions in .h. Is it expected that integrator shall implement the declaration by themselves in NS side?",
+      "revId": "38504fbe1ff200976ac7bf6e894f61f04a63c8d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "290a1157_819edb1a",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-29T05:42:21Z",
+      "side": 1,
+      "message": "May I know if CI static check enforce to wrap the return code into the macro?\nWhat was the exact error message please?",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 31
+      },
+      "revId": "38504fbe1ff200976ac7bf6e894f61f04a63c8d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7496e18f_f9e0894f",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-29T05:42:21Z",
+      "side": 1,
+      "message": "Please ignore me if this sounds nonsense.\nCan the specific definition be left to NS integration to decide?",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 54
+      },
+      "revId": "38504fbe1ff200976ac7bf6e894f61f04a63c8d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}

@@ -50,6 +50,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dfc53fae_2bcb699f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-29T05:42:21Z",
+      "side": 1,
+      "message": "Thanks for the explanation.\n\nMay I suggest to use \"PSA Crypto API functions/implementations\" instead? \"PSA Crypto APIs providers\" sound like this set of APIs has different definitions. IIUC, different functions/implementation can be the root cause of this issue.",
+      "parentUuid": "5b6750a2_a6d0ac4b",
+      "range": {
+        "startLine": 11,
+        "startChar": 51,
+        "endLine": 12,
+        "endChar": 56
+      },
+      "revId": "52c02afb265fe8db086044fdf787c8e32693fbd7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1d13f13_1d73e80b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-29T05:42:21Z",
+      "side": 1,
+      "message": "Imho, PRIVATE is probably not precise. Private usually implies that those APIs are not public or internal reference only.\nApparently, those API functions are public and called by NS side (which is outside TF-M Crypto service).\n\nCONFIG_RENAME_TFM_CRYPTO_API might be more straightforward.",
+      "range": {
+        "startLine": 13,
+        "startChar": 11,
+        "endLine": 13,
+        "endChar": 18
+      },
+      "revId": "52c02afb265fe8db086044fdf787c8e32693fbd7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1b3b4ea_0754bd4f",
         "filename": "interface/src/tfm_crypto_api.c",
         "patchSetId": 1
