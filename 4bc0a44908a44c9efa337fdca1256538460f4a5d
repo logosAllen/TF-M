@@ -49,6 +49,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1bf84788_edb3537f",
+        "filename": "secure_fw/spm/include/load/partition_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-03-29T02:01:10Z",
+      "side": 1,
+      "message": "make sense",
+      "parentUuid": "717306bd_35664098",
+      "range": {
+        "startLine": 29,
+        "startChar": 3,
+        "endLine": 31,
+        "endChar": 39
+      },
+      "revId": "4bc0a44908a44c9efa337fdca1256538460f4a5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87630a8b_cf1ee1a5",
+        "filename": "secure_fw/spm/include/load/partition_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-03-29T02:01:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "38bd8daa_0137a4a8",
+      "range": {
+        "startLine": 31,
+        "startChar": 17,
+        "endLine": 31,
+        "endChar": 19
+      },
+      "revId": "4bc0a44908a44c9efa337fdca1256538460f4a5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "89c0c89c_f31d8a32",
         "filename": "secure_fw/spm/include/load/partition_defs.h",
         "patchSetId": 1
@@ -60,6 +108,30 @@
       "writtenOn": "2023-03-27T09:51:10Z",
       "side": 1,
       "message": "Better to use \"TZ\" to distinguish from NS",
+      "range": {
+        "startLine": 39,
+        "startChar": 3,
+        "endLine": 39,
+        "endChar": 5
+      },
+      "revId": "4bc0a44908a44c9efa337fdca1256538460f4a5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a03c93fe_0a03dc14",
+        "filename": "secure_fw/spm/include/load/partition_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-03-29T02:01:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "89c0c89c_f31d8a32",
       "range": {
         "startLine": 39,
         "startChar": 3,
