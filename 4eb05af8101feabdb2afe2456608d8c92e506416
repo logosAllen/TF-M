@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49e9b36f_76726f19",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-03-29T15:17:55Z",
+      "side": 1,
+      "message": "I think the code would be cleaner if this returned thrd_fn_t.\n\nCurrently, the actual implementations both typecast from thrd_fn_t to uintptr_t before returning, and the caller then typecasts back to thrd_fn_t.",
+      "range": {
+        "startLine": 253,
+        "startChar": 8,
+        "endLine": 253,
+        "endChar": 17
+      },
+      "revId": "4eb05af8101feabdb2afe2456608d8c92e506416",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
