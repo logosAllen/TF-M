@@ -22,6 +22,30 @@
       },
       "revId": "801f643dddfc322a9edb90bf9b905820ca05674e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9fe4aff_2847fd2e",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 14
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-29T07:21:40Z",
+      "side": 1,
+      "message": "I\u0027m also trying to cover the case where the PROJECT_CONFIG_HEADER_FILE is set by other CMake files (probably platform CMake files).\nPlatforms shouldn\u0027t mix use the Header file system and Kconfig system though.\nBut covering the case should be better.",
+      "parentUuid": "b4869e8b_9028fde5",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 77
+      },
+      "revId": "801f643dddfc322a9edb90bf9b905820ca05674e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
