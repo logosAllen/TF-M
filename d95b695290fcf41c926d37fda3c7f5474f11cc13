@@ -118,6 +118,30 @@
       },
       "revId": "d95b695290fcf41c926d37fda3c7f5474f11cc13",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b63d17e7_f25290ab",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 12
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-29T06:43:53Z",
+      "side": 1,
+      "message": "Yeah, that is my point. Probably it is more comprehensive to check whether it is passed via command line, although it will make implementation more complex.\nAlternatively, you can delete the generated intermediate files to make sure the next build has a clean build folder.",
+      "parentUuid": "f8a568ce_ce7689af",
+      "range": {
+        "startLine": 77,
+        "startChar": 16,
+        "endLine": 77,
+        "endChar": 30
+      },
+      "revId": "d95b695290fcf41c926d37fda3c7f5474f11cc13",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
