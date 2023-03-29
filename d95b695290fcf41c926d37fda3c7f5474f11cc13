@@ -70,6 +70,30 @@
       },
       "revId": "d95b695290fcf41c926d37fda3c7f5474f11cc13",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc93c194_2393b344",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 12
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-29T03:17:45Z",
+      "side": 1,
+      "message": "My point is, if I run the build twice, without cleaning up the build folder, but specifying the PROJECT_HEADER_FILE, this condition check will pass. Is it right?\n\nIIUC, this PROJECT_CONFIG_HEADER_FILE is set in 2nd build since you are building with the same build folder and using the cmake cache. Then the DOTCONFIG_FILE always exists as well unless you deleted it in the 1st build.",
+      "parentUuid": "a0754af4_03baadb0",
+      "range": {
+        "startLine": 77,
+        "startChar": 16,
+        "endLine": 77,
+        "endChar": 30
+      },
+      "revId": "d95b695290fcf41c926d37fda3c7f5474f11cc13",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
