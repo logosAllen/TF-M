@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "634ca041_2a4a59cb",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-03-30T14:26:14Z",
+      "side": 1,
+      "message": "Make sense. Thanks, David.",
+      "parentUuid": "51f68dff_e01bcf53",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 36
+      },
+      "revId": "50e8b4b25573297b62f073b970db6dcf76cc6ba9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "56fed496_b6cc9da8",
         "filename": "interface/src/tfm_crypto_api.c",
         "patchSetId": 4
