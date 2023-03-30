@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a45a6ea_e37aa3a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-03-30T02:35:15Z",
+      "side": 1,
+      "message": "https://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-build-and-test/1508/\n\nNightly test result is, most of these cases build successfully and passed the lava test. These failed cases can be classified as:\n\n - PSOFF with profile ON, as TEST_/NS are enabled in command line, TEST_S/NS_PS are enabled in Kconfig backend. While PS is disabled in command line and it cannot be enabled by TEST_S/NS_PS so CMAKE invalid check failed. This is a known issue for Kconfig build system and it is the difference between the mechanisms of Kconfig and CMAKE. In CMAKE it allows users to disable SP and the related tests will be disabled automatically in backend. However, Kconfig dependency check is a little bit strict and it doesn\u0027t permit opening test and disabling the dependent SP explicitly at the same time.\n - RSS and nordic platforms include their specific common config.cmake in relative path and kconfig.cmake cannot transform their config file to Kconfig file correctly.",
+      "revId": "f8f6e8d0b4bf69ba96957cabe66ced8fe32e13b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
