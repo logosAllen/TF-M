@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "702f87f6_18d13797",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 26
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-30T02:44:31Z",
+      "side": 1,
+      "message": "Configs are written into COMMAND_LINE_CONFIG_TO_FILE but line 196 below checks if whether COMMAND_LINE_CONFIG_TO_FILE exists.\nShould the sequence be switched?",
+      "range": {
+        "startLine": 194,
+        "startChar": 14,
+        "endLine": 194,
+        "endChar": 41
+      },
+      "revId": "73a7bebfa5e2bd2589c58805f48259658a780762",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
