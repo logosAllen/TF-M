@@ -22,6 +22,30 @@
       },
       "revId": "6a27021c7ba65e4aa59bc7c11968afb2c68e8fe7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12567cb3_dd249f20",
+        "filename": "platform/Kconfig.arch",
+        "patchSetId": 24
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-03-30T07:53:24Z",
+      "side": 1,
+      "message": "Thanks for suggestion. The HW accelerator plays the role of platform or system level integration, like a feature support. I have moved it into https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/19844/17..18/platform/Kconfig.platform",
+      "parentUuid": "f37229b6_fe65463a",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 14
+      },
+      "revId": "6a27021c7ba65e4aa59bc7c11968afb2c68e8fe7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
