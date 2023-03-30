@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2b31c73_b880a48b",
+        "filename": "lib/ext/psa_arch_tests/Kconfig",
+        "patchSetId": 18
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-30T09:08:40Z",
+      "side": 0,
+      "message": "Note that this part will be changed back by a following patch:\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/20214/9.\n\nJust a reminder, I\u0027m OK to leave it as is.",
+      "range": {
+        "startLine": 26,
+        "startChar": 14,
+        "endLine": 26,
+        "endChar": 52
+      },
+      "revId": "1c778f3e2b0a097282dd940ccdc6400164708d89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
