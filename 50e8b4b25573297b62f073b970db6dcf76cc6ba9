@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd698f88_1f634031",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-03-30T09:42:26Z",
+      "side": 1,
+      "message": "Renamed the option and mentioned it into the integration guide, left it out of the TF-M config files as this is not supposed to be controlled by the TF-M config.",
+      "parentUuid": "286f8466_646e2626",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 36
+      },
+      "revId": "50e8b4b25573297b62f073b970db6dcf76cc6ba9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "56fed496_b6cc9da8",
         "filename": "interface/src/tfm_crypto_api.c",
         "patchSetId": 4
@@ -109,6 +133,30 @@
       "side": 1,
       "message": "ops, will change.",
       "parentUuid": "56fed496_b6cc9da8",
+      "range": {
+        "startLine": 50,
+        "startChar": 10,
+        "endLine": 50,
+        "endChar": 32
+      },
+      "revId": "50e8b4b25573297b62f073b970db6dcf76cc6ba9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "407f52ee_9c844d96",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-03-30T09:42:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f480b860_654adf51",
       "range": {
         "startLine": 50,
         "startChar": 10,
