@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f69e37f_2dfe6eff",
+        "filename": "platform/ext/target/arm/musca_b1/config.cmake",
+        "patchSetId": 18
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-03-30T09:15:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "46c66339_8fead58c",
+      "revId": "7e85fafb044e46d74944c1d4642d95573a656d56",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46ec03b1_033124f2",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-03-30T09:05:33Z",
       "side": 1,
       "message": "I don\u0027t know if it is the only way to make this flag work but it is more reasonable to let it depend on TF-M features instead.\nIt decouples TF-M and MCUBoot better by letting MCUBoot flag depend on TF-M flag. When vendors use other bootloader or other variants of MCUBoot, they just need to adjust their bootloader implementation to fit TF-M features, instead of hacking TF-M to align with their bootloader.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 31
+      },
+      "revId": "7e85fafb044e46d74944c1d4642d95573a656d56",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "038c6aaf_9c91bf89",
+        "filename": "secure_fw/partitions/Kconfig",
+        "patchSetId": 18
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-03-30T09:15:31Z",
+      "side": 1,
+      "message": "Thanks for supply the background of this config. The \u0027select\u0027 comes from:\n```\ntfm_invalid_config(TFM_PARTITION_FIRMWARE_UPDATE AND NOT MCUBOOT_DATA_SHARING)\n```\nMaybe \u0027imply\u0027 can operate the decoupling more softly?",
+      "parentUuid": "46ec03b1_033124f2",
       "range": {
         "startLine": 48,
         "startChar": 0,
