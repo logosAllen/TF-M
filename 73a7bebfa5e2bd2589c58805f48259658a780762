@@ -46,6 +46,30 @@
       },
       "revId": "73a7bebfa5e2bd2589c58805f48259658a780762",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d40f620_684f6819",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 26
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-30T03:09:44Z",
+      "side": 1,
+      "message": "Yep, should be removed.",
+      "parentUuid": "4ae5fd58_2cdf35a9",
+      "range": {
+        "startLine": 194,
+        "startChar": 14,
+        "endLine": 194,
+        "endChar": 41
+      },
+      "revId": "73a7bebfa5e2bd2589c58805f48259658a780762",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
