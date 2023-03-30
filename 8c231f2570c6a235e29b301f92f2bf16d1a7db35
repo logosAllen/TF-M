@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ee9a8a2_a629f6a1",
+        "filename": "secure_fw/partitions/firmware_update/Kconfig",
+        "patchSetId": 18
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-30T09:14:47Z",
+      "side": 1,
+      "message": "Better let MCUBoot depend on TF-M features.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 31
+      },
+      "revId": "8c231f2570c6a235e29b301f92f2bf16d1a7db35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b3f8897_0593b1b6",
+        "filename": "secure_fw/partitions/initial_attestation/Kconfig",
+        "patchSetId": 18
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-30T09:14:47Z",
+      "side": 1,
+      "message": "Better to make it more specific\n\n\"Symmetric key algorithm based Initial Attestation\"",
+      "range": {
+        "startLine": 16,
+        "startChar": 10,
+        "endLine": 16,
+        "endChar": 26
+      },
+      "revId": "8c231f2570c6a235e29b301f92f2bf16d1a7db35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60ebbe51_f6250170",
+        "filename": "secure_fw/partitions/platform/Kconfig",
+        "patchSetId": 18
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-30T09:14:47Z",
+      "side": 1,
+      "message": "Platform secure partition",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 18
+      },
+      "revId": "8c231f2570c6a235e29b301f92f2bf16d1a7db35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
