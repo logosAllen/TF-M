@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46c66339_8fead58c",
+        "filename": "platform/ext/target/arm/musca_b1/config.cmake",
+        "patchSetId": 18
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-30T09:05:33Z",
+      "side": 1,
+      "message": "Additional blank line",
+      "revId": "7e85fafb044e46d74944c1d4642d95573a656d56",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46ec03b1_033124f2",
+        "filename": "secure_fw/partitions/Kconfig",
+        "patchSetId": 18
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-30T09:05:33Z",
+      "side": 1,
+      "message": "I don\u0027t know if it is the only way to make this flag work but it is more reasonable to let it depend on TF-M features instead.\nIt decouples TF-M and MCUBoot better by letting MCUBoot flag depend on TF-M flag. When vendors use other bootloader or other variants of MCUBoot, they just need to adjust their bootloader implementation to fit TF-M features, instead of hacking TF-M to align with their bootloader.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 31
+      },
+      "revId": "7e85fafb044e46d74944c1d4642d95573a656d56",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
