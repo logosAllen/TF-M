@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1e07daa4_8103127f",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-03-30T10:00:54Z",
+      "side": 1,
+      "message": "Added a new header file for the secure_fw/partitions/internal_trusted_storage/tfm_its_req_mngr.c. This file handles the interaction with spm. So these two APIs should be put in this file. Also, PSA_FRAMEWORK_HAS_MM_IOVEC is also used in the other C source code.",
+      "parentUuid": "a89092a7_aa1c7453",
+      "range": {
+        "startLine": 249,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 7
+      },
+      "revId": "a6f8afffac54796fce3b67b3dd1ae7a3cff89ab9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "512f1eda_2c6014c7",
         "filename": "secure_fw/partitions/internal_trusted_storage/tfm_its_req_mngr.c",
         "patchSetId": 2
