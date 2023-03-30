@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdb822e6_88d8fda0",
+        "filename": "config/config_base.cmake",
+        "patchSetId": 20
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-30T09:17:32Z",
+      "side": 1,
+      "message": "How about \"not included\".\n\"excluded\" sound like that they were in Kconfig and later they were removed.",
+      "range": {
+        "startLine": 10,
+        "startChar": 27,
+        "endLine": 10,
+        "endChar": 36
+      },
+      "revId": "7e51ea3f2f7fc98df6cdb7283539a0a6fd009fbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca5a3559_c5970f9d",
+        "filename": "config/config_base.cmake",
+        "patchSetId": 20
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-30T09:17:32Z",
+      "side": 1,
+      "message": "I woundn\u0027t put this here.\nIt might be missleading that the following config options are for the Kconfig system.",
+      "range": {
+        "startLine": 41,
+        "startChar": 29,
+        "endLine": 41,
+        "endChar": 51
+      },
+      "revId": "7e51ea3f2f7fc98df6cdb7283539a0a6fd009fbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
