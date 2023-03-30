@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f37229b6_fe65463a",
+        "filename": "platform/Kconfig.arch",
+        "patchSetId": 24
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-30T06:24:01Z",
+      "side": 1,
+      "message": "nit: it might be moved to a Crypto HW Accelerator specific config menu. Imo, it is more about system level integration.",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 14
+      },
+      "revId": "6a27021c7ba65e4aa59bc7c11968afb2c68e8fe7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
