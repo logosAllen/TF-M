@@ -70,6 +70,30 @@
       },
       "revId": "ba83af94e85327dc5dd6317fd466373852f8ea9d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc4d1ab4_46d57551",
+        "filename": "docs/integration_guide/source_structure/platform_ext_folder.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-03-31T02:52:20Z",
+      "side": 1,
+      "message": "TFM_SYSTEM_PROCESSOR and TFM_SYSTEM_ARCHITECTURE have no dedicated document to be described. So the description of CONFIG_TFM_FP_ARCH_ASM in this file is simplified.",
+      "parentUuid": "b07567c5_95c22261",
+      "range": {
+        "startLine": 132,
+        "startChar": 70,
+        "endLine": 134,
+        "endChar": 14
+      },
+      "revId": "ba83af94e85327dc5dd6317fd466373852f8ea9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
