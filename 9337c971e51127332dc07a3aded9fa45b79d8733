@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0911746c_c79b263b",
+        "filename": "Kconfig.bl",
+        "patchSetId": 19
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-31T05:42:16Z",
+      "side": 1,
+      "message": "Nit: could you switch these two items as CONFIG_TFM_BOOT_STORE_MEASUREMENTS is the parent config while CONFIG_TFM_BOOT_STORE_ENCODED_MEASUREMENTS is the sub-config.",
+      "range": {
+        "startLine": 26,
+        "startChar": 51,
+        "endLine": 26,
+        "endChar": 139
+      },
+      "revId": "9337c971e51127332dc07a3aded9fa45b79d8733",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
