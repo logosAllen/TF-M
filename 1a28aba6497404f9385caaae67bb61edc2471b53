@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa1087d7_b27fb249",
+        "filename": "platform/Kconfig.fpu",
+        "patchSetId": 18
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-31T03:35:09Z",
+      "side": 1,
+      "message": "additional space",
+      "range": {
+        "startLine": 25,
+        "startChar": 47,
+        "endLine": 25,
+        "endChar": 48
+      },
+      "revId": "1a28aba6497404f9385caaae67bb61edc2471b53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d423294_d6c9baaa",
+        "filename": "platform/Kconfig.fpu",
+        "patchSetId": 18
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-31T03:35:09Z",
+      "side": 1,
+      "message": "Please break the long sentence which is difficult to understand with multiple \"or\"/\"and\"",
+      "range": {
+        "startLine": 24,
+        "startChar": 69,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "1a28aba6497404f9385caaae67bb61edc2471b53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea3da54e_27613bc3",
+        "filename": "platform/Kconfig.platform",
+        "patchSetId": 18
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-31T03:35:09Z",
+      "side": 1,
+      "message": "How to enable it then?",
+      "range": {
+        "startLine": 22,
+        "startChar": 7,
+        "endLine": 22,
+        "endChar": 31
+      },
+      "revId": "1a28aba6497404f9385caaae67bb61edc2471b53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
