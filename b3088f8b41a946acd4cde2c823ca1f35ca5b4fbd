@@ -70,6 +70,30 @@
       },
       "revId": "b3088f8b41a946acd4cde2c823ca1f35ca5b4fbd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfd1ebff_438bff8e",
+        "filename": "Kconfig.misc",
+        "patchSetId": 18
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-31T06:01:05Z",
+      "side": 1,
+      "message": "It looks OK to me to leave it here as it does be configured according to NS use case.",
+      "parentUuid": "e9b737a3_18d84c87",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 5
+      },
+      "revId": "b3088f8b41a946acd4cde2c823ca1f35ca5b4fbd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
