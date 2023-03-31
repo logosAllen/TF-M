@@ -22,6 +22,30 @@
       },
       "revId": "bca2c4fa0bd66935c4bd8de0e62bddbf3dca1c20",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b86c440e_ff3294b9",
+        "filename": "platform/build/ns/CMakeLists.txt",
+        "patchSetId": 26
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-31T06:41:45Z",
+      "side": 1,
+      "message": "Some platform files shared by NS and S includes fih header files. FIH configs shall be disabled during NS build.\nDisable FIH during NS platform build to deactivate FIH implementations.",
+      "parentUuid": "8c9ba0b8_abcb8c7e",
+      "range": {
+        "startLine": 53,
+        "startChar": 28,
+        "endLine": 53,
+        "endChar": 54
+      },
+      "revId": "bca2c4fa0bd66935c4bd8de0e62bddbf3dca1c20",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
