@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b2a0454_cd7d548a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-31T05:41:11Z",
+      "side": 1,
+      "message": "I\u0027d suggest to separate the regression kconfig of Profiles from pure Profile kconfig files. Users/developers more focus on Profile configurations alone. It is also more flexible if the implementation to include test in kconfig is changed.\n\nI\u0027m not sure if it is the common convention of kconfig to collect a whole set of configs in .config file even though many of them are the default value. Imo, it can be more clear to users/developers that only the significant configs are specified in Profiles .config.",
+      "revId": "4ea1456dcb4bceb7de4c1f304ed48d03f9dd1f34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d518cb15_6ec9328d",
+        "filename": "config/profile/profile_large.conf",
+        "patchSetId": 20
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-31T05:41:11Z",
+      "side": 1,
+      "message": "What do these 2 configs mean here? Can we rely on Kconfig default value?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 20
+      },
+      "revId": "4ea1456dcb4bceb7de4c1f304ed48d03f9dd1f34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31db740c_80bc83cd",
+        "filename": "config/profile/profile_large.conf",
+        "patchSetId": 20
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-31T05:41:11Z",
+      "side": 1,
+      "message": "Please decouple tests configurations from Profile Large config.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 52
+      },
+      "revId": "4ea1456dcb4bceb7de4c1f304ed48d03f9dd1f34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2619fdf_bd60eb90",
+        "filename": "config/profile/profile_large.conf",
+        "patchSetId": 20
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-31T05:41:11Z",
+      "side": 1,
+      "message": "I\u0027d rely on default value instead of specifying all of those details, if the settings are identical to default values.",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 31
+      },
+      "revId": "4ea1456dcb4bceb7de4c1f304ed48d03f9dd1f34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98e72a17_6cfbaab4",
+        "filename": "config/profile/profile_large.conf",
+        "patchSetId": 20
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-31T05:41:11Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 37
+      },
+      "revId": "4ea1456dcb4bceb7de4c1f304ed48d03f9dd1f34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
