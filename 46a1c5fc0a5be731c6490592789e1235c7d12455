@@ -84,6 +84,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f30e9ed_640a62da",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_base.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-03-31T16:29:11Z",
+      "side": 1,
+      "message": "Both files already use some configuration flags (CONFIG_TFM_SPM_BACKEND_IPC and CONFIG_TFM_PSA_API_CROSS_CALL and TFM_FIH_PROFILE_ON) that are set in config_impl.h but are pulled in indirectly via spm.h.\n\nLooking at the other two SPM component configuration flags, it\u0027s not consistent.\n\nCONFIG_TFM_CONN_HANDLE_MAX_NUM is used in secure_fw/spm/cmsis_psa/spm_ipc.c, which gets the value from config_spm.h.\n\nCONFIG_TFM_DOORBELL_API is used in the following:\n- secure_fw/partitions/lib/runtime/psa_api_ipc.c:#include \"config_impl.h\"\n- secure_fw/spm/cmsis_psa/psa_interface_cross.c:#include \"config_spm.h\"\n- secure_fw/spm/cmsis_psa/spm_ipc.c:#include \"config_spm.h\"\n- secure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c:#include \"config_spm.h\"\n- secure_fw/spm/ffm/backend_ipc.c:#include \"config_spm.h\"\n- secure_fw/spm/ffm/psa_api.c:#include \"config_spm.h\"\n- secure_fw/spm/include/ffm/psa_api.h:#include \"config_spm.h\"\n- secure_fw/spm/include/interface/runtime_defs.h:#include \"config_impl.h\"\n\nI\u0027ll go with the majority :-)",
+      "parentUuid": "2ab747ea_2589fb48",
+      "revId": "46a1c5fc0a5be731c6490592789e1235c7d12455",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "530b5074_06a13058",
         "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
         "patchSetId": 1
@@ -136,6 +154,30 @@
       "side": 1,
       "message": "I dont think we can include `movs    r0, #\"M2S(EXC_RETURN_S)\"` line to this #if because later value of r0 is `push`ed to stack and then `pop`ped to r2 and used.\n\nWe may include `ands    r0, lr  ` line but i believe that `ands` instructions sets some flags, so if we add it to the condition then flags may differ for further instructions in case CONFIG_TFM_SCHEDULE_WHEN_NS_INTERRUPTED is set or not. This may lead to potential issues in future. So in my opinion it is better to leave it as is, but if you think it is safe to potentially have different flags in these 2 cases then we can add it to the condition...",
       "parentUuid": "530b5074_06a13058",
+      "range": {
+        "startLine": 108,
+        "startChar": 4,
+        "endLine": 108,
+        "endChar": 44
+      },
+      "revId": "46a1c5fc0a5be731c6490592789e1235c7d12455",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b55dca0_cf39854e",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-03-31T16:29:11Z",
+      "side": 1,
+      "message": "My goal was to have the code be as similar as possible in the two cases. As it stands now, all registers have the same value after either version.",
+      "parentUuid": "5b2022d6_8976a542",
       "range": {
         "startLine": 108,
         "startChar": 4,
