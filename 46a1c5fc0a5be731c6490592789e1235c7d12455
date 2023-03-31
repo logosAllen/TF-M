@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "16cfa4df_18912517",
+        "filename": "docs/configuration/index.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1000830
+      },
+      "writtenOn": "2023-03-31T10:10:41Z",
+      "side": 1,
+      "message": "CONFIG_TFM_SCHEDULE_WHEN_NS_INTERRUPTED is only defined in config/config_base.h while all other config options from that file are also defined in profile config files (e.g. config/profile/config_profile_medium_arotless.h) and some other files too (e.g. config/config_base.h)\n\nKevin, should CONFIG_TFM_SCHEDULE_WHEN_NS_INTERRUPTED  also be define in all other config files?",
+      "revId": "46a1c5fc0a5be731c6490592789e1235c7d12455",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d287bf15_b04343fc",
         "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_base.c",
         "patchSetId": 1
@@ -26,6 +43,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0695abd4_b16f95d2",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_base.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000830
+      },
+      "writtenOn": "2023-03-31T10:10:41Z",
+      "side": 1,
+      "message": "Should it? I believe below 2 lines are needed anyway. It is just that if `CONFIG_TFM_SCHEDULE_WHEN_NS_INTERRUPTED ` we want to skip test of return stack and potential jump to end of PendSV handler, but if  `CONFIG_TFM_SCHEDULE_WHEN_NS_INTERRUPTED ` is nit set then we want to check return stack.\n\nIf we include below 2 lines into this #if then when CONFIG_TFM_SCHEDULE_WHEN_NS_INTERRUPTED  is 1 we will remove call to ipc_schedule so we will never perform scheduling",
+      "parentUuid": "d287bf15_b04343fc",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 44
+      },
+      "revId": "46a1c5fc0a5be731c6490592789e1235c7d12455",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ab747ea_2589fb48",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_base.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000830
+      },
+      "writtenOn": "2023-03-31T10:10:41Z",
+      "side": 1,
+      "message": "To use CONFIG_TFM_SCHEDULE_WHEN_NS_INTERRUPTED here we need to include config_tfm.h. It may be included in one of other.h files we include here BUT it is not guaranteed, so we must explicitly include  config_tfm.h.",
+      "revId": "46a1c5fc0a5be731c6490592789e1235c7d12455",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "530b5074_06a13058",
         "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
         "patchSetId": 1
@@ -37,6 +95,47 @@
       "writtenOn": "2023-03-31T02:36:00Z",
       "side": 1,
       "message": "I guess the condition should cover the above two instructions as well?",
+      "range": {
+        "startLine": 108,
+        "startChar": 4,
+        "endLine": 108,
+        "endChar": 44
+      },
+      "revId": "46a1c5fc0a5be731c6490592789e1235c7d12455",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52b8fdda_79330942",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000830
+      },
+      "writtenOn": "2023-03-31T10:10:41Z",
+      "side": 1,
+      "message": "To use CONFIG_TFM_SCHEDULE_WHEN_NS_INTERRUPTED here we need to include config_tfm.h. It may be included in one of other.h files we include here BUT it is not guaranteed, so we must explicitly include  config_tfm.h.",
+      "revId": "46a1c5fc0a5be731c6490592789e1235c7d12455",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b2022d6_8976a542",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000830
+      },
+      "writtenOn": "2023-03-31T10:10:41Z",
+      "side": 1,
+      "message": "I dont think we can include `movs    r0, #\"M2S(EXC_RETURN_S)\"` line to this #if because later value of r0 is `push`ed to stack and then `pop`ped to r2 and used.\n\nWe may include `ands    r0, lr  ` line but i believe that `ands` instructions sets some flags, so if we add it to the condition then flags may differ for further instructions in case CONFIG_TFM_SCHEDULE_WHEN_NS_INTERRUPTED is set or not. This may lead to potential issues in future. So in my opinion it is better to leave it as is, but if you think it is safe to potentially have different flags in these 2 cases then we can add it to the condition...",
+      "parentUuid": "530b5074_06a13058",
       "range": {
         "startLine": 108,
         "startChar": 4,
