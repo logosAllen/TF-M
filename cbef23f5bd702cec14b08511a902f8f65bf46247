@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c17a2f13_2ff37c30",
+        "filename": "config/tests/Kconfig.test_psa_api",
+        "patchSetId": 18
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-31T05:15:21Z",
+      "side": 1,
+      "message": "I\u0027m not sure whether this shall depends on secure partition or on test case option.\nFor example, there is no FWU test case in PSA Arch test, why should it configure FWU? config_test_psa_api.h covers the whole configure list since it is required by config header file system that each project config shall cover all the configs.\nIt might conflict other configs if this file depends on secure partition, rather than PSA API test option.",
+      "range": {
+        "startLine": 23,
+        "startChar": 3,
+        "endLine": 23,
+        "endChar": 23
+      },
+      "revId": "cbef23f5bd702cec14b08511a902f8f65bf46247",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}

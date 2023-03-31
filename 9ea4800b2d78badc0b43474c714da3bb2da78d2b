@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4d7cac3_a35c491c",
+        "filename": "secure_fw/partitions/internal_trusted_storage/Kconfig.comp",
+        "patchSetId": 19
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-31T05:15:21Z",
+      "side": 1,
+      "message": "Can this be overridden under PSA API test kconfig menu?",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 39
+      },
+      "revId": "9ea4800b2d78badc0b43474c714da3bb2da78d2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
