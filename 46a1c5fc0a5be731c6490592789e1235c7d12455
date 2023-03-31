@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d287bf15_b04343fc",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_base.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-31T02:36:00Z",
+      "side": 1,
+      "message": "I guess the condition should cover the below two instructions as well?",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 44
+      },
+      "revId": "46a1c5fc0a5be731c6490592789e1235c7d12455",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "530b5074_06a13058",
+        "filename": "secure_fw/spm/cmsis_psa/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-31T02:36:00Z",
+      "side": 1,
+      "message": "I guess the condition should cover the above two instructions as well?",
+      "range": {
+        "startLine": 108,
+        "startChar": 4,
+        "endLine": 108,
+        "endChar": 44
+      },
+      "revId": "46a1c5fc0a5be731c6490592789e1235c7d12455",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
