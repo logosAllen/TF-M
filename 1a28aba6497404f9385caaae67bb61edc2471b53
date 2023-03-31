@@ -164,6 +164,30 @@
       },
       "revId": "1a28aba6497404f9385caaae67bb61edc2471b53",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0b21959_7f41ad2c",
+        "filename": "platform/Kconfig.platform",
+        "patchSetId": 18
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-31T06:48:02Z",
+      "side": 1,
+      "message": "Kconfig is not \"fully aware of\" which platform is being built.\nWe believe there should not be any dependencies on specific platforms.\nInstead, platforms tell Kconfig their capabilities via config options such as PLATFORM_HAS_FIRMWARE_UPDATE_SUPPORT and PLATFORM_HAS_ISOLATION_L3_SUPPORT.\nIn this particular case, a TFM_CODE_SHARING_TESTED option shall do.\nBut it looks wired to have an option SOMETHING_IS_TESTED.",
+      "parentUuid": "84f60fd9_ef95328e",
+      "range": {
+        "startLine": 22,
+        "startChar": 7,
+        "endLine": 22,
+        "endChar": 31
+      },
+      "revId": "1a28aba6497404f9385caaae67bb61edc2471b53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
