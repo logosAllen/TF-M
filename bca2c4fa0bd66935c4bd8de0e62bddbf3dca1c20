@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c9ba0b8_abcb8c7e",
+        "filename": "platform/build/ns/CMakeLists.txt",
+        "patchSetId": 26
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-31T06:37:11Z",
+      "side": 1,
+      "message": "Why is this required?\nI thought it was because some files with FIH profile checks were shared between NS and S.\nBut I didn\u0027t find any.\nIs this for something else?",
+      "range": {
+        "startLine": 53,
+        "startChar": 28,
+        "endLine": 53,
+        "endChar": 54
+      },
+      "revId": "bca2c4fa0bd66935c4bd8de0e62bddbf3dca1c20",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
