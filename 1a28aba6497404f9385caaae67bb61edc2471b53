@@ -116,6 +116,30 @@
       },
       "revId": "1a28aba6497404f9385caaae67bb61edc2471b53",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29213c0a_d000eb25",
+        "filename": "platform/Kconfig.platform",
+        "patchSetId": 18
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-03-31T06:07:57Z",
+      "side": 1,
+      "message": "There is the following check:\nset(TFM_CODE_SHARING_PLATFORM_LISTS arm/mps2/an521 arm/musca_b1) # Without crypto hw acceleration\nwhich limits the feature to certain platforms.\nOf course, BL2 should be depended. Otherwise, code is sharing to no one.",
+      "parentUuid": "22535369_93710282",
+      "range": {
+        "startLine": 22,
+        "startChar": 7,
+        "endLine": 22,
+        "endChar": 31
+      },
+      "revId": "1a28aba6497404f9385caaae67bb61edc2471b53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
