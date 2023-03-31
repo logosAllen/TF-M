@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32dbfeb8_4a42cfae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 50
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-31T09:03:43Z",
+      "side": 1,
+      "message": "Depends on the build scope. If the generated files or build path is only used inside the component build, still use CMAKE_BINARY_DIR as the own root binary path.",
+      "parentUuid": "010abc53_0de61a19",
+      "range": {
+        "startLine": 14,
+        "startChar": 14,
+        "endLine": 14,
+        "endChar": 29
+      },
+      "revId": "d822de135ee641efa6137af56c5b98bf873c395b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "011b996c_563b0987",
         "filename": "config/kconfig.cmake",
         "patchSetId": 50
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-31T09:00:51Z",
       "side": 1,
       "message": "I think this should be changed as well, although it does make any differences I believe.",
+      "range": {
+        "startLine": 252,
+        "startChar": 24,
+        "endLine": 252,
+        "endChar": 40
+      },
+      "revId": "d822de135ee641efa6137af56c5b98bf873c395b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "883b255f_255145fe",
+        "filename": "config/kconfig.cmake",
+        "patchSetId": 50
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-03-31T09:03:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "011b996c_563b0987",
       "range": {
         "startLine": 252,
         "startChar": 24,
