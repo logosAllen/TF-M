@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6b6df74_4db2ddc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-03-31T03:00:14Z",
+      "side": 1,
+      "message": "Thanks very much!",
+      "parentUuid": "70204a46_d308611d",
+      "revId": "8c231f2570c6a235e29b301f92f2bf16d1a7db35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62dcd594_a7fbac8b",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-03-30T10:09:59Z",
       "side": 1,
       "message": "Probably more explicative to set \"Enable loading builtin keys in the Crypto service secure memory\"",
+      "range": {
+        "startLine": 16,
+        "startChar": 10,
+        "endLine": 16,
+        "endChar": 36
+      },
+      "revId": "8c231f2570c6a235e29b301f92f2bf16d1a7db35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a02dedd2_b5f6712a",
+        "filename": "secure_fw/partitions/crypto/Kconfig",
+        "patchSetId": 18
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-03-31T03:00:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "62dcd594_a7fbac8b",
       "range": {
         "startLine": 16,
         "startChar": 10,
@@ -64,6 +106,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c303d61a_347d51fb",
+        "filename": "secure_fw/partitions/crypto/Kconfig",
+        "patchSetId": 18
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-03-31T03:00:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c1442f24_e09748ac",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 69
+      },
+      "revId": "8c231f2570c6a235e29b301f92f2bf16d1a7db35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ee9a8a2_a629f6a1",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-03-30T09:14:47Z",
       "side": 1,
       "message": "Better let MCUBoot depend on TF-M features.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 31
+      },
+      "revId": "8c231f2570c6a235e29b301f92f2bf16d1a7db35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeb2fca8_6489e455",
+        "filename": "secure_fw/partitions/firmware_update/Kconfig",
+        "patchSetId": 18
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-03-31T03:00:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3ee9a8a2_a629f6a1",
       "range": {
         "startLine": 11,
         "startChar": 0,
@@ -110,6 +200,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1957a37d_1582a449",
+        "filename": "secure_fw/partitions/initial_attestation/Kconfig",
+        "patchSetId": 18
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-03-31T03:00:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3b3f8897_0593b1b6",
+      "range": {
+        "startLine": 16,
+        "startChar": 10,
+        "endLine": 16,
+        "endChar": 26
+      },
+      "revId": "8c231f2570c6a235e29b301f92f2bf16d1a7db35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60ebbe51_f6250170",
@@ -123,6 +237,30 @@
       "writtenOn": "2023-03-30T09:14:47Z",
       "side": 1,
       "message": "Platform secure partition",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 18
+      },
+      "revId": "8c231f2570c6a235e29b301f92f2bf16d1a7db35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac8ab43a_312fd13f",
+        "filename": "secure_fw/partitions/platform/Kconfig",
+        "patchSetId": 18
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-03-31T03:00:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "60ebbe51_f6250170",
       "range": {
         "startLine": 9,
         "startChar": 10,
