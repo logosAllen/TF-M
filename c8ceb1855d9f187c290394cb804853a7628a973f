@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34c8c4fe_e101fddf",
+        "filename": "secure_fw/spm/Kconfig",
+        "patchSetId": 18
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-03T05:08:54Z",
+      "side": 1,
+      "message": "If it is due to mailbox agent issue alone, it should specify mailbox partition in line 24.\nWhilst I\u0027m not sure. IIRC, it is more because that SFN may not work as expected as secure core is freely running in multi-core system. Probably it is supported by multi-core attributes.",
+      "parentUuid": "89d10c3d_3fe9dc6b",
+      "range": {
+        "startLine": 26,
+        "startChar": 20,
+        "endLine": 26,
+        "endChar": 51
+      },
+      "revId": "c8ceb1855d9f187c290394cb804853a7628a973f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c648d6ae_ff8a4e12",
         "filename": "secure_fw/spm/Kconfig",
         "patchSetId": 18
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "That one is being placed in the platform Kconfig menu.\nNot sure if this one belongs to the platform option or not.\nI would say we focus on the completeness of the Kconfig first and refine the structure later.",
       "parentUuid": "46bd5f2c_88e75377",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 0
+      },
+      "revId": "c8ceb1855d9f187c290394cb804853a7628a973f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18effdc1_6b95ccc4",
+        "filename": "secure_fw/spm/Kconfig",
+        "patchSetId": 18
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-03T05:08:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "698cb5f5_ccbbc9a7",
       "range": {
         "startLine": 109,
         "startChar": 0,
