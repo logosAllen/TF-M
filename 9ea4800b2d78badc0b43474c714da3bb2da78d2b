@@ -22,6 +22,30 @@
       },
       "revId": "9ea4800b2d78badc0b43474c714da3bb2da78d2b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f25aade7_90b14725",
+        "filename": "secure_fw/partitions/internal_trusted_storage/Kconfig.comp",
+        "patchSetId": 19
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-03T03:32:54Z",
+      "side": 1,
+      "message": "Yep, I guess it was missed.",
+      "parentUuid": "f4d7cac3_a35c491c",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 39
+      },
+      "revId": "9ea4800b2d78badc0b43474c714da3bb2da78d2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
