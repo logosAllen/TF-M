@@ -16,6 +16,24 @@
       "message": "LGTM although it might be more convenient for users to change build type via command line.",
       "revId": "b57c203c53126a9d3e4bc49d9e1131d2b8e76846",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92dec227_7e9f9d83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-03T05:42:55Z",
+      "side": 1,
+      "message": "Users still change build type via command-line as before.\nThis patch is to align with CMake where some config options have different default values for different build types.",
+      "parentUuid": "ea8469c9_e0b66e44",
+      "revId": "b57c203c53126a9d3e4bc49d9e1131d2b8e76846",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
