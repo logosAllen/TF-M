@@ -16,6 +16,24 @@
       "message": "LGTM while I\u0027m wondering if TEST_FRAMEWORK_S/TFM_S_REG_TEST/TEST_FRAMEWORK_NS/TFM_NS_REG_TEST can be moved out of Kconfig.\nIt is a bit inconvenient to set up those flags above in each test config selection.\nBesides, TEST_FRAMEWORK_S/TEST_FRAMEWORK_S is only used in tf-m-tests. They should be set by tf-m-tests.",
       "revId": "15c9bf9e89ce16ce40ff2b60dad7b3aa604946c5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de3e835f_a57eec66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-03T06:10:18Z",
+      "side": 1,
+      "message": "Yeah, we first tried to make it work.\nLet\u0027s refine these step by step.",
+      "parentUuid": "dd399c78_2cf63210",
+      "revId": "15c9bf9e89ce16ce40ff2b60dad7b3aa604946c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
