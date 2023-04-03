@@ -51,6 +51,24 @@
       "message": "LGTM, why do we need to have patch number 0008? Is that something that should be fixed as well in mbed TLS upstream?",
       "revId": "44af8d3453393ced56ce3c6e0103e785664f5a16",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05b6c722_cd53e3ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-04-03T06:45:29Z",
+      "side": 1,
+      "message": "Yes, I just raise the issue to mbedtls team and waiting for their confirmation.\nSince PSA_WANT_xxx influences MBEDTLS_xxx,  it has the chance to auto-enable MBEDTLS_MD_LIGHT.",
+      "parentUuid": "9227ee93_1fe5c47b",
+      "revId": "44af8d3453393ced56ce3c6e0103e785664f5a16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
