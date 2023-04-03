@@ -145,6 +145,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e49d06b_9ff284be",
+        "filename": "secure_fw/spm/Kconfig",
+        "patchSetId": 18
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-03T05:55:29Z",
+      "side": 1,
+      "message": "Not sure. I still guess SFN is not compatible with secure core running in multi-core platform. It can be similar as the limitation of Library model on multi-core platforms.",
+      "parentUuid": "e27b366a_8749984a",
+      "range": {
+        "startLine": 26,
+        "startChar": 20,
+        "endLine": 26,
+        "endChar": 51
+      },
+      "revId": "c8ceb1855d9f187c290394cb804853a7628a973f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c648d6ae_ff8a4e12",
         "filename": "secure_fw/spm/Kconfig",
         "patchSetId": 18
