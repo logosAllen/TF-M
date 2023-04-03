@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2772eb55_dda7288f",
+        "filename": "secure_fw/spm/Kconfig",
+        "patchSetId": 18
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-03T03:31:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30c85733_3d52f162",
+      "range": {
+        "startLine": 24,
+        "startChar": 30,
+        "endLine": 24,
+        "endChar": 52
+      },
+      "revId": "c8ceb1855d9f187c290394cb804853a7628a973f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff6f8a22_2ec58225",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-31T03:31:09Z",
       "side": 1,
       "message": "Can you double check whether SFN is no supported as long as it is a multi-core platform or SFN is not supported only when multi-core platform relies on mailbox communication implementation.",
+      "range": {
+        "startLine": 26,
+        "startChar": 20,
+        "endLine": 26,
+        "endChar": 51
+      },
+      "revId": "c8ceb1855d9f187c290394cb804853a7628a973f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89d10c3d_3fe9dc6b",
+        "filename": "secure_fw/spm/Kconfig",
+        "patchSetId": 18
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-03T03:31:58Z",
+      "side": 1,
+      "message": "It\u0027s the mailbox agent issue.\nI guess mailbox and multi-core has been \"decoupled\".",
+      "parentUuid": "ff6f8a22_2ec58225",
       "range": {
         "startLine": 26,
         "startChar": 20,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7984dee3_b3915540",
+        "filename": "secure_fw/spm/Kconfig",
+        "patchSetId": 18
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-03T03:31:58Z",
+      "side": 1,
+      "message": "Will move to Kconfig.misc in the following patches.",
+      "parentUuid": "c648d6ae_ff8a4e12",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 13
+      },
+      "revId": "c8ceb1855d9f187c290394cb804853a7628a973f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "46bd5f2c_88e75377",
         "filename": "secure_fw/spm/Kconfig",
         "patchSetId": 18
@@ -83,6 +155,30 @@
       "writtenOn": "2023-03-31T03:31:09Z",
       "side": 1,
       "message": "I\u0027m wondering if a multi-core platform specific menu can be added, since at least there is another mailbox specific config TFM_PLAT_SPECIFIC_MULTI_CORE_COMM.",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 0
+      },
+      "revId": "c8ceb1855d9f187c290394cb804853a7628a973f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "698cb5f5_ccbbc9a7",
+        "filename": "secure_fw/spm/Kconfig",
+        "patchSetId": 18
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-03T03:31:58Z",
+      "side": 1,
+      "message": "That one is being placed in the platform Kconfig menu.\nNot sure if this one belongs to the platform option or not.\nI would say we focus on the completeness of the Kconfig first and refine the structure later.",
+      "parentUuid": "46bd5f2c_88e75377",
       "range": {
         "startLine": 109,
         "startChar": 0,
