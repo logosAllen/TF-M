@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c7ebb19_a8a28d52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-03T09:12:26Z",
+      "side": 1,
+      "message": "I agree.\nIn the beginning, Jianliang only wanted to translate the (CMake and Header file) profile config files to Kconfig formats for an easy life and validness.\n\nI guess he was right because when I started with Profile Small to try to only set those config items that profile small differs from the default, I found the profile small document seems to be invalid - it does not contain config options whose values are different from default and profile small config files.\n\nI believe a thorough review on the profile documents is required.\nSo I only separated test configs for the time being.",
+      "parentUuid": "4b2a0454_cd7d548a",
+      "revId": "4ea1456dcb4bceb7de4c1f304ed48d03f9dd1f34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d518cb15_6ec9328d",
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fdd8ee7c_58911ffa",
+        "filename": "config/profile/profile_large.conf",
+        "patchSetId": 20
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-03T09:12:26Z",
+      "side": 1,
+      "message": "Due to the limitation of the current TFM Kconfig system, corresponding test suits of Secure Partitions that are disabled, need to be explicitly disabled as well.",
+      "parentUuid": "d518cb15_6ec9328d",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 20
+      },
+      "revId": "4ea1456dcb4bceb7de4c1f304ed48d03f9dd1f34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "31db740c_80bc83cd",
         "filename": "config/profile/profile_large.conf",
         "patchSetId": 20
@@ -54,6 +96,30 @@
       "writtenOn": "2023-03-31T05:41:11Z",
       "side": 1,
       "message": "Please decouple tests configurations from Profile Large config.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 52
+      },
+      "revId": "4ea1456dcb4bceb7de4c1f304ed48d03f9dd1f34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8aecb62_5f2c1895",
+        "filename": "config/profile/profile_large.conf",
+        "patchSetId": 20
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-03T09:12:26Z",
+      "side": 1,
+      "message": "Added dedicated profile_x_test.conf",
+      "parentUuid": "31db740c_80bc83cd",
       "range": {
         "startLine": 40,
         "startChar": 0,
