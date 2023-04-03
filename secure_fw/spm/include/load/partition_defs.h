@@ -74,6 +74,13 @@
 #else
 #define IS_NS_AGENT_TZ(pldi)                    false
 #endif
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+#define IS_NS_AGENT_MBOX(pldi)                  (IS_NS_AGENT(pldi) \
+                                                     && !((pldi)->flags \
+                                                       & PARTITION_NS_AGENT_TZ))
+#else
+#define IS_NS_AGENT_MBOX(pldi)                  false
+#endif
 
 /* Partition flag end */
 
