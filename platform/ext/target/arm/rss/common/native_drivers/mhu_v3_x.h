@@ -102,6 +102,20 @@ struct mhu_v3_x_dev_t {
 };
 
 /**
+ * \brief MHUv3 wrapper structure
+ */
+struct mhu_v3_x_wrapper_dev_t {
+    /* MHUv3 device structure */
+    struct mhu_v3_x_dev_t *mhu_v3_x_dev;
+    /* Base of shared outband mesage buffer */
+    uintptr_t mhu_outband_buf_base;
+    /* Size of the shared buffer */
+    uint32_t mhu_outband_buf_sz;
+    /* Flag to be used for doorbell communication */
+    uint32_t pbx_dbch_flag;
+};
+
+/**
  * \brief Initializes the MHUv3
  *
  * \param[in] dev    MHU device struct \ref mhu_v3_x_dev_t
