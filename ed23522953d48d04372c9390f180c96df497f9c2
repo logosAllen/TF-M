@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "019d9ac7_740a496d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 42
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-04-03T19:37:17Z",
+      "side": 1,
+      "message": "@David, would it be possible to consider using or supporting the west tool from the zephyr project.\nThis supports this use-case of downloading the dependencies of the project and re-using them.\nAlso it is a much better experience for developers that have to develop, or debug, in the repositories that are being downloaded as well.\nHaving the repositories be deleted for a clean-build is kind of annoying.\n\nLet me know if this is something that we can discuss.",
+      "revId": "ed23522953d48d04372c9390f180c96df497f9c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
