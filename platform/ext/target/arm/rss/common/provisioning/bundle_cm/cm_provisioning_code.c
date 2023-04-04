@@ -16,6 +16,7 @@ extern const struct cm_provisioning_data data;
 enum tfm_plat_err_t __attribute__((section("DO_PROVISION"))) do_provision() {
     enum tfm_plat_err_t err;
     uint32_t new_lcs;
+    uint32_t bl1_2_len = sizeof(data.bl1_2_image);
 
     err = tfm_plat_otp_write(PLAT_OTP_ID_KEY_BL2_ENCRYPTION,
                              sizeof(data.bl2_encryption_key),
@@ -41,6 +42,13 @@ enum tfm_plat_err_t __attribute__((section("DO_PROVISION"))) do_provision() {
     err = tfm_plat_otp_write(PLAT_OTP_ID_BL1_2_IMAGE,
                              sizeof(data.bl1_2_image),
                              data.bl1_2_image);
+    if (err != TFM_PLAT_ERR_SUCCESS && err != TFM_PLAT_ERR_UNSUPPORTED) {
+        return err;
+    }
+
+    err = tfm_plat_otp_write(PLAT_OTP_ID_BL1_2_IMAGE_LEN,
+                             sizeof(bl1_2_len),
+                             (uint8_t *)&bl1_2_len);
     if (err != TFM_PLAT_ERR_SUCCESS && err != TFM_PLAT_ERR_UNSUPPORTED) {
         return err;
     }
