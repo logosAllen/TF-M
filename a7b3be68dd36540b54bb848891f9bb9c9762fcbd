@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "009c14d3_c816b47c",
+        "filename": "config/tfm_secure_log.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-04T02:58:25Z",
+      "side": 1,
+      "message": "Default settings are duplicated from config_base.cmake as config_base.cmake is included after the inclusion of this file.",
+      "range": {
+        "startLine": 8,
+        "startChar": 4,
+        "endLine": 8,
+        "endChar": 32
+      },
+      "revId": "a7b3be68dd36540b54bb848891f9bb9c9762fcbd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
