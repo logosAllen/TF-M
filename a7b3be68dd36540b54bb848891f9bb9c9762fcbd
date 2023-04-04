@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "60f794a2_661bb438",
+        "filename": "config/post_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-04T03:18:50Z",
+      "side": 1,
+      "message": "May I know if there is a dedicated description on overriding implementation.\nSince the order is switched, FORCE attribute is mandatory now.",
+      "range": {
+        "startLine": 13,
+        "startChar": 36,
+        "endLine": 13,
+        "endChar": 55
+      },
+      "revId": "a7b3be68dd36540b54bb848891f9bb9c9762fcbd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "009c14d3_c816b47c",
@@ -14,6 +37,30 @@
       "writtenOn": "2023-04-04T02:58:25Z",
       "side": 1,
       "message": "Default settings are duplicated from config_base.cmake as config_base.cmake is included after the inclusion of this file.",
+      "range": {
+        "startLine": 8,
+        "startChar": 4,
+        "endLine": 8,
+        "endChar": 32
+      },
+      "revId": "a7b3be68dd36540b54bb848891f9bb9c9762fcbd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "611e17a6_e6015086",
+        "filename": "config/tfm_secure_log.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-04T03:18:50Z",
+      "side": 1,
+      "message": "I also move it here in build split: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/13193/50/secure_fw/config/tfm_secure_log.cmake",
+      "parentUuid": "009c14d3_c816b47c",
       "range": {
         "startLine": 8,
         "startChar": 4,
