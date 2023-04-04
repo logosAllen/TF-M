@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d7b32d6_016b4dcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-04-04T01:52:48Z",
+      "side": 1,
+      "message": "Good, can be a patch. I think the next thing is to decide if we could put ns_agent specific items into the ns_client_ext folder.",
+      "revId": "8166a1ef9521794f704f16e5d498d5540985cb31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7b52097_a51d72a9",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-04-04T01:52:48Z",
+      "side": 1,
+      "message": "\u0027d better change the line here.\n\nEven though we relaxed the column to 100, for some existing code that followed 80 column restriction, applying 100 cols would break the style for the existing code, especially for reviewers who still keep 80col in the Gerrit setting. (Someone just like the original setting instead of tweaking it).",
+      "range": {
+        "startLine": 209,
+        "startChar": 58,
+        "endLine": 209,
+        "endChar": 66
+      },
+      "revId": "8166a1ef9521794f704f16e5d498d5540985cb31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a465aad_95c5d89a",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-04-04T01:52:48Z",
+      "side": 1,
+      "message": "POSITION_TO_ENTRY is a loader helper. It is not a swiss knife for all typecast. You can just assign common_sfn_thread to thrd_entry as the type is identical.",
+      "range": {
+        "startLine": 230,
+        "startChar": 21,
+        "endLine": 230,
+        "endChar": 38
+      },
+      "revId": "8166a1ef9521794f704f16e5d498d5540985cb31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d0004b5_c18f44cf",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-04-04T01:52:48Z",
+      "side": 1,
+      "message": "Put this after the local variable declaring to be safer.",
+      "range": {
+        "startLine": 238,
+        "startChar": 10,
+        "endLine": 238,
+        "endChar": 25
+      },
+      "revId": "8166a1ef9521794f704f16e5d498d5540985cb31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7f95cdb_2c3d140c",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-04-04T01:52:48Z",
+      "side": 1,
+      "message": "Worth applying a TFM_ASSERT on it for these \"Should never be NULL\" variables.",
+      "range": {
+        "startLine": 249,
+        "startChar": 5,
+        "endLine": 249,
+        "endChar": 11
+      },
+      "revId": "8166a1ef9521794f704f16e5d498d5540985cb31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44f1e476_0fd61fb7",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-04-04T01:52:48Z",
+      "side": 1,
+      "message": "What will happen if Trustzone is not there?",
+      "range": {
+        "startLine": 254,
+        "startChar": 50,
+        "endLine": 254,
+        "endChar": 66
+      },
+      "revId": "8166a1ef9521794f704f16e5d498d5540985cb31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ad5cb7f_6ffa4dfd",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-04-04T01:52:48Z",
+      "side": 1,
+      "message": "Change line to support 80col.",
+      "range": {
+        "startLine": 270,
+        "startChar": 42,
+        "endLine": 270,
+        "endChar": 44
+      },
+      "revId": "8166a1ef9521794f704f16e5d498d5540985cb31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fae9b0ce_256e4826",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-04-04T01:52:48Z",
+      "side": 1,
+      "message": "You can leave empty lines between these lines to ease the reader:\n\n    THRD_INIT(...);\n    \u003cbr\u003e\n    thrd_entry \u003d ....;\n    \u003cbr\u003e\n    thrd_start(...);\n    \u003cbr\u003e\n  }",
+      "range": {
+        "startLine": 272,
+        "startChar": 4,
+        "endLine": 272,
+        "endChar": 14
+      },
+      "revId": "8166a1ef9521794f704f16e5d498d5540985cb31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7b03ec6_bc0b1f62",
+        "filename": "secure_fw/spm/include/load/partition_defs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-04-04T01:52:48Z",
+      "side": 1,
+      "message": "Maybe \"!!(a)\" can do the job. Investigate if \"!false \" is always 1.\n\nAnd 80cols here.",
+      "range": {
+        "startLine": 79,
+        "startChar": 8,
+        "endLine": 79,
+        "endChar": 31
+      },
+      "revId": "8166a1ef9521794f704f16e5d498d5540985cb31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
