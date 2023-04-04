@@ -34,6 +34,24 @@
       "parentUuid": "019d9ac7_740a496d",
       "revId": "ed23522953d48d04372c9390f180c96df497f9c2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54a44693_4f3db321",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 42
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-04-04T07:44:06Z",
+      "side": 1,
+      "message": "Of course. But I would like to highlight the difficulty in the current system where the source code of the other repositories get downloaded into the build folder.\nIt forces developers that are working in multiple repositories, i.e making changes to both mbedtls and trusted-firmware-m to manage the repositories manually.\nAs doing a clean build would delete the repositories, and any work you have.\nAnd being able to do clean builds freely is important, especially when it comes to cmake and its cache system.",
+      "parentUuid": "880d702e_961d78e4",
+      "revId": "ed23522953d48d04372c9390f180c96df497f9c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
