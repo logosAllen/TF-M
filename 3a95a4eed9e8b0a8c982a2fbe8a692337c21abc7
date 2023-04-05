@@ -57,6 +57,30 @@
       },
       "revId": "3a95a4eed9e8b0a8c982a2fbe8a692337c21abc7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc7a05cc_ba1ce276",
+        "filename": "lib/ext/mbedcrypto/0001-BUILD-Update-For-IAR-support.patch",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2023-04-05T12:19:36Z",
+      "side": 1,
+      "message": "without the change, IAR compilation reports warning [Pe020] and error [Pe065]\n asm volatile (\"ldr %0, [%1]\" : \"\u003dr\" (r) : \"r\" (p) :);\n      ^\n\"C:\\Data\\trustedlib\\iar\\u5_med\\lib\\ext\\mbedcrypto-src\\library\\constant_time.c\",80  Error[Pe020]:\n          identifier \"__asm__\" is undefined\n\n      asm volatile (\"ldr %0, [%1]\" : \"\u003dr\" (r) : \"r\" (p) :);\n          ^\n\"C:\\Data\\trustedlib\\iar\\u5_med\\lib\\ext\\mbedcrypto-src\\library\\constant_time.c\",80  Error[Pe065]:\n          expected a \";\"\n\nwith the fix ,compilation is passing and the generated assembly is \n00000000 \u003cmbedtls_get_unaligned_volatile_uint32\u003e:\n   0:\t6800      \tldr\tr0, [r0, #0]\n   2:\t4770      \tbx\tlr\nwhich seems fine. \nI noticed that   __aarch64__ is wrongly patched ...",
+      "parentUuid": "fffab03e_0a2cc940",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 19
+      },
+      "revId": "3a95a4eed9e8b0a8c982a2fbe8a692337c21abc7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
