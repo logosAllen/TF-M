@@ -81,6 +81,30 @@
       },
       "revId": "3a95a4eed9e8b0a8c982a2fbe8a692337c21abc7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a8ea84e_51c786cd",
+        "filename": "lib/ext/mbedcrypto/0001-BUILD-Update-For-IAR-support.patch",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-04-05T13:07:39Z",
+      "side": 1,
+      "message": "Thanks - I had another look into docs and it seems that asm is a GNU extension. In this case for some reason it might get preprocessed to __asm__ which is not recognized by IAR. __asm would be the safer option here. For more details on why this is happening though we would need to have somebody from IAR have a look into this, but at the moment I don\u0027t think they\u0027re monitoring the TF-M project.",
+      "parentUuid": "dc7a05cc_ba1ce276",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 19
+      },
+      "revId": "3a95a4eed9e8b0a8c982a2fbe8a692337c21abc7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
