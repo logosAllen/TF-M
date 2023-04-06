@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26b901be_e18dab5d",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-06T02:44:10Z",
+      "side": 1,
+      "message": "Perhaps this could be wrapped into a set_caller_data() function?\nNot sure which one is better.",
+      "range": {
+        "startLine": 384,
+        "startChar": 4,
+        "endLine": 390,
+        "endChar": 5
+      },
+      "revId": "422d64d9f173a94cfdd308b1543c6ca2503cb909",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb03598f_d1a94e70",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_rpc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-06T02:44:10Z",
+      "side": 1,
+      "message": "Can this be removed?",
+      "range": {
+        "startLine": 208,
+        "startChar": 8,
+        "endLine": 208,
+        "endChar": 31
+      },
+      "revId": "422d64d9f173a94cfdd308b1543c6ca2503cb909",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f60469ba_f6b3e1fb",
+        "filename": "secure_fw/spm/include/load/partition_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-06T02:44:10Z",
+      "side": 1,
+      "message": "Should this be TFM_PARTITION_NS_AGENT_MAILBOX or TFM_MULTI_CORE_TOPOLOGY?",
+      "range": {
+        "startLine": 77,
+        "startChar": 7,
+        "endLine": 77,
+        "endChar": 30
+      },
+      "revId": "422d64d9f173a94cfdd308b1543c6ca2503cb909",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
