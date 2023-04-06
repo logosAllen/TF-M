@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1eaf6ac7_f6e8dea4",
+        "filename": "docs/design_docs/dual-cpu/communication_prototype_between_nspe_and_spe_in_dual_core_systems.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-06T03:00:54Z",
+      "side": 1,
+      "message": "It could be too implementation specific.\n\nThis API can be implemented in various ways. For example, it can wrap both cases of RPC is enabled or not, to simplify the main routine.\nProbably it should be more precise to require non-NULL return when multi-core platform does enable this implementation. Alternatively, you can highlight this in connection_t structure.",
+      "range": {
+        "startLine": 452,
+        "startChar": 11,
+        "endLine": 452,
+        "endChar": 42
+      },
+      "revId": "422d64d9f173a94cfdd308b1543c6ca2503cb909",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f333cfb9_4426f379",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-06T03:00:54Z",
+      "side": 1,
+      "message": "This preprocess directive can be skipped as IS_NS_AGENT_MBOX() is always false when TFM_PARTITION_NS_AGENT_MAILBOX is not enabled.",
+      "range": {
+        "startLine": 383,
+        "startChar": 7,
+        "endLine": 383,
+        "endChar": 37
+      },
+      "revId": "422d64d9f173a94cfdd308b1543c6ca2503cb909",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "26b901be_e18dab5d",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
         "patchSetId": 2
@@ -65,6 +111,98 @@
         "startChar": 7,
         "endLine": 77,
         "endChar": 30
+      },
+      "revId": "422d64d9f173a94cfdd308b1543c6ca2503cb909",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "136f0c34_3e99e862",
+        "filename": "secure_fw/spm/include/load/partition_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-06T03:00:54Z",
+      "side": 1,
+      "message": "Should it check TFM_PARTITION_NS_AGENT_MAILBOX instead? The following branches only check MAILBOX agent.",
+      "range": {
+        "startLine": 77,
+        "startChar": 7,
+        "endLine": 77,
+        "endChar": 30
+      },
+      "revId": "422d64d9f173a94cfdd308b1543c6ca2503cb909",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "097e7139_f0f50423",
+        "filename": "secure_fw/spm/include/load/partition_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-06T03:00:54Z",
+      "side": 1,
+      "message": "Can it be extended to MAILBOX? It might look more clear and aligned with other definitions.",
+      "range": {
+        "startLine": 78,
+        "startChar": 20,
+        "endLine": 78,
+        "endChar": 24
+      },
+      "revId": "422d64d9f173a94cfdd308b1543c6ca2503cb909",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa10e74b_0ea68ee1",
+        "filename": "secure_fw/spm/include/load/partition_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-06T03:00:54Z",
+      "side": 1,
+      "message": "Perhaps we can tweak the Partition flag a bit.\nThere is a NS_AGENT bit and a NS_AGENT_TZ bit. There are only 2 ns agents now whilst the flat bits is quite not straightforward.\nTZ:  NS_AGENT \u0026\u0026 NS_AGENT_TZ \nmailbox: NS_AGENT \u0026\u0026 !NS_AGENT_TZ\n\nWhy not switch NS_AGENT into NS_AGENT_MAILBOX?\nTherefore,\nTZ: NS_AGENT_TZ \nmailbox: NS_AGENT_MAILBOX\nIt just requires a tiny change to IS_NS_AGENT() but can simplify IS_NS_AGENT_MAILBOX()/IS_NS_AGENT_TZ() a lot.",
+      "range": {
+        "startLine": 80,
+        "startChar": 57,
+        "endLine": 80,
+        "endChar": 78
+      },
+      "revId": "422d64d9f173a94cfdd308b1543c6ca2503cb909",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e79a935_036cf183",
+        "filename": "secure_fw/spm/include/load/partition_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-06T03:00:54Z",
+      "side": 1,
+      "message": "I believe you are aligning with the coding style above. IIRC, they were split as such since line limit was 80 char.\nI\u0027d suggest to combine line 79 and line 80 in a single line. Imo, it will become much clear to show the \u0026 logic. The line limit is 100 char now so no worries.\n\n(It could be simplified further if the partition flag bits can be enhanced.)",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 80
       },
       "revId": "422d64d9f173a94cfdd308b1543c6ca2503cb909",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
