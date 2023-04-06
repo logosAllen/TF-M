@@ -106,9 +106,9 @@ assets. As the agent has the capability to forward and represent non-secure
 clients, it is the agent's duty to identify the non-secure clients it is
 representing.
 
-Updated Programming Items
-=========================
-These Client APIs are the expansion based on the standard Client APIs:
+Updated Programming Concepts
+============================
+These Client APIs are expanded from the standard Client APIs:
 
 - ``agent_psa_connect`` is extended from ``psa_connect``.
 - ``agent_psa_call`` is extended from ``psa_call``.
@@ -271,6 +271,151 @@ Code Example
 .. note::
   ``__customized*`` API are implementation-specific APIs to be implemented by
   the mailbox Agent developer.
+
+****************************
+API implementation reference
+****************************
+Takes ``psa_call`` as the example here to showcase the difference between the
+interface and its calling implementation logic. The implementation logic for
+``psa_call`` in SPM is:
+
+.. code-block:: c
+
+  psa_status_t tfm_spm_client_psa_call(psa_handle_t handle,
+                                       uint32_t ctrl_param,
+                                       const psa_invec *inptr,
+                                       psa_outvec *outptr)
+
+And the prototype for agent-specific ``agent_psa_call``:
+
+.. code-block:: c
+
+  psa_status_t agent_psa_call(psa_handle_t handle, int32_t type,
+                              client_vectors_t *vecs, client_param_t *params);
+
+And what SPM needs to do for this agent-specific API:
+
+  - Update the ``psa_msg_t::client_id`` to a negative value representing in
+    ``client_param_t::client_id``.
+  - Record the ``client_param_t::client_data`` somewhere for later reply usage.
+  - Performing the above actions for mailbox agents in
+    ``tfm_spm_client_psa_call``.
+
+Then it is obvious that these specific actions and parameters are needed by
+specific callers (agents). Calling a specific handler for these actions and
+passing the parameters in an implied place (local storage e.g.) can save the
+parameter numbers for ``tfm_spm_client_psa_call`` and makes the API
+implementation more efficient. The example:
+
+.. code-block:: c
+
+  psa_status_t tfm_spm_client_psa_call(psa_handle_t handle,
+                                       uint32_t ctrl_param,
+                                       const psa_invec *inptr,
+                                       psa_outvec *outptr)
+  {
+      ...
+      if (CALLER()->flags & MAILBOX_AGENT) {
+          post_handling_mailbox(p_connection);
+      }
+      ...
+  }
+
+  void post_handling_mailbox(connection_t *p_conn)
+  {
+      p_conn->msg.client_id   = LOCAL_STORAGE()->client_param.ns_client_id;
+      p_conn->msg.client_data = LOCAL_STORAGE()->client_param.client_data;
+  }
+
+The agent private data ``client_param_t::client_data`` can be saved in the
+caller (clent) data structure, and using another agent-specific handler to
+set it back to caller data when ``psa_get`` is called.
+
+SPM local storage
+=================
+The local storage mechanism can be similar to what SPRTL does. The stack top
+is still the ideal place. For Armv8m, shifting the xSPLIM to detect stack
+overflow is an advantage. For earlier architecture versions, a global variable
+recording the stack top can be the allocating indicator.
+
+.. important::
+  This mechanism may conflict with some private 'alloca' implementations,
+  remember the local storage must be put at the top of the stack,
+  and `alloca` working buffer is put after (usually higher addresses for the
+  descending stack case) the local storage data.
+
+Example:
+
+.. code-block:: c
+
+  void *claim_local_storage(uint32_t sz)
+  {
+      PSPLIM += sz;
+      return PSPLIM;
+  }
+
+Customized manifest attribute
+=============================
+Two extra customized manifest attributes are added:
+
+============= ====================================================
+Name          Description
+============= ====================================================
+ns_client     Indicate if manifest owner is an Agent.
+------------- ----------------------------------------------------
+ns_client_ids Possible non-secure Client ID values (<0).
+============= ====================================================
+
+Attribute 'ns_client_ids' can be a set of numbers, or it can use a range
+expression such as [min, max]. The tooling can detect ID overlap between
+multiple non-secure agents.
+
+***********************
+Manifest tooling update
+***********************
+The manifest for agents involves specific keys ('ns_agent' e.g.), these keys
+give hints of ``short-cut`` which can be abused easily. Some limitations need
+to be performed in the manifest tool, in case general secure service
+development would reference these keys.
+
+.. note::
+  The limitations can mitigate the abuse but can't prevent it, as developers
+  own all the source code they are working with.
+
+One mechanism: adding a confirmation in the partition list file.
+
+.. parsed-literal::
+
+  "description": "Non-Secure Mailbox Agent",
+  "manifest": "${CMAKE_SOURCE_DIR}/secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.yaml",
+  "confirm_customized_settings": "ns_agent","other_option",
+
+The tool reports errors when "ns_agent" is used in "ns_agent_mailbox.yaml"
+if there is no confirmation here.
+
+***********************************
+Runtime programming characteristics
+***********************************
+
+Mailbox agent can't be blocked by Agent-specific APIs. It can be blocked when:
+
+- It is calling standard PSA Client APIs.
+- It is calling ``psa_wait``.
+
+IDLE processing
+===============
+There can be only ONE place to enter IDLE:
+
+- If there is a Trustzone-based NSPE, NSPE is the place entering IDLE.
+- If the SPE contains only mailbox-based NSPEs, entering IDLE can happen in
+  the partition with the lowest priority.
+
+Hence the solution is:
+
+- An IDLE entering API is provided in SPRTL.
+- A partition without specific flag can't call this API.
+- The manifest tooling counts the partitions with this specific flag, and
+  assert errors when multiple instances are found.
 
 --------------
 
