@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c117402_347e0b9e",
+        "filename": "platform/ext/target/arm/rss/common/provisioning/bl1_provisioning.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-04-06T16:01:35Z",
+      "side": 1,
+      "message": "Looks like this error wouldn\u0027t be handled correctly if the caller is just testing the boolean value.",
+      "range": {
+        "startLine": 35,
+        "startChar": 15,
+        "endLine": 35,
+        "endChar": 38
+      },
+      "revId": "87e04e95ea3e8ac677fa9ad8e1932a900fd46bcc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44422f9d_4d6794a3",
+        "filename": "platform/ext/target/arm/rss/common/provisioning/bl1_provisioning.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-04-06T16:01:35Z",
+      "side": 1,
+      "message": "void",
+      "range": {
+        "startLine": 42,
+        "startChar": 41,
+        "endLine": 42,
+        "endChar": 43
+      },
+      "revId": "87e04e95ea3e8ac677fa9ad8e1932a900fd46bcc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69aa54c1_514de8d4",
+        "filename": "platform/ext/target/arm/rss/common/provisioning/bl1_provisioning.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-04-06T16:01:35Z",
+      "side": 1,
+      "message": "These GPIO values should be named with #defines to make it clear what they represent",
+      "range": {
+        "startLine": 91,
+        "startChar": 17,
+        "endLine": 91,
+        "endChar": 20
+      },
+      "revId": "87e04e95ea3e8ac677fa9ad8e1932a900fd46bcc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe5fa900_0ff2732f",
+        "filename": "platform/ext/target/arm/rss/common/provisioning/bl1_provisioning.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-04-06T16:01:35Z",
+      "side": 1,
+      "message": "void",
+      "range": {
+        "startLine": 124,
+        "startChar": 38,
+        "endLine": 124,
+        "endChar": 40
+      },
+      "revId": "87e04e95ea3e8ac677fa9ad8e1932a900fd46bcc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05fcd12d_571e694b",
+        "filename": "platform/ext/target/arm/rss/common/provisioning/bl1_provisioning.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-04-06T16:01:35Z",
+      "side": 1,
+      "message": "Looks unnecessary, just casting to the existing type",
+      "range": {
+        "startLine": 155,
+        "startChar": 42,
+        "endLine": 155,
+        "endChar": 64
+      },
+      "revId": "87e04e95ea3e8ac677fa9ad8e1932a900fd46bcc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1ea27c7_bb5317b4",
+        "filename": "platform/ext/target/arm/rss/common/provisioning/bundle_cm/cm_provisioning_code.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-04-06T16:01:35Z",
+      "side": 1,
+      "message": "void",
+      "range": {
+        "startLine": 16,
+        "startChar": 73,
+        "endLine": 16,
+        "endChar": 75
+      },
+      "revId": "87e04e95ea3e8ac677fa9ad8e1932a900fd46bcc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46acdc8b_a78ff719",
+        "filename": "platform/ext/target/arm/rss/common/provisioning/bundle_dm/dm_provisioning_code.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-04-06T16:01:35Z",
+      "side": 1,
+      "message": "void",
+      "range": {
+        "startLine": 16,
+        "startChar": 73,
+        "endLine": 16,
+        "endChar": 75
+      },
+      "revId": "87e04e95ea3e8ac677fa9ad8e1932a900fd46bcc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cded4f2_ee97734f",
+        "filename": "platform/ext/target/arm/rss/common/provisioning/rss_create_provisioning_bundle.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-04-06T16:01:35Z",
+      "side": 1,
+      "message": "Is it left in intentionally?",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 86
+      },
+      "revId": "87e04e95ea3e8ac677fa9ad8e1932a900fd46bcc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
