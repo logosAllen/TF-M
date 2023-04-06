@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4bc9574e_0f704289",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-04-06T23:22:39Z",
+      "side": 1,
+      "message": "IS_AGENT_MBOX() is always false, but p_connection-\u003ecaller_data is itself conditional:\n\nsecure_fw/spm/cmsis_psa/spm.h:\n\n#ifdef TFM_PARTITION_NS_AGENT_MAILBOX\n    const void *caller_data;            /*\n                                         * Pointer to the private data of the\n                                         * caller. It identifies the NSPE PSA\n                                         * client calls in multi-core topology\n                                         */\n#endif\n\nso this condition prevents a compilation error. There are actually three cases being handled here:\n1. mailbox supported and caller is ns_agent_mailbox\n2. mailbox supported and caller is not ns_agent_mailbox\n3. mailbox not supported",
+      "parentUuid": "f333cfb9_4426f379",
+      "range": {
+        "startLine": 383,
+        "startChar": 7,
+        "endLine": 383,
+        "endChar": 37
+      },
+      "revId": "422d64d9f173a94cfdd308b1543c6ca2503cb909",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "26b901be_e18dab5d",
         "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
         "patchSetId": 2
@@ -89,6 +113,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f136eb97_c0d8f8e8",
+        "filename": "secure_fw/spm/cmsis_psa/spm_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-04-06T23:22:39Z",
+      "side": 1,
+      "message": "I looked at moving it into tfm_rpc_set_caller_data() but it doesn\u0027t feel right for that code to look at p_connection-\u003ep_client-\u003ep_ldinf.\n\nI could make it a static function within this file. I guess in that case it would probably make sense to pass p_ldinf as a third parameter, or a bool caller_is_ns_agent_mailbox.\n\nI\u0027m not convinced that would be cleaner.",
+      "parentUuid": "26b901be_e18dab5d",
+      "range": {
+        "startLine": 384,
+        "startChar": 4,
+        "endLine": 390,
+        "endChar": 5
+      },
+      "revId": "422d64d9f173a94cfdd308b1543c6ca2503cb909",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cb03598f_d1a94e70",
         "filename": "secure_fw/spm/cmsis_psa/tfm_rpc.h",
         "patchSetId": 2
@@ -100,6 +148,30 @@
       "writtenOn": "2023-04-06T02:44:10Z",
       "side": 1,
       "message": "Can this be removed?",
+      "range": {
+        "startLine": 208,
+        "startChar": 8,
+        "endLine": 208,
+        "endChar": 31
+      },
+      "revId": "422d64d9f173a94cfdd308b1543c6ca2503cb909",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6ea3ddb_01998d4b",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_rpc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-04-06T23:22:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb03598f_d1a94e70",
       "range": {
         "startLine": 208,
         "startChar": 8,
@@ -158,6 +230,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "24950b77_57eeff87",
+        "filename": "secure_fw/spm/include/load/partition_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-04-06T23:22:39Z",
+      "side": 1,
+      "message": "Good question :-)\n\nI originally picked TFM_MULTI_CORE_TOPOLOGY here to correspond to CONFIG_TFM_USE_TRUSTZONE at line 70. Of course they\u0027re always equal today. I was thinking that TFM_MULTI_CORE_TOPOLOGY is broader, but maybe that\u0027s not true - you could conceivably have a multi-core system that uses some other ns_agent and you could in theory use ns_agent_mailbox on a single-core system.\n\nTFM_PARTITION_NS_AGENT_MAILBOX is a clearer match for the test.\n\nThen I wonder if I should change line 70, but in that case CONFIG_TFM_USE_TRUSTZONE is clearly broader than TFM_PARTITION_NS_AGENT_TZ because you can\u0027t ever use ns_agent_tz on a system without TrustZone.",
+      "parentUuid": "f60469ba_f6b3e1fb",
+      "range": {
+        "startLine": 77,
+        "startChar": 7,
+        "endLine": 77,
+        "endChar": 30
+      },
+      "revId": "422d64d9f173a94cfdd308b1543c6ca2503cb909",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4666cee1_51265ef1",
+        "filename": "secure_fw/spm/include/load/partition_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-04-06T23:22:39Z",
+      "side": 1,
+      "message": "See my reply to Kevin.",
+      "parentUuid": "136f0c34_3e99e862",
+      "range": {
+        "startLine": 77,
+        "startChar": 7,
+        "endLine": 77,
+        "endChar": 30
+      },
+      "revId": "422d64d9f173a94cfdd308b1543c6ca2503cb909",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "097e7139_f0f50423",
         "filename": "secure_fw/spm/include/load/partition_defs.h",
         "patchSetId": 2
@@ -169,6 +289,30 @@
       "writtenOn": "2023-04-06T03:00:54Z",
       "side": 1,
       "message": "Can it be extended to MAILBOX? It might look more clear and aligned with other definitions.",
+      "range": {
+        "startLine": 78,
+        "startChar": 20,
+        "endLine": 78,
+        "endChar": 24
+      },
+      "revId": "422d64d9f173a94cfdd308b1543c6ca2503cb909",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3915e92_e2af9f9a",
+        "filename": "secure_fw/spm/include/load/partition_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-04-06T23:22:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "097e7139_f0f50423",
       "range": {
         "startLine": 78,
         "startChar": 20,
@@ -220,6 +364,54 @@
         "startChar": 0,
         "endLine": 80,
         "endChar": 80
+      },
+      "revId": "422d64d9f173a94cfdd308b1543c6ca2503cb909",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90c30598_8e43e650",
+        "filename": "secure_fw/spm/include/load/partition_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-04-06T23:22:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e79a935_036cf183",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 80
+      },
+      "revId": "422d64d9f173a94cfdd308b1543c6ca2503cb909",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27c5e55f_e68a707f",
+        "filename": "secure_fw/spm/include/load/partition_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-04-06T23:22:39Z",
+      "side": 1,
+      "message": "I\u0027ll do that as a separate patch.",
+      "parentUuid": "fa10e74b_0ea68ee1",
+      "range": {
+        "startLine": 80,
+        "startChar": 57,
+        "endLine": 80,
+        "endChar": 78
       },
       "revId": "422d64d9f173a94cfdd308b1543c6ca2503cb909",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
