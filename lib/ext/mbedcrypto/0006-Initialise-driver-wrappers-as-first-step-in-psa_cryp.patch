@@ -11,26 +11,27 @@ initialisation sequence.
 
 Signed-off-by: Antonio de Angelis <antonio.deangelis@arm.com>
 ---
- library/psa_crypto.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ library/psa_crypto.c | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/library/psa_crypto.c b/library/psa_crypto.c
-index df7776f39..6fe509c28 100644
+index df7776f39..0dbe3930e 100644
 --- a/library/psa_crypto.c
 +++ b/library/psa_crypto.c
-@@ -7148,6 +7148,11 @@ psa_status_t psa_crypto_init(void)
+@@ -7147,6 +7147,12 @@ psa_status_t psa_crypto_init(void)
+     if (global_data.initialized != 0) {
          return PSA_SUCCESS;
      }
- 
++    /*  Initialize key slot , for driver relying on key slot
++     *  For their initialization */
 +    status = psa_initialize_key_slots();
 +    if (status != PSA_SUCCESS) {
 +        goto exit;
 +    }
-+
+ 
      /* Init drivers */
      status = psa_driver_wrapper_init();
-     if (status != PSA_SUCCESS) {
-@@ -7164,11 +7169,6 @@ psa_status_t psa_crypto_init(void)
+@@ -7164,11 +7170,6 @@ psa_status_t psa_crypto_init(void)
      }
      global_data.rng_state = RNG_SEEDED;
  
