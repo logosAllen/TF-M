@@ -16,6 +16,24 @@
       "message": "Without this change, se driver in platform stm/b_u585i_iot02a is not working",
       "revId": "75682bbea830636053ec8722c58d4e3ccb4a6890",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2577b8e_ce5d811b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-04-06T16:54:19Z",
+      "side": 1,
+      "message": "Hi Michel, I think I have fixed that same issue yesterday with the following patch:\n\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/20377\n\ncould you check if your fix is really required? I can\u0027t see very easily from this diff if it is doing anything differently. Thanks",
+      "parentUuid": "7c4f1adf_4b0fd2f9",
+      "revId": "75682bbea830636053ec8722c58d4e3ccb4a6890",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
