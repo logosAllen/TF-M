@@ -359,6 +359,7 @@ uint64_t ipc_schedule(void)
                 tfm_core_panic();
             }
         }
+
         ARCH_FLUSH_FP_CONTEXT();
 
         AAPCS_DUAL_U32_SET_A1(ctx_ctrls, (uint32_t)pth_next->p_context_ctrl);
