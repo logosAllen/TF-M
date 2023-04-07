@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "adc922e7_d1c9a8f8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 50
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-07T06:07:51Z",
+      "side": 1,
+      "message": "Also, some CMAKE_SOURCE_DIR are kept, e.g. the cmake/install.cmake and the config/kconfig.cmake.\nAre they intentional?\nAnd some new files e.g. profile_xxx.conf might need your attention.\nDo you only change those that need to be changed?",
+      "parentUuid": "32dbfeb8_4a42cfae",
+      "range": {
+        "startLine": 14,
+        "startChar": 14,
+        "endLine": 14,
+        "endChar": 29
+      },
+      "revId": "d822de135ee641efa6137af56c5b98bf873c395b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "011b996c_563b0987",
         "filename": "config/kconfig.cmake",
         "patchSetId": 50
