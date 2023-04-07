@@ -140,8 +140,6 @@ target_sources(platform_s
         native_drivers/dma350_ch_drv.c
         native_drivers/kmu_drv.c
         native_drivers/sic_drv.c
-        native_drivers/mhu_v2_x.c
-        native_drivers/mhu_wrapper_v2_x.c
         native_drivers/ppc_rss_drv.c
         ${PLATFORM_DIR}/ext/target/arm/drivers/counter/armv8m/syscounter_armv8-m_cntrl_drv.c
         ${PLATFORM_DIR}/ext/target/arm/drivers/mpc_sie/mpc_sie_drv.c
@@ -227,7 +225,6 @@ target_sources(platform_bl2
         $<$<BOOL:${PLATFORM_HAS_BOOT_DMA}>:${CMAKE_CURRENT_SOURCE_DIR}/native_drivers/dma350_drv.c>
         native_drivers/kmu_drv.c
         native_drivers/sic_drv.c
-        native_drivers/mhu_v2_x.c
         $<$<BOOL:${RSS_DEBUG_UART}>:${CMAKE_CURRENT_SOURCE_DIR}/cmsis_drivers/Driver_USART_cmsdk.c>
         $<$<BOOL:${RSS_DEBUG_UART}>:${PLATFORM_DIR}/ext/target/arm/drivers/usart/cmsdk/uart_cmsdk_drv.c>
         native_drivers/lcm_drv.c
@@ -371,6 +368,31 @@ target_compile_definitions(platform_bl1_2
 
 if(RSS_USE_HOST_FLASH)
     add_subdirectory(./fip_parser)
+endif()
+
+#========================== MHU ===============================================#
+
+if(PLAT_MHU_VERSION EQUAL 2)
+    target_sources(platform_s
+        PRIVATE
+            native_drivers/mhu_v2_x.c
+            native_drivers/mhu_wrapper_v2_x.c
+    )
+    target_sources(platform_bl2
+        PRIVATE
+            native_drivers/mhu_v2_x.c
+    )
+elseif(PLAT_MHU_VERSION EQUAL 3)
+    target_sources(platform_s
+        PRIVATE
+            native_drivers/mhu_v3_x.c
+            native_drivers/mhu_wrapper_v3_x.c
+    )
+    target_sources(platform_bl2
+        PRIVATE
+            native_drivers/mhu_v3_x.c
+            native_drivers/mhu_wrapper_v3_x.c
+    )
 endif()
 
 #========================= ns_agent_mailbox ===================================#
