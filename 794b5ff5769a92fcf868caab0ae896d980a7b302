@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "560935d8_ce74922f",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 43
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-07T07:58:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d2975248_a63229db",
+      "range": {
+        "startLine": 59,
+        "startChar": 24,
+        "endLine": 59,
+        "endChar": 56
+      },
+      "revId": "794b5ff5769a92fcf868caab0ae896d980a7b302",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76408bad_133d91a6",
@@ -97,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c41fef83_2c7523d0",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 43
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-07T07:58:33Z",
+      "side": 1,
+      "message": "For non-clean build?",
+      "parentUuid": "d9971469_5a57529f",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 69
+      },
+      "revId": "794b5ff5769a92fcf868caab0ae896d980a7b302",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da4b27f2_efc99a1b",
         "filename": "cmake/add_shared_repo_path.cmake",
         "patchSetId": 43
@@ -132,6 +180,30 @@
       "side": 1,
       "message": "It is just a general check. The repo path could be a special format as it can be eventually consumed by a vendor/app specific download approach.",
       "parentUuid": "da4b27f2_efc99a1b",
+      "range": {
+        "startLine": 37,
+        "startChar": 16,
+        "endLine": 37,
+        "endChar": 24
+      },
+      "revId": "794b5ff5769a92fcf868caab0ae896d980a7b302",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "278f6822_be3b2c3d",
+        "filename": "cmake/add_shared_repo_path.cmake",
+        "patchSetId": 43
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-07T07:58:33Z",
+      "side": 1,
+      "message": "So are you saying that this function is not only called by the remote fetch library?",
+      "parentUuid": "f85abece_c25b1c3d",
       "range": {
         "startLine": 37,
         "startChar": 16,
