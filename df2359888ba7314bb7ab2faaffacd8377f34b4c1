@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b348c03_d6da3665",
+        "filename": "config/set_root_config.cmake",
+        "patchSetId": 77
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-07T08:53:21Z",
+      "side": 1,
+      "message": "You can use \"OPTIONAL\" in the include command instead.",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 51
+      },
+      "revId": "df2359888ba7314bb7ab2faaffacd8377f34b4c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad50f0dc_03926efc",
+        "filename": "config/set_root_config.cmake",
+        "patchSetId": 77
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-07T08:53:21Z",
+      "side": 1,
+      "message": "I think it is implemented now.\nCould you double confirm?",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 35
+      },
+      "revId": "df2359888ba7314bb7ab2faaffacd8377f34b4c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35caa83c_1959da12",
+        "filename": "secure_fw/config/set_spe_config.cmake",
+        "patchSetId": 77
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-07T08:53:21Z",
+      "side": 1,
+      "message": "Use OPTIONAL instead.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 34
+      },
+      "revId": "df2359888ba7314bb7ab2faaffacd8377f34b4c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89b559c3_29831faf",
+        "filename": "secure_fw/config/set_spe_config.cmake",
+        "patchSetId": 77
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-07T08:53:21Z",
+      "side": 1,
+      "message": "Is this quired to duplicate (the inclusion) to the set_root_config.cmake?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 40
+      },
+      "revId": "df2359888ba7314bb7ab2faaffacd8377f34b4c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
