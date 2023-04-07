@@ -76,6 +76,7 @@ set(CONFIG_TFM_USE_TRUSTZONE            ON)
 set(TFM_MULTI_CORE_TOPOLOGY             ON)
 set(MCUBOOT_DATA_SHARING                ON)
 set(TFM_PARTITION_MEASURED_BOOT         ON)
+set(PLAT_MHU_VERSION                    2)
 
 set(RSS_AMOUNT                          1          CACHE STRING  "Amount of RSSes in the system")
 
