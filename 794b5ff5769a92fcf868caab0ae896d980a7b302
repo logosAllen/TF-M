@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a2e69a4_367f87cc",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 43
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-07T06:35:36Z",
+      "side": 1,
+      "message": "This patch does not work for test repo.\nIt\u0027s because when the test repo is downloaded, the SHARED_REPO_PATH_FILE does not exist.\nMoving these codes forward can make it work.",
+      "range": {
+        "startLine": 59,
+        "startChar": 24,
+        "endLine": 59,
+        "endChar": 56
+      },
+      "revId": "794b5ff5769a92fcf868caab0ae896d980a7b302",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76408bad_133d91a6",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 43
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-07T06:35:36Z",
+      "side": 1,
+      "message": "What\u0027s this for?",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 69
+      },
+      "revId": "794b5ff5769a92fcf868caab0ae896d980a7b302",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da4b27f2_efc99a1b",
+        "filename": "cmake/add_shared_repo_path.cmake",
+        "patchSetId": 43
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-07T06:35:36Z",
+      "side": 1,
+      "message": "Why WARNING instead of ERROR?",
+      "range": {
+        "startLine": 37,
+        "startChar": 16,
+        "endLine": 37,
+        "endChar": 24
+      },
+      "revId": "794b5ff5769a92fcf868caab0ae896d980a7b302",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f28a48a1_6ce1708e",
+        "filename": "cmake/add_shared_repo_path.cmake",
+        "patchSetId": 43
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-07T06:35:36Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 42,
+        "startChar": 16,
+        "endLine": 42,
+        "endChar": 24
+      },
+      "revId": "794b5ff5769a92fcf868caab0ae896d980a7b302",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
