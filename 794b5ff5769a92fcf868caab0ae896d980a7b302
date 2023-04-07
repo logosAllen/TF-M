@@ -145,6 +145,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1f5bc79_b7371516",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 43
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-07T08:45:53Z",
+      "side": 1,
+      "message": "TBH, I didn\u0027t really figure out the actual use case of keeping a previous version.\nWill skip this step.",
+      "parentUuid": "c41fef83_2c7523d0",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 69
+      },
+      "revId": "794b5ff5769a92fcf868caab0ae896d980a7b302",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da4b27f2_efc99a1b",
         "filename": "cmake/add_shared_repo_path.cmake",
         "patchSetId": 43
@@ -204,6 +228,30 @@
       "side": 1,
       "message": "So are you saying that this function is not only called by the remote fetch library?",
       "parentUuid": "f85abece_c25b1c3d",
+      "range": {
+        "startLine": 37,
+        "startChar": 16,
+        "endLine": 37,
+        "endChar": 24
+      },
+      "revId": "794b5ff5769a92fcf868caab0ae896d980a7b302",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f015ac4_2870ec7d",
+        "filename": "cmake/add_shared_repo_path.cmake",
+        "patchSetId": 43
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-07T08:45:53Z",
+      "side": 1,
+      "message": "Hmmm\nAt very beginning, this function was implemented outside remote fetch library.\nI think you are right. It shall return error if it is called in remote fetch.",
+      "parentUuid": "278f6822_be3b2c3d",
       "range": {
         "startLine": 37,
         "startChar": 16,
