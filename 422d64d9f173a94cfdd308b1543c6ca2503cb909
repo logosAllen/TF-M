@@ -350,6 +350,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be0b869a_6fe36b37",
+        "filename": "secure_fw/spm/include/load/partition_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-04-07T10:07:42Z",
+      "side": 1,
+      "message": "TFM_PARTITION_NS_AGENT_MAILBOX is for deciding if this agent needs to be included in the build, so it can be a configuration item name but does not need to be converted into a C-preprocessor explicitly.\n\nAnd CONFIG_TFM_USE_TRUSTZONE sounds proper for controlling the compiling.",
+      "parentUuid": "c793d290_1d7bf6c7",
+      "range": {
+        "startLine": 77,
+        "startChar": 7,
+        "endLine": 77,
+        "endChar": 30
+      },
+      "revId": "422d64d9f173a94cfdd308b1543c6ca2503cb909",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "097e7139_f0f50423",
         "filename": "secure_fw/spm/include/load/partition_defs.h",
         "patchSetId": 2
