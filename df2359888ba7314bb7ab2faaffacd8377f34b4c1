@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "487b0dad_25ffff62",
+        "filename": "config/set_root_config.cmake",
+        "patchSetId": 77
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-07T08:55:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0b348c03_d6da3665",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 51
+      },
+      "revId": "df2359888ba7314bb7ab2faaffacd8377f34b4c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad50f0dc_03926efc",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-07T08:53:21Z",
       "side": 1,
       "message": "I think it is implemented now.\nCould you double confirm?",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 35
+      },
+      "revId": "df2359888ba7314bb7ab2faaffacd8377f34b4c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c03dfe6_2001020f",
+        "filename": "config/set_root_config.cmake",
+        "patchSetId": 77
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-07T08:55:59Z",
+      "side": 1,
+      "message": "It is not fully rebased yet. Will update it later.",
+      "parentUuid": "ad50f0dc_03926efc",
       "range": {
         "startLine": 38,
         "startChar": 0,
@@ -83,6 +131,30 @@
       "writtenOn": "2023-04-07T08:53:21Z",
       "side": 1,
       "message": "Is this quired to duplicate (the inclusion) to the set_root_config.cmake?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 40
+      },
+      "revId": "df2359888ba7314bb7ab2faaffacd8377f34b4c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9df0601_728132ab",
+        "filename": "secure_fw/config/set_spe_config.cmake",
+        "patchSetId": 77
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-07T08:55:59Z",
+      "side": 1,
+      "message": "Most of variables are not passed down from root project build.",
+      "parentUuid": "89b559c3_29831faf",
       "range": {
         "startLine": 18,
         "startChar": 0,
