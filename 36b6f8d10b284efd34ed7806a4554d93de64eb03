@@ -16,6 +16,23 @@
       "message": "Waiting for MCUboot tagging.",
       "revId": "36b6f8d10b284efd34ed7806a4554d93de64eb03",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adfdcc00_a08d449a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-04-07T06:04:32Z",
+      "side": 1,
+      "message": "Verified with https://ci.trustedfirmware.org/view/TF-M/job/tf-m-build-and-test/6896/",
+      "revId": "36b6f8d10b284efd34ed7806a4554d93de64eb03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
