@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "64d71dd9_c07504cb",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-04-07T08:36:51Z",
+      "side": 1,
+      "message": "no problem, will follow 80 columns",
+      "parentUuid": "f7b52097_a51d72a9",
+      "range": {
+        "startLine": 209,
+        "startChar": 58,
+        "endLine": 209,
+        "endChar": 66
+      },
+      "revId": "8166a1ef9521794f704f16e5d498d5540985cb31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a465aad_95c5d89a",
         "filename": "secure_fw/spm/ffm/backend_ipc.c",
         "patchSetId": 5
@@ -54,6 +78,30 @@
       "writtenOn": "2023-04-04T01:52:48Z",
       "side": 1,
       "message": "POSITION_TO_ENTRY is a loader helper. It is not a swiss knife for all typecast. You can just assign common_sfn_thread to thrd_entry as the type is identical.",
+      "range": {
+        "startLine": 230,
+        "startChar": 21,
+        "endLine": 230,
+        "endChar": 38
+      },
+      "revId": "8166a1ef9521794f704f16e5d498d5540985cb31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4cdccd9_2c28af97",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-04-07T08:36:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7a465aad_95c5d89a",
       "range": {
         "startLine": 230,
         "startChar": 21,
@@ -87,6 +135,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f00b99f8_994133ce",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-04-07T08:36:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8d0004b5_c18f44cf",
+      "range": {
+        "startLine": 238,
+        "startChar": 10,
+        "endLine": 238,
+        "endChar": 25
+      },
+      "revId": "8166a1ef9521794f704f16e5d498d5540985cb31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7f95cdb_2c3d140c",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-04-04T01:52:48Z",
       "side": 1,
       "message": "Worth applying a TFM_ASSERT on it for these \"Should never be NULL\" variables.",
+      "range": {
+        "startLine": 249,
+        "startChar": 5,
+        "endLine": 249,
+        "endChar": 11
+      },
+      "revId": "8166a1ef9521794f704f16e5d498d5540985cb31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc5023ca_7e2b63f5",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-04-07T08:36:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a7f95cdb_2c3d140c",
       "range": {
         "startLine": 249,
         "startChar": 5,
@@ -135,6 +231,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fba7ed19_66288f24",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-04-07T08:36:51Z",
+      "side": 1,
+      "message": "void implementation will be provided for no trustzone",
+      "parentUuid": "44f1e476_0fd61fb7",
+      "range": {
+        "startLine": 254,
+        "startChar": 50,
+        "endLine": 254,
+        "endChar": 66
+      },
+      "revId": "8166a1ef9521794f704f16e5d498d5540985cb31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ad5cb7f_6ffa4dfd",
         "filename": "secure_fw/spm/ffm/backend_ipc.c",
         "patchSetId": 5
@@ -146,6 +266,30 @@
       "writtenOn": "2023-04-04T01:52:48Z",
       "side": 1,
       "message": "Change line to support 80col.",
+      "range": {
+        "startLine": 270,
+        "startChar": 42,
+        "endLine": 270,
+        "endChar": 44
+      },
+      "revId": "8166a1ef9521794f704f16e5d498d5540985cb31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "020cb447_9f163dfd",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-04-07T08:36:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5ad5cb7f_6ffa4dfd",
       "range": {
         "startLine": 270,
         "startChar": 42,
@@ -179,6 +323,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "534e6089_1015567e",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-04-07T08:36:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fae9b0ce_256e4826",
+      "range": {
+        "startLine": 272,
+        "startChar": 4,
+        "endLine": 272,
+        "endChar": 14
+      },
+      "revId": "8166a1ef9521794f704f16e5d498d5540985cb31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7b03ec6_bc0b1f62",
@@ -192,6 +360,30 @@
       "writtenOn": "2023-04-04T01:52:48Z",
       "side": 1,
       "message": "Maybe \"!!(a)\" can do the job. Investigate if \"!false \" is always 1.\n\nAnd 80cols here.",
+      "range": {
+        "startLine": 79,
+        "startChar": 8,
+        "endLine": 79,
+        "endChar": 31
+      },
+      "revId": "8166a1ef9521794f704f16e5d498d5540985cb31",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "627b392f_16fa0564",
+        "filename": "secure_fw/spm/include/load/partition_defs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-04-07T08:36:51Z",
+      "side": 1,
+      "message": "debug with development studio, it is always 1",
+      "parentUuid": "f7b03ec6_bc0b1f62",
       "range": {
         "startLine": 79,
         "startChar": 8,
