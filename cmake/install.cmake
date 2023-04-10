@@ -84,6 +84,10 @@ if (TFM_PARTITION_CRYPTO)
                         ${INTERFACE_INC_DIR}/psa/crypto_types.h
                         ${INTERFACE_INC_DIR}/psa/crypto_values.h
             DESTINATION ${INSTALL_INTERFACE_INC_DIR}/psa)
+    if (NOT MBEDTLS_PSA_CRYPTO_PLATFORM_FILE)
+        install(FILES   ${INTERFACE_INC_DIR}/psa/crypto_platform.h
+                DESTINATION ${INSTALL_INTERFACE_INC_DIR}/psa)
+    endif()
     install(FILES       ${INTERFACE_INC_DIR}/tfm_crypto_defs.h
             DESTINATION ${INSTALL_INTERFACE_INC_DIR})
 endif()
