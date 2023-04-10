@@ -81,6 +81,30 @@
       },
       "revId": "3e87e41455491608b3430ab95a3041a392599ffc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d765653_005d0455",
+        "filename": "cmake/install.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-10T07:37:06Z",
+      "side": 1,
+      "message": "It is defined via Mbed TLS as a C macro: https://github.com/Mbed-TLS/mbedtls/blob/219f9780970d779b6e730350e02f6e758b9b7884/include/mbedtls/mbedtls_config.h#L3539\n\nI\u0027m not sure if a corresponding TF-M CMake flag can decide whether crypto_platform.h shall be install.\nTo make this fix easier, install crypto_platform.h always and let integrator to decide the NS side includes according to Mbed TLS config.",
+      "parentUuid": "614a2a09_a631026a",
+      "range": {
+        "startLine": 87,
+        "startChar": 12,
+        "endLine": 87,
+        "endChar": 44
+      },
+      "revId": "3e87e41455491608b3430ab95a3041a392599ffc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
