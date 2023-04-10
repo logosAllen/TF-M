@@ -57,6 +57,30 @@
       },
       "revId": "3e87e41455491608b3430ab95a3041a392599ffc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "614a2a09_a631026a",
+        "filename": "cmake/install.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-04-10T07:31:20Z",
+      "side": 1,
+      "message": "I didn\u0027t find any definition of MBEDTLS_PSA_CRYPTO_PLATFORM_FILE in current TF-M.\nCould @Antonio or @Summer help to double check on this macro please? 😊 What is the use scenario of this macro?",
+      "parentUuid": "9e0587f8_0db6a739",
+      "range": {
+        "startLine": 87,
+        "startChar": 12,
+        "endLine": 87,
+        "endChar": 44
+      },
+      "revId": "3e87e41455491608b3430ab95a3041a392599ffc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
