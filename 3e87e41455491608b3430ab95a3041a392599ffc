@@ -129,6 +129,30 @@
       },
       "revId": "3e87e41455491608b3430ab95a3041a392599ffc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9a88f89_d841ba39",
+        "filename": "cmake/install.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-04-10T10:17:59Z",
+      "side": 1,
+      "message": "David\u0027s explanation is correct. This is something new that has been added to allow integrators easily swap out their own config file instead of picking the one that is found on the include path. Best approach is to always install the file in TF-M.",
+      "parentUuid": "2c6c6e41_287f3250",
+      "range": {
+        "startLine": 87,
+        "startChar": 12,
+        "endLine": 87,
+        "endChar": 44
+      },
+      "revId": "3e87e41455491608b3430ab95a3041a392599ffc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
