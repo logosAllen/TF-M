@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6594ba8_fd8c138a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-04-11T23:12:11Z",
+      "side": 1,
+      "message": "Thanks, Ken. This makes sense to me. I noted a few minor comments.\n\nI\u0027m reminded that we still don\u0027t have support for TFM_NS_MANAGE_NSID for the multi-core/mailbox case, which would be good to address.",
+      "revId": "d26f5b17b78cc8193ee751bfc3a01083cf32b3c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed5f1152_1d04bc0b",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-04-11T23:12:11Z",
+      "side": 1,
+      "message": "Need to pick either p_con or p_conn throughout. Currently the parameter is declared as one and used as the other.",
+      "revId": "d26f5b17b78cc8193ee751bfc3a01083cf32b3c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c773e321_8be0dc1d",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-04-11T23:12:11Z",
+      "side": 1,
+      "message": "Did the end of this sentence get removed?",
+      "range": {
+        "startLine": 339,
+        "startChar": 57,
+        "endLine": 340,
+        "endChar": 36
+      },
+      "revId": "d26f5b17b78cc8193ee751bfc3a01083cf32b3c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22e938eb_0f389cf3",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-04-11T23:12:11Z",
+      "side": 1,
+      "message": "\"An\" -\u003e \"A\", or maybe \"One\".",
+      "range": {
+        "startLine": 370,
+        "startChar": 0,
+        "endLine": 370,
+        "endChar": 2
+      },
+      "revId": "d26f5b17b78cc8193ee751bfc3a01083cf32b3c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
