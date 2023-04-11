@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b798ddf3_eec8feba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-04-11T09:51:26Z",
+      "side": 1,
+      "message": "I deleted the check as in CI test. when choosing profile large/medium, and disable PS, the configs in profile.conf about PS sub configurations will be hided and script throws an error.\n\nYet, this is a very specific test scenario in CI and, the MENU will be strange without this dependency. Imo, I\u0027d like keep it same as other SPs.\n\nWe keep it as known issue and find alternative solutions.",
+      "revId": "a4907a823eb2a1e708c8ea4e8e11464103ca7f38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
