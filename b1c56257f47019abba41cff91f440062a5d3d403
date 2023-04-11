@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3271b8d5_4bedf974",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-11T09:31:53Z",
+      "side": 1,
+      "message": "Can you take a try to combine tfm_sprt config into https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/secure_fw/partitions/lib/runtime/CMakeLists.txt#n20 ?",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 1
+      },
+      "revId": "b1c56257f47019abba41cff91f440062a5d3d403",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
