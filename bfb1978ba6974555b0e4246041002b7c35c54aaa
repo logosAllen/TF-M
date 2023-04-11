@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebdea915_8a382403",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-04-11T14:29:36Z",
+      "side": 1,
+      "message": "This is a direct copy-paste from the old platform_bl1 code - Sadly I can\u0027t remember for the life of me why it was originally added",
+      "parentUuid": "d2047bea_1cd1f68d",
+      "range": {
+        "startLine": 264,
+        "startChar": 65,
+        "endLine": 264,
+        "endChar": 107
+      },
+      "revId": "bfb1978ba6974555b0e4246041002b7c35c54aaa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ad183e5_4a5fd765",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-11T13:51:56Z",
       "side": 1,
       "message": "BL1_2",
+      "range": {
+        "startLine": 372,
+        "startChar": 36,
+        "endLine": 372,
+        "endChar": 39
+      },
+      "revId": "bfb1978ba6974555b0e4246041002b7c35c54aaa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "597a27c0_cca80bf1",
+        "filename": "platform/ext/target/arm/rss/common/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-04-11T14:29:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ad183e5_4a5fd765",
       "range": {
         "startLine": 372,
         "startChar": 36,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ca5ad5b_712aa184",
+        "filename": "platform/ext/target/arm/rss/common/bl1/boot_hal_bl1_1.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-04-11T14:29:36Z",
+      "side": 1,
+      "message": "Currently we only do the ATU region init for the UART in BL1_1 - we could duplicate the setup but since it\u0027ll all be disabled in production code it\u0027s probably fine.",
+      "parentUuid": "692d6903_fcd534c7",
+      "range": {
+        "startLine": 76,
+        "startChar": 32,
+        "endLine": 76,
+        "endChar": 74
+      },
+      "revId": "bfb1978ba6974555b0e4246041002b7c35c54aaa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48c5e985_f3ee02ff",
@@ -93,6 +165,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1271e715_a7580f60",
+        "filename": "platform/ext/target/arm/rss/common/bl1/boot_hal_bl1_1.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-04-11T14:29:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48c5e985_f3ee02ff",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 35
+      },
+      "revId": "bfb1978ba6974555b0e4246041002b7c35c54aaa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1a3a10c_ed64a48b",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-04-11T13:51:56Z",
       "side": 1,
       "message": "Is it intentional? Why not return an error?",
+      "range": {
+        "startLine": 117,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 18
+      },
+      "revId": "bfb1978ba6974555b0e4246041002b7c35c54aaa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d517c4f7_472d489f",
+        "filename": "platform/ext/target/arm/rss/common/bl1/boot_hal_bl1_2.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-04-11T14:29:36Z",
+      "side": 1,
+      "message": "Left in from debugging :)",
+      "parentUuid": "f1a3a10c_ed64a48b",
       "range": {
         "startLine": 117,
         "startChar": 8,
