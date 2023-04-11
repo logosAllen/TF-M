@@ -97,6 +97,11 @@ target_sources(tfm_sprt
         $<$<BOOL:${CONFIG_TFM_PSA_API_SFN_CALL}>:${CMAKE_SOURCE_DIR}/secure_fw/spm/cmsis_psa/psa_interface_sfn.c>
 )
 
+target_link_libraries(tfm_sprt
+    PRIVATE
+        tfm_spm
+)
+
 ############################# Secure veneers ###################################
 
 if(CONFIG_TFM_USE_TRUSTZONE)
