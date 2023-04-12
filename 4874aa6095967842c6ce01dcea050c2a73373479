@@ -22,6 +22,30 @@
       },
       "revId": "4874aa6095967842c6ce01dcea050c2a73373479",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "968f0754_7a8e45f1",
+        "filename": "platform/ext/target/arm/rss/common/device/source/armclang/rss_bl1_2.sct",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-04-12T11:13:39Z",
+      "side": 1,
+      "message": "Yes - BL1_2 needs to know where the BL1_1 RAM is so it can zero it. BL1_1 doesn\u0027t zero its own RAM since the shared code might require state that was being used in BL1_1 (notably the FIH stuff)",
+      "parentUuid": "e6c48faf_137df9a0",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 5
+      },
+      "revId": "4874aa6095967842c6ce01dcea050c2a73373479",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
