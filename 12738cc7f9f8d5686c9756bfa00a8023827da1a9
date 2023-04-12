@@ -118,6 +118,30 @@
       },
       "revId": "12738cc7f9f8d5686c9756bfa00a8023827da1a9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9550f7ff_29040180",
+        "filename": "secure_fw/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-04-12T02:18:57Z",
+      "side": 1,
+      "message": "Hi David and Kevin,\nThis patch is a bug fix in the release. Let\u0027s fix this bug with the minimum impact of the code change. Future improvements can be made later.",
+      "parentUuid": "338ad816_77076a0f",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 0
+      },
+      "revId": "12738cc7f9f8d5686c9756bfa00a8023827da1a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
