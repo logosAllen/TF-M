@@ -18,6 +18,8 @@ target_include_directories(tfm_sprt
 )
 
 target_sources(tfm_sprt
+    PUBLIC
+        ./syscalls_s_stub.c
     PRIVATE
         ./crt_memcmp.c
         ./crt_memmove.c

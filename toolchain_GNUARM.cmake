@@ -74,6 +74,7 @@ macro(tfm_toolchain_reset_linker_flags)
         LINKER:-fatal-warnings
         LINKER:--gc-sections
         LINKER:--no-wchar-size-warning
+        LINKER:--no-warn-rwx-segments
         ${MEMORY_USAGE_FLAG}
     )
 endmacro()
@@ -168,11 +169,6 @@ macro(tfm_toolchain_reload_compiler)
         message(FATAL_ERROR "GNU Arm compiler version 10-2020-q4-major has an issue in CMSE support."
                             " Select other GNU Arm compiler versions instead."
                             " See https://gcc.gnu.org/bugzilla/show_bug.cgi?id=99157 for the issue detail.")
-    endif()
-
-    if (GCC_VERSION VERSION_GREATER_EQUAL 11.3.1)
-        message(FATAL_ERROR "GNU Arm compiler version greater and equal than *11.3.Rel1* has a linker issue in syscall."
-                            " Select other GNU Arm compiler versions instead.")
     endif()
 
     unset(CMAKE_C_FLAGS_INIT)
