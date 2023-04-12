@@ -46,6 +46,30 @@
       },
       "revId": "6773767d869f8e890bf93cd5ac0a01e6d0007041",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6042724d_689aa588",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-12T02:40:42Z",
+      "side": 1,
+      "message": "- I guess CONFIG_TFM_PSA_API_xxx_CALL can be removed in the config_impl.h\nIf this happened, I believe this piece of codes would be updated accordingly.\nNo worry about this.\nBesides, although there is no use of CONFIG_TFM_PSA_API_SUPERVISOR_CALL, there are lots of usages of the other two. And they are a group of \"choices\" where we wouldn\u0027t remove only one of them.",
+      "parentUuid": "95cae52d_91e91528",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 53
+      },
+      "revId": "6773767d869f8e890bf93cd5ac0a01e6d0007041",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
