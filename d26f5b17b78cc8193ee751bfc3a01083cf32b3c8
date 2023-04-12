@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3fe3e26_413572ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-04-12T01:57:52Z",
+      "side": 1,
+      "message": "Ah, found this option by searching.\n\nThis switch was not named properly actually because it is for Trustzone initially but the name sounds very general for all typed agents.\n\nFor mailbox-based NSPE, it is the specific NSPE and its corresponding agent\u0027s duty to decide how to allocate ns client IDs. There needs to be some \"mapping\" scheme to convert remote NSPE\u0027s local client ID into FF-M scope (negative value of int32), and the ideal place for this scheme is in the agents because its name reveals the intention: agent.\n\nFor Trustzone it is the same - it is Trustzone Agent and TZ NSPE\u0027s duty to decide how to manage the non-secure client IDs. The mapping mechanism happens in the secure context management API -- when the secure context gets stored/loaded, TZ NS agent\u0027s current ID is changed (The ID is one of the members in the saved secure context).\n\nBecause the FF-M requires client ID to be unique, one mechanism needs to be provided to detect clashed client IDs, thinking we could require agents to list them in the manifest and then tooling could perform static checking.\n\nNote that mailbox agents got a positive partition ID. When they are not calling the agent API, SPM treats it as a general partition and applies its own partition ID for subsequent operations.\n\nLet me try to address all these in the docs -- and please reply to this comment if there are pending issues before a new patchset is created.",
+      "parentUuid": "f6594ba8_fd8c138a",
+      "revId": "d26f5b17b78cc8193ee751bfc3a01083cf32b3c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed5f1152_1d04bc0b",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-04-11T23:12:11Z",
       "side": 1,
       "message": "Need to pick either p_con or p_conn throughout. Currently the parameter is declared as one and used as the other.",
+      "revId": "d26f5b17b78cc8193ee751bfc3a01083cf32b3c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95455e07_0b146659",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-04-12T01:57:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ed5f1152_1d04bc0b",
       "revId": "d26f5b17b78cc8193ee751bfc3a01083cf32b3c8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -60,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0623c0a4_7422d181",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-04-12T01:57:52Z",
+      "side": 1,
+      "message": "Oops...",
+      "parentUuid": "c773e321_8be0dc1d",
+      "range": {
+        "startLine": 339,
+        "startChar": 57,
+        "endLine": 340,
+        "endChar": 36
+      },
+      "revId": "d26f5b17b78cc8193ee751bfc3a01083cf32b3c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "22e938eb_0f389cf3",
         "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
         "patchSetId": 2
@@ -71,6 +131,30 @@
       "writtenOn": "2023-04-11T23:12:11Z",
       "side": 1,
       "message": "\"An\" -\u003e \"A\", or maybe \"One\".",
+      "range": {
+        "startLine": 370,
+        "startChar": 0,
+        "endLine": 370,
+        "endChar": 2
+      },
+      "revId": "d26f5b17b78cc8193ee751bfc3a01083cf32b3c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "376f110a_64abc8ef",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-04-12T01:57:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "22e938eb_0f389cf3",
       "range": {
         "startLine": 370,
         "startChar": 0,
