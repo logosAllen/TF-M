@@ -18,6 +18,8 @@ target_include_directories(tfm_sprt
 )
 
 target_sources(tfm_sprt
+    PUBLIC
+        $<$<VERSION_GREATER_EQUAL:${GCC_VERSION},11.3.1>:${CMAKE_SOURCE_DIR}/platform/ext/common/syscalls_stub.c>
     PRIVATE
         ./crt_memcmp.c
         ./crt_memmove.c
