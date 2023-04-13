@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3939ed6_c5c62479",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 31
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-13T14:50:16Z",
+      "side": 1,
+      "message": "There is already a CMake config \"NS\" to indicate whether NS image is built: https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/config/config_base.cmake#n49.\nYou can toggle \"NS\" to enable/disable build of NS image.\n\nNS_BUILD, as an \"internal\" flag, is used to indicate whether NS build is running, since usually NS has different configs/test cases, compared to secure side build.\n\nEXCLUDE_FROM_ALL was an option while it is still necessary to bring in those NS_BUILD/S_BUILD/BL_BUILD flags to take control of platform specific builds. So my purpose is to align those conditional control.\nI can try EXCLUDE_FROM_ALL if it can help optimize some code.",
+      "parentUuid": "f31be257_c4b476a2",
+      "revId": "de80a0550ad0cd968abef1edc606be8672986f9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a42500c_de9bfc57",
         "filename": "platform/ext/accelerator/CMakeLists.txt",
         "patchSetId": 31
