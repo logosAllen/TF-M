@@ -56,6 +56,30 @@
       },
       "revId": "42f36d958b1ec02769956e0f0ac47e4b9b6aefce",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c2c8334_a17d040a",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000830
+      },
+      "writtenOn": "2023-04-13T09:51:03Z",
+      "side": 1,
+      "message": "Not sure what you mean, because sizeof(struct image_version) is 8 bytes and SHARED_DATA_ENTRY_HEADER_SIZE is 4 bytes so for this multiplication to overflow MCUBOOT_IMAGE_NUMBER have to be grater than UINT32_MAX / 12 which is 357913941.\n\nProbably I am missing your point( Could you explain a bit more please",
+      "parentUuid": "fbd29ced_6cd85e25",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 29
+      },
+      "revId": "42f36d958b1ec02769956e0f0ac47e4b9b6aefce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
