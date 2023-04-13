@@ -127,6 +127,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "69a6bbe7_521a13fd",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 31
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-13T15:44:59Z",
+      "side": 1,
+      "message": "\u003e For me currently NS and NS_BUILD are used for the same purpose to control option #2. Am I right? If yes, I don\u0027t think it will simplify to duplicate variables.\n\nIf NS is enabled, its value is always ON during the whole build sequence, including S and bootloader builds.\nNS_BUILD is only set during NS build step. It is OFF while building S and bootloader.\n\nThe root cause is, NS, S and bootloader build implementations are mixed in common build files.\nIf we rely on NS only, the NS specific build will be also executed even during S and bootloader builds. The NS build is not split from S side actually.\n\nTherefore, it is necessary to bring in another set of flags to indicate the current build step.\nNS specific config (for example PSoC 64 NS arch), test cases and targets take effect only when NS_BUILD is ON. It can simplify the config/build splits.",
+      "parentUuid": "8d7be959_cc61a69d",
+      "revId": "de80a0550ad0cd968abef1edc606be8672986f9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a42500c_de9bfc57",
         "filename": "platform/ext/accelerator/CMakeLists.txt",
         "patchSetId": 31
