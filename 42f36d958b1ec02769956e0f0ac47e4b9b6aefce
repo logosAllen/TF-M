@@ -80,6 +80,30 @@
       },
       "revId": "42f36d958b1ec02769956e0f0ac47e4b9b6aefce",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4ec76b1_32d7b235",
+        "filename": "secure_fw/partitions/firmware_update/bootloader/mcuboot/tfm_mcuboot_fwu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-13T10:04:00Z",
+      "side": 1,
+      "message": "You got my point. I didn\u0027t know that those fields were very tiny.\nIf so, the check can be skipped.",
+      "parentUuid": "3c2c8334_a17d040a",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 29
+      },
+      "revId": "42f36d958b1ec02769956e0f0ac47e4b9b6aefce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
