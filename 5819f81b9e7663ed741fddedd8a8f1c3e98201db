@@ -16,6 +16,24 @@
       "message": "Hello, as the existing mailbox implementation bypasses SPM interfaces and calls into SPM internal functions directly, which makes scheduler lock no use and then causes concurrency issues, so is it possible to implement the updated mailbox API and solve the problem from the root? The design doc is updated here:\n\nAnd the tooling patches are ongoing so you can directly focus on the logic implementation.\n\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/20421",
       "revId": "5819f81b9e7663ed741fddedd8a8f1c3e98201db",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39234ef8_c99a5780",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2023-04-14T08:30:11Z",
+      "side": 1,
+      "message": "Mailbox is not a problem. The problem is that scheduling is implemented by PendSV and SVC that are running with different priorities, while current implementation doesn\u0027t provide protection from concurrent access.",
+      "parentUuid": "d33fa8c5_f25b309e",
+      "revId": "5819f81b9e7663ed741fddedd8a8f1c3e98201db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
