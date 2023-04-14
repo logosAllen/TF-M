@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "644186f1_6f6eeb7f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-04-14T03:10:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8a4926f6_bb658f17",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 57
+      },
+      "revId": "8a7f4fbb781f21c6f0c0756dc9b8706386189573",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4482ac5b_f6e78375",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-10T07:12:10Z",
       "side": 1,
       "message": "Choose the proper partition initialization routine by the index derived from partition types. This could support better modularization - avoids extra if/else, and if specific partition types (Agent e.g.) are not involved in a particular build, the initialization routine can be absent as well.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 63
+      },
+      "revId": "8a7f4fbb781f21c6f0c0756dc9b8706386189573",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e00f54d2_fc30316f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-04-14T03:10:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4482ac5b_f6e78375",
       "range": {
         "startLine": 9,
         "startChar": 0,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b11e59f_3de36e22",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-04-14T03:10:28Z",
+      "side": 1,
+      "message": "Seems agent doesn\u0027t need this, so I move these codes here.",
+      "parentUuid": "04905bd6_4a6c6c32",
+      "range": {
+        "startLine": 216,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 40
+      },
+      "revId": "8a7f4fbb781f21c6f0c0756dc9b8706386189573",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f2afe7a_e158d359",
         "filename": "secure_fw/spm/ffm/backend_ipc.c",
         "patchSetId": 6
@@ -95,6 +167,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "83fb4e08_2ccf20e8",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-04-14T03:10:28Z",
+      "side": 1,
+      "message": "As discussed offline, since these functions take no effect in agent part, will put them here currently.",
+      "revId": "8a7f4fbb781f21c6f0c0756dc9b8706386189573",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "451d7708_d44fabda",
         "filename": "secure_fw/spm/ffm/backend_ipc.c",
         "patchSetId": 6
@@ -106,6 +195,30 @@
       "writtenOn": "2023-04-10T07:12:10Z",
       "side": 1,
       "message": "Here we should:\n\n  type variable;\n  \u003cempty line\u003e\n  (void)service_setting;\n  ASSERT...",
+      "range": {
+        "startLine": 241,
+        "startChar": 5,
+        "endLine": 241,
+        "endChar": 9
+      },
+      "revId": "8a7f4fbb781f21c6f0c0756dc9b8706386189573",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fec1ea6d_7c6379ab",
+        "filename": "secure_fw/spm/ffm/backend_ipc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-04-14T03:10:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "451d7708_d44fabda",
       "range": {
         "startLine": 241,
         "startChar": 5,
