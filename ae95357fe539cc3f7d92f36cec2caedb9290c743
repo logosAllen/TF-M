@@ -16,6 +16,41 @@
       "message": "Hi Emekcan, thanks for the patches.\nMay I know whether those patches are critical fixes or enhancements? Usually, only hot fixes are accepted in release branch and new features/enhancement shall be uploaded to master branch as usual.\nCan you please clarify which patches must be merged in release (and otherwise Corstone1000 could fail)?",
       "revId": "ae95357fe539cc3f7d92f36cec2caedb9290c743",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "980d8af4_75f503de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000708
+      },
+      "writtenOn": "2023-04-18T09:03:35Z",
+      "side": 1,
+      "message": "Hi David, \nMost of them are needed actually. Since we have GPT images now, we have GPT parse, we already merged those patches, however, it caused some regression on the capsule update (and there was also an issue with the FPGA booting). We made some improvements on BL1 maybe we can move them to the master but that\u0027s only two patches in the middle (and maybe reorganizing bl2 files patches, so 3 patches in the middle). It\u0027d be better if you guys could accept them all. All of them are platform specific.",
+      "parentUuid": "de7d45d3_56d4ce7d",
+      "revId": "ae95357fe539cc3f7d92f36cec2caedb9290c743",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05f2c85c_da7c741f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000708
+      },
+      "writtenOn": "2023-04-18T09:03:35Z",
+      "side": 1,
+      "message": "Also, we allocated some time this month to support tfm release for corstone1000 platform. So if there is a problem after merging these to the master, just let me know. We can work on it as priority ",
+      "revId": "ae95357fe539cc3f7d92f36cec2caedb9290c743",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
