@@ -339,7 +339,8 @@ Reference configuration example:
         "library_list": [
           "*tfm_*partition_example*"
          ]
-      }
+      },
+      "confirm_specific_keywords": ['example']
     }
 
 TF-M also supports out-of-tree Secure Partition build where you can have your
