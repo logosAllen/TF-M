@@ -88,6 +88,24 @@
       "parentUuid": "d1a32eda_89f0b8c0",
       "revId": "5819f81b9e7663ed741fddedd8a8f1c3e98201db",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ff8cdd9_18f827c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2023-04-18T11:52:52Z",
+      "side": 1,
+      "message": "IPC Backend:\n1. ipc_schedule access GET_CURRENT_COMPONENT() while PendSV is runnning.\n2. IRQ preempts PendSV and calls tfm_flih_prepare_depriv_flih via SVC. Than tfm_flih_prepare_depriv_flih use SET_CURRENT_COMPONENT().\n\nP.S. There is another patch to fix concurrent access to thread data https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/20583",
+      "parentUuid": "ae9eb75b_8a30b33e",
+      "revId": "5819f81b9e7663ed741fddedd8a8f1c3e98201db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
