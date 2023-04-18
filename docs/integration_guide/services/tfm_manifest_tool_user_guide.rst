@@ -155,6 +155,20 @@ Following are the supported attributes of in the manifest lists.
     Any object files containing symbols belonging to the Secure Partition that
     are not included in the Secure Partitions library.
 
+- ``specific_attributes``
+
+  Optional.
+
+  Non-FFM manifest attribute keywords allowed to be used in some manifests should
+  be registered here. Non-FFM manifest attribute keywords are now used in some
+  manifests. Those Secure Partitions are TF-M specific and not expected to be
+  portable. Secure partition developers may take those as references without being
+  aware of the portability issues. The manifest tool will report errors if Non-FFM
+  keywords that are not registerd specifically are detected. Note that this does not
+  mean using TF-M-specific attributes is encouraged as those attributes might be
+  specific to that Secure Partition only.
+
+
 Generated File List
 ===================
 A generated file list is a YAML file that describes the files to be generated
