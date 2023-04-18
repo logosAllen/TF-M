@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c092bb0d_a0c6f920",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-04-18T10:00:16Z",
+      "side": 1,
+      "message": "The changes are local to CS-1000 platform. Looking for the platform owner review.",
+      "revId": "998fb3be375daf8c82f9b5c9b336d7e84ff4226d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eb4b910_2a5285e0",
+        "filename": "platform/ext/target/arm/corstone1000/Native_Driver/watchdog.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-04-18T10:00:16Z",
+      "side": 1,
+      "message": "Good to remove the whitespace.",
+      "revId": "998fb3be375daf8c82f9b5c9b336d7e84ff4226d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
