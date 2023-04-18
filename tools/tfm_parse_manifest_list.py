@@ -216,6 +216,24 @@ def validate_dependency_chain(partition,
         validate_dependency_chain(dependency, dependency_table, dependency_chain)
     dependency_table[partition]['validated'] = True
 
+def manifest_attribute_check(manifest, manifest_item):
+    """
+    Check whether the keywords used in the manifest are specified by FFM
+    or allowed to be used specifically.
+
+    Inputs:
+        - manifest:        next manifest to be checked
+        - manifest_item:   items of manifest
+    """
+    ffm_manifest_attributes = ['psa_framework_version', 'name', 'type', 'priority', 'model', 'entry_point', \
+    'stack_size', 'description', 'entry_init', 'heap_size', 'mmio_regions', 'services', 'irqs', 'dependencies']
+    for keyword in manifest.keys():
+        if keyword not in ffm_manifest_attributes:
+            specific_attributes = manifest_item.get('confirm_specific_attributes', None)
+            if specific_attributes is None or keyword not in specific_attributes:
+                logging.error('The Non-FFM attribute {} is used by {} without registration.'.format(keyword, manifest['name']))
+                exit(1)
+
 def process_partition_manifests(manifest_lists, configs):
     """
     Parse the input manifest lists, check if manifest settings are valid,
@@ -324,6 +342,9 @@ def process_partition_manifests(manifest_lists, configs):
         manifest_path = manifest_item['manifest']
         with open(manifest_path) as manifest_file:
             manifest = yaml.safe_load(manifest_file)
+            # check manifest attribute validity
+            manifest_attribute_check(manifest, manifest_item)
+
             if manifest.get('model', None) == 'dual':
                 # If a Partition supports both models, it can set the "model" to "backend".
                 # The actual model used follows the backend being used.

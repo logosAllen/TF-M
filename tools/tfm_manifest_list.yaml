@@ -34,7 +34,8 @@
         "library_list": [
            "*tfm_*ns_agent_mailbox.*"
          ],
-      }
+      },
+      "confirm_specific_attributes": ['ns_agent']
     },
     {
       "description": "Protected Storage Partition",
