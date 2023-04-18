@@ -324,6 +324,15 @@ def process_partition_manifests(manifest_lists, configs):
         manifest_path = manifest_item['manifest']
         with open(manifest_path) as manifest_file:
             manifest = yaml.safe_load(manifest_file)
+            # check manifest attribute validity
+            ffm_manifest_attributes = ['psa_framework_version', 'name', 'type', 'priority', 'model', 'entry_point', \
+            'stack_size', 'description', 'entry_init', 'heap_size', 'mmio_regions', 'services', 'irqs', 'dependencies']
+            for keyword in manifest.keys():
+                if keyword not in ffm_manifest_attributes:
+                    if not(('confirm_specific_keywords' in manifest_item.keys()) and (keyword in manifest_item['confirm_specific_keywords'])):
+                        logging.error('This manifest attribute: {} in Partition {} is not allowed'.format(keyword, manifest_item['description']))
+                        exit(1)
+
             if manifest.get('model', None) == 'dual':
                 # If a Partition supports both models, it can set the "model" to "backend".
                 # The actual model used follows the backend being used.
