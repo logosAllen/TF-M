@@ -339,8 +339,12 @@ Reference configuration example:
         "library_list": [
           "*tfm_*partition_example*"
          ]
-      }
+      },
+      "non_ffm_attributes": ['example']
     }
+
+For more descriptions of Secure Partition manifests, please refer to :doc:
+`TF-M Manifest Tool User Guide </integration_guide/services/tfm_manifest_tool_user_guide.rst`.
 
 TF-M also supports out-of-tree Secure Partition build where you can have your
 own manifest lists.
