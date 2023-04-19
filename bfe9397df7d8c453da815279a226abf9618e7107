@@ -51,6 +51,24 @@
       "parentUuid": "8d7b1016_d6a26099",
       "revId": "bfe9397df7d8c453da815279a226abf9618e7107",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbcb2030_85725050",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2023-04-19T14:27:42Z",
+      "side": 1,
+      "message": "It seems that 3.2 is not a good idea, because query_state_cb access thread data too.",
+      "parentUuid": "9fb0f53d_656e4d0b",
+      "revId": "bfe9397df7d8c453da815279a226abf9618e7107",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
