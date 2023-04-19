@@ -33,6 +33,24 @@
       "message": "Thanks Roman.\n\nWe are restructuring the scheduling logic to approach a lock-less design to avoid a large block critical-section (IRQ OFF). It was proposed some time ago but the latest patch caused the mailbox test cases to fail so we abandoned that. You can see one of the patches trying to fix the issue (but still no luck and work in progress).\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/19866\n\nWe\u0027d like to keep your patch here for a while to check if the updated design could catch and fix the issues mentioned in your patches. So you may have to cherry-pick these patches for your local work -- please tell me you are expecting a quick review.",
       "revId": "bfe9397df7d8c453da815279a226abf9618e7107",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fb0f53d_656e4d0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2023-04-19T10:26:21Z",
+      "side": 1,
+      "message": "1. It\u0027s hard to catch the issue which is fixed by this patch, because you need to suspend thrd_next in specific state - when there is read/write access to thread status, keep in mind that this code can be optimized by compiler. I don\u0027t think that I caught this issue. But I see it is a real problem.\n\n2. I don\u0027t think it\u0027s possible to have lock-less design in this case because of the nature of the scheduling.\n\n3. We can make it more IRQ friendly if the critical section will guard lines that access p_thrd-\u003estate only:\n3.1 Put the critical section inside the while loop and exit before looking up for the next thread\n3.2 Allow to execute query_state_cb outside of the critical section.",
+      "parentUuid": "8d7b1016_d6a26099",
+      "revId": "bfe9397df7d8c453da815279a226abf9618e7107",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
