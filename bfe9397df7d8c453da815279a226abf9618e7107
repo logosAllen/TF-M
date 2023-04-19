@@ -16,6 +16,23 @@
       "message": "Patch related to https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/20503",
       "revId": "bfe9397df7d8c453da815279a226abf9618e7107",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d7b1016_d6a26099",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-04-19T02:59:02Z",
+      "side": 1,
+      "message": "Thanks Roman.\n\nWe are restructuring the scheduling logic to approach a lock-less design to avoid a large block critical-section (IRQ OFF). It was proposed some time ago but the latest patch caused the mailbox test cases to fail so we abandoned that. You can see one of the patches trying to fix the issue (but still no luck and work in progress).\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/19866\n\nWe\u0027d like to keep your patch here for a while to check if the updated design could catch and fix the issues mentioned in your patches. So you may have to cherry-pick these patches for your local work -- please tell me you are expecting a quick review.",
+      "revId": "bfe9397df7d8c453da815279a226abf9618e7107",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
