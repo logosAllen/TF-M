@@ -33,6 +33,23 @@
       "message": "CI passed on mainline",
       "revId": "cbcb13375ca1cfb0ef776447b3498aeaffd061de",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caf82796_f91c82f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-04-20T12:47:02Z",
+      "side": 1,
+      "message": "If possible prefer not to merge it to release as the change is unclear, influence common codebase so  leads to RC3 and invalidating all tests.",
+      "revId": "cbcb13375ca1cfb0ef776447b3498aeaffd061de",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
