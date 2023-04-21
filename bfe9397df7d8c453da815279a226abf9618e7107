@@ -69,6 +69,24 @@
       "parentUuid": "9fb0f53d_656e4d0b",
       "revId": "bfe9397df7d8c453da815279a226abf9618e7107",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "483351f3_ac74d47c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-04-21T06:36:16Z",
+      "side": 1,
+      "message": "Close to lock-less, not totally less so it should be possible.\n\nWell, as the existing impl do cause issues let\u0027s get these two merged first and then upload the update patches later.",
+      "parentUuid": "dbcb2030_85725050",
+      "revId": "bfe9397df7d8c453da815279a226abf9618e7107",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
