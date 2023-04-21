@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf334dd8_e457a570",
+        "filename": "platform/ext/target/nordic_nrf/common/core/tfm_hal_its_encryption.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-04-21T06:35:15Z",
+      "side": 1,
+      "message": "Agree. The same value may be returned by nrf_cc3xx_platform_get_nonce_seed at reset. The best way is support a monotonic counter via rollback protection just like PS partition does. This risk looks like a security incident.",
+      "range": {
+        "startLine": 59,
+        "startChar": 3,
+        "endLine": 60,
+        "endChar": 41
+      },
+      "revId": "d4ce1ed5ac56ece950318d3154809fc71045f5f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
