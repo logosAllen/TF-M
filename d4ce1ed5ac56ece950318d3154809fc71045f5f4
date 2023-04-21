@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e7d81de_77d4a69f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-04-21T08:28:03Z",
+      "side": 1,
+      "message": "I wonder beside the object data, whether the metadata also needs integrity and authentication verification. Because the metadata is places at the same storage device as object data. So they should be handled at the same trust level.",
+      "revId": "d4ce1ed5ac56ece950318d3154809fc71045f5f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf334dd8_e457a570",
