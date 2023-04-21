@@ -22,6 +22,126 @@
       },
       "revId": "d4ce1ed5ac56ece950318d3154809fc71045f5f4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd9e340f_39fa7aca",
+        "filename": "platform/ext/target/nordic_nrf/common/core/tfm_hal_its_encryption.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-04-21T08:07:18Z",
+      "side": 1,
+      "message": "Better adds another parameter like size_t *cipher_length to store the actual returned encryption data length.",
+      "revId": "d4ce1ed5ac56ece950318d3154809fc71045f5f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8676489e_07d5a60a",
+        "filename": "platform/ext/target/nordic_nrf/common/core/tfm_hal_its_encryption.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-04-21T08:07:18Z",
+      "side": 1,
+      "message": "Better adds another parameter like size_t *plaintext_length to store the actual returned decryption data length.",
+      "revId": "d4ce1ed5ac56ece950318d3154809fc71045f5f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea66dbfd_a3613bc7",
+        "filename": "secure_fw/partitions/internal_trusted_storage/its_crypto_interface.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-04-21T08:07:18Z",
+      "side": 1,
+      "message": "I think a parameter indicating the actual output size is needed even though  it should equals to input_size in a success case.",
+      "revId": "d4ce1ed5ac56ece950318d3154809fc71045f5f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33b7f31d_ab1d68c5",
+        "filename": "secure_fw/partitions/internal_trusted_storage/its_crypto_interface.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-04-21T08:07:18Z",
+      "side": 1,
+      "message": "\"flags\" and asset size information are also part of the caller input data. How about also encrypting them instead of only authenticating them?",
+      "range": {
+        "startLine": 120,
+        "startChar": 39,
+        "endLine": 120,
+        "endChar": 44
+      },
+      "revId": "d4ce1ed5ac56ece950318d3154809fc71045f5f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e56d3f58_4970507d",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-04-21T08:07:18Z",
+      "side": 1,
+      "message": "Seems wrong parameter is used here. Should be *input?",
+      "range": {
+        "startLine": 88,
+        "startChar": 36,
+        "endLine": 88,
+        "endChar": 47
+      },
+      "revId": "d4ce1ed5ac56ece950318d3154809fc71045f5f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c8c64af_acdc194e",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-04-21T08:07:18Z",
+      "side": 1,
+      "message": "input_size?",
+      "range": {
+        "startLine": 89,
+        "startChar": 36,
+        "endLine": 89,
+        "endChar": 47
+      },
+      "revId": "d4ce1ed5ac56ece950318d3154809fc71045f5f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
