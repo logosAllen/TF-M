@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7fdccf8_27983d95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2023-04-23T21:32:58Z",
+      "side": 1,
+      "message": "yes please can you merge. I ll solve later",
+      "parentUuid": "cf67ee18_2f11925b",
+      "revId": "912e4736f03a9a8a1201feafe16204d84ba023c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a371637_0eb433e6",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-04-21T15:45:53Z",
       "side": 1,
       "message": "You presumably want to update this, too.\n\nI\u0027m wondering why this function doesn\u0027t just return void",
+      "revId": "912e4736f03a9a8a1201feafe16204d84ba023c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "419ccac8_2f0e911f",
+        "filename": "platform/ext/target/stm/common/secure_element/stsafea/se_psa/se_psa.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2023-04-23T21:32:58Z",
+      "side": 1,
+      "message": "comment is valid. I fixed that on master branch after the release",
+      "parentUuid": "9a371637_0eb433e6",
       "revId": "912e4736f03a9a8a1201feafe16204d84ba023c1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
