@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25b69edf_e9fd30c8",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-23T02:11:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "40088daf_71112094",
+      "revId": "bc7263103a96192608b89d3a26fdbc7ffa979753",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0b10be5_743fd256",
@@ -35,6 +53,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4252b5d8_8e08238e",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-23T02:11:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a0b10be5_743fd256",
+      "revId": "bc7263103a96192608b89d3a26fdbc7ffa979753",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fad1fc0b_50e87089",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-04-21T15:59:49Z",
       "side": 1,
       "message": "Maybe move this check into handle_psa_api_requests()?",
+      "revId": "bc7263103a96192608b89d3a26fdbc7ffa979753",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbcbee26_99d46f69",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-23T02:11:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fad1fc0b_50e87089",
       "revId": "bc7263103a96192608b89d3a26fdbc7ffa979753",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
