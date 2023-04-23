@@ -120,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4044951e_660893b2",
+        "filename": "secure_fw/config/set_spe_config.cmake",
+        "patchSetId": 77
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-23T08:43:46Z",
+      "side": 1,
+      "message": "This one is missed.",
+      "parentUuid": "35caa83c_1959da12",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 34
+      },
+      "revId": "df2359888ba7314bb7ab2faaffacd8377f34b4c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "89b559c3_29831faf",
         "filename": "secure_fw/config/set_spe_config.cmake",
         "patchSetId": 77
