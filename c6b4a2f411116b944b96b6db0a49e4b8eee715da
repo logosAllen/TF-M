@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c4e779f_13764e09",
+        "filename": "secure_fw/spm/core/spm.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-04-23T07:45:47Z",
+      "side": 0,
+      "message": "\u003e secure_fw/spm/core/spm.h:107: WARNING:LINE_SPACING: Missing a blank line after declarations\nThe warning (treated as error) reported by CheckPatch does not make sense here because Checkpatch fails to take it as a declaration. Please ignore this error in this patch.",
+      "revId": "c6b4a2f411116b944b96b6db0a49e4b8eee715da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
