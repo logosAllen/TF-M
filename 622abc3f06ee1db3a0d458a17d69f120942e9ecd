@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68766438_f378ef67",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-23T06:22:35Z",
+      "side": 1,
+      "message": "I have a different opinion...\nSuch a table requires that the ordering of functions shall be  exactly the same as the that of svc_index. It is actually less flexible compared to the current implementation.\nIt also requires multiple NULLs when preprocessor directives fail to fill up the table. It is not very readable.",
+      "range": {
+        "startLine": 9,
+        "startChar": 11,
+        "endLine": 9,
+        "endChar": 64
+      },
+      "revId": "622abc3f06ee1db3a0d458a17d69f120942e9ecd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
