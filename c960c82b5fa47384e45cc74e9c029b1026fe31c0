@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "843ba155_78428d06",
+        "filename": "secure_fw/spm/cmsis_psa/spm_handle_local.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-04-23T03:30:58Z",
+      "side": 1,
+      "message": "Convert this API into MACRO, that:\n\nFor IPC model it is the function for initializing the pool;\nFor SFN model, this API is empty.\n\nAnd then you can apply tricks in tfm_arch_refresh_hardware_context:\n\n  ...\n  __set_PSP((uintptr_t)sc);\n#ifndef CONFIG_TFM_CONNECTION_POOL_ENABLE\n  spm_statck_limit \u003d ctx_ctrl-\u003esp_limit;\n#endif\n\n  return ctx_ctrl-\u003eexc_ret;\n\nThen you can put the function family (arch_reserve_on_stack_top e.g.) here, I think it is v6v7 specific, and I think the name can be more abstracted:\n\n  arch_stack_claim_bytes_from_top\n\nand\n\n  arch_stack_pop_claimed_bytes\n\n(Any good idea? arch: architecture file, stack: stack-related operations, and then just rephrasing to make the purpose clear.).",
+      "range": {
+        "startLine": 43,
+        "startChar": 13,
+        "endLine": 43,
+        "endChar": 37
+      },
+      "revId": "c960c82b5fa47384e45cc74e9c029b1026fe31c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
