@@ -119,6 +119,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cbb135dd_e5dc4c3b",
+        "filename": "secure_fw/spm/cmsis_psa/spm_handle_local.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-23T08:25:09Z",
+      "side": 1,
+      "message": "Leaving these in spm_ipc.c might be OK.\nWe can discuss where to accommodate them later.\nFirst, these two APIs do not look relevant to handle implementation to me.\nDo we have an agreement on this or do you have different options?",
+      "parentUuid": "5cd0a75e_34dcabba",
+      "range": {
+        "startLine": 106,
+        "startChar": 13,
+        "endLine": 106,
+        "endChar": 33
+      },
+      "revId": "c960c82b5fa47384e45cc74e9c029b1026fe31c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1b7b1cd_62af2b91",
         "filename": "secure_fw/spm/cmsis_psa/spm_handle_pool.c",
         "patchSetId": 5
