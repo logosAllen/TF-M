@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43abb90c_35d7dba4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 52
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-23T07:19:41Z",
+      "side": 1,
+      "message": "When I upstreamed a new version, it was usually rebased on latest master branch.\nBut it might not be now.",
+      "parentUuid": "10cbe3e5_e77eba33",
+      "revId": "de025251b3f3760ce91c5e372dfeaf2740701e90",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed95ba3a_bf05d259",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-04-23T07:03:17Z",
       "side": 1,
       "message": "Extra white spaces here.",
+      "range": {
+        "startLine": 482,
+        "startChar": 0,
+        "endLine": 482,
+        "endChar": 4
+      },
+      "revId": "de025251b3f3760ce91c5e372dfeaf2740701e90",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "346e61e9_0ed19e33",
+        "filename": "platform/ext/target/arm/rss/common/CMakeLists.txt",
+        "patchSetId": 52
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-23T07:19:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ed95ba3a_bf05d259",
       "range": {
         "startLine": 482,
         "startChar": 0,
