@@ -40,6 +40,7 @@ static uint8_t __ALIGNED(4) asset_data[ITS_UTILS_ALIGN(ITS_BUF_SIZE,
                                           ITS_FLASH_MAX_ALIGNMENT)];
 #endif
 
+#ifndef PLATFORM_HAS_PS_WITHOUT_ITS
 static its_flash_fs_ctx_t fs_ctx_its;
 static struct its_flash_fs_config_t fs_cfg_its = {
     .flash_dev = &ITS_FLASH_DEV,
@@ -47,6 +48,7 @@ static struct its_flash_fs_config_t fs_cfg_its = {
     .max_file_size = ITS_UTILS_ALIGN(ITS_MAX_ASSET_SIZE, ITS_FLASH_ALIGNMENT),
     .max_num_files = ITS_NUM_ASSETS + 1, /* Extra file for atomic replacement */
 };
+#endif /* !PLATFORM_HAS_PS_WITHOUT_ITS */
 
 #ifdef TFM_PARTITION_PROTECTED_STORAGE
 static its_flash_fs_ctx_t fs_ctx_ps;
@@ -61,7 +63,12 @@ static struct its_flash_fs_config_t fs_cfg_ps = {
 static its_flash_fs_ctx_t *get_fs_ctx(int32_t client_id)
 {
 #ifdef TFM_PARTITION_PROTECTED_STORAGE
-    return (client_id == TFM_SP_PS) ? &fs_ctx_ps : &fs_ctx_its;
+    #ifndef PLATFORM_HAS_PS_WITHOUT_ITS
+        return (client_id == TFM_SP_PS) ? &fs_ctx_ps : &fs_ctx_its;
+    #else
+        (void)client_id;
+        return &fs_ctx_ps;
+    #endif /* !PLATFORM_HAS_PS_WITHOUT_ITS */
 #else
     (void)client_id;
     return &fs_ctx_its;
@@ -83,13 +90,14 @@ static void tfm_its_get_fid(int32_t client_id,
     memcpy(fid + sizeof(client_id), (const void *)&uid, sizeof(uid));
 }
 
+#ifndef PLATFORM_HAS_PS_WITHOUT_ITS
 /**
- * \brief Initialise the static filesystem configurations.
+ * \brief Initialise the static ITS filesystem configurations.
  *
  * \return Returns PSA_ERROR_PROGRAMMER_ERROR if there is a configuration error,
  *         and PSA_SUCCESS otherwise.
  */
-static psa_status_t init_fs_cfg(void)
+static psa_status_t init_its_fs_cfg(void)
 {
     struct tfm_hal_its_fs_info_t its_fs_info;
 
@@ -114,7 +122,19 @@ static psa_status_t init_fs_cfg(void)
                             * its_fs_info.sectors_per_block;
     fs_cfg_its.num_blocks = its_fs_info.flash_area_size / fs_cfg_its.block_size;
 
+    return PSA_SUCCESS;
+}
+#endif /* !PLATFORM_HAS_PS_WITHOUT_ITS */
+
 #ifdef TFM_PARTITION_PROTECTED_STORAGE
+/**
+ * \brief Initialise the static PS filesystem configurations.
+ *
+ * \return Returns PSA_ERROR_PROGRAMMER_ERROR if there is a configuration error,
+ *         and PSA_SUCCESS otherwise.
+ */
+static psa_status_t init_ps_fs_cfg(void)
+{
     struct tfm_hal_ps_fs_info_t ps_fs_info;
 
     /* Check the compile-time program unit matches the runtime value */
@@ -136,16 +156,17 @@ static psa_status_t init_fs_cfg(void)
     fs_cfg_ps.flash_area_addr = ps_fs_info.flash_area_addr;
     fs_cfg_ps.block_size = fs_cfg_ps.sector_size * ps_fs_info.sectors_per_block;
     fs_cfg_ps.num_blocks = ps_fs_info.flash_area_size / fs_cfg_ps.block_size;
-#endif
 
     return PSA_SUCCESS;
 }
+#endif /* TFM_PARTITION_PROTECTED_STORAGE */
 
 psa_status_t tfm_its_init(void)
 {
-    psa_status_t status;
+    psa_status_t status = PSA_SUCCESS;
 
-    status = init_fs_cfg();
+#ifndef PLATFORM_HAS_PS_WITHOUT_ITS
+    status = init_its_fs_cfg();
     if (status != PSA_SUCCESS) {
         return status;
     }
@@ -184,9 +205,15 @@ psa_status_t tfm_its_init(void)
         status = its_flash_fs_prepare(&fs_ctx_its);
     }
 #endif /* ITS_CREATE_FLASH_LAYOUT */
+#endif /* !PLATFORM_HAS_PS_WITHOUT_ITS */
 
 #ifdef TFM_PARTITION_PROTECTED_STORAGE
     /* Check status of ITS initialisation before continuing with PS */
+    if (status != PSA_SUCCESS) {
+        return status;
+    }
+
+    status = init_ps_fs_cfg();
     if (status != PSA_SUCCESS) {
         return status;
     }

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2023, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -18,6 +18,9 @@
 #include "psa/service.h"
 #include "psa_manifest/tfm_internal_trusted_storage.h"
 #include "tfm_its_defs.h"
+#ifdef PLATFORM_HAS_PS_WITHOUT_ITS
+#include "psa_manifest/pid.h"
+#endif /* PLATFORM_HAS_PS_WITHOUT_ITS */
 
 #if PSA_FRAMEWORK_HAS_MM_IOVEC == 1
 static uint8_t *p_data;
@@ -154,6 +157,16 @@ psa_status_t tfm_its_entry(void)
 
 psa_status_t tfm_internal_trusted_storage_service_sfn(const psa_msg_t *msg)
 {
+#ifdef PLATFORM_HAS_PS_WITHOUT_ITS
+    if ((msg->client_id != TFM_SP_PS) && (msg->client_id != TFM_SP_PS_TEST)) {
+        /* Current platform uses ITS as backend to PS;  It does not have ITS
+         * services enabled; Only accept request from PS services or
+         * secure PS tests
+         */
+        return PSA_ERROR_NOT_SUPPORTED;
+    }
+#endif /* PLATFORM_HAS_PS_WITHOUT_ITS */
+
     switch (msg->type) {
     case TFM_ITS_SET:
         return tfm_its_set_req(msg);

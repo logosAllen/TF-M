@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2020-2022, Arm Limited. All rights reserved.
+# Copyright (c) 2020-2023, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -61,6 +61,7 @@ target_link_libraries(tfm_psa_rot_partition_its
 target_compile_definitions(tfm_psa_rot_partition_its
     PUBLIC
         PS_CRYPTO_AEAD_ALG=${PS_CRYPTO_AEAD_ALG}
+        $<$<BOOL:${PLATFORM_HAS_PS_WITHOUT_ITS}>:PLATFORM_HAS_PS_WITHOUT_ITS>
 )
 
 ################ Display the configuration being applied #######################
