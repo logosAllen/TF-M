@@ -319,6 +319,30 @@
       },
       "revId": "bc7263103a96192608b89d3a26fdbc7ffa979753",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab1c39d3_0ef0986d",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-25T09:16:41Z",
+      "side": 1,
+      "message": "Sort of.\n\nWhile I\u0027m wondering more about if we can entirely get rid of it.\nOf course it can be improved further in another patch.",
+      "parentUuid": "74b4756f_8bb15aa2",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 6
+      },
+      "revId": "bc7263103a96192608b89d3a26fdbc7ffa979753",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
