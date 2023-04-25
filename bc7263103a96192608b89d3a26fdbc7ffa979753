@@ -247,6 +247,30 @@
       },
       "revId": "bc7263103a96192608b89d3a26fdbc7ffa979753",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ccbaf1f_4d38fa46",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-25T03:49:14Z",
+      "side": 1,
+      "message": "\u003e But I guess your #3 point might be related to this. I couldn\u0027t quite follow it though.\n\nSorry for confusing you.\n\nMy point is: based on the point that PLATFORM_SVC_HANDLERS is a platform specific flag and users shall not toggle it, PLATFORM_SVC_HANDLERS is a fixed config. It is then unnecessary to define this flag, for platform config and build. (This flag shall be changed to non-cacheable by the way)\nSo IIUC, PLATFORM_SVC_HANDLERS is mainly used by TF-M SPM to decide whether some code shall be built to support platform SVC.\nPlatform developers have to both set platform svc in C and set PLATFORM_SVC_HANDLERS flag in CMake/Kconfig to enable platform SVC feature.\n\nMy question is: is PLATFORM_SVC_HANDLERS really essential?\nCan we optimize the build to get rid of it? Therefore, developers can just define platform SVCs.\nAt least, it can simplify implementation a bit to convert it into a C flag and therefore platforms can set SVC and this flag together in .h file.",
+      "parentUuid": "2b5665c2_ed719bef",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 6
+      },
+      "revId": "bc7263103a96192608b89d3a26fdbc7ffa979753",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
