@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c848bd8f_78635e8e",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-25T09:26:23Z",
+      "side": 1,
+      "message": "The fix looks good to me while probably it shows too many details of underlying crypto lib.\n\nCan we set MBEDTLS_PSA_CRYPTO_KEY_ID_ENCODES_OWNER as public compile definitions in crypto_service_mbedcrypto? Therefore, any target links crypto_service_mbedcrypto will get this flag MBEDTLS_PSA_CRYPTO_KEY_ID_ENCODES_OWNER, without explicitly setting it.",
+      "range": {
+        "startLine": 164,
+        "startChar": 12,
+        "endLine": 164,
+        "endChar": 51
+      },
+      "revId": "c275ed7d98b4de02452a8ae84dc9335dd9002434",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
