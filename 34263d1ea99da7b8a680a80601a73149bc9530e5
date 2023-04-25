@@ -16,6 +16,23 @@
       "message": "Can you please fix the build failures?",
       "revId": "34263d1ea99da7b8a680a80601a73149bc9530e5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5120b318_e9e30a82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-04-25T02:30:48Z",
+      "side": 1,
+      "message": "Hi Emekcan, from the CI test, we can see that:\nFAILED: bin/tfm_s.axf \ntfm_common_s.ld:147 cannot move location counter backwards (from 00000000300602a0 to 0000000030060160)\n\nSeems it runs out of memory, could you fix this issue?",
+      "revId": "34263d1ea99da7b8a680a80601a73149bc9530e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
