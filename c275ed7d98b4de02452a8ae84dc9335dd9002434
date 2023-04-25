@@ -22,6 +22,30 @@
       },
       "revId": "c275ed7d98b4de02452a8ae84dc9335dd9002434",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5516d709_2bc8714d",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-04-25T10:13:19Z",
+      "side": 1,
+      "message": "The thing here is that this particular target (platform_crypto_keys) is very peculiar as it could viewed as part of the crypto service itself (although interfaces with the platform for key material retrieval). I believe that the crypto service needs some reorganization in terms of targets, but until that time, this fix looks good to me, although it might be marked with a FixMe. \n\nAdding it to the crypto_service_config, if that gets linked by users of the Crypto service, won\u0027t work because those users might just want to see the config of the crypto service in terms of capabilities, and not in term of its internal implementation. As far as I know, only this config option here might have different meanings (i.e. it\u0027s a config option that also defines an implementation detail of the API, i.e. the user interface).",
+      "parentUuid": "c848bd8f_78635e8e",
+      "range": {
+        "startLine": 164,
+        "startChar": 12,
+        "endLine": 164,
+        "endChar": 51
+      },
+      "revId": "c275ed7d98b4de02452a8ae84dc9335dd9002434",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
