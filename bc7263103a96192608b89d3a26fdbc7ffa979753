@@ -223,6 +223,30 @@
       },
       "revId": "bc7263103a96192608b89d3a26fdbc7ffa979753",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b5665c2_ed719bef",
+        "filename": "secure_fw/spm/cmsis_psa/tfm_core_svcalls_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-25T03:34:37Z",
+      "side": 1,
+      "message": "#1 - I\u0027ll do that.\n#2 - PLATFORM_SVC_HANDLERS is not an optional feature. It\u0027s the platform\u0027s capability, which means it should have a fixed value on one specific platform.\nIt\u0027s not any user\u0027s responsibility to set PLATFORM_SVC_HANDLERS.\nSo the error message would be \"The platform does not support platform-specific SVC\", which I think does not have many differences to the common message.\nSuppose you\u0027re assuming that platform SVC would be only called by platform codes, then it is a useful message.\nBut I guess your #3 point might be related to this. I couldn\u0027t quite follow it though.",
+      "parentUuid": "84778f32_5d34f210",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 6
+      },
+      "revId": "bc7263103a96192608b89d3a26fdbc7ffa979753",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
