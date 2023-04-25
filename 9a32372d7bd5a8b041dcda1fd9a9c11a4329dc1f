@@ -16,6 +16,24 @@
       "message": "The rationale in commit message sounds very reasonable to me.\nWhile the new attribute is difficult to understand. I searched for \"ns_client_ids\" but could not find any reference.",
       "revId": "9a32372d7bd5a8b041dcda1fd9a9c11a4329dc1f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d036ddb_cc2bd1c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-04-25T07:08:49Z",
+      "side": 1,
+      "message": "ns_client_ids would come later, looks a bit beyond what we have. Let\u0027s skip mentioning the \"ns_client_ids\" in this patch, and add it later.",
+      "parentUuid": "13518268_4bf05398",
+      "revId": "9a32372d7bd5a8b041dcda1fd9a9c11a4329dc1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
