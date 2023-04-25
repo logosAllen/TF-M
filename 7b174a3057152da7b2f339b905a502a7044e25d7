@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "776ce7ea_4faaeb3c",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-25T08:16:34Z",
+      "side": 1,
+      "message": "What does \"for\" mean here?\nDo the following before calling agent_psa_call()?",
+      "range": {
+        "startLine": 296,
+        "startChar": 25,
+        "endLine": 296,
+        "endChar": 29
+      },
+      "revId": "7b174a3057152da7b2f339b905a502a7044e25d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9530cc9e_f731f942",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-25T08:16:34Z",
+      "side": 1,
+      "message": "nit: this is C++ styles.\nWould psa_msg_t.client_id be more C like?",
+      "range": {
+        "startLine": 298,
+        "startChar": 26,
+        "endLine": 298,
+        "endChar": 28
+      },
+      "revId": "7b174a3057152da7b2f339b905a502a7044e25d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebd287bf_59f28b5d",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-25T08:16:34Z",
+      "side": 1,
+      "message": "decrease",
+      "range": {
+        "startLine": 306,
+        "startChar": 68,
+        "endLine": 306,
+        "endChar": 73
+      },
+      "revId": "7b174a3057152da7b2f339b905a502a7044e25d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88155af9_ecc8e7f3",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-25T08:16:34Z",
+      "side": 1,
+      "message": "typo?",
+      "range": {
+        "startLine": 331,
+        "startChar": 8,
+        "endLine": 331,
+        "endChar": 13
+      },
+      "revId": "7b174a3057152da7b2f339b905a502a7044e25d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30254413_40a48cb2",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-25T08:16:34Z",
+      "side": 1,
+      "message": "Can you add a doc link for SPRTL?",
+      "range": {
+        "startLine": 336,
+        "startChar": 51,
+        "endLine": 336,
+        "endChar": 57
+      },
+      "revId": "7b174a3057152da7b2f339b905a502a7044e25d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2e669f6_40f6e372",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-25T08:16:34Z",
+      "side": 1,
+      "message": "ns_agent can be more aligned with the description.",
+      "range": {
+        "startLine": 364,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 9
+      },
+      "revId": "7b174a3057152da7b2f339b905a502a7044e25d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcf428ab_90148d35",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-25T08:16:34Z",
+      "side": 1,
+      "message": "It could be confusing as ns_agent is expected in ns_agent_mailbox.\nI guess your point is:\n\n    \"confirm_customized_settings\" tells the manifest tool that ns_agent is valid in ns_agent_mailbox.ymal. Otherwise, manifest tool reports error when a non-agent service abuses ns_agent in its manifest.",
+      "range": {
+        "startLine": 393,
+        "startChar": 0,
+        "endLine": 394,
+        "endChar": 33
+      },
+      "revId": "7b174a3057152da7b2f339b905a502a7044e25d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fb91128_e3b13f48",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-25T08:16:34Z",
+      "side": 1,
+      "message": "shall not",
+      "range": {
+        "startLine": 400,
+        "startChar": 14,
+        "endLine": 400,
+        "endChar": 19
+      },
+      "revId": "7b174a3057152da7b2f339b905a502a7044e25d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb31d402_6669a8dc",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-25T08:16:34Z",
+      "side": 1,
+      "message": "I must misunderstand something. Line 407 emphasizes that only one place but there are 2 bullets.\n\nCan you please clarify it more clearly?",
+      "range": {
+        "startLine": 407,
+        "startChar": 18,
+        "endLine": 407,
+        "endChar": 27
+      },
+      "revId": "7b174a3057152da7b2f339b905a502a7044e25d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
