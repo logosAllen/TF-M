@@ -108,6 +108,30 @@
       },
       "revId": "0abc2ea86e5ba17e41be32c65a20f750662f4995",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0df6b48_585d73c7",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000812
+      },
+      "writtenOn": "2023-04-25T10:32:05Z",
+      "side": 1,
+      "message": "We have to add this linker flag for GCC v12 and up.\n\n/home/david/compilers/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/bin/ld: unrecognized option \u0027--no-warn-rwx-segments\u0027\n\n/home/david/compilers/gcc-arm-none-eabi-10.3-2021.10/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/bin/ld: use the --help option for usage information",
+      "parentUuid": "d5e29045_6e521a07",
+      "range": {
+        "startLine": 77,
+        "startChar": 15,
+        "endLine": 77,
+        "endChar": 37
+      },
+      "revId": "0abc2ea86e5ba17e41be32c65a20f750662f4995",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
