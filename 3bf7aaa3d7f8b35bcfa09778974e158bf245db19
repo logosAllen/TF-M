@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "17d75aee_e1e409fd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000830
+      },
+      "writtenOn": "2023-04-26T10:19:39Z",
+      "side": 1,
+      "message": "No, if test_section_two does not require alignment (so if it is normal data without __attribute(align(XXX))) no extra dadding will be added.",
+      "parentUuid": "c5666829_425d8305",
+      "range": {
+        "startLine": 46,
+        "startChar": 34,
+        "endLine": 46,
+        "endChar": 58
+      },
+      "revId": "3bf7aaa3d7f8b35bcfa09778974e158bf245db19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a497ab3a_292ec347",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-26T03:18:55Z",
       "side": 1,
       "message": "Duplicated.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 14
+      },
+      "revId": "3bf7aaa3d7f8b35bcfa09778974e158bf245db19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff3fad6d_0bb582d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000830
+      },
+      "writtenOn": "2023-04-26T10:19:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a497ab3a_292ec347",
       "range": {
         "startLine": 53,
         "startChar": 0,
@@ -60,6 +108,30 @@
       "writtenOn": "2023-04-26T03:18:55Z",
       "side": 1,
       "message": "Is this setting the [address], and to the address of location counter with 4 bytes alignment?\nAnd the original code sets the alignment, not the [address]?",
+      "range": {
+        "startLine": 92,
+        "startChar": 16,
+        "endLine": 92,
+        "endChar": 24
+      },
+      "revId": "3bf7aaa3d7f8b35bcfa09778974e158bf245db19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cf723db_4df88733",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000830
+      },
+      "writtenOn": "2023-04-26T10:19:39Z",
+      "side": 1,
+      "message": "yes you are correct.\n\nSo now if section will contain data which is more than 4B aligned it will not add extra alignment to the section",
+      "parentUuid": "8d9edb13_15d00596",
       "range": {
         "startLine": 92,
         "startChar": 16,
