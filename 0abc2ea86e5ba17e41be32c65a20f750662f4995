@@ -41,6 +41,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b54d3b00_5f127ef4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-04-26T07:02:54Z",
+      "side": 1,
+      "message": "BL2 stub file is the same as secure_fw one.\nDo you mean to try to use the same stub file?",
+      "parentUuid": "e5df658e_d3da07dd",
+      "revId": "0abc2ea86e5ba17e41be32c65a20f750662f4995",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccda25a1_c927bc15",
@@ -148,6 +166,30 @@
       "side": 1,
       "message": "I agree to Antonio\u0027s suggestion.\nIt requires a condition check for this link flag.",
       "parentUuid": "e0df6b48_585d73c7",
+      "range": {
+        "startLine": 77,
+        "startChar": 15,
+        "endLine": 77,
+        "endChar": 37
+      },
+      "revId": "0abc2ea86e5ba17e41be32c65a20f750662f4995",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b68ddf7c_11b25832",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-04-26T07:02:54Z",
+      "side": 1,
+      "message": "I agree, too.",
+      "parentUuid": "748b4b54_004a1881",
       "range": {
         "startLine": 77,
         "startChar": 15,
