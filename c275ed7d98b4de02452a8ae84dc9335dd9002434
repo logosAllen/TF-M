@@ -94,6 +94,30 @@
       },
       "revId": "c275ed7d98b4de02452a8ae84dc9335dd9002434",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4113c5c0_29ff7cde",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-04-26T08:36:01Z",
+      "side": 1,
+      "message": "... Apparently this _does_ break something - I\u0027m not exactly sure what, but I\u0027m going to revert to the original fix. We don\u0027t expect any targets other than `platform_crypto_keys` to need this define, since that one is an exception as it is effectively the platform HAL of the crypto partition.",
+      "parentUuid": "74b7947b_9d3963e3",
+      "range": {
+        "startLine": 164,
+        "startChar": 12,
+        "endLine": 164,
+        "endChar": 51
+      },
+      "revId": "c275ed7d98b4de02452a8ae84dc9335dd9002434",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
