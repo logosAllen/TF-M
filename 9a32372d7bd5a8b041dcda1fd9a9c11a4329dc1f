@@ -34,6 +34,24 @@
       "parentUuid": "13518268_4bf05398",
       "revId": "9a32372d7bd5a8b041dcda1fd9a9c11a4329dc1f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b4cf8df_e885050c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-04-27T05:45:09Z",
+      "side": 1,
+      "message": "\"ns_client_ids\" is deleted.\nIt is important to note that when \"ns_client_ids\" is used, it should be added in \"tools/tfm_manifest_list.yaml\" at the same time in order to avoid causing configuration failures.",
+      "parentUuid": "8d036ddb_cc2bd1c9",
+      "revId": "9a32372d7bd5a8b041dcda1fd9a9c11a4329dc1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
