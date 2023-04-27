@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4a7474a_642ae704",
+        "filename": "secure_fw/spm/include/interface/svc_num.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-27T02:14:50Z",
+      "side": 1,
+      "message": "nit: Please add some comments for each macro, especially for those platform ones which will be used by platform developers.",
+      "range": {
+        "startLine": 54,
+        "startChar": 8,
+        "endLine": 54,
+        "endChar": 35
+      },
+      "revId": "d05e7f3b293853133bb3c10ec720e02f06f19ec7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
