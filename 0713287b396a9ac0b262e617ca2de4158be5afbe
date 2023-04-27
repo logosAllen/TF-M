@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ba2d3d3_2a0e98b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-27T07:05:39Z",
+      "side": 1,
+      "message": "I would say \"declared/registered\" could be more proper.",
+      "range": {
+        "startLine": 7,
+        "startChar": 46,
+        "endLine": 7,
+        "endChar": 55
+      },
+      "revId": "0713287b396a9ac0b262e617ca2de4158be5afbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8214d4b2_07695bfd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-27T07:05:39Z",
+      "side": 1,
+      "message": "Need to add:\nAnd those Secure Partitions are TF-M specific and not expected to be portable.",
+      "range": {
+        "startLine": 9,
+        "startChar": 70,
+        "endLine": 9,
+        "endChar": 71
+      },
+      "revId": "0713287b396a9ac0b262e617ca2de4158be5afbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb17fc02_39cfafdd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-27T07:05:39Z",
+      "side": 1,
+      "message": "Duplicated.",
+      "range": {
+        "startLine": 9,
+        "startChar": 40,
+        "endLine": 9,
+        "endChar": 44
+      },
+      "revId": "0713287b396a9ac0b262e617ca2de4158be5afbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c630370_a975c05e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-27T07:05:39Z",
+      "side": 1,
+      "message": "Secure partition developers may take those as references without being aware of the portability issues.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 48
+      },
+      "revId": "0713287b396a9ac0b262e617ca2de4158be5afbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8692fc5_2fa8c1d9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-27T07:05:39Z",
+      "side": 1,
+      "message": "This patch adds the feature to mandate TF-M-specific Secure Partitions declaring the specific attributes they use.\nThe manifest tool will report errors if they failed to.\nNote that this does not mean using TF-M-specific attributes is encouraged as those attributes might be specific to that Secure Partition only.",
+      "range": {
+        "startLine": 11,
+        "startChar": 50,
+        "endLine": 13,
+        "endChar": 32
+      },
+      "revId": "0713287b396a9ac0b262e617ca2de4158be5afbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff8bd6cb_d8ee5dd7",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-27T07:05:39Z",
+      "side": 1,
+      "message": "Please add descriptions on this attribute in the manifest tool user guide.\nAnd point the audio to that guide.",
+      "range": {
+        "startLine": 343,
+        "startChar": 7,
+        "endLine": 343,
+        "endChar": 32
+      },
+      "revId": "0713287b396a9ac0b262e617ca2de4158be5afbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b7e2353_d26bf771",
+        "filename": "tools/tfm_manifest_list.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-27T07:05:39Z",
+      "side": 1,
+      "message": "Perhaps \"specific_attributes\".",
+      "range": {
+        "startLine": 38,
+        "startChar": 7,
+        "endLine": 38,
+        "endChar": 32
+      },
+      "revId": "0713287b396a9ac0b262e617ca2de4158be5afbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a9bb365_033d189a",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-27T07:05:39Z",
+      "side": 1,
+      "message": "Suggest making the new codes a method (function).",
+      "range": {
+        "startLine": 327,
+        "startChar": 12,
+        "endLine": 327,
+        "endChar": 13
+      },
+      "revId": "0713287b396a9ac0b262e617ca2de4158be5afbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad3dad4a_27ee635e",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-04-27T07:05:39Z",
+      "side": 1,
+      "message": "The code might be clearer if:\nspecific_attributes \u003d manifest_item.get(\u0027confirm_specific_keywords\u0027, None)\nif specific_attributes is None or keyword not in specific_attributes:\n   error()\n\nThe error message might be more clear if:\nThe Non-FFM attribute {} is used by {SP} without declaration.\nSo this delivers two messages:\n1. You are using a Non-FFM attribute, probably by mistake by regular SP developers\n2. If you\u0027re developing a TF-M specific SP and wanting to use some specific attributes, then please register it.\n\nPerhaps \"register\" might be better than \"declare\"?",
+      "range": {
+        "startLine": 332,
+        "startChar": 20,
+        "endLine": 333,
+        "endChar": 145
+      },
+      "revId": "0713287b396a9ac0b262e617ca2de4158be5afbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
