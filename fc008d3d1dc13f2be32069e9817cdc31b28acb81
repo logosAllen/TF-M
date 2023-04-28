@@ -116,6 +116,24 @@
       "parentUuid": "5c16df97_e5051589",
       "revId": "fc008d3d1dc13f2be32069e9817cdc31b28acb81",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fb0490a_836c5aee",
+        "filename": "secure_fw/spm/core/tfm_core_svcalls_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-28T08:01:02Z",
+      "side": 1,
+      "message": "Then probably it is better to add a common check at the beginning of this function.\nThrow out an error that PSA API and platform bits are both set.\n\nThen it is more flexible to put PSA API handling block and Platform specific SVC handling block.",
+      "parentUuid": "d30df2f3_c37332ad",
+      "revId": "fc008d3d1dc13f2be32069e9817cdc31b28acb81",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
