@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97d1732c_2b699df9",
+        "filename": "secure_fw/spm/include/interface/svc_num.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-28T07:58:51Z",
+      "side": 1,
+      "message": "Is a \u0027|\u0027 missed here?",
+      "range": {
+        "startLine": 64,
+        "startChar": 74,
+        "endLine": 64,
+        "endChar": 75
+      },
+      "revId": "e117ae340c1caffea13c0b14eac7fae93b844ec3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
