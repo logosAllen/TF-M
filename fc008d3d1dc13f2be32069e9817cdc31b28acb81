@@ -188,6 +188,24 @@
       "parentUuid": "fc668087_43615b0f",
       "revId": "fc008d3d1dc13f2be32069e9817cdc31b28acb81",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "beb38302_edd95847",
+        "filename": "secure_fw/spm/core/tfm_core_svcalls_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-04-28T08:46:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "03f0de1e_529f661c",
+      "revId": "fc008d3d1dc13f2be32069e9817cdc31b28acb81",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
