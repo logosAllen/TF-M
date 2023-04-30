@@ -33,6 +33,24 @@
       "message": "Hi @Emekcan, could you plase check the merge commit for corstone1000 specific bits? Corstone1000 build fails but the merge resolved without conflicts. Please feel free to push the fix directly into this patch as an additional patch set. The build failure is as below:\n\n13:16:02  CMake Error at platform/ext/target/arm/corstone1000/CMakeLists.txt:144 (target_sources):\n13:16:02    Cannot specify sources for target \"platform_bl1\" which is not built by this\n13:16:02    project.\n13:16:02  \n13:16:02  \n13:16:02  CMake Error at platform/ext/target/arm/corstone1000/CMakeLists.txt:168 (target_compile_definitions):\n13:16:02    Cannot specify compile definitions for target \"platform_bl1\" which is not\n13:16:02    built by this project.\n13:16:02  \n13:16:02  \n13:16:02  CMake Error at platform/ext/target/arm/corstone1000/CMakeLists.txt:175 (target_include_directories):\n13:16:02    Cannot specify include directories for target \"platform_bl1_interface\"\n13:16:02    which is not built by this project.",
       "revId": "e5f0c00a176d03bca2fb92c3de7a511211393274",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d117e6b6_c6d9e820",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-04-30T11:42:35Z",
+      "side": 1,
+      "message": "I think the root cause is this change that was pushed in the meantime on master: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/20383\n\nwhich splits platform_bl1 into two separate targets. I think Corstone1000 needs to be realigned to that now. It would be good if you could align to this new target organization and update this merge.",
+      "parentUuid": "80b6b830_2374f617",
+      "revId": "e5f0c00a176d03bca2fb92c3de7a511211393274",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
