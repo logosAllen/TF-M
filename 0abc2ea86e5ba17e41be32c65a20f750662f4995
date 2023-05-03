@@ -125,6 +125,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a51f3bdc_a33670f3",
+        "filename": "secure_fw/partitions/lib/runtime/syscalls_s_stub.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000812
+      },
+      "writtenOn": "2023-05-03T12:40:05Z",
+      "side": 1,
+      "message": "CMSIS has compiler dependent definition for WEAK, I think including cmsis_compiler.h and using __WEAK everywhere should do the trick.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 6
+      },
+      "revId": "0abc2ea86e5ba17e41be32c65a20f750662f4995",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d5e29045_6e521a07",
         "filename": "toolchain_GNUARM.cmake",
         "patchSetId": 1
