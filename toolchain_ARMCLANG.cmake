@@ -369,7 +369,7 @@ macro(target_share_symbols target symbol_name_file)
 
     # Force the target to not remove the symbols if they're unused. Not
     # currently possible on GNU, has to be part of the linker script.
-    list(TRANSFORM KEEP_SYMBOL_LIST PREPEND --keep=)
+    list(TRANSFORM KEEP_SYMBOL_LIST PREPEND --undefined=)
     target_link_options(${target}
         PRIVATE
             ${KEEP_SYMBOL_LIST}
