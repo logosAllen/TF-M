@@ -26,6 +26,8 @@ if(NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE "MinSizeRel" CACHE STRING "Build type: [Debug, Release, RelWithDebInfo, MinSizeRel]" FORCE)
 endif()
 
+set(CMAKE_C_FLAGS_DEBUG "-g -Og" CACHE STRING "" FORCE)
+
 # Configure TFM_PLATFORM
 include(${CMAKE_SOURCE_DIR}/config/tfm_platform.cmake)
 
