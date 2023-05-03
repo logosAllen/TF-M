@@ -1,0 +1,343 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39cb02d5_97fe46ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-05-03T08:49:12Z",
+      "side": 1,
+      "message": "Added a few comments and suggestions here and there, but the document looks good to me, is clear and explicative. So feel free to ignore suggestions that you feel shouldn\u0027t apply.",
+      "revId": "856b44e3bbca521067daae64c17460ce845aaad4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "675b43b2_924bacab",
+        "filename": "docs/platform/arm/rss/rss_provisioning.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-05-03T08:49:12Z",
+      "side": 1,
+      "message": "Add \"(LCM)\" here to introduce the acronym.",
+      "range": {
+        "startLine": 7,
+        "startChar": 21,
+        "endLine": 7,
+        "endChar": 22
+      },
+      "revId": "856b44e3bbca521067daae64c17460ce845aaad4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbe4eff2_29929550",
+        "filename": "docs/platform/arm/rss/rss_provisioning.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-05-03T08:49:12Z",
+      "side": 1,
+      "message": "(LCS)",
+      "range": {
+        "startLine": 8,
+        "startChar": 43,
+        "endLine": 8,
+        "endChar": 44
+      },
+      "revId": "856b44e3bbca521067daae64c17460ce845aaad4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c2df81e_9cc21f14",
+        "filename": "docs/platform/arm/rss/rss_provisioning.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-05-03T08:49:12Z",
+      "side": 1,
+      "message": "subsystems",
+      "range": {
+        "startLine": 9,
+        "startChar": 37,
+        "endLine": 9,
+        "endChar": 47
+      },
+      "revId": "856b44e3bbca521067daae64c17460ce845aaad4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "110e42a2_af7e0e69",
+        "filename": "docs/platform/arm/rss/rss_provisioning.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-05-03T08:49:12Z",
+      "side": 1,
+      "message": "At this point the reader is not aware of what \"secure provisioning mode\" is. A quick i.e. would be helpful probably.",
+      "range": {
+        "startLine": 17,
+        "startChar": 18,
+        "endLine": 17,
+        "endChar": 70
+      },
+      "revId": "856b44e3bbca521067daae64c17460ce845aaad4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3cd76e1_8b560dde",
+        "filename": "docs/platform/arm/rss/rss_provisioning.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-05-03T08:49:12Z",
+      "side": 1,
+      "message": "this is vague... could you clarify a bit more?",
+      "range": {
+        "startLine": 27,
+        "startChar": 44,
+        "endLine": 27,
+        "endChar": 61
+      },
+      "revId": "856b44e3bbca521067daae64c17460ce845aaad4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca41983c_5ac36b40",
+        "filename": "docs/platform/arm/rss/rss_provisioning.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-05-03T08:49:12Z",
+      "side": 1,
+      "message": "on the host when creating the bundle",
+      "range": {
+        "startLine": 31,
+        "startChar": 64,
+        "endLine": 32,
+        "endChar": 33
+      },
+      "revId": "856b44e3bbca521067daae64c17460ce845aaad4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be4905f2_62b929de",
+        "filename": "docs/platform/arm/rss/rss_provisioning.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-05-03T08:49:12Z",
+      "side": 1,
+      "message": "some more explanation of this would be helpful.",
+      "range": {
+        "startLine": 33,
+        "startChar": 10,
+        "endLine": 33,
+        "endChar": 33
+      },
+      "revId": "856b44e3bbca521067daae64c17460ce845aaad4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10b6aa4a_c11b107c",
+        "filename": "docs/platform/arm/rss/rss_provisioning.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-05-03T08:49:12Z",
+      "side": 1,
+      "message": "\", then the RSS\"",
+      "range": {
+        "startLine": 33,
+        "startChar": 63,
+        "endLine": 33,
+        "endChar": 67
+      },
+      "revId": "856b44e3bbca521067daae64c17460ce845aaad4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6da1da66_061b0241",
+        "filename": "docs/platform/arm/rss/rss_provisioning.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-05-03T08:49:12Z",
+      "side": 1,
+      "message": "might be worth noting that transitions happen automatically after reboot when the LCM detects that relevant OTP fields have been written, through an hardware state machine not visible from software.",
+      "range": {
+        "startLine": 47,
+        "startChar": 67,
+        "endLine": 47,
+        "endChar": 72
+      },
+      "revId": "856b44e3bbca521067daae64c17460ce845aaad4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f551b4c8_dad31318",
+        "filename": "docs/platform/arm/rss/rss_provisioning.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-05-03T08:49:12Z",
+      "side": 1,
+      "message": "I don\u0027t understand this bit: so essentially TCI mode is the only allowed mode here? If it is not set, RSS just loops waiting for it to be set. If that is the case, the statement \"If PCI mode is desired\" is confusing here and should be clarified.",
+      "range": {
+        "startLine": 67,
+        "startChar": 25,
+        "endLine": 68,
+        "endChar": 77
+      },
+      "revId": "856b44e3bbca521067daae64c17460ce845aaad4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06cbbed1_26ffe9b6",
+        "filename": "docs/platform/arm/rss/rss_provisioning.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-05-03T08:49:12Z",
+      "side": 1,
+      "message": "ROM code?",
+      "range": {
+        "startLine": 71,
+        "startChar": 66,
+        "endLine": 71,
+        "endChar": 69
+      },
+      "revId": "856b44e3bbca521067daae64c17460ce845aaad4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a60df7e4_b8b71dd6",
+        "filename": "docs/platform/arm/rss/rss_provisioning.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-05-03T08:49:12Z",
+      "side": 1,
+      "message": "which one?",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 14
+      },
+      "revId": "856b44e3bbca521067daae64c17460ce845aaad4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "372e1398_19098424",
+        "filename": "docs/platform/arm/rss/rss_provisioning.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-05-03T08:49:12Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 9
+      },
+      "revId": "856b44e3bbca521067daae64c17460ce845aaad4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73bd9ac7_23ae31a9",
+        "filename": "docs/platform/arm/rss/rss_provisioning.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-05-03T08:49:12Z",
+      "side": 1,
+      "message": "low",
+      "range": {
+        "startLine": 100,
+        "startChar": 33,
+        "endLine": 100,
+        "endChar": 38
+      },
+      "revId": "856b44e3bbca521067daae64c17460ce845aaad4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
