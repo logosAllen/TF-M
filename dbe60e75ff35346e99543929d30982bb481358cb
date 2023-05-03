@@ -51,6 +51,24 @@
       "message": "Make sense to me.\nThanks, Bohdan. Good spot.\nWondering how much we can gain with it.",
       "revId": "dbe60e75ff35346e99543929d30982bb481358cb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7559c8d_4ec850b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000830
+      },
+      "writtenOn": "2023-05-03T19:34:18Z",
+      "side": 1,
+      "message": "In our platform we use alignments of 4KB doe to HW requirements, and there was one section with unnecessary alignment so we ware able to gain approximately 4KB. I guess for platform that use default alignment of 32 bytes the gain will be around 32 bytes. Basically the grater the alignment the grater the save is.",
+      "parentUuid": "a05b93c7_f94e3de1",
+      "revId": "dbe60e75ff35346e99543929d30982bb481358cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
