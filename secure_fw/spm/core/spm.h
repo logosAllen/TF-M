@@ -76,8 +76,10 @@ struct connection_t {
     struct partition_t *p_client;       /* Caller partition               */
     struct service_t *service;          /* RoT service pointer            */
     psa_msg_t msg;                      /* PSA message body               */
-    psa_invec invec[PSA_MAX_IOVEC];     /* Put in/out vectors in msg body */
-    psa_outvec outvec[PSA_MAX_IOVEC];
+    const void *invec_base[PSA_MAX_IOVEC];   /* base addresses of invec from client */
+    size_t invec_accessed[PSA_MAX_IOVEC];    /* size of data accessed by psa_read/skip */
+    void *outvec_base[PSA_MAX_IOVEC];        /* base addresses of outvec from client */
+    size_t outvec_written[PSA_MAX_IOVEC];    /* size of data writte by psa_write */
     psa_outvec *caller_outvec;          /*
                                          * Save caller outvec pointer for
                                          * write length update
