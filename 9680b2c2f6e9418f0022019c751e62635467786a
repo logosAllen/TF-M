@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5de3740f_4d860df2",
+        "filename": "secure_fw/spm/core/tfm_core_svcalls_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-05-04T08:15:05Z",
+      "side": 1,
+      "message": "Check if this can be skipped eventually, as the entrance has ensured the mode has no problem, which means the svc_number is valid, a number with incorrect \u0027mode\u0027 and \u0027function type\u0027 cann\u0027t pass the switch number and goes to \u0027default:spm_handle_programmer_errors(status);\u0027.\n\nPutting it here temporary is fine but remember to check it when all these routines are changed.",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 31
+      },
+      "revId": "9680b2c2f6e9418f0022019c751e62635467786a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
