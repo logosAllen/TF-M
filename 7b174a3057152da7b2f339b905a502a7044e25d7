@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d5f9b14_f35f312a",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-05-04T15:22:44Z",
+      "side": 1,
+      "message": "Is inconsistent with the above. Probably \"expanded\" meant here.\nWorth to fix with the occasion.",
+      "range": {
+        "startLine": 113,
+        "startChar": 27,
+        "endLine": 113,
+        "endChar": 36
+      },
+      "revId": "7b174a3057152da7b2f339b905a502a7044e25d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "121219e5_95d8d451",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-05-04T15:22:44Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 114,
+        "startChar": 24,
+        "endLine": 114,
+        "endChar": 33
+      },
+      "revId": "7b174a3057152da7b2f339b905a502a7044e25d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "776ce7ea_4faaeb3c",
         "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
         "patchSetId": 5
@@ -144,6 +190,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a7bf7b3_c29cc365",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-05-04T15:22:44Z",
+      "side": 1,
+      "message": "how about \"to an intended\" or \"to a target\" ?",
+      "range": {
+        "startLine": 306,
+        "startChar": 23,
+        "endLine": 306,
+        "endChar": 36
+      },
+      "revId": "7b174a3057152da7b2f339b905a502a7044e25d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "88155af9_ecc8e7f3",
         "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
         "patchSetId": 5
@@ -184,6 +253,29 @@
         "startChar": 8,
         "endLine": 331,
         "endChar": 13
+      },
+      "revId": "7b174a3057152da7b2f339b905a502a7044e25d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a23143b6_7e252fac",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-05-04T15:22:44Z",
+      "side": 1,
+      "message": "Suggest to add brackets () to all functions mentioned in the document to distinguish with variable names and be consistent with other documentation. In this case ``psa_get()``.",
+      "range": {
+        "startLine": 332,
+        "startChar": 34,
+        "endLine": 332,
+        "endChar": 41
       },
       "revId": "7b174a3057152da7b2f339b905a502a7044e25d7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
@@ -238,6 +330,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c9d911ce_cea2a6a6",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-05-04T15:22:44Z",
+      "side": 1,
+      "message": "a bit unclear/confusing. The ideal place for what?",
+      "range": {
+        "startLine": 337,
+        "startChar": 9,
+        "endLine": 337,
+        "endChar": 24
+      },
+      "revId": "7b174a3057152da7b2f339b905a502a7044e25d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daaab3cc_60319228",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-05-04T15:22:44Z",
+      "side": 1,
+      "message": "How about saving or keeping?",
+      "range": {
+        "startLine": 339,
+        "startChar": 0,
+        "endLine": 339,
+        "endChar": 10
+      },
+      "revId": "7b174a3057152da7b2f339b905a502a7044e25d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f2e669f6_40f6e372",
         "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
         "patchSetId": 5
@@ -278,6 +416,29 @@
         "startChar": 0,
         "endLine": 364,
         "endChar": 9
+      },
+      "revId": "7b174a3057152da7b2f339b905a502a7044e25d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71ee97fc_b8f74a65",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-05-04T15:22:44Z",
+      "side": 1,
+      "message": "Better rephrase.  What kind of shortcut is meant here?",
+      "range": {
+        "startLine": 376,
+        "startChar": 66,
+        "endLine": 377,
+        "endChar": 54
       },
       "revId": "7b174a3057152da7b2f339b905a502a7044e25d7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
