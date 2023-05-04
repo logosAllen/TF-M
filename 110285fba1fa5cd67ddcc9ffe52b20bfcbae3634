@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a13cb983_dc7bca87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-05-04T14:09:51Z",
+      "side": 1,
+      "message": "just some nitpicking.",
+      "revId": "110285fba1fa5cd67ddcc9ffe52b20bfcbae3634",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94f335c8_c87ce184",
+        "filename": "bl1/config/bl1_config_default.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-05-04T14:09:51Z",
+      "side": 1,
+      "message": "nit: \"in BL1_1 that can be referenced from BL1_2\"",
+      "range": {
+        "startLine": 33,
+        "startChar": 135,
+        "endLine": 33,
+        "endChar": 167
+      },
+      "revId": "110285fba1fa5cd67ddcc9ffe52b20bfcbae3634",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
