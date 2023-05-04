@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa22430a_588b5c59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-05-04T13:24:40Z",
+      "side": 1,
+      "message": "This is interesting. I had a look into gcc documentation about it and indeed it should be preferred over O0. I assume that the produced code is still steppable through while debugging (it seems so from the doc, but I did not even try).",
+      "revId": "27d9ed5bba4555afa7454778cf95d0e68e8316c9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
