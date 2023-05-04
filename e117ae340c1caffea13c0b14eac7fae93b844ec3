@@ -1,6 +1,69 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06a40ca0_17f5c893",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-05-04T08:09:14Z",
+      "side": 1,
+      "message": "Basically fine, just some minor comments.",
+      "revId": "e117ae340c1caffea13c0b14eac7fae93b844ec3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e74492c1_68fc2156",
+        "filename": "platform/ext/target/arm/rss/common/platform_svc_numbers.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-05-04T08:09:14Z",
+      "side": 1,
+      "message": "Introducing exact definition here again would bring maintainance effort when bit7 usage changed in future.\n\nSay something general should be enough, something like:\n\n  Claim platform SVC number by helper preprocessor with expected indexes.",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 75
+      },
+      "revId": "e117ae340c1caffea13c0b14eac7fae93b844ec3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77b23063_cef9a052",
+        "filename": "secure_fw/spm/include/interface/svc_num.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-05-04T08:09:14Z",
+      "side": 1,
+      "message": "Nit: leave one empty line after each item explaination would help the reading.",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 3
+      },
+      "revId": "e117ae340c1caffea13c0b14eac7fae93b844ec3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97d1732c_2b699df9",
