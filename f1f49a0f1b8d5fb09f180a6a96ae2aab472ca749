@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d5bf9de_bddb3145",
+        "filename": "platform/ext/target/arm/rss/common/rss_key_derivation.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-05-04T14:56:05Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 20,
+        "startChar": 56,
+        "endLine": 20,
+        "endChar": 57
+      },
+      "revId": "f1f49a0f1b8d5fb09f180a6a96ae2aab472ca749",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53f11e92_3412966b",
+        "filename": "platform/ext/target/arm/rss/common/rss_key_derivation.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-05-04T14:56:05Z",
+      "side": 1,
+      "message": "VHUK should be from the HUK",
+      "range": {
+        "startLine": 113,
+        "startChar": 24,
+        "endLine": 113,
+        "endChar": 39
+      },
+      "revId": "f1f49a0f1b8d5fb09f180a6a96ae2aab472ca749",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dedc38c6_9159e77b",
+        "filename": "platform/ext/target/arm/rss/common/rss_key_derivation.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-05-04T14:56:05Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 170,
+        "startChar": 35,
+        "endLine": 170,
+        "endChar": 36
+      },
+      "revId": "f1f49a0f1b8d5fb09f180a6a96ae2aab472ca749",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d388d7f_26b98274",
+        "filename": "platform/ext/target/arm/rss/common/rss_key_derivation.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-05-04T14:56:05Z",
+      "side": 1,
+      "message": "This derivation from GUK doesn\u0027t make sense for either the session key or the VHUK. In both cases it can just be a hash of the concatenation of the contributions and boot state.",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 5
+      },
+      "revId": "f1f49a0f1b8d5fb09f180a6a96ae2aab472ca749",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb16e0fa_659771e8",
+        "filename": "platform/ext/target/arm/rss/common/rss_key_derivation.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-05-04T14:56:05Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 203,
+        "startChar": 20,
+        "endLine": 203,
+        "endChar": 21
+      },
+      "revId": "f1f49a0f1b8d5fb09f180a6a96ae2aab472ca749",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69a4eff9_9810005a",
+        "filename": "platform/ext/target/arm/rss/common/rss_key_derivation.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-05-04T14:56:05Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 209,
+        "startChar": 27,
+        "endLine": 209,
+        "endChar": 28
+      },
+      "revId": "f1f49a0f1b8d5fb09f180a6a96ae2aab472ca749",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
