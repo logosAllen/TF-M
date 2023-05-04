@@ -94,6 +94,23 @@
       },
       "revId": "622abc3f06ee1db3a0d458a17d69f120942e9ecd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edfc338b_688ebd31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-05-04T09:33:56Z",
+      "side": 1,
+      "message": "Maybe a bit long:\n\nComparing between switch/case and function table, obvious advantages would be:\n\n- It can make the code simplified enough for both reading and understanding. And applying syscall table is usually popular - \u0027switch/case\u0027 would create a long source file.\n\n- Then move to the object file perspective, automatic table generation by toolchain optimization relies on the switch numbers much. As we applied a fast checking by defining SVC number encoding scheme (The previous patches), which makes linear increasement between numbers impossible, the auto-table can\u0027t be generated out stably (not always succeed) in this case, and if it fails, there would be so many \u0027cmp/beq\u0027 which enumerates the comparing one by one until the target is found or \u0027default\u0027 gets hit. Using a manually made table would make the logic under control always.\n\nThe disadvantages:\n\n- It needs a type-cast between the target functions and unified prototype. Requires strict review when adding new internal SVC functions to ensure the new function aligns to basic AAPCS requirements. Filling the 2nd/3rd/4th argument for a function has less arguments is still safe as the value filled comes from client scope (Automatically stacked when SVC). And the only risk is return value is solved by forcing each internal API return a value. Arguments type-cast won\u0027t be a problem as switch/case needs to type-cast them as well.\n\nAnd to look farer, we can not just focus on this patch and then comparing between switch/case and function table only. One another goal is to make the handler code between cross_call and svc as much simplified as they could be - the cross call logic would be updated for the same purpose and it uses scheme similiar to a table jump which has a short source -- it would look unbalanced if SVC has a long handler source.\n\nFor the NULL problems, it can be resolved in two ways:\n\n- Define the placeholder in a dedicated header file, so there won\u0027t be #ifdef in C sources but always:\n\n  SVC_PLACEHOLDER_1; // it is NULL if dependency is not fulfilled.\n\n- You can just use more complicated MACRO to skip the NULL:\n\n  CLAIM_PLACEHOLDER(1)  // no \u0027;\u0027 to make this line empty possible.",
+      "revId": "622abc3f06ee1db3a0d458a17d69f120942e9ecd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
