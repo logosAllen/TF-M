@@ -198,12 +198,14 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle,
     for (i = 0; i < in_num; i++) {
         p_connection->msg.in_size[i] = invecs[i].len;
         p_connection->invec[i].base = invecs[i].base;
+        /* invec[].len records the data size read/skipped, original size is saved in msg.in_size */
+        p_connection->invec[i].len = 0;
     }
 
     for (i = 0; i < out_num; i++) {
         p_connection->msg.out_size[i] = outvecs[i].len;
         p_connection->outvec[i].base = outvecs[i].base;
-        /* Out len is used to record the written number, set 0 here again */
+        /* outvec[].len records the data size written, original size is saved in msg.out_size */
         p_connection->outvec[i].len = 0;
     }
     p_connection->caller_outvec = outptr;

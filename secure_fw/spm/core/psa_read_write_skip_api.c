@@ -15,7 +15,7 @@
 size_t tfm_spm_partition_psa_read(psa_handle_t msg_handle, uint32_t invec_idx,
                                   void *buffer, size_t num_bytes)
 {
-    size_t bytes;
+    size_t bytes, data_remaining;
     struct connection_t *handle = NULL;
     struct partition_t *curr_partition = GET_CURRENT_COMPONENT();
     fih_int fih_rc = FIH_FAILURE;
@@ -54,8 +54,9 @@ size_t tfm_spm_partition_psa_read(psa_handle_t msg_handle, uint32_t invec_idx,
     SET_IOVEC_ACCESSED(handle, (invec_idx + INVEC_IDX_BASE));
 #endif
 
+    data_remaining = handle->msg.in_size[invec_idx] - handle->invec[invec_idx].len;
     /* There was no remaining data in this input vector */
-    if (handle->msg.in_size[invec_idx] == 0) {
+    if (data_remaining == 0) {
         return 0;
     }
 
@@ -70,15 +71,12 @@ size_t tfm_spm_partition_psa_read(psa_handle_t msg_handle, uint32_t invec_idx,
         tfm_core_panic();
     }
 
-    bytes = num_bytes > handle->msg.in_size[invec_idx] ?
-                        handle->msg.in_size[invec_idx] : num_bytes;
+    bytes = num_bytes < data_remaining ? num_bytes : data_remaining;
 
-    spm_memcpy(buffer, handle->invec[invec_idx].base, bytes);
+    spm_memcpy(buffer, handle->invec[invec_idx].base + handle->invec[invec_idx].len, bytes);
 
-    /* There maybe some remaining data */
-    handle->invec[invec_idx].base =
-                                (char *)handle->invec[invec_idx].base + bytes;
-    handle->msg.in_size[invec_idx] -= bytes;
+    /* Update the data size read */
+    handle->invec[invec_idx].len  += num_bytes;
 
     return bytes;
 }
@@ -87,6 +85,7 @@ size_t tfm_spm_partition_psa_skip(psa_handle_t msg_handle, uint32_t invec_idx,
                                   size_t num_bytes)
 {
     struct connection_t *handle = NULL;
+    size_t data_remaining;
 
     /* It is a fatal error if message handle is invalid */
     handle = spm_msg_handle_to_connection(msg_handle);
@@ -122,8 +121,9 @@ size_t tfm_spm_partition_psa_skip(psa_handle_t msg_handle, uint32_t invec_idx,
     SET_IOVEC_ACCESSED(handle, (invec_idx + INVEC_IDX_BASE));
 #endif
 
+    data_remaining = handle->msg.in_size[invec_idx] - handle->invec[invec_idx].len;
     /* There was no remaining data in this input vector */
-    if (handle->msg.in_size[invec_idx] == 0) {
+    if (data_remaining == 0) {
         return 0;
     }
 
@@ -131,14 +131,12 @@ size_t tfm_spm_partition_psa_skip(psa_handle_t msg_handle, uint32_t invec_idx,
      * If num_bytes is greater than the remaining size of the input vector then
      * the remaining size of the input vector is used.
      */
-    if (num_bytes > handle->msg.in_size[invec_idx]) {
-        num_bytes = handle->msg.in_size[invec_idx];
+    if (num_bytes > data_remaining) {
+        num_bytes = data_remaining;
     }
 
-    /* There maybe some remaining data */
-    handle->invec[invec_idx].base =
-                            (char *)handle->invec[invec_idx].base + num_bytes;
-    handle->msg.in_size[invec_idx] -= num_bytes;
+    /* Update the data size remaining */
+    handle->invec[invec_idx].len += num_bytes;
 
     return num_bytes;
 }
@@ -207,6 +205,6 @@ void tfm_spm_partition_psa_write(psa_handle_t msg_handle, uint32_t outvec_idx,
     spm_memcpy((char *)handle->outvec[outvec_idx].base +
                handle->outvec[outvec_idx].len, buffer, num_bytes);
 
-    /* Update the write number */
-    handle->outvec[outvec_idx].len += num_bytes;
+    /* Update the data size written */
+    handle->outvec[outvec_idx].len  += num_bytes;
 }
