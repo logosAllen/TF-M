@@ -8,6 +8,7 @@
 import argparse
 import struct
 import secrets
+import os
 
 def struct_pack(objects, pad_to=0):
     defstring = "<"
@@ -52,6 +53,7 @@ if args.bl2_signing_key_input_file:
 else:
     bl1_rotpk_0 = bytes(56)
 
+bl1_2_image_len = os.stat(str(args.bl1_2_input_file)).st_size.to_bytes(4, 'big')
 
 bundle = struct_pack([
     int("0xC0DEFEED", 16).to_bytes(4, 'little'),
@@ -60,6 +62,7 @@ bundle = struct_pack([
     bl1_2_padded_hash,
     bl2_signed_hash,
     bl1_2,
+    bl1_2_image_len,
     bl1_rotpk_0
 ])
 
