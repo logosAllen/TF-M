@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30ad2512_b13365d2",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-05-05T03:47:22Z",
+      "side": 1,
+      "message": "nit: **OPTIONAL** could be more noticeable",
+      "range": {
+        "startLine": 525,
+        "startChar": 4,
+        "endLine": 525,
+        "endChar": 14
+      },
+      "revId": "1fe7c61d5e734b7e87ba1ad02cac65d11cecac43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0b57c5d_a3cf08aa",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-05-05T03:47:22Z",
+      "side": 1,
+      "message": "its\n\nIt is platform\u0027s SVC, not users\u0027/developers\u0027.",
+      "range": {
+        "startLine": 527,
+        "startChar": 25,
+        "endLine": 527,
+        "endChar": 30
+      },
+      "revId": "1fe7c61d5e734b7e87ba1ad02cac65d11cecac43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89501fcb_760b900f",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-05-05T03:47:22Z",
+      "side": 1,
+      "message": "PE shall be a term dedicated to secure/non-secure context.\nIIUC, it should be Processor Mode, instead of PE.\n\nActually, this can be simplified a bit, such as,\n\n    Bit [6] indicates whether this SVC is called from Handler mode or Thread mode.",
+      "range": {
+        "startLine": 530,
+        "startChar": 32,
+        "endLine": 530,
+        "endChar": 34
+      },
+      "revId": "1fe7c61d5e734b7e87ba1ad02cac65d11cecac43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bbf78e6_2cd6c7af",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-05-05T03:47:22Z",
+      "side": 1,
+      "message": "Those steps can be organized into bullets:\n\n    - Create ....\n    - Implement ....\n    - Enable ...",
+      "range": {
+        "startLine": 534,
+        "startChar": 0,
+        "endLine": 537,
+        "endChar": 72
+      },
+      "revId": "1fe7c61d5e734b7e87ba1ad02cac65d11cecac43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fe2f004_86f60265",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-05-05T03:47:22Z",
+      "side": 1,
+      "message": "I guess it can be unnecessary to specify all the parameters here.\nThis is just a port guideline, rather than a API manual.\n\nAs other function description does, a brief introduction is good enough in this doc. Users shall refer to source code.",
+      "range": {
+        "startLine": 637,
+        "startChar": 0,
+        "endLine": 640,
+        "endChar": 0
+      },
+      "revId": "1fe7c61d5e734b7e87ba1ad02cac65d11cecac43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
