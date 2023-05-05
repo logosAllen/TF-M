@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "146ac754_1fda4df3",
+        "filename": "platform/ext/target/arm/rss/common/otp_lcm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-05-05T09:49:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e63b0be4_354df7b0",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 1
+      },
+      "revId": "93debb52372a90d7259962f61a33160690fefc5b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "781141b2_33e966fd",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-04T15:13:54Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 1
+      },
+      "revId": "93debb52372a90d7259962f61a33160690fefc5b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "554fda66_b08d04f6",
+        "filename": "platform/ext/target/arm/rss/common/otp_lcm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-05-05T09:49:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "781141b2_33e966fd",
       "range": {
         "startLine": 140,
         "startChar": 0,
