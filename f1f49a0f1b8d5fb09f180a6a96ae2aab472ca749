@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7842b1d_2afa71e9",
+        "filename": "platform/ext/target/arm/rss/common/rss_key_derivation.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-05-05T09:49:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d5bf9de_bddb3145",
+      "range": {
+        "startLine": 20,
+        "startChar": 56,
+        "endLine": 20,
+        "endChar": 57
+      },
+      "revId": "f1f49a0f1b8d5fb09f180a6a96ae2aab472ca749",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53f11e92_3412966b",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbdd1259_90217201",
+        "filename": "platform/ext/target/arm/rss/common/rss_key_derivation.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-05-05T09:49:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53f11e92_3412966b",
+      "range": {
+        "startLine": 113,
+        "startChar": 24,
+        "endLine": 113,
+        "endChar": 39
+      },
+      "revId": "f1f49a0f1b8d5fb09f180a6a96ae2aab472ca749",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dedc38c6_9159e77b",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-05-04T14:56:05Z",
       "side": 1,
       "message": "const",
+      "range": {
+        "startLine": 170,
+        "startChar": 35,
+        "endLine": 170,
+        "endChar": 36
+      },
+      "revId": "f1f49a0f1b8d5fb09f180a6a96ae2aab472ca749",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffb3a425_98cb45a1",
+        "filename": "platform/ext/target/arm/rss/common/rss_key_derivation.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-05-05T09:49:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dedc38c6_9159e77b",
       "range": {
         "startLine": 170,
         "startChar": 35,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c4fa1506_7e52c88c",
+        "filename": "platform/ext/target/arm/rss/common/rss_key_derivation.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-05-05T09:49:47Z",
+      "side": 1,
+      "message": "It can\u0027t for the session key, because then we\u0027re just hashing the nonces, and it should go through a real KDF at some point. (It\u0027s fine, but unnecessary, for the VHUK since the VHUK portions are already generated with a KDF.)\n\nFor running the session key through a KDF, currently the KDF setup doesn\u0027t allow a non-hardware key. We could fix that, but IMO deriving the session key from the GUK has a useful security property in that if the GUK is different then inter-RSS comms bringup will fail. If that didn\u0027t happen, the different RSS\u0027 would then derive different CPAKs/DAKs (due to their different GUKs) which would _definitely_ be a problem.",
+      "parentUuid": "6d388d7f_26b98274",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 5
+      },
+      "revId": "f1f49a0f1b8d5fb09f180a6a96ae2aab472ca749",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb16e0fa_659771e8",
         "filename": "platform/ext/target/arm/rss/common/rss_key_derivation.c",
         "patchSetId": 4
@@ -106,6 +202,30 @@
       "writtenOn": "2023-05-04T14:56:05Z",
       "side": 1,
       "message": "const",
+      "range": {
+        "startLine": 203,
+        "startChar": 20,
+        "endLine": 203,
+        "endChar": 21
+      },
+      "revId": "f1f49a0f1b8d5fb09f180a6a96ae2aab472ca749",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3414510c_6bad5533",
+        "filename": "platform/ext/target/arm/rss/common/rss_key_derivation.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-05-05T09:49:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb16e0fa_659771e8",
       "range": {
         "startLine": 203,
         "startChar": 20,
@@ -139,6 +259,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfdf6356_689ab2ae",
+        "filename": "platform/ext/target/arm/rss/common/rss_key_derivation.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-05-05T09:49:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69a4eff9_9810005a",
+      "range": {
+        "startLine": 209,
+        "startChar": 27,
+        "endLine": 209,
+        "endChar": 28
+      },
+      "revId": "f1f49a0f1b8d5fb09f180a6a96ae2aab472ca749",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42040ed9_c38de849",
@@ -152,6 +296,30 @@
       "writtenOn": "2023-05-05T08:29:41Z",
       "side": 1,
       "message": "Better to add doxygen style documentation to headers public APIs.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 43
+      },
+      "revId": "f1f49a0f1b8d5fb09f180a6a96ae2aab472ca749",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e30f2a8a_d20553aa",
+        "filename": "platform/ext/target/arm/rss/common/rss_key_derivation.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-05-05T09:49:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42040ed9_c38de849",
       "range": {
         "startLine": 18,
         "startChar": 0,
