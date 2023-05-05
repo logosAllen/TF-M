@@ -7,6 +7,11 @@
  * SPDX-License-Identifier: BSD-3-Clause
  *
  */
+
+#include "psa/framework_feature.h"
+
+#if PSA_FRAMEWORK_HAS_MM_IOVEC
+
 #include "ffm/psa_api.h"
 #include "spm.h"
 #include "load/service_defs.h"
@@ -280,3 +285,5 @@ void tfm_spm_partition_psa_unmap_outvec(psa_handle_t msg_handle,
     /* Update the write number */
     handle->outvec[outvec_idx].len = len;
 }
+
+#endif /* PSA_FRAMEWORK_HAS_MM_IOVEC */
