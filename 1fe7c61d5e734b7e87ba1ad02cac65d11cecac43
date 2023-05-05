@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd148638_4cd4549a",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-05T07:57:46Z",
+      "side": 1,
+      "message": "This aligns other usages in this doc.\nI\u0027d keep it as is for the time being.",
+      "parentUuid": "30ad2512_b13365d2",
+      "range": {
+        "startLine": 525,
+        "startChar": 4,
+        "endLine": 525,
+        "endChar": 14
+      },
+      "revId": "1fe7c61d5e734b7e87ba1ad02cac65d11cecac43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f0b57c5d_a3cf08aa",
         "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-05T03:47:22Z",
       "side": 1,
       "message": "its\n\nIt is platform\u0027s SVC, not users\u0027/developers\u0027.",
+      "range": {
+        "startLine": 527,
+        "startChar": 25,
+        "endLine": 527,
+        "endChar": 30
+      },
+      "revId": "1fe7c61d5e734b7e87ba1ad02cac65d11cecac43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c057f874_4a3a4055",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-05T07:57:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0b57c5d_a3cf08aa",
       "range": {
         "startLine": 527,
         "startChar": 25,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28bba117_7457c42d",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-05T07:57:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89501fcb_760b900f",
+      "range": {
+        "startLine": 530,
+        "startChar": 32,
+        "endLine": 530,
+        "endChar": 34
+      },
+      "revId": "1fe7c61d5e734b7e87ba1ad02cac65d11cecac43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bbf78e6_2cd6c7af",
@@ -93,6 +165,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4494e2da_c4eb02b1",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-05T07:57:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bbf78e6_2cd6c7af",
+      "range": {
+        "startLine": 534,
+        "startChar": 0,
+        "endLine": 537,
+        "endChar": 72
+      },
+      "revId": "1fe7c61d5e734b7e87ba1ad02cac65d11cecac43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fe2f004_86f60265",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-05-05T03:47:22Z",
       "side": 1,
       "message": "I guess it can be unnecessary to specify all the parameters here.\nThis is just a port guideline, rather than a API manual.\n\nAs other function description does, a brief introduction is good enough in this doc. Users shall refer to source code.",
+      "range": {
+        "startLine": 637,
+        "startChar": 0,
+        "endLine": 640,
+        "endChar": 0
+      },
+      "revId": "1fe7c61d5e734b7e87ba1ad02cac65d11cecac43",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f863ea5d_d8efb015",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-05T07:57:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fe2f004_86f60265",
       "range": {
         "startLine": 637,
         "startChar": 0,
