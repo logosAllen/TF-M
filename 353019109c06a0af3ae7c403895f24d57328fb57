@@ -132,6 +132,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc7dcf5a_aef1efa6",
+        "filename": "platform/ext/target/arm/rss/common/bl1/boot_hal_bl1_2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-05-05T01:58:45Z",
+      "side": 1,
+      "message": "Hmmm. I\u0027m not sure if it is a good practice to leave any optimization to compiler. We should do better than AI. 😊\n\nRegarding the debugging purpose, we can modify the code anyway.",
+      "parentUuid": "1680631a_872fd4ea",
+      "range": {
+        "startLine": 218,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 5
+      },
+      "revId": "353019109c06a0af3ae7c403895f24d57328fb57",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1fc0781d_731f4c46",
         "filename": "platform/ext/target/arm/rss/common/config.cmake",
         "patchSetId": 3
@@ -167,6 +191,30 @@
       "side": 1,
       "message": "You\u0027re right I think, but I\u0027d prefer to keep it like this, since it avoids having to document that new platforms need to define this in a special-case non-cache way.",
       "parentUuid": "1fc0781d_731f4c46",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 97
+      },
+      "revId": "353019109c06a0af3ae7c403895f24d57328fb57",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e5de995_83d3b218",
+        "filename": "platform/ext/target/arm/rss/common/config.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-05-05T01:58:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "05ce5e2c_0c2d5ec7",
       "range": {
         "startLine": 76,
         "startChar": 0,
