@@ -30,6 +30,8 @@
 #define PLATFORM_NS_NV_COUNTERS 0
 #endif
 
+#define NV_COUNTER_SIZE         4
+
 enum tfm_nv_counter_t {
     PLAT_NV_COUNTER_PS_0 = 0,  /* Used by PS service */
     PLAT_NV_COUNTER_PS_1,      /* Used by PS service */

@@ -25,7 +25,6 @@
 #include <string.h>
 
 #define OTP_COUNTER_MAX_SIZE    128u
-#define NV_COUNTER_SIZE         4
 
 #ifdef TFM_PARTITION_PROTECTED_STORAGE
 enum flash_nv_counter_id_t {
