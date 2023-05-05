@@ -16,6 +16,29 @@
       "message": "This is interesting. I had a look into gcc documentation about it and indeed it should be preferred over O0. I assume that the produced code is still steppable through while debugging (it seems so from the doc, but I did not even try).",
       "revId": "27d9ed5bba4555afa7454778cf95d0e68e8316c9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a443b16_ab7dd0d3",
+        "filename": "config/pre_config.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-05-05T02:03:15Z",
+      "side": 1,
+      "message": "Shall it be moved to toolchain_armclang/gnuarm.cmake?\nIt looks too detailed to set this flag here.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 55
+      },
+      "revId": "27d9ed5bba4555afa7454778cf95d0e68e8316c9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
