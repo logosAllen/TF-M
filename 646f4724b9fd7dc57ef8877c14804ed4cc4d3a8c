@@ -45,6 +45,30 @@
       },
       "revId": "646f4724b9fd7dc57ef8877c14804ed4cc4d3a8c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "666164bc_c00a95c6",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-05-06T06:46:10Z",
+      "side": 1,
+      "message": "agree with this. Still not clear if this is a genuine warning that is being raised by newer versions of GCC, that needs to be fixed by us, or a bug in GCC which we need to suppress.",
+      "parentUuid": "2bceef6d_a6438f87",
+      "range": {
+        "startLine": 77,
+        "startChar": 57,
+        "endLine": 77,
+        "endChar": 86
+      },
+      "revId": "646f4724b9fd7dc57ef8877c14804ed4cc4d3a8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
