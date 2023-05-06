@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b970694b_29da83a2",
+        "filename": "secure_fw/spm/cmsis_psa/spm_handle_local.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-05-06T02:35:46Z",
+      "side": 1,
+      "message": "For v8 we can leave it to SP/SPLIM check. And for \u003cv8 there needs to be a check against the current SP.",
+      "parentUuid": "826453ce_e9f66674",
+      "range": {
+        "startLine": 52,
+        "startChar": 21,
+        "endLine": 52,
+        "endChar": 46
+      },
+      "revId": "c960c82b5fa47384e45cc74e9c029b1026fe31c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d4af0c61_ba2fbf8b",
         "filename": "secure_fw/spm/cmsis_psa/spm_handle_local.c",
         "patchSetId": 5
@@ -65,6 +89,29 @@
         "startChar": 4,
         "endLine": 75,
         "endChar": 61
+      },
+      "revId": "c960c82b5fa47384e45cc74e9c029b1026fe31c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b94b210_a099a9c2",
+        "filename": "secure_fw/spm/cmsis_psa/spm_handle_local.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-05-06T02:35:46Z",
+      "side": 1,
+      "message": "The mechanism is quite buffer-allocation based.\n\nFor SFN, you just need to apply an XOR with stack limit should be fine.\n\n  connection \u003d allocate();\n\n  handle \u003d connection ^ factor (While factor is a global variable set as stack base or limit).",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 60
       },
       "revId": "c960c82b5fa47384e45cc74e9c029b1026fe31c0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
@@ -136,6 +183,29 @@
         "startChar": 13,
         "endLine": 106,
         "endChar": 33
+      },
+      "revId": "c960c82b5fa47384e45cc74e9c029b1026fe31c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7876a6c_edcf5f2f",
+        "filename": "secure_fw/spm/cmsis_psa/spm_handle_local.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-05-06T02:35:46Z",
+      "side": 1,
+      "message": "This is unnecessary in most of the cases as the status is reset below.",
+      "range": {
+        "startLine": 160,
+        "startChar": 4,
+        "endLine": 160,
+        "endChar": 14
       },
       "revId": "c960c82b5fa47384e45cc74e9c029b1026fe31c0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
