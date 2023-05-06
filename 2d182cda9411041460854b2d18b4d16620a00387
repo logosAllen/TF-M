@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c78fc01f_5ee3f1ec",
+        "filename": "secure_fw/partitions/platform/platform_sp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-05-06T01:39:47Z",
+      "side": 1,
+      "message": "I\u0027m wondering if NV_COUNTER_SIZE should be exported to callers of tfm_plat_read_nv_counter() and then use NV_COUNTER_SIZE to define the sieze of counter_val[].\n\nIt looks like all the tfm_plat_read_nv_counter() implementations check whether the input size equals to NV_COUNTER_SIZE.\nBesides, if different implementations define different NV_COUNTER_SIZE  values, it could be more reliable to use NV_COUNTER_SIZE as the array size.",
+      "range": {
+        "startLine": 88,
+        "startChar": 24,
+        "endLine": 88,
+        "endChar": 25
+      },
+      "revId": "2d182cda9411041460854b2d18b4d16620a00387",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
