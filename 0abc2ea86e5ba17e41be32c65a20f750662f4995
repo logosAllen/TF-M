@@ -124,6 +124,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a77a6a6d_7b916e46",
+        "filename": "bl2/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-05-06T08:27:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccda25a1_c927bc15",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "0abc2ea86e5ba17e41be32c65a20f750662f4995",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcebc473_31c3525d",
@@ -158,6 +182,30 @@
         "id": 1000003
       },
       "writtenOn": "2023-05-06T06:46:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcebc473_31c3525d",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 27
+      },
+      "revId": "0abc2ea86e5ba17e41be32c65a20f750662f4995",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1bf1dbf_b46e6589",
+        "filename": "secure_fw/partitions/lib/runtime/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-05-06T08:27:25Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "dcebc473_31c3525d",
