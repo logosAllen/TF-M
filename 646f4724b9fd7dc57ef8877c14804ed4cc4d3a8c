@@ -141,6 +141,30 @@
       },
       "revId": "646f4724b9fd7dc57ef8877c14804ed4cc4d3a8c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0e64c71_dc62ea55",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-05-08T06:45:20Z",
+      "side": 1,
+      "message": "I\u0027d suggest to block this fix until rwx warnings are fully solved.\nWe are protected now since GCC \u003e\u003d 11.2 are all forbidden.\nIf this fix is merged and GCC \u003e\u003d 11.2 check is removed, the rwx issue will actually occur but will be ignored. It might actually cause some issues. We need to explicitly solve this rwx setting issue, instead of just disabling its warning.",
+      "parentUuid": "a090aad6_1e895c4a",
+      "range": {
+        "startLine": 77,
+        "startChar": 57,
+        "endLine": 77,
+        "endChar": 86
+      },
+      "revId": "646f4724b9fd7dc57ef8877c14804ed4cc4d3a8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
