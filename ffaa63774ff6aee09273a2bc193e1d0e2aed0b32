@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13aa2071_80a12b6f",
+        "filename": "secure_fw/spm/core/psa_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-08T07:59:45Z",
+      "side": 1,
+      "message": "Should it return error here to avoid any confusion?",
+      "range": {
+        "startLine": 323,
+        "startChar": 11,
+        "endLine": 323,
+        "endChar": 22
+      },
+      "revId": "ffaa63774ff6aee09273a2bc193e1d0e2aed0b32",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f62fd5c0_fca512ed",
         "filename": "secure_fw/spm/include/ffm/psa_api.h",
         "patchSetId": 2
