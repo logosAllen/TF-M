@@ -16,6 +16,24 @@
       "message": "Do you mind adding a comment that the following add_custom_xxx() are required to generate dependencies, in case that they are removed again like I did.",
       "revId": "c9cca9a113f4cc0997968cb9a2445d124ca09d15",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "491f9120_812b89bc",
+        "filename": "tools/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-08T03:02:58Z",
+      "side": 1,
+      "message": "Good idea.\nAdd I\u0027ll add more info e.g. the command wouldn\u0027t be executed in CMake config step.",
+      "parentUuid": "9389e9a2_d612ae46",
+      "revId": "c9cca9a113f4cc0997968cb9a2445d124ca09d15",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
