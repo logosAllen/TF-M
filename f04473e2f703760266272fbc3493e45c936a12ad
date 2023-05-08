@@ -63,6 +63,30 @@
       },
       "revId": "f04473e2f703760266272fbc3493e45c936a12ad",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bab858d_3de6c733",
+        "filename": "secure_fw/spm/core/psa_mmiovec_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-05-08T06:10:56Z",
+      "side": 1,
+      "message": "Andrej is using non-CMake tool. So the CMake may not help.",
+      "parentUuid": "fcaeea6b_703c3909",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 30
+      },
+      "revId": "f04473e2f703760266272fbc3493e45c936a12ad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
