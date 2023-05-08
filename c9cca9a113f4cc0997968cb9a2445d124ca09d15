@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9389e9a2_d612ae46",
+        "filename": "tools/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-05-08T02:59:57Z",
+      "side": 1,
+      "message": "Do you mind adding a comment that the following add_custom_xxx() are required to generate dependencies, in case that they are removed again like I did.",
+      "revId": "c9cca9a113f4cc0997968cb9a2445d124ca09d15",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
