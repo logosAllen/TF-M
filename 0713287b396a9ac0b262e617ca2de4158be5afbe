@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78e3c0ef_fde1c71a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-05-08T01:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ba2d3d3_2a0e98b2",
+      "range": {
+        "startLine": 7,
+        "startChar": 46,
+        "endLine": 7,
+        "endChar": 55
+      },
+      "revId": "0713287b396a9ac0b262e617ca2de4158be5afbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8214d4b2_07695bfd",
@@ -70,6 +94,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c038d333_b5ea9021",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-05-08T01:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb17fc02_39cfafdd",
+      "range": {
+        "startLine": 9,
+        "startChar": 40,
+        "endLine": 9,
+        "endChar": 44
+      },
+      "revId": "0713287b396a9ac0b262e617ca2de4158be5afbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3cc5ab2_8f928057",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-05-08T01:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8214d4b2_07695bfd",
+      "range": {
+        "startLine": 9,
+        "startChar": 70,
+        "endLine": 9,
+        "endChar": 71
+      },
+      "revId": "0713287b396a9ac0b262e617ca2de4158be5afbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c630370_a975c05e",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-04-27T07:05:39Z",
       "side": 1,
       "message": "Secure partition developers may take those as references without being aware of the portability issues.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 48
+      },
+      "revId": "0713287b396a9ac0b262e617ca2de4158be5afbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8e0a9e2_68abf07b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-05-08T01:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c630370_a975c05e",
       "range": {
         "startLine": 10,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "594e31f1_82a13952",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-05-08T01:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8692fc5_2fa8c1d9",
+      "range": {
+        "startLine": 11,
+        "startChar": 50,
+        "endLine": 13,
+        "endChar": 32
+      },
+      "revId": "0713287b396a9ac0b262e617ca2de4158be5afbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff8bd6cb_d8ee5dd7",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-04-27T07:05:39Z",
       "side": 1,
       "message": "Please add descriptions on this attribute in the manifest tool user guide.\nAnd point the audio to that guide.",
+      "range": {
+        "startLine": 343,
+        "startChar": 7,
+        "endLine": 343,
+        "endChar": 32
+      },
+      "revId": "0713287b396a9ac0b262e617ca2de4158be5afbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c521b07_4ac10522",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-05-08T01:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff8bd6cb_d8ee5dd7",
       "range": {
         "startLine": 343,
         "startChar": 7,
@@ -164,6 +308,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2eb4284b_f959baca",
+        "filename": "tools/tfm_manifest_list.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-05-08T01:38:43Z",
+      "side": 1,
+      "message": "Perhaps \"confirm_specific_attributes\"\n\"confirm\" needs to be reserved.",
+      "parentUuid": "3b7e2353_d26bf771",
+      "range": {
+        "startLine": 38,
+        "startChar": 7,
+        "endLine": 38,
+        "endChar": 32
+      },
+      "revId": "0713287b396a9ac0b262e617ca2de4158be5afbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2a9bb365_033d189a",
         "filename": "tools/tfm_parse_manifest_list.py",
         "patchSetId": 2
@@ -175,6 +343,30 @@
       "writtenOn": "2023-04-27T07:05:39Z",
       "side": 1,
       "message": "Suggest making the new codes a method (function).",
+      "range": {
+        "startLine": 327,
+        "startChar": 12,
+        "endLine": 327,
+        "endChar": 13
+      },
+      "revId": "0713287b396a9ac0b262e617ca2de4158be5afbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20715b82_99d4f7dd",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-05-08T01:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a9bb365_033d189a",
       "range": {
         "startLine": 327,
         "startChar": 12,
@@ -198,6 +390,30 @@
       "writtenOn": "2023-04-27T07:05:39Z",
       "side": 1,
       "message": "The code might be clearer if:\nspecific_attributes \u003d manifest_item.get(\u0027confirm_specific_keywords\u0027, None)\nif specific_attributes is None or keyword not in specific_attributes:\n   error()\n\nThe error message might be more clear if:\nThe Non-FFM attribute {} is used by {SP} without declaration.\nSo this delivers two messages:\n1. You are using a Non-FFM attribute, probably by mistake by regular SP developers\n2. If you\u0027re developing a TF-M specific SP and wanting to use some specific attributes, then please register it.\n\nPerhaps \"register\" might be better than \"declare\"?",
+      "range": {
+        "startLine": 332,
+        "startChar": 20,
+        "endLine": 333,
+        "endChar": 145
+      },
+      "revId": "0713287b396a9ac0b262e617ca2de4158be5afbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e025e59_80ec215f",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-05-08T01:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad3dad4a_27ee635e",
       "range": {
         "startLine": 332,
         "startChar": 20,
