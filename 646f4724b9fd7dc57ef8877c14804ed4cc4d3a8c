@@ -117,6 +117,30 @@
       },
       "revId": "646f4724b9fd7dc57ef8877c14804ed4cc4d3a8c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a090aad6_1e895c4a",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-05-08T06:30:06Z",
+      "side": 1,
+      "message": "Yes, here is just a temporary workaround solution. I created a task to investigate the root cause. Will solve it in a later patch.",
+      "parentUuid": "666164bc_c00a95c6",
+      "range": {
+        "startLine": 77,
+        "startChar": 57,
+        "endLine": 77,
+        "endChar": 86
+      },
+      "revId": "646f4724b9fd7dc57ef8877c14804ed4cc4d3a8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
