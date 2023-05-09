@@ -87,6 +87,30 @@
       },
       "revId": "ac76aec80d76ebb07fab1b151d5710c26ba28958",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b46c2d3b_d62a256f",
+        "filename": "platform/include/tfm_plat_nv_counters.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-05-09T13:55:02Z",
+      "side": 1,
+      "message": "Hi Raef, if you are the code owner, you can provide a future improvement (e.g. make it configurable or something else).",
+      "parentUuid": "2dce2e65_b2c4c9cc",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 1
+      },
+      "revId": "ac76aec80d76ebb07fab1b151d5710c26ba28958",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
