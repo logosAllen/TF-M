@@ -22,6 +22,30 @@
       },
       "revId": "2d182cda9411041460854b2d18b4d16620a00387",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf99a879_0ad9db4d",
+        "filename": "secure_fw/partitions/platform/platform_sp.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-05-09T05:53:18Z",
+      "side": 1,
+      "message": "Hi David,\nYou are right, using NV_COUNTER_SIZE is better. Will add the change.",
+      "parentUuid": "c78fc01f_5ee3f1ec",
+      "range": {
+        "startLine": 88,
+        "startChar": 24,
+        "endLine": 88,
+        "endChar": 25
+      },
+      "revId": "2d182cda9411041460854b2d18b4d16620a00387",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
