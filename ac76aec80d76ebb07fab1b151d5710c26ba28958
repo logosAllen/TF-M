@@ -63,6 +63,30 @@
       },
       "revId": "ac76aec80d76ebb07fab1b151d5710c26ba28958",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dce2e65_b2c4c9cc",
+        "filename": "platform/include/tfm_plat_nv_counters.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-05-09T12:46:44Z",
+      "side": 1,
+      "message": "Here Raef,\nin this commit, we are fixing the stack corruption bug.\nOther improvements can be done after.",
+      "parentUuid": "38958761_c74de094",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 1
+      },
+      "revId": "ac76aec80d76ebb07fab1b151d5710c26ba28958",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
