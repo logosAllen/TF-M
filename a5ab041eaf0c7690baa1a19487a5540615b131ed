@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5153da9_5a6688b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-11T08:00:15Z",
+      "side": 1,
+      "message": "Hi Ken,\nThe problem is with the .len fields of the psa_in/out vectors.\nThey have different meanings in SPM with the clients.\nIn SPM, they are used to record how much data is accessed by the Secure Partitions whilst the original lengths are stored in the \"msg\" separately.\nAny developer reading these codes might assume that the \"len\" might be the length of the vectors of clients.\nSomething like \"accessed\" should be more proper but that might introduce a new small struct, which is acceptable for me.\n\nThe comments I added in the header file must be kept even if better naming is applied.",
+      "parentUuid": "2a357aec_2d59ed1f",
+      "range": {
+        "startLine": 21,
+        "startChar": 41,
+        "endLine": 22,
+        "endChar": 38
+      },
+      "revId": "a5ab041eaf0c7690baa1a19487a5540615b131ed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17d4d21e_07d2243c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
