@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c461390c_daaf467b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-05-11T07:05:20Z",
+      "side": 1,
+      "message": "Can you describe the optimization in detail in the commit message?\n\nThe title alone is not clear enough.",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 22
+      },
+      "revId": "f6ae01d50cafd4d2afe296cf2624950d24cb4c70",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f2b13b1_d66566cd",
+        "filename": "secure_fw/partitions/protected_storage/ps_encrypted_object.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-05-11T07:05:20Z",
+      "side": 1,
+      "message": "If the label length is already known (as line 68 shows), this label_length parameter is unnecessary to passed in/out.",
+      "range": {
+        "startLine": 70,
+        "startChar": 38,
+        "endLine": 70,
+        "endChar": 50
+      },
+      "revId": "f6ae01d50cafd4d2afe296cf2624950d24cb4c70",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
