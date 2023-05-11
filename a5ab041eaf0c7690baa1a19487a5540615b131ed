@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2a357aec_2d59ed1f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-05-11T07:16:32Z",
+      "side": 1,
+      "message": "Users should have no chance to take them as input parameters but think of them as input parameters when reading code, and actually, their data source IS input parameter, so it is okay if users were thinking: Ah, these are the client\u0027s input parameters and being saved here.\n\nIf we can have good variable names then the explanation can be skipped, so this can be a naming problem.\n\nAs we have to use definitions for the client\u0027s namespace here such as \u0027psa_msg_t\u0027, it is fine to use the definitions for clients (\u0027psa_invec\u0027 and \u0027psa_outvec\u0027) in SPM\u0027s namespace - these types are defined actually by SPM for client\u0027s usage so it is no problem that SPM uses them. Renaming the variable can be a straight solution:\n\n  psa_invec   client_invec_tracking[PSA_MAX_IOVEC];\n  psa_outvec  client_outvec_tracking[PSA_MAX_IOVEC];\n  psa_outvec  *client_outvec_ptr;\n\nAny better name than \u0027tracking\u0027?",
+      "parentUuid": "a7f95c71_e457a5a2",
+      "range": {
+        "startLine": 21,
+        "startChar": 41,
+        "endLine": 22,
+        "endChar": 38
+      },
+      "revId": "a5ab041eaf0c7690baa1a19487a5540615b131ed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17d4d21e_07d2243c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
