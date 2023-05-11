@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a048d5e_dddc3f67",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-05-11T09:53:23Z",
+      "side": 1,
+      "message": "into paragraphs?",
+      "parentUuid": "14c10e7e_9628a60d",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 7
+      },
+      "revId": "eb90e78cb59a69eeeb7e317e0d2199ca5328f38f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "65645eb8_339ed109",
         "filename": "docs/integration_guide/services/tfm_manifest_tool_user_guide.rst",
         "patchSetId": 3
@@ -73,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb6332a8_f3a3f98c",
+        "filename": "docs/integration_guide/services/tfm_manifest_tool_user_guide.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-05-11T09:53:23Z",
+      "side": 1,
+      "message": "What does “they might be ignored or cause errors even if they are registered” mean?\nOnce the attribute is registered in \"confirm_specific_attributes\", the customized attribute is allowed to be used in the specific manifest file.",
+      "parentUuid": "53a5ab99_ca9faae0",
+      "range": {
+        "startLine": 163,
+        "startChar": 27,
+        "endLine": 163,
+        "endChar": 28
+      },
+      "revId": "eb90e78cb59a69eeeb7e317e0d2199ca5328f38f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d9ac5d4f_29ce1b73",
         "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
         "patchSetId": 3
@@ -84,6 +132,30 @@
       "writtenOn": "2023-05-08T02:34:05Z",
       "side": 1,
       "message": "Copy-paste mistake?",
+      "range": {
+        "startLine": 347,
+        "startChar": 1,
+        "endLine": 347,
+        "endChar": 24
+      },
+      "revId": "eb90e78cb59a69eeeb7e317e0d2199ca5328f38f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4028f588_eb3c7f3e",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-05-11T09:53:23Z",
+      "side": 1,
+      "message": "It\u0027s a mistake.\n`TF-M Manifest Tool User Guide \u003c/integration_guide/services/tfm_manifest_tool_user_guide.rst`.",
+      "parentUuid": "d9ac5d4f_29ce1b73",
       "range": {
         "startLine": 347,
         "startChar": 1,
@@ -117,6 +189,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63237f57_f80c672a",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-05-11T09:53:23Z",
+      "side": 1,
+      "message": "Indeed, this expression is easier to understand.",
+      "parentUuid": "c2cff586_3d90f733",
+      "range": {
+        "startLine": 222,
+        "startChar": 4,
+        "endLine": 222,
+        "endChar": 39
+      },
+      "revId": "eb90e78cb59a69eeeb7e317e0d2199ca5328f38f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1751146_d0f83d02",
@@ -130,6 +226,30 @@
       "writtenOn": "2023-05-08T02:34:05Z",
       "side": 1,
       "message": "\"the manifest items in manifest lists.\"",
+      "range": {
+        "startLine": 226,
+        "startChar": 27,
+        "endLine": 226,
+        "endChar": 44
+      },
+      "revId": "eb90e78cb59a69eeeb7e317e0d2199ca5328f38f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cd9ba7d_0633489b",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-05-11T09:53:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1751146_d0f83d02",
       "range": {
         "startLine": 226,
         "startChar": 27,
@@ -163,6 +283,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84d6a8d8_914b3cd3",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-05-11T09:53:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a7752ea_cc6f87d1",
+      "range": {
+        "startLine": 228,
+        "startChar": 4,
+        "endLine": 228,
+        "endChar": 28
+      },
+      "revId": "eb90e78cb59a69eeeb7e317e0d2199ca5328f38f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e999f8f_0f8e06f0",
@@ -176,6 +320,30 @@
       "writtenOn": "2023-05-08T02:34:05Z",
       "side": 1,
       "message": "Another idea to simplify the codes (only psuedo codes).\n\"\"\"\nallowed_attributes \u003d ffm_manifest_attributes + manifest_item.get(\u0027confirm_specific_attributes\u0027, None)\nfor keyword in manifest.keys():\n    if keyword not in allowed_attributes:\n        error()\n\"\"\"",
+      "range": {
+        "startLine": 230,
+        "startChar": 4,
+        "endLine": 230,
+        "endChar": 35
+      },
+      "revId": "eb90e78cb59a69eeeb7e317e0d2199ca5328f38f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b032573a_826ff0ae",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-05-11T09:53:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e999f8f_0f8e06f0",
       "range": {
         "startLine": 230,
         "startChar": 4,
