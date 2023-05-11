@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92081d82_534700e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-11T09:57:39Z",
+      "side": 1,
+      "message": "This patch works well on building psa-arch-tests enabled configs.\nhttps://review.trustedfirmware.org/c/ci/tf-m-job-configs/+/20883\n\nVerified with corresponding psa-arch-tests version. The job result is expected. Failed cases are known issue, not cause by this patch. \nhttps://ci.trustedfirmware.org/job/tf-m-nightly-for-test/293/\n\nPlease have this patch merge together with CI patch: https://review.trustedfirmware.org/c/ci/tf-m-job-configs/+/20883",
+      "revId": "355a0d35fae93592023deb51863fd69ff09011f3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
