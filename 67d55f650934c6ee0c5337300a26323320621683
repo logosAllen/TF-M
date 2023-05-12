@@ -16,6 +16,24 @@
       "message": "-g option now added twice, I think it would be better to choose one method (TFM_DEBUG_SYMBOLS def or cmake debug setup)",
       "revId": "67d55f650934c6ee0c5337300a26323320621683",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63bf4262_62ff65fb",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-05-12T08:06:15Z",
+      "side": 1,
+      "message": "I think this is okay - the compiler will ignore the duplicate, and this way debug builds will always have debug symbols, and also TFM_DEBUG_SYMBOLS\u003dON will always have debug symbols.\n\nThe only case where it matters is a debug build where TFM_DEBUG_SYMBOLS\u003dOFF, but that\u0027s a very strange edge case and I don\u0027t see a usecase for such a build. Do you have one?\n\nNote that the default value of CMAKE_C_FLAGS_DEBUG is \"-g\", so this isn\u0027t really an actual change in the build",
+      "parentUuid": "b561af77_c7d720b8",
+      "revId": "67d55f650934c6ee0c5337300a26323320621683",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
