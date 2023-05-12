@@ -23,16 +23,8 @@
 #ifndef PSA_CRYPTO_TYPES_H
 #define PSA_CRYPTO_TYPES_H
 
-/* In Mbed TLS, we would query the current config through inclusion of
- * of mbedtls/build_info.h, but in TF-M, we don't rely on build_info.h
- * hence we just include the current configuration if it has been passed
- * through command line. These config defines are required in crypto_sizes.h
- * to compute macros that define sizes which depend on algorithms supported
- * by the implementation
- */
-#if defined(MBEDTLS_PSA_CRYPTO_CONFIG_FILE)
-#include MBEDTLS_PSA_CRYPTO_CONFIG_FILE
-#endif /* MBEDTLS_PSA_CRYPTO_CONFIG_FILE */
+/* Make sure the Mbed TLS configuration is visible. */
+#include "build_info.h"
 
 #if defined(MBEDTLS_PSA_CRYPTO_PLATFORM_FILE)
 #include MBEDTLS_PSA_CRYPTO_PLATFORM_FILE
@@ -293,8 +285,6 @@ typedef uint32_t psa_key_id_t;
 typedef psa_key_id_t mbedtls_svc_key_id_t;
 
 #else /* MBEDTLS_PSA_CRYPTO_KEY_ID_ENCODES_OWNER */
-/* Define the MBEDTLS_PRIVATE macro. */
-#include "mbedtls/private_access.h"
 /* Implementation-specific: The Mbed Cryptography library can be built as
  * part of a multi-client service that exposes the PSA Cryptography API in each
  * client and encodes the client identity in the key identifier argument of
