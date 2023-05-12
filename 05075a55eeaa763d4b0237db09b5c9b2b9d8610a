@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "470e5b0c_99b4161c",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-05-12T03:31:31Z",
+      "side": 1,
+      "message": "Out of curious: does this only impact PSA initial attestation arch test? TF-M attestation also includes QCBOR library. It looks like it is not affect. Any difference?\n\nIt would be too detailed to check a single test case in toolchain file.\nCan it be overridden instead in https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/config/tests/config_test_psa_api.cmake?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 56
+      },
+      "revId": "05075a55eeaa763d4b0237db09b5c9b2b9d8610a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
