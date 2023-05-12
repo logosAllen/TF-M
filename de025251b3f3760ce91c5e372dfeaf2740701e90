@@ -38,6 +38,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b17dad66_3f171f52",
+        "filename": "platform/ext/target/arm/mps3/corstone310/fvp/CMakeLists.txt",
+        "patchSetId": 52
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2023-05-12T13:55:17Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we add something like this?\n\nif(NS_BUILD)\n    target_link_libraries(platform_fvp\n        PRIVATE\n            cmsis_includes_ns\n    )\nendif()\n\nThe cmsis_includes_s is only linked against it if it\u0027s in S/BL build, but the platform_fvp is created regardless. An NS build would fail if it tries to add_subdirectory() this directory.\n\nOr would it be better to only create this library in the case of S/BL build? (If it\u0027s not used in NS builds anyway.)",
+      "revId": "de025251b3f3760ce91c5e372dfeaf2740701e90",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ed95ba3a_bf05d259",
         "filename": "platform/ext/target/arm/rss/common/CMakeLists.txt",
         "patchSetId": 52
