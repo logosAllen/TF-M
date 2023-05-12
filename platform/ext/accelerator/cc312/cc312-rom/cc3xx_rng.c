@@ -14,9 +14,8 @@
 #include <stddef.h>
 #include <string.h>
 
-cc3xx_err_t cc3xx_rng_init(void)
+static void rng_init(void)
 {
-
     /* Enable clock */
     P_CC3XX->rng.rng_clk_enable = 0x1U;
 
@@ -32,9 +31,9 @@ cc3xx_err_t cc3xx_rng_init(void)
         P_CC3XX->rng.rng_clk_enable = 0x1U;
 
         /* Set subsampling ratio */
-        P_CC3XX->rng.sample_cnt1 = CC3XX_CONFIG_LOWLEVEL_RNG_SUBSAMPLING_RATE;
+        P_CC3XX->rng.sample_cnt1 = CC3XX_CONFIG_RNG_SUBSAMPLING_RATE;
 
-    } while (P_CC3XX->rng.sample_cnt1 != CC3XX_CONFIG_LOWLEVEL_RNG_SUBSAMPLING_RATE);
+    } while (P_CC3XX->rng.sample_cnt1 != CC3XX_CONFIG_RNG_SUBSAMPLING_RATE);
 
     /* Temporarily disable the random source */
     P_CC3XX->rng.rnd_source_enable = 0x0U;
@@ -46,33 +45,30 @@ cc3xx_err_t cc3xx_rng_init(void)
     P_CC3XX->rng.rng_imr = 0x3EU;
 
     /* Select the oscillator ring (And set SOP_SEL to 0x1 as is mandatory) */
-    P_CC3XX->rng.trng_config = CC3XX_CONFIG_LOWLEVEL_RNG_RING_OSCILLATOR_ID | (0x1U << 2);
+    P_CC3XX->rng.trng_config = CC3XX_CONFIG_RNG_RING_OSCILLATOR_ID | (0x1U << 2);
 
     /* Set debug control register to no bypasses */
     P_CC3XX->rng.trng_debug_control = 0x0U;
 
     /* Enable the random source */
     P_CC3XX->rng.rnd_source_enable = 0x1U;
-
-    return CC3XX_ERR_SUCCESS;
 }
 
-cc3xx_err_t cc3xx_rng_finish(void)
+static void rng_finish(void)
 {
-
     /* Disable the random source */
     P_CC3XX->rng.rnd_source_enable = 0x0U;
 
     /* Disable clock */
     P_CC3XX->rng.rng_clk_enable = 0x0U;
-
-    return CC3XX_ERR_SUCCESS;
 }
 
 cc3xx_err_t cc3xx_rng_get_random(uint8_t* buf, size_t length)
 {
     uint32_t attempt_count = 0;
     uint32_t idx;
+
+    rng_init();
 
     /* The cc312 generates 192 bits of entropy, which is used as 24 bytes */
     for (int byte_am = 0; byte_am < length; byte_am += 24) {
@@ -98,11 +94,11 @@ cc3xx_err_t cc3xx_rng_get_random(uint8_t* buf, size_t length)
                 attempt_count++;
             }
         } while ((! (P_CC3XX->rng.rng_isr & 0x1U))
-                 && attempt_count < CC3XX_CONFIG_LOWLEVEL_RNG_MAX_ATTEMPTS);
+                 && attempt_count < CC3XX_CONFIG_RNG_MAX_ATTEMPTS);
 
-        if (attempt_count == CC3XX_CONFIG_LOWLEVEL_RNG_MAX_ATTEMPTS) {
-            cc3xx_rng_finish();
-            return CC3XX_ERR_GENERIC_ERROR;
+        if (attempt_count == CC3XX_CONFIG_RNG_MAX_ATTEMPTS) {
+            rng_finish();
+            return CC3XX_ERR_RNG_TOO_MANY_ATTEMPTS;
         }
 
         /* Reset EHR register */
@@ -121,6 +117,8 @@ cc3xx_err_t cc3xx_rng_get_random(uint8_t* buf, size_t length)
         copy_size = length > byte_am + 24 ? 24 : (length - byte_am);
         memcpy(buf + byte_am, (uint8_t*)tmp_buf, copy_size);
     }
+
+    rng_finish();
 
     return CC3XX_ERR_SUCCESS;
 }
