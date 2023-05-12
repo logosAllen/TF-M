@@ -22,6 +22,30 @@
       },
       "revId": "05075a55eeaa763d4b0237db09b5c9b2b9d8610a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6d9a999_9774b1b0",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-05-12T08:00:04Z",
+      "side": 1,
+      "message": "psa arch tests clone its own qcbor library and use specific hash commit id, so this issue is not occur in tfm attestation qcbor library.\n\nhttps://github.com/ARM-software/psa-arch-tests/blob/main/api-tests/CMakeLists.txt#L532\nhttps://github.com/ARM-software/psa-arch-tests/blob/main/api-tests/tools/cmake/common/CMakeExternal.cmake#L20\n\nlet me have a look ~",
+      "parentUuid": "470e5b0c_99b4161c",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 56
+      },
+      "revId": "05075a55eeaa763d4b0237db09b5c9b2b9d8610a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
