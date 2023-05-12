@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80e4463b_234f6ccc",
+        "filename": "docs/integration_guide/services/tfm_manifest_tool_user_guide.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-12T09:22:14Z",
+      "side": 1,
+      "message": "First, please break the sentences into dedicated lines like other paragrahs in this doc.\nThey wouldn\u0027t be multiple lines in the rendered doc.\nThe advantage is that when you do changes in one sentence, you can avoid touch the others.\nOtherwise, you might need to adjust other sentences just because of the charactors limitation per line.",
+      "range": {
+        "startLine": 162,
+        "startChar": 2,
+        "endLine": 162,
+        "endChar": 9
+      },
+      "revId": "465544b5e6cbd2b9b6fe1f2b38d7d79e56ee7844",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b77452c_27d88ba3",
+        "filename": "docs/integration_guide/services/tfm_manifest_tool_user_guide.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-12T09:22:14Z",
+      "side": 1,
+      "message": "Secondly, I found the description here is not clear. I would simplify it as:\nTF-M has its special manifest attributes.\nSecure Partitions using those attributes are TF-M specific thus, not portable.\nUsing the specific attributes requires explicit registration by adding them to this ``specific_attributes``.\nThe purpose is to ensure that developers are aware of the portability issue.",
+      "range": {
+        "startLine": 163,
+        "startChar": 2,
+        "endLine": 163,
+        "endChar": 20
+      },
+      "revId": "465544b5e6cbd2b9b6fe1f2b38d7d79e56ee7844",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07bfa0ce_e99c308e",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-12T09:22:14Z",
+      "side": 1,
+      "message": "Can be further simplied to\nallowed_attributes \u003d ffm_manifest_attributes + manifest_item.get(\u0027confirm_specific_attributes\u0027, [])",
+      "range": {
+        "startLine": 232,
+        "startChar": 4,
+        "endLine": 232,
+        "endChar": 53
+      },
+      "revId": "465544b5e6cbd2b9b6fe1f2b38d7d79e56ee7844",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
