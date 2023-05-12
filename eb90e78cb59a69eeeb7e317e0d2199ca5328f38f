@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2c9e9e5_c87ba01a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-12T05:36:42Z",
+      "side": 1,
+      "message": "Yep.",
+      "parentUuid": "6a048d5e_dddc3f67",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 7
+      },
+      "revId": "eb90e78cb59a69eeeb7e317e0d2199ca5328f38f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "65645eb8_339ed109",
         "filename": "docs/integration_guide/services/tfm_manifest_tool_user_guide.rst",
         "patchSetId": 3
@@ -109,6 +133,30 @@
       "side": 1,
       "message": "What does “they might be ignored or cause errors even if they are registered” mean?\nOnce the attribute is registered in \"confirm_specific_attributes\", the customized attribute is allowed to be used in the specific manifest file.",
       "parentUuid": "53a5ab99_ca9faae0",
+      "range": {
+        "startLine": 163,
+        "startChar": 27,
+        "endLine": 163,
+        "endChar": 28
+      },
+      "revId": "eb90e78cb59a69eeeb7e317e0d2199ca5328f38f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bdffa18_32e4391c",
+        "filename": "docs/integration_guide/services/tfm_manifest_tool_user_guide.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-12T05:36:42Z",
+      "side": 1,
+      "message": "In theory, you can add any attributes to any manifests and then register them in the manifest lists.\nBut without any support in the SPM, they are just non-sense.\nWell, I guess this message could be omitted because this should be obvious enough.",
+      "parentUuid": "bb6332a8_f3a3f98c",
       "range": {
         "startLine": 163,
         "startChar": 27,
