@@ -17,9 +17,8 @@
 extern "C" {
 #endif
 
-cc3xx_err_t cc3xx_rng_init(void);
 cc3xx_err_t cc3xx_rng_get_random(uint8_t* buf, size_t length);
-cc3xx_err_t cc3xx_rng_finish(void);
+cc3xx_err_t cc3xx_rng_get_random_uint(uint32_t bound, uint32_t *uint);
 
 #ifdef __cplusplus
 }
