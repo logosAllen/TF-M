@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b561af77_c7d720b8",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000812
+      },
+      "writtenOn": "2023-05-12T06:50:35Z",
+      "side": 1,
+      "message": "-g option now added twice, I think it would be better to choose one method (TFM_DEBUG_SYMBOLS def or cmake debug setup)",
+      "revId": "67d55f650934c6ee0c5337300a26323320621683",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
