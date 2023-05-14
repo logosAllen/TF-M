@@ -177,6 +177,7 @@ if(BL2)
             .
             ${PLATFORM_DIR}/..
             native_drivers
+            native_drivers/timer_cmsdk
     )
 endif()
 
