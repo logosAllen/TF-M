@@ -17,6 +17,7 @@ set(INTERFACE_SRC_DIR ${CMAKE_SOURCE_DIR}/interface/src)
 set(INSTALL_INTERFACE_INC_DIR    ${TFM_INSTALL_PATH}/interface/include)
 set(INSTALL_INTERFACE_SRC_DIR    ${TFM_INSTALL_PATH}/interface/src)
 set(INSTALL_INTERFACE_LIB_DIR    ${TFM_INSTALL_PATH}/interface/lib)
+set(INSTALL_PLATFORM_NS_DIR      ${TFM_INSTALL_PATH}/platform)
 
 # export veneer lib
 if (CONFIG_TFM_USE_TRUSTZONE)
@@ -199,9 +200,44 @@ if(TFM_PARTITION_FIRMWARE_UPDATE)
             DESTINATION ${INSTALL_INTERFACE_SRC_DIR})
 endif()
 
+###################### Install NS platform sources #############################
+
+install(CODE "MESSAGE(\"----- Installing platform NS -----\")")
+
+install(FILES ${PLATFORM_DIR}/ext/common/gcc/tfm_common_ns.ld
+              DESTINATION ${INSTALL_PLATFORM_NS_DIR})
+
+install(FILES ${PLATFORM_DIR}/ext/common/armclang/tfm_common_ns.sct
+              DESTINATION ${INSTALL_PLATFORM_NS_DIR})
+
+install(FILES ${PLATFORM_DIR}/ext/common/iar/tfm_common_ns.icf
+              DESTINATION ${INSTALL_PLATFORM_NS_DIR})
+
+install(DIRECTORY ${PLATFORM_DIR}/ext/cmsis
+        DESTINATION ${INSTALL_PLATFORM_NS_DIR})
+
+install(DIRECTORY ${PLATFORM_DIR}/ns/
+        DESTINATION ${TFM_INSTALL_PATH})
+
+# Is importatnt to keep this line after NS directory copy above because
+# this installation overwrites CMakeLists.txt of legacy build script.
+install(FILES ${CMAKE_SOURCE_DIR}/cmake/spe-export.cmake
+        DESTINATION ${TFM_INSTALL_PATH}
+        RENAME CMakeLists.txt)
+
+# copy all files from active platform directory
+install(DIRECTORY ${TARGET_PLATFORM_PATH}/ns/
+        DESTINATION ${INSTALL_PLATFORM_NS_DIR})
+
+
+install(FILES ${CMAKE_SOURCE_DIR}/lib/fih/inc/fih.h
+        DESTINATION ${INSTALL_PLATFORM_NS_DIR}/include)
+
+
+##################### Platform-specific installation ###########################
+include(${TARGET_PLATFORM_PATH}/install.cmake OPTIONAL)
+
 ###################### Install for NS regression tests #########################
 
 include(${CMAKE_SOURCE_DIR}/lib/ext/tf-m-tests/install.cmake)
 
-##################### Platform-specific installation ###########################
-include(${TARGET_PLATFORM_PATH}/install.cmake OPTIONAL)
