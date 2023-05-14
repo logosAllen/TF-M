@@ -81,11 +81,6 @@ target_compile_definitions(tfm_config
         TFM_PARTITION_CRYPTO
 )
 
-target_link_libraries(tfm_config
-    INTERFACE
-        psa_crypto_config
-)
-
 ############################### PSA CRYPTO CONFIG ##############################
 add_library(psa_crypto_config INTERFACE)
 target_compile_definitions(psa_crypto_config
