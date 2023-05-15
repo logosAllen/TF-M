@@ -80,9 +80,11 @@ enum periph_xMNI_ids {
 /**
  * \brief Programs NI-Tower PSAM and APU
  *
+ * \param[in] chip_addr_offset  Offset address based on current Chip ID
+ *
  * \return Returns 1 if there is an error, else 0.
  */
-int32_t program_sysctrl_ni_tower();
+int32_t program_sysctrl_ni_tower(uint64_t chip_addr_offset);
 
 /**
  * \brief Program NI-Tower peripheral block APU

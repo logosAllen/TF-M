@@ -18,8 +18,12 @@ set(RSS_USE_HOST_FLASH                  OFF      CACHE BOOL    "Enable RSS using
 set(RSS_HAS_EXPANSION_PERIPHERALS       ON       CACHE BOOL    "Whether RSS has sub-platform specific peripherals in the expansion layer")
 if (TFM_PLATFORM_VARIANT STREQUAL "1")
     set(PLAT_LCP_COUNT                          8        CACHE STRING  "Number of LCPs to load")
+elseif (TFM_PLATFORM_VARIANT STREQUAL "2")
+    set(PLAT_LCP_COUNT                           4        CACHE STRING  "Number of LCPs to load")
+    set(RSS_AMOUNT                               4        CACHE STRING  "Amount of RSSes in the system")
 else()
     set(PLAT_LCP_COUNT                          16       CACHE STRING  "Number of LCPs to load")
+endif()
 set(RSS_LOAD_NS_IMAGE                   OFF      CACHE BOOL    "Whether to load an NS image")
 
 # Once all cache options are set, set common options as fallback

@@ -29,6 +29,17 @@
 extern "C" {
 #endif
 
+/*
+ * Each chip has 64 GiB AP address range for peripheral as follows:
+ * Chip 0: 0 - 64 GiB
+ * Chip 1: 64 - 128 GiB
+ * Chip 2: 128 - 192 GiB
+ * Chip 3: 192 - 256 GiB
+ */
+#define HOST_REMOTE_CHIP_PERIPH_OFFSET(chip_id) \
+    (64ULL * 1024 * 1024 * 1024 * chip_id)
+
+
 /* Message Handling Units (MHU) */
 #ifdef MHU_V3_AP_MONITOR_TO_RSS
 #include "mhu_v3_x.h"

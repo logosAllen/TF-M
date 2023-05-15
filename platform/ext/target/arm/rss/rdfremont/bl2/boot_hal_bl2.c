@@ -28,6 +28,7 @@
 #include "size_defs.h"
 #include "tfm_boot_status.h"
 #include "tfm_plat_defs.h"
+#include "tfm_plat_otp.h"
 
 #ifdef CRYPTO_HW_ACCELERATOR
 #include "crypto_hw.h"
@@ -36,6 +37,21 @@
 
 static uint8_t *lcp_measurement;
 static struct boot_measurement_metadata *lcp_measurement_metadata;
+
+static uint32_t chip_id = 0;
+
+/* Read Chip ID and store it in a global variable */
+static void read_chip_id()
+{
+    int err;
+    err = tfm_plat_otp_read(PLAT_OTP_ID_RSS_ID,
+                        sizeof(chip_id),
+                        (uint8_t*)&chip_id);
+    if (err != 0)
+        return err;
+
+    BOOT_LOG_INF("[BL2] Chip ID: %u", chip_id);
+}
 
 static int boot_add_data_to_shared_area(uint8_t        major_type,
                                         uint16_t       minor_type,
@@ -195,7 +211,8 @@ static int32_t ni_tower_sysctrl_init(void)
     atu_err = atu_initialize_region(&ATU_DEV_S,
                                     HOST_SYSCTRL_NI_TOWER_ATU_ID,
                                     HOST_SYSCTRL_NI_TOWER_BASE,
-                                    HOST_SYSCTRL_NI_TOWER_PHYS_BASE,
+                                    (HOST_REMOTE_CHIP_PERIPH_OFFSET(chip_id) +
+                                     HOST_SYSCTRL_NI_TOWER_PHYS_BASE),
                                     HOST_SYSCTRL_NI_TOWER_SIZE);
     if (atu_err != ATU_ERR_NONE) {
         return 1;
@@ -215,7 +232,7 @@ static int32_t ni_tower_sysctrl_init(void)
         return atu_err;
     }
 
-    err = program_sysctrl_ni_tower();
+    err = program_sysctrl_ni_tower(HOST_REMOTE_CHIP_PERIPH_OFFSET(chip_id));
     if (err != 0) {
         BOOT_LOG_ERR("BL2: Error programming System Control NI-Tower");
         return 1;
@@ -237,7 +254,8 @@ static int32_t ni_tower_periph_init(void) {
     atu_err = atu_initialize_region(&ATU_DEV_S,
                                     HOST_PERIPH_NI_TOWER_ATU_ID,
                                     HOST_PERIPH_NI_TOWER_BASE,
-                                    HOST_PERIPH_NI_TOWER_PHYS_BASE,
+                                    (HOST_REMOTE_CHIP_PERIPH_OFFSET(chip_id) +
+                                     HOST_PERIPH_NI_TOWER_PHYS_BASE),
                                     HOST_PERIPH_NI_TOWER_SIZE);
     if (atu_err != ATU_ERR_NONE) {
         return 1;
@@ -274,6 +292,8 @@ static int32_t ni_tower_periph_init(void) {
 int32_t boot_platform_post_init(void)
 {
     int32_t result;
+
+    read_chip_id();
 
     result = ni_tower_sysctrl_init();
     if (result != 0){
@@ -571,8 +591,9 @@ static int gpc_smmu_init()
 
     atu_err = atu_initialize_region(&ATU_DEV_S,
                                     HOST_GPC_SMMU_ATU_ID,
-                                    HOST_GPC_SMMU_BASE,
-                                    HOST_GPC_SMMU_PHYS_BASE,
+                                     HOST_GPC_SMMU_BASE,
+                                    (HOST_REMOTE_CHIP_PERIPH_OFFSET(chip_id) +
+                                     HOST_GPC_SMMU_PHYS_BASE),
                                     HOST_GPC_SMMU_SIZE);
     if (atu_err != ATU_ERR_NONE) {
         return atu_err;
@@ -646,7 +667,8 @@ static int boot_platform_pre_load_lcp(void)
     atu_err = atu_initialize_region(&ATU_DEV_S,
                                     HOST_LCP_IMG_HDR_ATU_ID,
                                     HOST_LCP_HDR_ATU_BASE_S,
-                                    HOST_LCP_0_PHYS_HDR_BASE,
+                                    (HOST_REMOTE_CHIP_PERIPH_OFFSET(chip_id) +
+                                     HOST_LCP_0_PHYS_HDR_BASE),
                                     RSS_IMG_HDR_ATU_SIZE);
     if (atu_err != ATU_ERR_NONE) {
         return 1;
@@ -657,7 +679,8 @@ static int boot_platform_pre_load_lcp(void)
     atu_err = atu_initialize_region(&ATU_DEV_S,
                                     HOST_LCP_IMG_CODE_ATU_ID,
                                     HOST_LCP_CODE_BASE_S,
-                                    HOST_LCP_0_PHYS_BASE,
+                                    (HOST_REMOTE_CHIP_PERIPH_OFFSET(chip_id) +
+                                     HOST_LCP_0_PHYS_BASE),
                                     HOST_LCP_ATU_SIZE);
     if (atu_err != ATU_ERR_NONE) {
         return 1;
@@ -699,7 +722,8 @@ static int boot_platform_post_load_lcp(void)
         atu_err = atu_initialize_region(&ATU_DEV_S,
                                         HOST_LCP_IMG_CODE_ATU_ID,
                                         HOST_LCP_CODE_BASE_S,
-                                        HOST_LCP_N_PHYS_BASE(lcp_idx),
+                                        (HOST_REMOTE_CHIP_PERIPH_OFFSET(chip_id) +
+                                         HOST_LCP_N_PHYS_BASE(lcp_idx)),
                                         HOST_LCP_ATU_SIZE);
         if (atu_err != ATU_ERR_NONE) {
             return 1;
@@ -768,7 +792,8 @@ static int boot_platform_pre_load_ap_bl1(void)
     atu_err = atu_initialize_region(&ATU_DEV_S,
                                     HOST_AP_BL1_IMG_HDR_ATU_ID,
                                     HOST_AP_BL1_HDR_ATU_BASE_S,
-                                    HOST_AP_BL1_HDR_PHYS_BASE,
+                                    (HOST_REMOTE_CHIP_PERIPH_OFFSET(chip_id) +
+                                     HOST_AP_BL1_HDR_PHYS_BASE),
                                     RSS_IMG_HDR_ATU_SIZE);
     if (atu_err != ATU_ERR_NONE) {
         return 1;
@@ -777,7 +802,8 @@ static int boot_platform_pre_load_ap_bl1(void)
     atu_err = atu_initialize_region(&ATU_DEV_S,
                                     HOST_AP_BL1_IMG_CODE_ATU_ID,
                                     HOST_AP_BL1_CODE_BASE_S,
-                                    HOST_AP_BL1_PHYS_BASE,
+                                    (HOST_REMOTE_CHIP_PERIPH_OFFSET(chip_id) +
+                                     HOST_AP_BL1_PHYS_BASE),
                                     HOST_AP_BL1_ATU_SIZE);
     if (atu_err != ATU_ERR_NONE) {
         return 1;
