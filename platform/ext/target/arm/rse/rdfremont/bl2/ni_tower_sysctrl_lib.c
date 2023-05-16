@@ -551,3 +551,8 @@ static int32_t program_sysctrl_apu_aon()
 
     return 0;
 }
+
+int32_t program_sysctrl_ni_tower_aon()
+{
+    return (program_sysctrl_psam_aon() || program_sysctrl_apu_aon());
+}
