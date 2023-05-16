@@ -21,6 +21,8 @@
  */
 
 #include "host_device_definition.h"
+
+#include "host_base_address.h"
 #include "platform_base_address.h"
 
 /* Message Handling Units (MHU) */
@@ -53,5 +55,12 @@ struct mhu_v3_x_dev_t MHU_V3_RSS_TO_SCP_DEV = {
     .base = MHU4_SENDER_BASE_S,
     .frame = MHU_V3_X_PBX_FRAME,
     .subversion = 0
+};
+#endif
+
+#ifdef SYSCTRL_NI_TOWER
+struct ni_tower_dev SYSCTRL_NI_TOWER_DEV = {
+    .periphbase = HOST_SYSCTRL_NI_TOWER_BASE,
+    .config_node_granularity = NI_TOWER_64KB_CONFIG_NODES
 };
 #endif

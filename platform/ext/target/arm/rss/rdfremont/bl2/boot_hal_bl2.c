@@ -13,19 +13,69 @@
 #include "device_definition.h"
 #include "flash_map/flash_map.h"
 #include "host_base_address.h"
+#include "ni_tower_lib.h"
 #include "platform_base_address.h"
 #include "platform_regs.h"
+#include "size_defs.h"
 
 #ifdef CRYPTO_HW_ACCELERATOR
 #include "crypto_hw.h"
 #include "fih.h"
 #endif /* CRYPTO_HW_ACCELERATOR */
 
+static int32_t ni_tower_sysctrl_init(void)
+{
+    enum atu_error_t atu_err;
+    enum atu_roba_t roba_value;
+    uint32_t err;
+
+    atu_err = atu_initialize_region(&ATU_DEV_S,
+                                    HOST_SYSCTRL_NI_TOWER_ATU_ID,
+                                    HOST_SYSCTRL_NI_TOWER_BASE,
+                                    HOST_SYSCTRL_NI_TOWER_PHYS_BASE,
+                                    HOST_SYSCTRL_NI_TOWER_SIZE);
+    if (atu_err != ATU_ERR_NONE) {
+        return 1;
+    }
+
+    roba_value = ATU_ROBA_SET_1;
+    atu_err = set_axnsc(&ATU_DEV_S, roba_value, HOST_SYSCTRL_NI_TOWER_ATU_ID);
+    if (atu_err != ATU_ERR_NONE) {
+        BOOT_LOG_ERR("BL2: Unable to modify AxNSE");
+        return atu_err;
+    }
+
+    roba_value = ATU_ROBA_SET_0;
+    atu_err = set_axprot1(&ATU_DEV_S, roba_value, HOST_SYSCTRL_NI_TOWER_ATU_ID);
+    if (atu_err != ATU_ERR_NONE) {
+        BOOT_LOG_ERR("BL2: Unable to modify AxPROT1");
+        return atu_err;
+    }
+
+    err = program_sysctrl_ni_tower();
+    if (err != 0) {
+        BOOT_LOG_ERR("BL2: Error programming System Control NI-Tower");
+        return 1;
+    }
+
+    atu_err = atu_uninitialize_region(&ATU_DEV_S, HOST_SYSCTRL_NI_TOWER_ATU_ID);
+    if (atu_err != ATU_ERR_NONE) {
+        return 1;
+    }
+
+    return 0;
+}
+
 int32_t boot_platform_post_init(void)
 {
-#ifdef CRYPTO_HW_ACCELERATOR
     int32_t result;
 
+    result = ni_tower_sysctrl_init();
+    if (result != 0){
+        return result;
+    }
+
+#ifdef CRYPTO_HW_ACCELERATOR
     result = crypto_hw_accelerator_init();
     if (result) {
         return 1;

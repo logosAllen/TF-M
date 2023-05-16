@@ -50,6 +50,11 @@ extern struct mhu_v3_x_dev_t MHU_V3_SCP_TO_RSS_DEV;
 extern struct mhu_v3_x_dev_t MHU_V3_RSS_TO_SCP_DEV;
 #endif
 
+#ifdef SYSCTRL_NI_TOWER
+#include "ni_tower_drv.h"
+extern struct ni_tower_dev SYSCTRL_NI_TOWER_DEV;
+#endif
+
 #ifdef __cplusplus
 }
 #endif
