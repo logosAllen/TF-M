@@ -102,7 +102,9 @@ attest_token_encode_start(struct attest_token_encode_ctx *me,
 {
     psa_key_handle_t key_handle = TFM_BUILTIN_KEY_ID_IAK;
     struct t_cose_key attest_key;
+#if ATTEST_INCLUDE_COSE_KEY_ID
     enum psa_attest_err_t attest_ret;
+#endif
     enum t_cose_err_t cose_ret;
     int32_t t_cose_options = 0;
     enum attest_token_err_t return_value = ATTEST_TOKEN_ERR_SUCCESS;
@@ -121,6 +123,7 @@ attest_token_encode_start(struct attest_token_encode_ctx *me,
     attest_key.crypto_lib = T_COSE_CRYPTO_LIB_PSA;
     attest_key.k.key_handle = (uint64_t)key_handle;
 
+#if ATTEST_INCLUDE_COSE_KEY_ID
     attest_ret = attest_get_initial_attestation_key_id(&attest_key_id);
     if (attest_ret != PSA_ATTEST_ERR_SUCCESS) {
         return ATTEST_TOKEN_ERR_GENERAL;
@@ -128,6 +131,7 @@ attest_token_encode_start(struct attest_token_encode_ctx *me,
         /* In case kid value is invalid, set it to NULL */
         attest_key_id = NULL_Q_USEFUL_BUF_C;
     }
+#endif /* ATTEST_INCLUDE_COSE_KEY_ID */
 
     t_cose_mac0_set_signing_key(&(me->mac_ctx),
                                 attest_key,
@@ -230,6 +234,9 @@ attest_token_encode_start(struct attest_token_encode_ctx *me,
                           int32_t cose_alg_id,
                           const struct q_useful_buf *out_buf)
 {
+#if ATTEST_INCLUDE_COSE_KEY_ID
+    enum psa_attest_err_t attest_ret;
+#endif
     enum t_cose_err_t cose_ret;
     enum attest_token_err_t return_value = ATTEST_TOKEN_ERR_SUCCESS;
     int32_t                 t_cose_options = 0;
@@ -249,6 +256,9 @@ attest_token_encode_start(struct attest_token_encode_ctx *me,
         attest_ret = attest_get_initial_attestation_key_id(&attest_key_id);
         if (attest_ret != PSA_ATTEST_ERR_SUCCESS) {
             return ATTEST_TOKEN_ERR_GENERAL;
+        } else if (!attest_key_id.ptr || !attest_key_id.len) {
+            /* In case kid value is invalid, set it to NULL */
+            attest_key_id = NULL_Q_USEFUL_BUF_C;
         }
 #endif /* ATTEST_INCLUDE_COSE_KEY_ID */
     }
