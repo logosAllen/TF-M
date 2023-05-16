@@ -16,6 +16,92 @@
       "message": "Oops, have dependency patch.\nNo CI here. 😉",
       "revId": "4e1c4f22fd4dc01b77b7466d52c014a7871bff9d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b30d2180_c8809f68",
+        "filename": "docs/integration_guide/services/tfm_manifest_tool_user_guide.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-05-16T07:14:25Z",
+      "side": 1,
+      "message": "\"Specific\" alone is ambiguous. Even if it is interpreted as \"particular\", it is still unable to interpret itself.\n\nIf it is allowed to share those attributes among Secure Partition, \"non_ffm_comp_attr\" sounds more specific.",
+      "range": {
+        "startLine": 158,
+        "startChar": 4,
+        "endLine": 158,
+        "endChar": 12
+      },
+      "revId": "4e1c4f22fd4dc01b77b7466d52c014a7871bff9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25dd63d0_ca6b6f52",
+        "filename": "docs/integration_guide/services/tfm_manifest_tool_user_guide.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-05-16T07:14:25Z",
+      "side": 1,
+      "message": "Usually no comma after \u0027thus\u0027.\n\nBesides can we rephrase it a bit to make it less like casual speech?\nSuch as:\n\nTF-M defines some special manifest attributes for TF-M dedicated Secure Partitions. Those special attributes are not portable to FFM compliant Secure Partition.",
+      "range": {
+        "startLine": 162,
+        "startChar": 44,
+        "endLine": 163,
+        "endChar": 39
+      },
+      "revId": "4e1c4f22fd4dc01b77b7466d52c014a7871bff9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeba5554_55e09c9f",
+        "filename": "docs/integration_guide/services/tfm_manifest_tool_user_guide.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-05-16T07:14:25Z",
+      "side": 1,
+      "message": "I might not get the point. What\u0027s potential issue then?",
+      "range": {
+        "startLine": 168,
+        "startChar": 79,
+        "endLine": 169,
+        "endChar": 61
+      },
+      "revId": "4e1c4f22fd4dc01b77b7466d52c014a7871bff9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2f8855c_c5567394",
+        "filename": "docs/integration_guide/services/tfm_manifest_tool_user_guide.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-05-16T07:14:25Z",
+      "side": 1,
+      "message": "Can I suggest to rephrase this description a bit above?\n\nThis description currently is focusing on existing \"TF-M specific secure partition\".\nHowever, when developers create a new secure partition, it is probably not a \"TF-M specific\" one. Instead, it is more likely a use-case-specific/platform-specific secure partition. It is not accurate to discuss \"TF-M specific\" attributes.\n\nFurthermore, the description said above： “ensure that developers are aware of the portability issue”. What\u0027s the usage scenario of porting? Port what? If an attribute is a secure partition specific, why shall it be reused in another Secure Partition? If 2 SPs do rely on the same attribute, it shall not be called as port.",
+      "revId": "4e1c4f22fd4dc01b77b7466d52c014a7871bff9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
