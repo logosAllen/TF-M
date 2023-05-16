@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "851a801c_c35a01bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-05-16T15:45:49Z",
+      "side": 1,
+      "message": "I don\u0027t understand why we have both the changes to the header file and the new conditional blocks in the C code - isn\u0027t this a case where we should pick one or the other approach to solve the problem?\n\nPersonally, I like the approach of changing the header file and making the C code unconditional because then the function logic is always compiled, regardless of the build configuration.",
+      "revId": "9adfbbfb42f0b1998651e95332f4c22f3d37bf3c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
