@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "277ea802_0ec0d09d",
+        "filename": "docs/integration_guide/services/tfm_manifest_tool_user_guide.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-05-16T02:59:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80e4463b_234f6ccc",
+      "range": {
+        "startLine": 162,
+        "startChar": 2,
+        "endLine": 162,
+        "endChar": 9
+      },
+      "revId": "465544b5e6cbd2b9b6fe1f2b38d7d79e56ee7844",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b77452c_27d88ba3",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8584ed8_5689c4a9",
+        "filename": "docs/integration_guide/services/tfm_manifest_tool_user_guide.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-05-16T02:59:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b77452c_27d88ba3",
+      "range": {
+        "startLine": 163,
+        "startChar": 2,
+        "endLine": 163,
+        "endChar": 20
+      },
+      "revId": "465544b5e6cbd2b9b6fe1f2b38d7d79e56ee7844",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07bfa0ce_e99c308e",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-05-12T09:22:14Z",
       "side": 1,
       "message": "Can be further simplied to\nallowed_attributes \u003d ffm_manifest_attributes + manifest_item.get(\u0027confirm_specific_attributes\u0027, [])",
+      "range": {
+        "startLine": 232,
+        "startChar": 4,
+        "endLine": 232,
+        "endChar": 53
+      },
+      "revId": "465544b5e6cbd2b9b6fe1f2b38d7d79e56ee7844",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8494ddf_36327584",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-05-16T02:59:31Z",
+      "side": 1,
+      "message": "\"allowed_attributes \u003d ffm_manifest_attributes + manifest_item.get(\u0027confirm_specific_attributes\u0027, [])\" is tested OK.\nIf using \"manifest_item.get(\u0027confirm_specific_attributes\u0027, None)\", it will report the error \"TypeError: can only concatenate list (not \"NoneType\") to list\".",
+      "parentUuid": "07bfa0ce_e99c308e",
       "range": {
         "startLine": 232,
         "startChar": 4,
