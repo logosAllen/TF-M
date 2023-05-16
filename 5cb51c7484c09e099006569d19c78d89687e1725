@@ -68,6 +68,23 @@
       "parentUuid": "c71103a9_7c3ec570",
       "revId": "5cb51c7484c09e099006569d19c78d89687e1725",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebbb2a8f_cb10d3f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-05-16T06:01:38Z",
+      "side": 1,
+      "message": "It looks like this option brings in another issue https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/20918",
+      "revId": "5cb51c7484c09e099006569d19c78d89687e1725",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
