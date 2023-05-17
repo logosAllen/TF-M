@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f2ba06a_6cc2f542",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-05-17T12:27:20Z",
+      "side": 1,
+      "message": "One minor issue left. As this patch addresses the nightly build error so apply a straight merge, please fix this issue in a following patch.",
+      "revId": "9cfa34996c1e8975284da687e7a0bcb502dc2575",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d16d78c5_31239896",
+        "filename": "secure_fw/spm/include/ffm/psa_api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-05-17T12:27:20Z",
+      "side": 1,
+      "message": "Success.",
+      "range": {
+        "startLine": 411,
+        "startChar": 30,
+        "endLine": 411,
+        "endChar": 31
+      },
+      "revId": "9cfa34996c1e8975284da687e7a0bcb502dc2575",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
