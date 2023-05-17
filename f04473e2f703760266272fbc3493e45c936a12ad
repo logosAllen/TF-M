@@ -351,6 +351,30 @@
       },
       "revId": "f04473e2f703760266272fbc3493e45c936a12ad",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbd36546_b7051b10",
+        "filename": "secure_fw/spm/core/psa_mmiovec_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-05-17T13:39:12Z",
+      "side": 1,
+      "message": "This is the old problem, a part of configurability. I do agree with David and Chris that the proposed approach introduces an alternative way to enable/disable components and features (via #ifdef conditions on *.c files) and is a source of potential conflicts and errors if we apply it widely mixing both ways.\nI am not saying we shall reject this approach but need a conscious decision on the consistent configuration method with a single source of truth so alternatives can inherit from it. TF-M uses CMake for that purpose and believes that is the most adopted solution in the industry.\n\nI think we need community discussion on the topic and review alternatives on how TF-M could satisfy all groups’ needs.\n\nIf this is the only such change to help IDE then we can treat it as an exception but we shall avoid applying such a template widely and in uncontrolled manner.",
+      "parentUuid": "94878115_e816c464",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 30
+      },
+      "revId": "f04473e2f703760266272fbc3493e45c936a12ad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
