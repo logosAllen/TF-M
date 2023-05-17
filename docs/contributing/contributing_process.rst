@@ -65,6 +65,9 @@ Contributions to the TF-M project need to follow the process below.
 - You may be asked to provide further details or make additional changes.
 - You can discuss further with code owner(s) and maintainer(s) directly via
   `TF-M mailing list <mailing_list_>`_ if necessary.
+- Code owners and maintainers shall process changes on ASAP basis by merging
+  individual patches from a chain independently when they are ready.
+  Authors shall use topics if multiple patches are intended to be merged together.
 - Click ``Allow-CI +1`` button on Gerrit page to run CI to validate your patch.
   Your patch shall pass CI successfully before being merged. Code owner(s) and
   maintainer(s) may ask for additional test.
