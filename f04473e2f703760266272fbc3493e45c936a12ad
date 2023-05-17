@@ -423,6 +423,30 @@
       },
       "revId": "f04473e2f703760266272fbc3493e45c936a12ad",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39538bb4_089a1946",
+        "filename": "secure_fw/spm/core/psa_mmiovec_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-05-17T18:54:19Z",
+      "side": 1,
+      "message": "This single case could be ok.\nGenerally, having several methods for controlling the same behaviour creates an exponential number of combinations of control points and became unmanageable in a short time. That\u0027s why I see a potential maintenance headache in scaling such an approach.",
+      "parentUuid": "5ede7d7f_992a083e",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 30
+      },
+      "revId": "f04473e2f703760266272fbc3493e45c936a12ad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
