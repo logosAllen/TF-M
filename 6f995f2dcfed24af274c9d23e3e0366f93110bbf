@@ -22,6 +22,30 @@
       },
       "revId": "6f995f2dcfed24af274c9d23e3e0366f93110bbf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98ac8395_7cac8882",
+        "filename": "secure_fw/partitions/initial_attestation/attest_key.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-17T06:34:38Z",
+      "side": 0,
+      "message": "In the c code, it is called with a condition in asymmetric IAK at https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/20978/1/secure_fw/partitions/initial_attestation/attest_token_encode.c#255. While it is called without a condition in symmetric IAK at https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/20978/1/secure_fw/partitions/initial_attestation/attest_token_encode.c#b124. So this patch is to make them unified.",
+      "parentUuid": "80652141_bf20c4c0",
+      "range": {
+        "startLine": 50,
+        "startChar": 9,
+        "endLine": 50,
+        "endChar": 36
+      },
+      "revId": "6f995f2dcfed24af274c9d23e3e0366f93110bbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
