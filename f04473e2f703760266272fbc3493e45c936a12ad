@@ -279,6 +279,30 @@
       },
       "revId": "f04473e2f703760266272fbc3493e45c936a12ad",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bd77a73_6890987a",
+        "filename": "secure_fw/spm/core/psa_mmiovec_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-05-17T07:32:45Z",
+      "side": 1,
+      "message": "It looks like, there is lack of understanding of the issue.\n\nIt is not possible to add/remove files \"automatically\" based on a configuration parameters in IDEs like Keil, CW, IAR etc.\n\nThis is huge issue of the Upstream TFM project, which decreases potential of TFM.\n\nSo apply this improvement at least for these two files.\nNo additional effort for you - we will care about minimal IDE usage on the source code level.",
+      "parentUuid": "703f7a0a_1c2d3097",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 30
+      },
+      "revId": "f04473e2f703760266272fbc3493e45c936a12ad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
