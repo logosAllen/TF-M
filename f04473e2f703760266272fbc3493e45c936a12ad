@@ -447,6 +447,30 @@
       },
       "revId": "f04473e2f703760266272fbc3493e45c936a12ad",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5c506ce_f8cd24f8",
+        "filename": "secure_fw/spm/core/psa_mmiovec_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-05-18T06:56:33Z",
+      "side": 1,
+      "message": "It could be OK, if TFM CMSIS Pack will not support its configuration that requires adding/removing compiled files.",
+      "parentUuid": "39538bb4_089a1946",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 30
+      },
+      "revId": "f04473e2f703760266272fbc3493e45c936a12ad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
