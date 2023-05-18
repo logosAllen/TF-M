@@ -90,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d874cb0_e1b6bb9a",
+        "filename": "docs/integration_guide/services/tfm_manifest_tool_user_guide.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-18T02:39:45Z",
+      "side": 1,
+      "message": "Sounds good.",
+      "parentUuid": "25dd63d0_ca6b6f52",
+      "range": {
+        "startLine": 162,
+        "startChar": 44,
+        "endLine": 163,
+        "endChar": 39
+      },
+      "revId": "4e1c4f22fd4dc01b77b7466d52c014a7871bff9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eeba5554_55e09c9f",
         "filename": "docs/integration_guide/services/tfm_manifest_tool_user_guide.rst",
         "patchSetId": 6
@@ -125,6 +149,30 @@
       "side": 1,
       "message": "Ah, I probably misunderstood things. (The descriptions were suggested by me.)\nI was thinking, the \"ns_agent\" attribute could be only added to the NS Agents.\nThe fact is, it is optional and \"false\" by default for all Secure Partitions.\nThis means there wouldn\u0027t be any errors even Secure Partitions other than NS Agents have this attribute.",
       "parentUuid": "eeba5554_55e09c9f",
+      "range": {
+        "startLine": 168,
+        "startChar": 79,
+        "endLine": 169,
+        "endChar": 61
+      },
+      "revId": "4e1c4f22fd4dc01b77b7466d52c014a7871bff9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "118c1201_a1ddccbf",
+        "filename": "docs/integration_guide/services/tfm_manifest_tool_user_guide.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-18T02:39:45Z",
+      "side": 1,
+      "message": "I think this \"Note\" can be removed.",
+      "parentUuid": "673e9487_49f9c4ee",
       "range": {
         "startLine": 168,
         "startChar": 79,
@@ -184,6 +232,24 @@
       "side": 1,
       "message": "Thank to both for the explanation and if it still could not clarify clearly enough please give some examples in the comments - the literal work is sometimes hard to be abstractly explained.",
       "parentUuid": "f6fb481d_47eb64cd",
+      "revId": "4e1c4f22fd4dc01b77b7466d52c014a7871bff9d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "235062b3_5367d7cb",
+        "filename": "docs/integration_guide/services/tfm_manifest_tool_user_guide.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-18T02:39:45Z",
+      "side": 1,
+      "message": "I suggest putting \"This attribute is for TF-M specific Secure Partitions\" at the beginning so that regular SP developers would skip it.\nAnd use \"compliant/compliance/ instead of \"portability\".\nThese should address David\u0027s concerns.",
+      "parentUuid": "3411a3c0_9085fee9",
       "revId": "4e1c4f22fd4dc01b77b7466d52c014a7871bff9d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
