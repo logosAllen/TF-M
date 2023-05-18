@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b74d5af_c570442e",
+        "filename": "secure_fw/spm/core/spm.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-18T02:11:52Z",
+      "side": 1,
+      "message": "How do you feel if I change this to:\n    struct {\n        const void *base;\n        size_t accessed;\n    } invec[PSA_MAX_IOVEC];",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 89
+      },
+      "revId": "622998f31dd4219f2ce4823986c942887559c1c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
