@@ -159,6 +159,30 @@
       },
       "revId": "ac76aec80d76ebb07fab1b151d5710c26ba28958",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4340211_83c27906",
+        "filename": "platform/include/tfm_plat_nv_counters.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-05-18T09:32:03Z",
+      "side": 1,
+      "message": "\u003e This fix does not add a new definition, it only moves existing NV_COUNTER_SIZE (4) from .c to .h and start using it, fixing the current wrong behavior. All current TFM platforms have it as 4 not 1.\n\u003e \n\u003e Sure, you can make it configurable as as a NEXT step.\n\u003e As it is not trivial, the improvement should be done somebody from a core team. Meanwhile, please apply the bug fix, or provide own fix.\n\nAdding the size to the public interface is not a trivial change, as I have explained above, since moving the definition changes its visibility scope. I\u0027m wary of pushing fundamental changes where all we need is a small bugfix, because it\u0027s likely to just lead to more problems in future.\n\nIf you can revert this to Patchset 1, I\u0027ll sort out getting it merged today. I do apologize for the mixed messaging over this one, I think there was some misunderstanding over how NV_COUNTER_MAX_SIZE is scoped/used.",
+      "parentUuid": "cacfed3c_66dbb292",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 1
+      },
+      "revId": "ac76aec80d76ebb07fab1b151d5710c26ba28958",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
