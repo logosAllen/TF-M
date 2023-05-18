@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19405ece_8cfd6c5d",
+        "filename": "secure_fw/spm/cmsis_psa/spm_handle_local.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-18T09:01:42Z",
+      "side": 1,
+      "message": "As we synced offline, define spm_init_connection_space() and keep it empty in spm_handle_local.c.",
+      "parentUuid": "843ba155_78428d06",
+      "range": {
+        "startLine": 43,
+        "startChar": 13,
+        "endLine": 43,
+        "endChar": 37
+      },
+      "revId": "c960c82b5fa47384e45cc74e9c029b1026fe31c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "826453ce_e9f66674",
@@ -94,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b342c96d_88016c7a",
+        "filename": "secure_fw/spm/cmsis_psa/spm_handle_local.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-18T09:01:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d4af0c61_ba2fbf8b",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 61
+      },
+      "revId": "c960c82b5fa47384e45cc74e9c029b1026fe31c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b94b210_a099a9c2",
@@ -107,6 +155,30 @@
       "writtenOn": "2023-05-06T02:35:46Z",
       "side": 1,
       "message": "The mechanism is quite buffer-allocation based.\n\nFor SFN, you just need to apply an XOR with stack limit should be fine.\n\n  connection \u003d allocate();\n\n  handle \u003d connection ^ factor (While factor is a global variable set as stack base or limit).",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 60
+      },
+      "revId": "c960c82b5fa47384e45cc74e9c029b1026fe31c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8caab4a5_004e0af9",
+        "filename": "secure_fw/spm/cmsis_psa/spm_handle_local.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-18T09:01:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b94b210_a099a9c2",
       "range": {
         "startLine": 98,
         "startChar": 0,
@@ -190,6 +262,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c7984b59_bea50705",
+        "filename": "secure_fw/spm/cmsis_psa/spm_handle_local.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-18T09:01:42Z",
+      "side": 1,
+      "message": "In this model, a fixed handle is good enough. So there is no need to use this logic to convert between handle and connection.\nNow that the implementation is different, let\u0027s keep it here. 😊",
+      "parentUuid": "cbb135dd_e5dc4c3b",
+      "range": {
+        "startLine": 106,
+        "startChar": 13,
+        "endLine": 106,
+        "endChar": 33
+      },
+      "revId": "c960c82b5fa47384e45cc74e9c029b1026fe31c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e7876a6c_edcf5f2f",
         "filename": "secure_fw/spm/cmsis_psa/spm_handle_local.c",
         "patchSetId": 5
@@ -201,6 +297,30 @@
       "writtenOn": "2023-05-06T02:35:46Z",
       "side": 1,
       "message": "This is unnecessary in most of the cases as the status is reset below.",
+      "range": {
+        "startLine": 160,
+        "startChar": 4,
+        "endLine": 160,
+        "endChar": 14
+      },
+      "revId": "c960c82b5fa47384e45cc74e9c029b1026fe31c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "246df3ef_86fe851d",
+        "filename": "secure_fw/spm/cmsis_psa/spm_handle_local.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-18T09:01:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7876a6c_edcf5f2f",
       "range": {
         "startLine": 160,
         "startChar": 4,
@@ -224,6 +344,30 @@
       "writtenOn": "2023-04-23T06:54:23Z",
       "side": 1,
       "message": "Nit: include files with paths after those without paths.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 30
+      },
+      "revId": "c960c82b5fa47384e45cc74e9c029b1026fe31c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2814795_2e3e608c",
+        "filename": "secure_fw/spm/cmsis_psa/spm_handle_pool.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-18T09:01:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1b7b1cd_62af2b91",
       "range": {
         "startLine": 10,
         "startChar": 0,
