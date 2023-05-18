@@ -244,31 +244,9 @@ static enum psa_attest_err_t
 attest_add_security_lifecycle_claim(struct attest_token_encode_ctx *token_ctx)
 {
     enum tfm_security_lifecycle_t security_lifecycle;
-    uint32_t slc_value;
-    int32_t res;
-    struct q_useful_buf_c claim_value = {0};
-    uint16_t tlv_len;
-    uint8_t *tlv_ptr = NULL;
-    int32_t found = 0;
 
-    /* First look up lifecycle state in boot status, it might comes
-     * from bootloader
-     */
-    found = attest_get_tlv_by_id(SECURITY_LIFECYCLE, &tlv_len, &tlv_ptr);
-    if (found == 1) {
-        claim_value.ptr = tlv_ptr + SHARED_DATA_ENTRY_HEADER_SIZE;
-        claim_value.len = tlv_len;
-        res = get_uint(claim_value.ptr, claim_value.len, &slc_value);
-        if (res) {
-            return PSA_ATTEST_ERR_GENERAL;
-        }
-        security_lifecycle = (enum tfm_security_lifecycle_t)slc_value;
-    } else {
-        /* If not found in boot status then use callback function to get it
-         * from runtime SW
-         */
-        security_lifecycle = tfm_attest_hal_get_security_lifecycle();
-    }
+    /* Use callback function to get it from runtime SW */
+    security_lifecycle = tfm_attest_hal_get_security_lifecycle();
 
     /* Sanity check */
     if (security_lifecycle > TFM_SLC_MAX_VALUE) {
@@ -360,26 +338,14 @@ attest_add_boot_seed_claim(struct attest_token_encode_ctx *token_ctx)
     uint8_t boot_seed[BOOT_SEED_SIZE];
     enum tfm_plat_err_t res;
     struct q_useful_buf_c claim_value = {0};
-    uint16_t tlv_len;
-    uint8_t *tlv_ptr = NULL;
-    int32_t found = 0;
 
-    /* First look up BOOT_SEED in boot status, it might comes from bootloader */
-    found = attest_get_tlv_by_id(BOOT_SEED, &tlv_len, &tlv_ptr);
-    if (found == 1) {
-        claim_value.ptr = tlv_ptr + SHARED_DATA_ENTRY_HEADER_SIZE;
-        claim_value.len = tlv_len;
-    } else {
-        /* If not found in boot status then use callback function to get it
-         * from runtime SW
-         */
-        res = tfm_plat_get_boot_seed(sizeof(boot_seed), boot_seed);
-        if (res != TFM_PLAT_ERR_SUCCESS) {
-            return PSA_ATTEST_ERR_CLAIM_UNAVAILABLE;
-        }
-        claim_value.ptr = boot_seed;
-        claim_value.len = BOOT_SEED_SIZE;
+    /* Use callback function to get it from runtime SW */
+    res = tfm_plat_get_boot_seed(sizeof(boot_seed), boot_seed);
+    if (res != TFM_PLAT_ERR_SUCCESS) {
+        return PSA_ATTEST_ERR_CLAIM_UNAVAILABLE;
     }
+    claim_value.ptr = boot_seed;
+    claim_value.len = BOOT_SEED_SIZE;
 
     attest_token_encode_add_bstr(token_ctx,
                                  IAT_BOOT_SEED,
@@ -429,28 +395,14 @@ attest_add_cert_ref_claim(struct attest_token_encode_ctx *token_ctx)
     enum tfm_plat_err_t res_plat;
     uint32_t size = sizeof(buf);
     struct q_useful_buf_c claim_value = {0};
-    uint16_t tlv_len;
-    uint8_t *tlv_ptr = NULL;
-    int32_t found = 0;
 
-    /* First look up the certification reference in the boot status, it might
-     * comes from the bootloader.
-     */
-    found = attest_get_tlv_by_id(CERT_REF, &tlv_len, &tlv_ptr);
-    if (found == 1) {
-        claim_value.ptr = tlv_ptr + SHARED_DATA_ENTRY_HEADER_SIZE;
-        claim_value.len = tlv_len;
-    } else {
-        /* If not found in boot status then use callback function to get it
-         * from runtime SW
-         */
-        res_plat = tfm_plat_get_cert_ref(&size, buf);
-        if (res_plat != TFM_PLAT_ERR_SUCCESS) {
-            return PSA_ATTEST_ERR_CLAIM_UNAVAILABLE;
-        }
-        claim_value.ptr = buf;
-        claim_value.len = size;
+    /* Use callback function to get it from runtime SW */
+    res_plat = tfm_plat_get_cert_ref(&size, buf);
+    if (res_plat != TFM_PLAT_ERR_SUCCESS) {
+        return PSA_ATTEST_ERR_CLAIM_UNAVAILABLE;
     }
+    claim_value.ptr = buf;
+    claim_value.len = size;
 
     attest_token_encode_add_tstr(token_ctx,
                                  IAT_CERTIFICATION_REFERENCE,
