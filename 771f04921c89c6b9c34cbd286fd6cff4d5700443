@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d38873d2_17c23084",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-05-18T02:53:35Z",
+      "side": 1,
+      "message": "The general idea looks good to me.\nI\u0027m interested to see how configurations are exported to NS.\n\nMinor question: shall we clarify it more clearly in docs or export file structure that:\n   - which install files are vendor platform specific\n   - which install files should be directly reused by NS build\n   - which install files are TF-M reference examples",
+      "revId": "771f04921c89c6b9c34cbd286fd6cff4d5700443",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac59cd5d_8a3f0353",
+        "filename": "cmake/install.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-05-18T02:53:35Z",
+      "side": 1,
+      "message": "Perhaps linking scripts can be exported by platforms via platform specific install.\nIt is platform decision to reuse common script or maintain dedicated one. Some platforms only support gnuarm toolchain.",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 53
+      },
+      "revId": "771f04921c89c6b9c34cbd286fd6cff4d5700443",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9d7cfb1_9872519b",
+        "filename": "cmake/spe-export.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-05-18T02:53:35Z",
+      "side": 1,
+      "message": "According to troubles I met in build split, it could be more flexible to split NS modules in different smaller files, compared to mixing them in a single file.\n\nIt is likely that NS side will maintain a dedicated build file, which could be more complex and involves other modules.\nImo, it is more convenient for NS build to just show developers the install folder paths and bootloader signing scripts. Let developers to write the build file and include SPE exported files as they want.",
+      "revId": "771f04921c89c6b9c34cbd286fd6cff4d5700443",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
