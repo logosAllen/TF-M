@@ -34,6 +34,29 @@
       "parentUuid": "89add150_ea39563e",
       "revId": "ad690b88f60ecfe105e705bf37f85f624a11e160",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "070939c1_d41ca359",
+        "filename": "secure_fw/partitions/platform/platform_sp.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-05-18T13:14:26Z",
+      "side": 1,
+      "message": "Adding the following would catch this sort of thing\n|| msg-\u003eout_size[0] \u003e sizeof(counter_val)",
+      "range": {
+        "startLine": 101,
+        "startChar": 46,
+        "endLine": 101,
+        "endChar": 48
+      },
+      "revId": "ad690b88f60ecfe105e705bf37f85f624a11e160",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
