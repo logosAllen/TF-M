@@ -34,6 +34,24 @@
       "parentUuid": "a70be425_6228df66",
       "revId": "f8d045ba767e8ce452efd8ef6083bdccda3b4614",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0110bf15_adb40db0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-19T08:21:37Z",
+      "side": 1,
+      "message": "Sure. \n\nHere are the configs we are using for test:\n-DTFM_PLATFORM\u003darm/mps3/corstone310/fvp -DTFM_TOOLCHAIN_FILE\u003d/home/buildslave/workspace/tf-m-build-config/trusted-firmware-m/toolchain_GNUARM.cmake -DTFM_ISOLATION_LEVEL\u003d1 -DTEST_BL2\u003dOFF -DTEST_S\u003dOFF -DTEST_NS\u003dOFF  -DCMAKE_BUILD_TYPE\u003dDebug -DTEST_PSA_API\u003dOFF -DBL2\u003dTrue -DTFM_PROFILE\u003d -DNS\u003dOFF\n\nFor the detailed build log, please refer to this build job: https://ci.trustedfirmware.org/job/tf-m-build-config/1072936/console",
+      "parentUuid": "cbeb2e15_cfc8d221",
+      "revId": "f8d045ba767e8ce452efd8ef6083bdccda3b4614",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
