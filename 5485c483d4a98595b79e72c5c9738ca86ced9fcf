@@ -109,6 +109,30 @@
       },
       "revId": "5485c483d4a98595b79e72c5c9738ca86ced9fcf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1194686_42fbd820",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-05-19T08:53:52Z",
+      "side": 1,
+      "message": "\"non_ffm_attributes\" is an implied customization that is not for general secure partitions so skipping mentioning it in this document (for general secure partitions) is reasonable.",
+      "parentUuid": "09a695ca_920fc4b9",
+      "range": {
+        "startLine": 343,
+        "startChar": 6,
+        "endLine": 343,
+        "endChar": 39
+      },
+      "revId": "5485c483d4a98595b79e72c5c9738ca86ced9fcf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
