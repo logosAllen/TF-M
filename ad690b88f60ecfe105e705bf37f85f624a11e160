@@ -36,6 +36,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27fe9d23_fc20e8d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-05-19T07:46:59Z",
+      "side": 1,
+      "message": "Hi,\nStill something wrong TFM or CI. It blocks paths.\n\nhttps://ci.trustedfirmware.org/job/tf-m-build-config/1073292/consoleText:\n\n[2023-05-19T07:29:59.560Z] + git apply ../trusted-firmware-m/lib/ext/psa_arch_tests/0001-Init-non-volatile-memory-before-using-in-an521-dev-a.patch ../trusted-firmware-m/lib/ext/psa_arch_tests/0002-Disable-obsolete-algorithms.patch\n[2023-05-19T07:29:59.560Z] error: patch failed: api-tests/val/nspe/val_entry.c:20\n[2023-05-19T07:29:59.560Z] error: api-tests/val/nspe/val_entry.c: patch does not apply\n[2023-05-19T07:29:59.560Z] error: patch failed: api-tests/val/nspe/val_framework.c:24\n[2023-05-19T07:29:59.560Z] error: api-tests/val/nspe/val_framework.c: patch does not apply\n[2023-05-19T07:29:59.560Z] error: patch failed: api-tests/val/val_nspe.cmake:56\n[2023-05-19T07:29:59.560Z] error: api-tests/val/val_nspe.cmake: patch does not apply\n[Pipeline] }\n[Pipeline] // stage\n[Pipeline] archiveArtifacts\n[2023-05-19T07:29:59.612Z] Archiving artifacts\n[2023-05-19T07:29:59.812Z] ‘trusted-firmware-m/build/**’ doesn’t match anything, but ‘**’ does. Perhaps that’s what you mean?\n[2023-05-19T07:29:59.812Z] No artifacts found that match the file pattern \"trusted-firmware-m/build/**\". Configuration error?",
+      "revId": "ad690b88f60ecfe105e705bf37f85f624a11e160",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "070939c1_d41ca359",
