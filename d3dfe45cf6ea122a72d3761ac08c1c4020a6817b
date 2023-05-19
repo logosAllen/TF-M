@@ -281,6 +281,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "249b496f_23f11091",
+        "filename": "secure_fw/spm/core/spm_handle_local.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-19T10:10:09Z",
+      "side": 1,
+      "message": "Should it be good enough to only init these critical status? It may hide some potential errors if the whole space is directly cleared.",
+      "parentUuid": "266c81c1_063ced70",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 6
+      },
+      "revId": "d3dfe45cf6ea122a72d3761ac08c1c4020a6817b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4667151e_a88afe72",
         "filename": "secure_fw/spm/core/spm_handle_local.c",
         "patchSetId": 9
