@@ -49,6 +49,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "460c9f64_438c9175",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v6m_v7m.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-19T08:49:39Z",
+      "side": 1,
+      "message": "I don\u0027t think you need to limit this to connection pool.\nIt should work and meaningful to both.",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 38
+      },
+      "revId": "d3dfe45cf6ea122a72d3761ac08c1c4020a6817b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9812ba0c_2977a931",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v6m_v7m.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-19T08:49:39Z",
+      "side": 1,
+      "message": "I guess this shoud go to the #else branch of above #if.",
+      "range": {
+        "startLine": 127,
+        "startChar": 10,
+        "endLine": 127,
+        "endChar": 16
+      },
+      "revId": "d3dfe45cf6ea122a72d3761ac08c1c4020a6817b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e466ef00_dc51e26e",
         "filename": "secure_fw/spm/core/spm_handle_local.c",
         "patchSetId": 9
@@ -65,6 +111,29 @@
         "startChar": 31,
         "endLine": 14,
         "endChar": 37
+      },
+      "revId": "d3dfe45cf6ea122a72d3761ac08c1c4020a6817b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92fdb7fd_07548d6f",
+        "filename": "secure_fw/spm/core/spm_handle_local.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-19T08:49:39Z",
+      "side": 1,
+      "message": "Can you please elaborate more on why a \"fixed static handle\" is used, how does it work and so on?",
+      "range": {
+        "startLine": 23,
+        "startChar": 45,
+        "endLine": 23,
+        "endChar": 46
       },
       "revId": "d3dfe45cf6ea122a72d3761ac08c1c4020a6817b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
@@ -141,6 +210,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6b14fc80_e7ad45d9",
+        "filename": "secure_fw/spm/core/spm_handle_local.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-19T08:49:39Z",
+      "side": 1,
+      "message": "What\u0027s this for?\nIt is different with the the handle pool version.",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 6
+      },
+      "revId": "d3dfe45cf6ea122a72d3761ac08c1c4020a6817b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4667151e_a88afe72",
         "filename": "secure_fw/spm/core/spm_handle_local.c",
         "patchSetId": 9
@@ -157,6 +249,46 @@
         "startChar": 64,
         "endLine": 81,
         "endChar": 70
+      },
+      "revId": "d3dfe45cf6ea122a72d3761ac08c1c4020a6817b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "054023d7_ca4a6464",
+        "filename": "secure_fw/spm/core/spm_handle_pool.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-19T08:49:39Z",
+      "side": 1,
+      "message": "Are the APIs in this file moved from spm_ipc.c?\nAny changes to highlight?",
+      "revId": "d3dfe45cf6ea122a72d3761ac08c1c4020a6817b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c918591_c9da1a46",
+        "filename": "secure_fw/spm/include/tfm_arch_v8m.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-19T08:49:39Z",
+      "side": 1,
+      "message": "Perhaps, it\u0027s better to align with others by introducing a tfm_arch_get_psplim.",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 20
       },
       "revId": "d3dfe45cf6ea122a72d3761ac08c1c4020a6817b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
