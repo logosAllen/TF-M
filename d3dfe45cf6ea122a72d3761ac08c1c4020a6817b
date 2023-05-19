@@ -233,6 +233,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "148dc185_95fe8b75",
+        "filename": "secure_fw/spm/core/spm_handle_local.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-19T09:37:00Z",
+      "side": 1,
+      "message": "If the newly allocated space was previously freed by other handle, the IOVEC status will still be marked as accessed, which will lead to panic once the status of newly allocated space is checked. \n\nIn the handle pool version, the whole space of the handle is cleared by memset, so there is no need to specifically init the IOVEC status.",
+      "parentUuid": "6b14fc80_e7ad45d9",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 6
+      },
+      "revId": "d3dfe45cf6ea122a72d3761ac08c1c4020a6817b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4667151e_a88afe72",
         "filename": "secure_fw/spm/core/spm_handle_local.c",
         "patchSetId": 9
@@ -267,6 +291,24 @@
       "writtenOn": "2023-05-19T08:49:39Z",
       "side": 1,
       "message": "Are the APIs in this file moved from spm_ipc.c?\nAny changes to highlight?",
+      "revId": "d3dfe45cf6ea122a72d3761ac08c1c4020a6817b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d32974a_b204e946",
+        "filename": "secure_fw/spm/core/spm_handle_pool.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-19T09:37:00Z",
+      "side": 1,
+      "message": "No. Just copy paste.",
+      "parentUuid": "054023d7_ca4a6464",
       "revId": "d3dfe45cf6ea122a72d3761ac08c1c4020a6817b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
