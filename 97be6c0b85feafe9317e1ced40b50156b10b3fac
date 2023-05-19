@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76654074_27692565",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-19T07:22:05Z",
+      "side": 1,
+      "message": "Sorry that we need to revert this patch because it causes a CMake config error on some platforms:\n\"Cannot specify link libraries for target \"platform_ns\" which is not built by this project.\"\n\nThe revert patch is here: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/21035",
+      "revId": "97be6c0b85feafe9317e1ced40b50156b10b3fac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
