@@ -52,6 +52,24 @@
       "parentUuid": "cbeb2e15_cfc8d221",
       "revId": "f8d045ba767e8ce452efd8ef6083bdccda3b4614",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30266090_82b22553",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000928
+      },
+      "writtenOn": "2023-05-19T08:34:30Z",
+      "side": 1,
+      "message": "I think that issue may be caused by the target implementation, since you disabled all NS things. If we need no NS support, we should have no dependencies with NS at S side.",
+      "parentUuid": "0110bf15_adb40db0",
+      "revId": "f8d045ba767e8ce452efd8ef6083bdccda3b4614",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
