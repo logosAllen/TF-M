@@ -25,7 +25,7 @@
 MEMORY
 {
     FLASH (rx)  : ORIGIN = BL2_CODE_START, LENGTH = BL2_CODE_SIZE
-    RAM   (rwx) : ORIGIN = BL2_DATA_START, LENGTH = BL2_DATA_SIZE
+    RAM   (rw)  : ORIGIN = BL2_DATA_START, LENGTH = BL2_DATA_SIZE
 }
 
 __heap_size__  = BL2_HEAP_SIZE;
@@ -35,6 +35,21 @@ __msp_stack_size__ = BL2_MSP_STACK_SIZE;
 GROUP(libgcc.a libc.a libm.a libnosys.a)
 
 ENTRY(Reset_Handler)
+
+PHDRS
+{
+  text PT_LOAD FLAGS(5) ;
+#ifdef CODE_SHARING
+  tfm_shared_symbols PT_LOAD FLAGS(5) ;
+#endif
+  tfm_bl2_shared_data PT_LOAD FLAGS(6) ;
+  flash_data PT_LOAD FLAGS(6) ;
+  msp_stack PT_LOAD FLAGS(6) ;
+#if defined (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U)
+  msp_stack_seal_res PT_LOAD FLAGS(6) ;
+#endif
+  heap PT_LOAD FLAGS(6) ;
+}
 
 SECTIONS
 {
@@ -68,7 +83,7 @@ SECTIONS
         *(.rodata*)
 
         KEEP(*(.eh_frame*))
-    } > FLASH
+    } > FLASH :text
 
     .ARM.extab :
     {
@@ -118,7 +133,7 @@ SECTIONS
         *(.data.mbedtls_exit)
         *(.data.memset_func)
         . = ALIGN(SHARED_SYMBOL_AREA_SIZE);
-    } > RAM AT > FLASH
+    } > RAM AT > FLASH :tfm_shared_symbols
 
     ASSERT(SHARED_SYMBOL_AREA_SIZE % 4 == 0, "SHARED_SYMBOL_AREA_SIZE must be divisible by 4")
 #endif
@@ -126,7 +141,7 @@ SECTIONS
     .tfm_bl2_shared_data : ALIGN(32)
     {
         . += BOOT_TFM_SHARED_DATA_SIZE;
-    } > RAM
+    } > RAM :tfm_bl2_shared_data
     Image$$SHARED_DATA$$RW$$Base = ADDR(.tfm_bl2_shared_data);
     Image$$SHARED_DATA$$RW$$Limit = ADDR(.tfm_bl2_shared_data) + SIZEOF(.tfm_bl2_shared_data);
 
@@ -159,7 +174,7 @@ SECTIONS
         KEEP(*(.jcr*))
         . = ALIGN(4);
 
-    } > RAM AT > FLASH
+    } > RAM AT > FLASH :flash_data
     Image$$ER_DATA$$Base = ADDR(.data);
 
     .bss : ALIGN(4)
@@ -176,21 +191,21 @@ SECTIONS
     .msp_stack (NOLOAD) : ALIGN(32)
     {
         . += __msp_stack_size__ - 0x8;
-    } > RAM
+    } > RAM :msp_stack
     Image$$ARM_LIB_STACK$$ZI$$Base = ADDR(.msp_stack);
     Image$$ARM_LIB_STACK$$ZI$$Limit = ADDR(.msp_stack) + SIZEOF(.msp_stack);
 
     .msp_stack_seal_res :
     {
         . += 0x8;
-    } > RAM
+    } > RAM :msp_stack_seal_res
     __StackSeal = ADDR(.msp_stack_seal_res);
 
 #else
     .msp_stack (NOLOAD) : ALIGN(32)
     {
         . += __msp_stack_size__;
-    } > RAM
+    } > RAM :msp_stack
     Image$$ARM_LIB_STACK$$ZI$$Base = ADDR(.msp_stack);
     Image$$ARM_LIB_STACK$$ZI$$Limit = ADDR(.msp_stack) + SIZEOF(.msp_stack);
 
@@ -205,7 +220,7 @@ SECTIONS
         . += __heap_size__;
         __HeapLimit = .;
         __heap_limit = .; /* Add for _sbrk */
-    } > RAM
+    } > RAM :heap
     Image$$ARM_LIB_HEAP$$ZI$$Limit = ADDR(.heap) + SIZEOF(.heap);
 
     PROVIDE(__stack = Image$$ARM_LIB_STACK$$ZI$$Limit);
