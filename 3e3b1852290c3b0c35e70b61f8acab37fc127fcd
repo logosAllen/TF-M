@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39bbf29a_aa04be7c",
+        "filename": "platform/ext/common/gcc/tfm_common_bl2.ld",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-05-22T02:54:38Z",
+      "side": 1,
+      "message": "Must the encoding be data*?\nCan it be named to indicated the section usage? For example, data_bl2_shared.",
+      "range": {
+        "startLine": 138,
+        "startChar": 13,
+        "endLine": 138,
+        "endChar": 18
+      },
+      "revId": "3e3b1852290c3b0c35e70b61f8acab37fc127fcd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
