@@ -9,6 +9,7 @@
 #include "internal_status_code.h"
 #include "spm.h"
 #include "tfm_pools.h"
+#include "ffm/psa_api.h"
 #include "load/service_defs.h"
 
 #if !(defined CONFIG_TFM_CONN_HANDLE_MAX_NUM) || (CONFIG_TFM_CONN_HANDLE_MAX_NUM == 0)
@@ -114,6 +115,9 @@ void spm_init_connection_space(void)
 struct connection_t *spm_allocate_connection(void)
 {
     struct connection_t *p_connection;
+#if PSA_FRAMEWORK_HAS_MM_IOVEC
+    uint8_t iovec_idx;
+#endif
 
     /* Get buffer for handle list structure from handle pool */
     p_connection = (struct connection_t *)tfm_pool_alloc(connection_pool);
@@ -121,7 +125,11 @@ struct connection_t *spm_allocate_connection(void)
         return NULL;
     }
 
-    spm_memset(p_connection, 0, sizeof(*p_connection));
+#if PSA_FRAMEWORK_HAS_MM_IOVEC
+    for (iovec_idx = 0; iovec_idx < PSA_MAX_IOVEC; iovec_idx++) {
+        SET_IOVEC_UNACCESSED(p_connection, iovec_idx);
+    }
+#endif
 
     p_connection->status = TFM_HANDLE_STATUS_IDLE;
 
