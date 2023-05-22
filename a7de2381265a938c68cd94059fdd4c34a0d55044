@@ -33,6 +33,24 @@
       "message": "Regarding `MAILBOX_IRQ`. This document says that it `shall be defined in `region_defs.h` while all other IRQs seems to be defined in `tfm_peripherals_def.h`.\n\nBoth `tfm_peripherals_def.h` and `region_defs.h` are included in`partition_load_info.template` so both of them can provide IRQ definitions, BUT providing IRQ definition in `region_defs.h` is bad idea because IRQ is typically an enum value, and `region_defs.h` is included into linker files and linker does not support enums.\n\n\nSo my proposal is to change docs to either state that `region_defs.h` and `tfm_peripherals_def.h`can define this IRQ or ideally only `tfm_peripherals_def.h` can define it.\n\n\n\nAlso it is worth mentioning that currently TFM documents does not specify where general IRQ definitions (timer IRQs, user defined IRQs ...) should be put in. So I propose to add this info to the docs (seems like `tfm_peripherals_def.h` is the best place to define them) and then just state that `MAILBOX_IRQ` should be defined in the place where all other IRQs are defined.",
       "revId": "a7de2381265a938c68cd94059fdd4c34a0d55044",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fd6cfd0_bee215a4",
+        "filename": "docs/design_docs/dual-cpu/communication_prototype_between_nspe_and_spe_in_dual_core_systems.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000830
+      },
+      "writtenOn": "2023-05-22T09:16:53Z",
+      "side": 1,
+      "message": "My bad, looks like there is https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/21050 which moved MAILBOX_IRQ to `tfm_peripherals_def.h`\n\n\nBut still having place for all IRQs documented seems like a good idea to me",
+      "parentUuid": "c3cd2051_d7cd5cc5",
+      "revId": "a7de2381265a938c68cd94059fdd4c34a0d55044",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
