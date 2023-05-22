@@ -117,11 +117,6 @@ struct connection_t *spm_allocate_connection(void)
 
     /* Get buffer for handle list structure from handle pool */
     p_connection = (struct connection_t *)tfm_pool_alloc(connection_pool);
-    if (!p_connection) {
-        return NULL;
-    }
-
-    spm_memset(p_connection, 0, sizeof(*p_connection));
 
     p_connection->status = TFM_HANDLE_STATUS_IDLE;
 

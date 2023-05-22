@@ -85,8 +85,6 @@ struct connection_t *spm_allocate_connection(void)
 
     p_connection = alloc_conn_from_stack_top();
 
-    spm_memset(p_connection, 0, sizeof(*p_connection));
-
     p_connection->status = TFM_HANDLE_STATUS_IDLE;
 
     return p_connection;
