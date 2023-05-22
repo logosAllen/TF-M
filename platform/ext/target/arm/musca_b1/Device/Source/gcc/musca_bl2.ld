@@ -25,8 +25,8 @@
 MEMORY
 {
     FLASH    (rx)  : ORIGIN = BL2_CODE_START, LENGTH = BL2_CODE_SIZE
-    CODE_RAM (rwx) : ORIGIN = BL2_CODE_SRAM_BASE, LENGTH = S_RAM_CODE_SIZE
-    RAM      (rwx) : ORIGIN = BL2_DATA_START, LENGTH = BL2_DATA_SIZE
+    CODE_RAM (rx) : ORIGIN = BL2_CODE_SRAM_BASE, LENGTH = S_RAM_CODE_SIZE
+    RAM      (rw) : ORIGIN = BL2_DATA_START, LENGTH = BL2_DATA_SIZE
 }
 
 __heap_size__  = BL2_HEAP_SIZE;
@@ -36,6 +36,19 @@ __msp_stack_size__ = BL2_MSP_STACK_SIZE;
 GROUP(libgcc.a libc.a libm.a libnosys.a)
 
 ENTRY(Reset_Handler)
+
+PHDRS
+{
+  text PT_LOAD FLAGS(5) ;
+  code_ram PT_LOAD FLAGS(5) ;
+#ifdef CODE_SHARING
+  tfm_shared_symbols PT_LOAD FLAGS(5) ;
+#endif
+  tfm_bl2_shared_data PT_LOAD FLAGS(6) ;
+  flash_data PT_LOAD FLAGS(6) ;
+  msp_stack PT_LOAD FLAGS(6) ;
+  heap PT_LOAD FLAGS(6) ;
+}
 
 SECTIONS
 {
@@ -52,7 +65,7 @@ SECTIONS
         KEEP(*(.fini))
 
         *startup_musca.*(.text*)
-    } > FLASH
+    } > FLASH :text
 
     /* eFlash driver code that gets copied from Flash to SRAM */
     .ER_CODE_SRAM : ALIGN(4)
@@ -60,7 +73,7 @@ SECTIONS
         *libflash_drivers.o(.text*)
         *libflash_drivers.o(.rodata*)
         . = ALIGN(4); /* This alignment is needed to make the section size 4 bytes aligned */
-    } > CODE_RAM AT > FLASH
+    } > CODE_RAM AT > FLASH :code_ram
     Image$$ER_CODE_SRAM$$Base = ADDR(.ER_CODE_SRAM);
     Image$$ER_CODE_SRAM$$Limit = ADDR(.ER_CODE_SRAM) + SIZEOF(.ER_CODE_SRAM);
 
@@ -88,7 +101,7 @@ SECTIONS
         *(.rodata*)
 
         KEEP(*(.eh_frame*))
-    } > FLASH
+    } > FLASH :text
 
     .ARM.extab :
     {
@@ -146,7 +159,7 @@ SECTIONS
         *(.data.mbedtls_exit)
         *(.data.memset_func)
         . = ALIGN(SHARED_SYMBOL_AREA_SIZE);
-    } > RAM AT > FLASH
+    } > RAM AT > FLASH :tfm_shared_symbols
 
     ASSERT(SHARED_SYMBOL_AREA_SIZE % 4 == 0, "SHARED_SYMBOL_AREA_SIZE must be divisible by 4")
 #endif
@@ -154,7 +167,7 @@ SECTIONS
     .tfm_bl2_shared_data :
     {
         . += BOOT_TFM_SHARED_DATA_SIZE;
-    } > RAM
+    } > RAM :tfm_bl2_shared_data
     Image$$SHARED_DATA$$RW$$Base = ADDR(.tfm_bl2_shared_data);
     Image$$SHARED_DATA$$RW$$Limit = ADDR(.tfm_bl2_shared_data) + SIZEOF(.tfm_bl2_shared_data);
 
@@ -186,7 +199,7 @@ SECTIONS
         KEEP(*(.jcr*))
         . = ALIGN(4);
 
-    } > RAM AT > FLASH
+    } > RAM AT > FLASH :flash_data
     Image$$ER_DATA$$Base = ADDR(.data);
 
     .bss : ALIGN(4)
@@ -202,7 +215,7 @@ SECTIONS
     .msp_stack : ALIGN(32)
     {
         . += __msp_stack_size__;
-    } > RAM
+    } > RAM :msp_stack
     Image$$ARM_LIB_STACK$$ZI$$Base = ADDR(.msp_stack);
     Image$$ARM_LIB_STACK$$ZI$$Limit = ADDR(.msp_stack) + SIZEOF(.msp_stack);
 
@@ -215,7 +228,7 @@ SECTIONS
         . += __heap_size__;
         __HeapLimit = .;
         __heap_limit = .; /* Add for _sbrk */
-    } > RAM
+    } > RAM :heap
     Image$$ARM_LIB_HEAP$$ZI$$Limit = ADDR(.heap) + SIZEOF(.heap);
 
     PROVIDE(__stack = Image$$ARM_LIB_STACK$$ZI$$Limit);

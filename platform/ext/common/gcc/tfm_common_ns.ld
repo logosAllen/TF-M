@@ -36,6 +36,12 @@ GROUP(libgcc.a libc.a libm.a libnosys.a)
 
 ENTRY(Reset_Handler)
 
+PHDRS
+{
+  text PT_LOAD FLAGS(5) ;
+  data PT_LOAD FLAGS(6) ;
+}
+
 SECTIONS
 {
     .text :
@@ -68,7 +74,7 @@ SECTIONS
         *(.rodata*)
 
         KEEP(*(.eh_frame*))
-    } > FLASH
+    } > FLASH :text
 
     .ARM.extab :
     {
@@ -146,7 +152,7 @@ SECTIONS
         /* All data end */
         __data_end__ = .;
 
-    } > RAM
+    } > RAM :data
 
     .bss :
     {

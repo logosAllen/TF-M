@@ -32,9 +32,9 @@
 MEMORY
 {
   FLASH    (rx)  : ORIGIN = S_CODE_START, LENGTH = S_CODE_SIZE
-  RAM      (rwx) : ORIGIN = S_DATA_START, LENGTH = S_DATA_SIZE
+  RAM      (rw) : ORIGIN = S_DATA_START, LENGTH = S_DATA_SIZE
 #if defined(S_RAM_CODE_START)
-  CODE_RAM (rwx) : ORIGIN = S_RAM_CODE_START, LENGTH = S_RAM_CODE_SIZE
+  CODE_RAM (rx) : ORIGIN = S_RAM_CODE_START, LENGTH = S_RAM_CODE_SIZE
 #endif
 }
 
@@ -55,7 +55,7 @@ MEMORY
 .gnu.sgstubs TFM_LINKER_VENEERS_START : \
 { \
     *(.gnu.sgstubs*) \
-} > FLASH \
+} > FLASH :text \
 /* GCC always places veneers at the end of .gnu.sgstubs section, so the only \
  * way to align the end of .gnu.sgstubs section is to align start of the \
  * next section */ \
@@ -70,6 +70,18 @@ GROUP(libgcc.a libc.a libm.a libnosys.a libc_nano.a)
 
 ENTRY(Reset_Handler)
 
+PHDRS
+{
+  text PT_LOAD FLAGS(5) ;
+#if defined(S_RAM_CODE_START)
+  code_ram PT_LOAD FLAGS(5) ;
+#endif
+  common_data PT_LOAD FLAGS(6) ;
+  app_rot_linker_data PT_LOAD FLAGS(6) ;
+  psa_rot_linker_data PT_LOAD FLAGS(6) ;
+  tfm_data PT_LOAD FLAGS(6) ;
+}
+
 SECTIONS
 {
     .TFM_VECTORS : ALIGN(4)
@@ -78,7 +90,7 @@ SECTIONS
         KEEP(*(.vectors))
         . = ALIGN(4);
         __vectors_end__ = .;
-    } > FLASH
+    } > FLASH :text
 
 #if defined(S_CODE_VECTOR_TABLE_SIZE)
     ASSERT(. <= ADDR(.TFM_VECTORS) + S_CODE_VECTOR_TABLE_SIZE, ".TFM_VECTORS section size overflow.")
@@ -197,7 +209,7 @@ SECTIONS
         *libflash_drivers*:*(.rodata*)
         KEEP(*(.ramfunc))
         . = ALIGN(4); /* This alignment is needed to make the section size 4 bytes aligned */
-    } > CODE_RAM AT > FLASH
+    } > CODE_RAM AT > FLASH :code_ram
 
     ASSERT(S_RAM_CODE_START % 4 == 0, "S_RAM_CODE_START must be divisible by 4")
 
@@ -210,7 +222,7 @@ SECTIONS
     .ARM.extab :
     {
         *(.ARM.extab* .gnu.linkonce.armextab.*)
-    } > FLASH
+    } > FLASH :text
 
     __exidx_start = .;
     .ARM.exidx :
@@ -267,7 +279,7 @@ SECTIONS
     .tfm_secure_data_start :
     {
         . = ABSOLUTE(S_DATA_START) ;
-    } > RAM
+    } > RAM :common_data
 
     /*
      * MPU on Armv6-M/v7-M core in multi-core topology may require more strict
@@ -349,7 +361,7 @@ SECTIONS
         *tfm_app_rot_partition*:*(.data*)
         *(TFM_*_APP-ROT_ATTR_RW)
         . = ALIGN(4);
-    } > RAM AT> FLASH
+    } > RAM AT> FLASH :app_rot_linker_data
     Image$$TFM_APP_ROT_LINKER_DATA$$RW$$Base = ADDR(.TFM_APP_ROT_LINKER_DATA);
     Image$$TFM_APP_ROT_LINKER_DATA$$RW$$Limit = ADDR(.TFM_APP_ROT_LINKER_DATA) + SIZEOF(.TFM_APP_ROT_LINKER_DATA);
 
@@ -361,7 +373,7 @@ SECTIONS
         *(TFM_*_APP-ROT_ATTR_ZI)
         . += (. - start_of_TFM_APP_ROT_LINKER) ? 0 : 4;
         . = ALIGN(TFM_LINKER_APP_ROT_LINKER_DATA_ALIGNMENT);
-    } > RAM AT> RAM
+    } > RAM AT> RAM :common_data
     Image$$TFM_APP_ROT_LINKER_DATA$$ZI$$Base = ADDR(.TFM_APP_ROT_LINKER_BSS);
     Image$$TFM_APP_ROT_LINKER_DATA$$ZI$$Limit = ADDR(.TFM_APP_ROT_LINKER_BSS) + SIZEOF(.TFM_APP_ROT_LINKER_BSS);
 
@@ -410,7 +422,7 @@ SECTIONS
         *tfm_psa_rot_partition*:*(.data*)
         *(TFM_*_PSA-ROT_ATTR_RW)
         . = ALIGN(4);
-    } > RAM AT> FLASH
+    } > RAM AT> FLASH :psa_rot_linker_data
     Image$$TFM_PSA_ROT_LINKER_DATA$$RW$$Base = ADDR(.TFM_PSA_ROT_LINKER_DATA);
     Image$$TFM_PSA_ROT_LINKER_DATA$$RW$$Limit = ADDR(.TFM_PSA_ROT_LINKER_DATA) + SIZEOF(.TFM_PSA_ROT_LINKER_DATA);
 
@@ -422,7 +434,7 @@ SECTIONS
         *(TFM_*_PSA-ROT_ATTR_ZI)
         . += (. - start_of_TFM_PSA_ROT_LINKER) ? 0 : 4;
         . = ALIGN(TFM_LINKER_PSA_ROT_LINKER_DATA_ALIGNMENT);
-    } > RAM AT> RAM
+    } > RAM AT> RAM :common_data
     Image$$TFM_PSA_ROT_LINKER_DATA$$ZI$$Base = ADDR(.TFM_PSA_ROT_LINKER_BSS);
     Image$$TFM_PSA_ROT_LINKER_DATA$$ZI$$Limit = ADDR(.TFM_PSA_ROT_LINKER_BSS) + SIZEOF(.TFM_PSA_ROT_LINKER_BSS);
 
@@ -467,7 +479,7 @@ SECTIONS
         KEEP(*(.jcr*))
         . = ALIGN(4);
 
-    } > RAM AT> FLASH
+    } > RAM AT> FLASH :tfm_data
     Image$$ER_TFM_DATA$$RW$$Base = ADDR(.TFM_DATA);
     Image$$ER_TFM_DATA$$RW$$Limit = ADDR(.TFM_DATA) + SIZEOF(.TFM_DATA);
 
@@ -495,7 +507,7 @@ SECTIONS
         *(COMMON)
         . = ALIGN(4);
         __bss_end__ = .;
-    } > RAM AT> RAM
+    } > RAM AT> RAM :common_data
     Image$$ER_TFM_DATA$$ZI$$Base = ADDR(.TFM_BSS);
     Image$$ER_TFM_DATA$$ZI$$Limit = ADDR(.TFM_BSS) + SIZEOF(.TFM_BSS);
     Image$$ER_PART_RT_POOL$$ZI$$Base = __partition_runtime_start__;
