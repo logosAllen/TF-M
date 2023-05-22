@@ -87,6 +87,24 @@
       "parentUuid": "df4d1910_1079f342",
       "revId": "a7de2381265a938c68cd94059fdd4c34a0d55044",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae86d18d_75da404c",
+        "filename": "docs/design_docs/dual-cpu/communication_prototype_between_nspe_and_spe_in_dual_core_systems.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000830
+      },
+      "writtenOn": "2023-05-22T11:31:32Z",
+      "side": 1,
+      "message": "Hmmm, \n\n\u003e Whilst mailbox IRQ is set by platform and in theory shall not be touched by application developers.\n\n\nIn out platform IPC (Inter Processor Communication) Structure peripheral is used to implement Mailbox. We have 8-16 of IPC Structures on the device. Each Structure has its own IRQ line assigned. In our platform user is free to use any IPC structure he wants to thus any IRQ (the one connected to the selected IPC structure). So in out platform it looks like general manifest IRQ.\n\nAlso having it in different file does not prevent user from changing it 😊. \n\nSo yeah I agree with Ken that all _IRQ defines should be in the same file",
+      "parentUuid": "685233de_28cdc37a",
+      "revId": "a7de2381265a938c68cd94059fdd4c34a0d55044",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
