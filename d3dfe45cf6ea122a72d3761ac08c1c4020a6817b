@@ -355,6 +355,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa519043_5399b1c5",
+        "filename": "secure_fw/spm/core/spm_handle_local.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-22T09:54:18Z",
+      "side": 1,
+      "message": "This is not valid anymore.\nThe conversion and validation have been split.\nBesides, I don\u0027t think we need to repeat what a function does in the source file (except for static a function) if it has been done in the header file.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 23
+      },
+      "revId": "d3dfe45cf6ea122a72d3761ac08c1c4020a6817b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3bcaa99_55e31b33",
+        "filename": "secure_fw/spm/core/spm_handle_local.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-22T09:54:18Z",
+      "side": 1,
+      "message": "They don\u0027t need two lines.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 61
+      },
+      "revId": "d3dfe45cf6ea122a72d3761ac08c1c4020a6817b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08558cbb_122e8927",
+        "filename": "secure_fw/spm/core/spm_handle_local.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-22T09:54:18Z",
+      "side": 1,
+      "message": "I guess you\u0027re saying that No initialization is required for local handle (as a result of what you\u0027ve put here).\nYou can append this result to the existing reason here or the result only should also be fine.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 7
+      },
+      "revId": "d3dfe45cf6ea122a72d3761ac08c1c4020a6817b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29e7d98d_6a3c3cf8",
         "filename": "secure_fw/spm/core/spm_handle_local.c",
         "patchSetId": 9
@@ -618,6 +687,29 @@
         "startChar": 8,
         "endLine": 51,
         "endChar": 20
+      },
+      "revId": "d3dfe45cf6ea122a72d3761ac08c1c4020a6817b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9dfbe52_4d18854a",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-22T09:54:18Z",
+      "side": 1,
+      "message": "I don\u0027t think the manifest tool should be this as this has nothing to do with the manifests.\nThe new CONFIG_TFM_CONNECTION_POOL_ENABLE is unlike the other configurations that must be directly decided by Secure Partition statistics.\n\nWhilst I could not come out a decent solution because both CMake and header file need this new config option.",
+      "range": {
+        "startLine": 434,
+        "startChar": 0,
+        "endLine": 436,
+        "endChar": 62
       },
       "revId": "d3dfe45cf6ea122a72d3761ac08c1c4020a6817b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
