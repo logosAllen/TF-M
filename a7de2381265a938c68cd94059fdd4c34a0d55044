@@ -69,6 +69,24 @@
       "parentUuid": "0fd6cfd0_bee215a4",
       "revId": "a7de2381265a938c68cd94059fdd4c34a0d55044",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "685233de_28cdc37a",
+        "filename": "docs/design_docs/dual-cpu/communication_prototype_between_nspe_and_spe_in_dual_core_systems.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-05-22T10:12:28Z",
+      "side": 1,
+      "message": "At the current stage, yes, because of the special mailbox implementations. Eventually, it should be all the same. So here treating it as a usual interrupt is a leading change toward the final shape.",
+      "parentUuid": "df4d1910_1079f342",
+      "revId": "a7de2381265a938c68cd94059fdd4c34a0d55044",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
