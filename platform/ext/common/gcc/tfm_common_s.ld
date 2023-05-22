@@ -55,7 +55,7 @@ MEMORY
 .gnu.sgstubs TFM_LINKER_VENEERS_START : \
 { \
     *(.gnu.sgstubs*) \
-} > FLASH \
+} > FLASH :text \
 /* GCC always places veneers at the end of .gnu.sgstubs section, so the only \
  * way to align the end of .gnu.sgstubs section is to align start of the \
  * next section */ \
@@ -70,6 +70,15 @@ GROUP(libgcc.a libc.a libm.a libnosys.a libc_nano.a)
 
 ENTRY(Reset_Handler)
 
+PHDRS
+{
+  text PT_LOAD FLAGS(5) ;
+  data1 PT_LOAD FLAGS(6) ;
+  data2 PT_LOAD FLAGS(6) ;
+  data3 PT_LOAD FLAGS(6) ;
+  data4 PT_LOAD FLAGS(6) ;
+}
+
 SECTIONS
 {
     .TFM_VECTORS : ALIGN(4)
@@ -78,7 +87,7 @@ SECTIONS
         KEEP(*(.vectors))
         . = ALIGN(4);
         __vectors_end__ = .;
-    } > FLASH
+    } > FLASH :text
 
 #if defined(S_CODE_VECTOR_TABLE_SIZE)
     ASSERT(. <= ADDR(.TFM_VECTORS) + S_CODE_VECTOR_TABLE_SIZE, ".TFM_VECTORS section size overflow.")
@@ -267,7 +276,7 @@ SECTIONS
     .tfm_secure_data_start :
     {
         . = ABSOLUTE(S_DATA_START) ;
-    } > RAM
+    } > RAM :data1
 
     /*
      * MPU on Armv6-M/v7-M core in multi-core topology may require more strict
@@ -299,7 +308,7 @@ SECTIONS
     .tfm_bl2_shared_data : ALIGN(TFM_LINKER_BL2_SHARED_DATA_ALIGNMENT)
     {
         . += BOOT_TFM_SHARED_DATA_SIZE;
-    } > RAM
+    } > RAM :data1
 
     .msp_stack : ALIGN(TFM_LINKER_MSP_STACK_ALIGNMENT)
     {
@@ -349,7 +358,7 @@ SECTIONS
         *tfm_app_rot_partition*:*(.data*)
         *(TFM_*_APP-ROT_ATTR_RW)
         . = ALIGN(4);
-    } > RAM AT> FLASH
+    } > RAM AT> FLASH :data2
     Image$$TFM_APP_ROT_LINKER_DATA$$RW$$Base = ADDR(.TFM_APP_ROT_LINKER_DATA);
     Image$$TFM_APP_ROT_LINKER_DATA$$RW$$Limit = ADDR(.TFM_APP_ROT_LINKER_DATA) + SIZEOF(.TFM_APP_ROT_LINKER_DATA);
 
@@ -361,7 +370,7 @@ SECTIONS
         *(TFM_*_APP-ROT_ATTR_ZI)
         . += (. - start_of_TFM_APP_ROT_LINKER) ? 0 : 4;
         . = ALIGN(TFM_LINKER_APP_ROT_LINKER_DATA_ALIGNMENT);
-    } > RAM AT> RAM
+    } > RAM AT> RAM :data1
     Image$$TFM_APP_ROT_LINKER_DATA$$ZI$$Base = ADDR(.TFM_APP_ROT_LINKER_BSS);
     Image$$TFM_APP_ROT_LINKER_DATA$$ZI$$Limit = ADDR(.TFM_APP_ROT_LINKER_BSS) + SIZEOF(.TFM_APP_ROT_LINKER_BSS);
 
@@ -410,7 +419,7 @@ SECTIONS
         *tfm_psa_rot_partition*:*(.data*)
         *(TFM_*_PSA-ROT_ATTR_RW)
         . = ALIGN(4);
-    } > RAM AT> FLASH
+    } > RAM AT> FLASH :data3
     Image$$TFM_PSA_ROT_LINKER_DATA$$RW$$Base = ADDR(.TFM_PSA_ROT_LINKER_DATA);
     Image$$TFM_PSA_ROT_LINKER_DATA$$RW$$Limit = ADDR(.TFM_PSA_ROT_LINKER_DATA) + SIZEOF(.TFM_PSA_ROT_LINKER_DATA);
 
@@ -422,7 +431,7 @@ SECTIONS
         *(TFM_*_PSA-ROT_ATTR_ZI)
         . += (. - start_of_TFM_PSA_ROT_LINKER) ? 0 : 4;
         . = ALIGN(TFM_LINKER_PSA_ROT_LINKER_DATA_ALIGNMENT);
-    } > RAM AT> RAM
+    } > RAM AT> RAM :data1
     Image$$TFM_PSA_ROT_LINKER_DATA$$ZI$$Base = ADDR(.TFM_PSA_ROT_LINKER_BSS);
     Image$$TFM_PSA_ROT_LINKER_DATA$$ZI$$Limit = ADDR(.TFM_PSA_ROT_LINKER_BSS) + SIZEOF(.TFM_PSA_ROT_LINKER_BSS);
 
@@ -467,7 +476,7 @@ SECTIONS
         KEEP(*(.jcr*))
         . = ALIGN(4);
 
-    } > RAM AT> FLASH
+    } > RAM AT> FLASH :data4
     Image$$ER_TFM_DATA$$RW$$Base = ADDR(.TFM_DATA);
     Image$$ER_TFM_DATA$$RW$$Limit = ADDR(.TFM_DATA) + SIZEOF(.TFM_DATA);
 
@@ -495,7 +504,7 @@ SECTIONS
         *(COMMON)
         . = ALIGN(4);
         __bss_end__ = .;
-    } > RAM AT> RAM
+    } > RAM AT> RAM :data1
     Image$$ER_TFM_DATA$$ZI$$Base = ADDR(.TFM_BSS);
     Image$$ER_TFM_DATA$$ZI$$Limit = ADDR(.TFM_BSS) + SIZEOF(.TFM_BSS);
     Image$$ER_PART_RT_POOL$$ZI$$Base = __partition_runtime_start__;

@@ -36,6 +36,15 @@ GROUP(libgcc.a libc.a libm.a libnosys.a)
 
 ENTRY(Reset_Handler)
 
+PHDRS
+{
+  text PT_LOAD FLAGS(5) ;
+  data1 PT_LOAD FLAGS(6) ;
+  data2 PT_LOAD FLAGS(6) ;
+  data3 PT_LOAD FLAGS(6) ;
+  data4 PT_LOAD FLAGS(6) ;
+}
+
 SECTIONS
 {
     .text :
@@ -68,7 +77,7 @@ SECTIONS
         *(.rodata*)
 
         KEEP(*(.eh_frame*))
-    } > FLASH
+    } > FLASH :text
 
     .ARM.extab :
     {
@@ -126,7 +135,7 @@ SECTIONS
     .tfm_bl2_shared_data : ALIGN(32)
     {
         . += BOOT_TFM_SHARED_DATA_SIZE;
-    } > RAM
+    } > RAM :data1
     Image$$SHARED_DATA$$RW$$Base = ADDR(.tfm_bl2_shared_data);
     Image$$SHARED_DATA$$RW$$Limit = ADDR(.tfm_bl2_shared_data) + SIZEOF(.tfm_bl2_shared_data);
 
@@ -159,7 +168,7 @@ SECTIONS
         KEEP(*(.jcr*))
         . = ALIGN(4);
 
-    } > RAM AT > FLASH
+    } > RAM AT > FLASH :data2
     Image$$ER_DATA$$Base = ADDR(.data);
 
     .bss : ALIGN(4)
@@ -176,7 +185,7 @@ SECTIONS
     .msp_stack (NOLOAD) : ALIGN(32)
     {
         . += __msp_stack_size__ - 0x8;
-    } > RAM
+    } > RAM :data3
     Image$$ARM_LIB_STACK$$ZI$$Base = ADDR(.msp_stack);
     Image$$ARM_LIB_STACK$$ZI$$Limit = ADDR(.msp_stack) + SIZEOF(.msp_stack);
 
@@ -190,7 +199,7 @@ SECTIONS
     .msp_stack (NOLOAD) : ALIGN(32)
     {
         . += __msp_stack_size__;
-    } > RAM
+    } > RAM :data3
     Image$$ARM_LIB_STACK$$ZI$$Base = ADDR(.msp_stack);
     Image$$ARM_LIB_STACK$$ZI$$Limit = ADDR(.msp_stack) + SIZEOF(.msp_stack);
 
@@ -205,7 +214,7 @@ SECTIONS
         . += __heap_size__;
         __HeapLimit = .;
         __heap_limit = .; /* Add for _sbrk */
-    } > RAM
+    } > RAM :data4
     Image$$ARM_LIB_HEAP$$ZI$$Limit = ADDR(.heap) + SIZEOF(.heap);
 
     PROVIDE(__stack = Image$$ARM_LIB_STACK$$ZI$$Limit);
