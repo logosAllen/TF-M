@@ -70,6 +70,24 @@
       "parentUuid": "7cfe2ce1_5459f78c",
       "revId": "daa959edca6a3df3d5b98ba51fadce09a9bc6939",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61e98fce_cb1ea9a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000830
+      },
+      "writtenOn": "2023-05-22T11:04:02Z",
+      "side": 1,
+      "message": "Fix patch created https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/21059\n\nCan we please run nightly CI on it?",
+      "parentUuid": "8d063062_524ffa05",
+      "revId": "daa959edca6a3df3d5b98ba51fadce09a9bc6939",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
