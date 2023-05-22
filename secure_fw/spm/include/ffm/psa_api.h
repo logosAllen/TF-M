@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2023, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -67,6 +67,9 @@
 #define SET_IOVEC_ACCESSED(handle, iovec_idx)   \
     (((handle)->iovec_status) |= (IOVEC_ACCESSED_BIT << \
                               ((iovec_idx) * IOVEC_STATUS_BITS)))
+#define SET_IOVEC_UNACCESSED(handle, iovec_idx)   \
+    (((handle)->iovec_status) &= (!(IOVEC_ACCESSED_BIT << \
+                              ((iovec_idx) * IOVEC_STATUS_BITS))))
 
 #endif /* PSA_FRAMEWORK_HAS_MM_IOVEC */
 

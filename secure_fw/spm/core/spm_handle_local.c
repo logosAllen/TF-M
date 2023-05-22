@@ -9,6 +9,7 @@
 #include "internal_status_code.h"
 #include "spm.h"
 #include "tfm_arch.h"
+#include "ffm/psa_api.h"
 
 #define FIXED_STATIC_HANDLE    ((psa_handle_t)0x1000)
 
@@ -65,6 +66,9 @@ void spm_init_connection_space(void)
 struct connection_t *spm_allocate_connection(void)
 {
     struct connection_t *p_connection;
+#if PSA_FRAMEWORK_HAS_MM_IOVEC
+    uint8_t iovec_idx;
+#endif
 
     p_connection = (struct connection_t *)arch_stack_alloc_top_bytes(sizeof(struct connection_t));
 
@@ -72,7 +76,11 @@ struct connection_t *spm_allocate_connection(void)
         return NULL;
     }
 
-    spm_memset(p_connection, 0, sizeof(*p_connection));
+#if PSA_FRAMEWORK_HAS_MM_IOVEC
+    for (iovec_idx = 0; iovec_idx < PSA_MAX_IOVEC; iovec_idx++) {
+        SET_IOVEC_UNACCESSED(p_connection, iovec_idx);
+    }
+#endif
 
     p_connection->status = TFM_HANDLE_STATUS_IDLE;
 
