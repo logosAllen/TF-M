@@ -9,6 +9,7 @@
 #include "internal_status_code.h"
 #include "spm.h"
 #include "tfm_arch.h"
+#include "ffm/psa_api.h"
 
 #ifdef CONFIG_TFM_CONN_HANDLE_MAX_NUM
 #pragma message("CONFIG_TFM_CONN_HANDLE_MAX_NUM is not used in SFN model without connection-based services.")
@@ -83,6 +84,9 @@ void spm_init_connection_space(void)
 struct connection_t *spm_allocate_connection(void)
 {
     struct connection_t *p_connection;
+#if PSA_FRAMEWORK_HAS_MM_IOVEC
+    uint8_t iovec_idx;
+#endif
 
     p_connection = alloc_conn_from_stack_top();
 
@@ -90,7 +94,11 @@ struct connection_t *spm_allocate_connection(void)
         return NULL;
     }
 
-    spm_memset(p_connection, 0, sizeof(*p_connection));
+#if PSA_FRAMEWORK_HAS_MM_IOVEC
+    for (iovec_idx = 0; iovec_idx < PSA_MAX_IOVEC; iovec_idx++) {
+        SET_IOVEC_UNACCESSED(p_connection, iovec_idx);
+    }
+#endif
 
     p_connection->status = TFM_HANDLE_STATUS_IDLE;
 
