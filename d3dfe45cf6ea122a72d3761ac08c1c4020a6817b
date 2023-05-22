@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "854e43ee_df56665c",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-22T09:10:50Z",
+      "side": 1,
+      "message": "Zero means no handle pool required?\nI don\u0027t think it\u0027s gonna work as you mentioned that sometimes it\u0027s a user config and sometimes it\u0027s non-user config.\nSpeaking of this, there should be a message that CONFIG_TFM_CONN_HANDLE_MAX_NUM will be valid only when CONFIG_TFM_CONNECTION_POOL_ENABLE-ed.",
+      "parentUuid": "46316b96_b203ecaa",
+      "range": {
+        "startLine": 43,
+        "startChar": 18,
+        "endLine": 43,
+        "endChar": 51
+      },
+      "revId": "d3dfe45cf6ea122a72d3761ac08c1c4020a6817b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc7c0794_ece70f44",
         "filename": "secure_fw/spm/core/arch/tfm_arch.c",
         "patchSetId": 9
@@ -121,6 +145,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6fd96ca9_1ab3013d",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-22T09:10:50Z",
+      "side": 1,
+      "message": "arch_malloc_stack/arch_free_stack should be good enough.",
+      "parentUuid": "48422ae2_4f5b72e3",
+      "range": {
+        "startLine": 108,
+        "startChar": 13,
+        "endLine": 108,
+        "endChar": 47
+      },
+      "revId": "d3dfe45cf6ea122a72d3761ac08c1c4020a6817b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e4d7cf96_10ac80ad",
         "filename": "secure_fw/spm/core/arch/tfm_arch.c",
         "patchSetId": 9
@@ -156,6 +204,30 @@
       "side": 1,
       "message": "Thanks very much for pointing it out!\n\nShall we create another patch to apply this strategy in the implementation of tfm_arch_set_psplim() to make it a general approach? \nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/20618/9/secure_fw/spm/include/tfm_arch_v8m.h#115",
       "parentUuid": "e4d7cf96_10ac80ad",
+      "range": {
+        "startLine": 112,
+        "startChar": 24,
+        "endLine": 112,
+        "endChar": 40
+      },
+      "revId": "d3dfe45cf6ea122a72d3761ac08c1c4020a6817b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d07cffe_74fb122b",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-22T09:10:50Z",
+      "side": 1,
+      "message": "Nice catch.\nLooks like it is relying on the caller to ensure the alignment.\nSo, so far I think you can assume the stack is already aligned when this function is called then what you need to do is to ensure the size is 8 bytes aligned.\nDon\u0027t think you need to touch the tfm_arch_set_psplim for the time being.",
+      "parentUuid": "4248f3f8_a6a7d4d7",
       "range": {
         "startLine": 112,
         "startChar": 24,
