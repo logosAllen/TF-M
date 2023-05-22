@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f55ad04_eb584932",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-22T09:58:45Z",
+      "side": 1,
+      "message": "Good suggestion. I\u0027ll add a warning message.",
+      "parentUuid": "854e43ee_df56665c",
+      "range": {
+        "startLine": 43,
+        "startChar": 18,
+        "endLine": 43,
+        "endChar": 51
+      },
+      "revId": "d3dfe45cf6ea122a72d3761ac08c1c4020a6817b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc7c0794_ece70f44",
         "filename": "secure_fw/spm/core/arch/tfm_arch.c",
         "patchSetId": 9
@@ -169,6 +193,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "69b20958_f8f24cb9",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-22T09:58:45Z",
+      "side": 1,
+      "message": "Would it be a little misleading that it is allocated from SP? 🤔",
+      "parentUuid": "48422ae2_4f5b72e3",
+      "range": {
+        "startLine": 108,
+        "startChar": 13,
+        "endLine": 108,
+        "endChar": 47
+      },
+      "revId": "d3dfe45cf6ea122a72d3761ac08c1c4020a6817b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e4d7cf96_10ac80ad",
         "filename": "secure_fw/spm/core/arch/tfm_arch.c",
         "patchSetId": 9
@@ -238,6 +286,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84185b7a_7e773548",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-22T09:58:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d07cffe_74fb122b",
+      "range": {
+        "startLine": 112,
+        "startChar": 24,
+        "endLine": 112,
+        "endChar": 40
+      },
+      "revId": "d3dfe45cf6ea122a72d3761ac08c1c4020a6817b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "460c9f64_438c9175",
@@ -251,6 +323,30 @@
       "writtenOn": "2023-05-19T08:49:39Z",
       "side": 1,
       "message": "I don\u0027t think you need to limit this to connection pool.\nIt should work and meaningful to both.",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 38
+      },
+      "revId": "d3dfe45cf6ea122a72d3761ac08c1c4020a6817b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ecbf501_c6e365e9",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v6m_v7m.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-22T09:58:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "460c9f64_438c9175",
       "range": {
         "startLine": 115,
         "startChar": 4,
@@ -284,6 +380,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc1009f2_ff1d71d0",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v6m_v7m.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-22T09:58:45Z",
+      "side": 1,
+      "message": "Remove this line as the implementation of this func is updated.",
+      "parentUuid": "9812ba0c_2977a931",
+      "range": {
+        "startLine": 127,
+        "startChar": 10,
+        "endLine": 127,
+        "endChar": 16
+      },
+      "revId": "d3dfe45cf6ea122a72d3761ac08c1c4020a6817b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e466ef00_dc51e26e",
@@ -297,6 +417,30 @@
       "writtenOn": "2023-05-19T08:44:29Z",
       "side": 1,
       "message": "((psa_handle_t)0x1000)",
+      "range": {
+        "startLine": 14,
+        "startChar": 31,
+        "endLine": 14,
+        "endChar": 37
+      },
+      "revId": "d3dfe45cf6ea122a72d3761ac08c1c4020a6817b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d596855d_567f29ab",
+        "filename": "secure_fw/spm/core/spm_handle_local.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-22T09:58:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e466ef00_dc51e26e",
       "range": {
         "startLine": 14,
         "startChar": 31,
@@ -330,6 +474,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ea1b0ac_637ad6f2",
+        "filename": "secure_fw/spm/core/spm_handle_local.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-22T09:58:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92fdb7fd_07548d6f",
+      "range": {
+        "startLine": 23,
+        "startChar": 45,
+        "endLine": 23,
+        "endChar": 46
+      },
+      "revId": "d3dfe45cf6ea122a72d3761ac08c1c4020a6817b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bc55d97_93caa4c9",
@@ -343,6 +511,30 @@
       "writtenOn": "2023-05-19T08:44:29Z",
       "side": 1,
       "message": "claim unused in function body.",
+      "range": {
+        "startLine": 25,
+        "startChar": 55,
+        "endLine": 25,
+        "endChar": 67
+      },
+      "revId": "d3dfe45cf6ea122a72d3761ac08c1c4020a6817b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb2ecc73_d392366d",
+        "filename": "secure_fw/spm/core/spm_handle_local.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-22T09:58:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bc55d97_93caa4c9",
       "range": {
         "startLine": 25,
         "startChar": 55,
@@ -445,6 +637,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d33d9649_ff7b42e8",
+        "filename": "secure_fw/spm/core/spm_handle_local.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-22T09:58:45Z",
+      "side": 1,
+      "message": "Done. \nAlso update the one in spm_validate_connection. \nSo does spm_handle_pool.c.",
+      "parentUuid": "29e7d98d_6a3c3cf8",
+      "range": {
+        "startLine": 60,
+        "startChar": 25,
+        "endLine": 60,
+        "endChar": 38
+      },
+      "revId": "d3dfe45cf6ea122a72d3761ac08c1c4020a6817b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76a1d5f3_0375bb09",
@@ -458,6 +674,30 @@
       "writtenOn": "2023-05-19T08:44:29Z",
       "side": 1,
       "message": "Apply a line change here.",
+      "range": {
+        "startLine": 65,
+        "startChar": 20,
+        "endLine": 65,
+        "endChar": 21
+      },
+      "revId": "d3dfe45cf6ea122a72d3761ac08c1c4020a6817b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cd70fe9_b51215a7",
+        "filename": "secure_fw/spm/core/spm_handle_local.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-22T09:58:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76a1d5f3_0375bb09",
       "range": {
         "startLine": 65,
         "startChar": 20,
@@ -611,6 +851,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12c5e091_1e79ac66",
+        "filename": "secure_fw/spm/core/spm_handle_local.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-22T09:58:45Z",
+      "side": 1,
+      "message": "Update in next patch.",
+      "parentUuid": "6a5497e5_b3d7826a",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 6
+      },
+      "revId": "d3dfe45cf6ea122a72d3761ac08c1c4020a6817b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4667151e_a88afe72",
@@ -624,6 +888,30 @@
       "writtenOn": "2023-05-19T08:44:29Z",
       "side": 1,
       "message": "p_conn should be fine.\n\na connection is an internal data structure and its member can be access by connection_t. A handle is just a value which have no internal members to be accessed.",
+      "range": {
+        "startLine": 81,
+        "startChar": 64,
+        "endLine": 81,
+        "endChar": 70
+      },
+      "revId": "d3dfe45cf6ea122a72d3761ac08c1c4020a6817b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdca10f2_32aea095",
+        "filename": "secure_fw/spm/core/spm_handle_local.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-22T09:58:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4667151e_a88afe72",
       "range": {
         "startLine": 81,
         "startChar": 64,
@@ -682,6 +970,30 @@
       "writtenOn": "2023-05-19T08:49:39Z",
       "side": 1,
       "message": "Perhaps, it\u0027s better to align with others by introducing a tfm_arch_get_psplim.",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 20
+      },
+      "revId": "d3dfe45cf6ea122a72d3761ac08c1c4020a6817b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a746eabd_0eb8184f",
+        "filename": "secure_fw/spm/include/tfm_arch_v8m.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-22T09:58:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c918591_c9da1a46",
       "range": {
         "startLine": 51,
         "startChar": 8,
