@@ -102,14 +102,6 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle,
             return PSA_ERROR_PROGRAMMER_ERROR;
         }
 
-        /*
-         * It is a PROGRAMMER ERROR if the connection is currently
-         * handling a request.
-         */
-        if (p_connection->status != TFM_HANDLE_STATUS_IDLE) {
-            return PSA_ERROR_PROGRAMMER_ERROR;
-        }
-
         service = p_connection->service;
 
         if (!service) {
@@ -194,7 +186,7 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle,
         }
     }
 
-    spm_fill_message(p_connection, service, handle, type, client_id);
+    spm_fill_connection(p_connection, service, handle, type, client_id);
     for (i = 0; i < in_num; i++) {
         p_connection->msg.in_size[i] = invecs[i].len;
         p_connection->invec_base[i] = invecs[i].base;

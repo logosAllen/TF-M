@@ -121,9 +121,13 @@ struct connection_t *spm_allocate_connection(void)
         return NULL;
     }
 
-    spm_memset(p_connection, 0, sizeof(*p_connection));
-
-    p_connection->status = TFM_HANDLE_STATUS_IDLE;
+    /*
+     * It is a PROGRAMMER ERROR if the previous connection is freed
+     * when it was handling a request.
+     */
+    if (p_connection->status == TFM_HANDLE_STATUS_ACTIVE) {
+        return NULL;
+    }
 
     return p_connection;
 }
