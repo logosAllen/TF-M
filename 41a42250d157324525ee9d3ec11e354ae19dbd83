@@ -150,6 +150,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e57e561d_2fd86661",
+        "filename": "secure_fw/spm/core/spm_handle_pool.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-05-23T09:27:01Z",
+      "side": 1,
+      "message": "Why copy this line?",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 23
+      },
+      "revId": "41a42250d157324525ee9d3ec11e354ae19dbd83",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67f452f4_8caa3649",
         "filename": "secure_fw/spm/core/spm_ipc.c",
         "patchSetId": 10
@@ -190,6 +213,29 @@
         "startChar": 0,
         "endLine": 53,
         "endChar": 36
+      },
+      "revId": "41a42250d157324525ee9d3ec11e354ae19dbd83",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e17ab99_0285b7c3",
+        "filename": "secure_fw/spm/core/spm_ipc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-05-23T09:27:01Z",
+      "side": 1,
+      "message": "\u003e All the copied functions are only related to connection and handle\n\nHow about this function?",
+      "range": {
+        "startLine": 150,
+        "startChar": 21,
+        "endLine": 150,
+        "endChar": 49
       },
       "revId": "41a42250d157324525ee9d3ec11e354ae19dbd83",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
