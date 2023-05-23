@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e5a2c70_19f21b6f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-05-23T02:38:54Z",
+      "side": 1,
+      "message": "I\u0027d like to mention the change in spm_ipc.c here. It is confusing to move the IPC code in SFN refinement patch. Maybe this can be done in an individual patch after this patch?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 32
+      },
+      "revId": "41a42250d157324525ee9d3ec11e354ae19dbd83",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b822b03a_643563c1",
@@ -50,6 +73,29 @@
       "side": 1,
       "message": "Sure. Will address them one by one. 😂",
       "parentUuid": "64cf2b36_e07bba43",
+      "revId": "41a42250d157324525ee9d3ec11e354ae19dbd83",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67f452f4_8caa3649",
+        "filename": "secure_fw/spm/core/spm_ipc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-05-23T02:38:54Z",
+      "side": 1,
+      "message": "Missed copying this",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 36
+      },
       "revId": "41a42250d157324525ee9d3ec11e354ae19dbd83",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
