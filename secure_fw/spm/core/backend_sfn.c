@@ -32,6 +32,20 @@ struct partition_head_t partition_listhead;
 /* Current running partition. */
 struct partition_t *p_current_partition;
 
+__attribute__((aligned(0x1000)))
+psa_status_t test_function(void *p)
+{
+    static uint8_t data_test = 0;
+    data_test++;
+    if (p == NULL) {
+        return PSA_ERROR_PROGRAMMER_ERROR;
+    }
+    if (data_test > 10) {
+        return PSA_ERROR_PROGRAMMER_ERROR;
+    }
+    return PSA_SUCCESS;
+}
+
 /*
  * Send message and wake up the SP who is waiting on message queue, block the
  * current component state and activate the next component.
@@ -45,7 +59,9 @@ psa_status_t backend_messaging(struct service_t *service,
     if (!handle || !service || !service->p_ldinf || !service->partition) {
         return PSA_ERROR_PROGRAMMER_ERROR;
     }
-
+    if (test_function(handle) != PSA_SUCCESS) {
+        return PSA_ERROR_PROGRAMMER_ERROR;
+    }
     p_target = service->partition;
     p_target->p_handles = handle;
 
