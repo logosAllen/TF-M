@@ -56,6 +56,24 @@
       "message": "I am ok with this patch except the commit message comment. Also, I propose involving the \u0027SORT_BY_ALIGNMENT\u0027 keyword to reduce the amount of padding necessary. But that can be a separate patch. I can create it after this patch is merged.",
       "revId": "ba17bd349c3c204728fd062b250fb2e274512da5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2965adcc_06405080",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000830
+      },
+      "writtenOn": "2023-05-23T13:11:12Z",
+      "side": 1,
+      "message": "Hmm, looks like something failed in nightly CI: https://ci.trustedfirmware.org/view/TF-M/job/tf-m-nightly-for-test/302/\n\nBut I am not able to find what exactly failed. May be someone knows the reason of failure?",
+      "parentUuid": "a91b1565_30a23548",
+      "revId": "ba17bd349c3c204728fd062b250fb2e274512da5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
