@@ -72,6 +72,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ee56288_55a4c8f3",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-23T09:18:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f55ad04_eb584932",
+      "range": {
+        "startLine": 43,
+        "startChar": 18,
+        "endLine": 43,
+        "endChar": 51
+      },
+      "revId": "d3dfe45cf6ea122a72d3761ac08c1c4020a6817b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc7c0794_ece70f44",
@@ -229,6 +253,30 @@
       "side": 1,
       "message": "A little.\nSo maybe arch_stack_malloc or arch_malloc_from_stack?\nAnyway, I don\u0027t think \"bytes\" is necessary.\nI understand \"byte\" is the unit of \"size\", but I think it is obvious.\nWhat else can it be if it was not \"byte\"?\nAs for the \"top\", I\u0027m not sure if it\u0027s necessary too. Maybe it should be kept.\nThis gives us arch_malloc_from_stack_top, a little bit long.\nBTW, does it need to be an arch function as it calls the arch abstractions underneeth?\nPerhaps they can be static functions within the local handle source?",
       "parentUuid": "69b20958_f8f24cb9",
+      "range": {
+        "startLine": 108,
+        "startChar": 13,
+        "endLine": 108,
+        "endChar": 47
+      },
+      "revId": "d3dfe45cf6ea122a72d3761ac08c1c4020a6817b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "440caa5e_05110890",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-23T09:18:55Z",
+      "side": 1,
+      "message": "Move them to spm_handle_local.c because for the time being they are only specifically used in local static handle management.",
+      "parentUuid": "b27f5279_3c6cdebf",
       "range": {
         "startLine": 108,
         "startChar": 13,
@@ -592,6 +640,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d3b2f7d_79351e5c",
+        "filename": "secure_fw/spm/core/spm_handle_local.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-23T09:18:55Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "fa519043_5399b1c5",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 23
+      },
+      "revId": "d3dfe45cf6ea122a72d3761ac08c1c4020a6817b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3bcaa99_55e31b33",
@@ -615,6 +687,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "100e056a_80c9ed90",
+        "filename": "secure_fw/spm/core/spm_handle_local.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-23T09:18:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3bcaa99_55e31b33",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 61
+      },
+      "revId": "d3dfe45cf6ea122a72d3761ac08c1c4020a6817b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08558cbb_122e8927",
@@ -628,6 +724,30 @@
       "writtenOn": "2023-05-22T09:54:18Z",
       "side": 1,
       "message": "I guess you\u0027re saying that No initialization is required for local handle (as a result of what you\u0027ve put here).\nYou can append this result to the existing reason here or the result only should also be fine.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 7
+      },
+      "revId": "d3dfe45cf6ea122a72d3761ac08c1c4020a6817b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9f381fc_aaa0b884",
+        "filename": "secure_fw/spm/core/spm_handle_local.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-23T09:18:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08558cbb_122e8927",
       "range": {
         "startLine": 52,
         "startChar": 0,
@@ -1041,6 +1161,30 @@
       "writtenOn": "2023-05-22T09:54:18Z",
       "side": 1,
       "message": "I don\u0027t think the manifest tool should be this as this has nothing to do with the manifests.\nThe new CONFIG_TFM_CONNECTION_POOL_ENABLE is unlike the other configurations that must be directly decided by Secure Partition statistics.\n\nWhilst I could not come out a decent solution because both CMake and header file need this new config option.",
+      "range": {
+        "startLine": 434,
+        "startChar": 0,
+        "endLine": 436,
+        "endChar": 62
+      },
+      "revId": "d3dfe45cf6ea122a72d3761ac08c1c4020a6817b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0244439c_ff6f85fd",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-23T09:18:55Z",
+      "side": 1,
+      "message": "Good point!\n\nThis approach is kind of legacy that was design at the first stage of this patch. Now the only use of CONFIG_TFM_CONNECTION_POOL_ENABLE is to decide whether to define CONFIG_TFM_CONN_HANDLE_MAX_NUM in the default config settings. So it can be simplified as a CMake compile definition in target tfm_config.\nUpdated in the latest PS.",
+      "parentUuid": "c9dfbe52_4d18854a",
       "range": {
         "startLine": 434,
         "startChar": 0,

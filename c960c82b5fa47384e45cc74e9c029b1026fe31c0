@@ -95,6 +95,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f52af53f_7f74e057",
+        "filename": "secure_fw/spm/cmsis_psa/spm_handle_local.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-23T09:18:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b970694b_29da83a2",
+      "range": {
+        "startLine": 52,
+        "startChar": 21,
+        "endLine": 52,
+        "endChar": 46
+      },
+      "revId": "c960c82b5fa47384e45cc74e9c029b1026fe31c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4af0c61_ba2fbf8b",
@@ -274,6 +298,30 @@
       "side": 1,
       "message": "In this model, a fixed handle is good enough. So there is no need to use this logic to convert between handle and connection.\nNow that the implementation is different, let\u0027s keep it here. 😊",
       "parentUuid": "cbb135dd_e5dc4c3b",
+      "range": {
+        "startLine": 106,
+        "startChar": 13,
+        "endLine": 106,
+        "endChar": 33
+      },
+      "revId": "c960c82b5fa47384e45cc74e9c029b1026fe31c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47cb9a7e_611c1dc9",
+        "filename": "secure_fw/spm/cmsis_psa/spm_handle_local.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-23T09:18:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c7984b59_bea50705",
       "range": {
         "startLine": 106,
         "startChar": 13,

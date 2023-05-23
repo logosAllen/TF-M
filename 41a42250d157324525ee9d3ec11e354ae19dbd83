@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d16547da_c178536e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-23T09:18:55Z",
+      "side": 1,
+      "message": "Commit msg updated.",
+      "parentUuid": "5e5a2c70_19f21b6f",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 32
+      },
+      "revId": "41a42250d157324525ee9d3ec11e354ae19dbd83",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b822b03a_643563c1",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 10
@@ -102,6 +126,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "61f9e0a1_88c149e5",
+        "filename": "secure_fw/spm/core/spm_handle_local.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-23T09:18:55Z",
+      "side": 1,
+      "message": "Just a meaningless number... 😂",
+      "parentUuid": "abe94f90_3933783e",
+      "range": {
+        "startLine": 13,
+        "startChar": 46,
+        "endLine": 13,
+        "endChar": 52
+      },
+      "revId": "41a42250d157324525ee9d3ec11e354ae19dbd83",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67f452f4_8caa3649",
         "filename": "secure_fw/spm/core/spm_ipc.c",
         "patchSetId": 10
@@ -113,6 +161,30 @@
       "writtenOn": "2023-05-23T02:38:54Z",
       "side": 1,
       "message": "Missed copying this",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 36
+      },
+      "revId": "41a42250d157324525ee9d3ec11e354ae19dbd83",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c25cece5_e8830f1e",
+        "filename": "secure_fw/spm/core/spm_ipc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-23T09:18:55Z",
+      "side": 1,
+      "message": "All the copied functions are only related to connection and handle. Should it be unnecessary to copy this line? 🤔",
+      "parentUuid": "67f452f4_8caa3649",
       "range": {
         "startLine": 53,
         "startChar": 0,
