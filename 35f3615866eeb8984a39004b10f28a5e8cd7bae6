@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5156c46b_33b1966b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-05-23T08:50:35Z",
+      "side": 1,
+      "message": "This patch is the copy of the old reverted patch: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/19375\n\nWe reverted it as the CI nightly test reported an error, one test case is \u0027InComplete\u0027 and lava executed it again and the case became \u0027Complete\u0027, but nightly gave the final \u0027Failure\u0027. It was an unknown issue.\n\n\nNow the nightly test is passed: https://ci.trustedfirmware.org/view/TF-M/job/tf-m-nightly-for-test/301/",
+      "revId": "35f3615866eeb8984a39004b10f28a5e8cd7bae6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
