@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "bef4e856_663d4952",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-23T07:40:21Z",
+      "side": 1,
+      "message": "This description is not that correct. See the commit message in this patch(https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/21066). In this patch, I created an example code. You can simply build this code. In the map file, it says that the strictest alignment of input sections would only bring in \u0027fill\u0027 at the beginning of the output section and the symbol itself. It does not bring \u0027fill\u0027 between .test_section_two and .section_with_some_variable here.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 39
+      },
+      "revId": "ba17bd349c3c204728fd062b250fb2e274512da5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a91b1565_30a23548",
@@ -14,6 +37,23 @@
       "writtenOn": "2023-05-23T06:55:24Z",
       "side": 1,
       "message": "Nightly triggered:\nhttps://ci.trustedfirmware.org/view/TF-M/job/tf-m-nightly-for-test/302/\nAll builds passed.",
+      "revId": "ba17bd349c3c204728fd062b250fb2e274512da5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ce36975_799595fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-23T07:40:21Z",
+      "side": 1,
+      "message": "I am ok with this patch except the commit message comment. Also, I propose involving the \u0027SORT_BY_ALIGNMENT\u0027 keyword to reduce the amount of padding necessary. But that can be a separate patch. I can create it after this patch is merged.",
       "revId": "ba17bd349c3c204728fd062b250fb2e274512da5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
