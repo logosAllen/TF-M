@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba852d08_702b3a54",
+        "filename": "platform/ext/target/arm/rss/common/platform_common/platform_otp_ids.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-05-24T15:12:33Z",
+      "side": 0,
+      "message": "`common/platform_common` seems unnecessary. Why was this move needed?",
+      "revId": "786b4ed7211c48b85f642451125c4091fad67f17",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
