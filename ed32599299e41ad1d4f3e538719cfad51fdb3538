@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "52faad56_b5938d6b",
+        "filename": "platform/ext/target/arm/rss/common/partition/common_platform_base_address.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-05-24T09:08:52Z",
+      "side": 0,
+      "message": "I don\u0027t think this should be renamed, as it aligns with other TF-M platforms",
+      "revId": "ed32599299e41ad1d4f3e538719cfad51fdb3538",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2b7cee8_fd1d9152",
         "filename": "platform/ext/target/arm/rss/common/partition/common_platform_base_address.h",
         "patchSetId": 1
@@ -14,6 +31,24 @@
       "writtenOn": "2023-05-23T18:11:39Z",
       "side": 0,
       "message": "This is part of the RSS RTL",
+      "revId": "ed32599299e41ad1d4f3e538719cfad51fdb3538",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f86d5b6f_9afa489e",
+        "filename": "platform/ext/target/arm/rss/common/partition/common_platform_base_address.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-05-24T09:08:52Z",
+      "side": 0,
+      "message": "IIRC this isn\u0027t part of the RSS SAR, so could vary per-platform? Could be wrong though",
+      "parentUuid": "e2b7cee8_fd1d9152",
       "revId": "ed32599299e41ad1d4f3e538719cfad51fdb3538",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -48,6 +83,40 @@
       "writtenOn": "2023-05-23T18:11:39Z",
       "side": 0,
       "message": "It would be preferable to avoid having different permutations of the RSS ATU window layout. I think the only thing that has to be on a sub-platform basis here is HOST_BOOT_IMAGE[N]_LOAD_BASE_S, since the number of images to load can vary. You could make that more extendable by defining\n\n    HOST_BOOT_IMAGE_LOAD_BASE_S(image_num) (HOST_ACCESS_BASE_S + (image_num) * HOST_IMAGE_MAX_SIZE)\n\nThe HOST_FLASH0_XXX can be moved upwards to make more room, only the 0 \u0026 1 should be needed since MCUBoot only considers one primary \u0026 secondary at a time and the same ATU window pair can be remapped to different physical addresses repeatedly in boot_platform_pre_load().",
+      "revId": "ed32599299e41ad1d4f3e538719cfad51fdb3538",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37265c45_c8305472",
+        "filename": "platform/ext/target/arm/rss/tc/bl1/boot_hal_bl1_2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-05-24T09:08:52Z",
+      "side": 0,
+      "message": "As with the hal_bl1_1, this shouldn\u0027t be platform specific (except for setup for expansion peripherals, but a HAL function would be better as a solution for that than duplicating the whole file).",
+      "revId": "ed32599299e41ad1d4f3e538719cfad51fdb3538",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "828f5e2d_7dfb120c",
+        "filename": "platform/ext/target/arm/rss/tc/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-05-24T09:08:52Z",
+      "side": 0,
+      "message": "This was split into flash_layout.h and host_flash_layout.h so that host_flash_layout could be sub-platform_specific. This split should be kept, though if changes are needed (things need to be moved from here into host_flash_layout) that\u0027d be okay. What specifically needed changing here?",
       "revId": "ed32599299e41ad1d4f3e538719cfad51fdb3538",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
