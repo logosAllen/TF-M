@@ -28,6 +28,7 @@
 #error "Unsupported ARM Architecture."
 #endif
 
+#define SCHEDULER_ATTEMPTED 2
 #define SCHEDULER_LOCKED    1
 #define SCHEDULER_UNLOCKED  0
 
@@ -280,6 +281,23 @@ void tfm_arch_config_extensions(void);
 /* Clear float point data. */
 void tfm_arch_clear_fp_data(void);
 #endif
+
+/*
+ * This function is called to lock scheduler.
+ */
+void sched_lock(void);
+
+/*
+ * This function is called to unlock scheduler.
+ * Trigger PendSV if scheduler_lock is SCHEDULER_ATTEMPTED.
+ */
+void sched_unlock(void);
+
+/*
+ * This function is called to query scheduler_lock status in PendSV.
+ * Skip ipc_schedule if SCHEDULER_ATTEMPTED or SCHEDULER_LOCKED.
+ */
+void sched_check_in_pendsv(void);
 
 /*
  * This function is called after SPM has initialized.
