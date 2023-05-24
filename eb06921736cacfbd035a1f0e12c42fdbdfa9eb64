@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2717909_1794b819",
+        "filename": "secure_fw/spm/core/spm_local_connection.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-24T09:32:43Z",
+      "side": 1,
+      "message": "The name does not sound good to me.\nBesides, perhaps, directly something like BYTES_TO_ALLOC ((sizeof(struct connection_t) + 7) \u0026 ~0x7) would be much easier.",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 30
+      },
+      "revId": "eb06921736cacfbd035a1f0e12c42fdbdfa9eb64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
