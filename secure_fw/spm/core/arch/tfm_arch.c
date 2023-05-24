@@ -48,16 +48,60 @@ void tfm_arch_set_context_ret_code(void *p_ctx_ctrl, uint32_t ret_code)
     }
 }
 
+__naked void arch_acquire_sched_lock(void)
+{
+    __asm volatile(
+        SYNTAX_UNIFIED
+        "   ldr    r0, =scheduler_lock                 \n" /* To lock sched */
+        "   movs   r1, #"M2S(SCHEDULER_LOCKED)"        \n"
+        "   str    r1, [r0, #0]                        \n"
+        "   dsb    #0xf                                \n"
+        "   bx     lr                                  \n"
+    );
+}
+
+__naked uint32_t arch_release_sched_lock(void)
+{
+    __asm volatile(
+        SYNTAX_UNIFIED
+        "ldr    r0, =scheduler_lock                    \n"
+        "ldr    r1, [r0, #0]                           \n"
+        "movs   r2, #"M2S(SCHEDULER_UNLOCKED)"         \n" /* Set scheduler_lock as 0 */
+        "str    r2, [r0, #0]                           \n"
+        "dsb    #0xf                                   \n"
+        "subs   r1, #1                                 \n"
+        "mov    r0, r1                                 \n"
+        "bx     lr                                     \n"
+    );
+}
+
 /* Caution: Keep 'uint32_t' always for collecting thread return values! */
 __naked uint32_t tfm_arch_trigger_pendsv(void)
 {
     __ASM volatile(
         SYNTAX_UNIFIED
+        "ldr     r0, =scheduler_lock                   \n"
+        "ldr     r2, [r0, #0]                          \n"
+        "cmp     r2, #"M2S(SCHEDULER_UNLOCKED)"        \n"
+        /* Skip PendSV if locked. */
+        "bne     record_schedule_attempt_and_exit      \n"
         "ldr     r0, ="M2S(SCB_ICSR_ADDR)"             \n"
         "ldr     r1, ="M2S(SCB_ICSR_PENDSVSET_BIT)"    \n"
         "str     r1, [r0, #0]                          \n"
         "dsb     #0xf                                  \n"
         "isb                                           \n"
+        "b       exit                                  \n"
+    "record_schedule_attempt_and_exit:                 \n"
+        /* scheduler_lock = scheduler_lock * 2 + 1
+         * If scheduler is locked, scheduler_lock is greater than 1 which means
+         * there is an attempt to trigger PendSV.
+         */
+        "movs    r1, #1                                \n"
+        "lsls    r2, r1                                \n"
+        "add     r2, r1                                \n"
+        "str     r2, [r0, #0]                          \n"
+        "dsb     #0xf                                  \n"
+    "exit:                                             \n"
         "bx      lr                                    \n"
     );
 }
