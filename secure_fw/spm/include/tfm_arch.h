@@ -28,9 +28,6 @@
 #error "Unsupported ARM Architecture."
 #endif
 
-#define SCHEDULER_LOCKED    1
-#define SCHEDULER_UNLOCKED  0
-
 #define XPSR_T32            0x01000000
 
 /* Define IRQ level */
@@ -280,6 +277,24 @@ void tfm_arch_config_extensions(void);
 /* Clear float point data. */
 void tfm_arch_clear_fp_data(void);
 #endif
+
+/*
+ * This function is called to lock scheduler.
+ */
+void sched_lock(void);
+
+/*
+ * This function is called to unlock scheduler.
+ * The record of schedule attempt while locked will be made.
+ */
+void sched_unlock(void);
+
+/*
+ * This function is called to run the scheduler if appropriate in PendSV.
+ * Call ipc_schedule() if the scheduler is currently unlocked.
+ * Otherwise, record the schedule attempt.
+ */
+void try_sched_in_pendsv(void);
 
 /*
  * This function is called after SPM has initialized.

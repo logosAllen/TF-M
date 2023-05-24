@@ -12,8 +12,17 @@
 #include "utilities.h"
 #include "config_impl.h"
 
-#if defined(__ICCARM__) && (CONFIG_TFM_FLOAT_ABI >= 1)
+#define SCHEDULER_UNLOCKED  0
+#define SCHEDULER_LOCKED    1
+#define SCHEDULER_ATTEMPTED 2
+
+uint32_t scheduler_state = SCHEDULER_UNLOCKED;
+
+#if defined(__ICCARM__)
+#pragma required = scheduler_state
+#if CONFIG_TFM_FLOAT_ABI >= 1
 #pragma required = tfm_arch_clear_fp_data
+#endif
 #endif
 
 __naked void tfm_arch_free_msp_and_exc_ret(uint32_t msp_base,
@@ -33,6 +42,63 @@ __naked void tfm_arch_free_msp_and_exc_ret(uint32_t msp_base,
     );
 }
 #if CONFIG_TFM_SPM_BACKEND_IPC == 1
+
+__naked void sched_lock(void)
+{
+    __asm volatile(
+#if !defined(__ICCARM__)
+        ".syntax unified                            \n"
+#endif
+        "   push   {r2-r3, lr}                      \n"
+        "   ldr    r2, =scheduler_state             \n" /* To lock sched */
+        "   movs   r3, #"M2S(SCHEDULER_LOCKED)"     \n"
+        "   str    r3, [r2, #0]                     \n"
+        "   pop    {r2-r3, pc}                      \n"
+    );
+}
+
+__naked void sched_unlock(void)
+{
+    __asm volatile(
+#if !defined(__ICCARM__)
+        ".syntax unified                            \n"
+#endif
+        "   push   {r2-r4, lr}                      \n"
+        "   ldr    r2, =scheduler_state             \n"
+        "   ldr    r4, [r2, #0]                     \n"
+        "   movs   r3, #"M2S(SCHEDULER_UNLOCKED)"   \n" /* To unlock sched */
+        "   str    r3, [r2, #0]                     \n"
+        "   cmp    r4, #"M2S(SCHEDULER_ATTEMPTED)"  \n" /* Trigger sched */
+        "   beq    tfm_arch_trigger_pendsv          \n"
+        "   pop    {r2-r4, pc}                      \n"
+    );
+}
+
+__naked void try_sched_in_pendsv(void)
+{
+    __asm volatile(
+#if !defined(__ICCARM__)
+        ".syntax unified                            \n"
+#endif
+        "   push   {r2-r4, lr}                      \n"
+        "   ldr    r2, =scheduler_state             \n"
+        "   ldr    r4, [r2, #0]                     \n"
+        "   cmp    r4, #"M2S(SCHEDULER_LOCKED)"     \n" /* Pend sched */
+        "   beq    pending                          \n"
+        "   cmp    r4, #"M2S(SCHEDULER_ATTEMPTED)"  \n" /* Skip sched in PendSV*/
+        "   beq    exit                             \n"
+        "   cmp    r4, #"M2S(SCHEDULER_UNLOCKED)"   \n" /* Sched in PendSV */
+        "   bl     ipc_schedule                     \n"
+        "   b      exit                             \n"
+        "pending:                                   \n"
+        "   movs   r3, #"M2S(SCHEDULER_ATTEMPTED)"  \n"
+        "   str    r3, [r2, #0]                     \n"
+        "   b      exit                             \n"
+        "exit:                                      \n"
+        "   pop    {r2-r4, pc}                      \n"
+    );
+}
+
 void tfm_arch_set_context_ret_code(void *p_ctx_ctrl, uint32_t ret_code)
 {
     struct context_ctrl_t *ctx_ctrl = (struct context_ctrl_t *)p_ctx_ctrl;
