@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b685eae_e100706a",
+        "filename": "platform/ext/target/arm/rss/common/partition/common_platform_base_address.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-05-24T14:30:39Z",
+      "side": 0,
+      "message": "Yes that matches my understanding - I think this uart definition should be moved into fremont (rss_expansion_base_address.h as I mentioned), and can be renamed as well as you see fit (I think the debug might be misleading). I think we can also:\n * Remove the drivers for this UART from the main RSS common dir\n * Change the define from RSS_DEBUG_UART to RSS_USE_HOST_UART, and gate the ATU setup behind it\nSince this debug uart isn\u0027t commonly used by multiple platforms.",
+      "parentUuid": "33ca1e6b_7d9bb657",
+      "revId": "ed32599299e41ad1d4f3e538719cfad51fdb3538",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "78b3c457_4e3e6574",
         "filename": "platform/ext/target/arm/rss/common/partition/common_platform_base_address.h",
         "patchSetId": 1
@@ -143,6 +161,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "800e7a08_6b753645",
+        "filename": "platform/ext/target/arm/rss/common/partition/common_platform_base_address.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-05-24T14:30:39Z",
+      "side": 0,
+      "message": "Yeah it does change quite a bit if host flash is disabled. I think we do still have space to keep all the windows though, so it might be simplest to leave it (provided you\u0027re happy with the HOST_IMAGE_MAX_SIZE this leaves you). If not we can ifdef some of them behind ``RSS_USE_HOST_FLASH`` (since it doesn\u0027t really have anything to do with the FIP parsing)\n\nI\u0027m having trouble working out what you\u0027re doing with the LCP header - I didn\u0027t think there was a solution to the headers being below the ATU page size (though I also thought it didn\u0027t matter since there was plenty of LCP data TCM to map them into). Would you mind describing it further?",
+      "parentUuid": "a7d153a9_af7564ef",
+      "revId": "ed32599299e41ad1d4f3e538719cfad51fdb3538",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37265c45_c8305472",
         "filename": "platform/ext/target/arm/rss/tc/bl1/boot_hal_bl1_2.c",
         "patchSetId": 1
@@ -178,6 +214,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "64470447_3c7e19f7",
+        "filename": "platform/ext/target/arm/rss/tc/bl1/boot_hal_bl1_2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-05-24T14:30:39Z",
+      "side": 0,
+      "message": "Yeah I think ifdefing that code would be good. I think it\u0027s just the call to `host_flash_atu_init_regions_for_image` which should be behind something like `RSS_USE_HOST_FLASH`",
+      "parentUuid": "6124318a_9d0db73e",
+      "revId": "ed32599299e41ad1d4f3e538719cfad51fdb3538",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "828f5e2d_7dfb120c",
         "filename": "platform/ext/target/arm/rss/tc/flash_layout.h",
         "patchSetId": 1
@@ -207,6 +261,24 @@
       "side": 0,
       "message": "The main difference is the number of host firmware and the load order.\nFremont will have SCP, MCP, LCP, AP, TC has SCP, AP.\n\nAdding more firmware to the flash area definitions should be possible but might be confusing.\nAdding the firmware to the FLASH_AREA_IMAGE_* will be difficult but possible.\n\nWe could move all host firmware flash areas to host_flash_layout.h and add an extension for FLASH_AREA_IMAGE_PRIMARY to use maybe.",
       "parentUuid": "828f5e2d_7dfb120c",
+      "revId": "ed32599299e41ad1d4f3e538719cfad51fdb3538",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b827155d_69709d89",
+        "filename": "platform/ext/target/arm/rss/tc/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-05-24T14:30:39Z",
+      "side": 0,
+      "message": "Ah yes, another place where not loading images from the host doesn\u0027t quite fit. Okay for now I think the best option is combining this with the TC host_flash_layout.h), and moving the resulting flash_layout.h into TC. I think the split I envisaged doesn\u0027t quite work out unfortunately.",
+      "parentUuid": "6eb2fcd9_18ea8144",
       "revId": "ed32599299e41ad1d4f3e538719cfad51fdb3538",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
