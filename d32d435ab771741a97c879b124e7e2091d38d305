@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "79d9d952_9d0df056",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 12
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-24T07:33:34Z",
+      "side": 1,
+      "message": "So this is only a compile definition, not a config option now?",
+      "range": {
+        "startLine": 124,
+        "startChar": 105,
+        "endLine": 124,
+        "endChar": 138
+      },
+      "revId": "d32d435ab771741a97c879b124e7e2091d38d305",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0ccbe61_202c96ff",
         "filename": "secure_fw/spm/core/spm_handle_local.c",
         "patchSetId": 12
@@ -14,6 +37,93 @@
       "writtenOn": "2023-05-23T09:47:36Z",
       "side": 1,
       "message": "Functions in this file are more related to connection. Shall we change the file names to spm_local_connection.c and spm_connection_pool.c? 🤔",
+      "revId": "d32d435ab771741a97c879b124e7e2091d38d305",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb2737b3_f0bbfec2",
+        "filename": "secure_fw/spm/core/spm_handle_local.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-24T07:33:34Z",
+      "side": 1,
+      "message": "Sounds good to me.",
+      "parentUuid": "c0ccbe61_202c96ff",
+      "revId": "d32d435ab771741a97c879b124e7e2091d38d305",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1c44a41_c8ada171",
+        "filename": "secure_fw/spm/core/spm_handle_local.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-24T07:33:34Z",
+      "side": 1,
+      "message": "I don\u0027t think the input param is required anymore as the allocation function is internal to the local handle thus the size will alwasy be sizeof(connection_t).\nDefining a Macro which returns a rounded up to 8 byte alignment of sizeof(connection_t) should be useful.",
+      "range": {
+        "startLine": 19,
+        "startChar": 53,
+        "endLine": 19,
+        "endChar": 57
+      },
+      "revId": "d32d435ab771741a97c879b124e7e2091d38d305",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78cca04a_ddfe2827",
+        "filename": "secure_fw/spm/core/spm_handle_local.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-24T07:33:34Z",
+      "side": 1,
+      "message": "I don\u0027t get it.\nWhat\u0027s the concern of you returnning the original stack top?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 54
+      },
+      "revId": "d32d435ab771741a97c879b124e7e2091d38d305",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ffa978e_046e71c3",
+        "filename": "secure_fw/spm/core/spm_handle_local.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-24T07:33:34Z",
+      "side": 1,
+      "message": "You\u0027ll need to round up the \"size\" to be 8 byte align as you did this when allocating.\nOtherwise, you might not freeing all the spaces and the psplim would not be 8 byte aligned either.",
+      "range": {
+        "startLine": 38,
+        "startChar": 36,
+        "endLine": 38,
+        "endChar": 40
+      },
       "revId": "d32d435ab771741a97c879b124e7e2091d38d305",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
