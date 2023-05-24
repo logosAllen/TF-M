@@ -11,9 +11,18 @@
 #include "tfm_core_trustzone.h"
 #include "utilities.h"
 #include "config_impl.h"
+#include "internal_status_code.h"
 
-#if defined(__ICCARM__) && (CONFIG_TFM_FLOAT_ABI >= 1)
+#define SCHEDULER_UNLOCKED  0
+#define SCHEDULER_LOCKED    1
+
+uint32_t scheduler_lock = SCHEDULER_UNLOCKED;
+
+#if defined(__ICCARM__)
+#pragma required = scheduler_lock
+#if CONFIG_TFM_FLOAT_ABI >= 1
 #pragma required = tfm_arch_clear_fp_data
+#endif
 #endif
 
 __naked void tfm_arch_free_msp_and_exc_ret(uint32_t msp_base,
@@ -32,6 +41,32 @@ __naked void tfm_arch_free_msp_and_exc_ret(uint32_t msp_base,
         "bx      r5                             \n"
     );
 }
+
+#if CONFIG_TFM_SPM_BACKEND_IPC == 1
+void sched_lock(void)
+{
+    scheduler_lock = SCHEDULER_LOCKED;
+}
+
+void sched_unlock(int32_t sched_state)
+{
+    if (sched_state == STATUS_NEED_SCHEDULE) {
+        tfm_arch_trigger_pendsv();
+    }
+    scheduler_lock = SCHEDULER_UNLOCKED;
+}
+
+int32_t try_trigger_pendsv(void)
+{
+    if (scheduler_lock == SCHEDULER_LOCKED) {
+        return STATUS_NEED_SCHEDULE;
+    } else if (scheduler_lock == SCHEDULER_UNLOCKED) {
+        tfm_arch_trigger_pendsv();
+    }
+    return PSA_SUCCESS;
+}
+#endif
+
 #if CONFIG_TFM_SPM_BACKEND_IPC == 1
 void tfm_arch_set_context_ret_code(void *p_ctx_ctrl, uint32_t ret_code)
 {
