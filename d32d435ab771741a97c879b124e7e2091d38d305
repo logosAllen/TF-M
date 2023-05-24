@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d708e285_3ad07cdc",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 12
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-24T08:04:57Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "79d9d952_9d0df056",
+      "range": {
+        "startLine": 124,
+        "startChar": 105,
+        "endLine": 124,
+        "endChar": 138
+      },
+      "revId": "d32d435ab771741a97c879b124e7e2091d38d305",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0ccbe61_202c96ff",
         "filename": "secure_fw/spm/core/spm_handle_local.c",
         "patchSetId": 12
@@ -95,6 +119,30 @@
       "writtenOn": "2023-05-24T07:33:34Z",
       "side": 1,
       "message": "I don\u0027t get it.\nWhat\u0027s the concern of you returnning the original stack top?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 54
+      },
+      "revId": "d32d435ab771741a97c879b124e7e2091d38d305",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28b5f873_0a34acc1",
+        "filename": "secure_fw/spm/core/spm_handle_local.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-24T08:04:57Z",
+      "side": 1,
+      "message": "In func handle_to_connection, connection pointer is calculated by \"PSPLIM-sizeof(connection_t)\". If the size is not 8 byte aligned, the calculated address will be the pointer of connection.",
+      "parentUuid": "78cca04a_ddfe2827",
       "range": {
         "startLine": 28,
         "startChar": 0,
