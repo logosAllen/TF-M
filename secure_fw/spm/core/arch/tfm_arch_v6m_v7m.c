@@ -20,9 +20,6 @@
 #error "Unsupported ARM Architecture."
 #endif
 
-/* Delcaraction flag to control the scheduling logic in PendSV. */
-uint32_t scheduler_lock = SCHEDULER_UNLOCKED;
-
 /* IAR Specific */
 #if defined(__ICCARM__)
 
@@ -30,7 +27,6 @@ uint32_t scheduler_lock = SCHEDULER_UNLOCKED;
 #pragma required = ipc_schedule
 #endif
 
-#pragma required = scheduler_lock
 #pragma required = spm_svc_handler
 
 #if CONFIG_TFM_PSA_API_CROSS_CALL == 1
@@ -60,9 +56,7 @@ __naked void arch_non_preempt_call(uintptr_t fn_addr, uintptr_t frame_addr,
         "   mov    sp, r2                               \n"
         "   mov    r2, r4                               \n"
         "v6v7_lock_sched:                               \n"/* lock pendsv    */
-        "   ldr    r3, =scheduler_lock                  \n"/* R2 = caller SP */
-        "   movs   r4, #"M2S(SCHEDULER_LOCKED)"         \n"/* Do not touch   */
-        "   str    r4, [r3, #0]                         \n"
+        "   bl     sched_lock                           \n"
         "   cpsie  i                                    \n"
         "   isb                                         \n"
         "   push   {r1, r2}                             \n"
@@ -75,9 +69,7 @@ __naked void arch_non_preempt_call(uintptr_t fn_addr, uintptr_t frame_addr,
         "   beq    v6v7_release_sched                   \n"
         "   mov    sp, r4                               \n"/* switch stack   */
         "v6v7_release_sched:                            \n"
-        "   ldr    r2, =scheduler_lock                  \n"/* release pendsv */
-        "   movs   r3, #"M2S(SCHEDULER_UNLOCKED)"       \n"
-        "   str    r3, [r2, #0]                         \n"
+        "   bl     sched_unlock                         \n"
         "   cpsie  i                                    \n"
         "   isb                                         \n"
         "   pop    {r4, pc}                             \n"
@@ -94,7 +86,7 @@ __attribute__((naked)) void PendSV_Handler(void)
         ".syntax unified                    \n"
 #endif
         "   push    {r0, lr}                \n"
-        "   bl      ipc_schedule            \n"
+        "   bl      sched_check_in_pendsv   \n"
         "   pop     {r2, r3}                \n"
         "   mov     lr, r3                  \n"
         "   cmp     r0, r1                  \n" /* ctx of curr and next thrd */

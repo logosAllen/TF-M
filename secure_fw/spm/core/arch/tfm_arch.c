@@ -12,9 +12,73 @@
 #include "utilities.h"
 #include "config_impl.h"
 
+/* Delcaraction flag to control the scheduling logic in PendSV. */
+uint32_t scheduler_lock = SCHEDULER_UNLOCKED;
+
 #if defined(__ICCARM__) && (CONFIG_TFM_FLOAT_ABI >= 1)
 #pragma required = tfm_arch_clear_fp_data
 #endif
+
+/* IAR Specific */
+#if defined(__ICCARM__)
+#pragma required = scheduler_lock
+#endif
+
+__naked void sched_lock()
+{
+    __asm volatile(
+#if !defined(__ICCARM__)
+        ".syntax unified                            \n"
+#endif
+        "   push   {r2-r3, lr}                      \n"
+        "   ldr    r2, =scheduler_lock              \n" /* To lock sched */
+        "   movs   r3, #"M2S(SCHEDULER_LOCKED)"     \n"
+        "   str    r3, [r2, #0]                     \n"
+        "   pop    {r2-r3, pc}                      \n"
+    );
+}
+
+__naked void sched_unlock()
+{
+    __asm volatile(
+#if !defined(__ICCARM__)
+        ".syntax unified                            \n"
+#endif
+        "   push   {r2-r4, lr}                      \n"
+        "   ldr    r2, =scheduler_lock              \n"
+        "   ldr    r4, [r2, #0]                     \n"
+        "   movs   r3, #"M2S(SCHEDULER_UNLOCKED)"   \n" /* To unlock sched */
+        "   str    r3, [r2, #0]                     \n"
+        "   cmp    r4, #"M2S(SCHEDULER_ATTEMPTED)"  \n" /* Trigger sched */
+        "   beq    tfm_arch_trigger_pendsv          \n"
+        "   pop    {r2-r4, pc}                      \n"
+    );
+}
+
+__naked void sched_check_in_pendsv()
+{
+    __asm volatile(
+#if !defined(__ICCARM__)
+        ".syntax unified                            \n"
+#endif
+        "   push   {r2-r4, lr}                      \n"
+        "   ldr    r2, =scheduler_lock              \n"
+        "   ldr    r4, [r2, #0]                     \n"
+        "   cmp    r4, #"M2S(SCHEDULER_LOCKED)"     \n" /* Pend sched */
+        "   beq    pending                          \n"
+        "   cmp    r4, #"M2S(SCHEDULER_ATTEMPTED)"  \n" /* Skip sched in PendSV*/
+        "   beq    exit                             \n"
+        "   cmp    r4, #"M2S(SCHEDULER_UNLOCKED)"   \n" /* Sched in PendSV */
+        "   bl     ipc_schedule                     \n"
+        "   b      exit                             \n"
+        "pending:                                   \n"
+        "   movs   r3, #"M2S(SCHEDULER_ATTEMPTED)"  \n"
+        "   str    r3, [r2, #0]                     \n"
+        "   b      exit                             \n"
+        "exit:                                      \n"
+        "   pop    {r2-r4, pc}                      \n"
+    );
+}
 
 __naked void tfm_arch_free_msp_and_exc_ret(uint32_t msp_base,
                                            uint32_t exc_return)
