@@ -26,13 +26,9 @@
 #error "Unsupported ARM Architecture."
 #endif
 
-/* Delcaraction flag to control the scheduling logic in PendSV. */
-uint32_t scheduler_lock = SCHEDULER_UNLOCKED;
-
 /* IAR Specific */
 #if defined(__ICCARM__)
 
-#pragma required = scheduler_lock
 #pragma required = spm_svc_handler
 
 #if CONFIG_TFM_SPM_BACKEND_IPC == 1
@@ -69,9 +65,7 @@ __naked void arch_non_preempt_call(uintptr_t fn_addr, uintptr_t frame_addr,
         "   movne  r4, sp                           \n"
         "   movne  sp, r2                           \n"
         "   msrne  psplim, r3                       \n"
-        "   ldr    r2, =scheduler_lock              \n" /* To lock sched */
-        "   movs   r3, #"M2S(SCHEDULER_LOCKED)"     \n"
-        "   str    r3, [r2, #0]                     \n"
+        "   bl     sched_lock                       \n" /* To lock sched */
         "   cpsie  i                                \n"
         "   isb                                     \n"
         "   mov    r6, r1                           \n"
@@ -86,9 +80,7 @@ __naked void arch_non_preempt_call(uintptr_t fn_addr, uintptr_t frame_addr,
         "   msrne  psplim, r12                      \n"
         "   movne  sp, r4                           \n"
         "   msrne  psplim, r5                       \n"
-        "   ldr    r4, =scheduler_lock              \n" /* To unlock sched */
-        "   movs   r5, #"M2S(SCHEDULER_UNLOCKED)"   \n"
-        "   str    r5, [r4, #0]                     \n"
+        "   bl     sched_unlock                     \n" /* To unlock sched */
         "   cpsie  i                                \n"
         "   isb                                     \n"
         "   pop    {r4-r6, pc}                      \n"

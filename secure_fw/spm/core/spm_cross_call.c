@@ -42,7 +42,7 @@ psa_status_t cross_call_entering_c(uintptr_t fn_addr, uintptr_t frame_addr)
 
 /* Executes with interrupt masked. */
 __used
-void cross_call_exiting_c(psa_status_t status, uintptr_t frame_addr)
+psa_status_t cross_call_exiting_c(psa_status_t status, uintptr_t frame_addr)
 {
     struct partition_t            *caller  = GET_CURRENT_COMPONENT();
     struct cross_call_abi_frame_t *p_frame =
@@ -55,8 +55,9 @@ void cross_call_exiting_c(psa_status_t status, uintptr_t frame_addr)
 
     /* Interrupt is masked, PendSV will not happen immediately. */
     if (status == STATUS_NEED_SCHEDULE) {
-        tfm_arch_trigger_pendsv();
+        return try_trigger_pendsv();
     }
+    return 0;
 }
 
 __used
