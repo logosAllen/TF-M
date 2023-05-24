@@ -16,6 +16,24 @@
 #pragma required = tfm_arch_clear_fp_data
 #endif
 
+#if CONFIG_TFM_SPM_BACKEND_IPC == 1
+
+__naked uint32_t arch_release_sched_lock(void)
+{
+    __asm volatile(
+#if !defined(__ICCARM__)
+        ".syntax unified                         \n"
+#endif
+        "ldr    r0, =scheduler_lock              \n" /* To lock sched */
+        "ldr    r1, [r0, #0]                     \n"
+        "sub    r1, #1                           \n"
+        "str    r1, [r0, #0]                     \n"
+        "mov    r0, r1                           \n"
+        "bx     lr                               \n"
+    );
+}
+#endif
+
 __naked void tfm_arch_free_msp_and_exc_ret(uint32_t msp_base,
                                            uint32_t exc_return)
 {
@@ -57,6 +75,12 @@ __naked uint32_t tfm_arch_trigger_pendsv(void)
 #ifndef __ICCARM__
         ".syntax unified                               \n"
 #endif
+        "ldr     r0, =scheduler_lock                   \n"
+        "ldr     r2, [r0, #0]                          \n"
+        "mov     r1, #1                                \n"
+        "lsl     r2, r1                                \n"
+        "add     r2, r1                                \n"
+        "str     r2, [r0, #0]                          \n"
         "ldr     r0, ="M2S(SCB_ICSR_ADDR)"             \n"
         "ldr     r1, ="M2S(SCB_ICSR_PENDSVSET_BIT)"    \n"
         "str     r1, [r0, #0]                          \n"

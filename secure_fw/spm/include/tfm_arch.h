@@ -281,6 +281,8 @@ void tfm_arch_config_extensions(void);
 void tfm_arch_clear_fp_data(void);
 #endif
 
+uint32_t arch_release_sched_lock(void);
+
 /*
  * This function is called after SPM has initialized.
  * It frees the stack used by SPM initialization and do Exception Return.
