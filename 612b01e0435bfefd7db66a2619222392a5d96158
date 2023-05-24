@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "312a0bba_0d86aa02",
+        "filename": "platform/ext/target/arm/rss/common/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-05-24T15:08:50Z",
+      "side": 1,
+      "message": "nit: This should be able to just be `fip_parser` or `./fip_parser`, since if you remove the absolute addressing you don\u0027t need to specify a binary dir",
+      "range": {
+        "startLine": 383,
+        "startChar": 21,
+        "endLine": 383,
+        "endChar": 68
+      },
+      "revId": "612b01e0435bfefd7db66a2619222392a5d96158",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6448daea_a56605ac",
+        "filename": "platform/ext/target/arm/rss/common/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-05-24T15:08:50Z",
+      "side": 1,
+      "message": "To align with GPT, I\u0027d use `RSS_FIP_SUPPORT`. Though actually as I\u0027ve mentioned I think we don\u0027t need a FIP toggle at the moment and instead want a host flash one.",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 16
+      },
+      "revId": "612b01e0435bfefd7db66a2619222392a5d96158",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3ea5334_bcff9fdd",
+        "filename": "platform/ext/target/arm/rss/common/fip_parser/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-05-24T15:08:50Z",
+      "side": 1,
+      "message": "host_flash_atu isn\u0027t linked to fip parsing, it\u0027s linked to using the host flash. I suspect instead of this option you might prefer to just implement the `RSS_USE_HOST_FLASH` cmake option I previously mentioned. Ideally I think host flash and FIP would be independent, but we can do that later.",
+      "range": {
+        "startLine": 13,
+        "startChar": 8,
+        "endLine": 13,
+        "endChar": 22
+      },
+      "revId": "612b01e0435bfefd7db66a2619222392a5d96158",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
