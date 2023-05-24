@@ -54,7 +54,7 @@ void cross_call_exiting_c(psa_status_t status, uintptr_t frame_addr)
     }
 
     /* Interrupt is masked, PendSV will not happen immediately. */
-    if (status == STATUS_NEED_SCHEDULE) {
+    if (status == STATUS_NEED_SCHEDULE || arch_release_sched_lock() == SCHEDULER_UNLOCKED) {
         tfm_arch_trigger_pendsv();
     }
 }

@@ -308,8 +308,20 @@ void tfm_arch_init_context(void *p_ctx_ctrl,
 uint32_t tfm_arch_refresh_hardware_context(void *p_ctx_ctrl);
 
 /*
- * Triggers scheduler. A return type is assigned in case
- * SPM returns values by the context.
+ * This function is called to lock scheduler.
+ */
+void arch_acquire_sched_lock(void);
+
+/*
+ * This function is called to unlock scheduler and return the state of
+ * scheduler_lock after the attempt to release the lock.
+ */
+uint32_t arch_release_sched_lock(void);
+
+/*
+ * Trigger PendSV if the scheduler is currently unlocked. Otherwise, record the
+ * schedule attempt.
+ * A return type is assigned in case SPM returns values by the context.
  */
 uint32_t tfm_arch_trigger_pendsv(void);
 
