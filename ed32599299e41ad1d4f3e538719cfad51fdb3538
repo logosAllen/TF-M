@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d126791_ab374c0b",
+        "filename": "platform/ext/target/arm/rss/common/partition/common_platform_base_address.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2023-05-24T11:55:42Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "52faad56_b5938d6b",
+      "revId": "ed32599299e41ad1d4f3e538719cfad51fdb3538",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2b7cee8_fd1d9152",
         "filename": "platform/ext/target/arm/rss/common/partition/common_platform_base_address.h",
         "patchSetId": 1
@@ -49,6 +67,24 @@
       "side": 0,
       "message": "IIRC this isn\u0027t part of the RSS SAR, so could vary per-platform? Could be wrong though",
       "parentUuid": "e2b7cee8_fd1d9152",
+      "revId": "ed32599299e41ad1d4f3e538719cfad51fdb3538",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33ca1e6b_7d9bb657",
+        "filename": "platform/ext/target/arm/rss/common/partition/common_platform_base_address.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2023-05-24T11:55:42Z",
+      "side": 0,
+      "message": "This is part of the platform customization layer I believe. The UART fremont is using is at a different address.",
+      "parentUuid": "f86d5b6f_9afa489e",
       "revId": "ed32599299e41ad1d4f3e538719cfad51fdb3538",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -89,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a7d153a9_af7564ef",
+        "filename": "platform/ext/target/arm/rss/common/partition/common_platform_base_address.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2023-05-24T11:55:42Z",
+      "side": 0,
+      "message": "We are not using host flash and are currently not using a fip. Another issue is due to LCP being so small we had to reduce the header size to below a atu page so to avoid overlap are using a separate contiguous area for the header that we have defined in our host_base_address.h.\n\nWe could leave these definitions in place and not use them  or add something like #ifdef FIP_LOAD if that is preferable.",
+      "parentUuid": "5063b821_5348638c",
+      "revId": "ed32599299e41ad1d4f3e538719cfad51fdb3538",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37265c45_c8305472",
         "filename": "platform/ext/target/arm/rss/tc/bl1/boot_hal_bl1_2.c",
         "patchSetId": 1
@@ -106,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6124318a_9d0db73e",
+        "filename": "platform/ext/target/arm/rss/tc/bl1/boot_hal_bl1_2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2023-05-24T11:55:42Z",
+      "side": 0,
+      "message": "The BL1_2 has some code specific to accessing the host flash that fremont does not use as Fremont has its own flash and imported files that we do not need to do so.\n\nI can change this to add #ifdef guards if that is preferred.",
+      "parentUuid": "37265c45_c8305472",
+      "revId": "ed32599299e41ad1d4f3e538719cfad51fdb3538",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "828f5e2d_7dfb120c",
         "filename": "platform/ext/target/arm/rss/tc/flash_layout.h",
         "patchSetId": 1
@@ -117,6 +189,24 @@
       "writtenOn": "2023-05-24T09:08:52Z",
       "side": 0,
       "message": "This was split into flash_layout.h and host_flash_layout.h so that host_flash_layout could be sub-platform_specific. This split should be kept, though if changes are needed (things need to be moved from here into host_flash_layout) that\u0027d be okay. What specifically needed changing here?",
+      "revId": "ed32599299e41ad1d4f3e538719cfad51fdb3538",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eb2fcd9_18ea8144",
+        "filename": "platform/ext/target/arm/rss/tc/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2023-05-24T11:55:42Z",
+      "side": 0,
+      "message": "The main difference is the number of host firmware and the load order.\nFremont will have SCP, MCP, LCP, AP, TC has SCP, AP.\n\nAdding more firmware to the flash area definitions should be possible but might be confusing.\nAdding the firmware to the FLASH_AREA_IMAGE_* will be difficult but possible.\n\nWe could move all host firmware flash areas to host_flash_layout.h and add an extension for FLASH_AREA_IMAGE_PRIMARY to use maybe.",
+      "parentUuid": "828f5e2d_7dfb120c",
       "revId": "ed32599299e41ad1d4f3e538719cfad51fdb3538",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
