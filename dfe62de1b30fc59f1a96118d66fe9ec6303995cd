@@ -33,6 +33,42 @@
       "message": "It looks reasonable to add back SHA384. For other algorithms, it requires some details of their use cases in Profile Large scenario.\nTF-M Profiles cipher suites were selected according to popular IoT cloud service vendor\u0027s TLS ciphersuite list, such as AWS and Azure.\nAlthough it is called Profile \"Large\", it is still running on M-profiles devices and therefore selects most widely-used algorithms, instead of by default enabling all of them.\nBut it is the default setting. It is always expected/supported that users can select their own algorithms in Profiles according to usage scenarios, by specifying another dedicated crypto config file to replace the default one.\n\nOn the other hand, the commit message is confusing.\nAlgorithms in TF-M Profiles are selected based on usage scenarios. PSA Arch tests for TF-M Profiles shall configure its test suites according to TF-M Profiles implementation. (TF-M Profile is TF-M specific, rather than PSA definition)\nIt doesn\u0027t make sense to reverse the dependency, to change TF-M Profile default configuration to align with a test case implementation.\n\nCan you please query PSA Arch test about this Profile Large test case? Is it already available for test? I haven\u0027t heard any test result or feedback of this test case against TF-M Profile.",
       "revId": "dfe62de1b30fc59f1a96118d66fe9ec6303995cd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d66eef9d_07b5c47d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-05-25T06:17:02Z",
+      "side": 1,
+      "message": "This commit does not enable the additional regression tests, it can be done after.",
+      "parentUuid": "b3a6f1e6_0a5f774f",
+      "revId": "dfe62de1b30fc59f1a96118d66fe9ec6303995cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8133ae6a_16995022",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-05-25T06:17:02Z",
+      "side": 1,
+      "message": "TFM and PSA-Arch-test projects should agree what set of algorithms to use by default. Guess, it is OK to enable more modes for the \"Large\" profile.\n\nThe goal of this commit to synchronize Large profile for both projects.\nBy default, they should be equal without additional changes.",
+      "parentUuid": "3fb74b4a_0a5d2b55",
+      "revId": "dfe62de1b30fc59f1a96118d66fe9ec6303995cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
