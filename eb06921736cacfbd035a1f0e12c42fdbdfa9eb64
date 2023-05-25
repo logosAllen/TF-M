@@ -3,6 +3,63 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee25bc38_ad9a27e5",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v6m_v7m.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-25T03:25:44Z",
+      "side": 1,
+      "message": "Extra blank line here.",
+      "revId": "eb06921736cacfbd035a1f0e12c42fdbdfa9eb64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53343384_dacc9985",
+        "filename": "secure_fw/spm/core/spm_connection_pool.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-25T03:25:44Z",
+      "side": 1,
+      "message": "Still copy-paste?",
+      "revId": "eb06921736cacfbd035a1f0e12c42fdbdfa9eb64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "922a11ef_8e558ee1",
+        "filename": "secure_fw/spm/core/spm_local_connection.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-25T03:25:44Z",
+      "side": 1,
+      "message": "You\u0027ll need to remove this config in profile S.",
+      "range": {
+        "startLine": 13,
+        "startChar": 7,
+        "endLine": 13,
+        "endChar": 37
+      },
+      "revId": "eb06921736cacfbd035a1f0e12c42fdbdfa9eb64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b2717909_1794b819",
         "filename": "secure_fw/spm/core/spm_local_connection.c",
         "patchSetId": 13
@@ -67,6 +124,121 @@
         "startChar": 8,
         "endLine": 17,
         "endChar": 30
+      },
+      "revId": "eb06921736cacfbd035a1f0e12c42fdbdfa9eb64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a29d13d_4c71f92f",
+        "filename": "secure_fw/spm/core/spm_local_connection.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-25T03:25:44Z",
+      "side": 1,
+      "message": "I think this can be moved to the Macro definition.",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 88
+      },
+      "revId": "eb06921736cacfbd035a1f0e12c42fdbdfa9eb64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6450f4d_16169eb3",
+        "filename": "secure_fw/spm/core/spm_local_connection.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-25T03:25:44Z",
+      "side": 1,
+      "message": "These descriptions do not help. It is explaining the rationale of the whole \"local\" connection. But here we need to explain why a fixed handle is returned.\nThe below descriptions are good enough.\nI\u0027d suggest removing them.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 71
+      },
+      "revId": "eb06921736cacfbd035a1f0e12c42fdbdfa9eb64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efaa0b63_3a7a57b9",
+        "filename": "secure_fw/spm/core/spm_local_connection.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-25T03:25:44Z",
+      "side": 1,
+      "message": "Perhaps this can be skipped as alloc_conn_from_stack_top always return a valid connection on success.",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 5
+      },
+      "revId": "eb06921736cacfbd035a1f0e12c42fdbdfa9eb64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df57405a_fa8dcdeb",
+        "filename": "secure_fw/spm/core/spm_local_connection.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-25T03:25:44Z",
+      "side": 1,
+      "message": "The check is not necessary because the check is exactly the same as how the p_connect was calculated.\nAnd the calculation has nothing to do with the input \"handle\".\nSo returnining SUCCESS directly is good enough.",
+      "range": {
+        "startLine": 103,
+        "startChar": 4,
+        "endLine": 106,
+        "endChar": 5
+      },
+      "revId": "eb06921736cacfbd035a1f0e12c42fdbdfa9eb64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48890db7_30b789d8",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-25T03:25:44Z",
+      "side": 1,
+      "message": "Does this matter?\nI don\u0027t think it affects the functionalities, right?\nIf you\u0027d like to unify the codes, then probably a separate patch would be better.\nAnd most importantly, there are some other occurrences below.",
+      "range": {
+        "startLine": 453,
+        "startChar": 65,
+        "endLine": 453,
+        "endChar": 68
       },
       "revId": "eb06921736cacfbd035a1f0e12c42fdbdfa9eb64",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
