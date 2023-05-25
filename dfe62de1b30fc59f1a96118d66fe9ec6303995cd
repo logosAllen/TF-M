@@ -69,6 +69,24 @@
       "parentUuid": "3fb74b4a_0a5d2b55",
       "revId": "dfe62de1b30fc59f1a96118d66fe9ec6303995cd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c73c407_fd64b504",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-05-25T06:57:53Z",
+      "side": 1,
+      "message": "My point is, TF-M Profile configs are designed based on scenarios and use cases.\nWe can discuss whether those algorithms shall be enabled in Profile Large, based on whether they are widely used in Profile Large use cases.\nIt don\u0027t make sense to adjust TF-M Profile configuration according to an independent test case implementation, rather than whether this algorithm is popular in Profiles.\n\nPerhaps there is misunderstanding here. Imo, Profile Large test in PSA Arch test is not a golden test or a PSA compatibility test. Its test suites shall be implemented according to TF-M Profile config.",
+      "parentUuid": "8133ae6a_16995022",
+      "revId": "dfe62de1b30fc59f1a96118d66fe9ec6303995cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
