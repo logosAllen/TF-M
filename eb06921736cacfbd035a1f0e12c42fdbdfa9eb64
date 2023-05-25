@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58052d59_9b304fd4",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v6m_v7m.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-25T09:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee25bc38_ad9a27e5",
+      "revId": "eb06921736cacfbd035a1f0e12c42fdbdfa9eb64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53343384_dacc9985",
@@ -35,6 +53,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c08de5d_d53539f2",
+        "filename": "secure_fw/spm/core/spm_connection_pool.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-25T09:52:43Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "53343384_dacc9985",
+      "revId": "eb06921736cacfbd035a1f0e12c42fdbdfa9eb64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "922a11ef_8e558ee1",
@@ -48,6 +84,30 @@
       "writtenOn": "2023-05-25T03:25:44Z",
       "side": 1,
       "message": "You\u0027ll need to remove this config in profile S.",
+      "range": {
+        "startLine": 13,
+        "startChar": 7,
+        "endLine": 13,
+        "endChar": 37
+      },
+      "revId": "eb06921736cacfbd035a1f0e12c42fdbdfa9eb64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c1df8e7_d7b2e026",
+        "filename": "secure_fw/spm/core/spm_local_connection.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-25T09:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "922a11ef_8e558ee1",
       "range": {
         "startLine": 13,
         "startChar": 7,
@@ -129,6 +189,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3229d4f5_2ca7c7f7",
+        "filename": "secure_fw/spm/core/spm_local_connection.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-25T09:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fd75ac3_d32ff2fd",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 30
+      },
+      "revId": "eb06921736cacfbd035a1f0e12c42fdbdfa9eb64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a29d13d_4c71f92f",
@@ -142,6 +226,30 @@
       "writtenOn": "2023-05-25T03:25:44Z",
       "side": 1,
       "message": "I think this can be moved to the Macro definition.",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 88
+      },
+      "revId": "eb06921736cacfbd035a1f0e12c42fdbdfa9eb64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28982523_305e6dd7",
+        "filename": "secure_fw/spm/core/spm_local_connection.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-25T09:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a29d13d_4c71f92f",
       "range": {
         "startLine": 25,
         "startChar": 4,
@@ -175,6 +283,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dda6b40a_3dd65168",
+        "filename": "secure_fw/spm/core/spm_local_connection.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-25T09:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6450f4d_16169eb3",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 71
+      },
+      "revId": "eb06921736cacfbd035a1f0e12c42fdbdfa9eb64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efaa0b63_3a7a57b9",
@@ -188,6 +320,30 @@
       "writtenOn": "2023-05-25T03:25:44Z",
       "side": 1,
       "message": "Perhaps this can be skipped as alloc_conn_from_stack_top always return a valid connection on success.",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 5
+      },
+      "revId": "eb06921736cacfbd035a1f0e12c42fdbdfa9eb64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "590dcc78_7db918a1",
+        "filename": "secure_fw/spm/core/spm_local_connection.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-25T09:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efaa0b63_3a7a57b9",
       "range": {
         "startLine": 89,
         "startChar": 0,
@@ -221,6 +377,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bb6c649_a147fca7",
+        "filename": "secure_fw/spm/core/spm_local_connection.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-25T09:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df57405a_fa8dcdeb",
+      "range": {
+        "startLine": 103,
+        "startChar": 4,
+        "endLine": 106,
+        "endChar": 5
+      },
+      "revId": "eb06921736cacfbd035a1f0e12c42fdbdfa9eb64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48890db7_30b789d8",
@@ -234,6 +414,30 @@
       "writtenOn": "2023-05-25T03:25:44Z",
       "side": 1,
       "message": "Does this matter?\nI don\u0027t think it affects the functionalities, right?\nIf you\u0027d like to unify the codes, then probably a separate patch would be better.\nAnd most importantly, there are some other occurrences below.",
+      "range": {
+        "startLine": 453,
+        "startChar": 65,
+        "endLine": 453,
+        "endChar": 68
+      },
+      "revId": "eb06921736cacfbd035a1f0e12c42fdbdfa9eb64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f385054a_1f2e577b",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-25T09:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48890db7_30b789d8",
       "range": {
         "startLine": 453,
         "startChar": 65,
