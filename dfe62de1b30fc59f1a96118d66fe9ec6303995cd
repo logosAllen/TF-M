@@ -105,6 +105,42 @@
       "parentUuid": "3c73c407_fd64b504",
       "revId": "dfe62de1b30fc59f1a96118d66fe9ec6303995cd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "236978b4_66764b4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-05-25T19:27:28Z",
+      "side": 1,
+      "message": "That documentation is about the algorithms included in profile large (specifically documenting the content of crypto_config_profile_large.h), nothing to do with regression tests. For example, it says \"Enable SHA256 and SHA512\", but with this change, I\u0027d expect that should change to \"Enable SHA256, SHA384 and SHA512\". We need to keep the documentation up-to-date with the code.",
+      "parentUuid": "d66eef9d_07b5c47d",
+      "revId": "dfe62de1b30fc59f1a96118d66fe9ec6303995cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3d6fa42_06111990",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-05-25T19:27:28Z",
+      "side": 1,
+      "message": "Maybe the PSA tests should have another profile - \"full\"?",
+      "parentUuid": "f4612908_8aa50539",
+      "revId": "dfe62de1b30fc59f1a96118d66fe9ec6303995cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
