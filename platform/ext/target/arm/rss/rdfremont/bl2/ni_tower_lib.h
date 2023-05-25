@@ -62,11 +62,33 @@ enum sysctrl_apu_filter_ids {
     SYSCTRL_DAP_APU_ID = 0x3F,
 };
 
+/* Interface ID of Peripheral xMNI components */
+enum periph_xMNI_ids {
+    PERIPH_RAM_AMNI_ID = 0x0,
+    PERIPH_ECCREG_PMNI_ID,
+    PERIPH_GTIMERCTRL_PMNI_ID,
+    PERIPH_NSGENWDOG_PMNI_ID,
+    PERIPH_NSGTIMER_PMNI_ID,
+    PERIPH_NSUART0_PMNI_ID,
+    PERIPH_NSUART1_PMNI_ID,
+    PERIPH_ROOTGENWDOG_PMNI_ID,
+    PERIPH_SECGENWDOG_PMNI_ID,
+    PERIPH_SECGTIMER_PMNI_ID,
+    PERIPH_SECUART_PMNI_ID
+};
+
 /**
  * \brief Programs NI-Tower PSAM and APU
  *
  * \return Returns 1 if there is an error, else 0.
  */
 int32_t program_sysctrl_ni_tower();
+
+/**
+ * \brief Program NI-Tower peripheral block APU
+ *
+ * \return Returns 1 if there is an error, else 0.
+ */
+int32_t program_periph_ni_tower();
 
 #endif /* __NI_TOWER_LIB_H__ */

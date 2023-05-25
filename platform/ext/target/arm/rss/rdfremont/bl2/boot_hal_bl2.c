@@ -192,7 +192,6 @@ static int32_t ni_tower_sysctrl_init(void)
     enum atu_error_t atu_err;
     enum atu_roba_t roba_value;
     uint32_t err;
-
     atu_err = atu_initialize_region(&ATU_DEV_S,
                                     HOST_SYSCTRL_NI_TOWER_ATU_ID,
                                     HOST_SYSCTRL_NI_TOWER_BASE,
@@ -223,6 +222,48 @@ static int32_t ni_tower_sysctrl_init(void)
     }
 
     atu_err = atu_uninitialize_region(&ATU_DEV_S, HOST_SYSCTRL_NI_TOWER_ATU_ID);
+    if (atu_err != ATU_ERR_NONE) {
+        return 1;
+    }
+
+    return 0;
+}
+
+static int32_t ni_tower_periph_init(void) {
+    enum atu_error_t atu_err;
+    enum atu_roba_t roba_value;
+    uint32_t err;
+
+    atu_err = atu_initialize_region(&ATU_DEV_S,
+                                    HOST_PERIPH_NI_TOWER_ATU_ID,
+                                    HOST_PERIPH_NI_TOWER_BASE,
+                                    HOST_PERIPH_NI_TOWER_PHYS_BASE,
+                                    HOST_PERIPH_NI_TOWER_SIZE);
+    if (atu_err != ATU_ERR_NONE) {
+        return 1;
+    }
+
+    roba_value = ATU_ROBA_SET_1;
+    atu_err = set_axnsc(&ATU_DEV_S, roba_value, HOST_PERIPH_NI_TOWER_ATU_ID);
+    if (atu_err != ATU_ERR_NONE) {
+        BOOT_LOG_ERR("BL2: Unable to modify AxNSE");
+        return atu_err;
+    }
+
+    roba_value = ATU_ROBA_SET_0;
+    atu_err = set_axprot1(&ATU_DEV_S, roba_value, HOST_PERIPH_NI_TOWER_ATU_ID);
+    if (atu_err != ATU_ERR_NONE) {
+        BOOT_LOG_ERR("BL2: Unable to modify AxPROT1");
+        return atu_err;
+    }
+
+    err = program_periph_ni_tower();
+    if (err != 0) {
+        BOOT_LOG_ERR("BL2: Error programming Periph NI-Tower");
+        return 1;
+    }
+
+    atu_err = atu_uninitialize_region(&ATU_DEV_S, HOST_PERIPH_NI_TOWER_ATU_ID);
     if (atu_err != ATU_ERR_NONE) {
         return 1;
     }
@@ -527,6 +568,7 @@ static int boot_platform_post_load_mcp(void)
 static int boot_platform_pre_load_lcp(void)
 {
     enum atu_error_t atu_err;
+    int32_t err;
 
     BOOT_LOG_INF("BL2: LCP pre load start");
 
@@ -542,6 +584,12 @@ static int boot_platform_pre_load_lcp(void)
     }
 
     BOOT_LOG_INF("BL2: Doorbell received from SCP!");
+
+    /* Perform Periph NI-Tower programming */
+    err = ni_tower_periph_init();
+    if (err != 0) {
+        return 1;
+    }
 
     /* Intialize LCP boot measurements */
     lcp_measurement = calloc(PSA_HASH_LENGTH(MEASURED_BOOT_HASH_ALG),
