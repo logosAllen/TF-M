@@ -34,6 +34,7 @@ target_include_directories(tfm_spm
 
 target_sources(tfm_spm
     PRIVATE
+        $<$<BOOL:${TFM_MULTI_CORE_TOPOLOGY}>:core/agent_api.c>
         core/tfm_boot_data.c
         core/utilities.c
         $<$<NOT:$<STREQUAL:${TFM_SPM_LOG_LEVEL},TFM_SPM_LOG_LEVEL_SILENCE>>:core/spm_log.c>
