@@ -159,6 +159,24 @@
       "parentUuid": "f3d6fa42_06111990",
       "revId": "dfe62de1b30fc59f1a96118d66fe9ec6303995cd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d41f6cf_f500313b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-05-26T07:26:12Z",
+      "side": 1,
+      "message": "Thank you for the cloud links, very useful.\n\nSo we have reached agreement for SHA384, CTR, as they are used by the popular cloud services.\n\nSo we have CMAC and CFB, we may not be limited by the cloud case.\nAs, CMAC and CFB are used by WiFi (IEEE 802.15.4) and IPsec. Also they can be used by TLS.\nSo they have to be enabled too, especially for the Large profile.",
+      "parentUuid": "d7c8081f_44078d51",
+      "revId": "dfe62de1b30fc59f1a96118d66fe9ec6303995cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
