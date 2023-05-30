@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60432e6a_67bf55ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2023-05-30T09:55:14Z",
+      "side": 1,
+      "message": "nit: Currently,",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 10
+      },
+      "revId": "279db6eb59b615524919ea47d87d03335d3aced1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa5d0040_b8ff8128",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2023-05-30T09:55:14Z",
+      "side": 1,
+      "message": "first",
+      "range": {
+        "startLine": 10,
+        "startChar": 38,
+        "endLine": 10,
+        "endChar": 46
+      },
+      "revId": "279db6eb59b615524919ea47d87d03335d3aced1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b174696a_67d459ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2023-05-30T09:55:14Z",
+      "side": 1,
+      "message": "are",
+      "range": {
+        "startLine": 10,
+        "startChar": 5,
+        "endLine": 10,
+        "endChar": 8
+      },
+      "revId": "279db6eb59b615524919ea47d87d03335d3aced1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "817a5057_7a40c2d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2023-05-30T09:55:14Z",
+      "side": 1,
+      "message": "you can remove",
+      "range": {
+        "startLine": 11,
+        "startChar": 26,
+        "endLine": 11,
+        "endChar": 30
+      },
+      "revId": "279db6eb59b615524919ea47d87d03335d3aced1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3da040c4_a1fe96e0",
+        "filename": "secure_fw/partitions/initial_attestation/attest_boot_data.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2023-05-30T09:55:14Z",
+      "side": 1,
+      "message": "might add a comment:\n\nWhen the TFM_PARTITION_MEASURED_BOOT is enabled then boot data is retrieved by that partition from the SPM. In this case, the initial attestation partition requests through the measured boot partition\u0027s API the boot data to create the token.",
+      "range": {
+        "startLine": 345,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 34
+      },
+      "revId": "279db6eb59b615524919ea47d87d03335d3aced1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b77cdd27_4466e333",
+        "filename": "secure_fw/partitions/initial_attestation/attest_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2023-05-30T09:55:14Z",
+      "side": 1,
+      "message": "I think this function also could be removed.",
+      "range": {
+        "startLine": 109,
+        "startChar": 22,
+        "endLine": 109,
+        "endChar": 30
+      },
+      "revId": "279db6eb59b615524919ea47d87d03335d3aced1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
