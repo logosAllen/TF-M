@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6215935_01c7817c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-05-30T07:04:55Z",
+      "side": 1,
+      "message": "Some changes are okay in a staging patch (such as using pointers for in/out vectors) as I found this could avoid significant changes. Just make sure each patch could pass the test and then we can merge them individually.",
+      "revId": "b1c4b6db591f5ef80cf1a461f102ffc1cee7053e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a55712d_fe126e4f",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-05-30T07:04:55Z",
+      "side": 1,
+      "message": "Use pointers may introduce one extra \u0027memcheck\u0027 when differencing \u0027in_vec\u0027 and \u0027out_vec\u0027. Is the intention here for saving bytes, or for handling special cases such as no in_vec but only out_vec?",
+      "range": {
+        "startLine": 155,
+        "startChar": 20,
+        "endLine": 155,
+        "endChar": 21
+      },
+      "revId": "b1c4b6db591f5ef80cf1a461f102ffc1cee7053e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8daf7f6_cedc01bc",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-05-30T07:04:55Z",
+      "side": 1,
+      "message": "To be precise, here we may need to introduce another pseudo-MACRO to tell that mailbox ns agent has the duty to map client_id in non-secure domain into the client_id in FF-M domain.\n\nFor example, a Linux daemon is using PID as the identity and this is definitely different from FF-M so a mapping mechanism should be available.",
+      "range": {
+        "startLine": 250,
+        "startChar": 46,
+        "endLine": 250,
+        "endChar": 63
+      },
+      "revId": "b1c4b6db591f5ef80cf1a461f102ffc1cee7053e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9af774c_b74f71f5",
+        "filename": "secure_fw/spm/core/agent_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-05-30T07:04:55Z",
+      "side": 1,
+      "message": "Fine. Let\u0027s use this name at the current stage.\n\nMaybe in another patch:\n\nLooks like psa_interface_*.c need to be renamed into:\ninterface_*.c, as now we got non-psa standard APIs in it.\n\nSo do the types \u0027psa_api_tbl_t\u0027 and its instances \u0027psa_api_cross\u0027 and \u0027psa_api_svc\u0027. Can be renamed into:\n\n\u0027interfaces_cross\u0027 and \u0027interfaces_svc\u0027.",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "b1c4b6db591f5ef80cf1a461f102ffc1cee7053e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b00da1a_c430e783",
+        "filename": "secure_fw/spm/core/tfm_rpc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-05-30T07:04:55Z",
+      "side": 1,
+      "message": "\"agent_*\" API may return even the result is not ready, hence these local variables might be unavailable. Now in a staging patch it is fine.",
+      "range": {
+        "startLine": 57,
+        "startChar": 13,
+        "endLine": 57,
+        "endChar": 57
+      },
+      "revId": "b1c4b6db591f5ef80cf1a461f102ffc1cee7053e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
