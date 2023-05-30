@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7a619215_a116becb",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-05-30T17:30:56Z",
+      "side": 1,
+      "message": "I wanted to save space and to reduce the number of copies being made (and the amount of code to make those copies)",
+      "parentUuid": "5a55712d_fe126e4f",
+      "range": {
+        "startLine": 155,
+        "startChar": 20,
+        "endLine": 155,
+        "endChar": 21
+      },
+      "revId": "b1c4b6db591f5ef80cf1a461f102ffc1cee7053e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e8daf7f6_cedc01bc",
         "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2023-05-30T07:04:55Z",
       "side": 1,
       "message": "To be precise, here we may need to introduce another pseudo-MACRO to tell that mailbox ns agent has the duty to map client_id in non-secure domain into the client_id in FF-M domain.\n\nFor example, a Linux daemon is using PID as the identity and this is definitely different from FF-M so a mapping mechanism should be available.",
+      "range": {
+        "startLine": 250,
+        "startChar": 46,
+        "endLine": 250,
+        "endChar": 63
+      },
+      "revId": "b1c4b6db591f5ef80cf1a461f102ffc1cee7053e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9022df3_9f61f3a8",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-05-30T17:30:56Z",
+      "side": 1,
+      "message": "Yes, a mapping mechanism definitely needs to be available as an option, and is likely to be needed with most RTOSes, I would think.\n\nWe need to figure out whether any mapping that may be required is the responsibility of the ns_agent or of the NS RTOS - i.e. whether the NS client_id that gets passed from the NSPE to the ns_agent is expected to have already been mapped or not.\n\nIdeally, that would be the same for both ns_agents - ideally, the same NS source code could be run with either agent with the same results, although the underlying mechanism to communicate between the NSPE and SPE differs, the client_ids should be the same in both cases.\n\nLooking at the existing TFM_NS_MANAGE_NSID code, and https://tf-m-user-guide.trustedfirmware.org/integration_guide/non-secure_client_extension_integration_guide.html, it seems that the NSCE code does this mapping in the NSPE rather than the SPE (\"The mapping between NSID and task is managed by the [RTOS] kernel\").\n\nSo I think in the ns_agent_mailbox case we should assume that the client_id that gets passed through the mailbox itself has already been mapped in the NSPE world.",
+      "parentUuid": "e8daf7f6_cedc01bc",
       "range": {
         "startLine": 250,
         "startChar": 46,
@@ -87,6 +135,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13b7fa0b_3e91b6cb",
+        "filename": "secure_fw/spm/core/agent_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-05-30T17:30:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c9af774c_b74f71f5",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "b1c4b6db591f5ef80cf1a461f102ffc1cee7053e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b00da1a_c430e783",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-05-30T07:04:55Z",
       "side": 1,
       "message": "\"agent_*\" API may return even the result is not ready, hence these local variables might be unavailable. Now in a staging patch it is fine.",
+      "range": {
+        "startLine": 57,
+        "startChar": 13,
+        "endLine": 57,
+        "endChar": 57
+      },
+      "revId": "b1c4b6db591f5ef80cf1a461f102ffc1cee7053e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ecb10fd_e6059485",
+        "filename": "secure_fw/spm/core/tfm_rpc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-05-30T17:30:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5b00da1a_c430e783",
       "range": {
         "startLine": 57,
         "startChar": 13,
