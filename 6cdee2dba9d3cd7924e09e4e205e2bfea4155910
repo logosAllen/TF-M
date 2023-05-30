@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58e1067b_1b5c5d11",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-05-30T15:31:17Z",
+      "side": 1,
+      "message": "This says that if the platform supports this mode of operation then I must enable PS. That doesn\u0027t seem right to me - maybe I only need crypto support in TF-M and no secure storage at all...\n\nI think this should instead affect line 89...",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 87
+      },
+      "revId": "6cdee2dba9d3cd7924e09e4e205e2bfea4155910",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35951950_a0fd9dcd",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-05-30T15:31:17Z",
+      "side": 1,
+      "message": "Please swap the \"if\" and \"else\" parts here so we have ifdef rather than ifndef. Makes it a little easier to comprehend.",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 45
+      },
+      "revId": "6cdee2dba9d3cd7924e09e4e205e2bfea4155910",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
