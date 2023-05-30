@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "377f8d84_fb907f96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-30T03:06:26Z",
+      "side": 1,
+      "message": "I have several suggestions.\n1. ",
+      "revId": "296281e51444db07abccf2be7163934325e420b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79b93061_7a9da4f1",
+        "filename": "secure_fw/spm/core/spm_local_connection.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-30T03:06:26Z",
+      "side": 1,
+      "message": "I have several suggestions\n1. Since there is always a spm_fill_message following this allocation to init the connect, we can leave all the initializations to that (spm_fill_message), even for the \"status\". Then this API is purely allocation. It\u0027s not good to have part of the initialization here.\n2. The spm_fill_message does not only \"fill message\" anymore. Perhaps, it deserves a new name, for example, spm_init_connection (really just an example).\n3. (See the other comment as well) p_connection-\u003eiovec_status \u003d 0 should do for MM-IOVEC initialization. It should be much more efficient.",
+      "range": {
+        "startLine": 83,
+        "startChar": 21,
+        "endLine": 83,
+        "endChar": 44
+      },
+      "revId": "296281e51444db07abccf2be7163934325e420b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79aba4c1_8aa2a6f7",
+        "filename": "secure_fw/spm/core/spm_local_connection.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-05-30T03:06:26Z",
+      "side": 1,
+      "message": "Can you try if the following works as well:\n```p_connection-\u003eiovec_status \u003d 0;```",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 6
+      },
+      "revId": "296281e51444db07abccf2be7163934325e420b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
