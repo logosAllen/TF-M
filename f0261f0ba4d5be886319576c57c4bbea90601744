@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d955488_87c0135a",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-05-30T02:27:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8fe58d6e_7ed161ce",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 15,
+        "endChar": 15
+      },
+      "revId": "f0261f0ba4d5be886319576c57c4bbea90601744",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f364c76e_da7d2cab",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-25T19:14:12Z",
       "side": 1,
       "message": "I\u0027m not sure about the name. The key feature here seems to be the call to ipc_schedule(), which is much more than a \"check\". I think this is more like sched_schedule_if_unlocked() or sched_try_to_schedule().",
+      "range": {
+        "startLine": 76,
+        "startChar": 13,
+        "endLine": 76,
+        "endChar": 34
+      },
+      "revId": "f0261f0ba4d5be886319576c57c4bbea90601744",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7004c0d9_09e9e22a",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-05-30T02:27:00Z",
+      "side": 1,
+      "message": "Will try_sched_in_pendsv be better?",
+      "parentUuid": "f364c76e_da7d2cab",
       "range": {
         "startLine": 76,
         "startChar": 13,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3c9279f_b2b20783",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-05-30T02:27:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9f5fe165_a99a95d1",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 0
+      },
+      "revId": "f0261f0ba4d5be886319576c57c4bbea90601744",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b63c24b8_50ae0478",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-05-25T19:14:12Z",
       "side": 1,
       "message": "Can you reword this in external, rather than implementation terms? Something like \"if an attempt to schedule was made while locked\", perhaps",
+      "range": {
+        "startLine": 292,
+        "startChar": 18,
+        "endLine": 292,
+        "endChar": 58
+      },
+      "revId": "f0261f0ba4d5be886319576c57c4bbea90601744",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66edb20e_ebc90d88",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-05-30T02:27:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b63c24b8_50ae0478",
       "range": {
         "startLine": 292,
         "startChar": 18,
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37a16edb_e1e0400d",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-05-30T02:27:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7f90c85c_444c6497",
+      "range": {
+        "startLine": 297,
+        "startChar": 27,
+        "endLine": 297,
+        "endChar": 57
+      },
+      "revId": "f0261f0ba4d5be886319576c57c4bbea90601744",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78e96fb6_a6511d88",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-05-25T19:14:12Z",
       "side": 1,
       "message": "Again, can this be phrased from the external point-of-view? Perhaps something like \"Call ipc_schedule() if the scheduler is currently unlocked. Otherwise, record the schedule attempt.\"",
+      "range": {
+        "startLine": 298,
+        "startChar": 21,
+        "endLine": 298,
+        "endChar": 63
+      },
+      "revId": "f0261f0ba4d5be886319576c57c4bbea90601744",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79ab928f_5ba7f638",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-05-30T02:27:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "78e96fb6_a6511d88",
       "range": {
         "startLine": 298,
         "startChar": 21,
