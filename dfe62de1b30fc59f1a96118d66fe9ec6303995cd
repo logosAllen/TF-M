@@ -213,6 +213,24 @@
       "parentUuid": "5d41f6cf_f500313b",
       "revId": "dfe62de1b30fc59f1a96118d66fe9ec6303995cd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed81d75b_3f4eeb5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-05-30T08:57:41Z",
+      "side": 1,
+      "message": "Added. \nIn addition, noticed that CMAC is used by the NXP Secure Boot ROM for a data integrity check.",
+      "parentUuid": "844fdf4b_6f84b16d",
+      "revId": "dfe62de1b30fc59f1a96118d66fe9ec6303995cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
