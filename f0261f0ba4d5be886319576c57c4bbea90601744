@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef81c178_fadd4c5d",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-05-30T19:24:12Z",
+      "side": 1,
+      "message": "That works for me, yes",
+      "parentUuid": "7004c0d9_09e9e22a",
+      "range": {
+        "startLine": 76,
+        "startChar": 13,
+        "endLine": 76,
+        "endChar": 34
+      },
+      "revId": "f0261f0ba4d5be886319576c57c4bbea90601744",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f5fe165_a99a95d1",
         "filename": "secure_fw/spm/include/tfm_arch.h",
         "patchSetId": 2
