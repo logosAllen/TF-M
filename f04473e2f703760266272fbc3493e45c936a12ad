@@ -495,6 +495,30 @@
       },
       "revId": "f04473e2f703760266272fbc3493e45c936a12ad",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0144bfc_612e6028",
+        "filename": "secure_fw/spm/core/psa_mmiovec_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-05-31T06:43:24Z",
+      "side": 1,
+      "message": "\u003e Can you cite an example of it being done in this way in other projects?\n\nAll embedded projects like FreeRTOS,lwIP, mbedTLS and all others, any framework in CMSIS packs, all middleware and stacks, all have concrete set of common files. The difference only in platform/projrct specific files (configuration, startup, vector tables, drivers). TFM is an exception - WHY to make it complex. \"Power is in a simplicity\".",
+      "parentUuid": "c8265ce5_ce84a84d",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 30
+      },
+      "revId": "f04473e2f703760266272fbc3493e45c936a12ad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
