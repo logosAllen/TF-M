@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a034196_33396e3d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-31T03:54:04Z",
+      "side": 1,
+      "message": "Better add this option explanation in the document as it is very important from the system level. \nAlso please add some description like this is a workaround solution in the document. I have a plan to figure out a new solution for this use case.",
+      "range": {
+        "startLine": 9,
+        "startChar": 57,
+        "endLine": 11,
+        "endChar": 8
+      },
+      "revId": "6cdee2dba9d3cd7924e09e4e205e2bfea4155910",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58e1067b_1b5c5d11",
         "filename": "config/check_config.cmake",
         "patchSetId": 1
