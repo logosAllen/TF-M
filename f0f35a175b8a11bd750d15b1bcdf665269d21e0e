@@ -50,6 +50,24 @@
       "message": "As a review comment, I guess the commit message is not correct as IIRC the SHA384 define has been introduced with 3.0.0 and not 3.4.0, so the commit message should be modified accordingly",
       "revId": "f0f35a175b8a11bd750d15b1bcdf665269d21e0e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "527498a6_44ee767f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000709
+      },
+      "writtenOn": "2023-05-31T11:11:28Z",
+      "side": 1,
+      "message": "Thanks for this and previous comments. Yes, I discovered it myself that it was likely done in 3.0.0 a bit after patch ;-). As I mentioned in my initial comment, submitting this patch was a kind of leap of faith that my hacking-fu would allow me to resolve it in one go, but that didn\u0027t work out ;-). I guess it makes sense to close this, and I\u0027ll let you guys to resolve it in proper way. Thanks!",
+      "parentUuid": "b39aa746_8b5e420f",
+      "revId": "f0f35a175b8a11bd750d15b1bcdf665269d21e0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
