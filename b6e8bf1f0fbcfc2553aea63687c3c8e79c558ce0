@@ -22,6 +22,30 @@
       },
       "revId": "b6e8bf1f0fbcfc2553aea63687c3c8e79c558ce0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b8310e0_09697c00",
+        "filename": "platform/ext/target/arm/rss/common/tfm_peripherals_def.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2023-05-31T14:21:43Z",
+      "side": 0,
+      "message": "If these are that platform specific should they be in the sub-platform as an extension file?\n\nfremont currently doesn\u0027t have a non-secure alias for the uart so it would be misleading for us to use a common definition that has NS/S suffix as tc would use NS but fremont would use S.",
+      "parentUuid": "acf48f1a_9bd0c997",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 6
+      },
+      "revId": "b6e8bf1f0fbcfc2553aea63687c3c8e79c558ce0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
