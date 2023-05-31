@@ -24,6 +24,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c7ebfcd_662c3db6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-05-31T04:01:26Z",
+      "side": 1,
+      "message": "It must be very difficult and painful to rework the ITS init routine.\nBut I\u0027m still wondering if ITS and PS dedicated steps are separated and wrapped into dedicated functions, probably PS can be decoupled better from ITS and ITS code can be built as a set of functions instead of an active Partition.",
+      "revId": "6cdee2dba9d3cd7924e09e4e205e2bfea4155910",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58e1067b_1b5c5d11",
@@ -37,6 +54,30 @@
       "writtenOn": "2023-05-30T15:31:17Z",
       "side": 1,
       "message": "This says that if the platform supports this mode of operation then I must enable PS. That doesn\u0027t seem right to me - maybe I only need crypto support in TF-M and no secure storage at all...\n\nI think this should instead affect line 89...",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 87
+      },
+      "revId": "6cdee2dba9d3cd7924e09e4e205e2bfea4155910",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deb63259_b4901d27",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-05-31T04:01:26Z",
+      "side": 1,
+      "message": "\u003e I think this should instead affect line 89..\n\nActually PS still relies on ITS even if this flag is enabled. ITS partition has to be running although it looks like ITS just provides some function calls with this flag enabled. (this flag name is a bit confusing imo).\n\n\u003e That doesn\u0027t seem right to me - maybe I only need crypto support in TF-M and no secure storage at all...\n\nAnother side effect of this flag/implementation: if this flag takes effect, it will exclude all ITS specific routine in ITS partition. Crypto service may not work then.\nIt impacts ITS more, compared to the changes of PS. It must be disabled if PS is not enabled.",
+      "parentUuid": "58e1067b_1b5c5d11",
       "range": {
         "startLine": 93,
         "startChar": 0,
