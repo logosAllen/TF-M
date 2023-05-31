@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3cb1d9f2_f93df137",
+        "filename": "secure_fw/spm/core/spm_local_connection.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-31T08:45:30Z",
+      "side": 1,
+      "message": "\u003e for example, spm_init_connection\n\nSounds reasonable. Or spm_update_connection_info?",
+      "parentUuid": "79b93061_7a9da4f1",
+      "range": {
+        "startLine": 83,
+        "startChar": 21,
+        "endLine": 83,
+        "endChar": 44
+      },
+      "revId": "296281e51444db07abccf2be7163934325e420b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "79aba4c1_8aa2a6f7",
         "filename": "secure_fw/spm/core/spm_local_connection.c",
         "patchSetId": 6
@@ -54,6 +78,30 @@
       "writtenOn": "2023-05-30T03:06:26Z",
       "side": 1,
       "message": "Can you try if the following works as well:\n```p_connection-\u003eiovec_status \u003d 0;```",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 6
+      },
+      "revId": "296281e51444db07abccf2be7163934325e420b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95364c05_fa6f02ee",
+        "filename": "secure_fw/spm/core/spm_local_connection.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-05-31T08:45:30Z",
+      "side": 1,
+      "message": "Yes it is much more efficient. \nBut I concern is that would it be possible to miss any error when there is any iovec not unmapped by previous handle but directly initialized as unmapped in the new handle?",
+      "parentUuid": "79aba4c1_8aa2a6f7",
       "range": {
         "startLine": 92,
         "startChar": 0,
