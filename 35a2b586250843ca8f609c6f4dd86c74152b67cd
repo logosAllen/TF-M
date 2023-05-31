@@ -16,6 +16,24 @@
       "message": "Thanks for this fix. Small quick fix is also welcome.\n\nCan you please double check which spaces are added by git automatically and which ones are trailing whites?\nThat space after */ in line 49 shall be a trailing whitespace. Please check other lines.",
       "revId": "35a2b586250843ca8f609c6f4dd86c74152b67cd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f9090dc_e1ba776f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-05-31T09:12:40Z",
+      "side": 1,
+      "message": "Only line 49 and 92 are trailing whitespace which are really warned by cmake while the others shall not be fixed in this patch, right?\n\nI found the related patch is https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/20609.",
+      "parentUuid": "a930acb5_ec078f06",
+      "revId": "35a2b586250843ca8f609c6f4dd86c74152b67cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
