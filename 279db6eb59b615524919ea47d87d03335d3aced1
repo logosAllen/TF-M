@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c772040c_bdda0f91",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-31T03:33:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60432e6a_67bf55ba",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 10
+      },
+      "revId": "279db6eb59b615524919ea47d87d03335d3aced1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa5d0040_b8ff8128",
@@ -70,6 +94,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38ba5d3e_8e36d908",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-31T03:33:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b174696a_67d459ec",
+      "range": {
+        "startLine": 10,
+        "startChar": 5,
+        "endLine": 10,
+        "endChar": 8
+      },
+      "revId": "279db6eb59b615524919ea47d87d03335d3aced1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6132ca8f_3f816704",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-31T03:33:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa5d0040_b8ff8128",
+      "range": {
+        "startLine": 10,
+        "startChar": 38,
+        "endLine": 10,
+        "endChar": 46
+      },
+      "revId": "279db6eb59b615524919ea47d87d03335d3aced1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "817a5057_7a40c2d4",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-05-30T09:55:14Z",
       "side": 1,
       "message": "you can remove",
+      "range": {
+        "startLine": 11,
+        "startChar": 26,
+        "endLine": 11,
+        "endChar": 30
+      },
+      "revId": "279db6eb59b615524919ea47d87d03335d3aced1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f9e2016_4bf3ddbb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-31T03:33:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "817a5057_7a40c2d4",
       "range": {
         "startLine": 11,
         "startChar": 26,
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39f39fd4_fe2f8aac",
+        "filename": "secure_fw/partitions/initial_attestation/attest_boot_data.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-31T03:33:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3da040c4_a1fe96e0",
+      "range": {
+        "startLine": 345,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 34
+      },
+      "revId": "279db6eb59b615524919ea47d87d03335d3aced1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b77cdd27_4466e333",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-05-30T09:55:14Z",
       "side": 1,
       "message": "I think this function also could be removed.",
+      "range": {
+        "startLine": 109,
+        "startChar": 22,
+        "endLine": 109,
+        "endChar": 30
+      },
+      "revId": "279db6eb59b615524919ea47d87d03335d3aced1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e06d84a5_c5dbc17b",
+        "filename": "secure_fw/partitions/initial_attestation/attest_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-05-31T03:33:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b77cdd27_4466e333",
       "range": {
         "startLine": 109,
         "startChar": 22,
