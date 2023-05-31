@@ -16,6 +16,24 @@
       "message": "`common/platform_common` seems unnecessary. Why was this move needed?",
       "revId": "786b4ed7211c48b85f642451125c4091fad67f17",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36aca82d_3ccb4dd9",
+        "filename": "platform/ext/target/arm/rss/common/platform_common/platform_otp_ids.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2023-05-31T14:20:29Z",
+      "side": 0,
+      "message": "This was the only item that was needed in platform_common interface so I moved it to limit what would be added. Instead I could add \".\" to platform_common interface.",
+      "parentUuid": "ba852d08_702b3a54",
+      "revId": "786b4ed7211c48b85f642451125c4091fad67f17",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
