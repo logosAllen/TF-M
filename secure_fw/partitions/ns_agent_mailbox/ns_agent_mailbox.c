@@ -41,6 +41,13 @@ void ns_agent_mailbox_entry(void)
         if (signals & MAILBOX_SIGNAL) {
             psa_eoi(MAILBOX_SIGNAL);
             tfm_rpc_client_call_handler();
+        } else if (signals & PSA_MSG_ACK) {
+            /* TODO when this is the only caller of tfm_rpc_client_call_reply(),
+             * make it parameterless and move the rest of this code inside it
+             */
+            psa_msg_t msg;
+            psa_status_t status = psa_get(PSA_MSG_ACK, &msg);
+            tfm_rpc_client_call_reply(msg.rhandle, status);
         } else {
             psa_panic();
         }

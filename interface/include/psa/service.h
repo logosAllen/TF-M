@@ -39,6 +39,11 @@ extern "C" {
 #define PSA_WAIT_ANY            (0xFFFFFFFFu)
 
 /**
+ * The signal number for the Secure Partition message acknowledgement.
+ */
+#define PSA_MSG_ACK             (0x00000004u)
+
+/**
  * The signal number for the Secure Partition doorbell.
  */
 #define PSA_DOORBELL            (0x00000008u)
@@ -80,6 +85,7 @@ typedef struct psa_msg_t {
                                  *  - secure partition id;
                                  *  - non secure client endpoint id.
                                  */
+/* TODO Do we need to make rhandle unconditional ? */
 #if CONFIG_TFM_CONNECTION_BASED_SERVICE_API == 1
     void *rhandle;              /* Be useful for binding a connection to some
                                  * application-specific data or function

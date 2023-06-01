@@ -52,6 +52,7 @@ typedef int32_t psa_status_t;
 #define PSA_ERROR_DEPENDENCY_NEEDED     ((psa_status_t)-156)
 #define PSA_ERROR_FLASH_ABUSE           ((psa_status_t)-160)
 #define PSA_ERROR_INSUFFICIENT_POWER    ((psa_status_t)-161)
+#define PSA_ERROR_IN_PROGRESS           ((psa_status_t)-162)
 
 #ifdef __cplusplus
 }
