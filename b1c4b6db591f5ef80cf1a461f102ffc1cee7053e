@@ -35,6 +35,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a73700d0_ac3f1dcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-06-01T03:22:29Z",
+      "side": 1,
+      "message": "If this patch can work, could you please refine the commit message and let\u0027s go ahead?",
+      "revId": "b1c4b6db591f5ef80cf1a461f102ffc1cee7053e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a55712d_fe126e4f",
@@ -191,6 +208,30 @@
       "side": 1,
       "message": "The main difference I see from a design perspective, particularly given the \"split build\" work, is the ease of using a single SPE image in multiple systems. If we leave the NSPE in control of the mappings then the same SPE image could be used in multiple systems with different NSPEs. Whereas if the ns_agent (which is built into the SPE) is responsible for the mapping then there\u0027s a tighter coupling between the NSPE and SPE. In that case the SPE is probably more \"tailored\" to a specific NSPE.\n\nFor example, if we have system A where the NSPE runs Linux and system B where the NSPE is bare metal. If the NSPE is responsible for the mapping then the same SPE image could be used in both systems. If the ns_agent does the mapping then in system A it has to map from Linux thread ids and in system B it has to do something different. We do of course have the option of having mappings in both the NSPE and the ns_agent which could resolve this, but every mapping does impose a cost.\n\nNot sure how much we care about a system where the NSPE is replaced with a new NSPE that needs access to secure data already present in ITS/PS.\n\nI also suspect that doing the mapping in the NSPE might work better in systems with multiple NSPEs. I can imagine systems with two NSPEs with a variety of requirements - system W where a single client_id represents all NSPEs, system X which uses two client_ids, one for each NSPE, system Y where the two NSPEs have distinct sets of client_ids, and system Z which is the same as system Y except with some overlap that allows particular NS clients to share secure resources. I haven\u0027t thought through all the implications (except to note that our design discussions currently rule out system Z and possibly also system W). I guess my suspicion is that the system designer may need the option of controlling how the NSPEs use client ids because it\u0027s a permission mechanism (the Linux concept that the kernel provides permission mechanics but not policy comes to mind).\n\nI guess the other argument is that it\u0027s easier for TF-M to punt this job to the NSPE (less code in the secure domain), but I\u0027m not sure that that\u0027s a strong argument :-)",
       "parentUuid": "09dd856a_e7ff60fe",
+      "range": {
+        "startLine": 250,
+        "startChar": 46,
+        "endLine": 250,
+        "endChar": 63
+      },
+      "revId": "b1c4b6db591f5ef80cf1a461f102ffc1cee7053e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68dc927b_f2076a01",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-06-01T03:22:29Z",
+      "side": 1,
+      "message": "\u003e Not sure how much we care about a system where the NSPE is replaced with a new NSPE that needs access to secure data already present in ITS/PS.\n\nThis should be guaranteed in both options. And in the SPE mapping case:\n\n   APP1@old_NSPE ID:0x88 is mapped to FFM ID:-3, and ITS asset is saved with -3.\n   APP5@NEW_NSPE ID:0x88 is mapped to FFM ID:-3, then this APP can access the asset.\n\nWell, I could see the advantages of both options, and they don\u0027t affect the API design in this document at all so let\u0027s go ahead and see if we need to change this in the future.",
+      "parentUuid": "2c02fc8f_44bf03ea",
       "range": {
         "startLine": 250,
         "startChar": 46,
