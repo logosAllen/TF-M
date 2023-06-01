@@ -68,6 +68,24 @@
       "parentUuid": "b39aa746_8b5e420f",
       "revId": "f0f35a175b8a11bd750d15b1bcdf665269d21e0e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a017876e_8e855399",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-06-01T03:19:10Z",
+      "side": 1,
+      "message": "Hi Paul, I just merged https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/21101, in which Profile Large selects SHA384 by default. Therefore this build failure can be fixed silently.",
+      "parentUuid": "527498a6_44ee767f",
+      "revId": "f0f35a175b8a11bd750d15b1bcdf665269d21e0e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
