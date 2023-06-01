@@ -214,7 +214,7 @@ struct connection_t *spm_get_client_connection(psa_handle_t handle,
 struct connection_t *spm_msg_handle_to_connection(psa_handle_t msg_handle);
 
 /**
- * \brief                   Fill the user message in handle.
+ * \brief                   Fill the message in connection.
  *
  * \param[in] p_connection  The 'p_connection' contains the user message.
  * \param[in] service       Target service context pointer, which can be
@@ -224,10 +224,10 @@ struct connection_t *spm_msg_handle_to_connection(psa_handle_t msg_handle);
  *                          PSA_IPC_DISCONNECT
  * \param[in] client_id     Partition ID of the sender of the message
  */
-void spm_fill_message(struct connection_t *p_connection,
-                      struct service_t *service,
-                      psa_handle_t handle,
-                      int32_t type, int32_t client_id);
+void spm_fill_connection(struct connection_t *p_connection,
+                         struct service_t *service,
+                         psa_handle_t handle,
+                         int32_t type, int32_t client_id);
 
 /**
  * \brief                   Check the client version according to

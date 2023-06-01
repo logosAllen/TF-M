@@ -194,7 +194,7 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle,
         }
     }
 
-    spm_fill_message(p_connection, service, handle, type, client_id);
+    spm_fill_connection(p_connection, service, handle, type, client_id);
     for (i = 0; i < in_num; i++) {
         p_connection->msg.in_size[i] = invecs[i].len;
         p_connection->invec_base[i] = invecs[i].base;

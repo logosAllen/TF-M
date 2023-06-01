@@ -225,10 +225,10 @@ struct connection_t *spm_msg_handle_to_connection(psa_handle_t msg_handle)
     return p_conn_handle;
 }
 
-void spm_fill_message(struct connection_t *p_connection,
-                      struct service_t *service,
-                      psa_handle_t handle,
-                      int32_t type, int32_t client_id)
+void spm_fill_connection(struct connection_t *p_connection,
+                         struct service_t *service,
+                         psa_handle_t handle,
+                         int32_t type, int32_t client_id)
 {
     SPM_ASSERT(p_connection);
     SPM_ASSERT(service);
