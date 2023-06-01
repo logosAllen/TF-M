@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "279a467a_1dc29e68",
+        "filename": "secure_fw/spm/core/spm_ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-01T02:45:55Z",
+      "side": 1,
+      "message": "What I was suggesting is to deinit these in the tfm_spm_partition_psa_reply() API.",
+      "range": {
+        "startLine": 238,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 50
+      },
+      "revId": "e0556b5d21c1260b7750d314d90e23b21959a6bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "102ff941_cb126cf3",
+        "filename": "secure_fw/spm/core/spm_local_connection.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-01T02:45:55Z",
+      "side": 1,
+      "message": "This is newly added.\nBut I don\u0027t think it is necessary.\nAt least the allocation does not need to check here.",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 5
+      },
+      "revId": "e0556b5d21c1260b7750d314d90e23b21959a6bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
