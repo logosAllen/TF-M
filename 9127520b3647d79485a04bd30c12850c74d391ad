@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5136d62d_9aa9edc8",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-06-01T06:43:06Z",
+      "side": 1,
+      "message": "This change might be skipped, check comments below.",
+      "range": {
+        "startLine": 19,
+        "startChar": 9,
+        "endLine": 19,
+        "endChar": 24
+      },
+      "revId": "9127520b3647d79485a04bd30c12850c74d391ad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "369fa8f8_b24e41b0",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-06-01T06:43:06Z",
+      "side": 1,
+      "message": "You can make this an inline function.\n\n  void arch_aquire_sched_lock()\n  {\n        // use assembly to avoid compiler optimization, and apply \u0027dsb\u0027 to ensure other observers can see the update.\n  }\n\n  uint32_t arch_release_sched_lock()\n  {\n        // write assembly for scheduler_lock: scheduler_lock--; return scheduler_lock; use \u0027dsb\u0027 after the read.\n  }",
+      "range": {
+        "startLine": 46,
+        "startChar": 5,
+        "endLine": 46,
+        "endChar": 15
+      },
+      "revId": "9127520b3647d79485a04bd30c12850c74d391ad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0c3cc42_fd07efc8",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-06-01T06:43:06Z",
+      "side": 1,
+      "message": "Do not create a new function, just change the tfm_arch_trigger_pendsv:\n\n        \"ldr     r0, \u003d \"scheduler_lock\"\n        \"mov     r1, #1               \"\n        \"lsl     r0, r1               \"\n        \"add     r0, r1               \"  scheduler_lock \u003d scheduler_lock * 2 + 1.\n        \"str     ....   \"\n\n        \"ldr     r0, \u003d\"M2S(SCB_ICSR_ADDR)\"             \\n\"\n        \"ldr     r1, \u003d\"M2S(SCB_ICSR_PENDSVSET_BIT)\"    \\n\"\n        \"str     r1, [r0, #0]                          \\n\"\n        \"dsb     #0xf                                  \\n\"\n        \"isb                                           \\n\"\n        \"bx      lr                                    \\n\"",
+      "range": {
+        "startLine": 59,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 26
+      },
+      "revId": "9127520b3647d79485a04bd30c12850c74d391ad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64b6012d_848259bd",
+        "filename": "secure_fw/spm/core/spm_cross_call.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-06-01T06:43:06Z",
+      "side": 1,
+      "message": "if (status \u003d\u003d STATUS_NEED_SCHEDULE || arch_release_sched_lock() !\u003d UNLOCKED)\n    arch_trigger_pendsv();",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 15
+      },
+      "revId": "9127520b3647d79485a04bd30c12850c74d391ad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
