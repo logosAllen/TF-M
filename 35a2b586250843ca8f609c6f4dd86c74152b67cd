@@ -70,6 +70,24 @@
       "parentUuid": "74d3b99c_bfd6099f",
       "revId": "35a2b586250843ca8f609c6f4dd86c74152b67cd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "787ef769_e8ce06bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-06-01T03:43:21Z",
+      "side": 1,
+      "message": "Please try \"git format-patch\" to generate a local patch and you see all the details. 😊\n\nIn short, when git generates a \"formatted\" patch, it will insert a space at the beginning of each untouched blank line, showed in the patch. Those spaces are indentation to keep those blank lines align with changed lines, which is prefixed with -/+.\n\nDuring TF-M build, git is called by CMake to apply those patches. Git can recognize those spaces and therefore it won\u0027t take them as trailing whitespace.",
+      "parentUuid": "135ced8c_e6a2d7a0",
+      "revId": "35a2b586250843ca8f609c6f4dd86c74152b67cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
