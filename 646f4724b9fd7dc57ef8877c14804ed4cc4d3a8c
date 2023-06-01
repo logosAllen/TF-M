@@ -165,6 +165,30 @@
       },
       "revId": "646f4724b9fd7dc57ef8877c14804ed4cc4d3a8c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84be013b_daff0b62",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-06-01T07:41:48Z",
+      "side": 1,
+      "message": "Some investigations update here.\nThe warn-rwx-segments is GNU ld\u0027s warning when there is a writeable + executable program header in ELF file. When running on an OS that uses the ELF file to map out memory it is not good for security to have writeable instructions. \nIn our TFM project, we load BIN file instead of the ELF file, so it isn\u0027t the program header that determines where in flash/memory code ends up. The real runtime attribute of the sections is decided by the default memory attribute of the platform and also by MPU configuration.\n\nSo, I recommend disabling this warn-rwx warning in TFM project.",
+      "parentUuid": "b0e64c71_dc62ea55",
+      "range": {
+        "startLine": 77,
+        "startChar": 57,
+        "endLine": 77,
+        "endChar": 86
+      },
+      "revId": "646f4724b9fd7dc57ef8877c14804ed4cc4d3a8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
