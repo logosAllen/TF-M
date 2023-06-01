@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d7c4c486_7a352dec",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-01T08:28:23Z",
+      "side": 1,
+      "message": "What should arch_aquire_sched_lock do? To lock the scheduler, right? But you said \"keep the same.\" in arch_non_preempt_call.",
+      "parentUuid": "369fa8f8_b24e41b0",
+      "range": {
+        "startLine": 46,
+        "startChar": 5,
+        "endLine": 46,
+        "endChar": 15
+      },
+      "revId": "9127520b3647d79485a04bd30c12850c74d391ad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0c3cc42_fd07efc8",
         "filename": "secure_fw/spm/core/arch/tfm_arch.c",
         "patchSetId": 5
@@ -60,6 +84,30 @@
       "writtenOn": "2023-06-01T06:43:06Z",
       "side": 1,
       "message": "Do not create a new function, just change the tfm_arch_trigger_pendsv:\n\n        \"ldr     r0, \u003d \"scheduler_lock\"\n        \"mov     r1, #1               \"\n        \"lsl     r0, r1               \"\n        \"add     r0, r1               \"  scheduler_lock \u003d scheduler_lock * 2 + 1.\n        \"str     ....   \"\n\n        \"ldr     r0, \u003d\"M2S(SCB_ICSR_ADDR)\"             \\n\"\n        \"ldr     r1, \u003d\"M2S(SCB_ICSR_PENDSVSET_BIT)\"    \\n\"\n        \"str     r1, [r0, #0]                          \\n\"\n        \"dsb     #0xf                                  \\n\"\n        \"isb                                           \\n\"\n        \"bx      lr                                    \\n\"",
+      "range": {
+        "startLine": 59,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 26
+      },
+      "revId": "9127520b3647d79485a04bd30c12850c74d391ad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de5a975e_334c0ef6",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-01T08:28:23Z",
+      "side": 1,
+      "message": "Can you give more details about the \"scheduler_lock \u003d scheduler_lock * 2 + 1.\"?\n\nIf arch_release_sched_lock is:\n```\nscheduler_lock --;\nreturn scheduler_lock;\n```\n\nSuppose scheuler_lock \u003d 1(LOCKED), then in cross_call_exiting_c, it calls arch_release_sched_lock and scheduler_lock is 0, which means it is unlocked. And then in pendsv, it becomes 0*2+1 \u003d 1, again locked. Finally,\n```\n\n\"   ldr    r2, \u003dscheduler_lock                  \\n\"/* To unlock sched */\n\"   movs   r3, #\"M2S(SCHEDULER_UNLOCKED)\"       \\n\"\n\"   str    r3, [r2, #0]                         \\n\"\n```\nmakes scheduler_lock unlocked.\n\nThe routine is:\nLOCKED --\u003e (cross_call_exiting_c --\u003e arch_release_sched_lock -1\u003d0) --\u003e UNLOCKED --\u003e (PendSV *2+1\u003d1) --\u003e LOCKED --\u003e (Schedule) --\u003e UNLOCKED.\n\n\nIf something happened in SPM thread before cross_call_exiting_c, for example, interrupt, then pendsv makes scheduler_lock to be 1 * 2 + 1\u003d 3. Thus cross_call_exiting_c cannot release scheduler_lock at one time. But here it cannot step into pendsv. When and where do the schedule?\n\nLOCKED --\u003e (interrupt --\u003e pendsv --\u003e *2+1\u003d3) --\u003e  (cross_call_exiting_c --\u003e arch_release_sched_lock -1\u003d2) --\u003e LOCKED -x-\u003e PendSV -x-\u003e schedule",
+      "parentUuid": "e0c3cc42_fd07efc8",
       "range": {
         "startLine": 59,
         "startChar": 8,
