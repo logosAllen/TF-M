@@ -10,6 +10,7 @@
 
 #include <stdint.h>
 #include "aapcs_local.h"
+#include "async.h"
 #include "critical_section.h"
 #include "compiler_ext_defs.h"
 #include "config_spm.h"
@@ -75,14 +76,14 @@ static uint32_t query_state(struct thread_t *p_thrd, uint32_t *p_retval)
         /*
          * If the partition is waiting some signals and any of them is asserted,
          * change thread to be THRD_STATE_RET_VAL_AVAIL and fill the retval. If
-         * the waiting signal is TFM_IPC_REPLY_SIGNAL, it means the Secure
+         * the waiting signal is ASYNC_MSG_REPLY, it means the Secure
          * Partition is waiting for the services to be fulfilled, then the
          * return value comes from the backend_replying() by the server
          * Partition. For other waiting signals by psa_wait(), the return value
          * is just the signal.
          */
-        if (signal_ret == TFM_IPC_REPLY_SIGNAL) {
-            p_pt->signals_asserted &= ~TFM_IPC_REPLY_SIGNAL;
+        if (signal_ret == ASYNC_MSG_REPLY) {
+            p_pt->signals_asserted &= ~ASYNC_MSG_REPLY;
             *p_retval = (uint32_t)p_pt->reply_value;
         } else {
             *p_retval = signal_ret;
@@ -181,7 +182,7 @@ psa_status_t backend_messaging(struct service_t *service,
      */
 
     if (!is_tfm_rpc_msg(handle)) {
-        ret = backend_wait_signals(handle->p_client, TFM_IPC_REPLY_SIGNAL);
+        ret = backend_wait_signals(handle->p_client, ASYNC_MSG_REPLY);
     } else {
         ret = PSA_SUCCESS;
     }
@@ -197,7 +198,7 @@ psa_status_t backend_replying(struct connection_t *handle, int32_t status)
         tfm_rpc_client_call_reply(handle, status);
     } else {
         handle->p_client->reply_value = (uintptr_t)status;
-        return backend_assert_signal(handle->p_client, TFM_IPC_REPLY_SIGNAL);
+        return backend_assert_signal(handle->p_client, ASYNC_MSG_REPLY);
     }
 
     /*
