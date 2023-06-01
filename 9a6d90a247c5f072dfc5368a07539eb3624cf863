@@ -16,6 +16,24 @@
       "message": "This patch seems to break PSoC.\n\nI updated to the current HEAD of master (this patch) and saw a reboot loop on PSoC.\nDid a \"git bisect\" which pointed to this patch.\nReverted this patch in my local tree and PSoC ran fine.\nI haven\u0027t debugged it yet, so not sure why this wasn\u0027t seen in CI.",
       "revId": "9a6d90a247c5f072dfc5368a07539eb3624cf863",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e4a1a99_086fc301",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-06-01T22:53:09Z",
+      "side": 1,
+      "message": "Looks like it\u0027s very sensitive to the specific configuration. Maybe with this patch we\u0027re running out of stack somewhere?",
+      "parentUuid": "2a65c16b_68d85ca8",
+      "revId": "9a6d90a247c5f072dfc5368a07539eb3624cf863",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
