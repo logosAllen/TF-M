@@ -74,6 +74,14 @@ macro(tfm_toolchain_reset_linker_flags)
         LINKER:-fatal-warnings
         LINKER:--gc-sections
         LINKER:--no-wchar-size-warning
+        # The warn-rwx-segments is GNU ld's warning when there is a writeable and
+        # executable program header in ELF file. When running on an OS that uses
+        # the ELF file to map out memory it is not good for security to have writeable
+        # instructions. In TFM project, BIN file is loaded instead of the ELF file,
+        # so it isn't the program header that determines where in flash/memory code ends up.
+        # The real runtime attribute of the sections is decided by the default memory
+        # attribute of the platform and also by MPU configuration.
+        $<$<VERSION_GREATER_EQUAL:${GCC_VERSION},11.3.1>:LINKER:--no-warn-rwx-segments>
         ${MEMORY_USAGE_FLAG}
     )
 endmacro()
