@@ -332,7 +332,7 @@ psa_status_t cc3xx_generate_key(const psa_key_attributes_t *attributes,
                 err = cc3xx_internal_gen_ecc_wstr_keypair(
                     attributes, key_buffer, key_buffer_size, key_buffer_length);
             }
-        } else
+        }
 #endif /* PSA_WANT_KEY_TYPE_ECC_KEY_PAIR */
 #if defined(PSA_WANT_KEY_TYPE_RSA_KEY_PAIR)
         if (PSA_KEY_TYPE_IS_RSA(key_type)) {
