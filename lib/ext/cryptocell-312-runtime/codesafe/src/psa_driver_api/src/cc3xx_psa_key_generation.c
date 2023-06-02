@@ -339,6 +339,10 @@ psa_status_t cc3xx_generate_key(const psa_key_attributes_t *attributes,
             err = cc3xx_internal_gen_rsa_keypair(
                 attributes, key_buffer, key_buffer_size, key_buffer_length);
         }
+#else
+        {
+            /* No operation */
+        }
 #endif /* PSA_WANT_KEY_TYPE_RSA_KEY_PAIR */
     } else if (PSA_KEY_TYPE_IS_UNSTRUCTURED(key_type)) {
         err = psa_generate_random(key_buffer, key_buffer_size);
