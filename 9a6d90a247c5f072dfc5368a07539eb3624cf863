@@ -70,6 +70,24 @@
       "parentUuid": "42df0e72_92a187be",
       "revId": "9a6d90a247c5f072dfc5368a07539eb3624cf863",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a9a0f4f_14870fa0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-06-02T18:53:10Z",
+      "side": 1,
+      "message": "Looks like tfm_arch_set_psplim() is calling tf_core_panic() when starting the scheduler. The values I saw looked odd - the parameter was tfm_sp_ipc_service_test_stack but __get_PSP() returned something close to TFM_APP_RW_STACK_END.\n\nNow I\u0027m not sure whether this is a bug in this patch, a bug in the PSoC code, or just a configuration thing...",
+      "parentUuid": "6cf797c7_655f2525",
+      "revId": "9a6d90a247c5f072dfc5368a07539eb3624cf863",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
