@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25e30b45_eaf41b96",
+        "filename": "interface/include/psa/error.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-06-02T03:33:09Z",
+      "side": 1,
+      "message": "Shall we define this in the new async.h (In another comment), and apply the range in spec:\n\n  SPM Implementation error -249 to -256 Reserved for the SPM implementation\n\nLet\u0027s choose -256, as it is represented by 0xFFFFFF00.\n\n  #define AGENT_STATUS_IN_PROGRESS  ((psa_status_t)-256)",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 40
+      },
+      "revId": "1526747886efae4f5f1f172183808e39ecc2f4b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b984589_2c7e1408",
+        "filename": "interface/include/psa/service.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-06-02T03:33:09Z",
+      "side": 1,
+      "message": "This message is used in two places:\n\n- SPM internal usage (Replace \u0027TFM_IPC_REPLY_SIGNAL\u0027).\n- Exposed to the agent.\n\nDefine a specific file for it as it is not a PSA proposed signal, and tend to use reply instead of ACK to keep alignment with psa_reply.\n\n  secure_fw\\  /* It is for SPE only */\n  include\\\n  async.h\n\n  #define ASYNC_MSG_REPLY    (0x00000004u)\n\nAnd another secure_fw\\include\\agent.h for putting the new added agent API prototypes.",
+      "range": {
+        "startLine": 44,
+        "startChar": 8,
+        "endLine": 44,
+        "endChar": 32
+      },
+      "revId": "1526747886efae4f5f1f172183808e39ecc2f4b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d8c19e4_53d50db7",
+        "filename": "interface/include/psa/service.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-06-02T03:33:09Z",
+      "side": 1,
+      "message": "Tend to remove this conditional here at the beginning to see if other reviewer minds. I don\u0027t think the extremely saved forty bytes matter but let\u0027s debate.",
+      "range": {
+        "startLine": 88,
+        "startChar": 3,
+        "endLine": 88,
+        "endChar": 8
+      },
+      "revId": "1526747886efae4f5f1f172183808e39ecc2f4b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
