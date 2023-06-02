@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f2df44fd_47a8498e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-02T08:57:24Z",
+      "side": 1,
+      "message": "white",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 5
+      },
+      "revId": "1526747886efae4f5f1f172183808e39ecc2f4b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "25e30b45_eaf41b96",
         "filename": "interface/include/psa/error.h",
         "patchSetId": 1
@@ -42,6 +65,29 @@
         "startChar": 8,
         "endLine": 44,
         "endChar": 32
+      },
+      "revId": "1526747886efae4f5f1f172183808e39ecc2f4b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e0489d9_2fd5d3db",
+        "filename": "interface/include/psa/service.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-02T08:57:24Z",
+      "side": 1,
+      "message": "Will the value impact TFM_IPC_REPLY_SIGNAL?",
+      "range": {
+        "startLine": 44,
+        "startChar": 33,
+        "endLine": 44,
+        "endChar": 44
       },
       "revId": "1526747886efae4f5f1f172183808e39ecc2f4b8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
