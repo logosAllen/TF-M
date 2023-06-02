@@ -63,12 +63,12 @@ static struct its_flash_fs_config_t fs_cfg_ps = {
 static its_flash_fs_ctx_t *get_fs_ctx(int32_t client_id)
 {
 #ifdef TFM_PARTITION_PROTECTED_STORAGE
-    #ifndef PLATFORM_HAS_PS_WITHOUT_ITS
-        return (client_id == TFM_SP_PS) ? &fs_ctx_ps : &fs_ctx_its;
-    #else
-        (void)client_id;
-        return &fs_ctx_ps;
-    #endif /* !PLATFORM_HAS_PS_WITHOUT_ITS */
+#ifdef PLATFORM_HAS_PS_WITHOUT_ITS
+    (void)client_id;
+    return &fs_ctx_ps;
+#else
+    return (client_id == TFM_SP_PS) ? &fs_ctx_ps : &fs_ctx_its;
+#endif /* PLATFORM_HAS_PS_WITHOUT_ITS */
 #else
     (void)client_id;
     return &fs_ctx_its;
