@@ -22,6 +22,30 @@
       },
       "revId": "842497a8d4dc7f071f0cc323c23516d834e632cd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e09fb3d9_f8fc82b4",
+        "filename": "lib/ext/cryptocell-312-runtime/codesafe/src/psa_driver_api/src/cc3xx_psa_key_generation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-06-02T09:12:38Z",
+      "side": 1,
+      "message": "returning directly looks good to me, so to avoid the last empty block. +1 for me for this solution.",
+      "parentUuid": "b80e195d_796b0700",
+      "range": {
+        "startLine": 342,
+        "startChar": 0,
+        "endLine": 345,
+        "endChar": 9
+      },
+      "revId": "842497a8d4dc7f071f0cc323c23516d834e632cd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
