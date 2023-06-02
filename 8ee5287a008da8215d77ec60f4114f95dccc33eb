@@ -16,6 +16,29 @@
       "message": "Good fix. Thanks.",
       "revId": "8ee5287a008da8215d77ec60f4114f95dccc33eb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1634de91_94fefa0f",
+        "filename": "secure_fw/partitions/initial_attestation/attest_token_encode.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-06-02T02:20:01Z",
+      "side": 1,
+      "message": "I would use NULL_Q_USEFUL_BUF_C",
+      "range": {
+        "startLine": 239,
+        "startChar": 42,
+        "endLine": 239,
+        "endChar": 45
+      },
+      "revId": "8ee5287a008da8215d77ec60f4114f95dccc33eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
