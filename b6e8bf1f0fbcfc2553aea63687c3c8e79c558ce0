@@ -46,6 +46,30 @@
       },
       "revId": "b6e8bf1f0fbcfc2553aea63687c3c8e79c558ce0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eec7732b_c90ebde3",
+        "filename": "platform/ext/target/arm/rss/common/tfm_peripherals_def.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-06-02T17:14:33Z",
+      "side": 0,
+      "message": "Indeed all 4 of the members of this struct could vary for an RSS-expansion UART depending on where exactly it is integrated (address, is it behind a PPC?, which PPC position). It seems like you may as well relocate the whole struct to an expansion peripherals defs. I would keep the #ifdef RSS_USE_HOST_UART case here and unchanged from the existing version though, since it would be good to keep that standardised at least.",
+      "parentUuid": "8b8310e0_09697c00",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 6
+      },
+      "revId": "b6e8bf1f0fbcfc2553aea63687c3c8e79c558ce0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
