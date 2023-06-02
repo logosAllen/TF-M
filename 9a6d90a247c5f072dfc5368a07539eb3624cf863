@@ -52,6 +52,24 @@
       "parentUuid": "7e4a1a99_086fc301",
       "revId": "9a6d90a247c5f072dfc5368a07539eb3624cf863",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cf797c7_655f2525",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-06-02T18:31:51Z",
+      "side": 1,
+      "message": "Yes, stack was my thought to.\n\nSorry, I obviously should have shared my config :-)\n\ncmake -S . -B build_GNUARM_Relwithdebinfo -DTFM_PLATFORM\u003dcypress/psoc64 -DTFM_TOOLCHAIN_FILE\u003dtoolchain_GNUARM.cmake -DCMAKE_BUILD_TYPE\u003dRelwithdebinfo -DTEST_NS\u003dON -DTEST_S\u003dON -DTFM_ISOLATION_LEVEL\u003d2 -DCONFIG_TFM_STACK_WATERMARKS\u003dON -DTFM_SPM_LOG_LEVEL\u003dTFM_SPM_LOG_LEVEL_INFO -DTFM_EXCEPTION_INFO_DUMP\u003dON\nwill give a reboot loop. The same plus -DCONFIG_TFM_HALT_ON_CORE_PANIC\u003dON also seems to show the problem.",
+      "parentUuid": "42df0e72_92a187be",
+      "revId": "9a6d90a247c5f072dfc5368a07539eb3624cf863",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
