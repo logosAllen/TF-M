@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10d15ff7_8d4322e9",
+        "filename": "platform/ext/target/arm/rss/common/partition/common_platform_base_address.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-06-02T16:41:27Z",
+      "side": 0,
+      "message": "True, this UART isn\u0027t part of the architectural RSS, but it\u0027s in some RSS RTL testbenches. But, as I understood it, this UART isn\u0027t present in the TC platform, where they\u0027re using the host UART, so even if it isn\u0027t quite right for it to be \u0027common\u0027 it\u0027s even less right for it to be \u0027tc\u0027. I think the best thing would be just to make sure that this UART isn\u0027t built unless specially enabled.",
+      "parentUuid": "3b685eae_e100706a",
+      "revId": "ed32599299e41ad1d4f3e538719cfad51fdb3538",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "78b3c457_4e3e6574",
         "filename": "platform/ext/target/arm/rss/common/partition/common_platform_base_address.h",
         "patchSetId": 1
@@ -173,6 +191,24 @@
       "side": 0,
       "message": "Yeah it does change quite a bit if host flash is disabled. I think we do still have space to keep all the windows though, so it might be simplest to leave it (provided you\u0027re happy with the HOST_IMAGE_MAX_SIZE this leaves you). If not we can ifdef some of them behind ``RSS_USE_HOST_FLASH`` (since it doesn\u0027t really have anything to do with the FIP parsing)\n\nI\u0027m having trouble working out what you\u0027re doing with the LCP header - I didn\u0027t think there was a solution to the headers being below the ATU page size (though I also thought it didn\u0027t matter since there was plenty of LCP data TCM to map them into). Would you mind describing it further?",
       "parentUuid": "a7d153a9_af7564ef",
+      "revId": "ed32599299e41ad1d4f3e538719cfad51fdb3538",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afc2361c_cdf604fa",
+        "filename": "platform/ext/target/arm/rss/common/partition/common_platform_base_address.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-06-02T16:41:27Z",
+      "side": 0,
+      "message": "Ah right, I didn\u0027t think about ATU mapping being different with a flash connected to RSS. In that case, I agree that\u0027s it\u0027s better to view it as a configuration option between using RSS or Host flash and compile out the HOST_FLASH0_xxx regions for the RSS flash case. I think it may also come in use in the future to have the option to choose between the two configurations even within one platform.",
+      "parentUuid": "800e7a08_6b753645",
       "revId": "ed32599299e41ad1d4f3e538719cfad51fdb3538",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
