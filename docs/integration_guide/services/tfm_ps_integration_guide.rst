@@ -149,7 +149,14 @@ interfaces provided by the TF-M Internal Trusted Storage service. It
 stores encrypted, authenticated objects by making service calls to the
 ITS service. When the ITS service receives requests from the PS
 partition, it handles the request by using a separate filesystem
-context.
+context. A work around is implemented in order to remove dependency
+between ITS and PS for specific use case as mentioned below.
+
+- ``PLATFORM_HAS_PS_WITHOUT_ITS`` - In cases where PS services are required but
+  platform has no internal trusted storage (i.e. no availability of ITS service),
+  then above option can be set to ON. It enables the PS service to include flash
+  drivers and required interfaces in its own partition code while the ITS services
+  are disabled. Please note, this is temporary work around solution for above use case.
 
 The ITS filesystem and flash interfaces and their implementation can be found in
 ``secure_fw/partitions/internal_trusted_storage/flash_fs`` and

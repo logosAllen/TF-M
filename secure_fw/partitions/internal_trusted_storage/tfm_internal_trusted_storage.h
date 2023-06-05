@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2020, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2023, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -162,6 +162,15 @@ psa_status_t tfm_its_get_info(int32_t client_id, psa_storage_uid_t uid,
  *                                     storage has failed (Fatal error)
  */
 psa_status_t tfm_its_remove(int32_t client_id, psa_storage_uid_t uid);
+
+/**
+ * \brief Copies internal ITS data to output buffer.
+ *
+ * \param[out] out_buf    Pointer to buffer where data is to be copied.
+ * \param[in]  buf_size   Pointer to size of the data to be copied.
+ *
+ */
+void tfm_its_copy_internal_asset_data(uint8_t *out_buf, size_t *buf_size);
 
 #ifdef __cplusplus
 }
