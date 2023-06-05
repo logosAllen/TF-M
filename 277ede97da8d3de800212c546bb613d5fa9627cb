@@ -16,6 +16,24 @@
       "message": "Thanks for finding out this issue.\n\nI prefer to keep PSA_INITIAL_ATTEST_MAX_TOKEN_SIZE from psa/initial_attestation.h and remove another similar one instead.\nPSA_INITIAL_ATTEST_MAX_TOKEN_SIZE is defined by PSA Attestation API. It shall be implemented and exported to clients.",
       "revId": "277ede97da8d3de800212c546bb613d5fa9627cb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfb2e7d9_20d66bfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-05T06:37:16Z",
+      "side": 1,
+      "message": "It is defined by PSA spec, but in the porting a new platform.rst, this macro is defined as a macro that should be defined by the platform in the region_defs.h.  So is it worth adding a configuration file for attestion?",
+      "parentUuid": "6a9ad5e0_4ab52c6e",
+      "revId": "277ede97da8d3de800212c546bb613d5fa9627cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
