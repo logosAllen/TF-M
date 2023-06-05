@@ -16,6 +16,23 @@
       "message": "Hi all, any progress on this patchset? The 5 patches needs to merge all together to build corstone1000 correctly in the CI",
       "revId": "76d7477560d915b462883aa814c78b60d98d887b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90b21a5f_961ad2f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-06-05T10:10:27Z",
+      "side": 1,
+      "message": "Hello, is this worked on? last I can see is a +1. If so, please rebase and we should try to get this merged so we can reenable the CS1000 platform in CI. Otherwise, please let us know of any blockers. Thanks",
+      "revId": "76d7477560d915b462883aa814c78b60d98d887b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
