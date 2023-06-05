@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb110c88_376ade20",
+        "filename": "platform/ext/target/arm/corstone1000/openamp/tfm_spe_dual_core_psa_client_secure_lib.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-06-05T04:23:19Z",
+      "side": 1,
+      "message": "Will it always be a NS client request via mailbox communication? Similar question: the peer one is always a NSPE via mailbox communication?\n\nProbably it can be named just as client_id and leave it to specific routine to check if the client_id is NS or S as expected.",
+      "range": {
+        "startLine": 181,
+        "startChar": 16,
+        "endLine": 181,
+        "endChar": 28
+      },
+      "revId": "2b8205d6619ac8fdcea64a641723b69b732bbd07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58e64422_4135647f",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-06-05T04:23:19Z",
+      "side": 1,
+      "message": "Here comes the argument again: is TFM_MULTI_CORE_TOPOLOGY or TFM_PARTITION_NS_AGENT_MAILBOX more proper here?\nIs this agent_api.c expected to be used by TFM specific mailbox implementation only? Is it necessary to check TFM_PLAT_SPECIFIC_MULTI_CORE_COMM as well?",
+      "range": {
+        "startLine": 37,
+        "startChar": 19,
+        "endLine": 37,
+        "endChar": 42
+      },
+      "revId": "2b8205d6619ac8fdcea64a641723b69b732bbd07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "541a5996_ca83f1d2",
+        "filename": "secure_fw/spm/core/tfm_rpc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-06-05T04:23:19Z",
+      "side": 1,
+      "message": "If mailbox agent can always share the same access permission with SPM, it can be fine.\nOtherwise, not sure.",
+      "range": {
+        "startLine": 57,
+        "startChar": 20,
+        "endLine": 57,
+        "endChar": 29
+      },
+      "revId": "2b8205d6619ac8fdcea64a641723b69b732bbd07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e4420ee_c70e8713",
+        "filename": "secure_fw/spm/include/ffm/agent_api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-06-05T04:23:19Z",
+      "side": 1,
+      "message": "Prefer not to bring new typedefs if `struct client_vect` can work.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 8
+      },
+      "revId": "2b8205d6619ac8fdcea64a641723b69b732bbd07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
