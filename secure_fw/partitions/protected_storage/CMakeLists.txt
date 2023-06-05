@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2020-2022, Arm Limited. All rights reserved.
+# Copyright (c) 2020-2023, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -14,11 +14,16 @@ cmake_policy(SET CMP0079 NEW)
 
 add_library(tfm_app_rot_partition_ps STATIC)
 
+if (CONFIG_TFM_PS_WITHOUT_ITS)
+    set(ITS_SOURCE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/../internal_trusted_storage)
+endif()
+
 target_include_directories(tfm_app_rot_partition_ps
     INTERFACE
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
     PRIVATE
         ${CMAKE_BINARY_DIR}/generated/secure_fw/partitions/protected_storage
+        $<$<BOOL:${CONFIG_TFM_PS_WITHOUT_ITS}>:${ITS_SOURCE_PATH}>
 )
 target_include_directories(tfm_partitions
     INTERFACE
@@ -39,6 +44,22 @@ target_sources(tfm_app_rot_partition_ps
         $<$<NOT:$<AND:$<BOOL:${TEST_S_PS}>,$<BOOL:${PS_TEST_NV_COUNTERS}>>>:nv_counters/ps_nv_counters.c>
 )
 
+if (CONFIG_TFM_PS_WITHOUT_ITS)
+    target_sources(tfm_app_rot_partition_ps
+        PRIVATE
+            ps_its_interface.c
+            ${ITS_SOURCE_PATH}/tfm_internal_trusted_storage.c
+            ${ITS_SOURCE_PATH}/its_utils.c
+            ${ITS_SOURCE_PATH}/flash/its_flash.c
+            ${ITS_SOURCE_PATH}/flash/its_flash_nand.c
+            ${ITS_SOURCE_PATH}/flash/its_flash_nor.c
+            ${ITS_SOURCE_PATH}/flash/its_flash_ram.c
+            ${ITS_SOURCE_PATH}/flash_fs/its_flash_fs.c
+            ${ITS_SOURCE_PATH}/flash_fs/its_flash_fs_dblock.c
+            ${ITS_SOURCE_PATH}/flash_fs/its_flash_fs_mblock.c
+)
+endif()
+
 # The generated sources
 target_sources(tfm_app_rot_partition_ps
     PRIVATE
@@ -55,6 +76,11 @@ target_link_libraries(tfm_app_rot_partition_ps
         platform_s
         tfm_config
         tfm_sprt
+)
+
+target_compile_definitions(tfm_app_rot_partition_ps
+    PRIVATE
+        $<$<BOOL:${CONFIG_TFM_PS_WITHOUT_ITS}>:CONFIG_TFM_PS_WITHOUT_ITS>
 )
 
 ############################ Partition Defs ####################################

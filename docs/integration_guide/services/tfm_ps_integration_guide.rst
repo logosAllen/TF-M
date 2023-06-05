@@ -144,12 +144,22 @@ Core Files
 
 Flash Filesystem and Flash Interfaces
 =====================================
-The PS service reuses the non-hierarchical filesystem and flash
-interfaces provided by the TF-M Internal Trusted Storage service. It
-stores encrypted, authenticated objects by making service calls to the
-ITS service. When the ITS service receives requests from the PS
-partition, it handles the request by using a separate filesystem
-context.
+
+The non-hierarchical filesystem and flash interfaces reside under
+Internal Trusted Storage service directory. They way PS service uses
+them depends on the config option ``CONFIG_TFM_PS_WITHOUT_ITS`` and
+``TFM_PARTITION_INTERNAL_TRUSTED_STORAGE``.
+
+When TF-M Internal trusted storage service is active (i.e.
+``TFM_PARTITION_INTERNAL_TRUSTED_STORAGE`` = ON), all file system  and flash interfaces
+is built as part of ITS service library. Thus, the PS service stores encrypted, authenticated
+objects by making service calls to the ITS service. For above configuration,
+``CONFIG_TFM_PS_WITHOUT_ITS`` must be disabled.
+
+In cases where PS services are required but the platform has no internal trusted storage
+(``TFM_PARTITION_INTERNAL_TRUSTED_STORAGE`` = OFF), then ``CONFIG_TFM_PS_WITHOUT_ITS`` option
+can be enabled. This allows the PS service to include flash drivers and required interfaces
+to be built as part of its own library.
 
 The ITS filesystem and flash interfaces and their implementation can be found in
 ``secure_fw/partitions/internal_trusted_storage/flash_fs`` and
