@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "883cdcda_65a6e767",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-06-05T06:17:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0e0d99f4_06161960",
+      "range": {
+        "startLine": 77,
+        "startChar": 68,
+        "endLine": 77,
+        "endChar": 78
+      },
+      "revId": "5348428198abbfb0ed9efd9bce4ad4c3ff9c82a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c0a8ab1_b01f1b5c",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-06-05T04:00:28Z",
       "side": 1,
       "message": "This sentence can be rephrase a bit (ignore me if it was copied from a GNU expert 😊 )\n\n    When an OS is using the ELF file to map out memory, it can bring security issue if it consists of writable instructions.",
+      "range": {
+        "startLine": 78,
+        "startChar": 54,
+        "endLine": 80,
+        "endChar": 22
+      },
+      "revId": "5348428198abbfb0ed9efd9bce4ad4c3ff9c82a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40e011b8_fed3fba0",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-06-05T06:17:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3c0a8ab1_b01f1b5c",
       "range": {
         "startLine": 78,
         "startChar": 54,
@@ -87,6 +135,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90e18669_a35e5a95",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-06-05T06:17:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6dad64f7_eccf42c9",
+      "range": {
+        "startLine": 81,
+        "startChar": 63,
+        "endLine": 81,
+        "endChar": 66
+      },
+      "revId": "5348428198abbfb0ed9efd9bce4ad4c3ff9c82a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9eccb86e_ba6220b5",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-06-05T04:00:28Z",
       "side": 1,
       "message": "\"by the default memory attribute of the platform and by MPU configuration together.",
+      "range": {
+        "startLine": 83,
+        "startChar": 40,
+        "endLine": 83,
+        "endChar": 45
+      },
+      "revId": "5348428198abbfb0ed9efd9bce4ad4c3ff9c82a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8d39a8d_8ab887b3",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-06-05T06:17:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9eccb86e_ba6220b5",
       "range": {
         "startLine": 83,
         "startChar": 40,
