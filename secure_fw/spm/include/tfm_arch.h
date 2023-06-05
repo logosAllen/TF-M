@@ -158,6 +158,12 @@ struct cross_call_abi_frame_t {
             (x)->retcode_status = CROSS_RETCODE_EMPTY;                       \
         } while (0)
 
+/* Assign stack and return code to the context control instance. */
+#define ARCH_CTXCTRL_INIT_SVC(x, sp_val, exc_ret_code) do {                  \
+        (x)->sp             = (uint32_t)sp_val;                              \
+        (x)->exc_ret        = (uint32_t)exc_ret_code;                        \
+    } while (0)
+
 /* Allocate 'size' bytes in stack. */
 #define ARCH_CTXCTRL_ALLOCATE_STACK(x, size)                                 \
             ((x)->sp             -= ((size) + 7) & ~0x7)
@@ -166,8 +172,11 @@ struct cross_call_abi_frame_t {
 #define ARCH_CTXCTRL_ALLOCATED_PTR(x)         ((x)->sp)
 
 /* Prepare a exception return pattern on the stack. */
-#define ARCH_CTXCTRL_EXCRET_PATTERN(x, param, pfn, pfnlr) do {            \
-            (x)->r0 = (uint32_t)(param);                                  \
+#define ARCH_CTXCTRL_EXCRET_PATTERN(x, param0, param1, param2, param3, pfn, pfnlr) do { \
+            (x)->r0 = (uint32_t)(param0);                                 \
+            (x)->r1 = (uint32_t)(param1);                                 \
+            (x)->r2 = (uint32_t)(param2);                                 \
+            (x)->r3 = (uint32_t)(param3);                                 \
             (x)->ra = (uint32_t)(pfn);                                    \
             (x)->lr = (uint32_t)(pfnlr);                                  \
             (x)->xpsr = XPSR_T32;                                         \
