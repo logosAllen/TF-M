@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2023, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -16,8 +16,13 @@
 
 #include "psa/framework_feature.h"
 #include "psa/service.h"
-#include "psa_manifest/tfm_internal_trusted_storage.h"
 #include "tfm_its_defs.h"
+#ifdef PLATFORM_HAS_PS_WITHOUT_ITS
+#include "psa_manifest/pid.h"
+#include "tfm_internal_trusted_storage.h"
+#else
+#include "psa_manifest/tfm_internal_trusted_storage.h"
+#endif /* PLATFORM_HAS_PS_WITHOUT_ITS */
 
 #if PSA_FRAMEWORK_HAS_MM_IOVEC == 1
 static uint8_t *p_data;
@@ -184,7 +189,9 @@ size_t its_req_mngr_read(uint8_t *buf, size_t num_bytes)
 
 void its_req_mngr_write(const uint8_t *buf, size_t num_bytes)
 {
+#ifndef PLATFORM_HAS_PS_WITHOUT_ITS
     psa_write(handle, 0, buf, num_bytes);
+#endif /* !PLATFORM_HAS_PS_WITHOUT_ITS */
 }
 #endif
 

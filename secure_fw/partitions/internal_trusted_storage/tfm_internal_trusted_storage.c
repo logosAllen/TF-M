@@ -28,6 +28,11 @@
 #include "ps_object_defs.h"
 #endif
 
+#ifdef PLATFORM_HAS_PS_WITHOUT_ITS
+extern uint8_t *p_psa_src_data;
+extern uint8_t *p_psa_dest_data;
+#endif /* PLATFORM_HAS_PS_WITHOUT_ITS */
+
 static uint8_t g_fid[ITS_FILE_ID_SIZE];
 static struct its_file_info_t g_file_info;
 
@@ -40,6 +45,7 @@ static uint8_t __ALIGNED(4) asset_data[ITS_UTILS_ALIGN(ITS_BUF_SIZE,
                                           ITS_FLASH_MAX_ALIGNMENT)];
 #endif
 
+#ifndef PLATFORM_HAS_PS_WITHOUT_ITS
 static its_flash_fs_ctx_t fs_ctx_its;
 static struct its_flash_fs_config_t fs_cfg_its = {
     .flash_dev = &ITS_FLASH_DEV,
@@ -47,6 +53,7 @@ static struct its_flash_fs_config_t fs_cfg_its = {
     .max_file_size = ITS_UTILS_ALIGN(ITS_MAX_ASSET_SIZE, ITS_FLASH_ALIGNMENT),
     .max_num_files = ITS_NUM_ASSETS + 1, /* Extra file for atomic replacement */
 };
+#endif /* !PLATFORM_HAS_PS_WITHOUT_ITS */
 
 #ifdef TFM_PARTITION_PROTECTED_STORAGE
 static its_flash_fs_ctx_t fs_ctx_ps;
@@ -61,7 +68,12 @@ static struct its_flash_fs_config_t fs_cfg_ps = {
 static its_flash_fs_ctx_t *get_fs_ctx(int32_t client_id)
 {
 #ifdef TFM_PARTITION_PROTECTED_STORAGE
+#ifdef PLATFORM_HAS_PS_WITHOUT_ITS
+    (void)client_id;
+    return &fs_ctx_ps;
+#else
     return (client_id == TFM_SP_PS) ? &fs_ctx_ps : &fs_ctx_its;
+#endif /* PLATFORM_HAS_PS_WITHOUT_ITS */
 #else
     (void)client_id;
     return &fs_ctx_its;
@@ -83,13 +95,14 @@ static void tfm_its_get_fid(int32_t client_id,
     memcpy(fid + sizeof(client_id), (const void *)&uid, sizeof(uid));
 }
 
+#ifndef PLATFORM_HAS_PS_WITHOUT_ITS
 /**
- * \brief Initialise the static filesystem configurations.
+ * \brief Initialise the static ITS filesystem configurations.
  *
  * \return Returns PSA_ERROR_PROGRAMMER_ERROR if there is a configuration error,
  *         and PSA_SUCCESS otherwise.
  */
-static psa_status_t init_fs_cfg(void)
+static psa_status_t init_its_fs_cfg(void)
 {
     struct tfm_hal_its_fs_info_t its_fs_info;
 
@@ -114,7 +127,19 @@ static psa_status_t init_fs_cfg(void)
                             * its_fs_info.sectors_per_block;
     fs_cfg_its.num_blocks = its_fs_info.flash_area_size / fs_cfg_its.block_size;
 
+    return PSA_SUCCESS;
+}
+#endif /* !PLATFORM_HAS_PS_WITHOUT_ITS */
+
 #ifdef TFM_PARTITION_PROTECTED_STORAGE
+/**
+ * \brief Initialise the static PS filesystem configurations.
+ *
+ * \return Returns PSA_ERROR_PROGRAMMER_ERROR if there is a configuration error,
+ *         and PSA_SUCCESS otherwise.
+ */
+static psa_status_t init_ps_fs_cfg(void)
+{
     struct tfm_hal_ps_fs_info_t ps_fs_info;
 
     /* Check the compile-time program unit matches the runtime value */
@@ -136,16 +161,17 @@ static psa_status_t init_fs_cfg(void)
     fs_cfg_ps.flash_area_addr = ps_fs_info.flash_area_addr;
     fs_cfg_ps.block_size = fs_cfg_ps.sector_size * ps_fs_info.sectors_per_block;
     fs_cfg_ps.num_blocks = ps_fs_info.flash_area_size / fs_cfg_ps.block_size;
-#endif
 
     return PSA_SUCCESS;
 }
+#endif /* TFM_PARTITION_PROTECTED_STORAGE */
 
 psa_status_t tfm_its_init(void)
 {
-    psa_status_t status;
+    psa_status_t status = PSA_SUCCESS;
 
-    status = init_fs_cfg();
+#ifndef PLATFORM_HAS_PS_WITHOUT_ITS
+    status = init_its_fs_cfg();
     if (status != PSA_SUCCESS) {
         return status;
     }
@@ -184,9 +210,15 @@ psa_status_t tfm_its_init(void)
         status = its_flash_fs_prepare(&fs_ctx_its);
     }
 #endif /* ITS_CREATE_FLASH_LAYOUT */
+#endif /* !PLATFORM_HAS_PS_WITHOUT_ITS */
 
 #ifdef TFM_PARTITION_PROTECTED_STORAGE
     /* Check status of ITS initialisation before continuing with PS */
+    if (status != PSA_SUCCESS) {
+        return status;
+    }
+
+    status = init_ps_fs_cfg();
     if (status != PSA_SUCCESS) {
         return status;
     }
@@ -304,7 +336,12 @@ psa_status_t tfm_its_set(int32_t client_id,
         write_size = ITS_UTILS_MIN(data_length, sizeof(asset_data));
 
         /* Read asset data from the caller */
+#ifdef PLATFORM_HAS_PS_WITHOUT_ITS
+        (void)memcpy(asset_data, &p_psa_src_data[offset], write_size);
+#else
         (void)its_req_mngr_read(asset_data, write_size);
+#endif /* PLATFORM_HAS_PS_WITHOUT_ITS */
+
 
         /* Write to the file in the file system */
         status = its_flash_fs_file_write(get_fs_ctx(client_id), g_fid, flags,
@@ -332,6 +369,10 @@ psa_status_t tfm_its_get(int32_t client_id,
                          size_t *p_data_length)
 {
     psa_status_t status;
+#ifdef PLATFORM_HAS_PS_WITHOUT_ITS
+    size_t offset;
+#endif /* PLATFORM_HAS_PS_WITHOUT_ITS */
+
 #if PSA_FRAMEWORK_HAS_MM_IOVEC != 1
     size_t read_size;
 #endif
@@ -380,6 +421,10 @@ psa_status_t tfm_its_get(int32_t client_id,
     /* Iteratively read data from the filesystem and write it to the caller, in
      * chunks no larger than the size of the asset_data buffer.
      */
+
+#ifdef PLATFORM_HAS_PS_WITHOUT_ITS
+        offset = 0;
+#endif /* PLATFORM_HAS_PS_WITHOUT_ITS */
     do {
         /* Read as much of the data as will fit in the asset_data buffer */
         read_size = ITS_UTILS_MIN(data_size, sizeof(asset_data));
@@ -393,7 +438,12 @@ psa_status_t tfm_its_get(int32_t client_id,
         }
 
         /* Write asset data to the caller */
+#ifdef PLATFORM_HAS_PS_WITHOUT_ITS
+        (void)memcpy(&p_psa_dest_data[offset], asset_data, read_size);
+        offset += read_size;
+#else
         its_req_mngr_write(asset_data, read_size);
+#endif /* PLATFORM_HAS_PS_WITHOUT_ITS */
 
         data_offset += read_size;
         data_size -= read_size;
