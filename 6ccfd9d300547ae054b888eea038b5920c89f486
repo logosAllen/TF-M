@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48ba9e8a_a4710be3",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-05T03:29:03Z",
+      "side": 0,
+      "message": "I\u0027m worrying about the symmetry of LOCK/UNLOCK in this asm code. The UNLOCK process is addressed in the crossing call exit function and is out of the arch.c scope.",
+      "range": {
+        "startLine": 89,
+        "startChar": 24,
+        "endLine": 89,
+        "endChar": 52
+      },
+      "revId": "6ccfd9d300547ae054b888eea038b5920c89f486",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
