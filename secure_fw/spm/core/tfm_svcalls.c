@@ -32,6 +32,9 @@ extern int32_t platform_svc_handlers(uint8_t svc_number,
 #endif
 
 #if CONFIG_TFM_PSA_API_SUPERVISOR_CALL == 1
+static uint32_t psp;
+static uint32_t psp_limit;
+
 typedef psa_status_t (*psa_api_svc_func_t)(uint32_t p0, uint32_t p1, uint32_t p2, uint32_t p3);
 
 /* The order of the functions must match the SVC number index defined in svc_num.h */
@@ -60,6 +63,69 @@ static psa_api_svc_func_t psa_api_svc_func_table[] = {
     (psa_api_svc_func_t)tfm_spm_partition_psa_reset_signal,
 };
 
+__attribute__((naked))
+void tfm_svc_func_return(psa_flih_result_t result)
+{
+    __ASM volatile("SVC "M2S(TFM_SVC_FUNC_RETURN)"           \n"
+                   );
+}
+
+static uint32_t svc_func_return_to_handler_mode(psa_status_t result)
+{
+    uint32_t recorded_attempts;
+    struct tfm_state_context_t *p_tctx = (struct tfm_state_context_t *)psp;
+
+    p_tctx->r0 = (uint32_t)result;
+
+    tfm_arch_set_psplim(psp_limit);
+    __set_PSP(psp);
+
+    spm_handle_programmer_errors(result);
+
+    /* Release scheduler lock and check the record of schedule attempt. */
+    recorded_attempts = arch_release_sched_lock();
+
+    if ((result == STATUS_NEED_SCHEDULE) ||
+         recorded_attempts != SCHEDULER_UNLOCKED) {
+        tfm_arch_trigger_pendsv();
+    }
+
+    return EXC_RETURN_THREAD_PSP;
+}
+
+static void prepare_to_thread_mode(psa_api_svc_func_t svc_func, uint32_t *ctx)
+{
+    CONTROL_Type ctrl;
+    struct context_ctrl_t svc_func_ctx_ctrl;
+    struct full_context_t *p_tctx = NULL;
+
+    psp = __get_PSP();
+    psp_limit = __get_PSPLIM();
+
+    /* build svc function context */
+    svc_func_ctx_ctrl.sp_limit = psp_limit;
+    svc_func_ctx_ctrl.sp       = psp;
+
+    p_tctx = (struct full_context_t *)(svc_func_ctx_ctrl.sp);
+    p_tctx--;
+    spm_memset(p_tctx, 0, sizeof(*p_tctx));
+
+    ARCH_CTXCTRL_EXCRET_PATTERN(&p_tctx->stat_ctx, ctx[0], ctx[1], ctx[2], ctx[3], \
+                                svc_func, tfm_svc_func_return);
+
+    ARCH_CTXCTRL_INIT_SVC((struct context_ctrl_t *)&svc_func_ctx_ctrl, p_tctx, EXC_RETURN_THREAD_PSP);
+
+    (void)tfm_arch_refresh_hardware_context(&svc_func_ctx_ctrl);
+
+    /* svc_func can be executed in privileged Thread mode */
+    ctrl.w = __get_CONTROL();
+    ctrl.b.nPRIV = 0;
+    __set_CONTROL(ctrl.w);
+
+    /* avoid scheduler work during thread mode when executing svc function*/
+    arch_acquire_sched_lock();
+}
+
 static int32_t handle_psa_api_requests(uint8_t svc_number, uint32_t *ctx)
 {
     psa_status_t status = PSA_SUCCESS;
@@ -82,9 +148,8 @@ static int32_t handle_psa_api_requests(uint8_t svc_number, uint32_t *ctx)
         return PSA_ERROR_GENERIC_ERROR;
     }
 
-    status = svc_func(ctx[0], ctx[1], ctx[2], ctx[3]);
+    prepare_to_thread_mode(svc_func, ctx);
 
-    spm_handle_programmer_errors(status);
     return status;
 }
 #endif
@@ -114,6 +179,11 @@ static uint32_t handle_spm_svc_requests(uint32_t svc_number, uint32_t exc_return
 #if TFM_SP_LOG_RAW_ENABLED
     case TFM_SVC_OUTPUT_UNPRIV_STRING:
         svc_args[0] = tfm_hal_output_spm_log((const char *)svc_args[0], svc_args[1]);
+        break;
+#endif
+#if CONFIG_TFM_PSA_API_SUPERVISOR_CALL == 1
+    case TFM_SVC_FUNC_RETURN:
+        exc_return = svc_func_return_to_handler_mode(svc_args[0]);
         break;
 #endif
     default:
@@ -172,9 +242,6 @@ uint32_t spm_svc_handler(uint32_t *msp, uint32_t exc_return, uint32_t *psp)
         }
 
         svc_args[0] = handle_psa_api_requests(svc_number, svc_args);
-        if (svc_args[0] == STATUS_NEED_SCHEDULE) {
-            tfm_arch_trigger_pendsv();
-        }
 
         return exc_return;
     }
