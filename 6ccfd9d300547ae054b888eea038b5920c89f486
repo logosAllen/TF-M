@@ -16,6 +16,24 @@
       "message": "Hi,\n\nWe may not delete it from the interface header which is used by NS.\nFor example, PSA Arch tests use this definition:\nint32_t psa_initial_attestation_get_token_test(caller_security_t caller __UNUSED)\n{\n    ...\n    uint8_t     token_buffer[PSA_INITIAL_ATTEST_MAX_TOKEN_SIZE];\n    ...\n\nPlease find other solution, which save this definition in the PSA Interface header.",
       "revId": "6ccfd9d300547ae054b888eea038b5920c89f486",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df90ebf3_0690395d",
+        "filename": "interface/include/psa/initial_attestation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-05T06:39:35Z",
+      "side": 0,
+      "message": "Make sense. Do you have any proposals?",
+      "parentUuid": "d43e32ef_e44cb449",
+      "revId": "6ccfd9d300547ae054b888eea038b5920c89f486",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
