@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a65a1fc_46cd09cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-06-05T04:00:28Z",
+      "side": 1,
+      "message": "Waiting to merge together with another patch https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/20612",
+      "revId": "5348428198abbfb0ed9efd9bce4ad4c3ff9c82a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e0d99f4_06161960",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-06-05T04:00:28Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 77,
+        "startChar": 68,
+        "endLine": 77,
+        "endChar": 78
+      },
+      "revId": "5348428198abbfb0ed9efd9bce4ad4c3ff9c82a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c0a8ab1_b01f1b5c",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-06-05T04:00:28Z",
+      "side": 1,
+      "message": "This sentence can be rephrase a bit (ignore me if it was copied from a GNU expert 😊 )\n\n    When an OS is using the ELF file to map out memory, it can bring security issue if it consists of writable instructions.",
+      "range": {
+        "startLine": 78,
+        "startChar": 54,
+        "endLine": 80,
+        "endChar": 22
+      },
+      "revId": "5348428198abbfb0ed9efd9bce4ad4c3ff9c82a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dad64f7_eccf42c9",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-06-05T04:00:28Z",
+      "side": 1,
+      "message": "\"in\" is unnecessary.",
+      "range": {
+        "startLine": 81,
+        "startChar": 63,
+        "endLine": 81,
+        "endChar": 66
+      },
+      "revId": "5348428198abbfb0ed9efd9bce4ad4c3ff9c82a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eccb86e_ba6220b5",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-06-05T04:00:28Z",
+      "side": 1,
+      "message": "\"by the default memory attribute of the platform and by MPU configuration together.",
+      "range": {
+        "startLine": 83,
+        "startChar": 40,
+        "endLine": 83,
+        "endChar": 45
+      },
+      "revId": "5348428198abbfb0ed9efd9bce4ad4c3ff9c82a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
