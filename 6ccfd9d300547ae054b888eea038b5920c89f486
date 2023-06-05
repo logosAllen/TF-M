@@ -52,6 +52,24 @@
       "parentUuid": "df90ebf3_0690395d",
       "revId": "6ccfd9d300547ae054b888eea038b5920c89f486",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2633fad_83604da4",
+        "filename": "interface/include/psa/initial_attestation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-06-05T06:59:21Z",
+      "side": 0,
+      "message": "Imo, those 2 macros shall be combined into one.\n\nI don\u0027t see a strong point that platforms shall require a dedicated MAX_TOKEN_SIZE since the size is more decided by firmware implementation/usage scenarios.\nMAX_TOKEN_SIZE in interface file can be set to 0x250 as most of platforms share this same value. Platform shall refer to MAX_TOKEN_SIZE, instead of TF-M specific TOKEN_MAX_SIZE.",
+      "parentUuid": "96024be5_0f666dae",
+      "revId": "6ccfd9d300547ae054b888eea038b5920c89f486",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
