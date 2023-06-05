@@ -32,11 +32,7 @@ uint64_t cross_call_entering_c(void)
      * Check if caller stack is within SPM stack. If not, then stack needs to
      * switch.
      */
-    if ((caller->ctx_ctrl.sp <= SPM_THREAD_CONTEXT->sp_limit) ||
-        (caller->ctx_ctrl.sp >  SPM_THREAD_CONTEXT->sp_base)) {
-        sp       = SPM_THREAD_CONTEXT->sp;
-        sp_limit = SPM_THREAD_CONTEXT->sp_limit;
-    }
+    CHECK_CALLER_STACK_WITHIN_SPM_STACK(sp, sp_limit, caller, SPM_THREAD_CONTEXT);
 
     AAPCS_DUAL_U32_SET(spm_stack_info, sp, sp_limit);
 
