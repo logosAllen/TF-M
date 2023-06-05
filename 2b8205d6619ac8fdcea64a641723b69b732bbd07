@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "771a4e4a_19df0f93",
+        "filename": "platform/ext/target/arm/corstone1000/openamp/tfm_spe_dual_core_psa_client_secure_lib.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-06-05T21:48:25Z",
+      "side": 1,
+      "message": "Today it\u0027s definitely always a non-secure client id.\n\nPersonally, I quite like that we specifically identify this as being the *NS* client_id, because there is also the ns_agent\u0027s own client_id that we need to distinguish it from.",
+      "parentUuid": "fb110c88_376ade20",
+      "range": {
+        "startLine": 181,
+        "startChar": 16,
+        "endLine": 181,
+        "endChar": 28
+      },
+      "revId": "2b8205d6619ac8fdcea64a641723b69b732bbd07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58e64422_4135647f",
         "filename": "secure_fw/spm/CMakeLists.txt",
         "patchSetId": 3
@@ -73,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd76d39d_346a5af7",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-06-05T21:48:25Z",
+      "side": 1,
+      "message": "@David Yes, I\u0027m afraid so. I can see the arguments either way here. My thought was that we need this API if there\u0027s an off-core NSPE, regardless of how we communicate with it. Today, of course the only way we can communicate with it is through ns_agent-mailbox.\n\n@Ken I\u0027m wary of introducing a third flag that in practice is also ambiguous with the existing two :-) I\u0027d suggest that we leave this as-is for now and save any changes for when we actually need them.",
+      "parentUuid": "ec01d980_1fc4c628",
+      "range": {
+        "startLine": 37,
+        "startChar": 19,
+        "endLine": 37,
+        "endChar": 42
+      },
+      "revId": "2b8205d6619ac8fdcea64a641723b69b732bbd07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "541a5996_ca83f1d2",
         "filename": "secure_fw/spm/core/tfm_rpc.c",
         "patchSetId": 3
@@ -84,6 +132,30 @@
       "writtenOn": "2023-06-05T04:23:19Z",
       "side": 1,
       "message": "If mailbox agent can always share the same access permission with SPM, it can be fine.\nOtherwise, not sure.",
+      "range": {
+        "startLine": 57,
+        "startChar": 20,
+        "endLine": 57,
+        "endChar": 29
+      },
+      "revId": "2b8205d6619ac8fdcea64a641723b69b732bbd07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d544f98f_945f0acc",
+        "filename": "secure_fw/spm/core/tfm_rpc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-06-05T21:48:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "541a5996_ca83f1d2",
       "range": {
         "startLine": 57,
         "startChar": 20,
@@ -107,6 +179,30 @@
       "writtenOn": "2023-06-05T04:23:19Z",
       "side": 1,
       "message": "Prefer not to bring new typedefs if `struct client_vect` can work.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 8
+      },
+      "revId": "2b8205d6619ac8fdcea64a641723b69b732bbd07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "802cb7fd_41fbb0b7",
+        "filename": "secure_fw/spm/include/ffm/agent_api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-06-05T21:48:25Z",
+      "side": 1,
+      "message": "Removed this typedef and the one below.",
+      "parentUuid": "8e4420ee_c70e8713",
       "range": {
         "startLine": 18,
         "startChar": 0,
