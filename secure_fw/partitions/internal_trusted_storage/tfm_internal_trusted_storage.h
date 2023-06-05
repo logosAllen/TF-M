@@ -163,6 +163,8 @@ psa_status_t tfm_its_get_info(int32_t client_id, psa_storage_uid_t uid,
  */
 psa_status_t tfm_its_remove(int32_t client_id, psa_storage_uid_t uid);
 
+void tfm_its_copy_internal_asset_data(uint8_t *out_buf, size_t *buf_size);
+
 #ifdef __cplusplus
 }
 #endif
