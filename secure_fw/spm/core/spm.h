@@ -61,6 +61,15 @@
 #define GET_THRD_OWNER(x)        TO_CONTAINER(x, struct partition_t, thrd)
 #define GET_CTX_OWNER(x)         TO_CONTAINER(x, struct partition_t, ctx_ctrl)
 
+/* Check if caller stack is within SPM stack. If not, then stack needs to switch. */
+#define CHECK_CALLER_STACK_WITHIN_SPM_STACK(sp, sp_limit, caller, spm_thread_context) do {  \
+            if ((caller->ctx_ctrl.sp <= spm_thread_context->sp_limit) ||                    \
+                (caller->ctx_ctrl.sp >  spm_thread_context->sp_base)) {                     \
+                sp       = spm_thread_context->sp;                                          \
+                sp_limit = spm_thread_context->sp_limit;                                    \
+            }                                                                               \
+        } while (0)
+
 /* RoT connection handle list */
 struct connection_t {
     uint32_t status;                         /*
