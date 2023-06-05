@@ -16,8 +16,13 @@
 
 #include "psa/framework_feature.h"
 #include "psa/service.h"
-#include "psa_manifest/tfm_internal_trusted_storage.h"
 #include "tfm_its_defs.h"
+#if (!defined TFM_PARTITION_INTERNAL_TRUSTED_STORAGE)
+#include "psa_manifest/pid.h"
+#include "tfm_internal_trusted_storage.h"
+#else
+#include "psa_manifest/tfm_internal_trusted_storage.h"
+#endif /* !TFM_PARTITION_INTERNAL_TRUSTED_STORAGE */
 
 #if PSA_FRAMEWORK_HAS_MM_IOVEC == 1
 static uint8_t *p_data;
