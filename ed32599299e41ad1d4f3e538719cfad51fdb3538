@@ -127,6 +127,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "04cba119_e453507f",
+        "filename": "platform/ext/target/arm/rss/common/partition/common_platform_base_address.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2023-06-05T14:18:07Z",
+      "side": 0,
+      "message": "OK so use both RSS_USE_HOST_UART and RSS_DEBUG_UART with RSS_DEBUG_UART working as before and RSS_USE_HOST_UART only enabling the host uart atu initialization.\n\nThis allows sub-platforms to choose whether to use the debug uart from common, a local sub-platform uart or a sub-platform host uart but with atu setup in common.\n\nThis would move the defines for host uart to tc but keep the debug uart defines in common.",
+      "parentUuid": "10d15ff7_8d4322e9",
+      "revId": "ed32599299e41ad1d4f3e538719cfad51fdb3538",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "78b3c457_4e3e6574",
         "filename": "platform/ext/target/arm/rss/common/partition/common_platform_base_address.h",
         "patchSetId": 1
@@ -208,6 +226,24 @@
       "writtenOn": "2023-06-02T16:41:27Z",
       "side": 0,
       "message": "Ah right, I didn\u0027t think about ATU mapping being different with a flash connected to RSS. In that case, I agree that\u0027s it\u0027s better to view it as a configuration option between using RSS or Host flash and compile out the HOST_FLASH0_xxx regions for the RSS flash case. I think it may also come in use in the future to have the option to choose between the two configurations even within one platform.",
+      "parentUuid": "800e7a08_6b753645",
+      "revId": "ed32599299e41ad1d4f3e538719cfad51fdb3538",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b00e2a35_04d3571d",
+        "filename": "platform/ext/target/arm/rss/common/partition/common_platform_base_address.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2023-06-05T14:18:07Z",
+      "side": 0,
+      "message": "The way we have out ATU\u0027s setup is with the whole image offset so the header-code boundary is aligned with the ATU boundary.\n\n```\n| HEADER ATU | Image ATU        |\n       | HDR | CODE | TRL |\n```\n\nThen either map them to separate locations or map them so the header is at the end of the image in physical memory\n\n```\n| Image ATU        |\n      | HEADER ATU |\n| CODE | TRL |\n             | HDR |\n```\n\nThe downside of this method is the signed start address of the images needs to be offset so will no longer be a nice round number and will change if the ATU page size changes. Also the total ATU region size is larger than the image now.\n\nTo reconcile these differences we could switch to using the DTCM and ATU page sized headers.",
       "parentUuid": "800e7a08_6b753645",
       "revId": "ed32599299e41ad1d4f3e538719cfad51fdb3538",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
@@ -315,6 +351,24 @@
       "side": 0,
       "message": "Ah yes, another place where not loading images from the host doesn\u0027t quite fit. Okay for now I think the best option is combining this with the TC host_flash_layout.h), and moving the resulting flash_layout.h into TC. I think the split I envisaged doesn\u0027t quite work out unfortunately.",
       "parentUuid": "6eb2fcd9_18ea8144",
+      "revId": "ed32599299e41ad1d4f3e538719cfad51fdb3538",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70d34825_8877052b",
+        "filename": "platform/ext/target/arm/rss/tc/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2023-06-05T14:18:07Z",
+      "side": 0,
+      "message": "Is the flash_layout.h still useful with fip loading? It is already fairly meaningless when each area is remapped with ATU. If fremont switched to use fip loading then there would not be meaningful values to put in flash_layout.h. The flash map would have to be dynamically created based on the fip as we could not use the ATU to map to rss.",
+      "parentUuid": "b827155d_69709d89",
       "revId": "ed32599299e41ad1d4f3e538719cfad51fdb3538",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
