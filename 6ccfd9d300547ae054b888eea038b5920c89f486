@@ -142,6 +142,24 @@
       "parentUuid": "730bb422_39c2af12",
       "revId": "6ccfd9d300547ae054b888eea038b5920c89f486",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e98163cc_6eeb244e",
+        "filename": "interface/include/psa/initial_attestation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-06-06T07:56:01Z",
+      "side": 0,
+      "message": "Better to avoid this cmake \"magic\". \nWhy not to set it to 0x250, as all platforms.",
+      "parentUuid": "10601980_91e9e3d1",
+      "revId": "6ccfd9d300547ae054b888eea038b5920c89f486",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
