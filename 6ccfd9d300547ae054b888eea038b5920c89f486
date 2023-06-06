@@ -196,6 +196,24 @@
       "parentUuid": "eeb8da85_f071bbc1",
       "revId": "6ccfd9d300547ae054b888eea038b5920c89f486",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a10d5e8c_674bc992",
+        "filename": "interface/include/psa/initial_attestation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-06-06T10:05:11Z",
+      "side": 0,
+      "message": "Thanks Tamas.\n\nImo, in most cases of M-profile usage scenarios, NS side has to depend on the MAX_TOKEN_SIZE to statically allocate memory space for token. NS side more usually adopts static memory allocation.\n\nTherefore it is confusing to export 2 MAX token size value to NS side. Since RSS does require a larger token size, I\u0027d suggest to enable attestation to override the PSA defined MAX_TOKEN_SIZE according to platform specific value. But eventually only PSA defined MAX_TOKEN_SIZE shall be exposed to NS side.",
+      "parentUuid": "7ac6cea3_97c1b0f6",
+      "revId": "6ccfd9d300547ae054b888eea038b5920c89f486",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
