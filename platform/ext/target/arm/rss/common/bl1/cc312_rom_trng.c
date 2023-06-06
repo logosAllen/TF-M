@@ -6,6 +6,7 @@
  */
 
 #include "trng.h"
+#include "device_definition.h"
 #include "cc3xx_rng.h"
 
 int32_t bl1_trng_generate_random(uint8_t *output, size_t output_size)
@@ -21,8 +22,17 @@ int32_t bl1_trng_generate_random(uint8_t *output, size_t output_size)
     return cc3xx_rng_get_random(output, output_size);
 }
 
+static inline void kmu_delay(void) {
+    uint32_t foo;
+    volatile uint32_t *p_delay_reg = (uint32_t *)(KMU_DEV_S.cfg->base + 0x538);
+
+    foo = *p_delay_reg;
+}
+
+
 unsigned char fih_delay_random_uchar(void) {
-    uint32_t out = 0;
-    cc3xx_rng_get_random_uint(256, &out);
-    return (unsigned char)out;
+
+    /* Since we have a hardware delay, perform it here and then return 0 */
+    kmu_delay();
+    return 0;
 }
