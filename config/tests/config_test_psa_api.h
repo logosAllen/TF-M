@@ -11,16 +11,24 @@
 /* Platform Partition Configs */
 
 /* Size of input buffer in platform service */
+#ifndef PLATFORM_SERVICE_INPUT_BUFFER_SIZE
 #define PLATFORM_SERVICE_INPUT_BUFFER_SIZE     64
+#endif
 
 /* Size of output buffer in platform service */
+#ifndef PLATFORM_SERVICE_OUTPUT_BUFFER_SIZE
 #define PLATFORM_SERVICE_OUTPUT_BUFFER_SIZE    64
+#endif
 
 /* The stack size of the Platform Secure Partition */
+#ifndef PLATFORM_SP_STACK_SIZE
 #define PLATFORM_SP_STACK_SIZE                 0x500
+#endif
 
 /* Disable Non-volatile counter module */
+#ifndef PLATFORM_NV_COUNTER_MODULE_DISABLED
 #define PLATFORM_NV_COUNTER_MODULE_DISABLED    0
+#endif
 
 /* Crypto Partition Configs */
 
@@ -28,87 +36,136 @@
  * Heap size for the crypto backend
  * CRYPTO_ENGINE_BUF_SIZE needs to be much larger for PSA API tests.
  */
+#ifndef CRYPTO_ENGINE_BUF_SIZE
 #define CRYPTO_ENGINE_BUF_SIZE                 0x5000
+#endif
 
 /* The max number of concurrent operations that can be active (allocated) at any time in Crypto */
+#ifndef CRYPTO_CONC_OPER_NUM
 #define CRYPTO_CONC_OPER_NUM                   8
+#endif
 
 /* Enable PSA Crypto random number generator module */
+#ifndef CRYPTO_RNG_MODULE_ENABLED
 #define CRYPTO_RNG_MODULE_ENABLED              1
+#endif
 
 /* Enable PSA Crypto Key module */
+#ifndef CRYPTO_KEY_MODULE_ENABLED
 #define CRYPTO_KEY_MODULE_ENABLED              1
+#endif
 
 /* Enable PSA Crypto AEAD module */
+#ifndef CRYPTO_AEAD_MODULE_ENABLED
 #define CRYPTO_AEAD_MODULE_ENABLED             1
+#endif
 
 /* Enable PSA Crypto MAC module */
+#ifndef CRYPTO_MAC_MODULE_ENABLED
 #define CRYPTO_MAC_MODULE_ENABLED              1
+#endif
 
 /* Enable PSA Crypto Hash module */
+#ifndef CRYPTO_HASH_MODULE_ENABLED
 #define CRYPTO_HASH_MODULE_ENABLED             1
+#endif
 
 /* Enable PSA Crypto Cipher module */
+#ifndef CRYPTO_CIPHER_MODULE_ENABLED
 #define CRYPTO_CIPHER_MODULE_ENABLED           1
+#endif
 
 /* Enable PSA Crypto asymmetric key signature module */
+#ifndef CRYPTO_ASYM_SIGN_MODULE_ENABLED
 #define CRYPTO_ASYM_SIGN_MODULE_ENABLED        1
+#endif
 
 /* Enable PSA Crypto asymmetric key encryption module */
+#ifndef CRYPTO_ASYM_ENCRYPT_MODULE_ENABLED
 #define CRYPTO_ASYM_ENCRYPT_MODULE_ENABLED     1
+#endif
 
 /* Enable PSA Crypto key derivation module */
+#ifndef CRYPTO_KEY_DERIVATION_MODULE_ENABLED
 #define CRYPTO_KEY_DERIVATION_MODULE_ENABLED   1
+#endif
 
 /* Default size of the internal scratch buffer used for PSA FF IOVec allocations */
+#ifndef CRYPTO_IOVEC_BUFFER_SIZE
 #define CRYPTO_IOVEC_BUFFER_SIZE               5120
+#endif
 
 /* Use stored NV seed to provide entropy */
+#ifndef CRYPTO_NV_SEED
 #define CRYPTO_NV_SEED                         1
+#endif
 
 /*
  * Only enable multi-part operations in Hash, MAC, AEAD and symmetric ciphers,
  * to optimize memory footprint in resource-constrained devices.
  */
+#ifndef CRYPTO_SINGLE_PART_FUNCS_DISABLED
 #define CRYPTO_SINGLE_PART_FUNCS_DISABLED      0
+#endif
 
 /* The stack size of the Crypto Secure Partition */
+#ifndef CRYPTO_STACK_SIZE
 #define CRYPTO_STACK_SIZE                      0x1B00
+#endif
 
 /* FWU Partition Configs */
 
 /* Size of the FWU internal data transfer buffer */
+#ifndef TFM_FWU_BUF_SIZE
 #define TFM_FWU_BUF_SIZE                       PSA_FWU_MAX_WRITE_SIZE
+#endif
 
 /* The stack size of the Firmware Update Secure Partition */
+#ifndef FWU_STACK_SIZE
 #define FWU_STACK_SIZE                         0x600
+#endif
 
 /* Attest Partition Configs */
 
 /* Include optional claims in initial attestation token */
+#ifndef ATTEST_INCLUDE_OPTIONAL_CLAIMS
 #define ATTEST_INCLUDE_OPTIONAL_CLAIMS         1
+#endif
 
 /* Include COSE key-id in initial attestation token */
+#ifndef ATTEST_INCLUDE_COSE_KEY_ID
 #define ATTEST_INCLUDE_COSE_KEY_ID             0
+#endif
 
 /* The stack size of the Initial Attestation Secure Partition */
+#ifndef ATTEST_STACK_SIZE
 #define ATTEST_STACK_SIZE                      0x700
+#endif
 
 /* Set the initial attestation token profile */
+#ifndef ATTEST_TOKEN_PROFILE_PSA_IOT_1
 #define ATTEST_TOKEN_PROFILE_PSA_IOT_1         1
+#endif
 
 /* ITS Partition Configs */
 
 /* Create flash FS if it doesn't exist for Internal Trusted Storage partition */
+#ifndef ITS_CREATE_FLASH_LAYOUT
 #define ITS_CREATE_FLASH_LAYOUT                1
+#endif
 
 /* Enable emulated RAM FS for platforms that don't have flash for Internal Trusted Storage partition */
+#ifndef ITS_RAM_FS
 #define ITS_RAM_FS                             0
+#endif
 
 /* Validate filesystem metadata every time it is read from flash */
+#ifndef ITS_VALIDATE_METADATA_FROM_FLASH
 #define ITS_VALIDATE_METADATA_FROM_FLASH       1
+#endif
 
 /* The maximum asset size to be stored in the Internal Trusted Storage */
+#ifndef ITS_MAX_ASSET_SIZE
 #ifdef PSA_API_TEST_CRYPTO
 /*
  * When building for the PSA Crypto API tests, ensure the ITS max asset size is
@@ -117,6 +174,7 @@
 #define ITS_MAX_ASSET_SIZE                     1229
 #else
 #define ITS_MAX_ASSET_SIZE                     512
+#endif
 #endif
 
 /*
