@@ -171,6 +171,10 @@ static fih_int fih_verify_mpu_armv8m_region_enabled(
         FIH_RET(fih_int_encode(MPU_ARMV8M_ERROR));
     }
 
+    if ((region_cfg->region_limit & ~MPU_RLAR_LIMIT_Msk) != 0) {
+        FIH_RET(fih_int_encode(MPU_ARMV8M_ERROR));
+    }
+
     mpu->RNR  = region_nr & MPU_RNR_REGION_Msk;
 
     base_cfg = region_cfg->region_base & MPU_RBAR_BASE_Msk;

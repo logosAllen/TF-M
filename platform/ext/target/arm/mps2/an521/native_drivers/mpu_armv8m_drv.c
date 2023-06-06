@@ -75,9 +75,10 @@ FIH_RET_TYPE(enum mpu_armv8m_error_t) mpu_armv8m_region_enable(
     if ((region_cfg->region_base & ~MPU_RBAR_BASE_Msk) != 0) {
         FIH_RET(fih_int_encode(MPU_ARMV8M_ERROR));
     }
-    /* region_limit doesn't need to be aligned but the scatter
-     * file needs to be setup to ensure that partitions do not overlap.
-     */
+
+    if ((region_cfg->region_limit & ~MPU_RLAR_LIMIT_Msk) != 0) {
+        FIH_RET(fih_int_encode(MPU_ARMV8M_ERROR));
+    }
 
     ctrl_before = mpu->CTRL;
     mpu->CTRL = 0;

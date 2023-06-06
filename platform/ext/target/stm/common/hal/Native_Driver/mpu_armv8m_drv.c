@@ -121,9 +121,11 @@ enum mpu_armv8m_error_t mpu_armv8m_region_enable(
   {
     return MPU_ARMV8M_ERROR;
   }
-  /* region_limit doesn't need to be aligned but the scatter
-   * file needs to be setup to ensure that partitions do not overlap.
-   */
+
+  if ((region_cfg->region_limit & ~MPU_RLAR_LIMIT_Msk) != 0) {
+    return MPU_ARMV8M_ERROR;
+  }
+
   /* don't disable MPU */
 
   mpu->RNR  = region_cfg->region_nr & MPU_RNR_REGION_Msk;
@@ -168,9 +170,11 @@ enum mpu_armv8m_error_t mpu_armv8m_region_enable_check(
   {
     return MPU_ARMV8M_ERROR;
   }
-  /* region_limit doesn't need to be aligned but the scatter
-   * file needs to be setup to ensure that partitions do not overlap.
-   */
+
+  if ((region_cfg->region_limit & ~MPU_RLAR_LIMIT_Msk) != 0) {
+    return MPU_ARMV8M_ERROR;
+  }
+
   /* don't disable MPU */
 
   mpu->RNR  = region_cfg->region_nr & MPU_RNR_REGION_Msk;
