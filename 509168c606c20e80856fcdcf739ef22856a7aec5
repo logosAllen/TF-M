@@ -22,6 +22,30 @@
       },
       "revId": "509168c606c20e80856fcdcf739ef22856a7aec5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57d24bf4_ee46e573",
+        "filename": "secure_fw/partitions/protected_storage/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-06-06T06:38:21Z",
+      "side": 1,
+      "message": "I added this var \u0027ITS_SOURCE_PATH\u0027 here so it is consistent in use with lines 50-59",
+      "parentUuid": "07ae8dc9_b741dadd",
+      "range": {
+        "startLine": 26,
+        "startChar": 51,
+        "endLine": 26,
+        "endChar": 66
+      },
+      "revId": "509168c606c20e80856fcdcf739ef22856a7aec5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
