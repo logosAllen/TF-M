@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07ae8dc9_b741dadd",
+        "filename": "secure_fw/partitions/protected_storage/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-06-06T03:18:59Z",
+      "side": 1,
+      "message": "Why not just\n\n   $\u003c$\u003cBOOL:${PLATFORM_HAS_PS_WITHOUT_ITS}\u003e:${CMAKE_CURRENT_SOURCE_DIR}/../internal_trusted_storage\u003e",
+      "range": {
+        "startLine": 26,
+        "startChar": 51,
+        "endLine": 26,
+        "endChar": 66
+      },
+      "revId": "509168c606c20e80856fcdcf739ef22856a7aec5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
