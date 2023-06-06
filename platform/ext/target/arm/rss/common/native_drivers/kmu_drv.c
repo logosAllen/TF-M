@@ -21,9 +21,9 @@
 
 #include "kmu_drv.h"
 
-#ifdef KMU_CONFIG_EXTERNAL_SECURE_WORD_COPY
-#include "secure_word_copy.h"
-#endif /* KMU_CONFIG_EXTERNAL_SECURE_WORD_COPY */
+#ifdef KMU_CONFIG_EXTERNAL_DPA_HARDENED_WORD_COPY
+#include "dpa_hardened_word_copy.h"
+#endif /* KMU_CONFIG_EXTERNAL_DPA_HARDENED_WORD_COPY */
 
 struct _kmu_reg_map_t {
     volatile uint32_t kmubc;
@@ -289,14 +289,14 @@ enum kmu_error_t kmu_set_key(struct kmu_dev_t *dev, uint32_t slot, uint8_t *key,
         return err;
     }
 
-#ifndef KMU_CONFIG_EXTERNAL_SECURE_WORD_COPY
+#ifndef KMU_CONFIG_EXTERNAL_DPA_HARDENED_WORD_COPY
     for (idx = 0; idx < key_len / sizeof(uint32_t); idx++) {
         p_kmu->kmuksk[slot][idx] = p_key_word[idx];
     }
 #else
     (void)idx;
-    secure_word_copy(p_kmu->kmuksk[slot], p_key_word, key_len / sizeof(uint32_t));
-#endif /* KMU_CONFIG_EXTERNAL_SECURE_WORD_COPY */
+    dpa_hardened_word_copy(p_kmu->kmuksk[slot], p_key_word, key_len / sizeof(uint32_t));
+#endif /* KMU_CONFIG_EXTERNAL_DPA_HARDENED_WORD_COPY */
 
     if (p_kmu->kmuis & KMU_KMISR_MWKSW_MASK) {
         p_kmu->kmuis &= ~KMU_KMISR_MWKSW_MASK;
@@ -331,14 +331,14 @@ enum kmu_error_t kmu_get_key(struct kmu_dev_t *dev, uint32_t slot, uint8_t *buf,
         return err;
     }
 
-#ifndef KMU_CONFIG_EXTERNAL_SECURE_WORD_COPY
+#ifndef KMU_CONFIG_EXTERNAL_DPA_HARDENED_WORD_COPY
     for (idx = 0; idx < buf_len / sizeof(uint32_t); idx++) {
         p_buf_word[idx] = p_kmu->kmuksk[slot][idx];
     }
 #else
     (void)idx;
-    secure_word_copy(p_buf_word, p_kmu->kmuksk[slot], buf_len / sizeof(uint32_t));
-#endif /* KMU_CONFIG_EXTERNAL_SECURE_WORD_COPY */
+    dpa_hardened_word_copy(p_buf_word, p_kmu->kmuksk[slot], buf_len / sizeof(uint32_t));
+#endif /* KMU_CONFIG_EXTERNAL_DPA_HARDENED_WORD_COPY */
 
     return KMU_ERROR_NONE;
 }
