@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efbea82e_1f281118",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-06-06T13:23:48Z",
+      "side": 1,
+      "message": "CI reports:\n b_u585i_iot02a_ARMCLANG_2_RegS_RegNS_Release_BL2\t-1\n b_u585i_iot02a_GCC_1_RegS_RegNS_Release_BL2\t-1\nAll other are OK.\n\nBut is not clear where to get the error logs.\nCan anybody point to them?",
+      "revId": "9cfb2ebbadf88c6de6d2788d0ba100aa9b7e5fd7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
