@@ -44,8 +44,8 @@ cc3xx_err_t cc3xx_kdf_cmac(cc3xx_aes_key_id_t key_id, const uint32_t *key,
                                      sizeof(l_total_length));
         cc3xx_aes_finish(cmac_buf);
 
-        cc3xx_secure_word_copy((void *)output_key + output_idx, cmac_buf,
-                               sizeof(cmac_buf) / sizeof(uint32_t));
+        cc3xx_dpa_hardened_word_copy((void *)output_key + output_idx, cmac_buf,
+                                     sizeof(cmac_buf) / sizeof(uint32_t));
         i_idx += 1;
     }
 

@@ -19,7 +19,7 @@ get_supported_region_count
 host_flash_atu_init_regions_for_image
 host_flash_atu_uninit_regions
 kmu_init
-kmu_set_key
+kmu_get_key_buffer_ptr
 kmu_set_key_locked
 kmu_set_slot_invalid
 pq_crypto_verify
