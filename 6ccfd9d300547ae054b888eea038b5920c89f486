@@ -160,6 +160,24 @@
       "parentUuid": "10601980_91e9e3d1",
       "revId": "6ccfd9d300547ae054b888eea038b5920c89f486",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeb8da85_f071bbc1",
+        "filename": "interface/include/psa/initial_attestation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-06-06T08:06:52Z",
+      "side": 0,
+      "message": "\u003e one claim is the software components which depend on how many components exist on the platform\n\nIt relies more on whether those SW components are enabled, according to actual usage scenarios. TF-M implementation just provides a default MAX value. It is expected that this value shall be adjusted during port/integration.\n\nIn other words, even if it requires a platform specific MAX_TOKEN_SIZE， this platform specific value shall be override PSA MAX_TOKEN_SIZE variable. NS side only refers to PSA MAX_TOKEN_SIZE exported by TF-M.\nIt is another topic how platform specific MAX_TOKEN_SIZE is defined and aligned with PSA one.",
+      "parentUuid": "10601980_91e9e3d1",
+      "revId": "6ccfd9d300547ae054b888eea038b5920c89f486",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
