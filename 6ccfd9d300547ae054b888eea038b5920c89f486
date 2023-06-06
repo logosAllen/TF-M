@@ -214,6 +214,24 @@
       "parentUuid": "7ac6cea3_97c1b0f6",
       "revId": "6ccfd9d300547ae054b888eea038b5920c89f486",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79186500_97590257",
+        "filename": "interface/include/psa/initial_attestation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-06-06T10:15:35Z",
+      "side": 0,
+      "message": "\u003e  NS side more usually adopts static memory allocation.\n\nConfirm. The PSA Arch tests allocate the static buffer.",
+      "parentUuid": "a10d5e8c_674bc992",
+      "revId": "6ccfd9d300547ae054b888eea038b5920c89f486",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
