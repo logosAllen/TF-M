@@ -33,6 +33,24 @@
       "message": "Please check CI, something is wrong with it.\nI was able to build locally without errors.",
       "revId": "b88b443f8c050b654674095b5f297551d2076169",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3603e63_de34653d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-06-06T14:19:14Z",
+      "side": 1,
+      "message": "\u003eSo, I think it make sense to define configuration in following order:\n\u003e1. Project options\n\u003e2. Target/Platform options\n\u003e3. TF-M options\n\nThis sequence is valid.\n\n\u003e#undef TARGET_CONFIGURATION_VAR1\n\nThe goal is to avoid #undef.\n#undef are not allowed by MISRA.",
+      "parentUuid": "774c8c39_e00895c5",
+      "revId": "b88b443f8c050b654674095b5f297551d2076169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
