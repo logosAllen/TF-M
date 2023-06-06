@@ -16,6 +16,23 @@
       "message": "How we expects that user will be able to overwrite configuration of some variables in project file?\nLet\u0027s assume that we have some TARGET_CONFIGURATION_VAR1 that has default value `5` set in TARGET_CONFIG_HEADER_FILE.\n#ifndef TARGET_CONFIGURATION_VAR1\n#define TARGET_CONFIGURATION_VAR1   5\n#endif\n\nSo, with a new changes PROJECT_CONFIG_HEADER_FILE will be able to change the value of TARGET_CONFIGURATION_VAR1 by undef/define sequence:\n#undef TARGET_CONFIGURATION_VAR1\n#define TARGET_CONFIGURATION_VAR1   1\n\nBut what if there are other options defined by target in TARGET_CONFIG_HEADER_FILE that are dependent on TARGET_CONFIGURATION_VAR1? It means that such options will be defined using TARGET_CONFIGURATION_VAR1\u003d5 (defined by target), while compilation of files will be done with TARGET_CONFIGURATION_VAR1\u003d1 (redefined by project). It\u0027s look we can get inconsistency in such case.\n\nSo, I think it make sense to define configuration in following order:\n1. Project options\n2. Target/Platform options\n3. TF-M options\n\nAnd use #if/#defined/#endif in all configuration and avoid #undef as much as possible.",
       "revId": "b88b443f8c050b654674095b5f297551d2076169",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31e0920b_34595d63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-06-06T14:14:43Z",
+      "side": 1,
+      "message": "Please check CI, something is wrong with it.\nI was able to build locally without errors.",
+      "revId": "b88b443f8c050b654674095b5f297551d2076169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
