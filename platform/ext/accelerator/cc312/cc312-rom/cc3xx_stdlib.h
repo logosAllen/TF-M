@@ -27,8 +27,8 @@ extern "C" {
  * \param[in]  src               Source buffer to copy from.
  * \param[in]  word_count        The amount of words to copy.
  */
-void cc3xx_secure_word_copy(volatile uint32_t *dst, volatile const uint32_t *src,
-                            size_t word_count);
+void cc3xx_dpa_hardened_word_copy(volatile uint32_t *dst,
+                                  volatile const uint32_t *src, size_t word_count);
 
 #ifdef __cplusplus
 }
