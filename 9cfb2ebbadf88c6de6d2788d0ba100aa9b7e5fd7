@@ -51,6 +51,24 @@
       "message": "MBEDTLS_PSA_CRYPTO_KEY_ID_ENCODES_OWNER is enabled in https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/platform/CMakeLists.txt#n165 and https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/secure_fw/partitions/crypto/CMakeLists.txt#n69, unconditionally.\nThere is already a check to make sure this flag is enabled: https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/secure_fw/partitions/crypto/crypto_library.c#n51\n\nIt should be unnecessary to duplicate the setting.",
       "revId": "9cfb2ebbadf88c6de6d2788d0ba100aa9b7e5fd7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75068778_7f73b345",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-06-07T08:04:42Z",
+      "side": 1,
+      "message": "Please look at the warning.\nThe original MBEDTLS_PSA_CRYPTO_KEY_ID_ENCODES_OWNER is checked by #ifdef, so no sense to define it as 1 or 0. Please fix it.\n\n\nDiscovered the problematic commit: (3.23.2023)SHA-1: 34a0ffd0d14bf98c8dc517e3982c4ed8cec9f56f\n* Crypto: Reduce diverging PSA Crypto headers between TF-M and Mbed TLS\n\n1)It has broke the MBEDTLS_PSA_CRYPTO_KEY_ID_ENCODES_OWNER support.\n2)If to make MBEDTLS_PSA_CRYPTO_KEY_ID_ENCODES_OWNER global, the TFM is not compliable \u003d\u003e something wrong with MBEDTLS_PSA_CRYPTO_KEY_ID_ENCODES_OWNER  support, it masked by cmake. \n\nThe TFM is not compliable for non-CMAKE project!\nThe workaround is to have MBEDTLS_PSA_CRYPTO_KEY_ID_ENCODES_OWNER in the mbedtls configuration file, as it is not possible to make it global.\nThe issue has occurred with the mentioned problematic commit.",
+      "parentUuid": "cf79c5f8_c4f39867",
+      "revId": "9cfb2ebbadf88c6de6d2788d0ba100aa9b7e5fd7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
