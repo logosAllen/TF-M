@@ -166,6 +166,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "752573dc_9e95d1fc",
+        "filename": "config/tests/config_test_psa_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-06-07T08:42:39Z",
+      "side": 1,
+      "message": "Yes. \nBy my experience 512 is enough for PSA tests. \nBut did not want to break something. \nLets it will  be improved by a PSA test owner.",
+      "parentUuid": "feb71972_a740cad8",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 6
+      },
+      "revId": "b88b443f8c050b654674095b5f297551d2076169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58fbb97f_cc718597",
