@@ -141,6 +141,46 @@
       "parentUuid": "c4b9ee01_3e711ea2",
       "revId": "b88b443f8c050b654674095b5f297551d2076169",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feb71972_a740cad8",
+        "filename": "config/tests/config_test_psa_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-06-07T08:36:58Z",
+      "side": 1,
+      "message": "The #else branch can be removed to let other config file to set ITS_MAX_ASSET_SIZE.\nIt should simplify this logic a bit.",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 6
+      },
+      "revId": "b88b443f8c050b654674095b5f297551d2076169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58fbb97f_cc718597",
+        "filename": "config/tests/config_test_psa_api.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-06-07T08:36:58Z",
+      "side": 1,
+      "message": "Why not wrapping the following defines as those above?",
+      "revId": "b88b443f8c050b654674095b5f297551d2076169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
