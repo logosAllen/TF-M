@@ -141,6 +141,23 @@
       "parentUuid": "9267b28d_fa9c7b29",
       "revId": "9cfb2ebbadf88c6de6d2788d0ba100aa9b7e5fd7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49d3d0bd_02bc0b79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-06-07T09:13:39Z",
+      "side": 1,
+      "message": "Hi, This can\u0027t be set in the mbed tls config file because the same file is used by both the service implementation and the users of the APIs (either NS applications or S services). If the users of the APIs see this config option, the wrong definitions will be picked up in the PSA Crypto headers for the mbedtls_svc_key_id_t type. I understand that non-cmake users will have to deal with this in their own way, but we can\u0027t accept this solution. One other approach could be to separate the config files between the service and the users of the API (i.e. duplicate the config files and make sure that only the one for the service has this defined).",
+      "revId": "9cfb2ebbadf88c6de6d2788d0ba100aa9b7e5fd7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
