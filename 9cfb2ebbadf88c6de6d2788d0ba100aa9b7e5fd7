@@ -69,6 +69,24 @@
       "parentUuid": "cf79c5f8_c4f39867",
       "revId": "9cfb2ebbadf88c6de6d2788d0ba100aa9b7e5fd7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2333e707_7278ed06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-06-07T08:24:25Z",
+      "side": 1,
+      "message": "\u003e The TFM is not compliable for non-CMAKE project!\nI understand your concern now. Need Antonio\u0027s input to clarify if it is essential to enforce this flag in cmake.\n\n\u003e The original MBEDTLS_PSA_CRYPTO_KEY_ID_ENCODES_OWNER is checked by #ifdef, so no sense to define it as 1 or 0. Please fix it.\n\nI don\u0027t get the point. This warning doesn\u0027t specify this flag must be 1 or 0. It just says to select this flag. Can you give a more detailed suggestion?",
+      "parentUuid": "75068778_7f73b345",
+      "revId": "9cfb2ebbadf88c6de6d2788d0ba100aa9b7e5fd7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
