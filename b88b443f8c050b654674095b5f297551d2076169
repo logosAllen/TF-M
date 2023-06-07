@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40244ad1_ca29480e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-06-07T09:00:03Z",
+      "side": 1,
+      "message": "As the platform configuration had #undef for every parameter, it means that the platform configuration needs a higher priority.",
+      "parentUuid": "5a00ab73_d26b0f28",
+      "range": {
+        "startLine": 9,
+        "startChar": 2,
+        "endLine": 9,
+        "endChar": 55
+      },
+      "revId": "b88b443f8c050b654674095b5f297551d2076169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "160e461a_028bbacf",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-07T08:46:46Z",
       "side": 1,
       "message": "I think TF-M already supports this.",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 65
+      },
+      "revId": "b88b443f8c050b654674095b5f297551d2076169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d636bcba_a04df4aa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-06-07T09:00:03Z",
+      "side": 1,
+      "message": "No. It was not possible to change the profile configuration parameters.",
+      "parentUuid": "160e461a_028bbacf",
       "range": {
         "startLine": 11,
         "startChar": 2,
