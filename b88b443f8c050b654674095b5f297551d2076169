@@ -69,6 +69,24 @@
       "parentUuid": "c3603e63_de34653d",
       "revId": "b88b443f8c050b654674095b5f297551d2076169",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b19870bd_457bc19a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-06-07T06:56:11Z",
+      "side": 1,
+      "message": "Because:\n1. Project options \u003d Project/CMAKE global definitions.\n2. Target/Platform options \u003d Platform configuration file \u003d TARGET_CONFIG_HEADER_FILE.\n3. TFM Options \u003d Profile configuration file \u003d PROJECT_CONFIG_HEADER_FILE.",
+      "parentUuid": "f30b8361_31355cbd",
+      "revId": "b88b443f8c050b654674095b5f297551d2076169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
