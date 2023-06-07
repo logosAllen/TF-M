@@ -16,6 +16,24 @@
       "message": "Note that CI is expected to fail here due to Clang issue. The issue is fixed in https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/21280 ",
       "revId": "2a946b1b7ea2207b6312475c05e4db13372b2cd5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84e4801b_5dcc0b00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-06-07T08:46:41Z",
+      "side": 1,
+      "message": "Is it possible to swap those 2 patches and enable CI to verify them?",
+      "parentUuid": "9309d40f_9f91f0a7",
+      "revId": "2a946b1b7ea2207b6312475c05e4db13372b2cd5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
