@@ -206,6 +206,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d43e418f_b1d3fa5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-07T08:55:15Z",
+      "side": 1,
+      "message": "Hi guys,\nThe naming of the project config file could be misleading while it is the highest priority config file.\nIt is a \"user config\" file. The \"project\" refers to a specific application that will have its preferences on the configurations.\nProfiles are some reference ones.\n\nThe target config file is used to override config options that must be set the specific values to meet the target platform\u0027s requirements.\n\nAnd then the \"config_base\" is all the default values.\n\nSo please do not change the order.\nFor the \"#undef\" issue, probabaly those config options are not really \"user configs\" so they should not be changed by \"project/user\" config files.\nI think error checks on those options might be better.",
+      "parentUuid": "5850d606_e718a131",
+      "revId": "b88b443f8c050b654674095b5f297551d2076169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88d990c7_4516ef9e",
