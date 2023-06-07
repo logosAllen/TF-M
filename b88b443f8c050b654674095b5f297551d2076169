@@ -241,6 +241,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cb6484d9_f0afc835",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-07T09:20:29Z",
+      "side": 1,
+      "message": "I\u0027m wondering if the target config files and project config files are naturally \"conflict\" with each other.\nThis means neither of them should change the config options in the other.\nTarget config files should only focus on HW limitations and project files only on use-case stuffs.\nAnd then probably the \"#ifdef\" could be unnecessary as it should be an error that both files set the same config option and letting the compile throw redefinition error should be good enough?",
+      "parentUuid": "032cb46b_17b13fb2",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 65
+      },
+      "revId": "b88b443f8c050b654674095b5f297551d2076169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "774c8c39_e00895c5",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
