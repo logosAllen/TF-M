@@ -105,6 +105,24 @@
       "parentUuid": "31e0920b_34595d63",
       "revId": "b88b443f8c050b654674095b5f297551d2076169",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4b9ee01_3e711ea2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2023-06-07T08:14:42Z",
+      "side": 1,
+      "message": "If this list is correct than:\n1. It make sense to use better naming for TF-M Options, because we have TFM_ prefix for TF-M specific stuff, so why would PROJECT_CONFIG_HEADER_FILE is used instead of TFM_CONFIG_HEADER_FILE or something like this?\n2. There is no project options (#1) included in config_tfm.h.",
+      "parentUuid": "b19870bd_457bc19a",
+      "revId": "b88b443f8c050b654674095b5f297551d2076169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
