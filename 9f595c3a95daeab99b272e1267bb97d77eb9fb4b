@@ -72,6 +72,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a84d79e_be9f8a04",
+        "filename": "platform/ext/target/arm/rss/tc/cmsis_drivers/rss_expansion_driver_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2023-06-07T16:43:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "461deee7_7d9c3af4",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 47
+      },
+      "revId": "9f595c3a95daeab99b272e1267bb97d77eb9fb4b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "56646745_3333bc28",
         "filename": "platform/ext/target/arm/rss/tc/device/rss_expansion_device_cfg.h",
         "patchSetId": 2
@@ -95,6 +119,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b632675d_5fda93a4",
+        "filename": "platform/ext/target/arm/rss/tc/device/rss_expansion_device_cfg.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2023-06-07T16:43:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "56646745_3333bc28",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 1
+      },
+      "revId": "9f595c3a95daeab99b272e1267bb97d77eb9fb4b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4e974a4_54898662",
         "filename": "platform/ext/target/arm/rss/tc/device/rss_expansion_device_cfg.h",
         "patchSetId": 2
@@ -106,6 +154,24 @@
       "writtenOn": "2023-06-07T15:29:20Z",
       "side": 1,
       "message": "These are technically host options, since they relate to how the MHUs are connected between the RSS and host system.",
+      "revId": "9f595c3a95daeab99b272e1267bb97d77eb9fb4b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4212e216_0cdd9d8f",
+        "filename": "platform/ext/target/arm/rss/tc/device/rss_expansion_device_cfg.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2023-06-07T16:43:01Z",
+      "side": 1,
+      "message": "I thought that a host device was a device in the host address space thus requiring an atu to access. The MHU devices are local peripherals for communicating with host devices.\n\nI can see where you are coming from though, they are more tightly coupled to the host devices.\n\nIf MHU is removed from here then these will be empty files for tc and will only have one item for fremont.\n\nWhat if I renamed the current rss_expansion_driver_config.h to host_driver_config.h as it really only has host devices then add an option for RSS_EXPANSION and guard the includes for rss_expansion* behind it. That way we can eliminate all these empty files for tc but can still use them for fremont?",
+      "parentUuid": "f4e974a4_54898662",
       "revId": "9f595c3a95daeab99b272e1267bb97d77eb9fb4b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },

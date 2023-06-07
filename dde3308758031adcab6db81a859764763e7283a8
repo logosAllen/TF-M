@@ -16,6 +16,24 @@
       "message": "As with the other ones, I prefer the pattern of having the main file be in common and then including a file from the platform - it has the advantage of slightly more precise naming - i.e. we\u0027d be including the rss_expansion_device_cfg.h and the host_device_cfg.h and it\u0027s easier to reason about where the config for a particular device should be IMO.",
       "revId": "dde3308758031adcab6db81a859764763e7283a8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc74e417_f2e04511",
+        "filename": "platform/ext/target/arm/rss/common/device/config/common_device_cfg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2023-06-07T16:43:01Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "5eac4ca1_333cc51a",
+      "revId": "dde3308758031adcab6db81a859764763e7283a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
