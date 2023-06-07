@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bebd5756_eb9d9bd1",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-06-07T23:39:32Z",
+      "side": 1,
+      "message": "This call is going to be problematic when this code does actually get executed. msg is on the stack of the partition, and the check for memory accessibility will reject a write to it from the ns_agent_mailbox partition. The memory check HAL API is based on boundaries, which are associated with partitions. So tfm_hal_memory_check() can\u0027t distinguish between ns_agent_mailbox calling psa_get() for itself here or on behalf of the NSPE.\n\nI guess we need to modify the memory check HAL API.",
+      "revId": "0a0a0868b858652d6f7ff919bb6392cf759d9800",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
