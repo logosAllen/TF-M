@@ -311,6 +311,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "046f9ced_80fa5571",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-06-07T10:18:43Z",
+      "side": 1,
+      "message": "The real use case, if you need to enable the storage emulation in RAM, which is disabled by default.\nSo, the #ifef is must have.",
+      "parentUuid": "bc98a5ae_b5519f55",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 65
+      },
+      "revId": "b88b443f8c050b654674095b5f297551d2076169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "774c8c39_e00895c5",
