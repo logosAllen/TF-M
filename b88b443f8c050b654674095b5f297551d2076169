@@ -274,6 +274,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d6a5c9fa_8671321f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-07T09:01:26Z",
+      "side": 1,
+      "message": "And then of course, profile config files should only set a small set of config options which make them different profiles.\nThey look like contain almost all the header file config options now.",
+      "parentUuid": "d43e418f_b1d3fa5d",
+      "revId": "b88b443f8c050b654674095b5f297551d2076169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "88d990c7_4516ef9e",
         "filename": "config/profile/config_profile_large.h",
         "patchSetId": 1
