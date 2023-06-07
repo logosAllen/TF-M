@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a00ab73_d26b0f28",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-07T08:46:46Z",
+      "side": 1,
+      "message": "Can you give any background? The necessity of the high priority?",
+      "range": {
+        "startLine": 9,
+        "startChar": 2,
+        "endLine": 9,
+        "endChar": 55
+      },
+      "revId": "b88b443f8c050b654674095b5f297551d2076169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "160e461a_028bbacf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-07T08:46:46Z",
+      "side": 1,
+      "message": "I think TF-M already supports this.",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 65
+      },
+      "revId": "b88b443f8c050b654674095b5f297551d2076169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "774c8c39_e00895c5",
@@ -156,6 +202,29 @@
       "writtenOn": "2023-06-07T08:44:40Z",
       "side": 1,
       "message": "CI fails due to conflict with CI patch. This CI patch shall be updated as well and a static CI shall be run instead.\nLoop Xinyu Zhang in to help.",
+      "revId": "b88b443f8c050b654674095b5f297551d2076169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88d990c7_4516ef9e",
+        "filename": "config/profile/config_profile_large.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-07T08:46:46Z",
+      "side": 1,
+      "message": "These config_profile*.h and config_baseh files have same structure and contents. Can we make a template and use tools to generate these files?\n\nIt is not related with this patch while I just think there are two many macro statements.",
+      "range": {
+        "startLine": 14,
+        "startChar": 8,
+        "endLine": 14,
+        "endChar": 42
+      },
       "revId": "b88b443f8c050b654674095b5f297551d2076169",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
