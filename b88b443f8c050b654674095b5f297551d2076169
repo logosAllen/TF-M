@@ -265,6 +265,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "acffacfe_079cd59b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2023-06-07T09:52:57Z",
+      "side": 1,
+      "message": "Kevin, I don\u0027t agree. I think \"#ifdef\" will be very useful with Target/Project settings. Target can provide some features that have configuration. And it means that target needs to provide default configuration for such feature. And using project configuration header that is included before target/TF-M configuration headers is a good place. So, it means that target configuration must use #ifdef\" construction to define default options.\n\nActually we need same approach for TF-M options, so it will be possible to tailor configuration to project`s needs without patching TF-M.",
+      "parentUuid": "cb6484d9_f0afc835",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 65
+      },
+      "revId": "b88b443f8c050b654674095b5f297551d2076169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "774c8c39_e00895c5",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
