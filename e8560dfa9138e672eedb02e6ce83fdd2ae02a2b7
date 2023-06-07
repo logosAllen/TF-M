@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "70d013cf_79a5badf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-06-07T13:27:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "555be0c4_1529cdc2",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 44
+      },
+      "revId": "e8560dfa9138e672eedb02e6ce83fdd2ae02a2b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fb75b042_a3863271",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -58,6 +82,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95047f64_e0629a08",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-06-07T13:27:10Z",
+      "side": 1,
+      "message": "Ack. When I started implementing, initial thought was to have temporary workaround for specific platform requirements. But now since major rework is done, I agree with your idea as it is more of TFM Configuration rather than platform specific.",
+      "parentUuid": "8f86893f_c6bf2f68",
+      "revId": "e8560dfa9138e672eedb02e6ce83fdd2ae02a2b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea318792_2cdfbac2",
@@ -71,6 +113,30 @@
       "writtenOn": "2023-06-07T03:42:47Z",
       "side": 1,
       "message": "I think the original patch is reserve ITS as a partition. In that case, it is a work around. But now this patch has changed the solution. So the words like \"work around\" can be removed and instead, new guides introducing the new solution should be added.",
+      "range": {
+        "startLine": 152,
+        "startChar": 9,
+        "endLine": 154,
+        "endChar": 0
+      },
+      "revId": "e8560dfa9138e672eedb02e6ce83fdd2ae02a2b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "555a723b_bd40a4de",
+        "filename": "docs/integration_guide/services/tfm_ps_integration_guide.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-06-07T13:27:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ea318792_2cdfbac2",
       "range": {
         "startLine": 152,
         "startChar": 9,
@@ -104,6 +170,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "822894e9_f816352d",
+        "filename": "interface/src/tfm_its_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-06-07T13:27:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e4804393_64c6bf27",
+      "range": {
+        "startLine": 21,
+        "startChar": 13,
+        "endLine": 21,
+        "endChar": 24
+      },
+      "revId": "e8560dfa9138e672eedb02e6ce83fdd2ae02a2b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7435293f_a8722c00",
@@ -121,6 +211,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2a15b84_2af1f76e",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-06-07T13:27:10Z",
+      "side": 1,
+      "message": "Ack. Thank you for pointing this out!",
+      "parentUuid": "7435293f_a8722c00",
+      "revId": "e8560dfa9138e672eedb02e6ce83fdd2ae02a2b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "180b7dd2_f8d65b47",
@@ -134,6 +242,24 @@
       "writtenOn": "2023-06-07T03:42:47Z",
       "side": 1,
       "message": "Similar to the set interface, the buffer of PS partition can be accessed directly just like #if PSA_FRAMEWORK_HAS_MM_IOVEC \u003d\u003d 1 in line 413.",
+      "revId": "e8560dfa9138e672eedb02e6ce83fdd2ae02a2b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "544b490f_1a84c3c6",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-06-07T13:27:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "180b7dd2_f8d65b47",
       "revId": "e8560dfa9138e672eedb02e6ce83fdd2ae02a2b7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -161,6 +287,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa222056_439220d4",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_its_req_mngr.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-06-07T13:27:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "51e21b4f_adc28982",
+      "range": {
+        "startLine": 191,
+        "startChar": 1,
+        "endLine": 192,
+        "endChar": 35
+      },
+      "revId": "e8560dfa9138e672eedb02e6ce83fdd2ae02a2b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3ae2ce8_6e1a8baf",
@@ -174,6 +324,30 @@
       "writtenOn": "2023-06-07T03:42:47Z",
       "side": 1,
       "message": "Is PLATFORM_HAS_PS_WITHOUT_ITS also used outside tfm_app_rot_partition_ps?",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 10
+      },
+      "revId": "e8560dfa9138e672eedb02e6ce83fdd2ae02a2b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b358f78_a93e623c",
+        "filename": "secure_fw/partitions/protected_storage/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-06-07T13:27:10Z",
+      "side": 1,
+      "message": "Ack. Nope. I\u0027ve made it private now.",
+      "parentUuid": "c3ae2ce8_6e1a8baf",
       "range": {
         "startLine": 82,
         "startChar": 4,
