@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "555be0c4_1529cdc2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-07T03:42:47Z",
+      "side": 1,
+      "message": "In the new solution, there is even no ITS partition. So better reword this commit message.",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 44
+      },
+      "revId": "e8560dfa9138e672eedb02e6ce83fdd2ae02a2b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "fb75b042_a3863271",
@@ -31,6 +54,132 @@
       "writtenOn": "2023-06-06T15:57:31Z",
       "side": 1,
       "message": "This one still seems odd to me. If the platform supports this mode of operation, I can\u0027t build TF-M without PS. But what if I only need the crypto features of TF-M? Apparently I have to use a different platform...\n\nI think it\u0027s the name of the new config - the way it\u0027s named seems to describe a platform feature, but maybe this is a TF-M config and so should be something like CONFIG_TFM_PS_WITHOUT_ITS. The fact that this change doesn\u0027t set it in any platform seems to confirm that.",
+      "revId": "e8560dfa9138e672eedb02e6ce83fdd2ae02a2b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea318792_2cdfbac2",
+        "filename": "docs/integration_guide/services/tfm_ps_integration_guide.rst",
+        "patchSetId": 5
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-07T03:42:47Z",
+      "side": 1,
+      "message": "I think the original patch is reserve ITS as a partition. In that case, it is a work around. But now this patch has changed the solution. So the words like \"work around\" can be removed and instead, new guides introducing the new solution should be added.",
+      "range": {
+        "startLine": 152,
+        "startChar": 9,
+        "endLine": 154,
+        "endChar": 0
+      },
+      "revId": "e8560dfa9138e672eedb02e6ce83fdd2ae02a2b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4804393_64c6bf27",
+        "filename": "interface/src/tfm_its_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-07T03:42:47Z",
+      "side": 1,
+      "message": "I suggest moving the implementation of these APIs into a separate file in the PLATFORM_HAS_PS_WITHOUT_ITS case. And put that file in the PS partition. In this case, these APIs are no more partition user interfaces.",
+      "range": {
+        "startLine": 21,
+        "startChar": 13,
+        "endLine": 21,
+        "endChar": 24
+      },
+      "revId": "e8560dfa9138e672eedb02e6ce83fdd2ae02a2b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7435293f_a8722c00",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-07T03:42:47Z",
+      "side": 1,
+      "message": "In case of PLATFORM_HAS_PS_WITHOUT_ITS, the input buffer does not need a copy write a buffer size and then loop. The data from the PS upper layer can be used directly just like the case of PSA_FRAMEWORK_HAS_MM_IOVEC \u003d\u003d 1.",
+      "revId": "e8560dfa9138e672eedb02e6ce83fdd2ae02a2b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "180b7dd2_f8d65b47",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-07T03:42:47Z",
+      "side": 1,
+      "message": "Similar to the set interface, the buffer of PS partition can be accessed directly just like #if PSA_FRAMEWORK_HAS_MM_IOVEC \u003d\u003d 1 in line 413.",
+      "revId": "e8560dfa9138e672eedb02e6ce83fdd2ae02a2b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51e21b4f_adc28982",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_its_req_mngr.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-07T03:42:47Z",
+      "side": 1,
+      "message": "This condition can be removed. See comment at https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/21214/5/secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c#340",
+      "range": {
+        "startLine": 191,
+        "startChar": 1,
+        "endLine": 192,
+        "endChar": 35
+      },
+      "revId": "e8560dfa9138e672eedb02e6ce83fdd2ae02a2b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3ae2ce8_6e1a8baf",
+        "filename": "secure_fw/partitions/protected_storage/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-07T03:42:47Z",
+      "side": 1,
+      "message": "Is PLATFORM_HAS_PS_WITHOUT_ITS also used outside tfm_app_rot_partition_ps?",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 10
+      },
       "revId": "e8560dfa9138e672eedb02e6ce83fdd2ae02a2b7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
