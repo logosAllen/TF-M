@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2759b08_42819022",
+        "filename": "platform/ext/target/arm/rss/common/device/config/device_cfg.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-06-07T15:24:30Z",
+      "side": 1,
+      "message": "This isn\u0027t conceptually the same as `host_device_cfg.h`, so we shouldn\u0027t merge them. `host_device_cfg.h` is for drivers for the host system, whereas `rss_expansion_device_cfg.h` is for peripherals attached to the RSS subsystem via the expansion bus. It\u0027s less confusing to separate them, and may be useful if we have an RSS subsystem that is reused for multiple host devices.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 1
+      },
+      "revId": "9f595c3a95daeab99b272e1267bb97d77eb9fb4b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
