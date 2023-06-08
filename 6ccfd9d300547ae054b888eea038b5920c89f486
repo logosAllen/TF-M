@@ -322,6 +322,24 @@
       "parentUuid": "9e8894e8_75f95550",
       "revId": "6ccfd9d300547ae054b888eea038b5920c89f486",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c56f7bc6_d6511f98",
+        "filename": "interface/include/psa/initial_attestation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-06-08T04:20:39Z",
+      "side": 0,
+      "message": "Hi all, I propose an approach based on cmake configure_file(): https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/21379.\nIt also requires a change in delegated attestation: https://review.trustedfirmware.org/c/TF-M/tf-m-extras/+/21378",
+      "parentUuid": "c46f9e5f_6ef068ff",
+      "revId": "6ccfd9d300547ae054b888eea038b5920c89f486",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
