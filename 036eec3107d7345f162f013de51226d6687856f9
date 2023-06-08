@@ -66,6 +66,72 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de461e25_2219d2a8",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-08T09:22:40Z",
+      "side": 1,
+      "message": "Hmmm, provides should be OK as there the subject is the MM-IOVEC feature.",
+      "parentUuid": "c0a9238a_2c6a9ab3",
+      "range": {
+        "startLine": 289,
+        "startChar": 39,
+        "endLine": 289,
+        "endChar": 40
+      },
+      "revId": "036eec3107d7345f162f013de51226d6687856f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e272c43_c597e732",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-08T09:22:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "18a8daba_c24bed02",
+      "range": {
+        "startLine": 289,
+        "startChar": 0,
+        "endLine": 289,
+        "endChar": 13
+      },
+      "revId": "036eec3107d7345f162f013de51226d6687856f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87520562_191eb1e4",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-08T09:22:40Z",
+      "side": 1,
+      "message": "Later there is one so I think no need to duplicate it here.",
+      "parentUuid": "0571122f_5a7a3fe0",
+      "revId": "036eec3107d7345f162f013de51226d6687856f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b74c00c5_90583135",
         "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
         "patchSetId": 1
@@ -89,6 +155,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd3e5b68_4fa72a83",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-08T09:22:40Z",
+      "side": 1,
+      "message": "\"only\" here means the Secure Partition is allowed to use the MM-IOVEC APIs.\nThis is to prevent unintentional usage of the MM-IOVEC feature because it reduces some securities.",
+      "parentUuid": "b74c00c5_90583135",
+      "range": {
+        "startLine": 291,
+        "startChar": 45,
+        "endLine": 291,
+        "endChar": 49
+      },
+      "revId": "036eec3107d7345f162f013de51226d6687856f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e165271_17bdf7ce",
         "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
         "patchSetId": 1
@@ -100,6 +190,30 @@
       "writtenOn": "2023-06-08T06:13:31Z",
       "side": 1,
       "message": "\"the current TF-M framework configuration\"\n\nIt can suggest that this feature can be configured in framework.",
+      "range": {
+        "startLine": 292,
+        "startChar": 3,
+        "endLine": 292,
+        "endChar": 16
+      },
+      "revId": "036eec3107d7345f162f013de51226d6687856f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "611bf565_d41488d2",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-08T09:22:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5e165271_17bdf7ce",
       "range": {
         "startLine": 292,
         "startChar": 3,
@@ -135,6 +249,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "190e9ac4_1deae95a",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-08T09:22:40Z",
+      "side": 1,
+      "message": "It follows the above description.\nThe previous descriptions say if an SP wants to use MM-IOVEC, they have to first \"enable\" in the manifest. Then they can decide when and how to use it.\nFor example, for the time being, all the Secure Partitions will use it as long as the framework supports it.\nHowever, it is more flexible. They don\u0027t have to use it always.\nHere comes another topic, is it necessary to have a config option for each Secure Partition to decide whether to use MM-IOVEC.\n\nPS, I\u0027ll remove this sentence as it should be obvious enough, as well as your suggested descriptions.",
+      "parentUuid": "ed0a7ffc_8d2a13b6",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 72
+      },
+      "revId": "036eec3107d7345f162f013de51226d6687856f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "30813fd1_542a3aa3",
         "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
         "patchSetId": 1
@@ -146,6 +284,30 @@
       "writtenOn": "2023-06-08T06:09:08Z",
       "side": 1,
       "message": "A new line?",
+      "range": {
+        "startLine": 299,
+        "startChar": 0,
+        "endLine": 299,
+        "endChar": 7
+      },
+      "revId": "036eec3107d7345f162f013de51226d6687856f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25f3f010_e3830512",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-08T09:22:40Z",
+      "side": 1,
+      "message": "I don\u0027t think so.\n(As there is a trade-off, so to use it or not depends on the use-case.)",
+      "parentUuid": "30813fd1_542a3aa3",
       "range": {
         "startLine": 299,
         "startChar": 0,
