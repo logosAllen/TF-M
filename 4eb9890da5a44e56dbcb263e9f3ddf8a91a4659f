@@ -16,6 +16,24 @@
       "message": "CI failure is expected as RSS requires another change in https://review.trustedfirmware.org/c/TF-M/tf-m-extras/+/21378",
       "revId": "4eb9890da5a44e56dbcb263e9f3ddf8a91a4659f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18e373ac_423724c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-06-08T04:37:44Z",
+      "side": 1,
+      "message": "Manual build verified on RSS",
+      "parentUuid": "90a50e89_ef68a0fc",
+      "revId": "4eb9890da5a44e56dbcb263e9f3ddf8a91a4659f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
