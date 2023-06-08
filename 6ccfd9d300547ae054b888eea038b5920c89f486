@@ -340,6 +340,24 @@
       "parentUuid": "c46f9e5f_6ef068ff",
       "revId": "6ccfd9d300547ae054b888eea038b5920c89f486",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca4cf4c4_81f0ab63",
+        "filename": "interface/include/psa/initial_attestation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-08T07:21:33Z",
+      "side": 0,
+      "message": "Your proposed solution makes sense to me. Abandoned this patch.",
+      "parentUuid": "c56f7bc6_d6511f98",
+      "revId": "6ccfd9d300547ae054b888eea038b5920c89f486",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
