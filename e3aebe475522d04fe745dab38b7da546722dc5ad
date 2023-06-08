@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "affaa232_aea8d3c7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-06-08T13:54:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "56d8bfd2_6659652b",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 12
+      },
+      "revId": "e3aebe475522d04fe745dab38b7da546722dc5ad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38e20e92_4bd7ccd6",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-08T08:34:42Z",
       "side": 1,
       "message": "These two flags are always with different values. If one is ON the other is always OFF. So how about using the logical converse of TFM_PARTITION_INTERNAL_TRUSTED_STORAGE directly? In the c code \"!defined CONFIG_TFM_PS_WITHOUT_ITS\" can be replaced with \"defined TFM_PARTITION_INTERNAL_TRUSTED_STORAGE\". This way avoids adding the new variable.",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 88
+      },
+      "revId": "e3aebe475522d04fe745dab38b7da546722dc5ad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb1ff3dd_29dab429",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-06-08T13:54:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "38e20e92_4bd7ccd6",
       "range": {
         "startLine": 93,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d712f41_c72690ae",
+        "filename": "docs/integration_guide/services/tfm_ps_integration_guide.rst",
+        "patchSetId": 6
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-06-08T13:54:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fcc9a582_7cb29f39",
+      "range": {
+        "startLine": 156,
+        "startChar": 52,
+        "endLine": 157,
+        "endChar": 47
+      },
+      "revId": "e3aebe475522d04fe745dab38b7da546722dc5ad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea6686d9_c96482a4",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-06-08T08:34:42Z",
       "side": 1,
       "message": "Logical error can happen here. It can happen that ITS partition is disabled while PSA_FRAMEWORK_HAS_MM_IOVEC \u003d\u003d 1.\n\n#if ITS partitions is disabled\n   ...(,,p_psa_src_data)\n#elif PSA_FRAMEWORK_HAS_MM_IOVEC \u003d\u003d 1\n   ...(,,its_req_mngr_get_vec_base())\n#else\n   ...\n#endif\n \n#endif",
+      "range": {
+        "startLine": 329,
+        "startChar": 0,
+        "endLine": 329,
+        "endChar": 5
+      },
+      "revId": "e3aebe475522d04fe745dab38b7da546722dc5ad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8fe8121_50649211",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-06-08T13:54:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ea6686d9_c96482a4",
       "range": {
         "startLine": 329,
         "startChar": 0,
@@ -110,6 +206,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "450a305a_cd549e0d",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-06-08T13:54:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6cdcc4aa_44fa8dba",
+      "revId": "e3aebe475522d04fe745dab38b7da546722dc5ad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5cf06c1_45c7fd05",
@@ -123,6 +237,24 @@
       "writtenOn": "2023-06-08T08:34:42Z",
       "side": 1,
       "message": "The name \"ps_its_interface.c\" still sounds like has relationship with \"its\". ITS does not exist in this case. So better not mentioning \"ITS\". How about \"psa_filesystem_interface.c\"?",
+      "revId": "e3aebe475522d04fe745dab38b7da546722dc5ad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58380ba7_cce278c2",
+        "filename": "secure_fw/partitions/protected_storage/ps_its_interface.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-06-08T13:54:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b5cf06c1_45c7fd05",
       "revId": "e3aebe475522d04fe745dab38b7da546722dc5ad",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
