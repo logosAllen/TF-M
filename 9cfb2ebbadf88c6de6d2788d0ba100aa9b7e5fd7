@@ -284,6 +284,24 @@
       "parentUuid": "ea71aedd_0c877010",
       "revId": "9cfb2ebbadf88c6de6d2788d0ba100aa9b7e5fd7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e69747f5_1229f4d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-06-08T11:20:48Z",
+      "side": 1,
+      "message": "When including the PSA Crypto headers, some of the config options will play a role in defining type structure and macro sizes. If the config file is not part of the install target, that might be an issue where the default values of the config options are considered. I am indeed having a look into the proper way of handling this where the config file is installed (more precisely, the build_info.h file is installed). I will have a patch for this at some point in the near future.\n\nRegarding this specific issue discussed in this patch, even though there are several defines that are set through CMake, I will provide a fix which moves this MBEDTLS_ENCODES_OWNER_ID into an header used only by the crypto service rather than using it through cmake.",
+      "parentUuid": "f1549baf_3a23efa2",
+      "revId": "9cfb2ebbadf88c6de6d2788d0ba100aa9b7e5fd7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
