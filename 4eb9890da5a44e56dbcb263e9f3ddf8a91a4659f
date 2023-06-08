@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "61401a49_b1211f33",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-06-08T06:21:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f5496f17_928f69df",
+      "range": {
+        "startLine": 10,
+        "startChar": 32,
+        "endLine": 10,
+        "endChar": 42
+      },
+      "revId": "4eb9890da5a44e56dbcb263e9f3ddf8a91a4659f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "90a50e89_ef68a0fc",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -72,6 +96,30 @@
       "writtenOn": "2023-06-08T06:19:09Z",
       "side": 1,
       "message": "Could you help add\n\n```\nconfig PSA_INITIAL_ATTEST_MAX_TOKEN_SIZE\n    hex \"The maximum possible size of a token\"\n    default 0x250\n```\nat https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/secure_fw/partitions/initial_attestation/Kconfig#n34, Thanks",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 107
+      },
+      "revId": "4eb9890da5a44e56dbcb263e9f3ddf8a91a4659f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30a6532c_9be615f9",
+        "filename": "config/config_base.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-06-08T06:21:25Z",
+      "side": 1,
+      "message": "Will do if this idea is accepted.",
+      "parentUuid": "e1ef5d0d_ee17e3c7",
       "range": {
         "startLine": 137,
         "startChar": 0,
