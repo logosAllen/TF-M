@@ -100,6 +100,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b26d534_96f4cc6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-06-08T07:11:02Z",
+      "side": 1,
+      "message": "ACK. Will try if attest relies on anything else in region_defs.h",
+      "parentUuid": "36c056a3_fdc6366c",
+      "revId": "4eb9890da5a44e56dbcb263e9f3ddf8a91a4659f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1ef5d0d_ee17e3c7",
@@ -184,6 +202,30 @@
       "writtenOn": "2023-06-08T06:45:04Z",
       "side": 1,
       "message": "nit: seems unnecessary",
+      "range": {
+        "startLine": 44,
+        "startChar": 3,
+        "endLine": 44,
+        "endChar": 4
+      },
+      "revId": "4eb9890da5a44e56dbcb263e9f3ddf8a91a4659f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21ddf26a_241277ae",
+        "filename": "interface/include/psa/initial_attestation.h.in",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-06-08T07:11:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "82980714_d7d1a316",
       "range": {
         "startLine": 44,
         "startChar": 3,
