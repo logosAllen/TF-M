@@ -335,6 +335,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "45ff2215_f78d3013",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-08T02:27:25Z",
+      "side": 1,
+      "message": "It depends on the type of the config options.\nIf it is a user config while the target/platform wants to set a preferred default value, then the #ifdef is necessary in the platform target file.\nIf it is a target-level config option that should not be set by users, then #ifdef should be used to do error checks.\n\nDo we have the agreements on the following:\n1. The include order in tfm_config.h is correct\n2. Project config files including profile config files should not set target-level configs. A clean up on profile config files is required. This will require going through the profile design docs to see what config options should be set by profiles\n3. #undef should be removed, or replaced by #ifdef to do whatever proper e.g. error checks.",
+      "parentUuid": "046f9ced_80fa5571",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 65
+      },
+      "revId": "b88b443f8c050b654674095b5f297551d2076169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "774c8c39_e00895c5",
