@@ -62,7 +62,14 @@ target_compile_definitions(tfm_psa_rot_partition_attestation
         $<$<BOOL:${SYMMETRIC_INITIAL_ATTESTATION}>:SYMMETRIC_INITIAL_ATTESTATION>
         $<$<NOT:$<BOOL:${PLATFORM_DEFAULT_ATTEST_HAL}>>:CLAIM_VALUE_CHECK>
         $<$<NOT:$<BOOL:${SYMMETRIC_INITIAL_ATTESTATION}>>:ATTEST_KEY_BITS=${ATTEST_KEY_BITS}>
+        $<$<BOOL:${ATTEST_DEVICE_CONFIG_FILE}>:ATTEST_DEVICE_CONFIG_FILE>
 )
+
+if (NOT "${ATTEST_DEVICE_CONFIG_FILE}" STREQUAL "")
+    if (NOT EXISTS "${ATTEST_DEVICE_CONFIG_FILE}")
+        message(FATAL_ERROR "${ATTEST_DEVICE_CONFIG_FILE} does not exist.")
+    endif()
+endif()
 
 ########################### Attest defs ########################################
 

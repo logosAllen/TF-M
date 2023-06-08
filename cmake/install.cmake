@@ -90,8 +90,19 @@ if (TFM_PARTITION_CRYPTO)
 endif()
 
 if (TFM_PARTITION_INITIAL_ATTESTATION)
-    install(FILES       ${INTERFACE_INC_DIR}/psa/initial_attestation.h
-            DESTINATION ${INSTALL_INTERFACE_INC_DIR}/psa)
+    if (NOT "${ATTEST_DEVICE_CONFIG_FILE}" STREQUAL "")
+        if (EXISTS "${ATTEST_DEVICE_CONFIG_FILE}")
+            file(READ "${ATTEST_DEVICE_CONFIG_FILE}" CONFIG_FILE_CONTENTS)
+            file(READ ${INTERFACE_INC_DIR}/psa/initial_attestation.h FILE_CONTENTS)
+            string(REPLACE "#ifdef ATTEST_DEVICE_CONFIG_FILE" "" FILE_CONTENTS "${FILE_CONTENTS}")
+            string(REPLACE "#include ATTEST_DEVICE_CONFIG_FILE" "${CONFIG_FILE_CONTENTS}" FILE_CONTENTS "${FILE_CONTENTS}")
+            string(REPLACE "#endif /* ATTEST_DEVICE_CONFIG_FILE */" "" FILE_CONTENTS "${FILE_CONTENTS}")
+            file(WRITE ${INSTALL_INTERFACE_INC_DIR}/psa/initial_attestation.h "${FILE_CONTENTS}")
+        else()
+            message(FATAL_ERROR "${ATTEST_DEVICE_CONFIG_FILE} does not exist.")
+        endif()
+    endif()
+
     install(FILES       ${INTERFACE_INC_DIR}/tfm_attest_defs.h
                         ${INTERFACE_INC_DIR}/tfm_attest_iat_defs.h
             DESTINATION ${INSTALL_INTERFACE_INC_DIR})

@@ -17,6 +17,11 @@
 extern "C" {
 #endif
 
+/* Include configuration file. */
+#ifdef ATTEST_DEVICE_CONFIG_FILE
+#include ATTEST_DEVICE_CONFIG_FILE
+#endif /* ATTEST_DEVICE_CONFIG_FILE */
+
 /**
  * \brief PSA INITIAL ATTESTATION API version
  *
@@ -39,7 +44,9 @@ extern "C" {
  * attestation service. Used to configure buffers for services that verify the
  * produced tokens.
  */
-#define PSA_INITIAL_ATTEST_MAX_TOKEN_SIZE (0x800)
+#ifndef PSA_INITIAL_ATTEST_MAX_TOKEN_SIZE
+    #define PSA_INITIAL_ATTEST_MAX_TOKEN_SIZE (0x250)
+#endif
 
 /**
  * The list of fixed claims in the initial attestation token is still evolving,
