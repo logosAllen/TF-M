@@ -16,6 +16,23 @@
       "message": "note that CI passes here but fails on https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/21169\n\nI have checked and new _END symbol is 32 bytes aligned, also CI passes on almost all platforms. From what I see it seems like platforms that fails have some regions in mpu areas array that are not 32 bytes aligned (probably peripheral regions). \n\nUnfortunately I don\u0027t have the boards to run and test this so I propose to either abundant https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/21169 or maybe it can be transferred into ARM people responsibility so that they will look into it and fix ARM platforms that fail. \n  ",
       "revId": "1dd91737e1b72d929576e89be6ece82df8610f49",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcfc5075_bf5973d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000830
+      },
+      "writtenOn": "2023-06-08T07:47:45Z",
+      "side": 1,
+      "message": "Can we merge this one?",
+      "revId": "1dd91737e1b72d929576e89be6ece82df8610f49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
