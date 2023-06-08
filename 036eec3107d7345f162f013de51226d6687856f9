@@ -49,6 +49,92 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0571122f_5a7a3fe0",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-06-08T06:13:31Z",
+      "side": 1,
+      "message": "A reference to FF-MM spec for MM-IOVEC definition?",
+      "revId": "036eec3107d7345f162f013de51226d6687856f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b74c00c5_90583135",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-06-08T06:13:31Z",
+      "side": 1,
+      "message": "Any particular background for \"only\"?",
+      "range": {
+        "startLine": 291,
+        "startChar": 45,
+        "endLine": 291,
+        "endChar": 49
+      },
+      "revId": "036eec3107d7345f162f013de51226d6687856f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e165271_17bdf7ce",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-06-08T06:13:31Z",
+      "side": 1,
+      "message": "\"the current TF-M framework configuration\"\n\nIt can suggest that this feature can be configured in framework.",
+      "range": {
+        "startLine": 292,
+        "startChar": 3,
+        "endLine": 292,
+        "endChar": 16
+      },
+      "revId": "036eec3107d7345f162f013de51226d6687856f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed0a7ffc_8d2a13b6",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-06-08T06:13:31Z",
+      "side": 1,
+      "message": "What\u0027s the purpose of this sentence?\nAre you emphasizing that MM-IOVEC selection is decided by each Secure Partition?\nPerhaps it can be rephrased a bit.\nBesides, is it necessary to also say that each Secure Partition can select MM-IOVEC independently?",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 72
+      },
+      "revId": "036eec3107d7345f162f013de51226d6687856f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "30813fd1_542a3aa3",
         "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
         "patchSetId": 1
