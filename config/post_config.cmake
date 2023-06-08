@@ -57,3 +57,8 @@ target_include_directories(tfm_config
     INTERFACE
         ${CMAKE_CURRENT_LIST_DIR}
 )
+
+if(PSA_FRAMEWORK_HAS_MM_IOVEC)
+    message(NOTICE "****MM-IOVEC is enabled for memory and runtime optimizations for larger buffers, "
+                   "but reduces mitigation for common security vulnerabilities****")
+endif()
