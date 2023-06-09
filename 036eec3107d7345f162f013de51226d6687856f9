@@ -174,6 +174,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4bde3253_8ada3ff0",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-09T06:36:09Z",
+      "side": 1,
+      "message": "Well, I didn\u0027t find \"direct\" references to contents within the FF-M 1.1.\nThere is only a link to download the PDF file.\nSo only a reference to the FF-M 1.1 can be provided here.",
+      "parentUuid": "31f88bd1_345dd1be",
+      "revId": "036eec3107d7345f162f013de51226d6687856f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b74c00c5_90583135",
         "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
         "patchSetId": 1
@@ -398,6 +416,30 @@
       "side": 1,
       "message": "：）",
       "parentUuid": "9c9b13c0_863d7dd4",
+      "range": {
+        "startLine": 299,
+        "startChar": 0,
+        "endLine": 299,
+        "endChar": 7
+      },
+      "revId": "036eec3107d7345f162f013de51226d6687856f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb4e6fbe_174b2505",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-09T06:36:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2637d2e4_d06aff14",
       "range": {
         "startLine": 299,
         "startChar": 0,
