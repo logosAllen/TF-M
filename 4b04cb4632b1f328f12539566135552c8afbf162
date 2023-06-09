@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bba691b_fcf54d52",
+        "filename": "docs/integration_guide/services/tfm_ps_integration_guide.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-06-09T15:29:34Z",
+      "side": 1,
+      "message": "nit: double space. Good to remove it on occasion.",
+      "range": {
+        "startLine": 153,
+        "startChar": 65,
+        "endLine": 153,
+        "endChar": 67
+      },
+      "revId": "4b04cb4632b1f328f12539566135552c8afbf162",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a1a75dd_45b9c1fa",
+        "filename": "secure_fw/partitions/protected_storage/CMakeLists.txt",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-06-09T15:29:34Z",
+      "side": 1,
+      "message": "Suggest to gather all changes under a single \nif (NOT TFM_PARTITION_INTERNAL_TRUSTED_STORAGE)\n  ...\nendif()\nSpreading control flow points leads to confusion and error prone in future changes.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 47
+      },
+      "revId": "4b04cb4632b1f328f12539566135552c8afbf162",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
