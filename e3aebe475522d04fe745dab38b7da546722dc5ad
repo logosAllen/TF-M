@@ -257,6 +257,24 @@
       "parentUuid": "b5cf06c1_45c7fd05",
       "revId": "e3aebe475522d04fe745dab38b7da546722dc5ad",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b78a5310_a7c94f11",
+        "filename": "secure_fw/partitions/protected_storage/ps_its_interface.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-09T02:39:05Z",
+      "side": 1,
+      "message": "Sorry, I made a mistake here. I mean \"ps_filesystem_interface.c\". I typed \"ps\" to \"psa\". Sorry for that.",
+      "parentUuid": "58380ba7_cce278c2",
+      "revId": "e3aebe475522d04fe745dab38b7da546722dc5ad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

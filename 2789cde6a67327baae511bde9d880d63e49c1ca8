@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4482933_09dcc65c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-09T02:39:05Z",
+      "side": 1,
+      "message": "Posted several comments. Most of them are minor comments. This patch looks good in generally now. Should be very close to the final.",
+      "revId": "2789cde6a67327baae511bde9d880d63e49c1ca8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41225e1f_8af343de",
+        "filename": "docs/integration_guide/services/tfm_ps_integration_guide.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-09T02:39:05Z",
+      "side": 1,
+      "message": "The",
+      "range": {
+        "startLine": 149,
+        "startChar": 44,
+        "endLine": 149,
+        "endChar": 49
+      },
+      "revId": "2789cde6a67327baae511bde9d880d63e49c1ca8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d76fdb0f_c189b71c",
+        "filename": "docs/integration_guide/services/tfm_ps_integration_guide.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-09T02:39:05Z",
+      "side": 1,
+      "message": "How about adding \"to the file system\" between \"calls\" and \"within\"?",
+      "range": {
+        "startLine": 160,
+        "startChar": 27,
+        "endLine": 160,
+        "endChar": 56
+      },
+      "revId": "2789cde6a67327baae511bde9d880d63e49c1ca8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "629d2849_99b9443b",
+        "filename": "secure_fw/partitions/internal_trusted_storage/CMakeLists.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-09T02:39:05Z",
+      "side": 1,
+      "message": "There is no change in this file in this patch.",
+      "range": {
+        "startLine": 2,
+        "startChar": 21,
+        "endLine": 2,
+        "endChar": 25
+      },
+      "revId": "2789cde6a67327baae511bde9d880d63e49c1ca8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7979db20_060f3919",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-09T02:39:05Z",
+      "side": 1,
+      "message": "Usually, the macro name should be enclosed in brackets：\n  !defined(TFM_PARTITION_INTERNAL_TRUSTED_STORAGE)\n\nPlease also check other similar points.",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 53
+      },
+      "revId": "2789cde6a67327baae511bde9d880d63e49c1ca8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d804bb7_da6e5918",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_its_req_mngr.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-09T02:39:05Z",
+      "side": 1,
+      "message": "Is this change still necessary?",
+      "revId": "2789cde6a67327baae511bde9d880d63e49c1ca8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76e6e247_6d3ccb22",
+        "filename": "secure_fw/partitions/protected_storage/CMakeLists.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-09T02:39:05Z",
+      "side": 1,
+      "message": "How about renaming it to PS_FILESYSTEM_SOURCE_PATH?",
+      "range": {
+        "startLine": 18,
+        "startChar": 8,
+        "endLine": 18,
+        "endChar": 24
+      },
+      "revId": "2789cde6a67327baae511bde9d880d63e49c1ca8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
