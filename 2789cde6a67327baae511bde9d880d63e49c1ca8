@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79b8e531_832f3870",
+        "filename": "docs/integration_guide/services/tfm_ps_integration_guide.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-06-09T08:32:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "41225e1f_8af343de",
+      "range": {
+        "startLine": 149,
+        "startChar": 44,
+        "endLine": 149,
+        "endChar": 49
+      },
+      "revId": "2789cde6a67327baae511bde9d880d63e49c1ca8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d76fdb0f_c189b71c",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-06-09T02:39:05Z",
       "side": 1,
       "message": "How about adding \"to the file system\" between \"calls\" and \"within\"?",
+      "range": {
+        "startLine": 160,
+        "startChar": 27,
+        "endLine": 160,
+        "endChar": 56
+      },
+      "revId": "2789cde6a67327baae511bde9d880d63e49c1ca8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13d4ea34_a2b024ae",
+        "filename": "docs/integration_guide/services/tfm_ps_integration_guide.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-06-09T08:32:42Z",
+      "side": 1,
+      "message": "Ack. It is implicit but I\u0027ll add it anyways.",
+      "parentUuid": "d76fdb0f_c189b71c",
       "range": {
         "startLine": 160,
         "startChar": 27,
@@ -87,6 +135,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fda215e6_976b206f",
+        "filename": "secure_fw/partitions/internal_trusted_storage/CMakeLists.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-06-09T08:32:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "629d2849_99b9443b",
+      "range": {
+        "startLine": 2,
+        "startChar": 21,
+        "endLine": 2,
+        "endChar": 25
+      },
+      "revId": "2789cde6a67327baae511bde9d880d63e49c1ca8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7979db20_060f3919",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-06-09T02:39:05Z",
       "side": 1,
       "message": "Usually, the macro name should be enclosed in brackets：\n  !defined(TFM_PARTITION_INTERNAL_TRUSTED_STORAGE)\n\nPlease also check other similar points.",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 53
+      },
+      "revId": "2789cde6a67327baae511bde9d880d63e49c1ca8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3d11279_f85270d0",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-06-09T08:32:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7979db20_060f3919",
       "range": {
         "startLine": 31,
         "startChar": 4,
@@ -129,6 +225,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c9b749a3_be0eef3d",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_its_req_mngr.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-06-09T08:32:42Z",
+      "side": 1,
+      "message": "Yes, required when PSA_FRAMEWORK_HAS_MM_IOVEC \u003d\u003d 1.",
+      "parentUuid": "8d804bb7_da6e5918",
+      "revId": "2789cde6a67327baae511bde9d880d63e49c1ca8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76e6e247_6d3ccb22",
         "filename": "secure_fw/partitions/protected_storage/CMakeLists.txt",
         "patchSetId": 9
@@ -140,6 +254,30 @@
       "writtenOn": "2023-06-09T02:39:05Z",
       "side": 1,
       "message": "How about renaming it to PS_FILESYSTEM_SOURCE_PATH?",
+      "range": {
+        "startLine": 18,
+        "startChar": 8,
+        "endLine": 18,
+        "endChar": 24
+      },
+      "revId": "2789cde6a67327baae511bde9d880d63e49c1ca8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa56c27b_38506d88",
+        "filename": "secure_fw/partitions/protected_storage/CMakeLists.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-06-09T08:32:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "76e6e247_6d3ccb22",
       "range": {
         "startLine": 18,
         "startChar": 8,
