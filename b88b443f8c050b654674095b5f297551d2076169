@@ -409,6 +409,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8a8c3bab_878f4fad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-06-12T06:11:06Z",
+      "side": 1,
+      "message": "\u003e Andrej, can I ask an off-topic question.\n\u003e Do you do configurations in your build environment?\n\nNow, in non-cmake IDE projects, we are using standard TFM profiles, and IDE project definitions (like a D\u003coption\u003e in cmake command line).\nAlso thinking about a project header file which #include \u003cprofile\u003e and changed parameters.",
+      "parentUuid": "f0b51a74_a99e5f2f",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 65
+      },
+      "revId": "b88b443f8c050b654674095b5f297551d2076169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "774c8c39_e00895c5",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
