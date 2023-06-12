@@ -95,16 +95,6 @@ struct full_context_t {
     struct tfm_state_context_t      stat_ctx;
 };
 
-/*
- * Under cross call ABI, SPM can be preempted by interrupts, the interrupt
- * handling can set SPM API return value and makes the initial SPM API
- * return code invalid. Use one flag to indicate if the return code has been
- * force updated by interrupts, then SPM return code can be discarded as it
- * is out of date.
- */
-#define CROSS_RETCODE_EMPTY         0xEEEEEEED
-#define CROSS_RETCODE_UPDATED       0xEEEEEEEE
-
 /* Context control.
  * CAUTION: Assembly references this structure. DO CHECK the below functions
  * before changing the structure:
@@ -121,8 +111,6 @@ struct context_ctrl_t {
                                            */
     uint32_t                sp_limit;     /* Stack limit (lower address)     */
     uint32_t                sp_base;      /* Stack usage start (higher addr) */
-    uint32_t                cross_frame;  /* Cross call frame position.      */
-    uint32_t                retcode_status; /* Cross call retcode status.    */
 };
 
 /*
@@ -137,24 +125,12 @@ struct context_flih_ret_t {
     struct tfm_state_context_t state_ctx; /* ctx on SVC_PREPARE_DEPRIV_FLIH */
 };
 
-/* A customized ABI format. */
-struct cross_call_abi_frame_t {
-    uint32_t      a0;
-    uint32_t      a1;
-    uint32_t      a2;
-    uint32_t      a3;
-    uint32_t      unused0;
-    uint32_t      unused1;
-};
-
 /* Assign stack and stack limit to the context control instance. */
 #define ARCH_CTXCTRL_INIT(x, buf, sz) do {                                   \
             (x)->sp             = ((uint32_t)(buf) + (uint32_t)(sz)) & ~0x7; \
             (x)->sp_limit       = ((uint32_t)(buf) + 7) & ~0x7;              \
             (x)->sp_base        = (x)->sp;                                   \
             (x)->exc_ret        = 0;                                         \
-            (x)->cross_frame    = 0;                                         \
-            (x)->retcode_status = CROSS_RETCODE_EMPTY;                       \
         } while (0)
 
 /* Allocate 'size' bytes in stack. */
@@ -332,10 +308,14 @@ uint32_t arch_release_sched_lock(void);
 uint32_t tfm_arch_trigger_pendsv(void);
 
 /*
- * Switch to a new stack area, lock scheduler and call function.
- * If 'stk_base' is ZERO, stack won't be switched and re-use caller stack.
+ * Switch to SPM stack area if the caller is not NS agent, lock scheduler and
+ * target function in the backend will be called to return the value on the
+ * caller stack. This function is non-preemptive.
+ *
+ * NOTE: This function cannot be called by any C functions as it uses a
+ * customized parameter passing method and puts the target function address in
+ * r12. These input parameters a0~a3 come from standard PSA interface input.
  */
-void arch_non_preempt_call(uintptr_t fn_addr, uintptr_t frame_addr,
-                           uint32_t stk_base, uint32_t stk_limit);
+void arch_cross_call_entry(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3);
 
 #endif
