@@ -481,6 +481,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "be65ac7a_b78d273f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2023-06-12T07:07:35Z",
+      "side": 1,
+      "message": "I like description provided by Andrej when we have following configuration priority: project, platform, profile, default. And rules that must avoid usage of patching and using #undef. Thanks!",
+      "parentUuid": "4ca6d11c_557d93d8",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 65
+      },
+      "revId": "b88b443f8c050b654674095b5f297551d2076169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "774c8c39_e00895c5",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
