@@ -529,6 +529,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "143f3109_c729ed86",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-06-12T07:38:51Z",
+      "side": 1,
+      "message": "\u003eSo how do the IDE uses change configurations?\n\nC/C++/ASM/Linker Defines, which are defined in projects settings.\nThey are global to a project.",
+      "parentUuid": "88027d45_33a524e6",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 65
+      },
+      "revId": "b88b443f8c050b654674095b5f297551d2076169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "774c8c39_e00895c5",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
