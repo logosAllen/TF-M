@@ -50,45 +50,47 @@ uint32_t scheduler_lock = SCHEDULER_UNLOCKED;
 
 #if CONFIG_TFM_PSA_API_CROSS_CALL == 1
 
-__naked void arch_non_preempt_call(uintptr_t fn_addr, uintptr_t frame_addr,
-                                   uint32_t stk_base, uint32_t stk_limit)
+__naked
+void arch_cross_call_entry(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     __asm volatile(
 #if !defined(__ICCARM__)
-        ".syntax unified                            \n"
+        ".syntax unified                                \n"
 #endif
-        "   push   {r4-r6, lr}                      \n"
-        "   cpsid  i                                \n"
-        "   isb                                     \n"
-        "   mov    r4, r2                           \n"
-        "   mrs    r5, psplim                       \n"
-        "   movs   r12, #0                          \n"
-        "   cmp    r2, #0                           \n"
-        "   itttt  ne                               \n" /* To callee stack */
-        "   msrne  psplim, r12                      \n"
-        "   movne  r4, sp                           \n"
-        "   movne  sp, r2                           \n"
-        "   msrne  psplim, r3                       \n"
-        "   ldr    r2, =scheduler_lock              \n" /* To lock sched */
-        "   movs   r3, #"M2S(SCHEDULER_LOCKED)"     \n"
-        "   str    r3, [r2, #0]                     \n"
-        "   cpsie  i                                \n"
-        "   isb                                     \n"
-        "   mov    r6, r1                           \n"
-        "   bl     cross_call_entering_c            \n"
-        "   cpsid  i                                \n"
-        "   isb                                     \n"
-        "   mov    r1, r6                           \n"
-        "   bl     cross_call_exiting_c             \n"
-        "   movs   r12, #0                          \n"
-        "   cmp    r4, #0                           \n"
-        "   ittt   ne                               \n" /* To caller stack */
-        "   msrne  psplim, r12                      \n"
-        "   movne  sp, r4                           \n"
-        "   msrne  psplim, r5                       \n"
-        "   cpsie  i                                \n"
-        "   isb                                     \n"
-        "   pop    {r4-r6, pc}                      \n"
+        "   push    {r4-r6, lr}                         \n"
+        "   push    {r0-r4, r12}                        \n"
+        "   cpsid   i                                   \n"
+        "   isb                                         \n"
+        "   bl      cross_call_entering_c               \n" /* r0: new SP, r1: new PSPLIM */
+        "   mov     r2, sp                              \n"
+        "   adds    r6, r2, #24                         \n"
+        "   mrs     r3, psplim                          \n"
+        "   movs    r4, #0                              \n"
+        "   cmp     r0, #0                              \n" /* To callee stack */
+        "   itttt   ne                                  \n"
+        "   msrne   psplim, r4                          \n"
+        "   movne   sp, r0                              \n"
+        "   msrne   psplim, r1                          \n"
+        "   movne   r0, r6                              \n" /* Save caller stack sp if switched */
+        "   push    {r0, r3}                            \n"
+        "   cpsie   i                                   \n"
+        "   isb                                         \n"
+        "   ldmia   r2, {r0-r4, r12}                    \n" /* Load PSA interface input args */
+        "   blx     r12                                 \n" /* Call target */
+        "   cpsid   i                                   \n"
+        "   isb                                         \n"
+        "   bl      cross_call_exiting_c                \n"
+        "   pop     {r3, r5}                            \n"
+        "   movs    r2, #0                              \n"
+        "   cmp     r3, #0                              \n" /* To caller stack */
+        "   ittt    ne                                  \n"
+        "   msrne   psplim, r2                          \n"
+        "   movne   sp, r3                              \n"
+        "   msrne   psplim, r5                          \n"
+        "   cpsie   i                                   \n"
+        "   isb                                         \n"
+        "   mov     sp, r6                              \n"
+        "   pop     {r4-r6, pc}                         \n"
     );
 }
 
