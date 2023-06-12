@@ -332,10 +332,14 @@ uint32_t arch_release_sched_lock(void);
 uint32_t tfm_arch_trigger_pendsv(void);
 
 /*
- * Switch to a new stack area, lock scheduler and call function.
- * If 'stk_base' is ZERO, stack won't be switched and re-use caller stack.
+ * Switch to SPM stack area if the caller is not NS agent, lock scheduler and
+ * target function in the backend will be called to return the value on the
+ * caller stack. This function is non-preemptive.
+ *
+ * NOTE: This function cannot be called by any C functions as it uses a
+ * customized parameter passing method and puts the target function address in
+ * r12. These input parameters a0~a3 come from standard PSA interface input.
  */
-void arch_non_preempt_call(uintptr_t fn_addr, uintptr_t frame_addr,
-                           uint32_t stk_base, uint32_t stk_limit);
+void arch_cross_call_entry(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3);
 
 #endif
