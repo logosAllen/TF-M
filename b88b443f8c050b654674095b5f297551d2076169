@@ -433,6 +433,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f0caeed6_5386d647",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-12T06:36:30Z",
+      "side": 1,
+      "message": "How are the IDE project definitions get passed to source files?\nAre they converted to compile definitions like CMake does?\nA project header file with your own config settings is the recommended approach.\nAlso, if your IDE could support running Kconfig, that would be even easier as it takes care of all the dependencies.\nNote that it is now not required to set all the config options in project config header files. You can set only those that have different values with defaults.\nThis should apply to TF-M built-in config files as well (profile config files).\n\nFor the config file priorities, I made a mistake.\nI was thinking of the following (swapped 2 and 3):\n   1. Project/CMAKE global definitions (optional).\n   2. Profile configuration (optional) PROJECT_CONFIG_HEADER_FILE.\n   3. Platform-specific configuration (optional) TARGET_CONFIG_HEADER_FILE.\n   4. Default configuration.\nThis allows the user to change a target-specific config option whose default value is set in the TARGET_CONFIG_HEADER_FILE.\nIn your original priority, it\u0027s impossible for project header files to change any option in the target file.",
+      "parentUuid": "8a8c3bab_878f4fad",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 65
+      },
+      "revId": "b88b443f8c050b654674095b5f297551d2076169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "774c8c39_e00895c5",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
