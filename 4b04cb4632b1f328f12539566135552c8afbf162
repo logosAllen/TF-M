@@ -68,6 +68,30 @@
       },
       "revId": "4b04cb4632b1f328f12539566135552c8afbf162",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf4ab1af_36392954",
+        "filename": "secure_fw/partitions/protected_storage/CMakeLists.txt",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-06-12T06:25:40Z",
+      "side": 1,
+      "message": "Unless I have misunderstood, as you mentioned in previous comment, \"It can happen that ITS partition is disabled while PSA_FRAMEWORK_HAS_MM_IOVEC \u003d\u003d 1\"(https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/21214/comment/ea6686d9_c96482a4/) . \nSo, if MM_IOVEC \u003d\u003d 1 \u0026 ITS \u003d\u003d 0FF, then we need call to function its_req_mngr_get_vec_base() to remap the handle.",
+      "parentUuid": "70fd08f4_ae45c10a",
+      "range": {
+        "startLine": 51,
+        "startChar": 41,
+        "endLine": 51,
+        "endChar": 59
+      },
+      "revId": "4b04cb4632b1f328f12539566135552c8afbf162",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
