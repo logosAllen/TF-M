@@ -46,34 +46,34 @@ uint32_t scheduler_lock = SCHEDULER_UNLOCKED;
 
 #if CONFIG_TFM_PSA_API_CROSS_CALL == 1
 
-__naked void arch_non_preempt_call(uintptr_t fn_addr, uintptr_t frame_addr,
-                                   uint32_t stk_base, uint32_t stk_limit)
+__naked
+void arch_cross_call_entry(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     __asm volatile(
 #if !defined(__ICCARM__)
         ".syntax unified                                \n"
 #endif
         "   push   {r4, lr}                             \n"
+        "   push   {r0-r4, r12}                         \n"
         "   cpsid  i                                    \n"
         "   isb                                         \n"
-        "   cmp    r2, #0                               \n"
+        "   mov    r2, sp                               \n"
+        "   adds   r3, r2, #24                          \n"
+        "   bl     cross_call_entering_c                \n"/* r0: new SP */
+        "   cmp    r0, #0                               \n"
         "   beq    v6v7_lock_sched                      \n"
-        "   mov    r4, sp                               \n"/* switch stack   */
-        "   mov    sp, r2                               \n"
-        "   mov    r2, r4                               \n"
-        "v6v7_lock_sched:                               \n"/* lock pendsv    */
-        "   ldr    r3, =scheduler_lock                  \n"/* R2 = caller SP */
-        "   movs   r4, #"M2S(SCHEDULER_LOCKED)"         \n"/* Do not touch   */
-        "   str    r4, [r3, #0]                         \n"
+        "   mov    sp, r0                               \n"/* switch stack   */
+        "v6v7_lock_sched:                               \n"
         "   cpsie  i                                    \n"
         "   isb                                         \n"
-        "   push   {r1, r2}                             \n"
-        "   bl     cross_call_entering_c                \n"
-        "   pop    {r1, r4}                             \n"
+        "   push   {r0, r3}                             \n"
+        "   ldmia  r2, {r0-r4, r12}                     \n"
+        "   blx    r12                                  \n"/* Call target */
         "   cpsid  i                                    \n"
         "   isb                                         \n"
         "   bl     cross_call_exiting_c                 \n"
-        "   mov    sp, r4                               \n"/* switch stack   */
+        "   pop    {r1, r3}                             \n"
+        "   mov    sp, r3                               \n"/* switch stack   */
         "   cpsie  i                                    \n"
         "   isb                                         \n"
         "   pop    {r4, pc}                             \n"

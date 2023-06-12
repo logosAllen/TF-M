@@ -47,41 +47,41 @@ uint32_t scheduler_lock = SCHEDULER_UNLOCKED;
 
 #if CONFIG_TFM_PSA_API_CROSS_CALL == 1
 
-__naked void arch_non_preempt_call(uintptr_t fn_addr, uintptr_t frame_addr,
-                                   uint32_t stk_base, uint32_t stk_limit)
+__naked
+void arch_cross_call_entry(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     __asm volatile(
 #if !defined(__ICCARM__)
         ".syntax unified                                \n"
 #endif
         "   push   {r4-r6, lr}                          \n"
+        "   push   {r0-r4, r12}                         \n"
         "   cpsid  i                                    \n"
         "   isb                                         \n"
-        "   mov    r4, r2                               \n"
-        "   cmp    r2, #0                               \n"
+        "   bl     cross_call_entering_c                \n"/* r0: new SP, r1: new PSPLIM */
+        "   mov    r2, sp                               \n"
+        "   adds   r6, r2, #24                          \n"
+        "   cmp    r0, #0                               \n"
         "   beq    v8b_lock_sched                       \n"
-        "   mrs    r5, psplim                           \n"/* To caller stack */
+        "   mrs    r3, psplim                           \n"/* To caller stack */
         "   movs   r4, #0                               \n"
         "   msr    psplim, r4                           \n"
-        "   mov    r4, sp                               \n"
-        "   mov    sp, r2                               \n"
-        "   msr    psplim, r3                           \n"
+        "   mov    sp, r0                               \n"
+        "   msr    psplim, r1                           \n"
         "v8b_lock_sched:                                \n"/* To lock sched */
-        "   ldr    r2, =scheduler_lock                  \n"
-        "   movs   r3, #"M2S(SCHEDULER_LOCKED)"         \n"
-        "   str    r3, [r2, #0]                         \n"
         "   cpsie  i                                    \n"
         "   isb                                         \n"
-        "   mov    r6, r1                               \n"
-        "   bl     cross_call_entering_c                \n"
+        "   push   {r6, r3}                             \n"
+        "   ldmia  r2, {r0-r4, r12}                     \n"/* Load PSA interface input args */
+        "   blx    r12                                  \n"/* Call target */
         "   cpsid  i                                    \n"
         "   isb                                         \n"
-        "   mov    r1, r6                               \n"
         "   bl     cross_call_exiting_c                 \n"
-        "   movs   r3, #0                               \n"/* To callee stack */
+        "   pop    {r6, r3}                             \n"
+        "   movs   r4, #0                               \n"/* To callee stack */
+        "   msr    psplim, r4                           \n"
+        "   mov    sp, r6                               \n"
         "   msr    psplim, r3                           \n"
-        "   mov    sp, r4                               \n"
-        "   msr    psplim, r5                           \n"
         "   cpsie  i                                    \n"
         "   isb                                         \n"
         "   pop    {r4-r6, pc}                          \n"
