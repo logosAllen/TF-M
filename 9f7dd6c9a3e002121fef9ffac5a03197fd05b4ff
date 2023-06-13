@@ -118,6 +118,30 @@
       },
       "revId": "9f7dd6c9a3e002121fef9ffac5a03197fd05b4ff",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2e46da4_6b73ce12",
+        "filename": "config/profile/config_profile_large.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-06-13T10:14:43Z",
+      "side": 1,
+      "message": "The goal of this patch is to fix priorities, avoid #undef and CI Patching.\nAs soon as it is approved \u0026 merged, we can continue on other improvements.",
+      "parentUuid": "3c77cf9b_db142803",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 7
+      },
+      "revId": "9f7dd6c9a3e002121fef9ffac5a03197fd05b4ff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
