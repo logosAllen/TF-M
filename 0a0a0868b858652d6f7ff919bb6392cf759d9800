@@ -16,6 +16,24 @@
       "message": "This call is going to be problematic when this code does actually get executed. msg is on the stack of the partition, and the check for memory accessibility will reject a write to it from the ns_agent_mailbox partition. The memory check HAL API is based on boundaries, which are associated with partitions. So tfm_hal_memory_check() can\u0027t distinguish between ns_agent_mailbox calling psa_get() for itself here or on behalf of the NSPE.\n\nI guess we need to modify the memory check HAL API.",
       "revId": "0a0a0868b858652d6f7ff919bb6392cf759d9800",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24cf0d2b_62a08fb6",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-06-13T02:01:07Z",
+      "side": 1,
+      "message": "mailbox agent is a special \u0027partition\u0027 hence it should get passed the check. For the mailbox memories for remote communication, the memory should be put as one of the MMIO regions in the mailbox\u0027s manifest, hence memchk HAL should pass for shared memory as well. Check if memory belongs to a valid NSPE client is the duty of NS Agent.",
+      "parentUuid": "bebd5756_eb9d9bd1",
+      "revId": "0a0a0868b858652d6f7ff919bb6392cf759d9800",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
