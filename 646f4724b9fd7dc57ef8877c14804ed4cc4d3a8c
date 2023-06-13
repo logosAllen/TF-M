@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "26f866a9_cf6795cc",
+        "filename": "platform/ext/common/syscalls_stub.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-06-13T06:58:07Z",
+      "side": 1,
+      "message": "deleted.",
+      "parentUuid": "cfdd0eb6_2ebbb64b",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 6
+      },
+      "revId": "646f4724b9fd7dc57ef8877c14804ed4cc4d3a8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2bceef6d_a6438f87",
         "filename": "toolchain_GNUARM.cmake",
         "patchSetId": 2

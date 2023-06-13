@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed358dbc_bff8f8a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-06-13T06:58:07Z",
+      "side": 1,
+      "message": "It has been tested successfully with GNU 12.2.1.\nCompilation log:\n--The C compiler identification is GNU 12.2.1\n--The CXX compiler identification is GNU 12.2.1",
+      "parentUuid": "5ad946ad_4823f662",
+      "revId": "27edc424950a3c7c7576ac8115f9c5344025886c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b2a4eea_ced38aa3",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-06-02T02:28:00Z",
       "side": 1,
       "message": "I\u0027m wondering if this check against GNU version can be replaced with a flag.\nThis flag can be named to indicated the purpose more clearly, such as CONFIG_GNU_SYSCALL_STUB_ENABLED. It is set when GNU version \u003e\u003d 11.3.1 by toolchain_gnuarm.cmake.\n\nIt looks complex to check against GNU version multiple times and this check actually cannot state the purpose, unless you put a comment in each check.",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 56
+      },
+      "revId": "27edc424950a3c7c7576ac8115f9c5344025886c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a34dd156_800ab306",
+        "filename": "secure_fw/partitions/lib/runtime/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-06-13T06:58:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b2a4eea_ced38aa3",
       "range": {
         "startLine": 22,
         "startChar": 8,
@@ -102,6 +144,30 @@
       "side": 1,
       "message": "Thanks Summer",
       "parentUuid": "55f66096_ffbb060a",
+      "range": {
+        "startLine": 77,
+        "startChar": 8,
+        "endLine": 77,
+        "endChar": 87
+      },
+      "revId": "27edc424950a3c7c7576ac8115f9c5344025886c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fafbf5c8_3cf83a19",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-06-13T06:58:07Z",
+      "side": 1,
+      "message": "It has been deleted.",
+      "parentUuid": "775e37cd_c0c0ead2",
       "range": {
         "startLine": 77,
         "startChar": 8,
