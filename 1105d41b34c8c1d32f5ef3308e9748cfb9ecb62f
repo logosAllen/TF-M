@@ -39,6 +39,30 @@
       },
       "revId": "1105d41b34c8c1d32f5ef3308e9748cfb9ecb62f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16f928a8_12a498ce",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-13T08:01:29Z",
+      "side": 1,
+      "message": "Checked with Sherry offline.\nIt IS to remove/decrease paddings.",
+      "parentUuid": "1eed47dd_f031f66d",
+      "range": {
+        "startLine": 159,
+        "startChar": 33,
+        "endLine": 159,
+        "endChar": 50
+      },
+      "revId": "1105d41b34c8c1d32f5ef3308e9748cfb9ecb62f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
