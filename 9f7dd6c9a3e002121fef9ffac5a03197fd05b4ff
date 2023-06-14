@@ -166,6 +166,30 @@
       },
       "revId": "9f7dd6c9a3e002121fef9ffac5a03197fd05b4ff",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "939da689_272cadb6",
+        "filename": "config/profile/config_profile_large.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-06-14T06:47:30Z",
+      "side": 1,
+      "message": "Lets do not add this limitation now. \nTo have a possibility to tune it on the top project level, for testing or other cases.\nMay be we can do it later.",
+      "parentUuid": "a61680e3_7893dc49",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 7
+      },
+      "revId": "9f7dd6c9a3e002121fef9ffac5a03197fd05b4ff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
