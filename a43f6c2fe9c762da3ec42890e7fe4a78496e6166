@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d42301a_1e983dc9",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/Device/Source/startup_lpcxpresso55s69.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000812
+      },
+      "writtenOn": "2023-06-14T12:57:27Z",
+      "side": 1,
+      "message": "Please link with cmsis_stack_override cmake interface/target and remove this section.",
+      "revId": "a43f6c2fe9c762da3ec42890e7fe4a78496e6166",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ed07a76_f95d2611",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/Device/Source/startup_lpcxpresso55s69.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1000812
+      },
+      "writtenOn": "2023-06-14T12:57:27Z",
+      "side": 1,
+      "message": "\"typeof\" gcc extension only supported from IAR 9.30.1, earlier versions will give a compilation error.\nAlso, this line is needed, because mcux-sdk not using CMSIS naming. Please fix this issue in the SDK and we can delete this line.",
+      "revId": "a43f6c2fe9c762da3ec42890e7fe4a78496e6166",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
