@@ -166,6 +166,30 @@
       },
       "revId": "a5c2b6dac84e554063e57485eea108226cf02e54",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3859a43c_3acfccea",
+        "filename": "config/post_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-06-14T09:34:35Z",
+      "side": 1,
+      "message": "I meant the current implementation is good and we do not address the case when it\u0027s enabled but not used.",
+      "parentUuid": "65d80c12_2a94f350",
+      "range": {
+        "startLine": 63,
+        "startChar": 63,
+        "endLine": 63,
+        "endChar": 78
+      },
+      "revId": "a5c2b6dac84e554063e57485eea108226cf02e54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
