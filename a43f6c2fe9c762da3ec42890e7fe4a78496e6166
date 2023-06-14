@@ -104,6 +104,24 @@
       "parentUuid": "ca1eecfc_a0cbc481",
       "revId": "a43f6c2fe9c762da3ec42890e7fe4a78496e6166",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "916b27cc_8d95750a",
+        "filename": "platform/ext/target/nxp/lpcxpresso55s69/Device/Source/startup_lpcxpresso55s69.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-06-14T14:40:03Z",
+      "side": 1,
+      "message": "\u003eTF-M and nothing restrict (nothing should restrict) \n\nIt does. TFM defines minimum versions for compilers.\n\n\u003eI\u0027ve tried to compile your platform with 8.50\n\nYou are using the 3 year OLD and BUGGY IAR.\nIt is not supported by NXP.\nPlease upgrade IAR to a newer version.",
+      "parentUuid": "5892cd21_e8c3406c",
+      "revId": "a43f6c2fe9c762da3ec42890e7fe4a78496e6166",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
