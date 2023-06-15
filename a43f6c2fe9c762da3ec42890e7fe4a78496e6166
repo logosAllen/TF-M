@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5ce231d_fa2e7004",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-06-15T06:11:43Z",
+      "side": 1,
+      "message": "\u003e you can restrict the IAR version for your platforms\nYes, sure.\nI will add the check as soon I find out how to do it.\n\nHi Anton,\nAll NXP SW is tested with the latest compilers \u0026 IDEs on the moment of release.\nSo NXP customer are use to upgrade \u0026 use to the latest tools.\nThis is a good practice, and it should be used by TFM.\nToday, our NXP CI set to:\n- armgcc v12.2.1\n- iar v9.40.1\n- mdk v5.38",
+      "parentUuid": "dcc14530_3c41181f",
+      "revId": "a43f6c2fe9c762da3ec42890e7fe4a78496e6166",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d42301a_1e983dc9",
