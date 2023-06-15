@@ -435,19 +435,22 @@ tfm_hal_bind_boundary()
 
   enum tfm_hal_status_t tfm_hal_bind_boundary(
                                   const struct partition_load_info_t *p_ldinf,
-                                  uintptr_t *p_boundary);
+                                  uintptr_t *p_boundary,
+                                  uint32_t *p_spm_intf_abi);
 
 **Description**
 
-This API binds partition with a platform-generated boundary. The boundary is
-bound by writing the generated value into ``p_boundary``. And this bound
-boundary is used in subsequent calls to `tfm_hal_activate_boundary()`_ when
-boundary's owner partition get scheduled for running.
+This API binds partition with a platform-generated boundary, and also sets
+the type of SPM interface ABIs of the partition. The boundary is bound by
+writing the generated value into ``p_boundary``. And this bound boundary
+is used in subsequent calls to `tfm_hal_activate_boundary()`_ when boundary's
+owner partition get scheduled for running.
 
 **Parameter**
 
 - ``p_ldinf`` - Load information of the partition that is under loading.
 - ``p_boundary`` - Pointer for holding a partition's boundary.
+- ``p_spm_intf_abi`` - Pointer of SPM interface ABI type.
 
 **Return Values**
 
