@@ -90,7 +90,8 @@ enum tfm_hal_status_t tfm_hal_memory_check(uintptr_t boundary,
  */
 enum tfm_hal_status_t tfm_hal_bind_boundary(
                                     const struct partition_load_info_t *p_ldinf,
-                                    uintptr_t *p_boundary)
+                                    uintptr_t *p_boundary,
+                                    uint32_t *spm_intf_abi)
 {
     uint32_t i, j;
     bool privileged;
@@ -110,6 +111,10 @@ enum tfm_hal_status_t tfm_hal_bind_boundary(
 
     ns_agent = IS_NS_AGENT(p_ldinf);
     p_asset = LOAD_INFO_ASSET(p_ldinf);
+
+    if (spm_intf_abi) {
+        *spm_intf_abi = TFM_HAL_SPM_INTF_DEFAULT_ABI;
+    }
 
     /*
      * Validate if the named MMIO of partition is allowed by the platform.
