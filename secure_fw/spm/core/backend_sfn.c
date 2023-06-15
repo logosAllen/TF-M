@@ -12,6 +12,7 @@
 #include "compiler_ext_defs.h"
 #include "current.h"
 #include "runtime_defs.h"
+#include "tfm_hal_isolation.h"
 #include "tfm_hal_platform.h"
 #include "ffm/backend.h"
 #include "stack_watermark.h"
@@ -121,11 +122,14 @@ static uint32_t spm_thread_fn(uint32_t param)
 
 /* Parameters are treated as assuredly */
 void backend_init_comp_assuredly(struct partition_t *p_pt,
-                                 uint32_t service_set)
+                                 uint32_t service_set,
+                                 uint32_t spm_intf_abi)
 {
     const struct partition_load_info_t *p_pldi = p_pt->p_ldinf;
     struct context_ctrl_t ns_agent_ctrl;
     void *param = NULL;
+
+    SPM_ASSERT(spm_intf_abi == TFM_HAL_SPM_INTF_ABI_SFN);
 
     p_pt->p_handles = NULL;
     p_pt->state = SFN_PARTITION_STATE_NOT_INITED;
