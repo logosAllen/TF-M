@@ -101,7 +101,7 @@ function(apply_patches WORKING_DIRECTORY PATCH_FILES)
         # Sort list of patches in ascending order
         list(SORT PATCH_FILES ORDER ASCENDING)
 
-        set(EXECUTE_COMMAND "${GIT_EXECUTABLE}" apply --verbose ${PATCH_FILES})
+        set(EXECUTE_COMMAND "${GIT_EXECUTABLE}" am ${PATCH_FILES})
         execute_process(COMMAND ${EXECUTE_COMMAND}
             WORKING_DIRECTORY ${WORKING_DIRECTORY}
             RESULT_VARIABLE PATCH_STATUS
