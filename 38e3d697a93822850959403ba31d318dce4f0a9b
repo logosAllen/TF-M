@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c517bb03_9a136427",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2023-06-15T16:23:50Z",
+      "side": 1,
+      "message": "Tested by building in vanilla TF-M.\n\nBut laird doesn\u0027t build on master unfortunately so this could not be tested.\n\nAlso tested nearly identical patches at runtime in a downstream project.",
+      "revId": "38e3d697a93822850959403ba31d318dce4f0a9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
