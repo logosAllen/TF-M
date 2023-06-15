@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a7bad4f_b34895f1",
+        "filename": "platform/ext/target/arm/rss/common/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2023-06-15T15:59:59Z",
+      "side": 1,
+      "message": "I noticed that the compile definition for host flash was missing, so I added it.",
+      "revId": "07cb19bbea15dc0a584ecd9a59ac08e4f701845c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
