@@ -16,6 +16,70 @@
       "message": "Any other objections? Tend to merge this one as it is just a staging patch.\n\nRemember, we would discuss about the \u0027struct client_vectors\u0027 definition when these new APIs are really implemented in sources - basically now it involves two more extra memory checkings which is a cost.",
       "revId": "02587692571425bf6f0056b0638ae2375f73d3b0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d4cdbdc_c044029c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-15T07:54:24Z",
+      "side": 1,
+      "message": "Only very minor comments.",
+      "parentUuid": "6d397e2c_d45d5682",
+      "revId": "02587692571425bf6f0056b0638ae2375f73d3b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94c44701_bdaf5014",
+        "filename": "secure_fw/spm/core/tfm_rpc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-15T07:54:24Z",
+      "side": 1,
+      "message": "I think it is.",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 62
+      },
+      "revId": "02587692571425bf6f0056b0638ae2375f73d3b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3985001_efdaeb2a",
+        "filename": "secure_fw/spm/include/ffm/agent_api.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-15T07:54:24Z",
+      "side": 1,
+      "message": "Would you mind refining the intention alignments?",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 50
+      },
+      "revId": "02587692571425bf6f0056b0638ae2375f73d3b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
