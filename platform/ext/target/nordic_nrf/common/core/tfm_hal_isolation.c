@@ -69,7 +69,8 @@ enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(
 
 enum tfm_hal_status_t
 tfm_hal_bind_boundary(const struct partition_load_info_t *p_ldinf,
-                        uintptr_t *p_boundary)
+                      uintptr_t *p_boundary,
+                      uint32_t *p_spm_intf_abi)
 {
     if (!p_ldinf || !p_boundary) {
         return TFM_HAL_ERROR_GENERIC;
@@ -86,6 +87,10 @@ tfm_hal_bind_boundary(const struct partition_load_info_t *p_ldinf,
 #endif
 
     ns_agent = IS_NS_AGENT(p_ldinf);
+
+    if (p_spm_intf_abi) {
+        *p_spm_intf_abi = TFM_HAL_SPM_INTF_DEFAULT_ABI;
+    }
     partition_attrs = ((uint32_t)privileged << HANDLE_ATTR_PRIV_POS) &
                     HANDLE_ATTR_PRIV_MASK;
     partition_attrs |= ((uint32_t)ns_agent << HANDLE_ATTR_NS_POS) &

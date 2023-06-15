@@ -11,6 +11,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <stdbool.h>
+#include "config_impl.h"
 #include "fih.h"
 #include "tfm_hal_defs.h"
 #include "load/partition_defs.h"
@@ -30,6 +31,30 @@ extern "C" {
 
 #define TFM_HAL_ACCESS_READWRITE  \
         (TFM_HAL_ACCESS_READABLE | TFM_HAL_ACCESS_WRITABLE)
+
+#define TFM_HAL_SPM_INTF_ABI_NONE       (0UL)
+#define TFM_HAL_SPM_INTF_ABI_SFN        (1UL)
+#define TFM_HAL_SPM_INTF_ABI_CROSS      (1UL << 1)
+#define TFM_HAL_SPM_INTF_ABI_SVC        (1UL << 2)
+
+/*
+ * Default SPM interface ABI selection for partitions:
+ *   TFM_HAL_SPM_INTF_ABI_SFN        when SFN backend.
+ *   TFM_HAL_SPM_INTF_ABI_CROSS      when isolation level 1, IPC backend
+ *   TFM_HAL_SPM_INTF_ABI_SVC        when isolation level 2 and 3, IPC backend
+ *
+ * Platforms with specified decisions other than default please do not
+ * reference the default setting, or just override default setting.
+ */
+#if CONFIG_TFM_SPM_BACKEND_SFN == 1
+#define TFM_HAL_SPM_INTF_DEFAULT_ABI    TFM_HAL_SPM_INTF_ABI_SFN
+#else /* CONFIG_TFM_SPM_BACKEND_SFN == 1 */
+#if TFM_LVL == 1
+#define TFM_HAL_SPM_INTF_DEFAULT_ABI    TFM_HAL_SPM_INTF_ABI_CROSS
+#else
+#define TFM_HAL_SPM_INTF_DEFAULT_ABI    TFM_HAL_SPM_INTF_ABI_SVC
+#endif
+#endif /* CONFIG_TFM_SPM_BACKEND_SFN == 1 */
 
 #ifdef TFM_FIH_PROFILE_ON
 
@@ -105,13 +130,15 @@ FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_memory_check(
  *
  * \param[in]   p_ldinf           Partition load information.
  * \param[in]   p_boundary        Pointer of the boundary value
+ * \param[in]   p_spm_intf_abi    Pointer of SPM interface ABI type
  *
  * \return TFM_HAL_SUCCESS          - A platform value bound successfully.
  *         TFM_HAL_ERROR_GENERIC    - Error occurred while binding.
  */
 FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_bind_boundary(
                                     const struct partition_load_info_t *p_ldinf,
-                                    uintptr_t *p_boundary);
+                                    uintptr_t *p_boundary,
+                                    uint32_t *p_spm_intf_abi);
 
 /**
  * \brief  This API let the platform decide if a boundary switch is needed.
