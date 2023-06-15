@@ -306,6 +306,7 @@ uint32_t tfm_spm_init(void)
 {
     struct partition_t *partition;
     uint32_t service_setting;
+    uint32_t spm_intf_abi;
     fih_int fih_rc = FIH_FAILURE;
 
     spm_init_connection_space();
@@ -332,12 +333,12 @@ uint32_t tfm_spm_init(void)
 
         /* Bind the partition with platform. */
         FIH_CALL(tfm_hal_bind_boundary, fih_rc, partition->p_ldinf,
-                 &partition->boundary);
+                 &partition->boundary, &spm_intf_abi);
         if (fih_not_eq(fih_rc, fih_int_encode(TFM_HAL_SUCCESS))) {
             tfm_core_panic();
         }
 
-        backend_init_comp_assuredly(partition, service_setting);
+        backend_init_comp_assuredly(partition, service_setting, spm_intf_abi);
     }
 
     return backend_system_run();

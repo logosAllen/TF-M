@@ -105,7 +105,8 @@ static uint32_t query_state(struct thread_t *p_thrd, uint32_t *p_retval)
 extern struct psa_api_tbl_t psa_api_cross;
 extern struct psa_api_tbl_t psa_api_svc;
 
-static void prv_process_metadata(struct partition_t *p_pt)
+static void prv_process_metadata(struct partition_t *p_pt,
+                                 uint32_t spm_intf_abi)
 {
     const struct partition_load_info_t *p_pt_ldi;
     const struct service_load_info_t *p_srv_ldi;
@@ -131,10 +132,11 @@ static void prv_process_metadata(struct partition_t *p_pt)
                                     ARCH_CTXCTRL_ALLOCATED_PTR(ctx_ctrl);
 
     p_rt_meta->entry = p_pt_ldi->entry;
-#if TFM_LVL == 1
+#if CONFIG_TFM_PSA_API_CROSS_CALL == 1
+    SPM_ASSERT(spm_intf_abi == TFM_HAL_SPM_INTF_ABI_CROSS);
     p_rt_meta->psa_fns = &psa_api_cross;
 #else
-    /* TODO: ABI for PRoT partitions needs to be updated based on implementations. */
+    SPM_ASSERT(spm_intf_abi == TFM_HAL_SPM_INTF_ABI_SVC);
     p_rt_meta->psa_fns = &psa_api_svc;
 #endif
     p_rt_meta->n_sfn = 0;
@@ -211,7 +213,9 @@ psa_status_t backend_replying(struct connection_t *handle, int32_t status)
 extern void common_sfn_thread(void *param);
 
 static thrd_fn_t partition_init(struct partition_t *p_pt,
-                                uint32_t service_setting, uint32_t *param)
+                                uint32_t service_setting,
+                                uint32_t *param,
+                                uint32_t spm_intf_abi)
 {
     thrd_fn_t thrd_entry;
 
@@ -226,7 +230,7 @@ static thrd_fn_t partition_init(struct partition_t *p_pt,
 
     UNI_LISI_INIT_NODE(p_pt, p_handles);
 
-    prv_process_metadata(p_pt);
+    prv_process_metadata(p_pt, spm_intf_abi);
 
     if (IS_IPC_MODEL(p_pt->p_ldinf)) {
         /* IPC Partition */
@@ -240,11 +244,14 @@ static thrd_fn_t partition_init(struct partition_t *p_pt,
 
 #ifdef CONFIG_TFM_USE_TRUSTZONE
 static thrd_fn_t ns_agent_tz_init(struct partition_t *p_pt,
-                                  uint32_t service_setting, uint32_t *param)
+                                  uint32_t service_setting,
+                                  uint32_t *param,
+                                  uint32_t spm_intf_abi)
 {
     thrd_fn_t thrd_entry;
 
     (void)service_setting;
+    (void)spm_intf_abi;
     SPM_ASSERT(p_pt);
     SPM_ASSERT(param);
 
@@ -261,19 +268,25 @@ static thrd_fn_t ns_agent_tz_init(struct partition_t *p_pt,
 }
 #else
 static thrd_fn_t ns_agent_tz_init(struct partition_t *p_pt,
-                                  uint32_t service_setting, uint32_t *param)
+                                  uint32_t service_setting,
+                                  uint32_t *param,
+                                  uint32_t spm_intf_abi)
 {
     (void)p_pt;
     (void)service_setting;
     (void)param;
+    (void)spm_intf_abi;
 }
 #endif
 
-typedef thrd_fn_t (*comp_init_fn_t)(struct partition_t *, uint32_t, uint32_t *);
+typedef thrd_fn_t (*comp_init_fn_t)(struct partition_t *, uint32_t,
+                                    uint32_t *, uint32_t);
 comp_init_fn_t comp_init_fns[] = {partition_init, ns_agent_tz_init};
 
 /* Parameters are treated as assuredly */
-void backend_init_comp_assuredly(struct partition_t *p_pt, uint32_t service_setting)
+void backend_init_comp_assuredly(struct partition_t *p_pt,
+                                 uint32_t service_setting,
+                                 uint32_t spm_intf_abi)
 {
     const struct partition_load_info_t *p_pldi = p_pt->p_ldinf;
     thrd_fn_t thrd_entry;
@@ -289,7 +302,8 @@ void backend_init_comp_assuredly(struct partition_t *p_pt, uint32_t service_sett
     THRD_INIT(&p_pt->thrd, &p_pt->ctx_ctrl,
               TO_THREAD_PRIORITY(PARTITION_PRIORITY(p_pldi->flags)));
 
-    thrd_entry = (comp_init_fns[index])(p_pt, service_setting, &param);
+    thrd_entry = (comp_init_fns[index])(p_pt, service_setting,
+                                        &param, spm_intf_abi);
 
     thrd_start(&p_pt->thrd, thrd_entry, THRD_GENERAL_EXIT, (void *)param);
 }

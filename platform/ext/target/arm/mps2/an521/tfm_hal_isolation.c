@@ -377,7 +377,8 @@ FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_set_up_static_boundaries(
  */
 FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_bind_boundary(
                                     const struct partition_load_info_t *p_ldinf,
-                                    uintptr_t *p_boundary)
+                                    uintptr_t *p_boundary,
+                                    uint32_t *spm_intf_abi)
 {
     bool privileged;
     bool ns_agent;
@@ -404,6 +405,9 @@ FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_bind_boundary(
 
     ns_agent = IS_NS_AGENT(p_ldinf);
 
+    if (spm_intf_abi) {
+        *spm_intf_abi = TFM_HAL_SPM_INTF_DEFAULT_ABI;
+    }
 
     /*
      * Validate if the named MMIO of partition is allowed by the platform.
