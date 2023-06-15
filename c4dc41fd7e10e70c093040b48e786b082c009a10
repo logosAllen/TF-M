@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "444801c3_d5df231c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-06-15T07:51:47Z",
+      "side": 1,
+      "message": "This patch needs to be tested together with CI patch: https://review.trustedfirmware.org/c/ci/tf-m-ci-scripts/+/21483\n\nPer-patch pass with corresponding CI change: https://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-build-and-test/1537/",
+      "revId": "c4dc41fd7e10e70c093040b48e786b082c009a10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
