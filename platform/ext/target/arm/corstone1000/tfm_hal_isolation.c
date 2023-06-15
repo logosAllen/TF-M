@@ -165,7 +165,8 @@ enum tfm_hal_status_t tfm_hal_memory_check(uintptr_t boundary,
 
 enum tfm_hal_status_t tfm_hal_bind_boundary(
                                     const struct partition_load_info_t *p_ldinf,
-                                    uintptr_t *p_boundary)
+                                    uintptr_t *p_boundary,
+                                    uint8_t *spm_intf_abi)
 {
     bool privileged;
     bool ns_agent;
@@ -182,6 +183,7 @@ enum tfm_hal_status_t tfm_hal_bind_boundary(
 #endif
 
     ns_agent = IS_NS_AGENT(p_ldinf);
+    *spm_intf_abi = TFM_HAL_SPM_INTF_DEFAULT_ABI;
     partition_attrs = ((uint32_t)privileged << HANDLE_ATTR_PRIV_POS) &
                         HANDLE_ATTR_PRIV_MASK;
     partition_attrs |= ((uint32_t)ns_agent << HANDLE_ATTR_NS_POS) &

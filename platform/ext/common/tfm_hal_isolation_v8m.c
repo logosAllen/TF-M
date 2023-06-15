@@ -271,7 +271,8 @@ const ARM_MPU_Region_t mpu_region_attributes[] = {
  */
 enum tfm_hal_status_t tfm_hal_bind_boundary(
                                     const struct partition_load_info_t *p_ldinf,
-                                    uintptr_t *p_boundary)
+                                    uintptr_t *p_boundary,
+                                    uint8_t *spm_intf_abi)
 {
     uint32_t i, j;
     bool privileged;
@@ -298,6 +299,7 @@ enum tfm_hal_status_t tfm_hal_bind_boundary(
 
     ns_agent = IS_NS_AGENT(p_ldinf);
     p_asset = LOAD_INFO_ASSET(p_ldinf);
+    *spm_intf_abi = TFM_HAL_SPM_INTF_DEFAULT_ABI;
 
     get_partition_named_mmio_list(&mmio_list, &mmio_list_length);
 

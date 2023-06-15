@@ -405,7 +405,8 @@ harden it against physical attacks.
 
   enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(void);
   enum tfm_hal_status_t tfm_hal_bind_boundary(const struct partition_load_info_t *p_ldinf,
-                                              uintptr_t *p_boundary);
+                                              uintptr_t *p_boundary,
+                                              uint8_t *spm_intf_abi);
 
 Memory access check
 ^^^^^^^^^^^^^^^^^^^
