@@ -318,7 +318,7 @@ void tfm_core_handler_mode(void);
 
 void update_caller_outvec_len(struct connection_t *handle);
 
-#if CONFIG_TFM_PSA_API_CROSS_CALL == 1
+#if CONFIG_TFM_SPM_BACKEND_IPC == 1
 
 /*
  * SPM dispatcher to handle the API call under non-privileged model.
