@@ -33,7 +33,8 @@
  * is an `assuredly` function, would panic if any error occurred.
  */
 void backend_init_comp_assuredly(struct partition_t *p_pt,
-                                 uint32_t service_setting);
+                                 uint32_t service_setting,
+                                 uint32_t spm_intf_abi);
 
 /*
  * Runtime model-specific kick-off method for the whole system.
