@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96192398_7dc42a2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-06-15T12:29:54Z",
+      "side": 1,
+      "message": "Few comments. Plus it would be really good if _all_ the public interface gets a doxygen style documentation... 😉",
+      "revId": "a4d43bc1269aab5b68daba5fe4776ea957ecd61a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e915f2ce_27798a7d",
@@ -14,6 +31,144 @@
       "writtenOn": "2023-06-12T07:16:21Z",
       "side": 1,
       "message": "This ifdef is used three times in this function and it always checks if the tunneling is enabled in the runtime with if(is_tun1).\n\nAs I see it if you have is_tun1 as true in the runtime but you don\u0027t have the required defines that\u0027s an invalid configuration. \nSo if you just do this check in the start of the function with ifdef like this:\n#if !defined(CC3XX_CONFIG_AES_CCM_ENABLE) || !defined(CC3XX_CONFIG_AES_TUNNELLING_ENABLE)\nif(is_tun1){\nreturn CC3XX_ERR_INVALID_STATE;\n}\n#endif\n\nThen you can remove all the other ifdefs, increasing the readability of the code in my opinion. The additional code size seems insignificant to me but this is just a suggestion of course.",
+      "revId": "a4d43bc1269aab5b68daba5fe4776ea957ecd61a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "201d1949_d3a4e668",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_hash.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-06-15T12:29:54Z",
+      "side": 1,
+      "message": "should they all be \"static consts\" ?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 8
+      },
+      "revId": "a4d43bc1269aab5b68daba5fe4776ea957ecd61a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be1121ac_c49b2005",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_init.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-06-15T12:29:54Z",
+      "side": 1,
+      "message": "\"for certain revisions\".",
+      "range": {
+        "startLine": 83,
+        "startChar": 47,
+        "endLine": 83,
+        "endChar": 76
+      },
+      "revId": "a4d43bc1269aab5b68daba5fe4776ea957ecd61a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7663717d_916bd449",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_init.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-06-15T12:29:54Z",
+      "side": 1,
+      "message": "case must be aligned to switch",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 85,
+        "endChar": 18
+      },
+      "revId": "a4d43bc1269aab5b68daba5fe4776ea957ecd61a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "984e9fb9_4f9d451e",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_rng.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-06-15T12:29:54Z",
+      "side": 1,
+      "message": "should we protect the length \u003d\u003d 0 case? consider that if you pass 0 length to this function you  get a SUCCESS return with buf being filled with whatever was contained in the buffer, which is not random, despite this function returning success.",
+      "range": {
+        "startLine": 113,
+        "startChar": 54,
+        "endLine": 113,
+        "endChar": 60
+      },
+      "revId": "a4d43bc1269aab5b68daba5fe4776ea957ecd61a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "857353d0_0590718e",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_stdlib.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-06-15T12:29:54Z",
+      "side": 1,
+      "message": "Please add references on the algorithm in comment",
+      "range": {
+        "startLine": 21,
+        "startChar": 12,
+        "endLine": 21,
+        "endChar": 24
+      },
+      "revId": "a4d43bc1269aab5b68daba5fe4776ea957ecd61a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84759177_2b72182b",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_stdlib.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-06-15T12:29:54Z",
+      "side": 1,
+      "message": "This is provided by the RSS platform code?",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 20
+      },
       "revId": "a4d43bc1269aab5b68daba5fe4776ea957ecd61a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
