@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a1070fe_468c22b7",
+        "filename": "platform/ext/target/arm/rss/tc/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2023-06-16T15:24:41Z",
+      "side": 1,
+      "message": "This is needed now there is a header in the bl2 dir, but was missing in earlier patch.",
+      "revId": "6f0c97b31a1eae753d5540207ec6b50c692745fd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
