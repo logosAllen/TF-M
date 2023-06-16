@@ -243,6 +243,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a989ec41_82e430a0",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_rng.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-06-16T21:04:37Z",
+      "side": 1,
+      "message": "what if you ask 0 bytes due to a bug in the caller and you then use whatever you think is in the result buffer (which returned success)? I don\u0027t think it\u0027s meaningful to request 0 bytes",
+      "parentUuid": "2b278217_eece436b",
+      "range": {
+        "startLine": 113,
+        "startChar": 54,
+        "endLine": 113,
+        "endChar": 60
+      },
+      "revId": "a4d43bc1269aab5b68daba5fe4776ea957ecd61a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "857353d0_0590718e",
         "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_stdlib.c",
         "patchSetId": 5
