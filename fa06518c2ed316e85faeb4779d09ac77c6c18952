@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49f39345_a1c948e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-16T09:32:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fc4ca2b2_ce9912cd",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 13
+      },
+      "revId": "fa06518c2ed316e85faeb4779d09ac77c6c18952",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d67a9909_69573e9f",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-16T06:47:53Z",
       "side": 1,
       "message": "Nice to have update in another patch:\n\nLet\u0027s define a preprocessor for it (in compiler_ext_defs.h):\n\nif !defined(__ICCARM__)\n#define SYNTAX_UNIFIED    \".syntax unified \\n\"\n#else\n#define SYNTAX_UNIFIED\n#endif",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 6
+      },
+      "revId": "fa06518c2ed316e85faeb4779d09ac77c6c18952",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac271e5c_eaa800fb",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-16T09:32:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d67a9909_69573e9f",
       "range": {
         "startLine": 56,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85f70c80_4ea6bd2f",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-16T09:32:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "df45612b_90cdf3e4",
+      "range": {
+        "startLine": 59,
+        "startChar": 12,
+        "endLine": 59,
+        "endChar": 30
+      },
+      "revId": "fa06518c2ed316e85faeb4779d09ac77c6c18952",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f1e062f_8dacac4d",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-06-16T06:47:53Z",
       "side": 1,
       "message": "Add one \u0027dsb\u0027 after this line to ensure other observers (Such as ISR) could see the value change.",
+      "range": {
+        "startLine": 62,
+        "startChar": 12,
+        "endLine": 62,
+        "endChar": 31
+      },
+      "revId": "fa06518c2ed316e85faeb4779d09ac77c6c18952",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edd69377_82919cff",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-16T09:32:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0f1e062f_8dacac4d",
       "range": {
         "startLine": 62,
         "startChar": 12,
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6258e046_baaa71a4",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-16T09:32:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c2b46812_f01ec3de",
+      "range": {
+        "startLine": 63,
+        "startChar": 12,
+        "endLine": 63,
+        "endChar": 31
+      },
+      "revId": "fa06518c2ed316e85faeb4779d09ac77c6c18952",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "850980cd_5e8ecb43",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-06-16T06:47:53Z",
       "side": 1,
       "message": "Use M2S for better understanding.",
+      "range": {
+        "startLine": 75,
+        "startChar": 21,
+        "endLine": 75,
+        "endChar": 55
+      },
+      "revId": "fa06518c2ed316e85faeb4779d09ac77c6c18952",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fce6e58e_1deebfa8",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-16T09:32:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "850980cd_5e8ecb43",
       "range": {
         "startLine": 75,
         "startChar": 21,
@@ -162,6 +306,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "702a6d71_32174443",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-16T09:32:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bee2005c_68e0941f",
+      "range": {
+        "startLine": 78,
+        "startChar": 9,
+        "endLine": 78,
+        "endChar": 14
+      },
+      "revId": "fa06518c2ed316e85faeb4779d09ac77c6c18952",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a9e9256_a5d4acb9",
@@ -175,6 +343,30 @@
       "writtenOn": "2023-06-16T06:47:53Z",
       "side": 1,
       "message": "The label can be long to provide readability:\n\nrecord_schedule_attempt_and_exit:",
+      "range": {
+        "startLine": 96,
+        "startChar": 17,
+        "endLine": 96,
+        "endChar": 23
+      },
+      "revId": "fa06518c2ed316e85faeb4779d09ac77c6c18952",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afd95141_fb3b0e6d",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-16T09:32:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2a9e9256_a5d4acb9",
       "range": {
         "startLine": 96,
         "startChar": 17,
@@ -208,6 +400,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdcfa904_fc1ab2eb",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-16T09:32:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8a72c48c_a2aa45b3",
+      "range": {
+        "startLine": 111,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 46
+      },
+      "revId": "fa06518c2ed316e85faeb4779d09ac77c6c18952",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a42ee179_21af08c1",
@@ -221,6 +437,30 @@
       "writtenOn": "2023-06-16T06:47:53Z",
       "side": 1,
       "message": "attempts, or recorded_attempts, check favorite length.",
+      "range": {
+        "startLine": 50,
+        "startChar": 34,
+        "endLine": 50,
+        "endChar": 46
+      },
+      "revId": "fa06518c2ed316e85faeb4779d09ac77c6c18952",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "183c40b0_56cf5762",
+        "filename": "secure_fw/spm/core/spm_cross_call.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-16T09:32:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a42ee179_21af08c1",
       "range": {
         "startLine": 50,
         "startChar": 34,
@@ -254,6 +494,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83036762_91343893",
+        "filename": "secure_fw/spm/core/spm_cross_call.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-16T09:32:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a9d6b79f_9e37e63b",
+      "range": {
+        "startLine": 61,
+        "startChar": 58,
+        "endLine": 61,
+        "endChar": 76
+      },
+      "revId": "fa06518c2ed316e85faeb4779d09ac77c6c18952",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bf59a6c_b728ca5f",
@@ -267,6 +531,30 @@
       "writtenOn": "2023-06-16T06:47:53Z",
       "side": 1,
       "message": "Remove such \"This function\" thing when introducing. Just say:\n\nLock the scheduler. Any scheduling attempt during locked period will not take place and is recorded.",
+      "range": {
+        "startLine": 311,
+        "startChar": 4,
+        "endLine": 311,
+        "endChar": 17
+      },
+      "revId": "fa06518c2ed316e85faeb4779d09ac77c6c18952",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14c230d0_67a71bf4",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-16T09:32:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5bf59a6c_b728ca5f",
       "range": {
         "startLine": 311,
         "startChar": 4,
@@ -300,6 +588,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebde8bcf_f58282c6",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-16T09:32:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5453fefd_f45e83da",
+      "range": {
+        "startLine": 316,
+        "startChar": 3,
+        "endLine": 318,
+        "endChar": 53
+      },
+      "revId": "fa06518c2ed316e85faeb4779d09ac77c6c18952",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4419f0fd_7f304f08",
@@ -313,6 +625,30 @@
       "writtenOn": "2023-06-16T06:47:53Z",
       "side": 1,
       "message": "Start scheduling if scheduler is not locked, or the attempt is recorded and return without starting the scheduler.\n\nreturn value:\n...UNLOCKED:    unlocked succesfully without attempts detected.\n...other values: unlocked successfully but there are recorded attempts or function get called without locked.",
+      "range": {
+        "startLine": 323,
+        "startChar": 3,
+        "endLine": 325,
+        "endChar": 70
+      },
+      "revId": "fa06518c2ed316e85faeb4779d09ac77c6c18952",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c63eb12_70166882",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-16T09:32:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4419f0fd_7f304f08",
       "range": {
         "startLine": 323,
         "startChar": 3,
