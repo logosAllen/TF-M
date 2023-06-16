@@ -279,6 +279,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc81c4ad_c6782336",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-16T09:30:24Z",
+      "side": 1,
+      "message": "r3 is ole psplim.",
+      "parentUuid": "9b464cab_eed4dcc2",
+      "range": {
+        "startLine": 75,
+        "startChar": 25,
+        "endLine": 75,
+        "endChar": 27
+      },
+      "revId": "381939f70ffe969f0f84f1ade8c4f00d2c5259c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "632181b4_c206979b",
         "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
         "patchSetId": 3
@@ -302,6 +326,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4c0f6833_2dc37e86",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-16T09:30:24Z",
+      "side": 1,
+      "message": "It could not run. So I moved it behind itttt.",
+      "parentUuid": "632181b4_c206979b",
+      "range": {
+        "startLine": 84,
+        "startChar": 12,
+        "endLine": 84,
+        "endChar": 28
+      },
+      "revId": "381939f70ffe969f0f84f1ade8c4f00d2c5259c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e97de8f7_34ea4808",
         "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
         "patchSetId": 3
@@ -313,6 +361,30 @@
       "writtenOn": "2023-06-16T07:52:08Z",
       "side": 1,
       "message": "You have pushed sp already, a single mov to sp here may trigger splimit exception. Looks like this line is unncessary.",
+      "range": {
+        "startLine": 92,
+        "startChar": 20,
+        "endLine": 92,
+        "endChar": 22
+      },
+      "revId": "381939f70ffe969f0f84f1ade8c4f00d2c5259c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dd2842c_8555e9c1",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-16T09:30:24Z",
+      "side": 1,
+      "message": "If stack is not switched, the sp is still r2(r6 is not moved to r0 and pushed into stack), not be added by #24, it will panic.\n\nPS, I cannot move sp as r0 before line#70, as the stack will be used later.",
+      "parentUuid": "e97de8f7_34ea4808",
       "range": {
         "startLine": 92,
         "startChar": 20,
