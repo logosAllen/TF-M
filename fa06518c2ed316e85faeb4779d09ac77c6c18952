@@ -1,0 +1,326 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc4ca2b2_ce9912cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-06-16T06:47:53Z",
+      "side": 1,
+      "message": "\u0027ipc_schedule\u0027, add apostrophes.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 13
+      },
+      "revId": "fa06518c2ed316e85faeb4779d09ac77c6c18952",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d67a9909_69573e9f",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-06-16T06:47:53Z",
+      "side": 1,
+      "message": "Nice to have update in another patch:\n\nLet\u0027s define a preprocessor for it (in compiler_ext_defs.h):\n\nif !defined(__ICCARM__)\n#define SYNTAX_UNIFIED    \".syntax unified \\n\"\n#else\n#define SYNTAX_UNIFIED\n#endif",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 6
+      },
+      "revId": "fa06518c2ed316e85faeb4779d09ac77c6c18952",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df45612b_90cdf3e4",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-06-16T06:47:53Z",
+      "side": 1,
+      "message": "You are not calling other routines why push lr? r0,r1 is destroyable, feel free to use it.",
+      "range": {
+        "startLine": 59,
+        "startChar": 12,
+        "endLine": 59,
+        "endChar": 30
+      },
+      "revId": "fa06518c2ed316e85faeb4779d09ac77c6c18952",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f1e062f_8dacac4d",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-06-16T06:47:53Z",
+      "side": 1,
+      "message": "Add one \u0027dsb\u0027 after this line to ensure other observers (Such as ISR) could see the value change.",
+      "range": {
+        "startLine": 62,
+        "startChar": 12,
+        "endLine": 62,
+        "endChar": 31
+      },
+      "revId": "fa06518c2ed316e85faeb4779d09ac77c6c18952",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2b46812_f01ec3de",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-06-16T06:47:53Z",
+      "side": 1,
+      "message": "\u0027bx lr\u0027 is good enough here.",
+      "range": {
+        "startLine": 63,
+        "startChar": 12,
+        "endLine": 63,
+        "endChar": 31
+      },
+      "revId": "fa06518c2ed316e85faeb4779d09ac77c6c18952",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "850980cd_5e8ecb43",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-06-16T06:47:53Z",
+      "side": 1,
+      "message": "Use M2S for better understanding.",
+      "range": {
+        "startLine": 75,
+        "startChar": 21,
+        "endLine": 75,
+        "endChar": 55
+      },
+      "revId": "fa06518c2ed316e85faeb4779d09ac77c6c18952",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bee2005c_68e0941f",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-06-16T06:47:53Z",
+      "side": 1,
+      "message": "dsb is good enough -- isb is for contexts. Here you won\u0027t cause context change (not like setting PendSV) so no need of isb.",
+      "range": {
+        "startLine": 78,
+        "startChar": 9,
+        "endLine": 78,
+        "endChar": 14
+      },
+      "revId": "fa06518c2ed316e85faeb4779d09ac77c6c18952",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a9e9256_a5d4acb9",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-06-16T06:47:53Z",
+      "side": 1,
+      "message": "The label can be long to provide readability:\n\nrecord_schedule_attempt_and_exit:",
+      "range": {
+        "startLine": 96,
+        "startChar": 17,
+        "endLine": 96,
+        "endChar": 23
+      },
+      "revId": "fa06518c2ed316e85faeb4779d09ac77c6c18952",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a72c48c_a2aa45b3",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-06-16T06:47:53Z",
+      "side": 1,
+      "message": "Move these two to line 99, and add one dsb after 109.\n\nHere we may consumed 4 more bytes but provide better readability.",
+      "range": {
+        "startLine": 111,
+        "startChar": 8,
+        "endLine": 112,
+        "endChar": 46
+      },
+      "revId": "fa06518c2ed316e85faeb4779d09ac77c6c18952",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a42ee179_21af08c1",
+        "filename": "secure_fw/spm/core/spm_cross_call.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-06-16T06:47:53Z",
+      "side": 1,
+      "message": "attempts, or recorded_attempts, check favorite length.",
+      "range": {
+        "startLine": 50,
+        "startChar": 34,
+        "endLine": 50,
+        "endChar": 46
+      },
+      "revId": "fa06518c2ed316e85faeb4779d09ac77c6c18952",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9d6b79f_9e37e63b",
+        "filename": "secure_fw/spm/core/spm_cross_call.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-06-16T06:47:53Z",
+      "side": 1,
+      "message": "Caution the column: Even it is widened to 100cols but please try to align with the existing sources cols if you have to. Or there would be a neat 80 cols text with one or two very long lines which looks wired.",
+      "range": {
+        "startLine": 61,
+        "startChar": 58,
+        "endLine": 61,
+        "endChar": 76
+      },
+      "revId": "fa06518c2ed316e85faeb4779d09ac77c6c18952",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bf59a6c_b728ca5f",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-06-16T06:47:53Z",
+      "side": 1,
+      "message": "Remove such \"This function\" thing when introducing. Just say:\n\nLock the scheduler. Any scheduling attempt during locked period will not take place and is recorded.",
+      "range": {
+        "startLine": 311,
+        "startChar": 4,
+        "endLine": 311,
+        "endChar": 17
+      },
+      "revId": "fa06518c2ed316e85faeb4779d09ac77c6c18952",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5453fefd_f45e83da",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-06-16T06:47:53Z",
+      "side": 1,
+      "message": "Release the scheduler lock and tell if there are scheduling attempts during locked period. The recorded attempts are cleared after this function so do not call it a second time after unlock to query attempt status.",
+      "range": {
+        "startLine": 316,
+        "startChar": 3,
+        "endLine": 318,
+        "endChar": 53
+      },
+      "revId": "fa06518c2ed316e85faeb4779d09ac77c6c18952",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4419f0fd_7f304f08",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-06-16T06:47:53Z",
+      "side": 1,
+      "message": "Start scheduling if scheduler is not locked, or the attempt is recorded and return without starting the scheduler.\n\nreturn value:\n...UNLOCKED:    unlocked succesfully without attempts detected.\n...other values: unlocked successfully but there are recorded attempts or function get called without locked.",
+      "range": {
+        "startLine": 323,
+        "startChar": 3,
+        "endLine": 325,
+        "endChar": 70
+      },
+      "revId": "fa06518c2ed316e85faeb4779d09ac77c6c18952",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
