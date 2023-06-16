@@ -1,0 +1,326 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55b9ff48_b8db43b2",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-06-16T07:52:08Z",
+      "side": 1,
+      "message": "r0-r3 should be enough.",
+      "range": {
+        "startLine": 58,
+        "startChar": 12,
+        "endLine": 58,
+        "endChar": 28
+      },
+      "revId": "381939f70ffe969f0f84f1ade8c4f00d2c5259c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dd4d049_f8adda7d",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-06-16T07:52:08Z",
+      "side": 1,
+      "message": "Rename:\n\nv6v7_branch_to_target",
+      "range": {
+        "startLine": 66,
+        "startChar": 9,
+        "endLine": 66,
+        "endChar": 24
+      },
+      "revId": "381939f70ffe969f0f84f1ade8c4f00d2c5259c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "266b73b2_6533dec7",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-06-16T07:52:08Z",
+      "side": 1,
+      "message": "You can record the sp by r5 and (The comment after \u0027;\u0027 is for your reading, no need to convert them into real code in the next patchset):\n\n  mov     r5, sp      ; backup\n\n  ...\n\n  ldmia   r5, {r0-r3}\n  adds    r5, #16     ; as r0-r3 is poped, adjust r5 then we don\u0027t need extra pop when exiting.\n  push    {r4,r5}     ; push as backup",
+      "range": {
+        "startLine": 69,
+        "startChar": 12,
+        "endLine": 69,
+        "endChar": 27
+      },
+      "revId": "381939f70ffe969f0f84f1ade8c4f00d2c5259c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2274f057_89708e86",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-06-16T07:52:08Z",
+      "side": 1,
+      "message": "Here is one issue to be checked, r2 is the base address and here you pops r2, won\u0027t it bring risks that r2 has been over-written with new value and then r3-r5 pop be problemtic?\n\nTo make it safe you can use r5 as base as you have backup-ed it already for usage.",
+      "range": {
+        "startLine": 70,
+        "startChar": 12,
+        "endLine": 70,
+        "endChar": 30
+      },
+      "revId": "381939f70ffe969f0f84f1ade8c4f00d2c5259c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b412ec6_fcd82e56",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-06-16T07:52:08Z",
+      "side": 1,
+      "message": "This one can be saved, see above comment.",
+      "range": {
+        "startLine": 79,
+        "startChar": 12,
+        "endLine": 79,
+        "endChar": 26
+      },
+      "revId": "381939f70ffe969f0f84f1ade8c4f00d2c5259c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0779379a_a85cdc1c",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_base.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-06-16T07:52:08Z",
+      "side": 1,
+      "message": "r0-r3?",
+      "range": {
+        "startLine": 59,
+        "startChar": 20,
+        "endLine": 59,
+        "endChar": 25
+      },
+      "revId": "381939f70ffe969f0f84f1ade8c4f00d2c5259c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5739ea7_34a2a382",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_base.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-06-16T07:52:08Z",
+      "side": 1,
+      "message": "Fit to 80 col. Remove some front spaces in code.",
+      "range": {
+        "startLine": 62,
+        "startChar": 62,
+        "endLine": 62,
+        "endChar": 79
+      },
+      "revId": "381939f70ffe969f0f84f1ade8c4f00d2c5259c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dff95ba8_71d7286d",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_base.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-06-16T07:52:08Z",
+      "side": 1,
+      "message": "Why not use r6 directly?\n\nAh, you want to use r2 as the base register for pop.\n\nIt should be fine actually, you can push the registers after you did the pop and sub in line: 77",
+      "range": {
+        "startLine": 63,
+        "startChar": 19,
+        "endLine": 63,
+        "endChar": 21
+      },
+      "revId": "381939f70ffe969f0f84f1ade8c4f00d2c5259c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60a14a61_980489fd",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_base.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-06-16T07:52:08Z",
+      "side": 1,
+      "message": "Use \u0027adds r6, #num\u0027 to let compiler choose proper encoding for you.",
+      "range": {
+        "startLine": 65,
+        "startChar": 19,
+        "endLine": 65,
+        "endChar": 30
+      },
+      "revId": "381939f70ffe969f0f84f1ade8c4f00d2c5259c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c79954b5_7d45362d",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_base.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-06-16T07:52:08Z",
+      "side": 1,
+      "message": "Rename.",
+      "range": {
+        "startLine": 67,
+        "startChar": 19,
+        "endLine": 67,
+        "endChar": 56
+      },
+      "revId": "381939f70ffe969f0f84f1ade8c4f00d2c5259c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d77fb01_5feb0f46",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_base.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-06-16T07:52:08Z",
+      "side": 1,
+      "message": "You skipped the checking about if a switching is needed, which may bring issues as ns agent pushes ZERO in the stack.",
+      "range": {
+        "startLine": 82,
+        "startChar": 12,
+        "endLine": 82,
+        "endChar": 19
+      },
+      "revId": "381939f70ffe969f0f84f1ade8c4f00d2c5259c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b464cab_eed4dcc2",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-06-16T07:52:08Z",
+      "side": 1,
+      "message": "r6",
+      "range": {
+        "startLine": 75,
+        "startChar": 25,
+        "endLine": 75,
+        "endChar": 27
+      },
+      "revId": "381939f70ffe969f0f84f1ade8c4f00d2c5259c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "632181b4_c206979b",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-06-16T07:52:08Z",
+      "side": 1,
+      "message": "write it as movsne under ittt(t) would make it more rational.",
+      "range": {
+        "startLine": 84,
+        "startChar": 12,
+        "endLine": 84,
+        "endChar": 28
+      },
+      "revId": "381939f70ffe969f0f84f1ade8c4f00d2c5259c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e97de8f7_34ea4808",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-06-16T07:52:08Z",
+      "side": 1,
+      "message": "You have pushed sp already, a single mov to sp here may trigger splimit exception. Looks like this line is unncessary.",
+      "range": {
+        "startLine": 92,
+        "startChar": 20,
+        "endLine": 92,
+        "endChar": 22
+      },
+      "revId": "381939f70ffe969f0f84f1ade8c4f00d2c5259c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
