@@ -33,6 +33,24 @@
       "message": "Are you going to discard this changes, so project configuration can be applied before target and TF-M settings?",
       "revId": "c4dc41fd7e10e70c093040b48e786b082c009a10",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c9b3a88_998f566c",
+        "filename": "secure_fw/include/config_tfm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-16T02:05:59Z",
+      "side": 1,
+      "message": "Andrej is assuming the target config file only contains HW related config options that should not be changed by PROJECT_CONFIG_FILE.\nI thought you have aggreed on this. Probably I misunderstood.",
+      "parentUuid": "48e0bbf0_4744f940",
+      "revId": "c4dc41fd7e10e70c093040b48e786b082c009a10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
