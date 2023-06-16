@@ -3,6 +3,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e1385ba_23529033",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_hash.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2023-06-16T08:46:35Z",
+      "side": 1,
+      "message": "Nit but this is size_t and the same variable 10 lines up is int32_t. Just looks a bit strange to me.",
+      "revId": "4bdbbaeb86167af817ceb5607b95b2419b769a59",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3224f5c9_8c400d46",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_hash.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2023-06-16T08:46:35Z",
+      "side": 1,
+      "message": "This can be static const I think.",
+      "revId": "4bdbbaeb86167af817ceb5607b95b2419b769a59",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "405b4004_39a7adc3",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_hash.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2023-06-16T08:46:35Z",
+      "side": 1,
+      "message": "Both these functions (get/set) don\u0027t have any callers. Do you want them here for future use?",
+      "revId": "4bdbbaeb86167af817ceb5607b95b2419b769a59",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc7c348a_a9429ef3",
         "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_stdlib.c",
         "patchSetId": 4
