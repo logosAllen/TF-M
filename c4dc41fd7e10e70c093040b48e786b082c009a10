@@ -87,6 +87,24 @@
       "parentUuid": "3f814668_d09fdd6e",
       "revId": "c4dc41fd7e10e70c093040b48e786b082c009a10",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e773683_1a8ed9ee",
+        "filename": "secure_fw/include/config_tfm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2023-06-19T13:01:08Z",
+      "side": 1,
+      "message": "Anderaj, higher priority of platform configuration is a problem, because if we follow this approach it means that:\n1. TFM configuration (aka profiles, etc.) has highest priority.\n2. Platform configuration has middle priority.\n3. Project configuration has lowest priority.\n\nThan we will end with #undef approach and configuration that are provided by lowest level and not validated by code that will use it.\n\nSo, I suggest to use following priorities:\n1. Project configuration\n2. Platform configuration that provides default settings using #ifndef and validate options provided by project.\n3. TF-M configuration that provides default settings using #ifndef and validate options provided by project and platform.\n\nDoes it make sense for you?",
+      "parentUuid": "4485b737_513220d2",
+      "revId": "c4dc41fd7e10e70c093040b48e786b082c009a10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
