@@ -123,6 +123,24 @@
       "parentUuid": "2e773683_1a8ed9ee",
       "revId": "c4dc41fd7e10e70c093040b48e786b082c009a10",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2fb0fcb_c0adfec8",
+        "filename": "secure_fw/include/config_tfm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-06-19T13:15:05Z",
+      "side": 1,
+      "message": "Yes: \n- No #undef. \n- Default configuration parameters that can be changed should be covered by #ifndef.\n\nThe priority:\n   1. Project/CMAKE global definitions.\n   2. Platform-specific configuration, TARGET_CONFIG_HEADER_FILE.\n   3. Profile configuration, PROJECT_CONFIG_HEADER_FILE.\n   4. Default configuration.\n\nBTW: the change is deadlock by CI patches.",
+      "parentUuid": "2e773683_1a8ed9ee",
+      "revId": "c4dc41fd7e10e70c093040b48e786b082c009a10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
