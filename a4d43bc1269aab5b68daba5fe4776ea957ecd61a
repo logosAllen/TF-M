@@ -267,6 +267,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d35a1903_6e45bd8b",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_rng.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-06-19T11:45:04Z",
+      "side": 1,
+      "message": "But then there\u0027s also the case where the caller requests N bytes and then uses \u003eN bytes from the results buffer by accident, which would allow the caller to use non-random bytes (but still return success) - I don\u0027t think realistically this function can prevent callers from ever using it incorrectly, and I don\u0027t think it should try to when the alternative is a consistent API.",
+      "parentUuid": "a989ec41_82e430a0",
+      "range": {
+        "startLine": 113,
+        "startChar": 54,
+        "endLine": 113,
+        "endChar": 60
+      },
+      "revId": "a4d43bc1269aab5b68daba5fe4776ea957ecd61a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "857353d0_0590718e",
         "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_stdlib.c",
         "patchSetId": 5

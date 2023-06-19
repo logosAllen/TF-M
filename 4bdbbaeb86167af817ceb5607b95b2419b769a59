@@ -246,6 +246,30 @@
       },
       "revId": "4bdbbaeb86167af817ceb5607b95b2419b769a59",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85c45c39_3da7d74e",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_stdlib.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-06-19T11:45:04Z",
+      "side": 1,
+      "message": "what we\u0027re missing here is to reorganise the cmake to have a properly defined public/private API, which does need to be done but likely should wait for the PSA API layer.\n\nI think regarding anything non-static as public is needlessly strict. For example, we have abstracted the DMA input code so it can be reused by AES and hashing. This isn\u0027t static, but we don\u0027t expect callers to input any data into the DMA directly because they don\u0027t understand the state of the CC and what will be done with the data. Under your assumption, we\u0027d have to duplicate the DMA code into each of these AES, hashing and chacha files in order to prevent callers accessing it.",
+      "parentUuid": "76d368e8_2222c8b3",
+      "range": {
+        "startLine": 18,
+        "startChar": 5,
+        "endLine": 18,
+        "endChar": 27
+      },
+      "revId": "4bdbbaeb86167af817ceb5607b95b2419b769a59",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
