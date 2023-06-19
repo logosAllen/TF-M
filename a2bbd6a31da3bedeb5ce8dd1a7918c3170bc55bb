@@ -22,6 +22,30 @@
       },
       "revId": "a2bbd6a31da3bedeb5ce8dd1a7918c3170bc55bb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d34693f_8011c021",
+        "filename": "secure_fw/spm/core/spm_ipc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-06-19T08:28:31Z",
+      "side": 0,
+      "message": "Seem so. I\u0027ll double check and do it separately in another patch if possible.",
+      "parentUuid": "0fc1d380_69311749",
+      "range": {
+        "startLine": 250,
+        "startChar": 46,
+        "endLine": 250,
+        "endChar": 53
+      },
+      "revId": "a2bbd6a31da3bedeb5ce8dd1a7918c3170bc55bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

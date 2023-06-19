@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f51ab15e_1e5e2ba0",
+        "filename": "secure_fw/spm/core/psa_api.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-06-19T08:28:31Z",
+      "side": 1,
+      "message": "Unmapped INVEC also needs to be checked and cleared here anyway. So directly set the whole iovec_status might be more simply.",
+      "parentUuid": "883a9ad4_88223b90",
+      "range": {
+        "startLine": 226,
+        "startChar": 12,
+        "endLine": 226,
+        "endChar": 37
+      },
+      "revId": "cd164eb743daa049a912c55d6a17f88a9ebb845e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "38d743b4_c901da25",
         "filename": "secure_fw/spm/core/psa_call_api.c",
         "patchSetId": 9
@@ -146,6 +170,30 @@
       "writtenOn": "2023-06-19T07:06:25Z",
       "side": 1,
       "message": "Previously, we agreed to \"fill\" the fields that are constant during the connection lifecycle.\nI\u0027m now thinking from another angle/\nI\u0027m wondering if this can be further changed to be \"spm_init_connection\" and move the status and mmiove_status initialization into it as now this API is only called after an allocation and the status and mmiove_status initialization is always the same.",
+      "range": {
+        "startLine": 225,
+        "startChar": 5,
+        "endLine": 225,
+        "endChar": 24
+      },
+      "revId": "cd164eb743daa049a912c55d6a17f88a9ebb845e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d445ddbc_a09de3a8",
+        "filename": "secure_fw/spm/core/spm.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-06-19T08:28:31Z",
+      "side": 1,
+      "message": "I think it makes sense. And the conversion from connection to user handle can also be done inside spm_init_connection.",
+      "parentUuid": "31e3f021_eb7fe28e",
       "range": {
         "startLine": 225,
         "startChar": 5,
