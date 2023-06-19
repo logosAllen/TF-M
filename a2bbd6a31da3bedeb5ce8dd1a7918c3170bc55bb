@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fc1d380_69311749",
+        "filename": "secure_fw/spm/core/spm_ipc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-19T07:06:25Z",
+      "side": 0,
+      "message": "I think even the rhandle in struct connect_t can be removed.\nI don\u0027t see any usage of it.",
+      "range": {
+        "startLine": 250,
+        "startChar": 46,
+        "endLine": 250,
+        "endChar": 53
+      },
+      "revId": "a2bbd6a31da3bedeb5ce8dd1a7918c3170bc55bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
