@@ -69,6 +69,24 @@
       "parentUuid": "2c9b3a88_998f566c",
       "revId": "c4dc41fd7e10e70c093040b48e786b082c009a10",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4485b737_513220d2",
+        "filename": "secure_fw/include/config_tfm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-06-19T06:08:56Z",
+      "side": 1,
+      "message": "A platform configuration will a higher priority, so it can change any default value.",
+      "parentUuid": "3f814668_d09fdd6e",
+      "revId": "c4dc41fd7e10e70c093040b48e786b082c009a10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
