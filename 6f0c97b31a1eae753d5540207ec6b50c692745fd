@@ -16,6 +16,23 @@
       "message": "This is needed now there is a header in the bl2 dir, but was missing in earlier patch.",
       "revId": "6f0c97b31a1eae753d5540207ec6b50c692745fd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e2815f3_70e539fa",
+        "filename": "platform/ext/target/arm/rss/tc/flash_layout.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-06-20T16:00:29Z",
+      "side": 1,
+      "message": "In the long term it would be nice to move away from this \"hard-coded\" MCUBoot flash layout, but for the current code this change looks fine.",
+      "revId": "6f0c97b31a1eae753d5540207ec6b50c692745fd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
