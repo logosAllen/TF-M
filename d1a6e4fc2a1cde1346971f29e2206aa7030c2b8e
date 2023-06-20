@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ce87f8d_f2ef5f86",
+        "filename": "platform/ext/target/arm/rss/kronos/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-06-20T14:17:48Z",
+      "side": 1,
+      "message": "Can disable it in this patch now that the PS without ITS is merged.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 108
+      },
+      "revId": "d1a6e4fc2a1cde1346971f29e2206aa7030c2b8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ca79143_739363c1",
+        "filename": "platform/ext/target/arm/rss/kronos/manifest/tfm_crypto.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-06-20T14:17:48Z",
+      "side": 1,
+      "message": "I think these are the standard TF-M versions of the manifests? So, rather than overriding the standard ones in RSS common and then re-overriding with the standard ones here, it would be better to remove the override in the common CMake and move it into the tc cmake.",
+      "revId": "d1a6e4fc2a1cde1346971f29e2206aa7030c2b8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
