@@ -141,6 +141,24 @@
       "parentUuid": "2e773683_1a8ed9ee",
       "revId": "c4dc41fd7e10e70c093040b48e786b082c009a10",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1142819f_bb924945",
+        "filename": "secure_fw/include/config_tfm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-06-20T04:07:27Z",
+      "side": 1,
+      "message": "Perhaps there is a misunderstand on the Profile configuration...\n\nThe profile configuration is not mandatory. It is only an example project config file provided by TF-M for users\u0027 convenience if these default configs are good enough for them. \nIf user needs to define specific configs, it is recommended to define a new project config file instead of using profile configuration and set it as PROJECT_CONFIG_HEADER_FILE in CMake. \n\nFor details of header file please refer to: https://tf-m-user-guide.trustedfirmware.org/configuration/header_file_system.html",
+      "parentUuid": "d2fb0fcb_c0adfec8",
+      "revId": "c4dc41fd7e10e70c093040b48e786b082c009a10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
