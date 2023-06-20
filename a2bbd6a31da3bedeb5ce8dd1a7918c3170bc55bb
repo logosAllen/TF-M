@@ -94,6 +94,30 @@
       },
       "revId": "a2bbd6a31da3bedeb5ce8dd1a7918c3170bc55bb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb86a07f_266d04a0",
+        "filename": "secure_fw/spm/core/spm_ipc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-20T06:39:26Z",
+      "side": 0,
+      "message": "We only remove the rhandle field in connect_t as there is one in the msg as well.\nIt\u0027s duplicated.\nThe one in msg must be kept.",
+      "parentUuid": "35e3b1b6_4653226e",
+      "range": {
+        "startLine": 250,
+        "startChar": 46,
+        "endLine": 250,
+        "endChar": 53
+      },
+      "revId": "a2bbd6a31da3bedeb5ce8dd1a7918c3170bc55bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
