@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a853221e_d28f90f2",
+        "filename": "secure_fw/spm/core/psa_connection_api.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-20T07:09:22Z",
+      "side": 0,
+      "message": "This should be kept.\nIn handle pool mode, a NULL could still be returned and the caller should be returned with \"BUSY\" because that\u0027s the truth - too many connections and the pool is used up.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 5
+      },
+      "revId": "b19c578ddfd418a6c75bc3b5a2daa1b4af91fc8a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
