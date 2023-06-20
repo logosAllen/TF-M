@@ -50,6 +50,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6b2628e0_78842ab7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-06-20T02:44:43Z",
+      "side": 1,
+      "message": "scheduler",
+      "range": {
+        "startLine": 23,
+        "startChar": 30,
+        "endLine": 23,
+        "endChar": 39
+      },
+      "revId": "fa06518c2ed316e85faeb4779d09ac77c6c18952",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d67a9909_69573e9f",
         "filename": "secure_fw/spm/core/arch/tfm_arch.c",
         "patchSetId": 14
