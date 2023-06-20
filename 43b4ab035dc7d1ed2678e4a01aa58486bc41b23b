@@ -16,6 +16,24 @@
       "message": "When  I did this, I switched back and forth between `git apply` and `git am` several times. The issue is that `git am` fails when a git username and password aren\u0027t configured, which some downstream distributions of TF-m have happen.\n\n(7ad5c5f23f4619add4aa6c88f4b25fc6fd84ec6e was the commit that changed this originally) ",
       "revId": "43b4ab035dc7d1ed2678e4a01aa58486bc41b23b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6603175_324b59df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-06-20T09:49:42Z",
+      "side": 1,
+      "message": "ahhh good catch. did not consider it. I guess the only alternative is to keep git apply and lose the patch structure :(",
+      "parentUuid": "e6c17d94_2f26f1bb",
+      "revId": "43b4ab035dc7d1ed2678e4a01aa58486bc41b23b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
