@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ced8a6cf_dd4be8cd",
+        "filename": "secure_fw/spm/core/psa_api.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-20T03:22:11Z",
+      "side": 1,
+      "message": "Do you mean the about code?\nThat\u0027s true. But the purpose is to update the length.\nThe handle is going to be freed afterward.\nSo not necessary to clear the status.\nThe new allocation is responsible for a clean status.",
+      "parentUuid": "f51ab15e_1e5e2ba0",
+      "range": {
+        "startLine": 226,
+        "startChar": 12,
+        "endLine": 226,
+        "endChar": 37
+      },
+      "revId": "cd164eb743daa049a912c55d6a17f88a9ebb845e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "38d743b4_c901da25",
         "filename": "secure_fw/spm/core/psa_call_api.c",
         "patchSetId": 9
@@ -243,6 +267,30 @@
       "side": 1,
       "message": "\u003e And I feel better moving this call to the bottom of all other assignments, just to sort.\n\nIt must be called before setting msg.type (line #77) because the whole msg space will be cleared in spm_init_connection.",
       "parentUuid": "ca100bec_40f12687",
+      "range": {
+        "startLine": 76,
+        "startChar": 47,
+        "endLine": 76,
+        "endChar": 53
+      },
+      "revId": "cd164eb743daa049a912c55d6a17f88a9ebb845e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7ed6e56_5f96f280",
+        "filename": "secure_fw/spm/core/psa_connection_api.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-20T03:22:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "89e20713_90264884",
       "range": {
         "startLine": 76,
         "startChar": 47,
