@@ -60,6 +60,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fb1a1819_60ae5f78",
+        "filename": "platform/ext/target/nordic_nrf/common/core/tfm_hal_its_encryption.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-20T16:13:49Z",
+      "side": 1,
+      "message": "It can be added here,\nbut as nrf_cc3xx_platform_derived_key_encryptdoes does not give feedback how many bytes it has decrypted, I\u0027m not sure if it gives more value to just set it plaintext_size",
+      "parentUuid": "fd9e340f_39fa7aca",
+      "revId": "d4ce1ed5ac56ece950318d3154809fc71045f5f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8676489e_07d5a60a",
         "filename": "platform/ext/target/nordic_nrf/common/core/tfm_hal_its_encryption.c",
         "patchSetId": 6
@@ -71,6 +89,24 @@
       "writtenOn": "2023-04-21T08:07:18Z",
       "side": 1,
       "message": "Better adds another parameter like size_t *plaintext_length to store the actual returned decryption data length.",
+      "revId": "d4ce1ed5ac56ece950318d3154809fc71045f5f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0899489d_a507aa1e",
+        "filename": "platform/ext/target/nordic_nrf/common/core/tfm_hal_its_encryption.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-20T16:13:49Z",
+      "side": 1,
+      "message": "Same as for tfm_hal_its_aead_encrypt",
+      "parentUuid": "8676489e_07d5a60a",
       "revId": "d4ce1ed5ac56ece950318d3154809fc71045f5f4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -94,6 +130,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3385b834_94bbff32",
+        "filename": "secure_fw/partitions/internal_trusted_storage/its_crypto_interface.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-20T16:13:49Z",
+      "side": 1,
+      "message": "Sure can be added.\nThe question is what use case do you have in mind to use it in tfm_its_crypt_data and tfm_its_get?",
+      "parentUuid": "ea66dbfd_a3613bc7",
+      "revId": "d4ce1ed5ac56ece950318d3154809fc71045f5f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "33b7f31d_ab1d68c5",
         "filename": "secure_fw/partitions/internal_trusted_storage/its_crypto_interface.c",
         "patchSetId": 6
@@ -105,6 +159,30 @@
       "writtenOn": "2023-04-21T08:07:18Z",
       "side": 1,
       "message": "\"flags\" and asset size information are also part of the caller input data. How about also encrypting them instead of only authenticating them?",
+      "range": {
+        "startLine": 120,
+        "startChar": 39,
+        "endLine": 120,
+        "endChar": 44
+      },
+      "revId": "d4ce1ed5ac56ece950318d3154809fc71045f5f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "301b7381_d15f1374",
+        "filename": "secure_fw/partitions/internal_trusted_storage/its_crypto_interface.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-20T16:13:49Z",
+      "side": 1,
+      "message": "by just adding them to authenticated data tfm_its_get_info can still work without doing any encryption. \n\nIs there any confidential data in the flags that\u0027s worth the extra effort?",
+      "parentUuid": "33b7f31d_ab1d68c5",
       "range": {
         "startLine": 120,
         "startChar": 39,
@@ -138,6 +216,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb9e6c74_0d63e26f",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-20T16:13:49Z",
+      "side": 1,
+      "message": "Yes that\u0027s correct, updated it.",
+      "parentUuid": "e56d3f58_4970507d",
+      "range": {
+        "startLine": 88,
+        "startChar": 36,
+        "endLine": 88,
+        "endChar": 47
+      },
+      "revId": "d4ce1ed5ac56ece950318d3154809fc71045f5f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c8c64af_acdc194e",
@@ -151,6 +253,30 @@
       "writtenOn": "2023-04-21T08:07:18Z",
       "side": 1,
       "message": "input_size?",
+      "range": {
+        "startLine": 89,
+        "startChar": 36,
+        "endLine": 89,
+        "endChar": 47
+      },
+      "revId": "d4ce1ed5ac56ece950318d3154809fc71045f5f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35c2f64a_6d9aac4a",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-20T16:13:49Z",
+      "side": 1,
+      "message": "Yes fixed it",
+      "parentUuid": "5c8c64af_acdc194e",
       "range": {
         "startLine": 89,
         "startChar": 36,
