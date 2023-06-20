@@ -159,6 +159,24 @@
       "parentUuid": "d2fb0fcb_c0adfec8",
       "revId": "c4dc41fd7e10e70c093040b48e786b082c009a10",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffe3f1eb_67213506",
+        "filename": "secure_fw/include/config_tfm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-06-20T07:15:55Z",
+      "side": 1,
+      "message": "\u003eThe profile configuration is not mandatory\nYes, sure.\nWe just need to make it more flexible. \nIf needed to slightly change the existing profile and avoid generation a lot of almost the same configuration files. For example, parameters like stack \u0026 buffer sizes, enabling RAM emulation, storage asset sizes and etc.",
+      "parentUuid": "1142819f_bb924945",
+      "revId": "c4dc41fd7e10e70c093040b48e786b082c009a10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
