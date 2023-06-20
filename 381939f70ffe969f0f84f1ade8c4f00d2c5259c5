@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "771a66e4_1a3c0821",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-20T03:27:01Z",
+      "side": 1,
+      "message": "r12 stored in r4, r5 is 8-byte alignment",
+      "parentUuid": "55b9ff48_b8db43b2",
+      "range": {
+        "startLine": 58,
+        "startChar": 12,
+        "endLine": 58,
+        "endChar": 28
+      },
+      "revId": "381939f70ffe969f0f84f1ade8c4f00d2c5259c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3dd4d049_f8adda7d",
         "filename": "secure_fw/spm/core/arch/tfm_arch_v6m_v7m.c",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-16T07:52:08Z",
       "side": 1,
       "message": "Rename:\n\nv6v7_branch_to_target",
+      "range": {
+        "startLine": 66,
+        "startChar": 9,
+        "endLine": 66,
+        "endChar": 24
+      },
+      "revId": "381939f70ffe969f0f84f1ade8c4f00d2c5259c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "011b0c08_2f1f00d6",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-20T03:27:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dd4d049_f8adda7d",
       "range": {
         "startLine": 66,
         "startChar": 9,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f39dab25_06c6dd9a",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-20T03:27:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "266b73b2_6533dec7",
+      "range": {
+        "startLine": 69,
+        "startChar": 12,
+        "endLine": 69,
+        "endChar": 27
+      },
+      "revId": "381939f70ffe969f0f84f1ade8c4f00d2c5259c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2274f057_89708e86",
@@ -93,6 +165,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3fa20a2_1c80821b",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-20T03:27:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2274f057_89708e86",
+      "range": {
+        "startLine": 70,
+        "startChar": 12,
+        "endLine": 70,
+        "endChar": 30
+      },
+      "revId": "381939f70ffe969f0f84f1ade8c4f00d2c5259c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b412ec6_fcd82e56",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-06-16T07:52:08Z",
       "side": 1,
       "message": "This one can be saved, see above comment.",
+      "range": {
+        "startLine": 79,
+        "startChar": 12,
+        "endLine": 79,
+        "endChar": 26
+      },
+      "revId": "381939f70ffe969f0f84f1ade8c4f00d2c5259c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef546ab0_090881aa",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-20T03:27:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b412ec6_fcd82e56",
       "range": {
         "startLine": 79,
         "startChar": 12,
@@ -141,6 +261,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9b187c6c_55314c44",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_base.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-20T03:27:01Z",
+      "side": 1,
+      "message": "r12 stored in r4, r5 is 8-byte alignment",
+      "parentUuid": "0779379a_a85cdc1c",
+      "range": {
+        "startLine": 59,
+        "startChar": 20,
+        "endLine": 59,
+        "endChar": 25
+      },
+      "revId": "381939f70ffe969f0f84f1ade8c4f00d2c5259c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5739ea7_34a2a382",
         "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_base.c",
         "patchSetId": 3
@@ -152,6 +296,30 @@
       "writtenOn": "2023-06-16T07:52:08Z",
       "side": 1,
       "message": "Fit to 80 col. Remove some front spaces in code.",
+      "range": {
+        "startLine": 62,
+        "startChar": 62,
+        "endLine": 62,
+        "endChar": 79
+      },
+      "revId": "381939f70ffe969f0f84f1ade8c4f00d2c5259c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69085dad_4e1fe46b",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_base.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-20T03:27:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5739ea7_34a2a382",
       "range": {
         "startLine": 62,
         "startChar": 62,
@@ -185,6 +353,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40868d34_86d3b83c",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_base.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-20T03:27:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dff95ba8_71d7286d",
+      "range": {
+        "startLine": 63,
+        "startChar": 19,
+        "endLine": 63,
+        "endChar": 21
+      },
+      "revId": "381939f70ffe969f0f84f1ade8c4f00d2c5259c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60a14a61_980489fd",
@@ -198,6 +390,30 @@
       "writtenOn": "2023-06-16T07:52:08Z",
       "side": 1,
       "message": "Use \u0027adds r6, #num\u0027 to let compiler choose proper encoding for you.",
+      "range": {
+        "startLine": 65,
+        "startChar": 19,
+        "endLine": 65,
+        "endChar": 30
+      },
+      "revId": "381939f70ffe969f0f84f1ade8c4f00d2c5259c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2730bd72_0daca2f4",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_base.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-20T03:27:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "60a14a61_980489fd",
       "range": {
         "startLine": 65,
         "startChar": 19,
@@ -231,6 +447,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c98e6bcc_3fb651f0",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_base.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-20T03:27:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c79954b5_7d45362d",
+      "range": {
+        "startLine": 67,
+        "startChar": 19,
+        "endLine": 67,
+        "endChar": 56
+      },
+      "revId": "381939f70ffe969f0f84f1ade8c4f00d2c5259c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d77fb01_5feb0f46",
@@ -244,6 +484,30 @@
       "writtenOn": "2023-06-16T07:52:08Z",
       "side": 1,
       "message": "You skipped the checking about if a switching is needed, which may bring issues as ns agent pushes ZERO in the stack.",
+      "range": {
+        "startLine": 82,
+        "startChar": 12,
+        "endLine": 82,
+        "endChar": 19
+      },
+      "revId": "381939f70ffe969f0f84f1ade8c4f00d2c5259c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d297cd2a_8579d4b2",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_base.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-20T03:27:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d77fb01_5feb0f46",
       "range": {
         "startLine": 82,
         "startChar": 12,
@@ -291,6 +555,30 @@
       "side": 1,
       "message": "r3 is ole psplim.",
       "parentUuid": "9b464cab_eed4dcc2",
+      "range": {
+        "startLine": 75,
+        "startChar": 25,
+        "endLine": 75,
+        "endChar": 27
+      },
+      "revId": "381939f70ffe969f0f84f1ade8c4f00d2c5259c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7402765e_3f75d16f",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-20T03:27:01Z",
+      "side": 1,
+      "message": "r3 is old psplim, sorry",
+      "parentUuid": "bc81c4ad_c6782336",
       "range": {
         "startLine": 75,
         "startChar": 25,
@@ -385,6 +673,30 @@
       "side": 1,
       "message": "If stack is not switched, the sp is still r2(r6 is not moved to r0 and pushed into stack), not be added by #24, it will panic.\n\nPS, I cannot move sp as r0 before line#70, as the stack will be used later.",
       "parentUuid": "e97de8f7_34ea4808",
+      "range": {
+        "startLine": 92,
+        "startChar": 20,
+        "endLine": 92,
+        "endChar": 22
+      },
+      "revId": "381939f70ffe969f0f84f1ade8c4f00d2c5259c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f620dd1_32a0c3bb",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-20T03:27:01Z",
+      "side": 1,
+      "message": "PS, I cannot move sp as r6 before line#70, as the stack will be used later if NS agent(Not switch).",
+      "parentUuid": "5dd2842c_8555e9c1",
       "range": {
         "startLine": 92,
         "startChar": 20,
