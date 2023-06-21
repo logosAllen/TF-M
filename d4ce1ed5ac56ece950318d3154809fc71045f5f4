@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "16eda855_55056879",
+        "filename": "platform/ext/target/nordic_nrf/common/core/tfm_hal_its_encryption.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-21T13:22:23Z",
+      "side": 1,
+      "message": "This is a comment for the nordic specific implementation, at the declaration of the function \n in tfm_halt_its.h it is stated:\n\"The nonce has to be unique for every encryption using the same key, even across resets.\"\n\n\nFor our Nordic devices decided on that approach for several reasons:\nWe don\u0027t have a monotonic counter peripheral in our hardware, that would allow us. \nSo we would need to use flash memory, so the question is how high is the probability that an attacker can trick that counter, compared to having a collision on a randomly chosen 64-bit seed? \nIt is basically a birthday attack, so doing the math it would take 3.3×10^9 resets, assuming defensively 10 resets per second, it would still need 10 years to get a collision, which is longer than the lifetime of most products. Therefore we concluded the seeding approach is sufficient enough, but that statement got added to be clear on it, that it can happen. \nI will add the numbers as a comment as well. \nAdditionally, we so far claim only experimental support for it.",
+      "parentUuid": "bf334dd8_e457a570",
+      "range": {
+        "startLine": 59,
+        "startChar": 3,
+        "endLine": 60,
+        "endChar": 41
+      },
+      "revId": "d4ce1ed5ac56ece950318d3154809fc71045f5f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd9e340f_39fa7aca",
         "filename": "platform/ext/target/nordic_nrf/common/core/tfm_hal_its_encryption.c",
         "patchSetId": 6
@@ -72,6 +96,24 @@
       "side": 1,
       "message": "It can be added here,\nbut as nrf_cc3xx_platform_derived_key_encryptdoes does not give feedback how many bytes it has decrypted, I\u0027m not sure if it gives more value to just set it plaintext_size",
       "parentUuid": "fd9e340f_39fa7aca",
+      "revId": "d4ce1ed5ac56ece950318d3154809fc71045f5f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed7c7fad_ab67efd4",
+        "filename": "platform/ext/target/nordic_nrf/common/core/tfm_hal_its_encryption.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-21T13:22:23Z",
+      "side": 1,
+      "message": "By looking more into adding this to the interface, we realised that by allowing a different output size, it introduces quite a bit more complexity.\n\nAs it would be possible to use its to write 2 bytes to a file then the hal could encrypt this and return 8 bytes written because of blocksize padding or whatever.\n\nThat would require more logic to handle this case and eventually make the use of encrypted its diffrent than \"normal its\", but the idea was that it should be possible to use the eits in the same way \"normal\" its.",
+      "parentUuid": "fb1a1819_60ae5f78",
       "revId": "d4ce1ed5ac56ece950318d3154809fc71045f5f4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
