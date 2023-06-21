@@ -33,6 +33,75 @@
       "message": "Addressed the last comment and added more detailed explanations.",
       "revId": "670d81a749a1e7d65e61fbcb07ca69a83d3c3ec6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e534cc5_87dd28f7",
+        "filename": "config/config_base.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-06-21T14:58:55Z",
+      "side": 1,
+      "message": "Those 2 options look like belong to ITS component and not affecting build. Better move them to /config/config_base.h. This will also avoid passing them via target_compile_definitions()",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 133
+      },
+      "revId": "670d81a749a1e7d65e61fbcb07ca69a83d3c3ec6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39121a95_02189780",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf91/config.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-06-21T14:58:55Z",
+      "side": 1,
+      "message": "Ditto. This platform specific values (different from default) should be in platform/ext/target/nordic_nrf/nrf9161dk_nrf9161/config_tfm_target.h",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "670d81a749a1e7d65e61fbcb07ca69a83d3c3ec6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca38ac38_768caf61",
+        "filename": "platform/include/tfm_hal_its.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-06-21T14:58:55Z",
+      "side": 1,
+      "message": "Would it be better to move it under #ifdef TFM_ITS_ENCRYPTED to avoid increasing dependencies for ITS is unencrypted ?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 23
+      },
+      "revId": "670d81a749a1e7d65e61fbcb07ca69a83d3c3ec6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
