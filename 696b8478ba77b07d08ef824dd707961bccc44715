@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d077eb9d_f3fbf3b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-06-22T14:29:03Z",
+      "side": 1,
+      "message": "failing just for a simple error in checkpatch script pass:\n\n14:55:21  secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.h:146: WARNING:TRAILING_SEMICOLON: macros should not use a trailing semicolon\n14:55:21  secure_fw/partitions/internal_trusted_storage/its_crypto_interface.c:76: ERROR:OPEN_BRACE: that open brace { should be on the previous line\n14:55:21  total: 1 errors, 1 warnings, 809 lines checked",
+      "revId": "696b8478ba77b07d08ef824dd707961bccc44715",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
