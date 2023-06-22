@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a51a93ff_889be202",
+        "filename": "config/config_base.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-22T12:12:24Z",
+      "side": 1,
+      "message": "Ok makes sense, I moved them to the header file.",
+      "parentUuid": "1e534cc5_87dd28f7",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 133
+      },
+      "revId": "670d81a749a1e7d65e61fbcb07ca69a83d3c3ec6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "39121a95_02189780",
         "filename": "platform/ext/target/nordic_nrf/common/nrf91/config.cmake",
         "patchSetId": 7
@@ -83,6 +107,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "697c8f0b_3cfbbff4",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf91/config.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-22T12:12:24Z",
+      "side": 1,
+      "message": "As we are using the TF-M default values, I just completely removed them for 91 and 5340.",
+      "parentUuid": "39121a95_02189780",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "670d81a749a1e7d65e61fbcb07ca69a83d3c3ec6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca38ac38_768caf61",
         "filename": "platform/include/tfm_hal_its.h",
         "patchSetId": 7
@@ -94,6 +142,30 @@
       "writtenOn": "2023-06-21T14:58:55Z",
       "side": 1,
       "message": "Would it be better to move it under #ifdef TFM_ITS_ENCRYPTED to avoid increasing dependencies for ITS is unencrypted ?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 23
+      },
+      "revId": "670d81a749a1e7d65e61fbcb07ca69a83d3c3ec6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46f2a634_dc73ca9e",
+        "filename": "platform/include/tfm_hal_its.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-22T12:12:24Z",
+      "side": 1,
+      "message": "I agree, No idea why it ended up here, moved it.",
+      "parentUuid": "ca38ac38_768caf61",
       "range": {
         "startLine": 18,
         "startChar": 0,
