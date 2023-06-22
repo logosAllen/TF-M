@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29e1e1f2_601fc9d0",
+        "filename": "platform/include/tfm_plat_nv_counters.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-06-22T10:57:15Z",
+      "side": 1,
+      "message": "This will need changes to all platforms that have non-default nv counters to include this header (i.e a header which duplicates the default struct), which is RSS and also stm/b_u585i_iot02a",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 1
+      },
+      "revId": "54434875ceecf6c24af29513d45e723dbde477c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
