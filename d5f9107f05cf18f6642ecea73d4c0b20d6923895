@@ -39,6 +39,30 @@
       },
       "revId": "d5f9107f05cf18f6642ecea73d4c0b20d6923895",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e79bd2aa_cc16f12e",
+        "filename": "secure_fw/partitions/internal_trusted_storage/its_crypto_interface.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-22T14:37:39Z",
+      "side": 1,
+      "message": "That should be fixed in patchset 10",
+      "parentUuid": "fa63cb99_41322e69",
+      "range": {
+        "startLine": 74,
+        "startChar": 75,
+        "endLine": 77,
+        "endChar": 5
+      },
+      "revId": "d5f9107f05cf18f6642ecea73d4c0b20d6923895",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
