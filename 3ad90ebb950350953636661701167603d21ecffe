@@ -1,0 +1,248 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2acc8cf_5f120631",
+        "filename": "docs/design_docs/services/tfm_its_service.rst",
+        "patchSetId": 13
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-06-22T16:41:11Z",
+      "side": 1,
+      "message": "\"optional option\" reads a bit odd. I\u0027d suggest something like \"ITS can optionally be configured to encrypt ...\"",
+      "range": {
+        "startLine": 290,
+        "startChar": 8,
+        "endLine": 290,
+        "endChar": 31
+      },
+      "revId": "3ad90ebb950350953636661701167603d21ecffe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca462cb4_7257c294",
+        "filename": "platform/include/tfm_hal_its.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-06-22T16:41:11Z",
+      "side": 1,
+      "message": "\"form\" -\u003e \"from\"",
+      "revId": "3ad90ebb950350953636661701167603d21ecffe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bb77b06_3af46a11",
+        "filename": "platform/include/tfm_hal_its.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-06-22T16:41:11Z",
+      "side": 1,
+      "message": "If this is really \"in\", I\u0027d expect it to be const",
+      "revId": "3ad90ebb950350953636661701167603d21ecffe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52f02d4c_27ce3893",
+        "filename": "platform/include/tfm_hal_its.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-06-22T16:41:11Z",
+      "side": 1,
+      "message": "Again, \"in\" implies const",
+      "revId": "3ad90ebb950350953636661701167603d21ecffe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feb36aa9_b360b382",
+        "filename": "platform/include/tfm_hal_its.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-06-22T16:41:11Z",
+      "side": 1,
+      "message": "Same here",
+      "revId": "3ad90ebb950350953636661701167603d21ecffe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c18d4b6_868303d2",
+        "filename": "platform/include/tfm_hal_its.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-06-22T16:41:11Z",
+      "side": 1,
+      "message": "Lots more missing \"const\"s, by the looks of it",
+      "revId": "3ad90ebb950350953636661701167603d21ecffe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dab9d790_f95a0481",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-06-22T16:41:11Z",
+      "side": 1,
+      "message": "What about info-\u003eadd?",
+      "revId": "3ad90ebb950350953636661701167603d21ecffe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5f27076_8e4481b2",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-06-22T16:41:11Z",
+      "side": 1,
+      "message": "info-\u003eadd?",
+      "revId": "3ad90ebb950350953636661701167603d21ecffe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30b1959f_3d450a7d",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-06-22T16:41:11Z",
+      "side": 1,
+      "message": "const?",
+      "revId": "3ad90ebb950350953636661701167603d21ecffe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41c0997f_a9b5974f",
+        "filename": "secure_fw/partitions/internal_trusted_storage/its_crypto_interface.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-06-22T16:41:11Z",
+      "side": 1,
+      "message": "Again, please sort includes",
+      "revId": "3ad90ebb950350953636661701167603d21ecffe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "669d74d1_1d06b839",
+        "filename": "secure_fw/partitions/internal_trusted_storage/its_crypto_interface.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-06-22T16:41:11Z",
+      "side": 1,
+      "message": "Please add \"const\" where appropriate",
+      "revId": "3ad90ebb950350953636661701167603d21ecffe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dc0d27b_87c62894",
+        "filename": "secure_fw/partitions/internal_trusted_storage/its_crypto_interface.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-06-22T16:41:11Z",
+      "side": 1,
+      "message": "Please sort includes (R5.9 and R5.10 in https://tf-m-user-guide.trustedfirmware.org/contributing/code_review_guide.html#include)",
+      "revId": "3ad90ebb950350953636661701167603d21ecffe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f998af91_1f544aa3",
+        "filename": "secure_fw/partitions/internal_trusted_storage/its_crypto_interface.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-06-22T16:41:11Z",
+      "side": 1,
+      "message": "Please add const where appropriate",
+      "revId": "3ad90ebb950350953636661701167603d21ecffe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "200d519a_6c9204fa",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_its_req_mngr.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-06-22T16:41:11Z",
+      "side": 1,
+      "message": "Why is this added? The other changes in the file don\u0027t seem to require it",
+      "revId": "3ad90ebb950350953636661701167603d21ecffe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
