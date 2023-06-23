@@ -715,6 +715,70 @@ static int boot_platform_post_load_lcp(void)
 }
 
 /*
+ * ================================== AP BL1 ==================================
+ */
+
+/* Fuction called before ap bl1 firmware is loaded. */
+static int boot_platform_pre_load_ap_bl1(void)
+{
+    enum atu_error_t atu_err;
+
+    BOOT_LOG_INF("BL2: AP BL1 pre load start");
+
+    /* Configure RSS ATU to access RSS header region for AP BL1 */
+    atu_err = atu_initialize_region(&ATU_DEV_S,
+                                    HOST_AP_BL1_IMG_HDR_ATU_ID,
+                                    HOST_AP_BL1_HDR_ATU_BASE_S,
+                                    HOST_AP_BL1_HDR_PHYS_BASE,
+                                    RSS_IMG_HDR_ATU_SIZE);
+    if (atu_err != ATU_ERR_NONE) {
+        return 1;
+    }
+    /* Configure RSS ATU to access AP BL1 SRAM code region */
+    atu_err = atu_initialize_region(&ATU_DEV_S,
+                                    HOST_AP_BL1_IMG_CODE_ATU_ID,
+                                    HOST_AP_BL1_CODE_BASE_S,
+                                    HOST_AP_BL1_PHYS_BASE,
+                                    HOST_AP_BL1_ATU_SIZE);
+    if (atu_err != ATU_ERR_NONE) {
+        return 1;
+    }
+
+    BOOT_LOG_INF("BL2: AP BL1 pre load complete");
+
+    return 0;
+}
+
+/* Fuction called after ap bl1 firmware is loaded. */
+static int boot_platform_post_load_ap_bl1(void)
+{
+    enum atu_error_t atu_err;
+    enum mhu_v3_x_error_t mhu_error;
+
+    BOOT_LOG_INF("BL2: AP BL1 post load start");
+
+    /* Clear the header from the header region but avoid removing anything that
+     * the region may be incidentally overlapping.
+     */
+    memset(HOST_AP_BL1_IMG_BASE_S, 0, BL2_HEADER_SIZE);
+
+    /* Close RSS ATU region configured to access RSS header region for AP BL1 */
+    atu_err = atu_uninitialize_region(&ATU_DEV_S, HOST_AP_BL1_IMG_HDR_ATU_ID);
+    if (atu_err != ATU_ERR_NONE) {
+        return 1;
+    }
+    /* Close RSS ATU region configured to access AP BL1 SRAM code region */
+    atu_err = atu_uninitialize_region(&ATU_DEV_S, HOST_AP_BL1_IMG_CODE_ATU_ID);
+    if (atu_err != ATU_ERR_NONE) {
+        return 1;
+    }
+
+    BOOT_LOG_INF("BL2: AP BL1 post load complete");
+
+    return 0;
+}
+
+/*
  * ================================= VECTORS ==================================
  */
 
@@ -730,6 +794,7 @@ static int (*boot_platform_pre_load_vector[RSS_FIRMWARE_COUNT]) (void) = {
     [RSS_FIRMWARE_SCP_ID]           = boot_platform_pre_load_scp,
     [RSS_FIRMWARE_MCP_ID]           = boot_platform_pre_load_mcp,
     [RSS_FIRMWARE_LCP_ID]           = boot_platform_pre_load_lcp,
+    [RSS_FIRMWARE_AP_BL1_ID]        = boot_platform_pre_load_ap_bl1,
 };
 
 /*
@@ -744,6 +809,7 @@ static int (*boot_platform_post_load_vector[RSS_FIRMWARE_COUNT]) (void) = {
     [RSS_FIRMWARE_SCP_ID]           = boot_platform_post_load_scp,
     [RSS_FIRMWARE_MCP_ID]           = boot_platform_post_load_mcp,
     [RSS_FIRMWARE_LCP_ID]           = boot_platform_post_load_lcp,
+    [RSS_FIRMWARE_AP_BL1_ID]        = boot_platform_post_load_ap_bl1,
 };
 
 /*

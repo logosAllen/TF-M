@@ -216,8 +216,26 @@ enum rss_atu_ids {
 /* ATU ID for LCP ATU CODE region */
 #define HOST_LCP_IMG_CODE_ATU_ID    RSS_ATU_IMG_CODE_LOAD_ID
 
+/* AP BL1 ATU HEADER logical address start */
+#define HOST_AP_BL1_HDR_ATU_BASE_S     (HOST_LCP_CODE_BASE_S + HOST_LCP_ATU_SIZE)
+/*  AP BL1 Code region and SCP ATU CODE logical address start */
+#define HOST_AP_BL1_CODE_BASE_S        (HOST_AP_BL1_HDR_ATU_BASE_S + RSS_IMG_HDR_ATU_SIZE)
+/*  AP BL1 Image address start, offset so end of HEADER is at end of ATU HEADER */
+#define HOST_AP_BL1_IMG_BASE_S         (HOST_AP_BL1_CODE_BASE_S - BL2_HEADER_SIZE)
+/*  AP BL1 ITCM physical address start */
+#define HOST_AP_BL1_PHYS_BASE          0x0000000000000ULL
+/*  AP BL1 ATU CODE size (aligned size of SCP image) */
+#define HOST_AP_BL1_ATU_SIZE           ALIGN_UP(SIZE_DEF_AP_BL1_IMAGE, RSS_ATU_PAGE_SIZE)
+/* AP BL1 HEADER physical address start (mapped to end of AP ITCM) */
+#define HOST_AP_BL1_HDR_PHYS_BASE \
+     (HOST_AP_BL1_PHYS_BASE + HOST_AP_BL1_ATU_SIZE - RSS_IMG_HDR_ATU_SIZE)
+/*  AP BL1 ID for SCP ATU HEADER region */
+#define HOST_AP_BL1_IMG_HDR_ATU_ID     RSS_ATU_IMG_HDR_LOAD_ID
+/*  AP BL1 ID for SCP ATU CODE region */
+#define HOST_AP_BL1_IMG_CODE_ATU_ID    RSS_ATU_IMG_CODE_LOAD_ID
+
 /* Last rss logical address used for loading images */
-#define RSS_IMAGE_LOADING_END   (HOST_LCP_CODE_BASE_S + HOST_LCP_ATU_SIZE)
+#define RSS_IMAGE_LOADING_END   (HOST_AP_BL1_CODE_BASE_S + HOST_AP_BL1_ATU_SIZE)
 
 /*
  * RSS ATU Regions for accessing the mscp sysctrl registers.
