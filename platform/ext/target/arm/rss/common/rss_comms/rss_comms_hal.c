@@ -35,9 +35,21 @@ static enum tfm_plat_err_t initialize_mhu(void)
         return TFM_PLAT_ERR_SYSTEM_ERR;
     }
 
+    err = mhu_init_sender(&MHU_RSS_TO_AP_NS_DEV);
+    if (err != MHU_ERR_NONE) {
+        SPMLOG_ERRMSGVAL("[COMMS] RSS to AP_NS MHU driver init failed: ", err);
+        return TFM_PLAT_ERR_SYSTEM_ERR;
+    }
+
     err = mhu_init_receiver(&MHU_AP_TO_RSS_DEV);
     if (err != MHU_ERR_NONE) {
         SPMLOG_ERRMSGVAL("[COMMS] AP to RSS MHU driver init failed: ", err);
+        return TFM_PLAT_ERR_SYSTEM_ERR;
+    }
+
+    err = mhu_init_receiver(&MHU_AP_NS_TO_RSS_DEV);
+    if (err != MHU_ERR_NONE) {
+        SPMLOG_ERRMSGVAL("[COMMS] AP_NS to RSS MHU driver init failed: ", err);
         return TFM_PLAT_ERR_SYSTEM_ERR;
     }
 

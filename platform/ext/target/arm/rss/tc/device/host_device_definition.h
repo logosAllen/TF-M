@@ -59,6 +59,16 @@ extern struct mhu_v2_x_dev_t MHU_AP_TO_RSS_DEV;
 extern struct mhu_v2_x_dev_t MHU_RSS_TO_AP_DEV;
 #endif
 
+#ifdef MHU_AP_NS_TO_RSS
+#include "mhu_v2_x.h"
+extern struct mhu_v2_x_dev_t MHU_AP_NS_TO_RSS_DEV;
+#endif
+
+#ifdef MHU_RSS_TO_AP_NS
+#include "mhu_v2_x.h"
+extern struct mhu_v2_x_dev_t MHU_RSS_TO_AP_NS_DEV;
+#endif
+
 #ifdef MHU_SCP_TO_RSS
 #include "mhu_v2_x.h"
 extern struct mhu_v2_x_dev_t MHU_SCP_TO_RSS_DEV;

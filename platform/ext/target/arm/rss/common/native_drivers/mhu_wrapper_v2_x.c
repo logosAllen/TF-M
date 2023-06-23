@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022 Arm Limited. All rights reserved.
+ * Copyright (c) 2022-2023, Arm Limited. All rights reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -20,6 +20,7 @@
 #include <stdint.h>
 
 #include "mhu_v2_x.h"
+#include "tfm_spm_log.h"
 
 #define MHU_NOTIFY_VALUE    (1234u)
 
@@ -98,6 +99,7 @@ enum mhu_error_t mhu_init_sender(void *mhu_sender_dev)
 {
     enum mhu_v2_x_error_t err;
     struct mhu_v2_x_dev_t *dev = mhu_sender_dev;
+    uint32_t num_channels;
 
     if (dev == NULL) {
         return MHU_ERR_INVALID_ARG;
@@ -109,7 +111,9 @@ enum mhu_error_t mhu_init_sender(void *mhu_sender_dev)
     }
 
     /* This wrapper requires at least two channels to be implemented */
-    if (mhu_v2_x_get_num_channel_implemented(dev) < 2) {
+    num_channels = mhu_v2_x_get_num_channel_implemented(dev);
+    if (num_channels < 2) {
+        SPMLOG_ERRMSGVAL("num_channel: ", num_channels);
         return MHU_ERR_UNSUPPORTED;
     }
 
@@ -135,6 +139,7 @@ enum mhu_error_t mhu_init_receiver(void *mhu_receiver_dev)
 
     /* This wrapper requires at least two channels to be implemented */
     if (num_channels < 2) {
+        SPMLOG_ERRMSGVAL("num_channel: ", num_channels);
         return MHU_ERR_UNSUPPORTED;
     }
 
