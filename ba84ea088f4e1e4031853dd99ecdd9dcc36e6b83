@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c8be422_197ac6d4",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-23T12:33:13Z",
+      "side": 1,
+      "message": "I\u0027m a bit lost here, as this is not passing checkpatch due to a define having a semicolon in it but this follows kind of the structure of the file. \n\nSo happy to get a better working input",
+      "revId": "ba84ea088f4e1e4031853dd99ecdd9dcc36e6b83",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
