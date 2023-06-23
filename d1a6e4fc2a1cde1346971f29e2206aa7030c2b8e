@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b73ce651_01e1b857",
+        "filename": "platform/ext/target/arm/rss/kronos/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-06-23T09:47:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4ce87f8d_f2ef5f86",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 108
+      },
+      "revId": "d1a6e4fc2a1cde1346971f29e2206aa7030c2b8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ca79143_739363c1",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-06-20T14:17:48Z",
       "side": 1,
       "message": "I think these are the standard TF-M versions of the manifests? So, rather than overriding the standard ones in RSS common and then re-overriding with the standard ones here, it would be better to remove the override in the common CMake and move it into the tc cmake.",
+      "revId": "d1a6e4fc2a1cde1346971f29e2206aa7030c2b8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98f58d3f_780be757",
+        "filename": "platform/ext/target/arm/rss/kronos/manifest/tfm_crypto.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-06-23T09:47:33Z",
+      "side": 1,
+      "message": "I kept them as they will differ when I disable ITS and hence it will be removed from dependencies. Also, I will check for remaining manifest.",
+      "parentUuid": "5ca79143_739363c1",
       "revId": "d1a6e4fc2a1cde1346971f29e2206aa7030c2b8e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
