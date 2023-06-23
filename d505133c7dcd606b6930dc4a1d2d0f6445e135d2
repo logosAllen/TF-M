@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2138b83c_3de09390",
+        "filename": "platform/ext/common/template/tfm_rotpk.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-06-23T13:53:34Z",
+      "side": 1,
+      "message": "ROTPK",
+      "range": {
+        "startLine": 40,
+        "startChar": 19,
+        "endLine": 40,
+        "endChar": 30
+      },
+      "revId": "d505133c7dcd606b6930dc4a1d2d0f6445e135d2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0dadce6a_25d6b328",
         "filename": "platform/ext/target/arm/corstone1000/platform_otp_ids.h",
         "patchSetId": 3
