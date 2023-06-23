@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0366b585_000bb413",
+        "filename": "docs/design_docs/services/tfm_its_service.rst",
+        "patchSetId": 13
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-23T12:30:54Z",
+      "side": 1,
+      "message": "I agree, changed it",
+      "parentUuid": "b2acc8cf_5f120631",
+      "range": {
+        "startLine": 290,
+        "startChar": 8,
+        "endLine": 290,
+        "endChar": 31
+      },
+      "revId": "3ad90ebb950350953636661701167603d21ecffe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca462cb4_7257c294",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-06-22T16:41:11Z",
       "side": 1,
       "message": "\"form\" -\u003e \"from\"",
+      "revId": "3ad90ebb950350953636661701167603d21ecffe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17c6cd3f_ede91bd5",
+        "filename": "platform/include/tfm_hal_its.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-23T12:30:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ca462cb4_7257c294",
       "revId": "3ad90ebb950350953636661701167603d21ecffe",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -58,6 +100,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b54dc916_f1fa5e6b",
+        "filename": "platform/include/tfm_hal_its.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-23T12:30:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7bb77b06_3af46a11",
+      "revId": "3ad90ebb950350953636661701167603d21ecffe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52f02d4c_27ce3893",
@@ -71,6 +131,24 @@
       "writtenOn": "2023-06-22T16:41:11Z",
       "side": 1,
       "message": "Again, \"in\" implies const",
+      "revId": "3ad90ebb950350953636661701167603d21ecffe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae09ad5b_0ae7a87e",
+        "filename": "platform/include/tfm_hal_its.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-23T12:30:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "52f02d4c_27ce3893",
       "revId": "3ad90ebb950350953636661701167603d21ecffe",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -92,6 +170,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9047d8e2_91177812",
+        "filename": "platform/include/tfm_hal_its.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-23T12:30:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "feb36aa9_b360b382",
+      "revId": "3ad90ebb950350953636661701167603d21ecffe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c18d4b6_868303d2",
@@ -105,6 +201,24 @@
       "writtenOn": "2023-06-22T16:41:11Z",
       "side": 1,
       "message": "Lots more missing \"const\"s, by the looks of it",
+      "revId": "3ad90ebb950350953636661701167603d21ecffe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ee0f34a_ee7a199b",
+        "filename": "platform/include/tfm_hal_its.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-23T12:30:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3c18d4b6_868303d2",
       "revId": "3ad90ebb950350953636661701167603d21ecffe",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -128,6 +242,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "64a328dc_9132aee7",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-23T12:30:54Z",
+      "side": 1,
+      "message": "The additional data include the file id, size, and flags, which will be filled in its_crypto_interface, so they don\u0027t have to be written to the storage, why they are also not part of the its_file_meta_t struct.",
+      "parentUuid": "dab9d790_f95a0481",
+      "revId": "3ad90ebb950350953636661701167603d21ecffe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a5f27076_8e4481b2",
         "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs.c",
         "patchSetId": 13
@@ -139,6 +271,24 @@
       "writtenOn": "2023-06-22T16:41:11Z",
       "side": 1,
       "message": "info-\u003eadd?",
+      "revId": "3ad90ebb950350953636661701167603d21ecffe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e53d7f45_af659dde",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-23T12:30:54Z",
+      "side": 1,
+      "message": "same as above",
+      "parentUuid": "a5f27076_8e4481b2",
       "revId": "3ad90ebb950350953636661701167603d21ecffe",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -160,6 +310,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7c6974a_6a2fbee3",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-23T12:30:54Z",
+      "side": 1,
+      "message": "The size_max gets set in L245 within the function, so can\u0027t be const.",
+      "parentUuid": "30b1959f_3d450a7d",
+      "revId": "3ad90ebb950350953636661701167603d21ecffe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41c0997f_a9b5974f",
@@ -173,6 +341,24 @@
       "writtenOn": "2023-06-22T16:41:11Z",
       "side": 1,
       "message": "Again, please sort includes",
+      "revId": "3ad90ebb950350953636661701167603d21ecffe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb928915_a94d2d42",
+        "filename": "secure_fw/partitions/internal_trusted_storage/its_crypto_interface.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-23T12:30:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "41c0997f_a9b5974f",
       "revId": "3ad90ebb950350953636661701167603d21ecffe",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -194,6 +380,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "611cf2a6_ddf8a6a1",
+        "filename": "secure_fw/partitions/internal_trusted_storage/its_crypto_interface.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-23T12:30:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "669d74d1_1d06b839",
+      "revId": "3ad90ebb950350953636661701167603d21ecffe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0dc0d27b_87c62894",
@@ -207,6 +411,24 @@
       "writtenOn": "2023-06-22T16:41:11Z",
       "side": 1,
       "message": "Please sort includes (R5.9 and R5.10 in https://tf-m-user-guide.trustedfirmware.org/contributing/code_review_guide.html#include)",
+      "revId": "3ad90ebb950350953636661701167603d21ecffe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6baf4a06_796b1d7e",
+        "filename": "secure_fw/partitions/internal_trusted_storage/its_crypto_interface.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-23T12:30:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0dc0d27b_87c62894",
       "revId": "3ad90ebb950350953636661701167603d21ecffe",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -228,6 +450,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "511c85c9_a36594a5",
+        "filename": "secure_fw/partitions/internal_trusted_storage/its_crypto_interface.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-23T12:30:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f998af91_1f544aa3",
+      "revId": "3ad90ebb950350953636661701167603d21ecffe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "200d519a_6c9204fa",
@@ -241,6 +481,24 @@
       "writtenOn": "2023-06-22T16:41:11Z",
       "side": 1,
       "message": "Why is this added? The other changes in the file don\u0027t seem to require it",
+      "revId": "3ad90ebb950350953636661701167603d21ecffe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "085d3c3a_2f628f72",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_its_req_mngr.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-23T12:30:54Z",
+      "side": 1,
+      "message": "All changes seem to be rebase issues, so reverted all the changes in this file",
+      "parentUuid": "200d519a_6c9204fa",
       "revId": "3ad90ebb950350953636661701167603d21ecffe",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
