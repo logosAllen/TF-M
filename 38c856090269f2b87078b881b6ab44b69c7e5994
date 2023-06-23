@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19b54c4a_a76bea65",
+        "filename": "platform/ext/target/arm/rss/common/partition/platform_base_address.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-06-23T16:29:16Z",
+      "side": 1,
+      "message": "The host comms uses up to 64KB of ATU window, so it needs to be that far above the host comms base",
+      "range": {
+        "startLine": 168,
+        "startChar": 63,
+        "endLine": 168,
+        "endChar": 86
+      },
+      "revId": "38c856090269f2b87078b881b6ab44b69c7e5994",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67e8f6ad_ab87f0a5",
+        "filename": "platform/ext/target/arm/rss/kronos/config_tfm_target.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-06-23T16:29:16Z",
+      "side": 1,
+      "message": "Should be able to remove it now",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 48
+      },
+      "revId": "38c856090269f2b87078b881b6ab44b69c7e5994",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63e68408_542aee5d",
+        "filename": "platform/ext/target/arm/rss/kronos/flash_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-06-23T16:29:16Z",
+      "side": 1,
+      "message": "Can these be deleted now?",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 43
+      },
+      "revId": "38c856090269f2b87078b881b6ab44b69c7e5994",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40717d33_08527656",
+        "filename": "platform/ext/target/arm/rss/kronos/rss_comms/rss_comms_permissions_hal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-06-23T16:29:16Z",
+      "side": 1,
+      "message": "This can be removed",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 40
+      },
+      "revId": "38c856090269f2b87078b881b6ab44b69c7e5994",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3196de8b_c0f23cba",
+        "filename": "platform/ext/target/arm/rss/kronos/rss_comms/rss_comms_permissions_hal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-06-23T16:29:16Z",
+      "side": 1,
+      "message": "Missing Protected Storage",
+      "revId": "38c856090269f2b87078b881b6ab44b69c7e5994",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fdff1e5_d77beb31",
+        "filename": "platform/ext/target/arm/rss/tc/flash_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-06-23T16:29:16Z",
+      "side": 1,
+      "message": "Looks like this change should be dropped since it\u0027s in the tc directory.",
+      "revId": "38c856090269f2b87078b881b6ab44b69c7e5994",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
