@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4453ac59_d89eb135",
+        "filename": "platform/ext/target/arm/rss/common/partition/platform_base_address.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-06-24T08:23:08Z",
+      "side": 1,
+      "message": "Sorry I did not get it. \nHOST_COMMS_MAPPABLE_BASE_S is at    1 * HOST_IMAGE_MAX_SIZE \u003d  0x1000000 (16 MB) offset from BASE.\nHOST_ACCESS_PS_BASE_S is at         2 * HOST_IMAGE_MAX_SIZE \u003d  0x2000000 (32 MB) offset from BASE.\nSo the implied allowed region size for HOST_COMMS is 16 MB. Isn\u0027t that far above 64KB?",
+      "parentUuid": "19b54c4a_a76bea65",
+      "range": {
+        "startLine": 168,
+        "startChar": 63,
+        "endLine": 168,
+        "endChar": 86
+      },
+      "revId": "38c856090269f2b87078b881b6ab44b69c7e5994",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67e8f6ad_ab87f0a5",
         "filename": "platform/ext/target/arm/rss/kronos/config_tfm_target.h",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-23T16:29:16Z",
       "side": 1,
       "message": "Should be able to remove it now",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 48
+      },
+      "revId": "38c856090269f2b87078b881b6ab44b69c7e5994",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f48865eb_2486065e",
+        "filename": "platform/ext/target/arm/rss/kronos/config_tfm_target.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-06-24T08:23:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "67e8f6ad_ab87f0a5",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf957edb_283f2992",
+        "filename": "platform/ext/target/arm/rss/kronos/flash_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-06-24T08:23:08Z",
+      "side": 1,
+      "message": "Removed most of them except some definitions which are still required by ITS files included in PS.",
+      "parentUuid": "63e68408_542aee5d",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 43
+      },
+      "revId": "38c856090269f2b87078b881b6ab44b69c7e5994",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40717d33_08527656",
         "filename": "platform/ext/target/arm/rss/kronos/rss_comms/rss_comms_permissions_hal.c",
         "patchSetId": 2
@@ -83,6 +155,30 @@
       "writtenOn": "2023-06-23T16:29:16Z",
       "side": 1,
       "message": "This can be removed",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 40
+      },
+      "revId": "38c856090269f2b87078b881b6ab44b69c7e5994",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a553967f_72fd3090",
+        "filename": "platform/ext/target/arm/rss/kronos/rss_comms/rss_comms_permissions_hal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-06-24T08:23:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "40717d33_08527656",
       "range": {
         "startLine": 110,
         "startChar": 0,
@@ -110,6 +206,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1a48fff_fa66d5c5",
+        "filename": "platform/ext/target/arm/rss/kronos/rss_comms/rss_comms_permissions_hal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-06-24T08:23:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3196de8b_c0f23cba",
+      "revId": "38c856090269f2b87078b881b6ab44b69c7e5994",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fdff1e5_d77beb31",
@@ -123,6 +237,24 @@
       "writtenOn": "2023-06-23T16:29:16Z",
       "side": 1,
       "message": "Looks like this change should be dropped since it\u0027s in the tc directory.",
+      "revId": "38c856090269f2b87078b881b6ab44b69c7e5994",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93b70fdc_762579a2",
+        "filename": "platform/ext/target/arm/rss/tc/flash_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-06-24T08:23:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1fdff1e5_d77beb31",
       "revId": "38c856090269f2b87078b881b6ab44b69c7e5994",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
