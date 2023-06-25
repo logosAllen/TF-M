@@ -118,6 +118,30 @@
       },
       "revId": "a2bbd6a31da3bedeb5ce8dd1a7918c3170bc55bb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb03984f_3320df99",
+        "filename": "secure_fw/spm/core/spm_ipc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-06-25T09:29:12Z",
+      "side": 0,
+      "message": "Here is the patch to remove rhandle in connection_t: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/21661/1",
+      "parentUuid": "eb86a07f_266d04a0",
+      "range": {
+        "startLine": 250,
+        "startChar": 46,
+        "endLine": 250,
+        "endChar": 53
+      },
+      "revId": "a2bbd6a31da3bedeb5ce8dd1a7918c3170bc55bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
