@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7296240c_da3972dd",
+        "filename": "interface/include/psa/service.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-06-25T03:55:35Z",
+      "side": 0,
+      "message": "Better to replace it with \"#if CONFIG_TFM_SPM_BACKEND_IPC \u003d\u003d 1\" because it is not needed in SFN.",
+      "revId": "505592be654ff6dc2f941994e6c7c130c8745e4f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
