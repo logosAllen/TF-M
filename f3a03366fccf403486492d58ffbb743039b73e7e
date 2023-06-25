@@ -16,6 +16,29 @@
       "message": "Verified with tf-m-tests and tf-m-extras patches, per-patch pass. \nhttps://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-build-and-test/1541/",
       "revId": "f3a03366fccf403486492d58ffbb743039b73e7e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6138b2e9_62759d46",
+        "filename": "secure_fw/partitions/ns_agent_tz/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-06-25T04:08:00Z",
+      "side": 1,
+      "message": "why it is named as tfm_config? It sounds like a global configuration of tfm, is this true?",
+      "range": {
+        "startLine": 40,
+        "startChar": 27,
+        "endLine": 40,
+        "endChar": 37
+      },
+      "revId": "f3a03366fccf403486492d58ffbb743039b73e7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
