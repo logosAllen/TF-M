@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b186c36_4a267ad4",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-25T02:17:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f216f32e_072859a2",
+      "range": {
+        "startLine": 55,
+        "startChar": 58,
+        "endLine": 55,
+        "endChar": 78
+      },
+      "revId": "0a2ee68e382b67c7a9996665193f3d86123d4b8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3823fdc1_0b93313d",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-06-22T08:16:18Z",
       "side": 1,
       "message": "So if here uses r1 then you dont need extra r1-\u003er0 at the end place.",
+      "range": {
+        "startLine": 67,
+        "startChar": 16,
+        "endLine": 67,
+        "endChar": 18
+      },
+      "revId": "0a2ee68e382b67c7a9996665193f3d86123d4b8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c3bfb21_c535e39f",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-25T02:17:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3823fdc1_0b93313d",
       "range": {
         "startLine": 67,
         "startChar": 16,
@@ -87,6 +135,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4482f8d5_7f3cd699",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-25T02:17:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2d3f22b9_83d5ab5e",
+      "range": {
+        "startLine": 69,
+        "startChar": 59,
+        "endLine": 69,
+        "endChar": 77
+      },
+      "revId": "0a2ee68e382b67c7a9996665193f3d86123d4b8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bfe5fad_e30a4f37",
@@ -110,6 +182,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9225462f_ccea2e94",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-25T02:17:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3bfe5fad_e30a4f37",
+      "range": {
+        "startLine": 93,
+        "startChar": 10,
+        "endLine": 93,
+        "endChar": 17
+      },
+      "revId": "0a2ee68e382b67c7a9996665193f3d86123d4b8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bde91f42_1d151433",
@@ -123,6 +219,30 @@
       "writtenOn": "2023-06-22T08:16:18Z",
       "side": 1,
       "message": "I was thinking if writing a \"2\" is good enough here.",
+      "range": {
+        "startLine": 99,
+        "startChar": 9,
+        "endLine": 99,
+        "endChar": 17
+      },
+      "revId": "0a2ee68e382b67c7a9996665193f3d86123d4b8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b5ef927_bc89ab3f",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-25T02:17:17Z",
+      "side": 1,
+      "message": "Create a macro: SCHEDULER_ATTEMPTED or SCHEDULER_RECORDED? If using the macro, in arch_release_sched_lock, we can just return state neither subtract 1.",
+      "parentUuid": "bde91f42_1d151433",
       "range": {
         "startLine": 99,
         "startChar": 9,
