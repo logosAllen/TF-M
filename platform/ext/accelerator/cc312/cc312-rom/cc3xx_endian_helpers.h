@@ -9,6 +9,7 @@
 #define CC3XX_ENDIAN_HELPERS_H
 
 #include <stdint.h>
+#include <stdbool.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -43,6 +44,14 @@ static inline uint64_t bswap_64(uint64_t in) {
     return out;
 }
 
+static inline bool is_big_endian(void) {
+    union {
+        uint32_t v;
+        uint8_t c[4];
+    } u = {0xABCDEF01};
+
+    return (u.c[0] == 0xAB);
+}
 
 #ifdef __cplusplus
 }
