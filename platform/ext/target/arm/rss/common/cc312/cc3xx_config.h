@@ -22,9 +22,6 @@
 /* Whether the SHA1 hash support is enabled */
 /* #define CC3XX_CONFIG_HASH_SHA1_ENABLE */
 
-/* Whether hashing can be restartable */
-/* #define CC3XX_CONFIG_HASH_RESTARTABLE_ENABLE */
-
 /* Whether the AES CTR support is enabled */
 #define CC3XX_CONFIG_AES_CTR_ENABLE
 
@@ -63,6 +60,15 @@
 
 /* Whether DMA remapping is enabled */
 #define CC3XX_CONFIG_DMA_REMAP_ENABLE
+
+/* Whether the generic DRBG interface uses CTR_DRBG underneath */
+#define CC3XX_CONFIG_DRBG_IS_CTR
+
+/* Whether the generic DRBG interface uses HASH_DRBG underneath */
+/* #define CC3XX_CONFIG_DRBG_IS_HASH */
+
+/* Whether the generic DRBG interface uses HMAC_DRBG underneath */
+/* #define CC3XX_CONFIG_DRBG_IS_HMAC */
 
 /* Whether CC will WFI instead of busy-wait looping while waiting for crypto
  * operations to complete.
