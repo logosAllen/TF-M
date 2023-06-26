@@ -36,12 +36,16 @@ void ns_agent_mailbox_entry(void)
         psa_panic();
     }
 
-    psa_irq_enable(MAILBOX_SIGNAL);
+    psa_irq_enable(MAILBOX_0_SIGNAL);
+    psa_irq_enable(MAILBOX_1_SIGNAL);
 
     while (1) {
         signals = psa_wait(PSA_WAIT_ANY, PSA_BLOCK);
-        if (signals & MAILBOX_SIGNAL) {
-            psa_eoi(MAILBOX_SIGNAL);
+        if (signals & MAILBOX_0_SIGNAL) {
+            psa_eoi(MAILBOX_0_SIGNAL);
+            tfm_rpc_client_call_handler();
+        } else if (signals & MAILBOX_1_SIGNAL) {
+            psa_eoi(MAILBOX_1_SIGNAL);
             tfm_rpc_client_call_handler();
         } else if (signals & ASYNC_MSG_REPLY) {
             tfm_rpc_client_call_reply();
