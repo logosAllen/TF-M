@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2022-2024, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -18,5 +18,20 @@
 #define ATTEST_TOKEN_PROFILE_ARM_CCA           1
 
 #define NS_AGENT_MAILBOX_STACK_SIZE            0xC00
+
+#ifdef MAILBOX_ENABLE_INTERRUPTS
+#undef MAILBOX_ENABLE_INTERRUPTS
+#undef MAILBOX_SIGNAL_IS_ACTIVE
+#undef MAILBOX_SIGNAL_GET_ACTIVE
+#endif /* MAILBOX_ENABLE_INTERRUPTS */
+#define MAILBOX_ENABLE_INTERRUPTS() \
+                        psa_irq_enable(MAILBOX_INTERRUPT_SIGNAL); \
+                        psa_irq_enable(MAILBOX_INTERRUPT_1_SIGNAL)
+#define MAILBOX_SIGNAL_IS_ACTIVE(signals) \
+                        (((signals) & MAILBOX_INTERRUPT_SIGNAL) || \
+                         ((signals) & MAILBOX_INTERRUPT_1_SIGNAL))
+#define MAILBOX_SIGNAL_GET_ACTIVE(signals) \
+                        (((signals) & MAILBOX_INTERRUPT_SIGNAL) ? \
+                         MAILBOX_INTERRUPT_SIGNAL : MAILBOX_INTERRUPT_1_SIGNAL)
 
 #endif /* __CONFIG_TFM_TARGET_H__ */
