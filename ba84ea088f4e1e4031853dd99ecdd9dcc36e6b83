@@ -16,6 +16,24 @@
       "message": "I\u0027m a bit lost here, as this is not passing checkpatch due to a define having a semicolon in it but this follows kind of the structure of the file. \n\nSo happy to get a better working input",
       "revId": "ba84ea088f4e1e4031853dd99ecdd9dcc36e6b83",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "288e64f0_bf43a0cd",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-06-26T17:50:16Z",
+      "side": 1,
+      "message": "That is odd.\n\nIt probably does make sense to remove the final semicolon in the definition of _T3 and to add one where it is used",
+      "parentUuid": "9c8be422_197ac6d4",
+      "revId": "ba84ea088f4e1e4031853dd99ecdd9dcc36e6b83",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
