@@ -8,12 +8,13 @@
  */
 
 #include "async.h"
+#include "config_tfm.h"
 #include "psa/service.h"
 #include "psa_manifest/ns_agent_mailbox.h"
+#include "tfm_hal_mailbox.h"
 #include "tfm_hal_multi_core.h"
 #include "tfm_hal_platform.h"
 #include "tfm_multi_core.h"
-#include "tfm_spe_mailbox.h"
 #include "tfm_rpc.h"
 #include "tfm_sp_log.h"
 

@@ -2,6 +2,7 @@
 # Copyright (c) 2021-2022 Cypress Semiconductor Corporation (an Infineon
 # company) or an affiliate of Cypress Semiconductor Corporation. All rights
 # reserved.
+# Copyright (c) 2024, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -20,6 +21,11 @@
     {
       "source": "MAILBOX_IRQ",
       "name": "MAILBOX_INTERRUPT",
+      "handling": "SLIH"
+    },
+    {
+      "source": "MAILBOX_IRQ_1",
+      "name": "MAILBOX_INTERRUPT_1",
       "handling": "SLIH"
     }
   ],
