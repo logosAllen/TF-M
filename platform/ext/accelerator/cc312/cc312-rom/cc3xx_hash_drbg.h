@@ -1,0 +1,88 @@
+/*
+ * Copyright (c) 2023, Arm Limited. All rights reserved.
+ *
+ * SPDX-License-Identifier: BSD-3-Clause
+ *
+ */
+
+#ifndef __CC3XX_HASH_DRBG_H__
+#define __CC3XX_HASH_DRBG_H__
+
+#include <stdint.h>
+#include "cc3xx_error.h"
+
+#include "cc3xx_hash.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+/**
+ * @brief The value of seedlen is fixed by the spec
+ *
+ */
+#define CC3XX_HASH_DRBG_SEEDLEN (440/8)
+
+/**
+ * @brief Contains the state of the HASH_DRBG
+ *
+ */
+struct cc3xx_hash_drbg_state_t {
+    uint8_t v[CC3XX_HASH_DRBG_SEEDLEN];
+    uint8_t c[CC3XX_HASH_DRBG_SEEDLEN];
+    uint32_t reseed_counter;
+};
+
+/**
+ * @brief Instantiate the HASH_DRBG generator
+ *
+ * @param state Pointer to a \ref cc3xx_hash_drbg_state_t context
+ * @param entropy Pointer to the collected entropy
+ * @param entropy_len Size in bytes of the entropy
+ * @param nonce Pointer to the nonce to be used
+ * @param nonce_len Size in bytes of the nonce
+ * @param personalization Pointer to the personalisation string to be used
+ * @param personalization_len Size in bytes of the personalisation string
+ * @return cc3xx_err_t
+ */
+cc3xx_err_t cc3xx_hash_drbg_instantiate(
+    struct cc3xx_hash_drbg_state_t *state,
+    const uint8_t *entropy, size_t entropy_len,
+    const uint8_t *nonce, size_t nonce_len,
+    const uint8_t *personalization, size_t personalization_len);
+
+/**
+ * @brief Generates random bits from the HASH_DRBG instance
+ *
+ * @param state Pointer to an instantiated HASH_DRBG generator
+ * @param len_bits Size in bits to be generated. Must be byte aligned for simplicity
+ * @param returned_bits Pointer holding the returned random bit string
+ * @param additional_input Pointer to the additional input to be used
+ * @param additional_input_len Size in bytes of the additional input to be used
+ * @return cc3xx_err_t
+ */
+cc3xx_err_t cc3xx_hash_drbg_generate(
+    struct cc3xx_hash_drbg_state_t *state,
+    size_t len_bits, uint8_t *returned_bits,
+    const uint8_t *additional_input, size_t additional_input_len);
+
+/**
+ * @brief Reseeds the HASH_DRBG instance
+ *
+ * @param state Pointer to an instantiated HASH_DRBG generator to reseed
+ * @param entropy Pointer to the additional entropy to use for reseeding
+ * @param entropy_len Size in bytes of the additional entropy
+ * @param additional_input Pointer to the additional input to use for reseeding
+ * @param additional_input_len Size in bytes of the additional input buffer
+ * @return cc3xx_err_t
+ */
+cc3xx_err_t cc3xx_hash_drbg_reseed(
+    struct cc3xx_hash_drbg_state_t *state,
+    const uint8_t *entropy, size_t entropy_len,
+    const uint8_t *additional_input, size_t additional_input_len);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* __CC3XX_HASH_DRBG_H__ */
