@@ -22,6 +22,30 @@
       },
       "revId": "92c838a6c32b7120187bb689cfe393a05ae0a58b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c356b6d6_be38365f",
+        "filename": "platform/ext/target/arm/rss/kronos/host_base_address.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-06-26T13:55:43Z",
+      "side": 1,
+      "message": "Ack. Offset it to 32 MiB as per RDN2 spec",
+      "parentUuid": "67eb89b7_b8450835",
+      "range": {
+        "startLine": 38,
+        "startChar": 48,
+        "endLine": 38,
+        "endChar": 55
+      },
+      "revId": "92c838a6c32b7120187bb689cfe393a05ae0a58b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
