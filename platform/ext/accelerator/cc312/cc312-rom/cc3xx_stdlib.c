@@ -15,7 +15,7 @@
 
 #ifdef CC3XX_CONFIG_STDLIB_EXTERNAL_DPA_HARDENED_WORD_COPY
 #include "dpa_hardened_word_copy.h"
-
+#else
 /**
  * \brief This is a requirement for the maximum number of words that can
  *        be copied through a single call to \ref cc3xx_dpa_hardened_word_copy
