@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67eb89b7_b8450835",
+        "filename": "platform/ext/target/arm/rss/kronos/host_base_address.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-06-26T13:19:20Z",
+      "side": 1,
+      "message": "Only 64KB offset from the base of flash, might it overwrite boot images?",
+      "range": {
+        "startLine": 38,
+        "startChar": 48,
+        "endLine": 38,
+        "endChar": 55
+      },
+      "revId": "92c838a6c32b7120187bb689cfe393a05ae0a58b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}

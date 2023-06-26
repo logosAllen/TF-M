@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a8dc209_e1620b0d",
+        "filename": "platform/ext/target/arm/rss/common/partition/platform_base_address.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-06-26T13:19:20Z",
+      "side": 1,
+      "message": "Oh yeah, true. Still seems a bit odd to use the max image size when it\u0027s not related, but it works and it\u0027s done for the other regions, so fine to leave it.",
+      "parentUuid": "4453ac59_d89eb135",
+      "range": {
+        "startLine": 168,
+        "startChar": 63,
+        "endLine": 168,
+        "endChar": 86
+      },
+      "revId": "38c856090269f2b87078b881b6ab44b69c7e5994",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67e8f6ad_ab87f0a5",
