@@ -118,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92a25f95_9b016efe",
+        "filename": "config/config_base.cmake",
+        "patchSetId": 15
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-27T14:34:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0f8662cb_78d10930",
+      "range": {
+        "startLine": 129,
+        "startChar": 4,
+        "endLine": 129,
+        "endChar": 40
+      },
+      "revId": "cf9032b2f666489f2d239202345c452b86035133",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55bea925_ba620fe1",
@@ -131,6 +155,30 @@
       "writtenOn": "2023-06-27T07:43:21Z",
       "side": 1,
       "message": "*the* can be removed. Probably \"assets\" is more specific.",
+      "range": {
+        "startLine": 290,
+        "startChar": 59,
+        "endLine": 290,
+        "endChar": 68
+      },
+      "revId": "cf9032b2f666489f2d239202345c452b86035133",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a6d81de_f7a93a9b",
+        "filename": "docs/design_docs/services/tfm_its_service.rst",
+        "patchSetId": 15
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-27T14:34:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "55bea925_ba620fe1",
       "range": {
         "startLine": 290,
         "startChar": 59,
@@ -187,6 +235,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62fe5dd4_95ba17c3",
+        "filename": "docs/design_docs/services/tfm_its_service.rst",
+        "patchSetId": 15
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-27T14:34:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "925ac101_75d6a4a7",
+      "range": {
+        "startLine": 291,
+        "startChar": 47,
+        "endLine": 291,
+        "endChar": 57
+      },
+      "revId": "cf9032b2f666489f2d239202345c452b86035133",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aa90550_16c9374f",
+        "filename": "docs/design_docs/services/tfm_its_service.rst",
+        "patchSetId": 15
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-27T14:34:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "61e6d738_f0aab0e8",
+      "range": {
+        "startLine": 291,
+        "startChar": 30,
+        "endLine": 291,
+        "endChar": 33
+      },
+      "revId": "cf9032b2f666489f2d239202345c452b86035133",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89b9bc90_62cdad20",
@@ -200,6 +296,30 @@
       "writtenOn": "2023-06-27T07:43:21Z",
       "side": 1,
       "message": "Could you please list the fundamental functions to be implemented for encrypted ITS?\ntfm_hal_its.h is a general ITS HAL file which defines a lot of HAL functions.\n\nActually, I\u0027d suggest to collect all the encrypted hal functions in a dedicated header file. It is more convenient to maintain encrypt and non-encrypt definitions.",
+      "range": {
+        "startLine": 293,
+        "startChar": 22,
+        "endLine": 293,
+        "endChar": 32
+      },
+      "revId": "cf9032b2f666489f2d239202345c452b86035133",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fd7786c_430b3a28",
+        "filename": "docs/design_docs/services/tfm_its_service.rst",
+        "patchSetId": 15
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-27T14:34:50Z",
+      "side": 1,
+      "message": "Moved it definitions to tfm_hal_eits.h and added the signatures here.",
+      "parentUuid": "89b9bc90_62cdad20",
       "range": {
         "startLine": 293,
         "startChar": 22,
@@ -233,6 +353,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dcf6174_e622792f",
+        "filename": "docs/design_docs/services/tfm_its_service.rst",
+        "patchSetId": 15
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-27T14:34:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cdffa5a8_aa67901f",
+      "range": {
+        "startLine": 296,
+        "startChar": 41,
+        "endLine": 296,
+        "endChar": 42
+      },
+      "revId": "cf9032b2f666489f2d239202345c452b86035133",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83e3b12e_afc9a748",
@@ -246,6 +390,30 @@
       "writtenOn": "2023-06-27T07:43:21Z",
       "side": 1,
       "message": "an?",
+      "range": {
+        "startLine": 308,
+        "startChar": 9,
+        "endLine": 308,
+        "endChar": 10
+      },
+      "revId": "cf9032b2f666489f2d239202345c452b86035133",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09a77d67_838ae1b8",
+        "filename": "docs/design_docs/services/tfm_its_service.rst",
+        "patchSetId": 15
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-27T14:34:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "83e3b12e_afc9a748",
       "range": {
         "startLine": 308,
         "startChar": 9,
@@ -279,6 +447,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b4a7017_36006c5e",
+        "filename": "docs/design_docs/services/tfm_its_service.rst",
+        "patchSetId": 15
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-27T14:34:50Z",
+      "side": 1,
+      "message": "Rephrased it",
+      "parentUuid": "b020a22a_7f55a81f",
+      "range": {
+        "startLine": 316,
+        "startChar": 56,
+        "endLine": 316,
+        "endChar": 67
+      },
+      "revId": "cf9032b2f666489f2d239202345c452b86035133",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "034358e5_0512ff4b",
@@ -292,6 +484,30 @@
       "writtenOn": "2023-06-27T08:29:55Z",
       "side": 1,
       "message": "PSA Crypto service",
+      "range": {
+        "startLine": 26,
+        "startChar": 57,
+        "endLine": 26,
+        "endChar": 65
+      },
+      "revId": "cf9032b2f666489f2d239202345c452b86035133",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00d29235_3aa68eb9",
+        "filename": "platform/ext/target/nordic_nrf/common/core/tfm_hal_its_encryption.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-27T14:34:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "034358e5_0512ff4b",
       "range": {
         "startLine": 26,
         "startChar": 57,
@@ -319,6 +535,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fea21bb6_284587af",
+        "filename": "platform/ext/target/nordic_nrf/common/core/tfm_hal_its_encryption.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-27T14:34:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bd8d68ae_4a135a99",
+      "revId": "cf9032b2f666489f2d239202345c452b86035133",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e584eb7_a5a11362",
@@ -338,6 +572,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0dbef9d4_e6e6c93e",
+        "filename": "platform/ext/target/nordic_nrf/common/core/tfm_hal_its_encryption.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-27T14:34:50Z",
+      "side": 1,
+      "message": "The HAL has the interface to set the nonce and the deriv_label afterward, which is oriented by how AEAD for PSA crypto works. Allowing more flexibility for how the platform implementation works. \n\nAdditionally, that would mean the crypto interface has to initialize the struct, which can be different for different platforms.",
+      "parentUuid": "2e584eb7_a5a11362",
+      "revId": "cf9032b2f666489f2d239202345c452b86035133",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "be18ae24_9377df45",
         "filename": "platform/ext/target/nordic_nrf/common/core/tfm_hal_its_encryption.h",
         "patchSetId": 15
@@ -349,6 +601,30 @@
       "writtenOn": "2023-06-27T07:43:21Z",
       "side": 1,
       "message": "Should it be named as aad?",
+      "range": {
+        "startLine": 26,
+        "startChar": 13,
+        "endLine": 26,
+        "endChar": 16
+      },
+      "revId": "cf9032b2f666489f2d239202345c452b86035133",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc8dbdd1_3ce26749",
+        "filename": "platform/ext/target/nordic_nrf/common/core/tfm_hal_its_encryption.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-27T14:34:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "be18ae24_9377df45",
       "range": {
         "startLine": 26,
         "startChar": 13,
@@ -382,6 +658,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec9452a5_00283709",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf91/CMakeLists.txt",
+        "patchSetId": 15
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-27T14:34:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "687de6a0_6f6b8895",
+      "range": {
+        "startLine": 52,
+        "startChar": 39,
+        "endLine": 52,
+        "endChar": 63
+      },
+      "revId": "cf9032b2f666489f2d239202345c452b86035133",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3814c458_628e5e12",
@@ -395,6 +695,30 @@
       "writtenOn": "2023-06-27T07:43:21Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 53,
+        "startChar": 39,
+        "endLine": 53,
+        "endChar": 62
+      },
+      "revId": "cf9032b2f666489f2d239202345c452b86035133",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d43b119_db74bcba",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf91/CMakeLists.txt",
+        "patchSetId": 15
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-27T14:34:50Z",
+      "side": 1,
+      "message": "Forgotten to be deleted in refactoring, removed both",
+      "parentUuid": "3814c458_628e5e12",
       "range": {
         "startLine": 53,
         "startChar": 39,
@@ -422,6 +746,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8c878c4_a06d7674",
+        "filename": "platform/include/tfm_hal_its.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-27T14:34:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c7fbe3ff_4b62df5e",
+      "revId": "cf9032b2f666489f2d239202345c452b86035133",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "baf0eff6_936d4121",
@@ -435,6 +777,30 @@
       "writtenOn": "2023-06-27T07:43:21Z",
       "side": 1,
       "message": "Shall it be const?\n\nBesides, please take care of the indentation.",
+      "range": {
+        "startLine": 225,
+        "startChar": 36,
+        "endLine": 225,
+        "endChar": 43
+      },
+      "revId": "cf9032b2f666489f2d239202345c452b86035133",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecd8ff03_9725dee5",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-27T14:34:50Z",
+      "side": 1,
+      "message": "In line 246 size_max might get changed, so can\u0027t be const.",
+      "parentUuid": "baf0eff6_936d4121",
       "range": {
         "startLine": 225,
         "startChar": 36,
@@ -468,6 +834,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f52dee02_a076cd4b",
+        "filename": "secure_fw/partitions/internal_trusted_storage/its_crypto_interface.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-27T14:34:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ac2083ef_d2387b34",
+      "range": {
+        "startLine": 79,
+        "startChar": 8,
+        "endLine": 79,
+        "endChar": 13
+      },
+      "revId": "cf9032b2f666489f2d239202345c452b86035133",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72943a8d_23d2607b",
@@ -481,6 +871,30 @@
       "writtenOn": "2023-06-27T07:43:21Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 82,
+        "startChar": 8,
+        "endLine": 82,
+        "endChar": 13
+      },
+      "revId": "cf9032b2f666489f2d239202345c452b86035133",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b56eb910_626bd600",
+        "filename": "secure_fw/partitions/internal_trusted_storage/its_crypto_interface.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-27T14:34:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "72943a8d_23d2607b",
       "range": {
         "startLine": 82,
         "startChar": 8,
@@ -514,6 +928,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "646079c8_ca05f948",
+        "filename": "secure_fw/partitions/internal_trusted_storage/its_crypto_interface.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-27T14:34:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ac76810d_901e41fe",
+      "range": {
+        "startLine": 85,
+        "startChar": 8,
+        "endLine": 85,
+        "endChar": 13
+      },
+      "revId": "cf9032b2f666489f2d239202345c452b86035133",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d08d75da_45e7ec61",
@@ -531,6 +969,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c54495a1_e9d25ff2",
+        "filename": "secure_fw/partitions/internal_trusted_storage/its_crypto_interface.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-27T14:34:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d08d75da_45e7ec61",
+      "revId": "cf9032b2f666489f2d239202345c452b86035133",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f241a405_396c9e66",
@@ -544,6 +1000,24 @@
       "writtenOn": "2023-06-27T07:43:21Z",
       "side": 1,
       "message": "Extra blank line",
+      "revId": "cf9032b2f666489f2d239202345c452b86035133",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e33e968_dbe6f666",
+        "filename": "secure_fw/partitions/internal_trusted_storage/its_crypto_interface.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-27T14:34:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f241a405_396c9e66",
       "revId": "cf9032b2f666489f2d239202345c452b86035133",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -571,6 +1045,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3507285_2535db96",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-27T14:34:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cb52b2df_84271679",
+      "range": {
+        "startLine": 405,
+        "startChar": 4,
+        "endLine": 405,
+        "endChar": 8
+      },
+      "revId": "cf9032b2f666489f2d239202345c452b86035133",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efc0fcfe_cf571515",
@@ -584,6 +1082,24 @@
       "writtenOn": "2023-06-27T07:43:21Z",
       "side": 1,
       "message": "I\u0027m wondering if this large block can be wrapped into a static function or implemented in encrypt ITS dedicated .c file.\nIt can simplify the main routine a lot.",
+      "revId": "cf9032b2f666489f2d239202345c452b86035133",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f27ab18a_ee040afe",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-27T14:34:50Z",
+      "side": 1,
+      "message": "Placed created two separate static functions, to increase code reuse and hopefully make it easier to read.",
+      "parentUuid": "efc0fcfe_cf571515",
       "revId": "cf9032b2f666489f2d239202345c452b86035133",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -611,6 +1127,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e35accf_45a60383",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-27T14:34:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ef5477d3_bf59f9bd",
+      "range": {
+        "startLine": 608,
+        "startChar": 43,
+        "endLine": 608,
+        "endChar": 82
+      },
+      "revId": "cf9032b2f666489f2d239202345c452b86035133",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab7a0834_a201ccf9",
@@ -624,6 +1164,30 @@
       "writtenOn": "2023-06-27T07:43:21Z",
       "side": 1,
       "message": "It shall be !TFM_PARTITION_INTERNAL_TRUSTED_STORAGE since #ifndef",
+      "range": {
+        "startLine": 617,
+        "startChar": 9,
+        "endLine": 617,
+        "endChar": 48
+      },
+      "revId": "cf9032b2f666489f2d239202345c452b86035133",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "162b8339_c403b8e2",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-27T14:34:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ab7a0834_a201ccf9",
       "range": {
         "startLine": 617,
         "startChar": 9,

@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "871175a7_c2e0ebc0",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-27T14:34:50Z",
+      "side": 1,
+      "message": "That would require in place encryption on HAL side, which e.g. cryptocell for AEAD doesn\u0027t support.",
+      "parentUuid": "dbdd9cdf_aa5a255f",
+      "range": {
+        "startLine": 56,
+        "startChar": 15,
+        "endLine": 56,
+        "endChar": 29
+      },
+      "revId": "5703eee1efd7d246b78de2fe56dc98bed8544c2f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04a44540_910dd452",
         "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
         "patchSetId": 16
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9b69463_1c6248ab",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-27T14:34:50Z",
+      "side": 1,
+      "message": "This should actually always checked, as the data will be stored in any case in enc_asset_data. \n\nSo I removed the `#if PSA_FRAMEWORK_HAS_MM_IOVEC !\u003d 1`",
+      "parentUuid": "04a44540_910dd452",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 35
+      },
+      "revId": "5703eee1efd7d246b78de2fe56dc98bed8544c2f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "89ab7517_bfad2c2b",
         "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
         "patchSetId": 16
@@ -77,6 +125,30 @@
       "writtenOn": "2023-06-27T08:29:55Z",
       "side": 1,
       "message": "Is this arg necessary?",
+      "range": {
+        "startLine": 82,
+        "startChar": 32,
+        "endLine": 82,
+        "endChar": 47
+      },
+      "revId": "5703eee1efd7d246b78de2fe56dc98bed8544c2f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cd331bf_bb6fb86a",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-27T14:34:50Z",
+      "side": 1,
+      "message": "Good point removed it",
+      "parentUuid": "89ab7517_bfad2c2b",
       "range": {
         "startLine": 82,
         "startChar": 32,
@@ -112,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94c8e14a_5916ff7a",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-27T14:34:50Z",
+      "side": 1,
+      "message": "I\u0027m not sure if I understand you correctly g_file_info is of type `its_flash_fs_file_info_t` which contains basically metadata from the file. \nAre you suggesting adding a buffer there that should be used to store the encrypted data before writing them to the flash storage?",
+      "parentUuid": "b89efdd8_72a064c1",
+      "range": {
+        "startLine": 95,
+        "startChar": 36,
+        "endLine": 95,
+        "endChar": 50
+      },
+      "revId": "5703eee1efd7d246b78de2fe56dc98bed8544c2f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8887844_e4fcabf7",
         "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
         "patchSetId": 16
@@ -123,6 +219,30 @@
       "writtenOn": "2023-06-27T08:29:55Z",
       "side": 1,
       "message": "In this case, calling its_flash_fs_file_write is missed. This function can directly called here as neither encryption nor the following loop is needed.",
+      "range": {
+        "startLine": 395,
+        "startChar": 4,
+        "endLine": 395,
+        "endChar": 14
+      },
+      "revId": "5703eee1efd7d246b78de2fe56dc98bed8544c2f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0978e6f5_2af1f306",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-27T14:34:50Z",
+      "side": 1,
+      "message": "I refactored that part to have the optional encryption and writing the data in its own function.",
+      "parentUuid": "f8887844_e4fcabf7",
       "range": {
         "startLine": 395,
         "startChar": 4,
@@ -146,6 +266,30 @@
       "writtenOn": "2023-06-27T08:29:55Z",
       "side": 1,
       "message": "buffer_pnt is used before assignment in this case.",
+      "range": {
+        "startLine": 423,
+        "startChar": 48,
+        "endLine": 423,
+        "endChar": 58
+      },
+      "revId": "5703eee1efd7d246b78de2fe56dc98bed8544c2f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2d2a10e_901bb93f",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-27T14:34:50Z",
+      "side": 1,
+      "message": "This was a mess up of the last rebase, but simplified that with the above mentioned refactoring",
+      "parentUuid": "f2208a99_e346b44c",
       "range": {
         "startLine": 423,
         "startChar": 48,
