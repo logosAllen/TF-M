@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9438693d_c72372ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-27T07:37:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "40a29b9a_b441d5df",
+      "range": {
+        "startLine": 9,
+        "startChar": 31,
+        "endLine": 10,
+        "endChar": 11
+      },
+      "revId": "cf9032b2f666489f2d239202345c452b86035133",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59b31278_bd59582a",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-27T03:39:16Z",
       "side": 1,
       "message": "Is this a standard spec?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 16
+      },
+      "revId": "cf9032b2f666489f2d239202345c452b86035133",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8102e547_7c7e0fe5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-27T07:37:17Z",
+      "side": 1,
+      "message": "Sorry, that was added from our downstream patch, removed it.",
+      "parentUuid": "59b31278_bd59582a",
       "range": {
         "startLine": 17,
         "startChar": 0,
