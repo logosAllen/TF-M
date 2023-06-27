@@ -21,7 +21,7 @@ struct platform_data_t
     uint32_t periph_start;
     uint32_t periph_limit;
     enum ppc_bank_e periph_ppc_bank;
-    int16_t periph_ppc_mask;
+    uint32_t periph_ppc_mask;
 };
 
 /**
