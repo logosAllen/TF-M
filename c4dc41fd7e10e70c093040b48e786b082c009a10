@@ -213,6 +213,24 @@
       "parentUuid": "a9eb226f_f214aa5c",
       "revId": "c4dc41fd7e10e70c093040b48e786b082c009a10",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30abcee4_0d82848c",
+        "filename": "secure_fw/include/config_tfm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-28T08:11:39Z",
+      "side": 1,
+      "message": "We don\u0027t have a comprehensive solution for the CI patching issue for the time being.\nI suggest keeping the patching mechanism for now.\nI don\u0027t think it would require frequent updates.",
+      "parentUuid": "90e4ecd3_a71a710f",
+      "revId": "c4dc41fd7e10e70c093040b48e786b082c009a10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
