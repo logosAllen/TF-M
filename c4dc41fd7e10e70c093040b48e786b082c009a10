@@ -195,6 +195,24 @@
       "parentUuid": "ffe3f1eb_67213506",
       "revId": "c4dc41fd7e10e70c093040b48e786b082c009a10",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90e4ecd3_a71a710f",
+        "filename": "secure_fw/include/config_tfm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-06-28T07:12:10Z",
+      "side": 1,
+      "message": "Good, it confirms the right direction.\n\nBTW: Still stuck by CI patching.",
+      "parentUuid": "a9eb226f_f214aa5c",
+      "revId": "c4dc41fd7e10e70c093040b48e786b082c009a10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
