@@ -22,6 +22,30 @@
       },
       "revId": "1f6c14c3816186a532454575e33be88318af93fc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b59742bc_75ab9a1d",
+        "filename": "config/post_config.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-28T03:27:30Z",
+      "side": 1,
+      "message": "We need it in a common place for both Kconfig systems while check_config is supposed to be only for CMake.\nI was also thinking about the spm/CMakeLists.txt.",
+      "parentUuid": "6e172d76_8d736f36",
+      "range": {
+        "startLine": 61,
+        "startChar": 3,
+        "endLine": 61,
+        "endChar": 29
+      },
+      "revId": "1f6c14c3816186a532454575e33be88318af93fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
