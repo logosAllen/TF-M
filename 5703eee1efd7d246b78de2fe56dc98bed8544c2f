@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da7ad2f7_aff3bbfc",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-28T08:29:25Z",
+      "side": 1,
+      "message": "The statement we got from ARM is it does, for all schemes, with one exception which is AEAD. \n\nBut if you want in place in-place en/decryption here, the HAL interface can be changed, then it is up to the platform to deal with this restriction.\n\nThen the HAL would check the buffer size, and we fail later if the provided data are too big.",
+      "parentUuid": "dee558dd_fc22d202",
+      "range": {
+        "startLine": 56,
+        "startChar": 15,
+        "endLine": 56,
+        "endChar": 29
+      },
+      "revId": "5703eee1efd7d246b78de2fe56dc98bed8544c2f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04a44540_910dd452",
         "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
         "patchSetId": 16
@@ -150,6 +174,30 @@
       "side": 1,
       "message": "If TFM_PARTITION_INTERNAL_TRUSTED_STORAGE is not enabled, ITS partition is not enabled. These source files are linked into PS partition directly. In that case, ITS_ENCRYPTION should not take effect.",
       "parentUuid": "b9b69463_1c6248ab",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 35
+      },
+      "revId": "5703eee1efd7d246b78de2fe56dc98bed8544c2f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7987bfb5_06cf5e25",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-28T08:29:25Z",
+      "side": 1,
+      "message": "So the same than here here applies: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/15096/comment/8cb15dff_e7ab0289/ \n\nThat we should write the directly to flash, hence this check will not be executed?",
+      "parentUuid": "a0f83568_12dc1bff",
       "range": {
         "startLine": 62,
         "startChar": 0,
