@@ -16,6 +16,24 @@
       "message": "Any update pls?",
       "revId": "dd1faffc9848bd505fb0be520c0df2229b938780",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f04c0f05_c370e794",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-06-28T08:13:41Z",
+      "side": 1,
+      "message": "Needs a patch to fix an issue that Antonio spotted, and then this one (and the next patch) are okay to merge.\n\nWill sort out that patch ASAP",
+      "parentUuid": "47cb8ae3_9eb3fcd6",
+      "revId": "dd1faffc9848bd505fb0be520c0df2229b938780",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
