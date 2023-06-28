@@ -267,6 +267,24 @@
       "parentUuid": "aaf4a6fd_446941fa",
       "revId": "c4dc41fd7e10e70c093040b48e786b082c009a10",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f4e1805_0eab82bf",
+        "filename": "secure_fw/include/config_tfm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-06-28T11:21:26Z",
+      "side": 1,
+      "message": "\"Good Health\"???\nIf I understand well, CI does patching for several platforms to enable emulation Storages in RAM.",
+      "parentUuid": "6e946674_d1e1d0dc",
+      "revId": "c4dc41fd7e10e70c093040b48e786b082c009a10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
