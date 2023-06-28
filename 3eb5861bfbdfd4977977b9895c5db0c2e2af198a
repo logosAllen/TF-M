@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e68c37f_717a198d",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-28T10:02:08Z",
+      "side": 1,
+      "message": "This is redundent?\nYou\u0027ve loaded the function addreses to r4.\nAnd then moved r4 to r12.\nAnd then moving r12 to r4 here again.",
+      "range": {
+        "startLine": 59,
+        "startChar": 12,
+        "endLine": 59,
+        "endChar": 27
+      },
+      "revId": "3eb5861bfbdfd4977977b9895c5db0c2e2af198a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d83adb8_9ef86608",
+        "filename": "secure_fw/spm/core/psa_interface_cross.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-28T10:02:08Z",
+      "side": 1,
+      "message": "Can you load to r12 directly?",
+      "range": {
+        "startLine": 47,
+        "startChar": 17,
+        "endLine": 47,
+        "endChar": 18
+      },
+      "revId": "3eb5861bfbdfd4977977b9895c5db0c2e2af198a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
