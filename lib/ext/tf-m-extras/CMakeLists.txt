@@ -11,7 +11,7 @@
 # DOWNLOAD and TFM_EXTRAS_REPO_VERSION to appropriate commit-id in the platform
 # specific config. By default, they are not fetched.
 set(TFM_EXTRAS_REPO_PATH                ""         CACHE PATH    "Path to tf-m-extras repo (or DOWNLOAD to fetch automatically")
-set(TFM_EXTRAS_REPO_VERSION             ""         CACHE STRING  "The version of tf-m-extras to use")
+set(TFM_EXTRAS_REPO_VERSION             "9120413"  CACHE STRING  "The version of tf-m-extras to use")
 
 fetch_remote_library(
     LIB_NAME                tf-m-extras
