@@ -92,6 +92,12 @@ target_compile_definitions(psa_crypto_config
     INTERFACE
         MBEDTLS_PSA_CRYPTO_CONFIG_FILE="${TFM_MBEDCRYPTO_PSA_CRYPTO_CONFIG_PATH}"
 )
+if (CRYPTO_HW_ACCELERATOR)
+    target_include_directories(psa_crypto_config
+        INTERFACE
+            ${CMAKE_SOURCE_DIR}/platform/ext/accelerator/cc312
+    )
+endif()
 
 ############################### MBEDCRYPTO #####################################
 
