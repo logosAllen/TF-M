@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "088691d8_4e0bc3f6",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-06-28T03:37:56Z",
+      "side": 1,
+      "message": "Sorry for nit. I didn\u0027t notice that this branch was not used for now.\nIf it has to take a while to merge subsequent patches, it might be reliable to put a dummy function here to trap any unexpected calling of this branch.\nThe actual implementation can be added later.\n\nI guess this patch can be merged very soon without this additional branch as the commit message says it is only a replacement without this change.",
+      "revId": "531f446ee31b74e7aee13d6b851070181c1948b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
