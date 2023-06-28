@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fba0ba29_814bf8ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-06-28T03:28:06Z",
+      "side": 1,
+      "message": "Thanks for updating the common driver.\nDo you have further patch to remove the identical implementation from AN521 and let AN521 reuse common driver? AN521 has it dedicated implementation since it shows a reference implementation of FIH functions.",
+      "revId": "7ebb6edf68beb27f30e59f3afca1804ff5bfdd16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
