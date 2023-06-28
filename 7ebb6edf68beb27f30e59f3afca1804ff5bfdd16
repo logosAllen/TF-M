@@ -34,6 +34,24 @@
       "parentUuid": "fba0ba29_814bf8ae",
       "revId": "7ebb6edf68beb27f30e59f3afca1804ff5bfdd16",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe5345ab_2a6306c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-06-28T09:10:30Z",
+      "side": 1,
+      "message": "BTW: In plan, later, going to upgrade tfm_hal_isolation_v8m.c to use this common MPU driver.",
+      "parentUuid": "8a18346e_8f650bfa",
+      "revId": "7ebb6edf68beb27f30e59f3afca1804ff5bfdd16",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
