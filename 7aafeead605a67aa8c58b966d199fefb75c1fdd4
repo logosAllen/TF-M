@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4cc8ab69_cb043afc",
+        "filename": "platform/ext/target/arm/mps2/an521/tfm_hal_isolation.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-29T07:48:27Z",
+      "side": 1,
+      "message": "Only set it in IPC backend.",
+      "range": {
+        "startLine": 408,
+        "startChar": 0,
+        "endLine": 410,
+        "endChar": 5
+      },
+      "revId": "7aafeead605a67aa8c58b966d199fefb75c1fdd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6bf887fe_c28ded84",
         "filename": "platform/include/tfm_hal_isolation.h",
         "patchSetId": 4
@@ -74,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20720392_f23c9c71",
+        "filename": "platform/include/tfm_hal_isolation.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-29T07:48:27Z",
+      "side": 1,
+      "message": "Sounds like something.",
+      "parentUuid": "bc3f10a9_2ced015b",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 66
+      },
+      "revId": "7aafeead605a67aa8c58b966d199fefb75c1fdd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7fa0628c_15cd8b8d",
         "filename": "platform/include/tfm_hal_isolation.h",
         "patchSetId": 4
@@ -132,6 +179,30 @@
       "side": 1,
       "message": "From my understanding, it is not necessary. \nIn this patch, this value is asserted in prv_process_metadata in IPC backend. \nIn next patch, any invalid value will lead to SVC ABI in IPC backend with L2\u0026L3.",
       "parentUuid": "0f05b680_204eed35",
+      "range": {
+        "startLine": 337,
+        "startChar": 64,
+        "endLine": 337,
+        "endChar": 76
+      },
+      "revId": "7aafeead605a67aa8c58b966d199fefb75c1fdd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "593adf31_d4df6666",
+        "filename": "secure_fw/spm/core/spm_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-29T07:48:27Z",
+      "side": 1,
+      "message": "It\u0027s not good to hide an error by redirecting to the correct behavior.\nI\u0027d suggest adding verifications in backends. SFN should check if it\u0027s untouched and give a warning if it is. So probably, a ABI_NONE is required.\nOr even ABI_SFN can be used for SFN backend check.\nIf a platform really wants to set ABI in SFN backend, then it should set it to SFN_API.\nOtherwise, they should leave it as ABI_NONE.\nBTW, spm_intf_abi is not initialized before using.\nIf the HAL API does not assign a value, the value could be unknown.",
+      "parentUuid": "adfe481a_cb3f9ed0",
       "range": {
         "startLine": 337,
         "startChar": 64,
