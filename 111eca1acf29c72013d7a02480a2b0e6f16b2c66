@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77b12d71_79b7b97e",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-29T07:58:13Z",
+      "side": 1,
+      "message": "What\u0027s the purpose of pushing r4?\nR4 is a callee register.",
+      "range": {
+        "startLine": 59,
+        "startChar": 20,
+        "endLine": 59,
+        "endChar": 33
+      },
+      "revId": "111eca1acf29c72013d7a02480a2b0e6f16b2c66",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31f67780_b77df467",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-29T07:58:13Z",
+      "side": 1,
+      "message": "I guess r5, r6 is to save the current SPLIMIT and SP.\nCould you reorder the instructions together and move the r4 operation just before the comparision.",
+      "range": {
+        "startLine": 63,
+        "startChar": 20,
+        "endLine": 63,
+        "endChar": 22
+      },
+      "revId": "111eca1acf29c72013d7a02480a2b0e6f16b2c66",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b4db6b0_c824c086",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-29T07:58:13Z",
+      "side": 1,
+      "message": "What\u0027s these two instructions for?",
+      "range": {
+        "startLine": 68,
+        "startChar": 12,
+        "endLine": 69,
+        "endChar": 32
+      },
+      "revId": "111eca1acf29c72013d7a02480a2b0e6f16b2c66",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d464f90b_111183fc",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-29T07:58:13Z",
+      "side": 1,
+      "message": "What\u0027s this for?",
+      "range": {
+        "startLine": 74,
+        "startChar": 12,
+        "endLine": 74,
+        "endChar": 29
+      },
+      "revId": "111eca1acf29c72013d7a02480a2b0e6f16b2c66",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20914af7_dff27894",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-29T07:58:13Z",
+      "side": 1,
+      "message": "Only 4 parameters are needed.",
+      "range": {
+        "startLine": 75,
+        "startChar": 30,
+        "endLine": 75,
+        "endChar": 31
+      },
+      "revId": "111eca1acf29c72013d7a02480a2b0e6f16b2c66",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49bf1816_9bd4d41f",
+        "filename": "secure_fw/spm/core/psa_interface_cross.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-29T07:58:13Z",
+      "side": 1,
+      "message": "I\u0027m wondering do you still need this wrapper?",
+      "range": {
+        "startLine": 30,
+        "startChar": 16,
+        "endLine": 30,
+        "endChar": 49
+      },
+      "revId": "111eca1acf29c72013d7a02480a2b0e6f16b2c66",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8367f19c_beb438fc",
+        "filename": "secure_fw/spm/core/spm_cross_call.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-29T07:58:13Z",
+      "side": 1,
+      "message": "These wasn\u0027t here before, what\u0027s going on?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 5
+      },
+      "revId": "111eca1acf29c72013d7a02480a2b0e6f16b2c66",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7250d7e8_5077a91a",
+        "filename": "secure_fw/spm/core/spm_cross_call.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-29T07:58:13Z",
+      "side": 1,
+      "message": "I think this is to check whether it is a NS agent.\nIn that case, can you use IS_NS_AGENT instead?",
+      "range": {
+        "startLine": 38,
+        "startChar": 7,
+        "endLine": 39,
+        "endChar": 61
+      },
+      "revId": "111eca1acf29c72013d7a02480a2b0e6f16b2c66",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
