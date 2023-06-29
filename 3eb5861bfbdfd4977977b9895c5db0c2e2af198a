@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f20e4a8a_820acf51",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-29T02:10:43Z",
+      "side": 1,
+      "message": "As r12 cannot be pushed directly in baseline, I moved it to r4 again. Next patch set I\u0027ll keep it in r12 in mainline.",
+      "parentUuid": "3e68c37f_717a198d",
+      "range": {
+        "startLine": 59,
+        "startChar": 12,
+        "endLine": 59,
+        "endChar": 27
+      },
+      "revId": "3eb5861bfbdfd4977977b9895c5db0c2e2af198a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d83adb8_9ef86608",
         "filename": "secure_fw/spm/core/psa_interface_cross.c",
         "patchSetId": 6
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-28T10:02:08Z",
       "side": 1,
       "message": "Can you load to r12 directly?",
+      "range": {
+        "startLine": 47,
+        "startChar": 17,
+        "endLine": 47,
+        "endChar": 18
+      },
+      "revId": "3eb5861bfbdfd4977977b9895c5db0c2e2af198a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b370f0d_49bf337d",
+        "filename": "secure_fw/spm/core/psa_interface_cross.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-29T02:10:43Z",
+      "side": 1,
+      "message": "As r4 is callee register so we use r12 to store the target function address.",
+      "parentUuid": "4d83adb8_9ef86608",
       "range": {
         "startLine": 47,
         "startChar": 17,
