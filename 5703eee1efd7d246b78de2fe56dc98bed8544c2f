@@ -115,6 +115,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd21d149_34542f92",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-29T02:36:18Z",
+      "side": 1,
+      "message": "\"The statement we got from ARM is it does, for all schemes, with one exception which is AEAD. \"\nMay I know why AEAD is an exception? The PSA Crypto API spec has not such description.",
+      "parentUuid": "da7ad2f7_aff3bbfc",
+      "range": {
+        "startLine": 56,
+        "startChar": 15,
+        "endLine": 56,
+        "endChar": 29
+      },
+      "revId": "5703eee1efd7d246b78de2fe56dc98bed8544c2f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04a44540_910dd452",
         "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
         "patchSetId": 16
@@ -198,6 +222,30 @@
       "side": 1,
       "message": "So the same than here here applies: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/15096/comment/8cb15dff_e7ab0289/ \n\nThat we should write the directly to flash, hence this check will not be executed?",
       "parentUuid": "a0f83568_12dc1bff",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 35
+      },
+      "revId": "5703eee1efd7d246b78de2fe56dc98bed8544c2f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36951928_711aad11",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-29T02:36:18Z",
+      "side": 1,
+      "message": "Agree.",
+      "parentUuid": "7987bfb5_06cf5e25",
       "range": {
         "startLine": 62,
         "startChar": 0,

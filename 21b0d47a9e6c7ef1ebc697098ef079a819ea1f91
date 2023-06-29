@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61edaad7_1b60d629",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-29T02:36:18Z",
+      "side": 1,
+      "message": "Yes, this is done after the current round data flashing. I thought you cleaned the data to prepare for the next round data flashing. The memory is always filled with new data before flashing the data, so there is no need to clean it. Thank you for removing it.",
+      "parentUuid": "2977e713_465f6b94",
+      "range": {
+        "startLine": 429,
+        "startChar": 8,
+        "endLine": 429,
+        "endChar": 14
+      },
+      "revId": "21b0d47a9e6c7ef1ebc697098ef079a819ea1f91",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cb15dff_e7ab0289",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "To make sure I get this correctly, in case `TFM_PARTITION_INTERNAL_TRUSED_STORAGE` is not enabled, everything will always be in the PS partition?\nElse we have the check if the `client_id` is the protected storage in the beginning of `tfm_its_crypt_data` in L123.\n\nSo you are suggesting, to write the data here just to flash?",
       "parentUuid": "8cb15dff_e7ab0289",
+      "range": {
+        "startLine": 488,
+        "startChar": 0,
+        "endLine": 488,
+        "endChar": 48
+      },
+      "revId": "21b0d47a9e6c7ef1ebc697098ef079a819ea1f91",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "558c924b_c896c63d",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-29T02:36:18Z",
+      "side": 1,
+      "message": "\"in case `TFM_PARTITION_INTERNAL_TRUSED_STORAGE` is not enabled, everything will always be in the PS partition?\"\nYes, on some platforms there is only PS partition and there is no ITS partition. PS partition includes the file system directly. Encryption is not needed in this case. The encryption related code should not be included in this case.\n\"So you are suggesting, to write the data here just to flash?\"\nYes.",
+      "parentUuid": "11c52054_78744d29",
       "range": {
         "startLine": 488,
         "startChar": 0,
