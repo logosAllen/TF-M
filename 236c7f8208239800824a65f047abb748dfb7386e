@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f481bbc_1d94412b",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_hash.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-06-29T15:47:22Z",
+      "side": 1,
+      "message": "I think my view here is that having ifdefs in code generally makes code less readable, but they\u0027re a necessary evil when we\u0027re trying to agressively size-optimize the way we are. I\u0027d point to things like the mcuboot loader.c that are really quite tricky to read because of the amount of ifdefs in there.\n\nI\u0027m hesitant to add more in order to silence warnings, since then we\u0027re trading-off code readability for something that is far less valuable. Fundamentally warnings are useful reminders of code that is potentially problematic, but I don\u0027t think minimizing warning is always a way to make code better.\n\nWe\u0027ll also get quite a few warning from the switch-case statements in the aes.c, which IMO make the code much more readable, so in applying this policy we\u0027d need to convert all of those so we had more duplicated code. I actually think the better change would be to remove some ifdefs on some functions in aes.c with the same logic as these variables.",
+      "parentUuid": "7f2c7833_5888c668",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 2
+      },
+      "revId": "236c7f8208239800824a65f047abb748dfb7386e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3755febe_0b330766",
         "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_hash.c",
         "patchSetId": 10
