@@ -22,6 +22,76 @@
       },
       "revId": "7aafeead605a67aa8c58b966d199fefb75c1fdd4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f38d22b_e0bf567b",
+        "filename": "platform/include/tfm_hal_isolation.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-29T06:27:07Z",
+      "side": 1,
+      "message": "The information should be\n- SFN backend does not support ABI selection\n- ARoT SP must use the default ABI\n- PRoT could choose either of them when using IPC backend.\n\nAnother question is that should we include SFN ABI here as well, although it does not matter at all.\nBut it could be good information for integrators.",
+      "parentUuid": "6bf887fe_c28ded84",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 66
+      },
+      "revId": "7aafeead605a67aa8c58b966d199fefb75c1fdd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fa0628c_15cd8b8d",
+        "filename": "platform/include/tfm_hal_isolation.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-29T06:27:07Z",
+      "side": 1,
+      "message": "I don\u0027t think these are necessary in source code.\nOptionally putting them in documents should be good enough.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 67
+      },
+      "revId": "7aafeead605a67aa8c58b966d199fefb75c1fdd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f05b680_204eed35",
+        "filename": "secure_fw/spm/core/spm_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-29T06:27:07Z",
+      "side": 1,
+      "message": "Should it be Verified before using?",
+      "range": {
+        "startLine": 337,
+        "startChar": 64,
+        "endLine": 337,
+        "endChar": 76
+      },
+      "revId": "7aafeead605a67aa8c58b966d199fefb75c1fdd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
