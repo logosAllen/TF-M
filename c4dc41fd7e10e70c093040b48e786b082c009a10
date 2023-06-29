@@ -285,6 +285,24 @@
       "parentUuid": "6e946674_d1e1d0dc",
       "revId": "c4dc41fd7e10e70c093040b48e786b082c009a10",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fb78a41_1a71d8b1",
+        "filename": "secure_fw/include/config_tfm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-06-29T03:28:39Z",
+      "side": 1,
+      "message": "Yes, CI does patch MUSCA_B1 and ST boards to use RAM instead of flash because frequent use of flash will greatly impact the length of flash life.\n\nIs it okay for you to use this CI workaround patch (https://review.trustedfirmware.org/c/ci/tf-m-ci-scripts/+/21483) to support your change in TF-M? I can help to test your patch by manually triggering another CI job, which contains this unmerged CI change to support your TF-M patch. Thus the failed CI result, which is automatically reported by \"Allow CI\" here, can be ignored. And it is the quickest way to have this change merged. \n\n\nAnd yes, we agree that it is not a very appropriate approach to have CI directly patching on TF-M to change the platform config. But we still need some more time to figure out a better solution.",
+      "parentUuid": "2f4e1805_0eab82bf",
+      "revId": "c4dc41fd7e10e70c093040b48e786b082c009a10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
