@@ -124,6 +124,24 @@
       "parentUuid": "949adf10_dd2f62cd",
       "revId": "ba84ea088f4e1e4031853dd99ecdd9dcc36e6b83",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b932ebd5_499a6e31",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-29T12:39:21Z",
+      "side": 1,
+      "message": "Ok for some reason it seems to have passed now, by removing the last semicolon and the empty line below. \nSo closing this and hope to not touch this file again.",
+      "parentUuid": "877e8966_ec0c8f7e",
+      "revId": "ba84ea088f4e1e4031853dd99ecdd9dcc36e6b83",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
