@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b0fd27d_bc29f4b9",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-29T07:14:43Z",
+      "side": 1,
+      "message": "I suggest rewording to something like \"record/mark scheduling attempted\".\nBecause the current description sounds like the number of attempts are being counted.",
+      "range": {
+        "startLine": 73,
+        "startChar": 52,
+        "endLine": 73,
+        "endChar": 79
+      },
+      "revId": "f4d02a74867fcb430322c8195570bdbbd16f669d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9da6c8aa_9e23db5d",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-29T07:14:43Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 73,
+        "startChar": 26,
+        "endLine": 73,
+        "endChar": 37
+      },
+      "revId": "f4d02a74867fcb430322c8195570bdbbd16f669d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f26e4a07_0252d2c7",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-29T07:14:43Z",
+      "side": 1,
+      "message": "ATTEMPTED?\nTo be more precise, could be LOCKED_AND_ATTEMPTED.",
+      "range": {
+        "startLine": 31,
+        "startChar": 18,
+        "endLine": 31,
+        "endChar": 26
+      },
+      "revId": "f4d02a74867fcb430322c8195570bdbbd16f669d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
