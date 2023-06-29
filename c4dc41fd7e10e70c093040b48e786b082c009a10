@@ -321,6 +321,24 @@
       "parentUuid": "4fb78a41_1a71d8b1",
       "revId": "c4dc41fd7e10e70c093040b48e786b082c009a10",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5703547a_8cbdb5ce",
+        "filename": "secure_fw/include/config_tfm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-06-29T08:56:08Z",
+      "side": 1,
+      "message": "https://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-build-and-test/1585/\nThis patch passes the CI per-patch job check with corresponding CI update.\n\nCould you please rebase and update this patch? Thanks!",
+      "parentUuid": "a7fe3774_0bd9968f",
+      "revId": "c4dc41fd7e10e70c093040b48e786b082c009a10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
