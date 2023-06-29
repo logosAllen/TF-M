@@ -303,6 +303,24 @@
       "parentUuid": "2f4e1805_0eab82bf",
       "revId": "c4dc41fd7e10e70c093040b48e786b082c009a10",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7fe3774_0bd9968f",
+        "filename": "secure_fw/include/config_tfm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-06-29T07:17:13Z",
+      "side": 1,
+      "message": "\u003e I can help to test your patch by manually triggering another CI job, \n\u003e which contains this unmerged CI change to support your TF-M patch. \n\u003e Thus the failed CI result, which is automatically reported by \"Allow CI\" here, \n\u003e can be ignored. And it is the quickest way to have this change merged. \n\nYes, please. Thank you.",
+      "parentUuid": "4fb78a41_1a71d8b1",
+      "revId": "c4dc41fd7e10e70c093040b48e786b082c009a10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
