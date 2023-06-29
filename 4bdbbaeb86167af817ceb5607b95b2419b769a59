@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8de4ecf_93d92a2a",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_hash.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-06-29T13:18:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5950672_e5a6301f",
+      "revId": "4bdbbaeb86167af817ceb5607b95b2419b769a59",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3224f5c9_8c400d46",
@@ -106,6 +124,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76695637_947fe0c1",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_hash.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-06-29T13:18:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "daaa0a9b_f3059bed",
+      "revId": "4bdbbaeb86167af817ceb5607b95b2419b769a59",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc7c348a_a9429ef3",
@@ -167,6 +203,30 @@
       "side": 1,
       "message": "It\u0027s not immediately clear from the algorithm that you always get a uniformly random permutation back, so I generated a couple hundred thousand of them and graphed the frequency to check.",
       "parentUuid": "880e4566_db7d6b3e",
+      "range": {
+        "startLine": 16,
+        "startChar": 48,
+        "endLine": 16,
+        "endChar": 70
+      },
+      "revId": "4bdbbaeb86167af817ceb5607b95b2419b769a59",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b79fbd08_5e976980",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_stdlib.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-06-29T13:18:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9fdb754_a32a2629",
       "range": {
         "startLine": 16,
         "startChar": 48,
