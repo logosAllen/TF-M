@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a83d30da_c3cd2291",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-29T06:13:14Z",
+      "side": 1,
+      "message": "What if the spm_intf_abi has a invalid number?\nI don\u0027t see any checks for it.\nIt might be better to align the SVC ABI by default because that works for all while cross ABI only works for PRoT SP.",
+      "range": {
+        "startLine": 131,
+        "startChar": 25,
+        "endLine": 131,
+        "endChar": 100
+      },
+      "revId": "2284006c1e2f9e7185c25aa34407ac1917ad38dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
