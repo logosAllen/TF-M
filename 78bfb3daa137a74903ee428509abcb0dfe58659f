@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb0bc281_ba9a2a72",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_chacha.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-06-29T14:58:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28e50486_0f035c32",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 32
+      },
+      "revId": "78bfb3daa137a74903ee428509abcb0dfe58659f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c0f92dd_dcef9b09",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-29T14:48:08Z",
       "side": 1,
       "message": "needs to be gated by #ifdef CC3XX_CONFIG_CHACHA_RESTARTABLE_ENABLE",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 29
+      },
+      "revId": "78bfb3daa137a74903ee428509abcb0dfe58659f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eabda49_789d3fee",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_chacha.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-06-29T14:58:50Z",
+      "side": 1,
+      "message": "Again, will be pruned by the linker since they\u0027re only ever referred to in cc3xx_chacha20_get_state (which is behind an ifdef)",
+      "parentUuid": "2c0f92dd_dcef9b09",
       "range": {
         "startLine": 44,
         "startChar": 0,
