@@ -1,0 +1,245 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daf8cae5_5f1dfd79",
+        "filename": "docs/design_docs/services/tfm_its_service.rst",
+        "patchSetId": 19
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-29T03:28:16Z",
+      "side": 1,
+      "message": "The words \"TF-M ITS xxx\" in line 84 and line 85 is to distinguish the TF-M ITS API(tfm_its_set, tfm_its_get,...) with PSA ITS API(psa_its_set, psa_its_get,...). The its_crypto_interface.h.c is just implementation under the TF-M ITS API, so I think there is no need to add \"TF-M\" words here. How about \"Implements the PS service cryptographic operations with calls to the ITS HAL crypto APIs\"?",
+      "range": {
+        "startLine": 87,
+        "startChar": 31,
+        "endLine": 87,
+        "endChar": 53
+      },
+      "revId": "a220f04e7b2179969389e35f8b9a7e97e88437dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a17307ec_6c2a040a",
+        "filename": "docs/design_docs/services/tfm_its_service.rst",
+        "patchSetId": 19
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-29T03:28:16Z",
+      "side": 1,
+      "message": "Please also add the tfm_hal_its_encryption.c here.",
+      "revId": "a220f04e7b2179969389e35f8b9a7e97e88437dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fde0c363_07924850",
+        "filename": "docs/design_docs/services/tfm_its_service.rst",
+        "patchSetId": 19
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-29T03:28:16Z",
+      "side": 1,
+      "message": "How about \"Encryption in ITS\"?",
+      "range": {
+        "startLine": 287,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 13
+      },
+      "revId": "a220f04e7b2179969389e35f8b9a7e97e88437dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8101333_3b35a7bf",
+        "filename": "docs/design_docs/services/tfm_its_service.rst",
+        "patchSetId": 19
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-29T03:28:16Z",
+      "side": 1,
+      "message": "How about \"internal trusted storage data\"?",
+      "range": {
+        "startLine": 290,
+        "startChar": 52,
+        "endLine": 290,
+        "endChar": 65
+      },
+      "revId": "a220f04e7b2179969389e35f8b9a7e97e88437dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf1b898d_bb3e3513",
+        "filename": "docs/design_docs/services/tfm_its_service.rst",
+        "patchSetId": 19
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-29T03:28:16Z",
+      "side": 1,
+      "message": "This is an implementation in the ITS service other than a new service, so better remove this sentence.",
+      "range": {
+        "startLine": 290,
+        "startChar": 67,
+        "endLine": 291,
+        "endChar": 72
+      },
+      "revId": "a220f04e7b2179969389e35f8b9a7e97e88437dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f71cb5e4_4fac5d93",
+        "filename": "docs/design_docs/services/tfm_its_service.rst",
+        "patchSetId": 19
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-29T03:28:16Z",
+      "side": 1,
+      "message": "How about \"To support encryption in ITS\"?",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 32
+      },
+      "revId": "a220f04e7b2179969389e35f8b9a7e97e88437dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a04a7a9_5f0f2b68",
+        "filename": "docs/design_docs/services/tfm_its_service.rst",
+        "patchSetId": 19
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-29T03:28:16Z",
+      "side": 1,
+      "message": "\"should\"",
+      "range": {
+        "startLine": 292,
+        "startChar": 52,
+        "endLine": 292,
+        "endChar": 58
+      },
+      "revId": "a220f04e7b2179969389e35f8b9a7e97e88437dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8482c5a5_fe9ed4c2",
+        "filename": "docs/design_docs/services/tfm_its_service.rst",
+        "patchSetId": 19
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-29T03:28:16Z",
+      "side": 1,
+      "message": "\"APIs\"",
+      "range": {
+        "startLine": 293,
+        "startChar": 22,
+        "endLine": 293,
+        "endChar": 32
+      },
+      "revId": "a220f04e7b2179969389e35f8b9a7e97e88437dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efacdf3e_ffba15d3",
+        "filename": "docs/design_docs/services/tfm_its_service.rst",
+        "patchSetId": 19
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-29T03:28:16Z",
+      "side": 1,
+      "message": "Add \"::\" at the end of this line to rendered the following APIs into a block.",
+      "revId": "a220f04e7b2179969389e35f8b9a7e97e88437dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b2cc4cf_ec55349c",
+        "filename": "docs/design_docs/services/tfm_its_service.rst",
+        "patchSetId": 19
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-29T03:28:16Z",
+      "side": 1,
+      "message": "Personally I do not think EITS is proper. It is not a new service. It is just a under lay implementation choice. EITS seems that it is a new service.",
+      "range": {
+        "startLine": 344,
+        "startChar": 21,
+        "endLine": 344,
+        "endChar": 25
+      },
+      "revId": "a220f04e7b2179969389e35f8b9a7e97e88437dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebf48903_6d691854",
+        "filename": "docs/design_docs/services/tfm_its_service.rst",
+        "patchSetId": 19
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-29T03:28:16Z",
+      "side": 1,
+      "message": "should be",
+      "range": {
+        "startLine": 355,
+        "startChar": 33,
+        "endLine": 355,
+        "endChar": 42
+      },
+      "revId": "a220f04e7b2179969389e35f8b9a7e97e88437dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
