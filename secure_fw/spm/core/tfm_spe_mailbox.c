@@ -255,17 +255,20 @@ int32_t tfm_mailbox_handle_msg(void)
         /* Clean up the current slot index under processing */
         spe_mailbox_queue.cur_proc_slot_idx = NUM_MAILBOX_QUEUE_SLOT;
 
-        if ((msg_ptr->call_type == MAILBOX_PSA_FRAMEWORK_VERSION) ||
-            (msg_ptr->call_type == MAILBOX_PSA_VERSION)) {
+        switch (msg_ptr->call_type) {
+        case MAILBOX_PSA_FRAMEWORK_VERSION:
+        case MAILBOX_PSA_VERSION:
             /*
              * Directly write the result to NSPE for psa_framework_version() and
              * psa_version().
              */
             reply_slots |= (1 << idx);
-
             mailbox_direct_reply(idx, (uint32_t)psa_ret);
-        } else if ((msg_ptr->call_type == MAILBOX_PSA_CONNECT) ||
-                   (msg_ptr->call_type == MAILBOX_PSA_CALL)) {
+
+            break;
+
+        case MAILBOX_PSA_CONNECT:
+        case MAILBOX_PSA_CALL:
             /*
              * If it failed to deliver psa_connect() or psa_call() request to
              * TF-M IPC SPM, the failure result should be returned immediately.
@@ -274,11 +277,16 @@ int32_t tfm_mailbox_handle_msg(void)
                 reply_slots |= (1 << idx);
                 mailbox_direct_reply(idx, (uint32_t)psa_ret);
             }
+
+            break;
+
+        case MAILBOX_PSA_CLOSE:
+            /*
+             * Skip checking psa_close() since it neither returns immediately nor
+             * has return value.
+             */
+            break;
         }
-        /*
-         * Skip checking psa_call() since it neither returns immediately nor
-         * has return value.
-         */
     }
 
     tfm_mailbox_hal_enter_critical();
