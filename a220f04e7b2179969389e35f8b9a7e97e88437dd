@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "433fa9c6_3b91b351",
+        "filename": "docs/design_docs/services/tfm_its_service.rst",
+        "patchSetId": 19
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-29T11:44:26Z",
+      "side": 1,
+      "message": "I\u0027m confused why is this PS(Protected storage)?\n\nNo issues changing, just that it would confuse me reading that here.",
+      "parentUuid": "daf8cae5_5f1dfd79",
+      "range": {
+        "startLine": 87,
+        "startChar": 31,
+        "endLine": 87,
+        "endChar": 53
+      },
+      "revId": "a220f04e7b2179969389e35f8b9a7e97e88437dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a17307ec_6c2a040a",
         "filename": "docs/design_docs/services/tfm_its_service.rst",
         "patchSetId": 19
@@ -37,6 +61,24 @@
       "writtenOn": "2023-06-29T03:28:16Z",
       "side": 1,
       "message": "Please also add the tfm_hal_its_encryption.c here.",
+      "revId": "a220f04e7b2179969389e35f8b9a7e97e88437dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa8ec854_e24ee92b",
+        "filename": "docs/design_docs/services/tfm_its_service.rst",
+        "patchSetId": 19
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-29T11:44:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a17307ec_6c2a040a",
       "revId": "a220f04e7b2179969389e35f8b9a7e97e88437dd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -54,6 +96,30 @@
       "writtenOn": "2023-06-29T03:28:16Z",
       "side": 1,
       "message": "How about \"Encryption in ITS\"?",
+      "range": {
+        "startLine": 287,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 13
+      },
+      "revId": "a220f04e7b2179969389e35f8b9a7e97e88437dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78d21d6c_807ff7e0",
+        "filename": "docs/design_docs/services/tfm_its_service.rst",
+        "patchSetId": 19
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-29T11:44:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fde0c363_07924850",
       "range": {
         "startLine": 287,
         "startChar": 0,
@@ -87,6 +153,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acf06ba8_a2a55301",
+        "filename": "docs/design_docs/services/tfm_its_service.rst",
+        "patchSetId": 19
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-29T11:44:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d8101333_3b35a7bf",
+      "range": {
+        "startLine": 290,
+        "startChar": 52,
+        "endLine": 290,
+        "endChar": 65
+      },
+      "revId": "a220f04e7b2179969389e35f8b9a7e97e88437dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf1b898d_bb3e3513",
@@ -100,6 +190,30 @@
       "writtenOn": "2023-06-29T03:28:16Z",
       "side": 1,
       "message": "This is an implementation in the ITS service other than a new service, so better remove this sentence.",
+      "range": {
+        "startLine": 290,
+        "startChar": 67,
+        "endLine": 291,
+        "endChar": 72
+      },
+      "revId": "a220f04e7b2179969389e35f8b9a7e97e88437dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad17d44a_4ea7e200",
+        "filename": "docs/design_docs/services/tfm_its_service.rst",
+        "patchSetId": 19
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-29T11:44:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bf1b898d_bb3e3513",
       "range": {
         "startLine": 290,
         "startChar": 67,
@@ -158,6 +272,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "953ae39b_c6f76ae1",
+        "filename": "docs/design_docs/services/tfm_its_service.rst",
+        "patchSetId": 19
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-29T11:44:26Z",
+      "side": 1,
+      "message": "Changed it to must to be more aligned with RFC2119, as it is not possible to use the encryption without proving an implementation, which \"should\" would imply.",
+      "parentUuid": "1a04a7a9_5f0f2b68",
+      "range": {
+        "startLine": 292,
+        "startChar": 52,
+        "endLine": 292,
+        "endChar": 58
+      },
+      "revId": "a220f04e7b2179969389e35f8b9a7e97e88437dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d0f6bbc_b81dccbe",
+        "filename": "docs/design_docs/services/tfm_its_service.rst",
+        "patchSetId": 19
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-29T11:44:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f71cb5e4_4fac5d93",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 32
+      },
+      "revId": "a220f04e7b2179969389e35f8b9a7e97e88437dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8482c5a5_fe9ed4c2",
         "filename": "docs/design_docs/services/tfm_its_service.rst",
         "patchSetId": 19
@@ -169,6 +331,30 @@
       "writtenOn": "2023-06-29T03:28:16Z",
       "side": 1,
       "message": "\"APIs\"",
+      "range": {
+        "startLine": 293,
+        "startChar": 22,
+        "endLine": 293,
+        "endChar": 32
+      },
+      "revId": "a220f04e7b2179969389e35f8b9a7e97e88437dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bece4f6d_179fd70d",
+        "filename": "docs/design_docs/services/tfm_its_service.rst",
+        "patchSetId": 19
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-29T11:44:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8482c5a5_fe9ed4c2",
       "range": {
         "startLine": 293,
         "startChar": 22,
@@ -196,6 +382,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "406659ae_e45d738d",
+        "filename": "docs/design_docs/services/tfm_its_service.rst",
+        "patchSetId": 19
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-29T11:44:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "efacdf3e_ffba15d3",
+      "revId": "a220f04e7b2179969389e35f8b9a7e97e88437dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b2cc4cf_ec55349c",
@@ -219,6 +423,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ab64245_06729996",
+        "filename": "docs/design_docs/services/tfm_its_service.rst",
+        "patchSetId": 19
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-29T11:44:26Z",
+      "side": 1,
+      "message": "Changed it to ITS",
+      "parentUuid": "4b2cc4cf_ec55349c",
+      "range": {
+        "startLine": 344,
+        "startChar": 21,
+        "endLine": 344,
+        "endChar": 25
+      },
+      "revId": "a220f04e7b2179969389e35f8b9a7e97e88437dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebf48903_6d691854",
@@ -232,6 +460,30 @@
       "writtenOn": "2023-06-29T03:28:16Z",
       "side": 1,
       "message": "should be",
+      "range": {
+        "startLine": 355,
+        "startChar": 33,
+        "endLine": 355,
+        "endChar": 42
+      },
+      "revId": "a220f04e7b2179969389e35f8b9a7e97e88437dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c80ac4a8_7ab56024",
+        "filename": "docs/design_docs/services/tfm_its_service.rst",
+        "patchSetId": 19
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-29T11:44:26Z",
+      "side": 1,
+      "message": "\"Must\" is also here the better term I would say as there is no option to not do it.",
+      "parentUuid": "ebf48903_6d691854",
       "range": {
         "startLine": 355,
         "startChar": 33,

@@ -141,6 +141,30 @@
       },
       "revId": "21b0d47a9e6c7ef1ebc697098ef079a819ea1f91",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45f1639d_81384a73",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-29T11:44:26Z",
+      "side": 1,
+      "message": "Ok changed it to writing directly to flash with a comment",
+      "parentUuid": "558c924b_c896c63d",
+      "range": {
+        "startLine": 488,
+        "startChar": 0,
+        "endLine": 488,
+        "endChar": 48
+      },
+      "revId": "21b0d47a9e6c7ef1ebc697098ef079a819ea1f91",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

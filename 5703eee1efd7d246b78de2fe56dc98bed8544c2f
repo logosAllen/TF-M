@@ -139,6 +139,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "61bcb23b_ae374cfb",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-29T11:44:26Z",
+      "side": 1,
+      "message": "We didn\u0027t get any more technical details from them, sorry.\n\nBut as said I can move that buffer behind the HAL layer so it goes into the platform implementation.",
+      "parentUuid": "bd21d149_34542f92",
+      "range": {
+        "startLine": 56,
+        "startChar": 15,
+        "endLine": 56,
+        "endChar": 29
+      },
+      "revId": "5703eee1efd7d246b78de2fe56dc98bed8544c2f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04a44540_910dd452",
         "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
         "patchSetId": 16
@@ -246,6 +270,30 @@
       "side": 1,
       "message": "Agree.",
       "parentUuid": "7987bfb5_06cf5e25",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 35
+      },
+      "revId": "5703eee1efd7d246b78de2fe56dc98bed8544c2f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42d5db22_9b1fc358",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-29T11:44:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "36951928_711aad11",
       "range": {
         "startLine": 62,
         "startChar": 0,
