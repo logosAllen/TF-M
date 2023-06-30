@@ -45,6 +45,30 @@
       },
       "revId": "c87bfac1af7adf2789294ce2a6218572152c5830",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7155fe7f_ae1e3103",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-06-30T03:46:13Z",
+      "side": 1,
+      "message": "\u003e NONE should also be accepted.\n\nAs TFM_HAL_SPM_INTF_ABI_SFN has been defined and set as default type for SFN backend, should it be mandatory to ensure that ABI type is SFN here? 🤔",
+      "parentUuid": "2b67f835_3b2e563b",
+      "range": {
+        "startLine": 132,
+        "startChar": 4,
+        "endLine": 132,
+        "endChar": 14
+      },
+      "revId": "c87bfac1af7adf2789294ce2a6218572152c5830",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
