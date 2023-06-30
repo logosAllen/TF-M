@@ -357,6 +357,24 @@
       "parentUuid": "5703547a_8cbdb5ce",
       "revId": "c4dc41fd7e10e70c093040b48e786b082c009a10",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86f32b9a_a8a42227",
+        "filename": "secure_fw/include/config_tfm.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-06-30T02:44:59Z",
+      "side": 1,
+      "message": "Verified latest PatchSet: https://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-build-and-test/1586/\n\nPer-patch test passes.",
+      "parentUuid": "8d66bea5_e7b358ee",
+      "revId": "c4dc41fd7e10e70c093040b48e786b082c009a10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
