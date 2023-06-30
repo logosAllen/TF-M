@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d9c0190_5240019a",
+        "filename": "docs/design_docs/services/tfm_its_service.rst",
+        "patchSetId": 20
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-30T03:52:38Z",
+      "side": 1,
+      "message": "APIs",
+      "range": {
+        "startLine": 87,
+        "startChar": 31,
+        "endLine": 87,
+        "endChar": 36
+      },
+      "revId": "7736f1ea4f648fdaaff0aca5320083212cc96622",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "767f5a5b_91107eb7",
+        "filename": "docs/design_docs/services/tfm_its_service.rst",
+        "patchSetId": 20
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-30T03:52:38Z",
+      "side": 1,
+      "message": "How about \"ITS encryption\"?",
+      "range": {
+        "startLine": 89,
+        "startChar": 50,
+        "endLine": 89,
+        "endChar": 63
+      },
+      "revId": "7736f1ea4f648fdaaff0aca5320083212cc96622",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa4e6fa9_b8def7df",
+        "filename": "docs/design_docs/services/tfm_its_service.rst",
+        "patchSetId": 20
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-30T03:52:38Z",
+      "side": 1,
+      "message": "API",
+      "range": {
+        "startLine": 90,
+        "startChar": 102,
+        "endLine": 90,
+        "endChar": 112
+      },
+      "revId": "7736f1ea4f648fdaaff0aca5320083212cc96622",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "708154f7_a0583a61",
+        "filename": "docs/design_docs/services/tfm_its_service.rst",
+        "patchSetId": 20
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-30T03:52:38Z",
+      "side": 1,
+      "message": "Typo error?",
+      "range": {
+        "startLine": 291,
+        "startChar": 52,
+        "endLine": 291,
+        "endChar": 53
+      },
+      "revId": "7736f1ea4f648fdaaff0aca5320083212cc96622",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "910082b6_b97f7bff",
+        "filename": "platform/ext/target/nordic_nrf/common/core/tfm_hal_its_encryption.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-30T03:52:38Z",
+      "side": 1,
+      "message": "For eaed encryption, this structure should be shared by platforms. Can this structure be defined into the current tfm_hal_eits.h file directly? In that way, it avoids calling another hal header file in the hal header file at https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/15096/20/platform/include/tfm_hal_eits.h#15. Keeping one hal header file in the real hal layer and ask the platform to provide another hal header file looks weird.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 34
+      },
+      "revId": "7736f1ea4f648fdaaff0aca5320083212cc96622",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8abd83d5_00658248",
+        "filename": "platform/include/tfm_hal_eits.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-30T03:52:38Z",
+      "side": 1,
+      "message": "How about rename this file to tfm_hal_its_encryption.h or tfm_hal_its_crypto.h? My intention is to avoid the word \"eits\" which may be misleading.",
+      "range": {
+        "startLine": 9,
+        "startChar": 8,
+        "endLine": 9,
+        "endChar": 26
+      },
+      "revId": "7736f1ea4f648fdaaff0aca5320083212cc96622",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c26ca67d_f81fb8c4",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-06-30T03:52:38Z",
+      "side": 1,
+      "message": "if ITS partition is not enabled.",
+      "range": {
+        "startLine": 486,
+        "startChar": 17,
+        "endLine": 486,
+        "endChar": 44
+      },
+      "revId": "7736f1ea4f648fdaaff0aca5320083212cc96622",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
