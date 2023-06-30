@@ -34,6 +34,24 @@
       "parentUuid": "b684800e_ffefb602",
       "revId": "d92a9dae422191fc933a84ac503809393810faf3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0f57c00_00060868",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-06-30T06:19:11Z",
+      "side": 1,
+      "message": "Actually I\u0027m suggesting to define bank indexes as macros\n\n    #define PPC_SP_DO_NOT_CONFIGURE   -1\n    #define PPC_SP_AHB_PPC0           0\n    ...\n\nAnd platforms can just use the bank input as the index.\n\n    void ppc_configure_to_secure(uint8_t bank, uint32_t pos)\n    {\n         if (bank \u003e\u003d PPC_BANK_COUNT) {\n             return;\n         }\n         ...\n         ppc_driver \u003d ppc_bank_drivers[bank];\n         ...\n    }\n\nI don\u0027t think enum can provide any additional protection here. Instead bank is checked against PPC_BANK_COUNT, which is calculated by counting the number of ppc_bank_drivers array elements.\nActually, it is related to implicit type cast of enum, while comparing with PPC_BANK_COUNT. It could be more straightforward to define those bank index as macros.\n\nBesides, it can be off-topic while I\u0027d suggest to remove PPC_SP_DO_NOT_CONFIGURE (-1) which might cause troubles in C array indexing.",
+      "parentUuid": "ad018f66_dd2a1ef8",
+      "revId": "d92a9dae422191fc933a84ac503809393810faf3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
