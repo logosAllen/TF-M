@@ -96,6 +96,24 @@
       "message": "Hello,\nCan somebody explain a use case, why it is needed to change the default ABI?",
       "revId": "6bec0c5cfca72cf1aae1ce7648c8838c1eaae12f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ddd2a50_846c4923",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-30T06:39:14Z",
+      "side": 1,
+      "message": "These changes would allow PRoT Secure Partitions running in privileged mode in isolation level 2 and 3 to use cross call.\nCurrently, they all use SVC call.\nLess SVC handling gives the NS RTOS better real-time.",
+      "parentUuid": "5be122bb_51af89a6",
+      "revId": "6bec0c5cfca72cf1aae1ce7648c8838c1eaae12f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
