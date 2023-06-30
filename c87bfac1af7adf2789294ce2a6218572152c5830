@@ -185,6 +185,30 @@
       },
       "revId": "c87bfac1af7adf2789294ce2a6218572152c5830",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "984f070f_1445e5d6",
+        "filename": "secure_fw/spm/core/spm_ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-06-30T04:15:32Z",
+      "side": 1,
+      "message": "\u003e Does SPM support to running different types of interface for diverse partitions in runtime?\n\nWith these two patches, yes. As SPM is in PRoT domain, interface type of PRoT partition in isolation level 2 \u0026 3 can be user-defined.",
+      "parentUuid": "bb8f1f55_6912e403",
+      "range": {
+        "startLine": 337,
+        "startChar": 64,
+        "endLine": 337,
+        "endChar": 76
+      },
+      "revId": "c87bfac1af7adf2789294ce2a6218572152c5830",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
