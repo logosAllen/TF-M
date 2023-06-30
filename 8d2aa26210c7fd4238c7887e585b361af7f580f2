@@ -16,6 +16,75 @@
       "message": "The general idea looks good to me.\nNeed Ken and Kevin to review if the lock/unlock logic is safe still.",
       "revId": "8d2aa26210c7fd4238c7887e585b361af7f580f2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03a73c00_7bf72320",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-30T07:43:05Z",
+      "side": 1,
+      "message": "NIT: attempted might be better to indicate a status.",
+      "range": {
+        "startLine": 72,
+        "startChar": 66,
+        "endLine": 72,
+        "endChar": 73
+      },
+      "revId": "8d2aa26210c7fd4238c7887e585b361af7f580f2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bef36d4_1f29e076",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-30T07:43:05Z",
+      "side": 1,
+      "message": "\"mark\" to align with the comment.",
+      "range": {
+        "startLine": 73,
+        "startChar": 17,
+        "endLine": 73,
+        "endChar": 23
+      },
+      "revId": "8d2aa26210c7fd4238c7887e585b361af7f580f2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9a558aa_117a0666",
+        "filename": "secure_fw/spm/core/spm_cross_call.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-30T07:43:05Z",
+      "side": 1,
+      "message": "Again, this sounds the number of attempts.\nSo maybe \"sched_attempted\".",
+      "range": {
+        "startLine": 50,
+        "startChar": 34,
+        "endLine": 50,
+        "endChar": 51
+      },
+      "revId": "8d2aa26210c7fd4238c7887e585b361af7f580f2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
