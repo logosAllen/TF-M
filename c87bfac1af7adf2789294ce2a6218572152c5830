@@ -119,6 +119,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "686b8892_af9840f9",
+        "filename": "platform/include/tfm_hal_isolation.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-30T05:50:33Z",
+      "side": 1,
+      "message": "Yes, you see the message above is unclear.\nThat\u0027s why I suggested either removing it or adding more details (here or documents).",
+      "parentUuid": "cc54fcb2_ebb68f62",
+      "range": {
+        "startLine": 55,
+        "startChar": 40,
+        "endLine": 55,
+        "endChar": 64
+      },
+      "revId": "c87bfac1af7adf2789294ce2a6218572152c5830",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b67f835_3b2e563b",
         "filename": "secure_fw/spm/core/backend_sfn.c",
         "patchSetId": 7
@@ -154,6 +178,30 @@
       "side": 1,
       "message": "\u003e NONE should also be accepted.\n\nAs TFM_HAL_SPM_INTF_ABI_SFN has been defined and set as default type for SFN backend, should it be mandatory to ensure that ABI type is SFN here? 🤔",
       "parentUuid": "2b67f835_3b2e563b",
+      "range": {
+        "startLine": 132,
+        "startChar": 4,
+        "endLine": 132,
+        "endChar": 14
+      },
+      "revId": "c87bfac1af7adf2789294ce2a6218572152c5830",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f5ecf50_3d58e4e1",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-30T05:50:33Z",
+      "side": 1,
+      "message": "No.\nSince SFN backend does not support ABI selection (this should be documented), platforms would only need to set ABIs for IPC backend.\n\n#if IPC_BACKEND\n   if IS_PROT_PARTITION\n      *spm_intf_abi \u003d CROSS_ABI\n   else\n      *spm_intf_abi \u003d  DEFAULT\n#endif\n\nThis makes ABI \u003d\u003d NONE for SFN backend.\n\nWell, I suddenly realized that another way is to initialize the spm_intf_abi to DEFAULT_ABI in spm.c\nThat should be more comprehensive.",
+      "parentUuid": "7155fe7f_ae1e3103",
       "range": {
         "startLine": 132,
         "startChar": 4,
@@ -225,6 +273,30 @@
       "side": 1,
       "message": "\u003e With these two patches, yes\n\nWhat\u0027s the benefit and usage scenario then? It will bring complexities and overhead as we all know.\n\n\u003e can be user-defined\n\nAs you said, it is user-defined. Imo, it can (or more aggressively, shall) be implemented by adding a dedicated flag into PROT\u0027s partition manifest.\nIt is more convenient and sensible for users to configure, rather than overriding platform code.",
       "parentUuid": "984f070f_1445e5d6",
+      "range": {
+        "startLine": 337,
+        "startChar": 64,
+        "endLine": 337,
+        "endChar": 76
+      },
+      "revId": "c87bfac1af7adf2789294ce2a6218572152c5830",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daadcaca_bc0afef5",
+        "filename": "secure_fw/spm/core/spm_ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-06-30T05:50:33Z",
+      "side": 1,
+      "message": "You remind me two things.\n- Was that the original design (select ABI in manifests)?\n- Even the current solution is picked, we don\u0027t need change the HAL APIs so far because all the platforms would use default settings. So if the platforms does not touch the p_spm_intf_abi, then it is the DEFAULT_ABI (I have also commented in the other review).",
+      "parentUuid": "d62b0bd5_b25359d6",
       "range": {
         "startLine": 337,
         "startChar": 64,
