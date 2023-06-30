@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a81742c_d261b9ab",
+        "filename": "docs/design_docs/services/tfm_its_service.rst",
+        "patchSetId": 20
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-30T10:40:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3d9c0190_5240019a",
+      "range": {
+        "startLine": 87,
+        "startChar": 31,
+        "endLine": 87,
+        "endChar": 36
+      },
+      "revId": "7736f1ea4f648fdaaff0aca5320083212cc96622",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "767f5a5b_91107eb7",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-30T03:52:38Z",
       "side": 1,
       "message": "How about \"ITS encryption\"?",
+      "range": {
+        "startLine": 89,
+        "startChar": 50,
+        "endLine": 89,
+        "endChar": 63
+      },
+      "revId": "7736f1ea4f648fdaaff0aca5320083212cc96622",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d84381b1_aab358a9",
+        "filename": "docs/design_docs/services/tfm_its_service.rst",
+        "patchSetId": 20
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-30T10:40:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "767f5a5b_91107eb7",
       "range": {
         "startLine": 89,
         "startChar": 50,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f16bbbe6_2b019e81",
+        "filename": "docs/design_docs/services/tfm_its_service.rst",
+        "patchSetId": 20
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-30T10:40:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "aa4e6fa9_b8def7df",
+      "range": {
+        "startLine": 90,
+        "startChar": 102,
+        "endLine": 90,
+        "endChar": 112
+      },
+      "revId": "7736f1ea4f648fdaaff0aca5320083212cc96622",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "708154f7_a0583a61",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-06-30T03:52:38Z",
       "side": 1,
       "message": "Typo error?",
+      "range": {
+        "startLine": 291,
+        "startChar": 52,
+        "endLine": 291,
+        "endChar": 53
+      },
+      "revId": "7736f1ea4f648fdaaff0aca5320083212cc96622",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0be2bcba_bc6aa35e",
+        "filename": "docs/design_docs/services/tfm_its_service.rst",
+        "patchSetId": 20
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-30T10:40:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "708154f7_a0583a61",
       "range": {
         "startLine": 291,
         "startChar": 52,
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cff7b290_9559ecab",
+        "filename": "platform/ext/target/nordic_nrf/common/core/tfm_hal_its_encryption.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-30T10:40:39Z",
+      "side": 1,
+      "message": "The initial plan was that it is possible to for a platform to add in this struct to have its custom needed data in there that fits its requirements/limitations to perform an AEAD operation.\n\nBut we can be more strict and give this defined fix for all platforms, so moved it to the public HAL definition.",
+      "parentUuid": "910082b6_b97f7bff",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 34
+      },
+      "revId": "7736f1ea4f648fdaaff0aca5320083212cc96622",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8abd83d5_00658248",
@@ -139,6 +259,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04fa1b42_a6cf22ab",
+        "filename": "platform/include/tfm_hal_eits.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-30T10:40:39Z",
+      "side": 1,
+      "message": "sure renamed it",
+      "parentUuid": "8abd83d5_00658248",
+      "range": {
+        "startLine": 9,
+        "startChar": 8,
+        "endLine": 9,
+        "endChar": 26
+      },
+      "revId": "7736f1ea4f648fdaaff0aca5320083212cc96622",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c26ca67d_f81fb8c4",
@@ -152,6 +296,30 @@
       "writtenOn": "2023-06-30T03:52:38Z",
       "side": 1,
       "message": "if ITS partition is not enabled.",
+      "range": {
+        "startLine": 486,
+        "startChar": 17,
+        "endLine": 486,
+        "endChar": 44
+      },
+      "revId": "7736f1ea4f648fdaaff0aca5320083212cc96622",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eabda3c_66cb62f8",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-06-30T10:40:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c26ca67d_f81fb8c4",
       "range": {
         "startLine": 486,
         "startChar": 17,
