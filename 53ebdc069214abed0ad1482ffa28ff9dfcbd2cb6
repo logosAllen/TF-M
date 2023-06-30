@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4674ad7d_59034a96",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-06-30T04:13:26Z",
+      "side": 1,
+      "message": "It is not precise. HAL is a layer to abstract hardware behavior. Diverse platforms implement their HAL functions and therefore those platform-dependent details are transparent to SPM while accessing HW resource.\n\nHow can a HAL decide configuration? It is the platform which configure the setting and implement the functionalities.",
+      "range": {
+        "startLine": 10,
+        "startChar": 3,
+        "endLine": 10,
+        "endChar": 6
+      },
+      "revId": "53ebdc069214abed0ad1482ffa28ff9dfcbd2cb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
