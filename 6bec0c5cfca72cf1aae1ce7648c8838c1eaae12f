@@ -132,6 +132,24 @@
       "parentUuid": "5ddd2a50_846c4923",
       "revId": "6bec0c5cfca72cf1aae1ce7648c8838c1eaae12f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "738418a5_a90128c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-06-30T07:14:31Z",
+      "side": 1,
+      "message": "When Isolation Level is 2 or 3, it is okay for PRoT partition to use cross call ABI because SPM is also in PRoT domain.\n\nSo a simple use case could be:\ntfm_hal_bind_boundary {\n    ...\n\n    if (IS_PSA_ROT(p_ldinf)) {\n        *p_p_spm_intf_abi \u003d TFM_HAL_SPM_INTF_ABI_CROSS;\n    }\n\n    ...\n}",
+      "parentUuid": "1719be20_0a83178d",
+      "revId": "6bec0c5cfca72cf1aae1ce7648c8838c1eaae12f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
