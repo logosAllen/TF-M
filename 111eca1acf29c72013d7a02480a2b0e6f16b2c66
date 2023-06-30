@@ -263,6 +263,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "adce3ac3_c3ca093b",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-30T02:42:59Z",
+      "side": 1,
+      "message": "Sorry for misleading. I checked again, r6 should not be protected, as it will be changed after ldmia. And r4 is required to be protected, it is the judgement of switching back to caller stack.\n\nFrom the old code, r6 saves the frame_addr and it is not protected. I think here we can just keep it.",
+      "parentUuid": "db8bcd8b_5390762b",
+      "range": {
+        "startLine": 74,
+        "startChar": 12,
+        "endLine": 74,
+        "endChar": 29
+      },
+      "revId": "111eca1acf29c72013d7a02480a2b0e6f16b2c66",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20914af7_dff27894",
         "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
         "patchSetId": 8
@@ -403,6 +427,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d02e8c7_0f8f262b",
+        "filename": "secure_fw/spm/core/psa_interface_cross.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-30T02:42:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c40c7802_d482e3a4",
+      "range": {
+        "startLine": 30,
+        "startChar": 16,
+        "endLine": 30,
+        "endChar": 49
+      },
+      "revId": "111eca1acf29c72013d7a02480a2b0e6f16b2c66",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8367f19c_beb438fc",
@@ -487,6 +535,30 @@
       "side": 1,
       "message": "Can you please check then?",
       "parentUuid": "e1e1fb0a_83be9b3d",
+      "range": {
+        "startLine": 38,
+        "startChar": 7,
+        "endLine": 39,
+        "endChar": 61
+      },
+      "revId": "111eca1acf29c72013d7a02480a2b0e6f16b2c66",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a73f2352_bd41e948",
+        "filename": "secure_fw/spm/core/spm_cross_call.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-06-30T02:42:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0517dd5_6114f082",
       "range": {
         "startLine": 38,
         "startChar": 7,
