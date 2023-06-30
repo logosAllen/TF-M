@@ -222,6 +222,24 @@
       "parentUuid": "ef2f9e10_c6fcd4ab",
       "revId": "6bec0c5cfca72cf1aae1ce7648c8838c1eaae12f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "549fb7c6_61890049",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-06-30T08:01:58Z",
+      "side": 1,
+      "message": "\u003e That may not be doable for all platforms as PRoT SP \n\u003e could be isolated from SPM on some platforms.\nHave thought that PSA does not require the isolation for RoT.\nDo we have a platform in TFM which needs it?",
+      "parentUuid": "ec12130d_72871bfa",
+      "revId": "6bec0c5cfca72cf1aae1ce7648c8838c1eaae12f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
