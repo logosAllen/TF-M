@@ -16,6 +16,23 @@
       "message": "Just to let you, I am planning to do yet another pass around here to make sure we\u0027re more aligned to the usage of build_info.h as Mbed TLS does, as these headers are derived from Mbed TLS ones hence there are some assumptions (or there might be at some point) that the configuration parameters are obtained by including build_info.h. But for the time being this change is fine.",
       "revId": "abdc0fb7950b6d59ef79e057e6e5cf29763e95d6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d20ae7b8_30359a8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-06-30T12:04:31Z",
+      "side": 1,
+      "message": "likely it needs a rebase to get rid of the CI error?",
+      "revId": "abdc0fb7950b6d59ef79e057e6e5cf29763e95d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
