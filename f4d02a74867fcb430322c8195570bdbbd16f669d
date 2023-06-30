@@ -164,6 +164,30 @@
       },
       "revId": "f4d02a74867fcb430322c8195570bdbbd16f669d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c04bfe38_4bca4b3d",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-06-30T03:34:08Z",
+      "side": 1,
+      "message": "If the name is not changed, a comment could be better to clarify the relationship between LOCK and ATTEMPTED. Otherwise it sounds these 2 statuses are exclusive.\n\nPerhaps it sounds more clear to just change the name.",
+      "parentUuid": "24a41c07_a1467659",
+      "range": {
+        "startLine": 31,
+        "startChar": 18,
+        "endLine": 31,
+        "endChar": 26
+      },
+      "revId": "f4d02a74867fcb430322c8195570bdbbd16f669d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
