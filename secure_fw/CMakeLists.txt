@@ -16,7 +16,7 @@ add_library(secure_fw INTERFACE)
 add_subdirectory(spm)
 add_subdirectory(partitions)
 
-target_include_directories(tfm_config
+target_include_directories(ci_test
     INTERFACE
         ${CMAKE_CURRENT_SOURCE_DIR}/include
         ${CMAKE_CURRENT_SOURCE_DIR}/partitions/crypto
@@ -29,7 +29,7 @@ target_include_directories(tfm_config
         ${CMAKE_BINARY_DIR}/generated/interface/include
 )
 
-target_compile_definitions(tfm_config
+target_compile_definitions(ci_test
     INTERFACE
         $<$<STREQUAL:${PS_CRYPTO_AEAD_ALG},PSA_ALG_GCM>:PS_CRYPTO_AEAD_ALG_GCM>
         $<$<STREQUAL:${PS_CRYPTO_AEAD_ALG},PSA_ALG_CCM>:PS_CRYPTO_AEAD_ALG_CCM>

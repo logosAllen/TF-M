@@ -35,7 +35,7 @@ target_include_directories(psa_interface
 
 target_link_libraries(psa_interface
     INTERFACE
-        tfm_config
+        ci_test
 )
 
 target_compile_definitions(psa_interface

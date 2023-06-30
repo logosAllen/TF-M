@@ -52,7 +52,7 @@ target_include_directories(tfm_partitions
 target_link_libraries(tfm_psa_rot_partition_attestation
     PRIVATE
         platform_s
-        tfm_config
+        ci_test
         tfm_t_cose_s
         tfm_sprt
         tfm_boot_status
@@ -79,7 +79,7 @@ target_include_directories(tfm_attestation_defs
 
 target_link_libraries(tfm_attestation_defs
     INTERFACE
-        tfm_config
+        ci_test
 )
 
 ############################ Partition Defs ####################################
@@ -90,7 +90,7 @@ target_link_libraries(tfm_partitions
 )
 
 
-target_compile_definitions(tfm_config
+target_compile_definitions(ci_test
     INTERFACE
         TFM_PARTITION_INITIAL_ATTESTATION
 )

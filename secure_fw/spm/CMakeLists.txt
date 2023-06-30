@@ -92,7 +92,7 @@ target_link_libraries(tfm_spm
     PRIVATE
         platform_s
         tfm_boot_status
-        tfm_config
+        ci_test
         tfm_partitions
         tfm_fih_headers
         tfm_sprt
@@ -126,7 +126,7 @@ set_source_files_properties(tfm_secure_api.c
             $<$<C_COMPILER_ID:IAR>:>
 )
 
-target_compile_definitions(tfm_config
+target_compile_definitions(ci_test
     INTERFACE
         $<$<OR:$<BOOL:${CONFIG_TFM_SPM_BACKEND_IPC}>,$<BOOL:${CONFIG_TFM_CONNECTION_BASED_SERVICE_API}>>:CONFIG_TFM_CONNECTION_POOL_ENABLE>
 )

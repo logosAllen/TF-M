@@ -50,7 +50,7 @@ if (TEMP_TFM_EXTRA_PARTITION_PATHS)
     endforeach()
 endif()
 
-target_compile_definitions(tfm_config
+target_compile_definitions(ci_test
     INTERFACE
         $<$<STREQUAL:${TEST_PSA_API},IPC>:PSA_API_TEST_IPC>
 )

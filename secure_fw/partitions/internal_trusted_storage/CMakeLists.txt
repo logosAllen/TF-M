@@ -54,7 +54,7 @@ target_sources(tfm_partitions
 target_link_libraries(tfm_psa_rot_partition_its
     PRIVATE
         platform_s
-        tfm_config
+        ci_test
         tfm_sprt
 )
 
@@ -79,7 +79,7 @@ target_link_libraries(tfm_partitions
         tfm_psa_rot_partition_its
 )
 
-target_compile_definitions(tfm_config
+target_compile_definitions(ci_test
     INTERFACE
         TFM_PARTITION_INTERNAL_TRUSTED_STORAGE
 )

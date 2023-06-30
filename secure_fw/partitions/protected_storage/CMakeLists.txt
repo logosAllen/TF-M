@@ -76,7 +76,7 @@ target_link_libraries(tfm_app_rot_partition_ps
     PRIVATE
         secure_fw
         platform_s
-        tfm_config
+        ci_test
         tfm_sprt
 )
 
@@ -92,7 +92,7 @@ target_link_libraries(tfm_partitions
         tfm_app_rot_partition_ps
 )
 
-target_compile_definitions(tfm_config
+target_compile_definitions(ci_test
     INTERFACE
         TFM_PARTITION_PROTECTED_STORAGE
 )

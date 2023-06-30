@@ -18,7 +18,7 @@ add_subdirectory(${CRYPTO_HW_ACCELERATOR_TYPE})
 
 ############################ Project Config ####################################
 
-target_compile_definitions(tfm_config
+target_compile_definitions(ci_test
     INTERFACE
         CRYPTO_HW_ACCELERATOR
 )

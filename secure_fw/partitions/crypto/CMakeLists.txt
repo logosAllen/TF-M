@@ -56,7 +56,7 @@ target_link_libraries(tfm_psa_rot_partition_crypto
     PRIVATE
         platform_s
         crypto_service_mbedcrypto
-        tfm_config
+        ci_test
         tfm_sprt
 )
 target_compile_definitions(tfm_psa_rot_partition_crypto
@@ -76,12 +76,12 @@ target_link_libraries(tfm_partitions
         tfm_psa_rot_partition_crypto
 )
 
-target_compile_definitions(tfm_config
+target_compile_definitions(ci_test
     INTERFACE
         TFM_PARTITION_CRYPTO
 )
 
-target_link_libraries(tfm_config
+target_link_libraries(ci_test
     INTERFACE
         psa_crypto_config
 )
@@ -113,7 +113,7 @@ target_compile_definitions(crypto_service_mbedcrypto_config
 
 target_link_libraries(crypto_service_mbedcrypto_config
     INTERFACE
-        tfm_config
+        ci_test
         psa_crypto_config
 )
 

@@ -45,7 +45,7 @@ add_subdirectory(bootloader/${TFM_FWU_BOOTLOADER_LIB})
 target_link_libraries(tfm_psa_rot_partition_fwu
     PRIVATE
         platform_s
-        tfm_config
+        ci_test
         tfm_sprt
 )
 
@@ -79,7 +79,7 @@ target_link_libraries(tfm_partitions
         tfm_psa_rot_partition_fwu
 )
 
-target_compile_definitions(tfm_config
+target_compile_definitions(ci_test
     INTERFACE
     TFM_PARTITION_FIRMWARE_UPDATE
 )
