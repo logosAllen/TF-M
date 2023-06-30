@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7612916e_f1997b32",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-06-30T04:08:47Z",
+      "side": 1,
+      "message": "A bit confused here. What does ABI mean here?\nI cannot find any ABI term in PSA FF-M spec.\n\nIf you are talking about Abstraction Binary Interface, I would suggest to use API instead.\nAPI is a source-code level interface while ABI is a low-level machine-code interface between programs/binaries.\n\nIIUC, apparently you are working on the C API between SPM and Partitions, although there is some assembly code.",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "c87bfac1af7adf2789294ce2a6218572152c5830",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84d36be7_91eab1d1",
+        "filename": "docs/design_docs/software/hardware_abstraction_layer.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-06-30T04:08:47Z",
+      "side": 1,
+      "message": "What does abi mean here? It is used at the first time. Please extend it here.",
+      "range": {
+        "startLine": 444,
+        "startChar": 26,
+        "endLine": 444,
+        "endChar": 31
+      },
+      "revId": "c87bfac1af7adf2789294ce2a6218572152c5830",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "21b5a05c_87a0f9e0",
         "filename": "docs/design_docs/software/hardware_abstraction_layer.rst",
         "patchSetId": 7
@@ -50,6 +96,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc54fcb2_ebb68f62",
+        "filename": "platform/include/tfm_hal_isolation.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-06-30T04:08:47Z",
+      "side": 1,
+      "message": "The commit message says it shall be selected by platform while the default value is fixed here. So what shall platform actually do as you expect? Set a value different from default_abi in a real use case?",
+      "range": {
+        "startLine": 55,
+        "startChar": 40,
+        "endLine": 55,
+        "endChar": 64
+      },
+      "revId": "c87bfac1af7adf2789294ce2a6218572152c5830",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b67f835_3b2e563b",
         "filename": "secure_fw/spm/core/backend_sfn.c",
         "patchSetId": 7
@@ -90,6 +159,29 @@
         "startChar": 4,
         "endLine": 132,
         "endChar": 14
+      },
+      "revId": "c87bfac1af7adf2789294ce2a6218572152c5830",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb8f1f55_6912e403",
+        "filename": "secure_fw/spm/core/spm_ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-06-30T04:08:47Z",
+      "side": 1,
+      "message": "I might misunderstand something while it looks a bit over-killing.\n\nEach partition init requires a step to spm_intf_abi. Is it necessary? Does SPM support to running different types of interface for diverse partitions in runtime?",
+      "range": {
+        "startLine": 337,
+        "startChar": 64,
+        "endLine": 337,
+        "endChar": 76
       },
       "revId": "c87bfac1af7adf2789294ce2a6218572152c5830",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
