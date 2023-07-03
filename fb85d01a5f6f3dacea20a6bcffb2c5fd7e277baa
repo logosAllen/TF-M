@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2106f231_65c3f025",
+        "filename": "secure_fw/partitions/crypto/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-03T05:30:19Z",
+      "side": 1,
+      "message": "Can if() be replaced by $\u003c$\u003cBOOL:CRYPTO_HW_ACCELERATOR\u003e ?",
+      "revId": "fb85d01a5f6f3dacea20a6bcffb2c5fd7e277baa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
