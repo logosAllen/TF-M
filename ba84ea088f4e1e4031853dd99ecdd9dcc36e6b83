@@ -142,6 +142,24 @@
       "parentUuid": "877e8966_ec0c8f7e",
       "revId": "ba84ea088f4e1e4031853dd99ecdd9dcc36e6b83",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e09eee9_8c611bc0",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs_mblock.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-03T08:34:56Z",
+      "side": 1,
+      "message": "ACK. I cannot find out any magic workaround.",
+      "parentUuid": "b932ebd5_499a6e31",
+      "revId": "ba84ea088f4e1e4031853dd99ecdd9dcc36e6b83",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
