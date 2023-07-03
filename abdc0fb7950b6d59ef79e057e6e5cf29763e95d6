@@ -33,6 +33,24 @@
       "message": "likely it needs a rebase to get rid of the CI error?",
       "revId": "abdc0fb7950b6d59ef79e057e6e5cf29763e95d6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2e37823_4374b2c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-03T06:06:32Z",
+      "side": 1,
+      "message": "Rebased and rerun the CI.\n\nBuild passed. Just a minor issue reported by checkpatch.",
+      "parentUuid": "d20ae7b8_30359a8d",
+      "revId": "abdc0fb7950b6d59ef79e057e6e5cf29763e95d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
