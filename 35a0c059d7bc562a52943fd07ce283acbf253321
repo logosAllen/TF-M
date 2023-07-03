@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a629735d_d35df046",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 23
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-07-03T10:23:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6446d2e3_e1a86e64",
+      "range": {
+        "startLine": 12,
+        "startChar": 23,
+        "endLine": 12,
+        "endChar": 33
+      },
+      "revId": "35a0c059d7bc562a52943fd07ce283acbf253321",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcb39e6b_299e3e1f",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-07-03T06:55:06Z",
       "side": 1,
       "message": "How about renaming this file to tfm_its_encryption.svg?",
+      "revId": "35a0c059d7bc562a52943fd07ce283acbf253321",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bff9fc68_3aa2773a",
+        "filename": "docs/design_docs/media/tfm_eits.svg",
+        "patchSetId": 23
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-07-03T10:23:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dcb39e6b_299e3e1f",
       "revId": "35a0c059d7bc562a52943fd07ce283acbf253321",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -58,6 +100,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a8d3819_7d0db453",
+        "filename": "docs/design_docs/media/tfm_eits.svg",
+        "patchSetId": 23
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-07-03T10:23:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a5774f75_ff532cba",
+      "revId": "35a0c059d7bc562a52943fd07ce283acbf253321",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b5ca2dd_2f45f371",
@@ -71,6 +131,30 @@
       "writtenOn": "2023-07-03T06:55:06Z",
       "side": 1,
       "message": "This function is called at https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/15096/23/secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c#456 even when ITS partition is not enabled as long as the cmake flag ITS_ENCRYPTION is enabled. In that case, client_id always equals to TFM_SP_PS and the code within the if condition will never be executed. But the variable enc_asset_data still keeps in this case. So either adds a condition that ITS partition is enabled within this function or at https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/15096/23/secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c#455.",
+      "range": {
+        "startLine": 110,
+        "startChar": 8,
+        "endLine": 110,
+        "endChar": 50
+      },
+      "revId": "35a0c059d7bc562a52943fd07ce283acbf253321",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cc3fc20_c65837c7",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2023-07-03T10:23:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6b5ca2dd_2f45f371",
       "range": {
         "startLine": 110,
         "startChar": 8,
