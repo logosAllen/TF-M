@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "062f4b21_ed208feb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-07-04T07:36:52Z",
+      "side": 1,
+      "message": "You\u0027re pointing to a different configuration.\nMBEDTLS_PSA_CRYPTO_CONFIG_FILE is set from command line\nMBEDTLS_PSA_CRYPTO_CONFIG is set in the header file.\n\nThe non-secure application, like the test-suite has to set this in order for the PSA configurations to be used with the PSA API headers, there is no default config\nheader used.\nhttps://git.trustedfirmware.org/TF-M/tf-m-tests.git/tree/test/secure_fw/suites/crypto/CMakeLists.txt#n60",
+      "parentUuid": "2900ac55_76e87c0d",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 59
+      },
+      "revId": "1328d208d632af31962ac55997eb765f0a452aed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc1e74cc_7d1e4081",
         "filename": "interface/include/psa/crypto_sizes.h",
         "patchSetId": 4
@@ -37,6 +61,24 @@
       "writtenOn": "2023-07-04T02:54:07Z",
       "side": 1,
       "message": "Actually the max size can be specified by MBEDTLS_SHA512_C || MBEDTLS_SHA384_C",
+      "revId": "1328d208d632af31962ac55997eb765f0a452aed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b200cbb_c227ed9e",
+        "filename": "interface/include/psa/crypto_sizes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-07-04T07:36:52Z",
+      "side": 1,
+      "message": "That would be under the assumption that MBEDTLS is used in the non-secure application. That may not be the case for all use-cases.",
+      "parentUuid": "cc1e74cc_7d1e4081",
       "revId": "1328d208d632af31962ac55997eb765f0a452aed",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
