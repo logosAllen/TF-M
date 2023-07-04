@@ -3,6 +3,74 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "deaf1c1e_3b18b22b",
+        "filename": "platform/ext/target/nordic_nrf/common/core/native_drivers/spu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-07-04T07:25:27Z",
+      "side": 1,
+      "message": "Use spu_regions_flash_config_secure here also?",
+      "revId": "7ab83829275c6c4356bf1beecf41d50df4cd9e44",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0d2fc28_4bffd28c",
+        "filename": "platform/ext/target/nordic_nrf/common/core/native_drivers/spu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-07-04T07:25:27Z",
+      "side": 1,
+      "message": "lock_conf is also a bool value, suggest to use true / false instead of 1 / 0.",
+      "revId": "7ab83829275c6c4356bf1beecf41d50df4cd9e44",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "362b1838_7f49fb36",
+        "filename": "platform/ext/target/nordic_nrf/common/core/native_drivers/spu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-07-04T07:25:27Z",
+      "side": 1,
+      "message": "Maybe we should add local defines to this file:\n\n#define LOCK_CONF_LOCKED true\n#define LOCK_CONF_UNLOCKED false\n#define SECURE_ATTR_SECURE true\n#define SECURE_ATTR_NONSECURE false",
+      "revId": "7ab83829275c6c4356bf1beecf41d50df4cd9e44",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74cafb96_a546d74a",
+        "filename": "platform/ext/target/nordic_nrf/common/core/native_drivers/spu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-07-04T07:25:27Z",
+      "side": 1,
+      "message": "Using true here, but 1 / 0 other places. I suggest to use bool values consistently",
+      "revId": "7ab83829275c6c4356bf1beecf41d50df4cd9e44",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d169a7c_c04a7142",
         "filename": "platform/ext/target/nordic_nrf/common/core/native_drivers/spu.h",
         "patchSetId": 1
