@@ -1,0 +1,297 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9d79f45_f22bde71",
+        "filename": "platform/include/tfm_hal_its_encryption.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-07-04T03:27:50Z",
+      "side": 1,
+      "message": "If the struct tfm_hal_its_auth_crypt_ctx is fixed, then does this hal api still needed?",
+      "range": {
+        "startLine": 64,
+        "startChar": 22,
+        "endLine": 64,
+        "endChar": 54
+      },
+      "revId": "21d47af95e7cb243fc0890053f1427eca59c74ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16e1346a_19742b14",
+        "filename": "platform/include/tfm_hal_its_encryption.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-07-04T03:27:50Z",
+      "side": 1,
+      "message": "If the struct tfm_hal_its_auth_crypt_ctx is fixed, then does this hal api still needed?",
+      "range": {
+        "startLine": 83,
+        "startChar": 22,
+        "endLine": 83,
+        "endChar": 48
+      },
+      "revId": "21d47af95e7cb243fc0890053f1427eca59c74ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ec16dba_bc80e80b",
+        "filename": "platform/include/tfm_hal_its_encryption.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-07-04T03:27:50Z",
+      "side": 1,
+      "message": "If the struct tfm_hal_its_auth_crypt_ctx is fixed, then does this hal api still needed?",
+      "range": {
+        "startLine": 103,
+        "startChar": 22,
+        "endLine": 103,
+        "endChar": 45
+      },
+      "revId": "21d47af95e7cb243fc0890053f1427eca59c74ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d87f0af_7e7bfec4",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-07-04T03:27:50Z",
+      "side": 1,
+      "message": "This function is called at https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/15096/24/secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c#633 as long as the ITS_ENCRYPTION is defined even though ITS partition is not enabled. In that case, client_id always equals to TFM_SP_PS, so the code block under this condition will never be executed. One possible way is to add the condition that ITS partition is enabled at https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/15096/24/secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c#632 .",
+      "range": {
+        "startLine": 152,
+        "startChar": 4,
+        "endLine": 152,
+        "endChar": 33
+      },
+      "revId": "21d47af95e7cb243fc0890053f1427eca59c74ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4bfd59a_a864a1e0",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-07-04T03:27:50Z",
+      "side": 1,
+      "message": "If ITS partition is not enabled, the data will not need to be encrypted. So no need to consider this case here.",
+      "range": {
+        "startLine": 182,
+        "startChar": 4,
+        "endLine": 182,
+        "endChar": 50
+      },
+      "revId": "21d47af95e7cb243fc0890053f1427eca59c74ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "958aa420_667abf06",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-07-04T03:27:50Z",
+      "side": 1,
+      "message": "If this function( I mean tfm_its_get_encrypted) is intended to handle the encryption case only, then there is no need to handle this case within this function.",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 7
+      },
+      "revId": "21d47af95e7cb243fc0890053f1427eca59c74ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c846c7b1_3883cc25",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-07-04T03:27:50Z",
+      "side": 1,
+      "message": "Additional empty line.",
+      "revId": "21d47af95e7cb243fc0890053f1427eca59c74ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bd4da6f_9d754490",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-07-04T03:27:50Z",
+      "side": 1,
+      "message": "`data_size` is one parameter of the following tfm_its_get function. No need to update it here while the signature of tfm_its_get is not touched.",
+      "range": {
+        "startLine": 77,
+        "startChar": 20,
+        "endLine": 77,
+        "endChar": 32
+      },
+      "revId": "21d47af95e7cb243fc0890053f1427eca59c74ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47fc741a_e1fb3297",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-07-04T03:27:50Z",
+      "side": 1,
+      "message": "`data_offset` is one parameter of the following tfm_its_get function. No need to update it here while the signature of tfm_its_get is not touched.",
+      "range": {
+        "startLine": 78,
+        "startChar": 7,
+        "endLine": 78,
+        "endChar": 13
+      },
+      "revId": "21d47af95e7cb243fc0890053f1427eca59c74ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce03e490_628aeaf3",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-07-04T03:27:50Z",
+      "side": 1,
+      "message": "`p_data` is one parameter of `psa_its_get` function. No need to touch it while the signature of `psa_its_get` is not changed.",
+      "range": {
+        "startLine": 79,
+        "startChar": 47,
+        "endLine": 79,
+        "endChar": 55
+      },
+      "revId": "21d47af95e7cb243fc0890053f1427eca59c74ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b484230e_6a13eb6f",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-07-04T03:27:50Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 80,
+        "startChar": 10,
+        "endLine": 80,
+        "endChar": 22
+      },
+      "revId": "21d47af95e7cb243fc0890053f1427eca59c74ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b311b91_82b7a1b6",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-07-04T03:27:50Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 81,
+        "startChar": 24,
+        "endLine": 81,
+        "endChar": 36
+      },
+      "revId": "21d47af95e7cb243fc0890053f1427eca59c74ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10ccbc50_643c727a",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-07-04T03:27:50Z",
+      "side": 1,
+      "message": "`data_offset` is one parameter of the following tfm_its_get function. No need to update it here while the signature of tfm_its_get is not touched.",
+      "range": {
+        "startLine": 105,
+        "startChar": 59,
+        "endLine": 105,
+        "endChar": 65
+      },
+      "revId": "21d47af95e7cb243fc0890053f1427eca59c74ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
