@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a086f28_c4282b7a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-04T08:05:09Z",
+      "side": 1,
+      "message": "\u003e The non-secure application, like the test-suite has to set this in order for the PSA configurations to be used with the PSA API headers, there is no default config\nheader used.\nhttps://git.trustedfirmware.org/TF-M/tf-m-tests.git/tree/test/secure_fw/suites/crypto/CMakeLists.txt#n60\n\nSince TFM_MBEDCRYPTO_PSA_CRYPTO_CONFIG_PATH is always set in TF-M config, it is actually the same config file shared by TF-M SPE. Imo, NS test suites requires this config to select the test suites to match TF-M Crypto service configuration.\nI doubt that non-secure application will take care of this config in actual usage scenarios, while calling TF-M crypto service or building NS specific crypto modules.",
+      "parentUuid": "079114ca_c14e5a98",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 59
+      },
+      "revId": "1328d208d632af31962ac55997eb765f0a452aed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc1e74cc_7d1e4081",
         "filename": "interface/include/psa/crypto_sizes.h",
         "patchSetId": 4
