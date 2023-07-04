@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3bdb5e73_ab07dc04",
+        "filename": "platform/ext/target/nordic_nrf/common/core/native_drivers/spu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2023-07-04T08:09:12Z",
+      "side": 1,
+      "message": "I can\u0027t, spu_regions_flash_config_secure will lock the area, but here we leave it unlocked.",
+      "parentUuid": "deaf1c1e_3b18b22b",
+      "revId": "7ab83829275c6c4356bf1beecf41d50df4cd9e44",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b0d2fc28_4bffd28c",
         "filename": "platform/ext/target/nordic_nrf/common/core/native_drivers/spu.c",
         "patchSetId": 1
@@ -65,6 +83,24 @@
       "writtenOn": "2023-07-04T07:25:27Z",
       "side": 1,
       "message": "Using true here, but 1 / 0 other places. I suggest to use bool values consistently",
+      "revId": "7ab83829275c6c4356bf1beecf41d50df4cd9e44",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf3abeb0_568930a8",
+        "filename": "platform/ext/target/nordic_nrf/common/core/native_drivers/spu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2023-07-04T08:09:12Z",
+      "side": 1,
+      "message": "oops",
+      "parentUuid": "74cafb96_a546d74a",
       "revId": "7ab83829275c6c4356bf1beecf41d50df4cd9e44",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
