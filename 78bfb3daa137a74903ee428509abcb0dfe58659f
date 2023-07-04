@@ -117,6 +117,30 @@
       },
       "revId": "78bfb3daa137a74903ee428509abcb0dfe58659f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf7a1543_f3b9220f",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_chacha.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-07-04T09:54:24Z",
+      "side": 1,
+      "message": "let\u0027s merge anyway for consistency with the rest of the style.",
+      "parentUuid": "c3e393d8_8f69d6a7",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 29
+      },
+      "revId": "78bfb3daa137a74903ee428509abcb0dfe58659f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
