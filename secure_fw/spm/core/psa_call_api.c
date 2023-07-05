@@ -119,27 +119,33 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle,
     }
 
     /*
-     * Read client invecs from the wrap input vector. It is a PROGRAMMER ERROR
-     * if the memory reference for the wrap input vector is invalid or not
-     * readable.
+     * When the current partition is ns_agent_mailbox, it has the responsibility
+     * to validate the invecs and outvecs.
      */
-    FIH_CALL(tfm_hal_memory_check, fih_rc,
-             curr_partition->boundary, (uintptr_t)inptr,
-             in_num * sizeof(psa_invec), TFM_HAL_ACCESS_READABLE);
-    if (fih_not_eq(fih_rc, fih_int_encode(PSA_SUCCESS))) {
-        return PSA_ERROR_PROGRAMMER_ERROR;
-    }
+    if (!IS_NS_AGENT_MAILBOX(curr_partition->p_ldinf)) {
+        /*
+         * Read client invecs from the wrap input vector. It is a PROGRAMMER ERROR
+         * if the memory reference for the wrap input vector is invalid or not
+         * readable.
+         */
+        FIH_CALL(tfm_hal_memory_check, fih_rc,
+                 curr_partition->boundary, (uintptr_t)inptr,
+                 in_num * sizeof(psa_invec), TFM_HAL_ACCESS_READABLE);
+        if (fih_not_eq(fih_rc, fih_int_encode(PSA_SUCCESS))) {
+            return PSA_ERROR_PROGRAMMER_ERROR;
+        }
 
-    /*
-     * Read client outvecs from the wrap output vector and will update the
-     * actual length later. It is a PROGRAMMER ERROR if the memory reference for
-     * the wrap output vector is invalid or not read-write.
-     */
-    FIH_CALL(tfm_hal_memory_check, fih_rc,
-             curr_partition->boundary, (uintptr_t)outptr,
-             out_num * sizeof(psa_outvec), TFM_HAL_ACCESS_READWRITE);
-    if (fih_not_eq(fih_rc, fih_int_encode(PSA_SUCCESS))) {
-        return PSA_ERROR_PROGRAMMER_ERROR;
+        /*
+         * Read client outvecs from the wrap output vector and will update the
+         * actual length later. It is a PROGRAMMER ERROR if the memory reference for
+         * the wrap output vector is invalid or not read-write.
+         */
+        FIH_CALL(tfm_hal_memory_check, fih_rc,
+                 curr_partition->boundary, (uintptr_t)outptr,
+                 out_num * sizeof(psa_outvec), TFM_HAL_ACCESS_READWRITE);
+        if (fih_not_eq(fih_rc, fih_int_encode(PSA_SUCCESS))) {
+            return PSA_ERROR_PROGRAMMER_ERROR;
+        }
     }
 
     spm_memset(invecs, 0, sizeof(invecs));
@@ -148,19 +154,6 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle,
     /* Copy the address out to avoid TOCTOU attacks. */
     spm_memcpy(invecs, inptr, in_num * sizeof(psa_invec));
     spm_memcpy(outvecs, outptr, out_num * sizeof(psa_outvec));
-
-    /*
-     * For client input vector, it is a PROGRAMMER ERROR if the provided payload
-     * memory reference was invalid or not readable.
-     */
-    for (i = 0; i < in_num; i++) {
-        FIH_CALL(tfm_hal_memory_check, fih_rc,
-                 curr_partition->boundary, (uintptr_t)invecs[i].base,
-                 invecs[i].len, TFM_HAL_ACCESS_READABLE);
-        if (fih_not_eq(fih_rc, fih_int_encode(PSA_SUCCESS))) {
-            return PSA_ERROR_PROGRAMMER_ERROR;
-        }
-    }
 
     /*
      * Clients must never overlap input parameters because of the risk of a
@@ -178,16 +171,31 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle,
         }
     }
 
-    /*
-     * For client output vector, it is a PROGRAMMER ERROR if the provided
-     * payload memory reference was invalid or not read-write.
-     */
-    for (i = 0; i < out_num; i++) {
-        FIH_CALL(tfm_hal_memory_check, fih_rc,
-                 curr_partition->boundary, (uintptr_t)outvecs[i].base,
-                 outvecs[i].len, TFM_HAL_ACCESS_READWRITE);
-        if (fih_not_eq(fih_rc, fih_int_encode(PSA_SUCCESS))) {
-            return PSA_ERROR_PROGRAMMER_ERROR;
+    if (!IS_NS_AGENT_MAILBOX(curr_partition->p_ldinf)) {
+        /*
+         * For client input vector, it is a PROGRAMMER ERROR if the provided payload
+         * memory reference was invalid or not readable.
+         */
+        for (i = 0; i < in_num; i++) {
+            FIH_CALL(tfm_hal_memory_check, fih_rc,
+                     curr_partition->boundary, (uintptr_t)invecs[i].base,
+                     invecs[i].len, TFM_HAL_ACCESS_READABLE);
+            if (fih_not_eq(fih_rc, fih_int_encode(PSA_SUCCESS))) {
+                return PSA_ERROR_PROGRAMMER_ERROR;
+            }
+        }
+
+        /*
+         * For client output vector, it is a PROGRAMMER ERROR if the provided
+         * payload memory reference was invalid or not read-write.
+         */
+        for (i = 0; i < out_num; i++) {
+            FIH_CALL(tfm_hal_memory_check, fih_rc,
+                     curr_partition->boundary, (uintptr_t)outvecs[i].base,
+                     outvecs[i].len, TFM_HAL_ACCESS_READWRITE);
+            if (fih_not_eq(fih_rc, fih_int_encode(PSA_SUCCESS))) {
+                return PSA_ERROR_PROGRAMMER_ERROR;
+            }
         }
     }
 
