@@ -9,6 +9,7 @@
 
 #include "cmsis_compiler.h"
 
+#include "async.h"
 #include "config_impl.h"
 #include "psa/error.h"
 #include "utilities.h"
@@ -245,6 +246,8 @@ int32_t tfm_mailbox_handle_msg(void)
          */
         spe_mailbox_queue.cur_proc_slot_idx = idx;
 
+        /* assume asynchronous */
+        psa_ret = AGENT_STATUS_IN_PROGRESS;
         result = tfm_mailbox_dispatch(msg_ptr->call_type, &msg_ptr->params,
                                       msg_ptr->client_id, &psa_ret);
         if (result != MAILBOX_SUCCESS) {
@@ -255,30 +258,13 @@ int32_t tfm_mailbox_handle_msg(void)
         /* Clean up the current slot index under processing */
         spe_mailbox_queue.cur_proc_slot_idx = NUM_MAILBOX_QUEUE_SLOT;
 
-        if ((msg_ptr->call_type == MAILBOX_PSA_FRAMEWORK_VERSION) ||
-            (msg_ptr->call_type == MAILBOX_PSA_VERSION)) {
-            /*
-             * Directly write the result to NSPE for psa_framework_version() and
-             * psa_version().
-             */
-            reply_slots |= (1 << idx);
-
-            mailbox_direct_reply(idx, (uint32_t)psa_ret);
-        } else if ((msg_ptr->call_type == MAILBOX_PSA_CONNECT) ||
-                   (msg_ptr->call_type == MAILBOX_PSA_CALL)) {
-            /*
-             * If it failed to deliver psa_connect() or psa_call() request to
-             * TF-M IPC SPM, the failure result should be returned immediately.
-             */
-            if (psa_ret != PSA_SUCCESS) {
-                reply_slots |= (1 << idx);
-                mailbox_direct_reply(idx, (uint32_t)psa_ret);
-            }
-        }
         /*
-         * Skip checking psa_call() since it neither returns immediately nor
-         * has return value.
+         * Any synchronous result should be returned immediately.
          */
+        if (psa_ret != AGENT_STATUS_IN_PROGRESS) {
+            reply_slots |= (1 << idx);
+            mailbox_direct_reply(idx, (uint32_t)psa_ret);
+        }
     }
 
     tfm_mailbox_hal_enter_critical();
