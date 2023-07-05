@@ -22,6 +22,29 @@
       },
       "revId": "95eef2d334de51fa329d9c8a8e52b092af5b6860",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbf672a7_b0104f85",
+        "filename": "secure_fw/spm/core/tfm_spe_mailbox.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-05T03:01:41Z",
+      "side": 1,
+      "message": "Thanks for combining 2 switch/case block into a single one. The main routine looks more straightforward.\n\nWhile there is a (major) difference from the current TF-M implementation.\nWhen tfm_mailbox_dispatch() fails, the left loop will skip the current slot.\nHowever, in this patch, even if an invalid type is found in tfm_mailbox_dispatch(), it will continue to handle the current slot. tfm_mailbox_dispatch() is unable to indicate any error.\n\nI\u0027d suggest to still enable tfm_mailbox_dispatch() to return error code and therefore the main routine can skip the error slot. It would also be more natural to let dispatch() return success or not, compared to returning \"directly reply or not\".\nThe `reply_slots` can be passed into tfm_mailbox_dispatch(). The entire `msg_prt` can be passed in instead to simplify the argument list.\nIt then will look like\n\n    static int32_t tfm_mailbox_dispatch(const struct mailbox_msg_t *msg_ptr,\n                                        uint8_t idx,\n                                        struct mailbox_queue_status_t *reply_slots);\n\ntfm_mailbox_dispatch() implementation will not become more complex as just `result \u003d true;` is replaced by `reply_slots |\u003d (1 \u003c\u003c idx)`",
+      "range": {
+        "startLine": 278,
+        "startChar": 33,
+        "endLine": 279,
+        "endChar": 56
+      },
+      "revId": "95eef2d334de51fa329d9c8a8e52b092af5b6860",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
