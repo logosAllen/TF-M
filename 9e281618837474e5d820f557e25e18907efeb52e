@@ -34,6 +34,24 @@
       "parentUuid": "eb8414c4_9699e66e",
       "revId": "9e281618837474e5d820f557e25e18907efeb52e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f56d45ae_5a8fd97f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-07-05T10:26:08Z",
+      "side": 1,
+      "message": "\u003e Devices without ARMv8-M Main Extensions (i.e. Cortex-M23) lack the non-secure Stack Pointer Limit register hence the write is silently ignored in non-secure mode. \nThat is the very reason why \"psp_limit\" is needed for v6v7 -- there is no Stack Pointer Limit register, so we need a variable to record the value of stack pointer limit.\n\n\u003e maybe there is another way to set psplim correctly?\nIn SPM, calling the function \"tfm_arch_set_psplim\" should be the right way.",
+      "parentUuid": "a9d395fc_cb01e94f",
+      "revId": "9e281618837474e5d820f557e25e18907efeb52e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

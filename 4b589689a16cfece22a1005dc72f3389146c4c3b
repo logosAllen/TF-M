@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57355f12_7a294689",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v6m_v7m.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-07-05T10:26:08Z",
+      "side": 0,
+      "message": "After double checking, we found that here is the issue.\nThis check is not reasonable here because in \"tfm_arch_refresh_hardware_context\", this function is called before setting PSP value. So yes, it will lead to panic here. And you\u0027re right, this check needs to be removed. \n\nThanks for pointing out this issue and creating this fix! 😊",
+      "revId": "4b589689a16cfece22a1005dc72f3389146c4c3b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "085af7ff_b4862f18",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v6m_v7m.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-07-05T10:26:08Z",
+      "side": 0,
+      "message": "This line is still needed.",
+      "revId": "4b589689a16cfece22a1005dc72f3389146c4c3b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
