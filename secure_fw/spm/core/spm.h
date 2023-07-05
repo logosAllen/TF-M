@@ -106,6 +106,7 @@ struct partition_t {
     struct context_ctrl_t              ctx_ctrl;
     struct thread_t                    thrd;            /* IPC model */
     uintptr_t                          reply_value;
+    struct connection_t                *async_conns;
 #else
     uint32_t                           state;           /* SFN model */
 #endif
