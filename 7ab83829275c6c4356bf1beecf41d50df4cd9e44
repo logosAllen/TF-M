@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad802020_9e5be60a",
+        "filename": "platform/ext/target/nordic_nrf/common/core/native_drivers/spu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2023-07-05T09:56:08Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "b0d2fc28_4bffd28c",
+      "revId": "7ab83829275c6c4356bf1beecf41d50df4cd9e44",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "362b1838_7f49fb36",
         "filename": "platform/ext/target/nordic_nrf/common/core/native_drivers/spu.c",
         "patchSetId": 1
@@ -84,6 +102,24 @@
       "writtenOn": "2023-07-04T07:25:27Z",
       "side": 1,
       "message": "Maybe we should add local defines to this file:\n\n#define LOCK_CONF_LOCKED true\n#define LOCK_CONF_UNLOCKED false\n#define SECURE_ATTR_SECURE true\n#define SECURE_ATTR_NONSECURE false",
+      "revId": "7ab83829275c6c4356bf1beecf41d50df4cd9e44",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd28af68_8dd48648",
+        "filename": "platform/ext/target/nordic_nrf/common/core/native_drivers/spu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2023-07-05T09:56:08Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "362b1838_7f49fb36",
       "revId": "7ab83829275c6c4356bf1beecf41d50df4cd9e44",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -119,6 +155,24 @@
       "side": 1,
       "message": "oops",
       "parentUuid": "74cafb96_a546d74a",
+      "revId": "7ab83829275c6c4356bf1beecf41d50df4cd9e44",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36103dc0_f60a90a7",
+        "filename": "platform/ext/target/nordic_nrf/common/core/native_drivers/spu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2023-07-05T09:56:08Z",
+      "side": 1,
+      "message": "fixed",
+      "parentUuid": "cf3abeb0_568930a8",
       "revId": "7ab83829275c6c4356bf1beecf41d50df4cd9e44",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
