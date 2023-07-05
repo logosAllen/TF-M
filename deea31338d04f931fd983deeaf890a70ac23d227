@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "196942cd_ea182f74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-07-05T05:46:49Z",
+      "side": 1,
+      "message": "Will cause a known issue:\n```\nERROR:MULTISTATEMENT_MACRO_USE_DO_WHILE: Macros with multiple statements should be enclosed in a do - while loop\n```\n\nAs these interfaces are required to be defined as asm function, so it is impossible to add a do-while loop in the macro.",
+      "revId": "deea31338d04f931fd983deeaf890a70ac23d227",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
