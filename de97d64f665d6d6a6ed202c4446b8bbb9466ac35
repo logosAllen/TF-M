@@ -22,6 +22,30 @@
       },
       "revId": "de97d64f665d6d6a6ed202c4446b8bbb9466ac35",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49dfc469_0f972349",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-07-05T06:59:41Z",
+      "side": 1,
+      "message": "Looks TFM_PARTITION_NS_AGENT_MAILBOX is still CACHE type.\n\nMaybe we can change here: https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/config/tfm_sfn_config_default.cmake#n17.\n\nto:\n\n```\nset(TFM_PARTITION_NS_AGENT_MAILBOX OFF  CACHE BOOL \"Enable Non-Secure Mailbox Agent partition\")\n```\n\nAnd can you help fix here: https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/secure_fw/spm/Kconfig#n27\n\nto:\n\n```\ndepends on !TFM_MULTI_CORE_TOPOLOGY \u0026\u0026 TFM_ISOLATION_LEVEL \u003d 1\n```\n\nVery thanks 😊",
+      "parentUuid": "74f2bbbc_9378868a",
+      "range": {
+        "startLine": 33,
+        "startChar": 54,
+        "endLine": 33,
+        "endChar": 93
+      },
+      "revId": "de97d64f665d6d6a6ed202c4446b8bbb9466ac35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
