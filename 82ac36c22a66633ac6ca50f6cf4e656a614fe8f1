@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d83af78_db6b5904",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-07-05T09:46:00Z",
+      "side": 1,
+      "message": "Current implementation makes r0, r1, r2, r3, r4, r12 on the top of stack.\n\nIf push {r0-r6/r7, r12, lr}, ldmia will make a fault.",
+      "parentUuid": "8e9a885e_74c8dfe0",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 47
+      },
+      "revId": "82ac36c22a66633ac6ca50f6cf4e656a614fe8f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a3590a16_0a1f7804",
         "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
         "patchSetId": 15
@@ -89,6 +113,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "79ca966f_204cf156",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-07-05T09:46:00Z",
+      "side": 1,
+      "message": "We have discussed offline and I\u0027ll refine and give more comments here.",
+      "parentUuid": "abbe7b26_0aa2e22f",
+      "range": {
+        "startLine": 68,
+        "startChar": 51,
+        "endLine": 68,
+        "endChar": 71
+      },
+      "revId": "82ac36c22a66633ac6ca50f6cf4e656a614fe8f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f192fbb2_e51801de",
         "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
         "patchSetId": 15
@@ -100,6 +148,30 @@
       "writtenOn": "2023-07-05T08:35:50Z",
       "side": 1,
       "message": "I can tell this is to save r4.\nI\u0027m wondering if you can use r7 instead, then this pair of push and pop can be saved.\nOf course, you\u0027ll need to push r5-r7 instead, at the beginning.",
+      "range": {
+        "startLine": 73,
+        "startChar": 12,
+        "endLine": 73,
+        "endChar": 29
+      },
+      "revId": "82ac36c22a66633ac6ca50f6cf4e656a614fe8f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62277ac7_c9e8797b",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-07-05T09:46:00Z",
+      "side": 1,
+      "message": "This may need more registers. If using r0-r7, we need to \"push r4-r8, lr\" to protect callee registers  align 8 bytes. This doesn\u0027t save push/pop effort as we need to push r7/r8 and pop r7/r8.",
+      "parentUuid": "f192fbb2_e51801de",
       "range": {
         "startLine": 73,
         "startChar": 12,
@@ -133,6 +205,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eeea1d7_af61d85d",
+        "filename": "secure_fw/spm/core/spm.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-07-05T09:46:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b47fd3b4_d8bc3c35",
+      "range": {
+        "startLine": 316,
+        "startChar": 3,
+        "endLine": 316,
+        "endChar": 41
+      },
+      "revId": "82ac36c22a66633ac6ca50f6cf4e656a614fe8f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "705667a2_e90b8708",
@@ -146,6 +242,30 @@
       "writtenOn": "2023-07-05T08:35:50Z",
       "side": 1,
       "message": "\"Otherwise, zeros.\"",
+      "range": {
+        "startLine": 22,
+        "startChar": 33,
+        "endLine": 22,
+        "endChar": 34
+      },
+      "revId": "82ac36c22a66633ac6ca50f6cf4e656a614fe8f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dc0beb9_89a0a4af",
+        "filename": "secure_fw/spm/core/spm_cross_call.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-07-05T09:46:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "705667a2_e90b8708",
       "range": {
         "startLine": 22,
         "startChar": 33,
@@ -179,6 +299,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bc9e557_dbd95f85",
+        "filename": "secure_fw/spm/core/spm_cross_call.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-07-05T09:46:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e159d29a_b33f1d51",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 5
+      },
+      "revId": "82ac36c22a66633ac6ca50f6cf4e656a614fe8f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc749f96_38bbfe64",
@@ -202,6 +346,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30439ac0_645fbde6",
+        "filename": "secure_fw/spm/core/spm_cross_call.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-07-05T09:46:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bc749f96_38bbfe64",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 63
+      },
+      "revId": "82ac36c22a66633ac6ca50f6cf4e656a614fe8f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3ae9604_7eadcab6",
@@ -215,6 +383,30 @@
       "writtenOn": "2023-07-05T08:35:50Z",
       "side": 1,
       "message": "Which does it have a \"entry\" suffix?",
+      "range": {
+        "startLine": 344,
+        "startChar": 21,
+        "endLine": 344,
+        "endChar": 26
+      },
+      "revId": "82ac36c22a66633ac6ca50f6cf4e656a614fe8f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "025d4402_ebe4cf6d",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-07-05T09:46:00Z",
+      "side": 1,
+      "message": "The cross_call_enter.c and exit.c make this function looks like an \u0027entry\u0027.",
+      "parentUuid": "b3ae9604_7eadcab6",
       "range": {
         "startLine": 344,
         "startChar": 21,
