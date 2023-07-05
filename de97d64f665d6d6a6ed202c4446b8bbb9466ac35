@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74f2bbbc_9378868a",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-05T06:30:14Z",
+      "side": 1,
+      "message": "Thanks for spotting this issue.\nI believe this original check is not a \"good\" one.\nBecause both TFM_PARTITION_NS_AGENT_MAILBOX and CONFIG_TFM_SPM_BACKEND_SFN are internal config options (none CACHE type).\nEven if users are reported with the message, they still wouldn\u0027t know what\u0027s wrong as they didn\u0027t set either of them.\nI think the correct check should be:\ntfm_inavlid_config(TFM_MULTI_CORE_TOPOLOGY AND (CONFIG_TFM_SPM_BACKEND STREQUAL \"SFN\"))",
+      "range": {
+        "startLine": 33,
+        "startChar": 54,
+        "endLine": 33,
+        "endChar": 93
+      },
+      "revId": "de97d64f665d6d6a6ed202c4446b8bbb9466ac35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
