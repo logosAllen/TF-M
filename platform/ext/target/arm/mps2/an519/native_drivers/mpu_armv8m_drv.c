@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2019, Arm Limited. All rights reserved.
+ * Copyright (c) 2017-2023, Arm Limited. All rights reserved.
  * Copyright (c) 2023 Cypress Semiconductor Corporation (an Infineon
  * company) or an affiliate of Cypress Semiconductor Corporation. All rights
  * reserved.
@@ -76,6 +76,9 @@ enum mpu_armv8m_error_t mpu_armv8m_region_enable(
     if ((region_cfg->region_base & ~MPU_RBAR_BASE_Msk) != 0) {
         return MPU_ARMV8M_ERROR;
     }
+    if ((region_cfg->region_limit & ~MPU_RLAR_LIMIT_Msk) != 0x1F) {
+        FIH_RET(fih_int_encode(MPU_ARMV8M_ERROR));
+    }
     /* region_limit doesn't need to be aligned but the scatter
      * file needs to be setup to ensure that partitions do not overlap.
      */
@@ -93,8 +96,11 @@ enum mpu_armv8m_error_t mpu_armv8m_region_enable(
 
     mpu->RBAR = base_cfg;
 
-    /* This zeroes the lower bits of limit address but they are treated as 1 */
-    limit_cfg = (region_cfg->region_limit-1) & MPU_RLAR_LIMIT_Msk;
+    /* MPU Region Limit Address Register is used to set limit address and the
+       attribute set of the seleted region, and to enable/disable it. For this
+       reason the lower 5 bits of the limit address is discarded and treated as
+       0x1F. */
+    limit_cfg = (region_cfg->region_limit) & MPU_RLAR_LIMIT_Msk;
 
     limit_cfg |= (region_cfg->region_attridx << MPU_RLAR_AttrIndx_Pos) &
                  MPU_RLAR_AttrIndx_Msk;
