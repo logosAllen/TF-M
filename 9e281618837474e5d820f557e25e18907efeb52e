@@ -16,6 +16,24 @@
       "message": "Instead of CMSIS function, this is a TF-M defined function to record the PSP limit for current context by global variable \u0027psp_limit\u0027 for v6v7.\n\nMay I know where this panic happened? In FLIH test?",
       "revId": "9e281618837474e5d820f557e25e18907efeb52e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9d395fc_cb01e94f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000708
+      },
+      "writtenOn": "2023-07-05T08:32:06Z",
+      "side": 1,
+      "message": "It panics here in this function, before booting ITS and PS partitions in tfm boot flow. \n\nAs far as I understand for this function to work, psplim should be set correctly (in our case it\u0027s always higher then whatever __get_PSP returns). And to set the psplim, you need __set_PSPLIM(). And as far as I saw in the \"platform/ext/cmsis/cmsis_gcc.h\" line 1451 \"Devices without ARMv8-M Main Extensions (i.e. Cortex-M23) lack the non-secure Stack Pointer Limit register hence the write is silently ignored in non-secure mode\" and (we have Cortex M0- Armv6-M)\n\nI don\u0027t have much experience and knowledge around cmsis_gcc, maybe there is another way to set psplim correctly?",
+      "parentUuid": "eb8414c4_9699e66e",
+      "revId": "9e281618837474e5d820f557e25e18907efeb52e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
