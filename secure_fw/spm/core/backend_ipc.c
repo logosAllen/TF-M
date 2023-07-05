@@ -10,6 +10,7 @@
 
 #include <stdint.h>
 #include "aapcs_local.h"
+#include "async.h"
 #include "critical_section.h"
 #include "compiler_ext_defs.h"
 #include "config_spm.h"
@@ -81,13 +82,19 @@ static uint32_t query_state(struct thread_t *p_thrd, uint32_t *p_retval)
          */
         if (signal_ret == TFM_IPC_REPLY_SIGNAL) {
             p_pt->signals_asserted &= ~TFM_IPC_REPLY_SIGNAL;
-            *p_retval = (uint32_t)p_pt->reply_value;
+            if (IS_NS_AGENT_MAILBOX(p_pt->p_ldinf)) {
+                /* return value will be retrieved from the connection handle later */
+                state = THRD_STATE_RUNNABLE;
+            } else {
+                *p_retval = (uint32_t)p_pt->reply_value;
+                state = THRD_STATE_RET_VAL_AVAIL;
+            }
         } else {
             *p_retval = signal_ret;
+            state = THRD_STATE_RET_VAL_AVAIL;
         }
 
         p_pt->signals_waiting = 0;
-        state = THRD_STATE_RET_VAL_AVAIL;
     } else if (p_pt->signals_waiting != 0) {
         /*
          * If the thread is waiting some signals but none of them is asserted,
@@ -178,10 +185,10 @@ psa_status_t backend_messaging(struct service_t *service,
      * thread.
      */
 
-    if (!is_tfm_rpc_msg(handle)) {
-        ret = backend_wait_signals(handle->p_client, TFM_IPC_REPLY_SIGNAL);
-    } else {
+    if (is_tfm_rpc_msg(handle)) {
         ret = PSA_SUCCESS;
+    } else {
+        ret = backend_wait_signals(handle->p_client, TFM_IPC_REPLY_SIGNAL);
     }
 
     handle->status = TFM_HANDLE_STATUS_ACTIVE;
@@ -191,19 +198,33 @@ psa_status_t backend_messaging(struct service_t *service,
 
 psa_status_t backend_replying(struct connection_t *handle, int32_t status)
 {
+    struct partition_t *client = handle->p_client;
+
     if (is_tfm_rpc_msg(handle)) {
-        tfm_rpc_client_call_reply(handle, status);
+        /*
+	 * Add to the list of outstanding responses.
+	 * Note that we use the partition's p_handles pointer.
+	 * This assumes that partitions using the agent API will process all requests
+	 * asynchronously and will not also provide services of their own.
+	 */
+        handle->p_async = NULL;
+        handle->reply_value = (uintptr_t)status;
+        handle->msg.rhandle = handle;
+        if (client->p_handles) {
+            struct connection_t *node = client->p_handles;
+
+            while (node->p_async != NULL) {
+                node = node->p_async;
+            }
+            node->p_async = handle;
+        } else {
+            client->p_handles = handle;
+        }
+        return backend_assert_signal(handle->p_client, ASYNC_MSG_REPLY);
     } else {
         handle->p_client->reply_value = (uintptr_t)status;
         return backend_assert_signal(handle->p_client, TFM_IPC_REPLY_SIGNAL);
     }
-
-    /*
-     * 'psa_reply' exists in IPC model only and returns 'void'. Return
-     * 'PSA_SUCCESS' here always since SPM does not forward the status
-     * to the caller.
-     */
-    return PSA_SUCCESS;
 }
 
 extern void common_sfn_thread(void *param);
