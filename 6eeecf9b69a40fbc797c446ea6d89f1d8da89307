@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32421872_4f13e5e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-07-06T02:56:52Z",
+      "side": 1,
+      "message": "This patch looks very close to ready for merge for me. @Markus, has this patch be tested with ITS_ENCRYPTION enabled on your target platform?",
+      "revId": "6eeecf9b69a40fbc797c446ea6d89f1d8da89307",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd8e341c_e4cd9513",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-07-06T02:56:52Z",
+      "side": 1,
+      "message": "PS data would also be encrypted as client_id\u003d\u003dTFM_SP_PS is missed. How about adding the check like:\n\n#if defined TFM_PARTITION_INTERNAL_TRUSTED_STORAGE \u0026\u0026 defined ITS_ENCRYPTION\n#if defined TFM_PARTITION_PROTECTED_STORAGE\n    if (client_id \u003d\u003d PS) {\n        return tfm_its_get_plain();\n    } else\n#endif\n    {\n        return tfm_its_get_encryption();\n    }\n#else\n    {\n        return tfm_its_get_plain();\n    }\n#endif",
+      "range": {
+        "startLine": 562,
+        "startChar": 4,
+        "endLine": 562,
+        "endChar": 32
+      },
+      "revId": "6eeecf9b69a40fbc797c446ea6d89f1d8da89307",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
