@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "01ccd109_5f0ec7ff",
+        "filename": "platform/ext/target/arm/rss/common/otp_lcm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-07-06T16:53:53Z",
+      "side": 1,
+      "message": "Actually that macro should still be a constant expression, so you can put IF_USER_AREA_OFFSET(dm_locked.bl2_rotpk, 0), etc. directly in the table here and it should be fine.",
+      "parentUuid": "1424ebc0_aed4271d",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 45
+      },
+      "revId": "bc1dbd7a6be3ecfac8f2dbeffdda95dd0de4fef8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd088934_1d5a2705",
         "filename": "platform/ext/target/arm/rss/common/provisioning/bundle_dm/dm_provisioning_code.c",
         "patchSetId": 1
