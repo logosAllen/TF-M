@@ -16,6 +16,23 @@
       "message": "also verified manually by enabling the psa_driver api and enabling chacha20/poly1305 tests",
       "revId": "90ba1c636a04692727598db96f1fa968d42d942c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6550d1fe_5937ddce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-07-06T08:58:19Z",
+      "side": 1,
+      "message": "verify:\ntfm: manually define PSA_WANT_ALG_CHACHA20_POLY1305 and PSA_WANT_KEY_TYPE_CHACHA20 in crypto_config_default.h\ntests: set TFM_CRYPTO_TEST_CHACHA20 and TFM_CRYPTO_TEST_ALG_CHACHA20_POLY1305 ON\nresult:\nbuild ok and test passed\n\u003e Executing \u0027TFM_NS_CRYPTO_TEST_1048\u0027 \n  Description: \u0027Non Secure Symmetric encryption (CHACHA20) interface\u0027\n  TEST: TFM_NS_CRYPTO_TEST_1048 - PASSED!\n\u003e Executing \u0027TFM_NS_CRYPTO_TEST_1049\u0027 \n  Description: \u0027Non Secure AEAD (CHACHA20-POLY1305) interface\u0027\n  TEST: TFM_NS_CRYPTO_TEST_1049 - PASSED!\n",
+      "revId": "90ba1c636a04692727598db96f1fa968d42d942c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
