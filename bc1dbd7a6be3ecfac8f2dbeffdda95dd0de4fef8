@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d02f603b_dbcf3ea6",
+        "filename": "platform/ext/target/arm/rss/common/otp_lcm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2023-07-06T17:07:29Z",
+      "side": 1,
+      "message": "I\u0027ve ended up with a slightly different macro to allow it to work for both.",
+      "parentUuid": "01ccd109_5f0ec7ff",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 45
+      },
+      "revId": "bc1dbd7a6be3ecfac8f2dbeffdda95dd0de4fef8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd088934_1d5a2705",
         "filename": "platform/ext/target/arm/rss/common/provisioning/bundle_dm/dm_provisioning_code.c",
         "patchSetId": 1
