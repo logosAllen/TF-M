@@ -232,6 +232,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a4488d6_8d87d61f",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-07-06T06:58:45Z",
+      "side": 1,
+      "message": "Good idea. Let me have a try.",
+      "parentUuid": "cc013517_58888169",
+      "range": {
+        "startLine": 73,
+        "startChar": 12,
+        "endLine": 73,
+        "endChar": 29
+      },
+      "revId": "82ac36c22a66633ac6ca50f6cf4e656a614fe8f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b47fd3b4_d8bc3c35",
         "filename": "secure_fw/spm/core/spm.h",
         "patchSetId": 15
@@ -479,6 +503,30 @@
       "side": 1,
       "message": "I don\u0027t get it.\nThe functions is a complete cross call, not just entry.",
       "parentUuid": "025d4402_ebe4cf6d",
+      "range": {
+        "startLine": 344,
+        "startChar": 21,
+        "endLine": 344,
+        "endChar": 26
+      },
+      "revId": "82ac36c22a66633ac6ca50f6cf4e656a614fe8f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "addcd86a_f5145f85",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-07-06T06:58:45Z",
+      "side": 1,
+      "message": "How about gateway? The entry and exit?",
+      "parentUuid": "4ea3a607_99bcf60f",
       "range": {
         "startLine": 344,
         "startChar": 21,
