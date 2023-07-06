@@ -68,6 +68,24 @@
       "message": "Thanks for updating and test this fix! 😊\n\nWould you mind to rebase this patch to the master branch? So that we can have it merged right away. ",
       "revId": "032018e78195f585f403fcdd8558fb26b28db15f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05501772_553cbcb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000708
+      },
+      "writtenOn": "2023-07-06T09:00:31Z",
+      "side": 1,
+      "message": "I rebased the entire patchset on Monday actually and don\u0027t see any merge-conflict at the moment. Would be nice to review the entire patchset and get them merged together (it\u0027s already reviewed once, just fixed all the comments, maybe Anton can help with this?). If merging the entire patchset takes longer than a day, I can push only this patch later today or tomorrow?",
+      "parentUuid": "39e1c618_1e1de15e",
+      "revId": "032018e78195f585f403fcdd8558fb26b28db15f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
