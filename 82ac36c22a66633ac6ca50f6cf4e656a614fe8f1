@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be5ebfbf_c818b9b7",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-06T05:46:26Z",
+      "side": 1,
+      "message": "Yep, I\u0027ve found it they can not be whilst forgot update this comment.",
+      "parentUuid": "0d83af78_db6b5904",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 47
+      },
+      "revId": "82ac36c22a66633ac6ca50f6cf4e656a614fe8f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a3590a16_0a1f7804",
         "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
         "patchSetId": 15
@@ -172,6 +196,30 @@
       "side": 1,
       "message": "This may need more registers. If using r0-r7, we need to \"push r4-r8, lr\" to protect callee registers  align 8 bytes. This doesn\u0027t save push/pop effort as we need to push r7/r8 and pop r7/r8.",
       "parentUuid": "f192fbb2_e51801de",
+      "range": {
+        "startLine": 73,
+        "startChar": 12,
+        "endLine": 73,
+        "endChar": 29
+      },
+      "revId": "82ac36c22a66633ac6ca50f6cf4e656a614fe8f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc013517_58888169",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-06T05:46:26Z",
+      "side": 1,
+      "message": "What I meant is to use r7 instead of r4.\nSo you wouldn\u0027t use r4 at all.\nAt line #57, you change it to \"push    {r5-r7, lr}\"\nAnd then replace r4 with r7.\nThen you don\u0027t need to worry about r4 being change by \"ldmia   r6!, {r0-r4, r12}\"\nDoes this work?",
+      "parentUuid": "62277ac7_c9e8797b",
       "range": {
         "startLine": 73,
         "startChar": 12,
@@ -407,6 +455,30 @@
       "side": 1,
       "message": "The cross_call_enter.c and exit.c make this function looks like an \u0027entry\u0027.",
       "parentUuid": "b3ae9604_7eadcab6",
+      "range": {
+        "startLine": 344,
+        "startChar": 21,
+        "endLine": 344,
+        "endChar": 26
+      },
+      "revId": "82ac36c22a66633ac6ca50f6cf4e656a614fe8f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ea3a607_99bcf60f",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-06T05:46:26Z",
+      "side": 1,
+      "message": "I don\u0027t get it.\nThe functions is a complete cross call, not just entry.",
+      "parentUuid": "025d4402_ebe4cf6d",
       "range": {
         "startLine": 344,
         "startChar": 21,
