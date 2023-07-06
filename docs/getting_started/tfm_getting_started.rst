@@ -335,6 +335,8 @@ Arm Development Studio.
             --parameter fvp_mps2.telnetterminal0.start_telnet=1 \
             --parameter fvp_mps2.telnetterminal1.start_telnet=0 \
             --parameter fvp_mps2.telnetterminal2.start_telnet=0 \
+            --parameter fvp_mps2.UART0.out_file=/dev/stdout \
+            --parameter fvp_mps2.UART0.shutdown_on_eot=1 \
             --parameter fvp_mps2.telnetterminal0.quiet=0 \
             --parameter fvp_mps2.telnetterminal1.quiet=1 \
             --parameter fvp_mps2.telnetterminal2.quiet=1 \
@@ -361,6 +363,7 @@ Arm Development Studio.
             --parameter fvp_mps2.telnetterminal0.start_telnet=1 \
             --parameter fvp_mps2.telnetterminal1.start_telnet=0 \
             --parameter fvp_mps2.telnetterminal2.start_telnet=0 \
+            --parameter fvp_mps2.UART0.shutdown_on_eot=1 \
             --parameter fvp_mps2.telnetterminal0.quiet=0 \
             --parameter fvp_mps2.telnetterminal1.quiet=1 \
             --parameter fvp_mps2.telnetterminal2.quiet=1 \
