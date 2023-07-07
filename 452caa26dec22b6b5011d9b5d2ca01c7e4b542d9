@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f0ce124_03b7ca7f",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-07-07T09:42:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5babf58b_9b5cc652",
+      "range": {
+        "startLine": 70,
+        "startChar": 19,
+        "endLine": 70,
+        "endChar": 22
+      },
+      "revId": "452caa26dec22b6b5011d9b5d2ca01c7e4b542d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9e640c2_079cf20c",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-07T07:16:25Z",
       "side": 1,
       "message": "I\u0027d suggest to use r7 instead so that you can save a pair of push and pop for {r4, r5} later.",
+      "range": {
+        "startLine": 61,
+        "startChar": 19,
+        "endLine": 61,
+        "endChar": 21
+      },
+      "revId": "452caa26dec22b6b5011d9b5d2ca01c7e4b542d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbc81cd2_9a7001b1",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_base.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-07-07T09:42:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9e640c2_079cf20c",
       "range": {
         "startLine": 61,
         "startChar": 19,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df24ae94_1e794127",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_base.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-07-07T09:42:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e546e0ec_ae88d5f7",
+      "range": {
+        "startLine": 63,
+        "startChar": 12,
+        "endLine": 63,
+        "endChar": 26
+      },
+      "revId": "452caa26dec22b6b5011d9b5d2ca01c7e4b542d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e9909d4_f3148bbd",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-07-07T07:16:25Z",
       "side": 1,
       "message": "This can be removed now.",
+      "range": {
+        "startLine": 64,
+        "startChar": 12,
+        "endLine": 64,
+        "endChar": 26
+      },
+      "revId": "452caa26dec22b6b5011d9b5d2ca01c7e4b542d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a16ccfa_caab1810",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-07-07T09:42:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e9909d4_f3148bbd",
       "range": {
         "startLine": 64,
         "startChar": 12,
@@ -129,6 +225,30 @@
       "writtenOn": "2023-07-07T07:16:25Z",
       "side": 1,
       "message": "Would it be too late to lock here?",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 27
+      },
+      "revId": "452caa26dec22b6b5011d9b5d2ca01c7e4b542d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6e82e80_b92915dd",
+        "filename": "secure_fw/spm/core/spm_cross_call.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-07-07T09:42:50Z",
+      "side": 1,
+      "message": "The order is same as before now.\n\nThe scheduler is locked after spm_interface_cross_dispatcher before.",
+      "parentUuid": "340f8d74_50597312",
       "range": {
         "startLine": 43,
         "startChar": 4,
