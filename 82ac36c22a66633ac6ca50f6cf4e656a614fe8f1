@@ -559,6 +559,30 @@
       },
       "revId": "82ac36c22a66633ac6ca50f6cf4e656a614fe8f1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fba83780_fb4bcaa7",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-07T07:16:25Z",
+      "side": 1,
+      "message": "Why not simply arch_cross_call",
+      "parentUuid": "addcd86a_f5145f85",
+      "range": {
+        "startLine": 344,
+        "startChar": 21,
+        "endLine": 344,
+        "endChar": 26
+      },
+      "revId": "82ac36c22a66633ac6ca50f6cf4e656a614fe8f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
