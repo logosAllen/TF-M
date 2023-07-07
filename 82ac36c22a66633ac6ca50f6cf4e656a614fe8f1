@@ -256,6 +256,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e19caae_2893a107",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-07-07T06:28:13Z",
+      "side": 1,
+      "message": "I found the next ittt is unnecessary, so r4 is not required to be protected anymore. Thus we can save the push/pop in the middle of this function.",
+      "parentUuid": "9a4488d6_8d87d61f",
+      "range": {
+        "startLine": 73,
+        "startChar": 12,
+        "endLine": 73,
+        "endChar": 29
+      },
+      "revId": "82ac36c22a66633ac6ca50f6cf4e656a614fe8f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b47fd3b4_d8bc3c35",
         "filename": "secure_fw/spm/core/spm.h",
         "patchSetId": 15

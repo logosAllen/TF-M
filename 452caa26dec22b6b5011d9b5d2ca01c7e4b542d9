@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1dfd4bb_96dcf2ee",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-07-07T06:28:13Z",
+      "side": 1,
+      "message": "The whole process should be\n```\n        \"   cmp     r4, #0                  \\n\"\n        \"   itttt   ne                      \\n\"\n        \"   movne   r2, #0                  \\n\"\n        \"   msrne   psplim, r2              \\n\"\n        \"   movne   sp, r6                  \\n\"\n        \"   msrne   psplim, r5              \\n\" /* To caller stack */\n        \"   mov     sp, r6                  \\n\" /* If not switched, update the stack without clearing PSPLIM */\n```\n\nIf NS agent and the stack is not switched we still need to update the PSP. Of course we don\u0027t need to clear PSPLIM here.\n\nWe can merge the branch together and save the branch jumping.",
+      "range": {
+        "startLine": 84,
+        "startChar": 48,
+        "endLine": 84,
+        "endChar": 78
+      },
+      "revId": "452caa26dec22b6b5011d9b5d2ca01c7e4b542d9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
