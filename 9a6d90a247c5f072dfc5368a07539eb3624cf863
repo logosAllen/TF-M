@@ -124,6 +124,24 @@
       "parentUuid": "091dbfb4_c3b01a59",
       "revId": "9a6d90a247c5f072dfc5368a07539eb3624cf863",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b68052c_3a484c21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-07-07T16:30:21Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure it does, yes.\n\nIt\u0027s tough to be completely certain because the crash happens with some builds but not others, and can come and go with every rebase. Having said that, that patch removes the call to panic, so it does guarantee that that call is not made!",
+      "parentUuid": "25c145df_d33c4aa3",
+      "revId": "9a6d90a247c5f072dfc5368a07539eb3624cf863",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
