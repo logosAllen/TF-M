@@ -35,7 +35,7 @@ target_link_options(provisioning_bundle
 target_sources(provisioning_bundle
     PRIVATE
         ./provisioning_code.c
-        $<$<BOOL:${TFM_DUMMY_PROVISIONING}>:./dummy_provisioning_data.c>
+        $<IF:$<BOOL:${TFM_DUMMY_PROVISIONING}>,dummy_provisioning_data.c,${CMAKE_CURRENT_BINARY_DIR}/provisioning_data.c>
 )
 
 target_include_directories(provisioning_bundle
@@ -101,3 +101,38 @@ target_include_directories(platform_bl2
     INTERFACE
         .
 )
+
+if(NOT TFM_DUMMY_PROVISIONING)
+    include(${PROVISIONING_KEYS_CONFIG})
+    add_custom_target(provisioning_data
+        SOURCES
+            provisioning_data.c
+    )
+
+    add_custom_command(OUTPUT provisioning_data.c
+        # FIXME: combining the two generator prepends the current path, so two is used
+        DEPENDS $<IF:$<BOOL:${MCUBOOT_GENERATE_SIGNING_KEYPAIR}>,generated_private_key,>
+                $<IF:$<BOOL:${MCUBOOT_GENERATE_SIGNING_KEYPAIR}>,$<TARGET_FILE_DIR:bl2>/generated_private_key_s.pem,${MCUBOOT_KEY_S}>
+        # FIXME: combining the two generator prepends the current path, so two is used
+        DEPENDS $<IF:$<BOOL:${MCUBOOT_GENERATE_SIGNING_KEYPAIR}>,generated_private_key,>
+                $<IF:$<BOOL:${MCUBOOT_GENERATE_SIGNING_KEYPAIR}>,$<TARGET_FILE_DIR:bl2>/generated_private_key_ns.pem,${MCUBOOT_KEY_NS}>
+        DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/provisioning_data_template.jinja2
+        DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/create_provisioning_data.py
+        WORKING_DIRECTORY ${MCUBOOT_PATH}/scripts
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/create_provisioning_data.py
+            ${CMAKE_CURRENT_BINARY_DIR}/provisioning_data.c
+            --bl2_rot_priv_key_0 ${MCUBOOT_KEY_S}
+            --bl2_rot_priv_key_1 ${MCUBOOT_KEY_NS}
+            --template_path ${CMAKE_CURRENT_SOURCE_DIR}
+            --secure_debug_pk ${SECURE_DEBUG_PK}
+            --huk ${HUK}
+            --iak ${IAK}
+            --boot_seed ${BOOT_SEED}
+            --implementation_id ${IMPLEMENTATION_ID}
+            --certification_reference ${CERTIFICATION_REFERENCE}
+            --verification_service_url ${VERIFICATION_SERVICE_URL}
+            --entropy_seed ${ENTROPY_SEED}
+
+    )
+
+endif()
