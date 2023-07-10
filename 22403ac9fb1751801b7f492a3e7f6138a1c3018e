@@ -16,6 +16,24 @@
       "message": "Hi Gabor, can you pls rebase this patch? Then it can be merged soon.\n\nBTW, do you mind letting you know why you prefer to setting those configs via cmake? Is cmake more common in your development cases?",
       "revId": "22403ac9fb1751801b7f492a3e7f6138a1c3018e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa0cd430_b196c7f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2023-07-10T11:48:38Z",
+      "side": 1,
+      "message": "Hi, I tried to make it Kconfig configurable, however the current solution does not support including another file in config.cmake, which is the case for Corstone310 platforms. It failed with this error message:\n\"Including another file in config file is not supported yet\"",
+      "parentUuid": "2ad580b9_2d5f7f73",
+      "revId": "22403ac9fb1751801b7f492a3e7f6138a1c3018e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
