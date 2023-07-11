@@ -16,6 +16,24 @@
       "message": "just to confirm , is this passing ACK tests on musca-s1 with the new driver enabled at the expected level (61 out of 63 passes)?",
       "revId": "bfee2c57420946530ae558669505b4deee23d559",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e255ebf_41df5b0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-07-11T09:26:46Z",
+      "side": 1,
+      "message": "yes, verified\n\n************ Crypto Suite Report **********\nTOTAL TESTS     : 61\nTOTAL PASSED    : 61\nTOTAL SIM ERROR : 0\nTOTAL FAILED    : 0\nTOTAL SKIPPED   : 0\n******************************************",
+      "parentUuid": "923dbbce_880f303b",
+      "revId": "bfee2c57420946530ae558669505b4deee23d559",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
