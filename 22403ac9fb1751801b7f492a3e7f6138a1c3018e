@@ -88,6 +88,24 @@
       "parentUuid": "cac16b27_d7c15a6b",
       "revId": "22403ac9fb1751801b7f492a3e7f6138a1c3018e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96d2237b_4a4f68f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2023-07-11T14:14:12Z",
+      "side": 1,
+      "message": "I had to revert it back. TFM_SYSTEM_PROCESSOR configuration from preload.cmake is missing because of the same limitation causing build failure.",
+      "parentUuid": "e4fff35e_d932c483",
+      "revId": "22403ac9fb1751801b7f492a3e7f6138a1c3018e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
