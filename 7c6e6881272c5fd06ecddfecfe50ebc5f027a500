@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f689365_1c1c08b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-07-11T18:56:05Z",
+      "side": 1,
+      "message": "I reworked this patchset as part of my work on the next in the series. In particular, I separated TFM_IPC_REPLY_SIGNAL and ASYNC_MSG_REPLY again because doing so made the next patch easier to reason about. We can always look at combining them later on.",
+      "revId": "7c6e6881272c5fd06ecddfecfe50ebc5f027a500",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
