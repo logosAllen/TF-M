@@ -1,0 +1,17 @@
+#-------------------------------------------------------------------------------
+# Copyright (c) 2023, Arm Limited. All rights reserved.
+#
+# SPDX-License-Identifier: BSD-3-Clause
+#
+#-------------------------------------------------------------------------------
+menu "Corstone310 options"
+
+config FLASH_S_PARTITION_SIZE
+    hex "Size of secure partition"
+    default 0x80000
+
+config FLASH_NS_PARTITION_SIZE
+    hex "Size of non-secure partition"
+    default 0x300000
+
+endmenu
