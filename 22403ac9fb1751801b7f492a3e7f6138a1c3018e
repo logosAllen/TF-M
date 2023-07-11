@@ -34,6 +34,24 @@
       "parentUuid": "2ad580b9_2d5f7f73",
       "revId": "22403ac9fb1751801b7f492a3e7f6138a1c3018e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2859efe_86a444f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-11T02:36:23Z",
+      "side": 1,
+      "message": "It is known limitation of integrating Kconfig in TF-M.\nAdd the stakeholder Kevin and Jianliang to give more details.",
+      "parentUuid": "aa0cd430_b196c7f4",
+      "revId": "22403ac9fb1751801b7f492a3e7f6138a1c3018e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
