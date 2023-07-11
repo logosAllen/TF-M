@@ -22,6 +22,30 @@
       },
       "revId": "f02573f26a8e0b097c3e2e6c9c01df1245ff0ae1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c21fd6b_e2c1ee7f",
+        "filename": "secure_fw/spm/core/psa_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-07-11T22:37:51Z",
+      "side": 1,
+      "message": "The code behaviour is changed, and I\u0027m honestly not 100% sure whether that\u0027s ok or not.\n\nThe two examples in docs/integration_guide/services/tfm_secure_partition_addition.rst indicate that these are the only valid message types, and there are no other PSA_IPC_* macros defined. I suspect that \"\u003e\u003d\" was used here because \"\u003c PSA_IPC_CALL\" was used in secure_fw/spm/core/psa_mmiovec_api.c and secure_fw/spm/core/psa_read_write_skip_api.c.",
+      "parentUuid": "1669436d_f040ac57",
+      "range": {
+        "startLine": 206,
+        "startChar": 4,
+        "endLine": 206,
+        "endChar": 22
+      },
+      "revId": "f02573f26a8e0b097c3e2e6c9c01df1245ff0ae1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
