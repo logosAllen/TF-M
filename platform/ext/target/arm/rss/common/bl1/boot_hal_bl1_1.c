@@ -55,6 +55,11 @@ int32_t boot_platform_init(void)
     enum tfm_plat_err_t plat_err;
     uint32_t idx;
 
+    /* Clear the entire DTCM, which forces ECC tags to be calculated */
+    for (int I = 0; I < DTCM_SIZE / sizeof(uint32_t); I++) {
+        ((uint32_t*)DTCM_BASE_S)[I] = 0;
+    }
+
     /* Initialize stack limit register */
     uint32_t msp_stack_bottom =
             (uint32_t)&REGION_NAME(Image$$, ARM_LIB_STACK, $$ZI$$Base);
