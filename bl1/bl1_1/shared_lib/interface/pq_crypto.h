@@ -26,6 +26,12 @@ fih_int pq_crypto_verify(enum tfm_bl1_key_id_t key,
                          const uint8_t *signature,
                          size_t signature_length);
 
+/* Get the hash of the public key */
+int pq_crypto_get_pub_key_hash(enum tfm_bl1_key_id_t key,
+                               uint8_t *hash,
+                               size_t hash_size,
+                               size_t *hash_length);
+
 #ifdef __cplusplus
 }
 #endif
