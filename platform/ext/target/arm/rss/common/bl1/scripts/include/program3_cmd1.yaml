@@ -4,6 +4,10 @@
 # SPDX-License-Identifier: BSD-3-Clause
 #
 #-------------------------------------------------------------------------------
+
+# This command disables the DCU force disable overrides by writing 0x00AAAAAA to
+# the LCM_DCU_FORCE_DISABLE_REGISTER
+
 Header:
   - REGCLEAR: 0
   - Reserved: 0
@@ -37,10 +41,10 @@ Header:
   - AUTOCFG: 0
   - LINKADDR: 1
   - LINKADDRHI: 0
-CTRL: 0x10000603
-DESADDR: 0x34000000
-XSIZE: 0x10000000
-DESTRANSCFG: 0x000F0044
-FILLVAL: 0x00000000
-GPOVAL0: 0x00000004
-LINKADDR: 0x1100713D
+CTRL: 0x10000602
+DESADDR: 0x5802125C # FIXME this looks wrong.
+XSIZE: 0x00010000
+DESTRANSCFG: 0x00000000
+FILLVAL: 0x00AAAAAA
+GPOVAL0: 0x00000005
+LINKADDR: "program6_cmd0_exec_addr"
