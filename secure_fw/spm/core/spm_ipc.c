@@ -42,6 +42,10 @@
 #include "load/spm_load_api.h"
 #include "tfm_nspm.h"
 
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+extern int32_t ns_mailbox_client_id;
+#endif
+
 /* Partition and service runtime data list head/runtime data table */
 static struct service_head_t services_listhead;
 struct service_t *stateless_services_ref_tbl[STATIC_HANDLE_NUM_LIMIT];
@@ -284,8 +288,20 @@ int32_t tfm_spm_get_client_id(bool ns_caller)
 {
     int32_t client_id;
 
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+    struct partition_t *p_current;
+#endif
+
     if (ns_caller) {
-        client_id = tfm_nspm_get_current_client_id();
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+        p_current = GET_CURRENT_COMPONENT();
+        if (IS_NS_AGENT_MAILBOX(p_current->p_ldinf)) {
+            client_id = ns_mailbox_client_id;
+        } else
+#endif
+        {
+            client_id = tfm_nspm_get_current_client_id();
+        }
     } else {
         client_id = tfm_spm_partition_get_running_partition_id();
     }

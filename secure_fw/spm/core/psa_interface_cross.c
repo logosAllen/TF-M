@@ -47,6 +47,25 @@ uint32_t psa_version_cross(uint32_t sid)
 
 __naked
 __section(".psa_interface_cross_call")
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+psa_status_t agent_psa_call_cross(psa_handle_t handle,
+                                  uint32_t ctrl_param,
+                                  const struct client_vectors *vecs,
+                                  const struct client_params *params)
+{
+    __asm volatile(
+        SYNTAX_UNIFIED
+        "push   {r4, lr}                                    \n"
+        "ldr    r4, =tfm_spm_agent_psa_call                 \n"
+        "mov    r12, r4                                     \n"
+        "bl     arch_cross_call                             \n"
+        "pop    {r4, pc}                                    \n"
+    );
+}
+#endif
+
+__naked
+__section(".psa_interface_cross_call")
 psa_status_t tfm_psa_call_pack_cross(psa_handle_t handle,
                                      uint32_t ctrl_param,
                                      const psa_invec *in_vec,
@@ -223,6 +242,23 @@ psa_handle_t psa_connect_cross(uint32_t sid, uint32_t version)
         "pop    {r4, pc}                                    \n"
     );
 }
+
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+__naked
+__section(".psa_interface_cross_call")
+psa_handle_t agent_psa_connect_cross(uint32_t sid, uint32_t version,
+                                     const struct client_params *params)
+{
+    __asm volatile(
+        SYNTAX_UNIFIED
+        "push   {r4, lr}                                    \n"
+        "ldr    r4, =tfm_spm_agent_psa_connect              \n"
+        "mov    r12, r4                                     \n"
+        "bl     arch_cross_call                             \n"
+        "pop    {r4, pc}                                    \n"
+    );
+}
+#endif
 
 __naked
 __section(".psa_interface_cross_call")
@@ -416,4 +452,10 @@ const struct psa_api_tbl_t psa_api_cross = {
                                 psa_map_outvec_cross,
                                 psa_unmap_outvec_cross,
 #endif /* PSA_FRAMEWORK_HAS_MM_IOVEC */
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+                                agent_psa_call_cross,
+#if CONFIG_TFM_CONNECTION_BASED_SERVICE_API == 1
+                                agent_psa_connect_cross,
+#endif
+#endif
                             };
