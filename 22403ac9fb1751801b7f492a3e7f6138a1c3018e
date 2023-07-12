@@ -124,6 +124,24 @@
       "parentUuid": "96d2237b_4a4f68f0",
       "revId": "22403ac9fb1751801b7f492a3e7f6138a1c3018e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "877b2985_f1e12ad9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-12T05:53:51Z",
+      "side": 1,
+      "message": "- TFM_SYSTEM_PROCESSOR configuration from preload.cmake is missing because of the same limitation causing build failure.\n\nYou need to convert all config options in both preload.cmake and config.cmake into Kconfig to make it work.",
+      "parentUuid": "670e0933_dc4bc501",
+      "revId": "22403ac9fb1751801b7f492a3e7f6138a1c3018e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
