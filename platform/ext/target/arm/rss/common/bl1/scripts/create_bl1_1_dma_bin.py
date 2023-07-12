@@ -76,4 +76,7 @@ for item in hex_codes:
     swap_data.reverse()
     out_file.write(swap_data)
 
+# Pad to 4KiB
+out_file.write(bytes(0x1000 - (len(hex_codes) * 4)))
+
 out_file.close()
