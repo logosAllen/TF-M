@@ -122,6 +122,17 @@ __STATIC_INLINE void tfm_arch_set_psplim(uint32_t psplim)
 }
 
 /**
+ * \brief Get MSP Limit.
+ *
+ * \retval msp limit        Limit of MSP stack.
+ */
+__STATIC_INLINE uint32_t tfm_arch_get_msplim(void)
+{
+    //TODO
+    return 0;
+}
+
+/**
  * \brief Set MSP limit value.
  *
  * \param[in] msplim        MSP limit value to be written.

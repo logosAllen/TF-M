@@ -124,6 +124,16 @@ __STATIC_INLINE void tfm_arch_set_psplim(uint32_t psplim)
 }
 
 /**
+ * \brief Get MSP limit value.
+ *
+ * \param[in] msplim        MSP limit value to be written.
+ */
+__STATIC_INLINE void tfm_arch_get_msplim(void)
+{
+    return __get_MSPLIM();
+}
+
+/**
  * \brief Set MSP limit value.
  *
  * \param[in] msplim        MSP limit value to be written.
