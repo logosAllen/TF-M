@@ -18,6 +18,10 @@
 
 extern struct service_t *stateless_services_ref_tbl[];
 
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+extern const void *client_data;
+#endif
+
 psa_status_t tfm_spm_client_psa_call(psa_handle_t handle,
                                      uint32_t ctrl_param,
                                      const psa_invec *inptr,
@@ -191,6 +195,11 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle,
         }
     }
 
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+    if (IS_NS_AGENT_MAILBOX(curr_partition->p_ldinf)) {
+        p_connection->msg.rhandle = (void *)client_data;
+    }
+#endif
     p_connection->msg.type = type;
     for (i = 0; i < in_num; i++) {
         p_connection->msg.in_size[i] = invecs[i].len;

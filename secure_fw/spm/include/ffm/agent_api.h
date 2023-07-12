@@ -13,6 +13,7 @@
 
 #include "config_impl.h"
 #include "psa/client.h"
+#include "psa/service.h"
 
 
 struct client_vectors {
@@ -53,7 +54,7 @@ struct client_params {
  * \arg                           The message is unrecognized by the RoT
  *                                Service or incorrectly formatted.
  */
-psa_status_t agent_psa_call(psa_handle_t handle, int32_t ctrl_param,
+psa_status_t agent_psa_call(psa_handle_t handle, uint32_t ctrl_param,
                             const struct client_vectors *vecs,
                             const struct client_params *params);
 
