@@ -10,13 +10,19 @@
 
 #include "ffm/psa_api.h"
 
+extern int32_t ns_mailbox_client_id;
+
 psa_status_t agent_psa_call(psa_handle_t handle, int32_t ctrl_param,
                             const struct client_vectors *vecs,
                             const struct client_params *params)
 {
-    (void)params;
+    if (!params) {
+        tfm_core_panic();
+    }
 
-    /* For now, just call the non-agent API */
+    /* Store the client_id */
+    ns_mailbox_client_id = params->ns_client_id;
+
     return tfm_spm_client_psa_call(handle, ctrl_param,
                                    vecs->in_vec, vecs->out_vec);
 }
@@ -26,8 +32,10 @@ psa_status_t agent_psa_call(psa_handle_t handle, int32_t ctrl_param,
 psa_handle_t agent_psa_connect(uint32_t sid, uint32_t version,
                                int32_t ns_client_id, const void *client_data)
 {
-    (void)ns_client_id;
     (void)client_data;
+
+    /* Store the client_id */
+    ns_mailbox_client_id = ns_client_id;
 
     return tfm_spm_client_psa_connect(sid, version);
 }
