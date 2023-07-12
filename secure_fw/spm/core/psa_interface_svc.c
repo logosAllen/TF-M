@@ -28,6 +28,12 @@ __naked uint32_t psa_version_svc(uint32_t sid)
                    "bx      lr                                 \n");
 }
 
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+__naked psa_status_t agent_psa_call_svc(psa_handle_t handle,
+                            uint32_t ctrl_param,
+                            const struct client_vectors *vecs,
+                            const struct client_params *params)
+#endif
 __naked psa_status_t tfm_psa_call_pack_svc(psa_handle_t handle,
                                            uint32_t ctrl_param,
                                            const psa_invec *in_vec,
@@ -191,4 +197,7 @@ const struct psa_api_tbl_t psa_api_svc = {
                                 psa_eoi_svc,
 #endif /* CONFIG_TFM_SLIH_API == 1 */
 #endif /* CONFIG_TFM_FLIH_API == 1 || CONFIG_TFM_SLIH_API == 1 */
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+                                agent_psa_call_svc,
+#endif
                             };

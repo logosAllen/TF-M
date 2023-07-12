@@ -17,6 +17,7 @@
 #include "psa/client.h"
 #include "psa/error.h"
 #include "psa/service.h"
+#include "ffm/agent_api.h"
 
 /* SFN defs */
 typedef psa_status_t (*service_fn_t)(psa_msg_t *msg);
@@ -64,6 +65,11 @@ struct psa_api_tbl_t {
     void *           (*psa_map_outvec)(psa_handle_t msg_handle, uint32_t outvec_idx);
     void             (*psa_unmap_outvec)(psa_handle_t msg_handle, uint32_t outvec_idx, size_t len);
 #endif /* PSA_FRAMEWORK_HAS_MM_IOVEC */
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+    psa_status_t     (*agent_psa_call)(psa_handle_t handle, uint32_t ctrl_param,
+                                       const struct client_vectors *vecs,
+                                       const struct client_params *params);
+#endif
 };
 
 struct runtime_metadata_t {

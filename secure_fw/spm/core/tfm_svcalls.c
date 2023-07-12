@@ -39,6 +39,9 @@ static psa_api_svc_func_t psa_api_svc_func_table[] = {
     /* Client APIs */
     (psa_api_svc_func_t)tfm_spm_client_psa_framework_version,
     (psa_api_svc_func_t)tfm_spm_client_psa_version,
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+    (psa_api_svc_func_t)tfm_spm_agent_psa_call,
+#endif
     (psa_api_svc_func_t)tfm_spm_client_psa_call,
     (psa_api_svc_func_t)tfm_spm_client_psa_connect,
     (psa_api_svc_func_t)tfm_spm_client_psa_close,

@@ -80,7 +80,7 @@ typedef struct psa_msg_t {
                                  *  - secure partition id;
                                  *  - non secure client endpoint id.
                                  */
-#if CONFIG_TFM_CONNECTION_BASED_SERVICE_API == 1
+#if CONFIG_TFM_CONNECTION_BASED_SERVICE_API == 1 || defined TFM_MULTI_CORE_TOPOLOGY
     void *rhandle;              /* Be useful for binding a connection to some
                                  * application-specific data or function
                                  * pointer within the RoT Service

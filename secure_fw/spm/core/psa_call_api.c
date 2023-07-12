@@ -10,6 +10,9 @@
 
 #include "config_impl.h"
 #include "critical_section.h"
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+#include "ffm/agent_api.h"
+#endif
 #include "ffm/backend.h"
 #include "ffm/psa_api.h"
 #include "tfm_hal_isolation.h"
@@ -191,6 +194,11 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle,
         }
     }
 
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+    if (IS_NS_AGENT_MAILBOX(curr_partition->p_ldinf)) {
+        agent_api_message_postproc(&p_connection->msg);
+    }
+#endif
     p_connection->msg.type = type;
     for (i = 0; i < in_num; i++) {
         p_connection->msg.in_size[i] = invecs[i].len;

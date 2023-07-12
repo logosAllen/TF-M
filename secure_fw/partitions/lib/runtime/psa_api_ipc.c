@@ -30,6 +30,16 @@ psa_status_t tfm_psa_call_pack(psa_handle_t handle,
     return PART_METADATA()->psa_fns->psa_call(handle, ctrl_param,
                                               in_vec, out_vec);
 }
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+psa_status_t agent_psa_call(psa_handle_t handle,
+                            uint32_t ctrl_param,
+                            const struct client_vectors *vecs,
+                            const struct client_params *params)
+{
+    return PART_METADATA()->psa_fns->agent_psa_call(handle, ctrl_param,
+                                              vecs, params);
+}
+#endif
 
 psa_signal_t psa_wait(psa_signal_t signal_mask, uint32_t timeout)
 {
