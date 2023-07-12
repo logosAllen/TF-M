@@ -11,6 +11,9 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include "config_spm.h"
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+#include "ffm/agent_api.h"
+#endif
 #include "psa/client.h"
 #include "psa/service.h"
 
@@ -69,6 +72,28 @@
                               ((iovec_idx) * IOVEC_STATUS_BITS)))
 
 #endif /* PSA_FRAMEWORK_HAS_MM_IOVEC */
+
+#if TFM_ISOLATION_LEVEL > 1
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+#if CONFIG_TFM_CONNECTION_BASED_SERVICE_API != 1
+#define tfm_spm_agent_psa_connect           NULL
+#endif /* CONFIG_TFM_CONNECTION_BASED_SERVICE_API != 1 */
+#else /* TFM_MULTI_CORE_TOPOLOGY */
+#define tfm_spm_agent_psa_call              NULL
+#define tfm_spm_agent_psa_connect           NULL
+#endif /* TFM_MULTI_CORE_TOPOLOGY */
+#endif /* CONFIG_TFM_PSA_API_SUPERVISOR_CALL == 1 */
+
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+psa_status_t tfm_spm_agent_psa_call(psa_handle_t handle,
+                                    uint32_t ctrl_param,
+                                    const struct client_vectors *vecs,
+                                    const struct client_params *params);
+#if CONFIG_TFM_CONNECTION_BASED_SERVICE_API == 1
+psa_handle_t tfm_spm_agent_psa_connect(uint32_t sid, uint32_t version,
+                                       const struct client_params *params);
+#endif
+#endif
 
 /**
  * \brief This function handles the specific programmer error cases.

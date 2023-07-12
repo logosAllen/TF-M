@@ -25,6 +25,9 @@
 #include "psa/client.h"
 #include "tfm_hal_platform.h"
 #include "internal_status_code.h"
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+#include "ffm/agent_api.h"
+#endif
 
 #ifdef PLATFORM_SVC_HANDLERS
 extern int32_t platform_svc_handlers(uint8_t svc_number,
@@ -58,6 +61,8 @@ static psa_api_svc_func_t psa_api_svc_func_table[] = {
     (psa_api_svc_func_t)tfm_spm_partition_psa_irq_enable,
     (psa_api_svc_func_t)tfm_spm_partition_psa_irq_disable,
     (psa_api_svc_func_t)tfm_spm_partition_psa_reset_signal,
+    (psa_api_svc_func_t)tfm_spm_agent_psa_call,
+    (psa_api_svc_func_t)tfm_spm_agent_psa_connect,
 };
 
 static int32_t handle_psa_api_requests(uint8_t svc_number, uint32_t *ctx)
