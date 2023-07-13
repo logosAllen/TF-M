@@ -33,6 +33,42 @@
       "message": "Hi Emekcan, could you rebase the whole chain ? The recent changes in RSS needs CS-1K rebase.",
       "revId": "a97bc9a1d806eee7f79c7513e7b914174b9adf8e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31493e9b_3e9248b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000708
+      },
+      "writtenOn": "2023-07-13T17:16:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dc5e14f_37925aab",
+      "revId": "a97bc9a1d806eee7f79c7513e7b914174b9adf8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cff2ded_72495e2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000708
+      },
+      "writtenOn": "2023-07-13T17:16:04Z",
+      "side": 1,
+      "message": "Raef reviewed the patchset before (since some changes are replicating what he did on RSS), and I fixed all his comments. Xueliang is on holiday for two weeks, I can ask somebody else from our team but they\u0027re not familiar with tfm part of corstone. I\u0027ve tested everything, running the tfm-reg test as well, and it works fine now.",
+      "parentUuid": "12c4eade_7b9886a5",
+      "revId": "a97bc9a1d806eee7f79c7513e7b914174b9adf8e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
