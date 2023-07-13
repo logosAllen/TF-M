@@ -16,6 +16,24 @@
       "message": "Question on consistency, should this also be __NO_RETURN?",
       "revId": "6ddf6bef3f71cbd8a77cdb32eae68ac33891eb6b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee517b1c_5c221136",
+        "filename": "platform/ext/target/nordic_nrf/common/core/startup.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2023-07-13T12:43:34Z",
+      "side": 1,
+      "message": "I think I tried that. But tfm_core_panic is not marked as __NO_RETURN so the compiler complained.\n\nI then tried adding __NO_RETURN to tfm_core_panic, but that just caused the compiler to complain about the functions it was calling ad nauseam.",
+      "parentUuid": "46e47b0b_8743215b",
+      "revId": "6ddf6bef3f71cbd8a77cdb32eae68ac33891eb6b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
