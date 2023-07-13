@@ -15,48 +15,74 @@ good understanding of the v8-M architecture is also necessary. A good place to
 get started with ARMv8-M is
 `developer.arm.com <https://developer.arm.com/architectures/cpu-architecture/m-profile>`__.
 
-**************************
-Build and run instructions
-**************************
-Trusted Firmware M source code is available on
-`git.trustedfirmware.org <https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/>`__.
+*****************
+Repositories
+*****************
 
-To build & run TF-M:
+TF-M is comprised of multiple repositories that supplement each other in delivering a reference implementation of
+firmware that can be modified by users and continuously improved by maintainers.
 
-    - Follow the this guide to set up and check your environment.
-    - Follow the
-      :doc:`Build instructions </building/tfm_build_instruction>`
-      to compile and build the TF-M source.
-    - Follow the :doc:`Run TF-M examples on Arm platforms </building/run_tfm_examples_on_arm_platforms>`
+.. list-table:: TF-M Repositories
+    :widths: auto
+    :header-rows: 1
+
+    * - **Repository**
+      - **Description**
+    * - `trusted-firmware-m <https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/>`_
+      - Software implementation of TF-M
+    * - `tf-m-tests <https://git.trustedfirmware.org/TF-M/tf-m-tests.git/tree/>`_
+      - Tests that focus on the functionalities of TF-M components
+    * - `tf-m-tools <https://git.trustedfirmware.org/TF-M/tf-m-tools.git/tree/>`_
+      - Tools used for development,testing,verification of TF-M
+    * - `tf-m-extras <https://git.trustedfirmware.org/TF-M/tf-m-extras.git/tree/>`_
+      - Extra partitions implementing extended use cases of TF-M
+    * - `tf-m-ci-scripts <https://git.trustedfirmware.org/ci/tf-m-ci-scripts.git/tree/>`_
+      - Scripts used in the continuous integration (ci) of TF-M
+    * - `tf-m-job-configs <https://git.trustedfirmware.org/ci/tf-m-job-configs.git/tree/>`_
+      - TF-M configurations to use in ci scripts
+
+**************************
+build and run instructions
+**************************
+trusted firmware m source code is available on
+`git.trustedfirmware.org <https://git.trustedfirmware.org/tf-m/trusted-firmware-m.git/>`__.
+
+to build & run tf-m:
+
+    - follow the this guide to set up and check your environment.
+    - follow the
+      :doc:`build instructions </building/tfm_build_instruction>`
+      to compile and build the tf-m source.
+    - follow the :doc:`run tf-m examples on arm platforms </building/run_tfm_examples_on_arm_platforms>`
       for information on running the example.
 
-To port TF-M to a another system or OS, follow the
-:doc:`OS Integration Guide </integration_guide/index>`
+to port tf-m to a another system or os, follow the
+:doc:`os integration guide </integration_guide/index>`
 
-:doc:`Contributing Guidelines </contributing/contributing_process>` contains guidance on how to
+:doc:`contributing guidelines </contributing/contributing_process>` contains guidance on how to
 contribute to this project.
 
 #########################
-Set up build environments
+set up build environments
 #########################
 
-TF-M officially supports a limited set of build environments and setups. In
+tf-m officially supports a limited set of build environments and setups. in
 this context, official support means that the environments listed below
 are actively used by team members and active developers, hence users should
 be able to recreate the same configurations by following the instructions
-described below. In case of problems, the TF-M team provides support
+described below. in case of problems, the tf-m team provides support
 only for these environments, but building in other environments can still be
 possible.
 
-The following environments are supported:
+the following environments are supported:
 
 .. tabs::
 
-    .. group-tab:: Linux
+    .. group-tab:: linux
 
         1. version supported:
 
-           Ubuntu 18.04 x64+
+           ubuntu 18.04 x64+
 
         2. install dependencies:
 
@@ -73,33 +99,33 @@ The following environments are supported:
 
         .. note::
 
-            Please download cmake 3.15 or later version from https://cmake.org/download/.
+            please download cmake 3.15 or later version from https://cmake.org/download/.
 
-        4. add CMake path into environment:
+        4. add cmake path into environment:
 
         .. code-block:: bash
 
-            export PATH=<CMake path>/bin:$PATH
+            export path=<cmake path>/bin:$path
 
-    .. group-tab:: Windows
+    .. group-tab:: windows
 
         1. version supported:
 
-           Windows 10 x64
+           windows 10 x64
 
         2. install dependecies:
 
-        - Git client latest version (https://git-scm.com/download/win)
-        - CMake (`native Windows version <https://cmake.org/download/>`__)
-        - GNU make (http://gnuwin32.sourceforge.net/packages/make.htm)
-        - Python3 `(native Windows version) <https://www.python.org/downloads/>`__ and
-          the pip package manager (from Python 3.4 it's included)
+        - git client latest version (https://git-scm.com/download/win)
+        - cmake (`native windows version <https://cmake.org/download/>`__)
+        - gnu make (http://gnuwin32.sourceforge.net/packages/make.htm)
+        - python3 `(native windows version) <https://www.python.org/downloads/>`__ and
+          the pip package manager (from python 3.4 it's included)
 
-        3. add CMake path into environment:
+        3. add cmake path into environment:
 
         .. code-block:: bash
 
-            set PATH=<CMake_Path>\bin;%PATH%
+            set path=<cmake_path>\bin;%path%
 
 ###########################
 Install python dependencies
