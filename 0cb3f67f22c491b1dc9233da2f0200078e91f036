@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d14c7e97_d9e702cb",
+        "filename": "platform/ext/target/nordic_nrf/common/core/startup.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2023-07-13T12:49:53Z",
+      "side": 1,
+      "message": "Cargo cult programming.\n\nI\u0027m using __NO_RETURN because that is how it was earlier.\nSee \"void __WEAK handler_name(void) __NO_RETURN;\" from \nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/21964\n\nMaybe it\u0027s superflous, I\u0027m not sure.\n\nWhen it is doing something it will allow the compiler to do certain optimizations.\n\nIn any case since it was like this before it is IMHO out-of-scope for this PR to change it.",
+      "parentUuid": "4dbe9b5b_9d6def6c",
+      "revId": "0cb3f67f22c491b1dc9233da2f0200078e91f036",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1fdb84f3_a281e8ec",
         "filename": "platform/ext/target/nordic_nrf/common/nrf5340/gcc/startup_nrf5340.c",
         "patchSetId": 2
