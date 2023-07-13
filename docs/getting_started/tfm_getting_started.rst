@@ -15,6 +15,31 @@ good understanding of the v8-M architecture is also necessary. A good place to
 get started with ARMv8-M is
 `developer.arm.com <https://developer.arm.com/architectures/cpu-architecture/m-profile>`__.
 
+************
+Repositories
+************
+
+TF-M is comprised of multiple repositories that supplement each other in making the project both customisable and maintainable.
+
+.. list-table:: TF-M Repositories
+    :widths: auto
+    :header-rows: 1
+
+    * - **Repository**
+      - **Description**
+    * - `trusted-firmware-m <https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/>`_
+      - Software implementation of TF-M
+    * - `tf-m-tests <https://git.trustedfirmware.org/TF-M/tf-m-tests.git/tree/>`_
+      - Tests that focus on the functionalities of TF-M components
+    * - `tf-m-tools <https://git.trustedfirmware.org/TF-M/tf-m-tools.git/tree/>`_
+      - Tools used for development,testing,verification of TF-M
+    * - `tf-m-extras <https://git.trustedfirmware.org/TF-M/tf-m-extras.git/tree/>`_
+      - Extra partitions implementing extended use cases of TF-M
+    * - `tf-m-ci-scripts <https://git.trustedfirmware.org/ci/tf-m-ci-scripts.git/tree/>`_
+      - Scripts used in the continuous integration (ci) of TF-M
+    * - `tf-m-job-configs <https://git.trustedfirmware.org/ci/tf-m-job-configs.git/tree/>`_
+      - TF-M configurations to use in ci scripts
+
 **************************
 Build and run instructions
 **************************
