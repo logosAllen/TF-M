@@ -13,8 +13,13 @@
 #include "psa/client.h"
 #include "psa/error.h"
 #include "tfm_api.h"
+#include "tfm_ns_ctx.h"
 #include "tfm_ns_mailbox.h"
 
+
+#if TFM_NS_MANAGE_NSID
+#define NON_SECURE_CLIENT_ID        get_nsid_from_active_ns_ctx()
+#else
 /*
  * TODO
  * Currently, force all the non-secure client to share the same ID.
@@ -30,6 +35,7 @@
  * which may not work in dual core scenario.
  */
 #define NON_SECURE_CLIENT_ID            (-1)
+#endif
 
 /*
  * TODO

@@ -4,7 +4,8 @@
  * SPDX-License-Identifier: BSD-3-Clause
  *
  */
-#include "tfm_arch.h"
+#include "cmsis.h"
+#include "tfm_exc_num.h"
 #include "tfm_nspm.h"
 #include "tfm_ns_client_ext.h"
 #include "tfm_ns_ctx.h"

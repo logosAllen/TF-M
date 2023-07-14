@@ -13,6 +13,7 @@ install(DIRECTORY ${CMAKE_BINARY_DIR}/bin/
 
 set(INTERFACE_INC_DIR ${CMAKE_SOURCE_DIR}/interface/include)
 set(INTERFACE_SRC_DIR ${CMAKE_SOURCE_DIR}/interface/src)
+set(NS_CLIENT_EXT_DIR    ${CMAKE_SOURCE_DIR}/secure_fw/spm/ns_client_ext)
 
 set(INSTALL_INTERFACE_INC_DIR    ${TFM_INSTALL_PATH}/interface/include)
 set(INSTALL_INTERFACE_SRC_DIR    ${TFM_INSTALL_PATH}/interface/src)
@@ -57,6 +58,12 @@ if (TFM_PARTITION_NS_AGENT_MAILBOX)
                         ${INTERFACE_INC_DIR}/multi_core/tfm_ns_mailbox_test.h
                         ${CMAKE_BINARY_DIR}/generated/interface/include/tfm_mailbox_config.h
             DESTINATION ${INSTALL_INTERFACE_INC_DIR})
+    if (TFM_NS_MANAGE_NSID)
+        install(FILES       ${NS_CLIENT_EXT_DIR}/tfm_ns_ctx.h
+                            ${CMAKE_SOURCE_DIR}/secure_fw/spm/include/tfm_exc_num.h
+                            ${CMAKE_SOURCE_DIR}/secure_fw/spm/include/tfm_nspm.h
+		DESTINATION ${INSTALL_INTERFACE_INC_DIR})
+    endif()
 endif()
 
 if (TFM_PARTITION_PROTECTED_STORAGE)
@@ -123,6 +130,11 @@ if (TFM_PARTITION_NS_AGENT_MAILBOX)
                         ${INTERFACE_SRC_DIR}/multi_core/tfm_multi_core_psa_ns_api.c
                         ${INTERFACE_SRC_DIR}/multi_core/tfm_ns_mailbox_thread.c
             DESTINATION ${INSTALL_INTERFACE_SRC_DIR}/multi_core)
+    if (TFM_NS_MANAGE_NSID)
+        install(FILES       ${NS_CLIENT_EXT_DIR}/tfm_ns_ctx.c
+                            ${NS_CLIENT_EXT_DIR}/tfm_ns_client_ext.c
+                DESTINATION ${INSTALL_INTERFACE_SRC_DIR}/multi_core)
+    endif()
 endif()
 
 if (TFM_PARTITION_NS_AGENT_TZ)
