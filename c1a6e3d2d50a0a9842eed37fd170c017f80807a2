@@ -87,6 +87,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "778ee007_a4822107",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-07-14T17:44:33Z",
+      "side": 1,
+      "message": "Done. Thanks for the pointer",
+      "parentUuid": "079fd298_a1f23180",
+      "range": {
+        "startLine": 202,
+        "startChar": 46,
+        "endLine": 202,
+        "endChar": 58
+      },
+      "revId": "c1a6e3d2d50a0a9842eed37fd170c017f80807a2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "686024ed_85e65c6f",
@@ -152,6 +176,54 @@
         "startChar": 5,
         "endLine": 148,
         "endChar": 28
+      },
+      "revId": "c1a6e3d2d50a0a9842eed37fd170c017f80807a2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da3c33b9_771d7bcc",
+        "filename": "secure_fw/spm/core/psa_api.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-07-14T17:44:33Z",
+      "side": 1,
+      "message": "I got that wrong when I first wrote the patch, too :-)",
+      "parentUuid": "ba580efd_8e87abe6",
+      "range": {
+        "startLine": 148,
+        "startChar": 5,
+        "endLine": 148,
+        "endChar": 28
+      },
+      "revId": "c1a6e3d2d50a0a9842eed37fd170c017f80807a2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81378c10_1f7f3945",
+        "filename": "secure_fw/spm/core/psa_api.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-07-14T17:44:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "686024ed_85e65c6f",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 1
       },
       "revId": "c1a6e3d2d50a0a9842eed37fd170c017f80807a2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
