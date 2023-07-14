@@ -7,6 +7,10 @@
 #ifndef __TFM_NS_CTX_H__
 #define __TFM_NS_CTX_H__
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #include <stdint.h>
 #include <stdbool.h>
 
@@ -67,5 +71,9 @@ bool save_ns_ctx(uint8_t gid, uint8_t tid, uint8_t idx);
  * Return invalid NSID if no context is active.
  */
 int32_t get_nsid_from_active_ns_ctx(void);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif  /* __TFM_NS_CTX_H__ */

@@ -22,7 +22,6 @@ config NS
 
 config TFM_NS_MANAGE_NSID
     bool "Support NSPE OS providing NSPE client_id"
-    depends on !TFM_MULTI_CORE_TOPOLOGY
     help
       An NSPE client_id is provided by the NSPE OS via the SPM or directly
       by the SPM. When `TFM_NS_MANAGE_NSID` is `ON`, TF-M supports NSPE OS

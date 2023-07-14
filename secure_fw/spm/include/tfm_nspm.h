@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2018-2022, Arm Limited. All rights reserved.
- * Copyright (c) 2022 Cypress Semiconductor Corporation (an Infineon company)
+ * Copyright (c) 2022-2023 Cypress Semiconductor Corporation (an Infineon company)
  * or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -9,6 +9,10 @@
 
 #ifndef __TFM_NSPM_H__
 #define __TFM_NSPM_H__
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 #include <stdint.h>
 
@@ -40,6 +44,8 @@
 #define __tfm_nspm_secure_gateway_attributes__ \
         __attribute__((cmse_nonsecure_entry))
 #endif /* !defined(__ARMCC_VERSION) && !defined(__ICCARM__) */
+#else
+#define __tfm_nspm_secure_gateway_attributes__
 #endif /* CONFIG_TFM_USE_TRUSTZONE */
 
 /**
@@ -54,5 +60,9 @@ void tfm_nspm_ctx_init(void);
  *         returned in case of error.
  */
 int32_t tfm_nspm_get_current_client_id(void);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /* __TFM_NSPM_H__ */
