@@ -22,6 +22,30 @@
       },
       "revId": "5cc248721c4af9079408bd15c69424c2bccf2184",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af6d9da4_a45dda76",
+        "filename": "bl1/bl1_1/scripts/create_provisioning_bundle.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000708
+      },
+      "writtenOn": "2023-07-14T10:07:50Z",
+      "side": 1,
+      "message": "I\u0027ve tried len(bl1_2), python throws an type error. That\u0027s why I changed it. The big endian didn\u0027t give me any issue during boot so I assumed it was big endian 😊 \n\nHere is the error(for len(bl1_2));\nTypeError: object of type \u0027int\u0027 has no len()",
+      "parentUuid": "b3c36378_2a76ab15",
+      "range": {
+        "startLine": 56,
+        "startChar": 75,
+        "endLine": 56,
+        "endChar": 78
+      },
+      "revId": "5cc248721c4af9079408bd15c69424c2bccf2184",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
