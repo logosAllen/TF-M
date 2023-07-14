@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "611fe5cf_6370078b",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_hmac.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-07-14T10:32:12Z",
+      "side": 1,
+      "message": "should we do an hash_uninit? (and then perform an hash_init() before restoring the state in other APIs?",
+      "range": {
+        "startLine": 62,
+        "startChar": 8,
+        "endLine": 62,
+        "endChar": 43
+      },
+      "revId": "50ace8eda4c64437bb0d1bcf5e228754c90eee45",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
