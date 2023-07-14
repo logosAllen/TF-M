@@ -26,6 +26,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b30fd7eb_b94bdd9e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-07-14T08:17:48Z",
+      "side": 1,
+      "message": "If we need to implement an API for memory check, please do not mix it with the existing HAL:\n\n- The existing HAL (Not a good name but historic, need an update) is TFM-specific. So the new `HAL` is an agent-specific item. It can be put under platform folder but at least the header file should be put properly (a standalone file to spm hal headers), and decide if needs to get involved into FIH at the beginning.\n\n- We can pick a new name for it, such as PAL/pal/platform abstraction layer, or platform functionality layer (pfl).",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 5
+      },
+      "revId": "c1a6e3d2d50a0a9842eed37fd170c017f80807a2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5be5875f_c073acfa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-07-14T08:17:48Z",
+      "side": 1,
+      "message": "As a staging patch, this looks like not in a proper order.\n\nEventually, when agent API is implemented, there should be just a signal setting code in the backend reply. so the big updates in this patch will be removed.",
+      "revId": "c1a6e3d2d50a0a9842eed37fd170c017f80807a2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "686024ed_85e65c6f",
         "filename": "secure_fw/spm/core/psa_api.c",
         "patchSetId": 7
