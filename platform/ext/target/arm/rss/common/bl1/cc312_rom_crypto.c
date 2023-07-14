@@ -192,6 +192,8 @@ static int32_t aes_256_ecb_encrypt(enum tfm_bl1_key_id_t key_id,
     cc3xx_aes_set_output_buffer(ciphertext, ciphertext_length);
     cc3xx_aes_update(plaintext, ciphertext_length);
     cc3xx_aes_finish(NULL);
+
+    return 0;
 }
 
 /* This is a counter-mode KDF complying with NIST SP800-108 where the PRF is a
