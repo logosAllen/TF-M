@@ -46,6 +46,30 @@
       },
       "revId": "5cc248721c4af9079408bd15c69424c2bccf2184",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9895dd7_1ae7b263",
+        "filename": "bl1/bl1_1/scripts/create_provisioning_bundle.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-07-14T10:23:21Z",
+      "side": 1,
+      "message": "bl1_2 _definitely_ shouldn\u0027t be an int. Can you send me the exact line you use?\n\nThat\u0027s surprising that it worked, but the CS1K CPU is little-endian so we should use that.",
+      "parentUuid": "af6d9da4_a45dda76",
+      "range": {
+        "startLine": 56,
+        "startChar": 75,
+        "endLine": 56,
+        "endChar": 78
+      },
+      "revId": "5cc248721c4af9079408bd15c69424c2bccf2184",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
