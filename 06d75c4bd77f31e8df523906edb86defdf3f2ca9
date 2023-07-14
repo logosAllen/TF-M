@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74c48c23_e937ef5c",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-14T09:15:40Z",
+      "side": 1,
+      "message": "I don\u0027t think \"special\" is proper here.\nIn general, every type of the services is \"special\" to each Secure Partition.\nProbably, \"Some other type of services\" and \"SOME_ROT_A_SERVICE_TYP\"?",
+      "range": {
+        "startLine": 434,
+        "startChar": 4,
+        "endLine": 435,
+        "endChar": 51
+      },
+      "revId": "06d75c4bd77f31e8df523906edb86defdf3f2ca9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
