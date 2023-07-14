@@ -34,11 +34,6 @@
         EXC_RETURN_S | EXC_RETURN_DCRS |                        \
         EXC_RETURN_FTYPE | EXC_RETURN_ES
 
-/* Exception numbers */
-#define EXC_NUM_THREAD_MODE                     (0)
-#define EXC_NUM_SVCALL                          (11)
-#define EXC_NUM_PENDSV                          (14)
-
 #define SCB_ICSR_ADDR                    (0xE000ED04)
 #define SCB_ICSR_PENDSVSET_BIT           (0x10000000)
 
