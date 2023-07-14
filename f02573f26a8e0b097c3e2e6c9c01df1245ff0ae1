@@ -166,6 +166,30 @@
       },
       "revId": "f02573f26a8e0b097c3e2e6c9c01df1245ff0ae1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a87377fe_7c8b46bc",
+        "filename": "secure_fw/spm/core/psa_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-14T05:46:39Z",
+      "side": 1,
+      "message": "Nice catch, thanks for both.",
+      "parentUuid": "c74c3ae8_5f82780d",
+      "range": {
+        "startLine": 206,
+        "startChar": 4,
+        "endLine": 206,
+        "endChar": 22
+      },
+      "revId": "f02573f26a8e0b097c3e2e6c9c01df1245ff0ae1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
