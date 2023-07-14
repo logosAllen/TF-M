@@ -16,6 +16,7 @@
 #include <inttypes.h>
 #include "fih.h"
 #include "tfm_hal_device_header.h"
+#include "tfm_exc_num.h"
 #include "cmsis_compiler.h"
 
 #if defined(__ARM_ARCH_8_1M_MAIN__) || \
@@ -208,16 +209,6 @@ __STATIC_INLINE uint32_t __save_disable_irq(void)
 __STATIC_INLINE void __restore_irq(uint32_t status)
 {
     __ASM volatile ("msr primask, %0" :: "r" (status) : "memory");
-}
-
-__attribute__ ((always_inline))
-__STATIC_INLINE uint32_t __get_active_exc_num(void)
-{
-    IPSR_Type IPSR;
-
-    /* if non-zero, exception is active. NOT banked S/NS */
-    IPSR.w = __get_IPSR();
-    return IPSR.b.ISR;
 }
 
 __attribute__ ((always_inline))

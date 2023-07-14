@@ -29,11 +29,6 @@ extern uint32_t psp_limit;
 /* processor mode for return: 0=Handler mode 1=Thread mod. */
 #define EXC_RETURN_MODE                         (1UL << 3)
 
-/* Exception numbers */
-#define EXC_NUM_THREAD_MODE                     (0)
-#define EXC_NUM_SVCALL                          (11)
-#define EXC_NUM_PENDSV                          (14)
-
 #define SCB_ICSR_ADDR                           (0xE000ED04)
 #define SCB_ICSR_PENDSVSET_BIT                  (0x10000000)
 
