@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc1537eb_5208a213",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-14T06:43:04Z",
+      "side": 0,
+      "message": "I think this is the message which confused Chris.\nThis is a normal case, the SPM delivers messeaged as long as the type \u003e\u003d PSA_IPC_CALL, in addition to PSA_IPC_CONNECT and PSA_IPC_DISCONNECT.\n\nIn fact, it should not panic() here either, should return PROGRAMMER_ERROR instead as a client is calling psa_call with a wrong type parameter.",
+      "range": {
+        "startLine": 464,
+        "startChar": 12,
+        "endLine": 464,
+        "endChar": 46
+      },
+      "revId": "dcb0c7eeb838a9769bd6d82012a4c1dbdddea730",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
