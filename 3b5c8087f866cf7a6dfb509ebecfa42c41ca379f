@@ -16,6 +16,29 @@
       "message": "This one is more of a proof-of-concept than anything. A lot of it does a similar job to https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/21962 which takes a more robust approach",
       "revId": "3b5c8087f866cf7a6dfb509ebecfa42c41ca379f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ed5538e_6fee0926",
+        "filename": "secure_fw/spm/core/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-14T07:50:13Z",
+      "side": 1,
+      "message": "A global ns_client_id for mailbox agent perhaps is not a good choice.\n\nConceptually, on a single Armv8-M trustzone based platform, NS client is constant while S is running. Therefore it makes sense to define a global ns_client_id in S side.\nOn a dual-core or even more complicated system, NSPE is running independently from S side. NS clients vary while S is running. A global ns_mailbox_client_id just indicates the client ID in current ongoing mailbox request and there could be multiple mailbox request pending.\n\nIf there are multiple NS mailbox agent, IIUC, it could require multiple global ns_client_ids. It then further requires those function to identify those ns_client_id, which brings in more code to identify NS mailbox agent.\n\nSo I\u0027d like to rework those APIs a bit to enable NS mailbox agent to pass ns_client_id as a function argument.\nAs NS mailbox agent functionalities can become even more powerful, it is a good time now to split agent routine a bit from those of other partitions.\n\nLet other normal partitions continue to call tfm_spm_client_psa_connect() and let NS agent call a dedicated mailbox_client_psa_connect().\nMost parts of those 2 functions are identical but expect the ns client id part. The step to check if it is a ns_caller can be simplified in both functions.",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 29
+      },
+      "revId": "3b5c8087f866cf7a6dfb509ebecfa42c41ca379f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
