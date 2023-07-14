@@ -190,6 +190,30 @@
       },
       "revId": "f02573f26a8e0b097c3e2e6c9c01df1245ff0ae1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2890c5f_5da44731",
+        "filename": "secure_fw/spm/core/psa_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-14T06:10:21Z",
+      "side": 1,
+      "message": "Sorry, Chris, I didn\u0027t notice the second comment from you.\nHowever, your understanding is not 100% correct.\nThe \"type\" here is either PSA_IPC_CONNECT/DISCONNECT when the clients call psa_connect/psa_close, or the \"type\" parameter from the psa_call made by clients.\nWhen the type comes from psa_call, it can be any value that \u003e\u003d PSA_IPC_CALL (0).\nAs for what value corresponds to what RoT Service, it is defined by the Secure Partitions.\nSo from the SPM\u0027s point of view, any value that \u003e\u003d PSA_IPC_CALL is valid.\nAnd it\u0027s the Secure Partitions\u0027 responsibility to check whether the value of \"type\" is valid.\n\nAs for the MM-IOVEC APIs, the check is there because only requests made by psa_call have in/out_vecs that Secure Partitions can map.\n\nAnd to be strict, the example in tfm_secure_partition_addition.rst has nothing wrong.\nHowever, it could explain better.\nLet\u0027s continue in that patch.",
+      "parentUuid": "a87377fe_7c8b46bc",
+      "range": {
+        "startLine": 206,
+        "startChar": 4,
+        "endLine": 206,
+        "endChar": 22
+      },
+      "revId": "f02573f26a8e0b097c3e2e6c9c01df1245ff0ae1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
