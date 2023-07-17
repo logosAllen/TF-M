@@ -16,6 +16,23 @@
       "message": "Hello, is this a ready-for-review patch?\nI see some code style issues and was going to post comments and then I found it might be still WIP.\nIf it is, please set to WIP status so that people wouldn\u0027t really comment on the details.",
       "revId": "6c008c4fbc95ace973f49ee0a1636e30d093c25a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01f8d850_ee326b76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-07-17T07:16:00Z",
+      "side": 1,
+      "message": "Hello Chris,\n\nDo you have a similar patch to this? Is there a recommended order in this patch series?\n\nhttps://review.trustedfirmware.org/q/topic:%22mailbox_api%22+(status:open%20OR%20status:merged)\n\n\n/Ken\n",
+      "revId": "6c008c4fbc95ace973f49ee0a1636e30d093c25a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
