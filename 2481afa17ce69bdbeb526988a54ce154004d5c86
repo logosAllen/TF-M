@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cffdc534_38a33700",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-07-17T08:22:36Z",
+      "side": 1,
+      "message": "Hmm, there is an existing configuration in https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/config/config_base.cmake#n97. Does that configuration not work?",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 55
+      },
+      "revId": "2481afa17ce69bdbeb526988a54ce154004d5c86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
