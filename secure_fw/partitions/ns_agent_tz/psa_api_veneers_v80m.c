@@ -12,7 +12,7 @@
 #include "config_impl.h"
 #include "security_defs.h"
 #include "svc_num.h"
-#include "utilities.h"
+#include "core_utilities.h"
 
 #include "psa/client.h"
 

@@ -20,7 +20,7 @@
 #include "tfm_hal_platform.h"
 #include "tfm_rpc.h"
 #include "ffm/backend.h"
-#include "utilities.h"
+#include "core_utilities.h"
 #include "memory_symbols.h"
 #include "load/partition_defs.h"
 #include "load/service_defs.h"
@@ -214,7 +214,7 @@ static thrd_fn_t partition_init(struct partition_t *p_pt,
     thrd_fn_t thrd_entry;
 
     (void)param;
-    SPM_ASSERT(p_pt);
+    CORE_ASSERT(p_pt);
 
 #if CONFIG_TFM_DOORBELL_API == 1
     p_pt->signals_allowed |= PSA_DOORBELL;
@@ -243,8 +243,8 @@ static thrd_fn_t ns_agent_tz_init(struct partition_t *p_pt,
     thrd_fn_t thrd_entry;
 
     (void)service_setting;
-    SPM_ASSERT(p_pt);
-    SPM_ASSERT(param);
+    CORE_ASSERT(p_pt);
+    CORE_ASSERT(param);
 
 #if (CONFIG_TFM_PSA_API_CROSS_CALL == 1)
     /* Get the context from ns_agent_tz */
@@ -299,7 +299,7 @@ uint32_t backend_system_run(void)
     fih_int fih_rc = FIH_FAILURE;
 
 #if CONFIG_TFM_PSA_API_CROSS_CALL == 1
-    SPM_ASSERT(SPM_THREAD_CONTEXT);
+    CORE_ASSERT(SPM_THREAD_CONTEXT);
 #endif
 
     /* Init thread callback function. */

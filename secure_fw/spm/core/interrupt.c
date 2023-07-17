@@ -17,7 +17,7 @@
 #include "tfm_hal_interrupt.h"
 #include "tfm_hal_isolation.h"
 #include "thread.h"
-#include "utilities.h"
+#include "core_utilities.h"
 
 #include "load/spm_load_api.h"
 #include "ffm/backend.h"

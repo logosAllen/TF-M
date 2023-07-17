@@ -10,7 +10,7 @@
 #include "dma350_privileged_config.h"
 #include "dma350_lib.h"
 #include "device_definition.h"
-#include "utilities.h"
+#include "core_utilities.h"
 
 #ifndef RSS_DMA_MIN_SIZE
 #define RSS_DMA_MIN_SIZE 1024

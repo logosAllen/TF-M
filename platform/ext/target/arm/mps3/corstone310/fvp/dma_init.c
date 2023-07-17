@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#include "utilities.h"
+#include "core_utilities.h"
 #include "platform_s_device_definition.h"
 #include "platform_base_address.h"
 #include "dma350_drv.h"

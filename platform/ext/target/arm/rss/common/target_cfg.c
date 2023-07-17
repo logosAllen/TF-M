@@ -18,7 +18,7 @@
  */
 
 #include "cmsis.h"
-#include "utilities.h"
+#include "core_utilities.h"
 #include "target_cfg.h"
 #include "Driver_PPC.h"
 #include "Driver_MPC.h"

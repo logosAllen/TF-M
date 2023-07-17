@@ -10,7 +10,7 @@
 #include "ffm/psa_api.h"
 #include "spm.h"
 #include "load/service_defs.h"
-#include "utilities.h"
+#include "core_utilities.h"
 #include "tfm_hal_isolation.h"
 
 const void *tfm_spm_partition_psa_map_invec(psa_handle_t msg_handle,

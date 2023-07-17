@@ -132,7 +132,7 @@ void spm_free_connection(struct connection_t *p_connection)
 {
     struct critical_section_t cs_assert = CRITICAL_SECTION_STATIC_INIT;
 
-    SPM_ASSERT(p_connection != NULL);
+    CORE_ASSERT(p_connection != NULL);
 
     CRITICAL_SECTION_ENTER(cs_assert);
     /* Back handle buffer to pool */

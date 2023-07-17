@@ -9,7 +9,7 @@
  */
 #include "ffm/psa_api.h"
 #include "spm.h"
-#include "utilities.h"
+#include "core_utilities.h"
 #include "tfm_hal_isolation.h"
 
 size_t tfm_spm_partition_psa_read(psa_handle_t msg_handle, uint32_t invec_idx,

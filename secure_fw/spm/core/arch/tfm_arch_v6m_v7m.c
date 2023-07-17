@@ -8,7 +8,7 @@
 #include <inttypes.h>
 #include "compiler_ext_defs.h"
 #include "security_defs.h"
-#include "utilities.h"
+#include "core_utilities.h"
 #include "spm.h"
 #include "tfm_arch.h"
 #include "tfm_hal_device_header.h"

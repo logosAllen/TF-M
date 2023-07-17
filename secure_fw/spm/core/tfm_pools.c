@@ -13,7 +13,7 @@
 #include "psa/service.h"
 #include "internal_status_code.h"
 #include "cmsis_compiler.h"
-#include "utilities.h"
+#include "core_utilities.h"
 #include "lists.h"
 #include "tfm_pools.h"
 

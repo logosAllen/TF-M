@@ -12,7 +12,7 @@
 #include "ffm/agent_api.h"
 #include "ffm/psa_api.h"
 #include "tfm_rpc.h"
-#include "utilities.h"
+#include "core_utilities.h"
 #include "load/partition_defs.h"
 #include "tfm_psa_call_pack.h"
 
@@ -46,14 +46,14 @@ uint32_t tfm_rpc_psa_framework_version(void)
 
 uint32_t tfm_rpc_psa_version(const struct client_call_params_t *params)
 {
-    SPM_ASSERT(params != NULL);
+    CORE_ASSERT(params != NULL);
 
     return tfm_spm_client_psa_version(params->sid);
 }
 
 psa_status_t tfm_rpc_psa_call(const struct client_call_params_t *params)
 {
-    SPM_ASSERT(params != NULL);
+    CORE_ASSERT(params != NULL);
     /* TODO: Is the lifetime of this variable appropriate ? */
     const struct client_vectors vecs = {
         .in_vec = params->in_vec,
@@ -77,7 +77,7 @@ psa_status_t tfm_rpc_psa_call(const struct client_call_params_t *params)
 
 psa_status_t tfm_rpc_psa_connect(const struct client_call_params_t *params)
 {
-    SPM_ASSERT(params != NULL);
+    CORE_ASSERT(params != NULL);
 
     return agent_psa_connect(params->sid,
                              params->version,
@@ -87,7 +87,7 @@ psa_status_t tfm_rpc_psa_connect(const struct client_call_params_t *params)
 
 void tfm_rpc_psa_close(const struct client_call_params_t *params)
 {
-    SPM_ASSERT(params != NULL);
+    CORE_ASSERT(params != NULL);
 
     tfm_spm_client_psa_close(params->handle);
 }

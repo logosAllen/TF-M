@@ -14,7 +14,7 @@
 #include "tfm_arch.h"
 #include "tfm_core_trustzone.h"
 #include "tfm_svcalls.h"
-#include "utilities.h"
+#include "core_utilities.h"
 #include "load/spm_load_api.h"
 #include "interrupt.h"
 #include "tfm_boot_data.h"

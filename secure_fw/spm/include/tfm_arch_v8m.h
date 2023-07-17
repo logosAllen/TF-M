@@ -12,7 +12,7 @@
 
 #include "cmsis_compiler.h"
 #include "tfm_core_trustzone.h"
-#include "utilities.h"
+#include "core_utilities.h"
 
 #define EXC_RETURN_RES1                         (0x1FFFFUL << 7)
 
@@ -144,7 +144,7 @@ __STATIC_INLINE void tfm_arch_set_msplim(uint32_t msplim)
  */
 __STATIC_INLINE uintptr_t arch_seal_thread_stack(uintptr_t stk)
 {
-    SPM_ASSERT((stk & 0x7) == 0);
+    CORE_ASSERT((stk & 0x7) == 0);
     stk -= TFM_STACK_SEALED_SIZE;
 
     *((uint32_t *)stk)       = TFM_STACK_SEAL_VALUE;
@@ -163,7 +163,7 @@ __STATIC_INLINE uintptr_t arch_seal_thread_stack(uintptr_t stk)
  */
 __STATIC_INLINE void tfm_arch_check_msp_sealing(void)
 {
-    SPM_ASSERT(*(uint64_t *)(&__STACK_SEAL) == __TZ_STACK_SEAL_VALUE);
+    CORE_ASSERT(*(uint64_t *)(&__STACK_SEAL) == __TZ_STACK_SEAL_VALUE);
 }
 
 #endif

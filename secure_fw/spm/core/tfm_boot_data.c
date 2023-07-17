@@ -13,7 +13,7 @@
 #include "tfm_api.h"
 #include "psa_manifest/pid.h"
 #include "internal_status_code.h"
-#include "utilities.h"
+#include "core_utilities.h"
 #include "psa/service.h"
 #include "thread.h"
 #include "spm.h"

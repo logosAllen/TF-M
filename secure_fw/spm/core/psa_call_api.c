@@ -14,7 +14,7 @@
 #include "ffm/psa_api.h"
 #include "tfm_hal_isolation.h"
 #include "tfm_psa_call_pack.h"
-#include "utilities.h"
+#include "core_utilities.h"
 
 extern struct service_t *stateless_services_ref_tbl[];
 

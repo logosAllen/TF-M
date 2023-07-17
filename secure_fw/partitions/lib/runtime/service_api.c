@@ -9,7 +9,7 @@
 #include "service_api.h"
 #include "psa/service.h"
 #include "svc_num.h"
-#include "utilities.h"
+#include "core_utilities.h"
 
 __attribute__((naked))
 int32_t tfm_core_get_boot_data(uint8_t major_type,

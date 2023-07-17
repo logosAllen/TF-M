@@ -6,7 +6,7 @@
  */
 #include "cmsis.h"
 #include "exception_info.h"
-#include "utilities.h"
+#include "core_utilities.h"
 
 void C_HardFault_Handler(void)
 {

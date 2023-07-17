@@ -11,7 +11,7 @@
 #include "tfm_spe_openamp_interface.h"
 #include "tfm_multi_core.h"
 #include "tfm_spm_log.h"
-#include "utilities.h"
+#include "core_utilities.h"
 
 static void *registered_msg = NULL;
 
@@ -48,7 +48,7 @@ static const void *get_caller_private_data(int32_t client_id)
 {
     if (!registered_msg) {
         SPMLOG_ERRMSG("FATAL_ERROR: Map pointer cannot be NULL.\r\n");
-        SPM_ASSERT(0);
+        CORE_ASSERT(0);
     }
 
     return registered_msg;

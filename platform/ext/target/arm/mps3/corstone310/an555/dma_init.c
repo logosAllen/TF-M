@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#include "utilities.h"
+#include "core_utilities.h"
 #include "target_cfg.h"
 
 /*------------------- DMA configuration functions -------------------------*/

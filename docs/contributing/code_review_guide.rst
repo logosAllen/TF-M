@@ -208,6 +208,7 @@ Topic          Justification
 ============== ====================================================
 Boot           `bl2/*` or `bl1/*`
 Build          For build system related purpose.
+Core           SPM, HAL and TFM booting code.
 Docs           All \*.rst changes.
 Dualcpu        Dual-cpu related changes.
 HAL            Generic HAL interface/implementation changes.

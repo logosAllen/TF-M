@@ -20,7 +20,7 @@
 #include "load/partition_defs.h"
 #include "load/service_defs.h"
 #include "load/interrupt_defs.h"
-#include "utilities.h"
+#include "core_utilities.h"
 #include "ffm/backend.h"
 #include "ffm/psa_api.h"
 #include "tfm_rpc.h"

@@ -9,7 +9,7 @@
 #include "security_defs.h"
 #include "tfm_arch.h"
 #include "tfm_core_trustzone.h"
-#include "utilities.h"
+#include "core_utilities.h"
 #include "config_impl.h"
 
 #if defined(__ICCARM__) && (CONFIG_TFM_FLOAT_ABI >= 1)

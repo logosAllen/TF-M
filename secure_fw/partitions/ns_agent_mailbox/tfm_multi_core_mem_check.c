@@ -16,7 +16,7 @@
 #include "tfm_hal_multi_core.h"
 #include "tfm_multi_core.h"
 #include "tfm_arch.h"
-#include "utilities.h"
+#include "core_utilities.h"
 
 #ifndef TFM_LVL
 #error TFM_LVL is not defined!

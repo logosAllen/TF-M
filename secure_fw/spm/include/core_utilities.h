@@ -1,11 +1,11 @@
 /*
- * Copyright (c) 2018-2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2023, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
  */
-#ifndef __TFM_UTILS_H__
-#define __TFM_UTILS_H__
+#ifndef __CORE_UTILS_H__
+#define __CORE_UTILS_H__
 
 #include <stdbool.h>
 #include <string.h>
@@ -19,7 +19,7 @@ void tfm_core_panic(void);
 
 /* SPM assert */
 #ifndef NDEBUG
-#define SPM_ASSERT(cond)                                                    \
+#define CORE_ASSERT(cond)                                                    \
             do {                                                            \
                 if (!(cond)) {                                              \
                     SPMLOG_INFMSG("Assert:");                               \
@@ -30,7 +30,7 @@ void tfm_core_panic(void);
                 }                                                           \
             } while (0)
 #else
-#define SPM_ASSERT(cond)
+#define CORE_ASSERT(cond)
 #endif
 
 /* Get container structure start address from member */
@@ -57,4 +57,4 @@ void *spm_memcpy(void *dest, const void *src, size_t n);
 void *spm_memset(void *s, int c, size_t n);
 #endif /* spm_memset */
 
-#endif /* __TFM_UTILS_H__ */
+#endif /* __CORE_UTILS_H__ */

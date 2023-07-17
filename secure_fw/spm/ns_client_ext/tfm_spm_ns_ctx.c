@@ -11,7 +11,7 @@
 #include "tfm_nspm.h"
 #include "tfm_ns_ctx.h"
 #include "tfm_ns_client_ext.h"
-#include "utilities.h"
+#include "core_utilities.h"
 #include "tfm_arch.h"
 #include "tfm_hal_platform.h"
 

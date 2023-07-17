@@ -17,7 +17,7 @@
 #include "tfm_hal_device_header.h"
 #include "tfm_arch.h"
 #include "tfm_svcalls.h"
-#include "utilities.h"
+#include "core_utilities.h"
 
 #if !defined(__ARM_ARCH_8M_BASE__)
 #error "Unsupported ARM Architecture."

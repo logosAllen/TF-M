@@ -19,7 +19,7 @@
 #include "tfm_arch.h"
 #include "tfm_hal_device_header.h"
 #include "tfm_svcalls.h"
-#include "utilities.h"
+#include "core_utilities.h"
 #include "core_ext.h"
 
 #if !defined(__ARM_ARCH_8M_MAIN__) && !defined(__ARM_ARCH_8_1M_MAIN__)

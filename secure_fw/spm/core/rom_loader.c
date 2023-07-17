@@ -16,7 +16,7 @@
 #include "spm.h"
 #include "tfm_hal_interrupt.h"
 #include "tfm_plat_defs.h"
-#include "utilities.h"
+#include "core_utilities.h"
 #include "ffm/backend.h"
 #include "load/partition_defs.h"
 #include "load/spm_load_api.h"

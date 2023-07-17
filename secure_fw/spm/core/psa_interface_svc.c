@@ -11,7 +11,7 @@
 #include "runtime_defs.h"
 #include "svc_num.h"
 #include "tfm_psa_call_pack.h"
-#include "utilities.h"
+#include "core_utilities.h"
 #include "psa/client.h"
 #include "psa/lifecycle.h"
 #include "psa/service.h"

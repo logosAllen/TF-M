@@ -7,7 +7,7 @@
 
 #include "cmsis.h"
 #include "target_cfg.h"
-#include "utilities.h"
+#include "core_utilities.h"
 #include "exception_info.h"
 
 void C_MPC_Handler(void)

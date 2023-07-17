@@ -11,7 +11,7 @@
 #include "tfm_spm_log.h"
 #include "spu.h"
 #include "exception_info.h"
-#include "utilities.h"
+#include "core_utilities.h"
 
 static void spu_dump_context(void)
 {

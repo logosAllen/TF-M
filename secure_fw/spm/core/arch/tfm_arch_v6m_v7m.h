@@ -10,7 +10,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include "cmsis_compiler.h"
-#include "utilities.h"
+#include "core_utilities.h"
 
 #if !TFM_MULTI_CORE_TOPOLOGY
 #error "Armv6-M/Armv7-M can only support multi-core TF-M now."
@@ -144,7 +144,7 @@ __STATIC_INLINE void tfm_arch_set_msplim(uint32_t msplim)
  */
 __STATIC_INLINE uintptr_t arch_seal_thread_stack(uintptr_t stk)
 {
-    SPM_ASSERT((stk & 0x7) == 0);
+    CORE_ASSERT((stk & 0x7) == 0);
     return stk;
 }
 
