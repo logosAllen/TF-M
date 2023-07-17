@@ -33,6 +33,24 @@
       "message": "Hello Chris,\n\nDo you have a similar patch to this? Is there a recommended order in this patch series?\n\nhttps://review.trustedfirmware.org/q/topic:%22mailbox_api%22+(status:open%20OR%20status:merged)\n\n\n/Ken\n",
       "revId": "6c008c4fbc95ace973f49ee0a1636e30d093c25a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0917d9d7_f7d29a9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-07-17T17:17:01Z",
+      "side": 1,
+      "message": "Hi Ken,\n\nThis patch should probably replace most of my patch https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/21974 I think\n\nAs for ordering, I\u0027m not certain. I think https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/21287 probably makes sense to be merged next. Then maybe this one before https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/21907 ?",
+      "parentUuid": "01f8d850_ee326b76",
+      "revId": "6c008c4fbc95ace973f49ee0a1636e30d093c25a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
