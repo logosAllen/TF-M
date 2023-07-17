@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bcaad7e_14654d53",
+        "filename": "platform/ext/target/arm/rss/common/otp_lcm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-07-17T12:56:03Z",
+      "side": 1,
+      "message": "Looks like the conversion to word-indexing is inside the otp_read so it should be offset +\u003d sizeof(buf)",
+      "range": {
+        "startLine": 284,
+        "startChar": 8,
+        "endLine": 284,
+        "endChar": 50
+      },
+      "revId": "33dd2e4d6545dbbf41c7e4eaeb5cdcac9eee484c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
