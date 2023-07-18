@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9ddab56_03d9936b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-07-18T09:25:07Z",
+      "side": 1,
+      "message": "When we tried to go through the implementation and then found the original design is a bit ideal that wants to cover so many unnecessary cases. Actually, we can simplify it by adding some constraints. The obvious change is the in-progress status is not needed anymore, hence we can just return PSA_SUCCESS to the agent API caller and then require it to fetch services reply by a psa_get.",
+      "revId": "75f01dd60b018cfd8e7a6f08ef21de62900abfaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
