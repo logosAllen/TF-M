@@ -70,6 +70,30 @@
       },
       "revId": "33dd2e4d6545dbbf41c7e4eaeb5cdcac9eee484c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd51b2d4_9ee76391",
+        "filename": "platform/ext/target/arm/rss/common/otp_lcm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-07-18T11:38:54Z",
+      "side": 1,
+      "message": "Yep you\u0027re totally right... I have no idea why I thought that was a uint32_t*",
+      "parentUuid": "8b88a561_06d2fc66",
+      "range": {
+        "startLine": 284,
+        "startChar": 8,
+        "endLine": 284,
+        "endChar": 50
+      },
+      "revId": "33dd2e4d6545dbbf41c7e4eaeb5cdcac9eee484c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
