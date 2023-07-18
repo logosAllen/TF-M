@@ -46,6 +46,30 @@
       },
       "revId": "33dd2e4d6545dbbf41c7e4eaeb5cdcac9eee484c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b88a561_06d2fc66",
+        "filename": "platform/ext/target/arm/rss/common/otp_lcm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-07-18T11:21:25Z",
+      "side": 1,
+      "message": "offset is just a uint32_t here, and inside lcm_otp_read() it\u0027s divided by 4 to index the array of uint32_t",
+      "parentUuid": "71200b7f_fda252e7",
+      "range": {
+        "startLine": 284,
+        "startChar": 8,
+        "endLine": 284,
+        "endChar": 50
+      },
+      "revId": "33dd2e4d6545dbbf41c7e4eaeb5cdcac9eee484c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
