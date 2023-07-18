@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a826a61_c16ae151",
+        "filename": "platform/ext/target/arm/rss/common/cpak_generator/cpak_generator.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-07-18T15:04:53Z",
+      "side": 1,
+      "message": "nit: split the parameters across two lines for readability, same for the one below",
+      "revId": "fba912e54f310c03493caff16f298b3c93faa79b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64c3c0f8_a3fa91b1",
+        "filename": "platform/ext/target/arm/rss/common/rss_key_derivation.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-07-18T15:04:53Z",
+      "side": 1,
+      "message": "HUK",
+      "range": {
+        "startLine": 150,
+        "startChar": 38,
+        "endLine": 150,
+        "endChar": 41
+      },
+      "revId": "fba912e54f310c03493caff16f298b3c93faa79b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
