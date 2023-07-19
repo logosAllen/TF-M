@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ca8ce3a_a16443db",
+        "filename": "platform/ext/target/arm/rss/common/cpak_generator/cpak_generator.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-07-19T13:27:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a826a61_c16ae151",
+      "revId": "fba912e54f310c03493caff16f298b3c93faa79b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64c3c0f8_a3fa91b1",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-07-18T15:04:53Z",
       "side": 1,
       "message": "HUK",
+      "range": {
+        "startLine": 150,
+        "startChar": 38,
+        "endLine": 150,
+        "endChar": 41
+      },
+      "revId": "fba912e54f310c03493caff16f298b3c93faa79b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6489d01f_50daf11d",
+        "filename": "platform/ext/target/arm/rss/common/rss_key_derivation.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-07-19T13:27:16Z",
+      "side": 1,
+      "message": "This has to be the GUK - we\u0027re combining partial HUK challenges shared, and if we did this derivation by the HUK then the different RSSes would get different keys\n\nOriginally this was a hash function invocation only, but using a GUK derivation is more DPA resistant.",
+      "parentUuid": "64c3c0f8_a3fa91b1",
       "range": {
         "startLine": 150,
         "startChar": 38,
