@@ -8,7 +8,7 @@
 #include "cmsis.h"
 #include "target_cfg.h"
 #include "utilities.h"
-#include "exception_info.h"
+#include "exception_info.h" // Must be the last include because of the IAR pragma
 
 void C_MPC_Handler(void)
 {
