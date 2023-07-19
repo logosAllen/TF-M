@@ -547,6 +547,13 @@ upgrade is described in :doc:`secure boot </design_docs/booting/tfm_secure_boot>
 
 --------------
 
+Provisioning unique values with bundles
+=======================================
+The provisioning bundle generation depends on pyelftools that's have to be installed::
+    pip3 install pyelftools
+
+--------------
+
 .. _Arm Development Studio: https://developer.arm.com/tools-and-software/embedded/arm-development-studio
 .. _Arm Development Studio Documentation: https://developer.arm.com/tools-and-software/embedded/arm-development-studio/learn/docs
 .. _Fixed Virtual Platforms: https://developer.arm.com/tools-and-software/simulation-models/fixed-virtual-platforms
