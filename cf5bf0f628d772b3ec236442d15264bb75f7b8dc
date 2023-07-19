@@ -1,0 +1,285 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32eae6b8_bfd7b7ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-19T07:08:28Z",
+      "side": 1,
+      "message": "Thread",
+      "range": {
+        "startLine": 7,
+        "startChar": 18,
+        "endLine": 7,
+        "endChar": 25
+      },
+      "revId": "cf5bf0f628d772b3ec236442d15264bb75f7b8dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "688ed26f_24f6725a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-19T07:08:28Z",
+      "side": 1,
+      "message": "in",
+      "range": {
+        "startLine": 7,
+        "startChar": 30,
+        "endLine": 7,
+        "endChar": 33
+      },
+      "revId": "cf5bf0f628d772b3ec236442d15264bb75f7b8dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48440719_02e46113",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-19T07:08:28Z",
+      "side": 1,
+      "message": "isolation level 2/3",
+      "range": {
+        "startLine": 7,
+        "startChar": 34,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "cf5bf0f628d772b3ec236442d15264bb75f7b8dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a83dfe06_fb39a316",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-19T07:08:28Z",
+      "side": 1,
+      "message": "Imo, \"once\" is unnecessary here. The commit message shall describe your patch\u0027s implementation and purpose. It is a fact, rather than an assumption.\n\n    Execute SVC handler in Thread mode, to respond high-priority events faster.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 5
+      },
+      "revId": "cf5bf0f628d772b3ec236442d15264bb75f7b8dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c725b80f_b6161afa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-19T07:08:28Z",
+      "side": 1,
+      "message": "And please put more details to describe your implementation.\nIt is a critical change and your description is quite significant and helpful to others.",
+      "revId": "cf5bf0f628d772b3ec236442d15264bb75f7b8dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f83322a8_d29a5309",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-19T07:08:28Z",
+      "side": 1,
+      "message": "A little concern about these 2 static variables.\nIIUC, actually they are based on the assumption that prepare_to_thread_mode() and svc_func_return_to_handler_mode() are always paired and not interrupted by some operations which will touch these 2 variables. Can it be guaranteed? Please document it here.\n\nIs there any other place to store these 2 temporary values?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 25
+      },
+      "revId": "cf5bf0f628d772b3ec236442d15264bb75f7b8dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0994cff7_26d7420b",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-19T07:08:28Z",
+      "side": 1,
+      "message": "Can you move this function to line 263?\n\nUsually static functions are collected together and normal functions are gathered after them.",
+      "range": {
+        "startLine": 67,
+        "startChar": 5,
+        "endLine": 67,
+        "endChar": 24
+      },
+      "revId": "cf5bf0f628d772b3ec236442d15264bb75f7b8dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6117b1af_5eea1d23",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-19T07:08:28Z",
+      "side": 1,
+      "message": "Please wrap !\u003d operation as \u003d\u003d in line 88",
+      "revId": "cf5bf0f628d772b3ec236442d15264bb75f7b8dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fffab093_3d5a960e",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-19T07:08:28Z",
+      "side": 1,
+      "message": "It would be more clear to put a comment here to describe what in ctx[0],[1],[2],[3].",
+      "revId": "cf5bf0f628d772b3ec236442d15264bb75f7b8dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e50afcc_cc25cb15",
+        "filename": "secure_fw/spm/core/tfm_svcalls.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-19T07:08:28Z",
+      "side": 1,
+      "message": "Please avoid using doxygen style for internal functions.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 9
+      },
+      "revId": "cf5bf0f628d772b3ec236442d15264bb75f7b8dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf80e486_7c59893f",
+        "filename": "secure_fw/spm/core/tfm_svcalls.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-19T07:08:28Z",
+      "side": 1,
+      "message": "If it does be a *post* process, tfm_svc_func_post() shall be more specific.\nOtherwise, please give a more specific description, such as return from SVC handler, blabla.",
+      "range": {
+        "startLine": 24,
+        "startChar": 14,
+        "endLine": 24,
+        "endChar": 18
+      },
+      "revId": "cf5bf0f628d772b3ec236442d15264bb75f7b8dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "156e885b_08f8b0a5",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-19T07:08:28Z",
+      "side": 1,
+      "message": "Please wrap sp_val and exc_ret_code with (), since there is a (uint32_t) type cast. The interpretation may vary if sp_val and exc_ret_code are also macros to be extended.",
+      "range": {
+        "startLine": 163,
+        "startChar": 40,
+        "endLine": 163,
+        "endChar": 46
+      },
+      "revId": "cf5bf0f628d772b3ec236442d15264bb75f7b8dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fe0c5d8_08b94955",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-19T07:08:28Z",
+      "side": 1,
+      "message": "an",
+      "range": {
+        "startLine": 174,
+        "startChar": 11,
+        "endLine": 174,
+        "endChar": 12
+      },
+      "revId": "cf5bf0f628d772b3ec236442d15264bb75f7b8dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
