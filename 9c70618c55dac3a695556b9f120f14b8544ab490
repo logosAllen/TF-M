@@ -33,6 +33,24 @@
       "message": "A dummy question: is eRPC uart config also required in SPE?",
       "revId": "9c70618c55dac3a695556b9f120f14b8544ab490",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f750f672_de24d7f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-19T09:09:45Z",
+      "side": 1,
+      "message": "No. Only for the NSPE, to know which UART is used to communicate with the host machine.",
+      "parentUuid": "7bb356a0_edf0e875",
+      "revId": "9c70618c55dac3a695556b9f120f14b8544ab490",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
