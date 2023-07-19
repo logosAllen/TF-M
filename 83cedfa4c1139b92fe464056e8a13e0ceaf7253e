@@ -46,6 +46,30 @@
       },
       "revId": "83cedfa4c1139b92fe464056e8a13e0ceaf7253e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dddd8a6_28616087",
+        "filename": "docs/getting_started/tfm_getting_started.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-19T11:55:52Z",
+      "side": 1,
+      "message": "To be honest, this change brings complexities to my local tests.\nWhen I run several test configs one by one automatically, the build log will be flushed by the following test log and a test log will be flushed away by the next build log.\nIt is difficult for me to check build log if the test failed. It is more difficult for me to check if a particular test passed as it has been flushed away by later logs.\n\nBesides, those test logs are still dumped in another terminals in my local environment. So there are 2 identical logs. I\u0027d prefer to see those logs in separated terminals instead of mixing them together.\n\nSo can you specify a strong reason to add these 2 lines?\nThe existing commands run well and nobody raises any issue. These 2 lines look optional but do change the logging behavior.\nIt might help fix issue in some scenarios but also bring troubles in others. I\u0027d suggest to add a note to notify readers that these 2 lines can be added if required, rather than inserting them into the instructions as mandatory ones.",
+      "parentUuid": "cb7b5ac5_fb92b95e",
+      "range": {
+        "startLine": 338,
+        "startChar": 0,
+        "endLine": 339,
+        "endChar": 58
+      },
+      "revId": "83cedfa4c1139b92fe464056e8a13e0ceaf7253e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
