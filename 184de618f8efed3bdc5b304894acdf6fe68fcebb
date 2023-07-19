@@ -34,6 +34,190 @@
       "parentUuid": "b8f362fe_6e0cb0ca",
       "revId": "184de618f8efed3bdc5b304894acdf6fe68fcebb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d95408e9_4d611afd",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-19T06:41:54Z",
+      "side": 1,
+      "message": "I guess this should be IS_AGENT_API_CALL because in theory mailbox agents are allowed to call FF-M APIs.\nI\u0027m not sure if is_tfm_rpc_msg equals to IS_AGENT_API_CALL and I have no idea how to be an AGENT_API_CALL.",
+      "range": {
+        "startLine": 182,
+        "startChar": 8,
+        "endLine": 182,
+        "endChar": 22
+      },
+      "revId": "184de618f8efed3bdc5b304894acdf6fe68fcebb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5edcb58_995238cb",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-19T06:41:54Z",
+      "side": 1,
+      "message": "With the simplification of the Agent APIs https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/22035, I\u0027m wondering if PSA_SUCCESS could be good enough to represent the IN_PROGRESS status since every RoT Service has to be enqueued and the Agent APIs return from SPM directly.\n\nAnd is the backend_wait_signals needed as well for Agent API calls?\nOf course, the return value needs to be discarded if the call is needed.",
+      "range": {
+        "startLine": 183,
+        "startChar": 14,
+        "endLine": 183,
+        "endChar": 38
+      },
+      "revId": "184de618f8efed3bdc5b304894acdf6fe68fcebb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7cfb563_8e0373da",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-19T06:41:54Z",
+      "side": 1,
+      "message": "Isn\u0027t rhandle used to store \"client_data\"?",
+      "range": {
+        "startLine": 200,
+        "startChar": 20,
+        "endLine": 200,
+        "endChar": 28
+      },
+      "revId": "184de618f8efed3bdc5b304894acdf6fe68fcebb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f7a24dd_57189b2e",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-19T06:41:54Z",
+      "side": 1,
+      "message": "I guess this assumes the Agents do not provide any services.\nI\u0027m not sure if we have this rule.",
+      "range": {
+        "startLine": 202,
+        "startChar": 46,
+        "endLine": 202,
+        "endChar": 55
+      },
+      "revId": "184de618f8efed3bdc5b304894acdf6fe68fcebb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca936216_f71dbdee",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-19T06:41:54Z",
+      "side": 1,
+      "message": "Does this code equal to\nwhile (node-\u003ep_handles !\u003d NULL) {\n    node \u003d node-\u003ep_handles;\n}\nnode-\u003ep_handles \u003d handle;",
+      "range": {
+        "startLine": 205,
+        "startChar": 12,
+        "endLine": 209,
+        "endChar": 37
+      },
+      "revId": "184de618f8efed3bdc5b304894acdf6fe68fcebb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb800b69_3f65c3af",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-19T06:41:54Z",
+      "side": 1,
+      "message": "I guess this is expected to return STATUS_NEED_SCHEDULE.\nBut I\u0027m not sure it would as the backend_wait_signal was not called in backend_messaging.",
+      "range": {
+        "startLine": 213,
+        "startChar": 15,
+        "endLine": 213,
+        "endChar": 36
+      },
+      "revId": "184de618f8efed3bdc5b304894acdf6fe68fcebb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c22d3bc2_d611773e",
+        "filename": "secure_fw/spm/core/psa_api.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-19T06:41:54Z",
+      "side": 1,
+      "message": "I don\u0027t think this reply_value can be relied on.\nI\u0027ve already come up with the following case where this value is overridden.\n1. The first requested RoT Service starts to reply and the value is set.\n2. A new mailbox interrupt arrives and the Agent has higher priority.\n3. The Agent requests the new service which has also higher priority than the first one.\n4. The second RoT Service replies, and set the same \"reply_value\" (the Agent\u0027s)\n5. The previous one was lost.\nI guess the reply value has to been stored in the handle.",
+      "range": {
+        "startLine": 147,
+        "startChar": 25,
+        "endLine": 147,
+        "endChar": 36
+      },
+      "revId": "184de618f8efed3bdc5b304894acdf6fe68fcebb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50e32554_5a05de03",
+        "filename": "secure_fw/spm/core/psa_api.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-19T06:41:54Z",
+      "side": 1,
+      "message": "Please add some explanation on this.",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 1
+      },
+      "revId": "184de618f8efed3bdc5b304894acdf6fe68fcebb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
