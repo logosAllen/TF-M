@@ -22,6 +22,30 @@
       },
       "revId": "83cedfa4c1139b92fe464056e8a13e0ceaf7253e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb7b5ac5_fb92b95e",
+        "filename": "docs/getting_started/tfm_getting_started.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-19T07:22:13Z",
+      "side": 1,
+      "message": "The first is to redirect UART0 output to stdout so that you can see logs.\nThe second is to automatically terminate the FVP when EOT is output:\nhttps://git.trustedfirmware.org/TF-M/tf-m-tests.git/tree/app/test_app.c#n40",
+      "parentUuid": "59caceeb_3510e1d1",
+      "range": {
+        "startLine": 338,
+        "startChar": 0,
+        "endLine": 339,
+        "endChar": 58
+      },
+      "revId": "83cedfa4c1139b92fe464056e8a13e0ceaf7253e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
