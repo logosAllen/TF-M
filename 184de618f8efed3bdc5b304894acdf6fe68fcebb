@@ -61,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "41394007_0b1cc518",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-07-19T22:06:42Z",
+      "side": 1,
+      "message": "This is actually unchanged from the existing logic - I just swapped the \"if\" and \"else\" parts to get rid of the negation.\n\ntfm_rpc.c is only built as part of ns_agent_mailbox. is_tfm_rpc_msg() is a test for a message from ns_agent_mailbox (it tests the caller_data in the connection, which is only ever set by ns_agent_mailbox).\n\nI think you\u0027re right that the correct test here is whether the call is through the agent API (and therefore asynchronous). We could introduce an \"IS_AGENT_API_CALL()\" macro, even if it\u0027s just a rename of is_tfm_rpc_msg(). I\u0027m not sure where we would define that, though...",
+      "parentUuid": "d95408e9_4d611afd",
+      "range": {
+        "startLine": 182,
+        "startChar": 8,
+        "endLine": 182,
+        "endChar": 22
+      },
+      "revId": "184de618f8efed3bdc5b304894acdf6fe68fcebb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5edcb58_995238cb",
         "filename": "secure_fw/spm/core/backend_ipc.c",
         "patchSetId": 9
@@ -72,6 +96,30 @@
       "writtenOn": "2023-07-19T06:41:54Z",
       "side": 1,
       "message": "With the simplification of the Agent APIs https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/22035, I\u0027m wondering if PSA_SUCCESS could be good enough to represent the IN_PROGRESS status since every RoT Service has to be enqueued and the Agent APIs return from SPM directly.\n\nAnd is the backend_wait_signals needed as well for Agent API calls?\nOf course, the return value needs to be discarded if the call is needed.",
+      "range": {
+        "startLine": 183,
+        "startChar": 14,
+        "endLine": 183,
+        "endChar": 38
+      },
+      "revId": "184de618f8efed3bdc5b304894acdf6fe68fcebb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4fc92d4_aa7855f9",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-07-19T22:06:42Z",
+      "side": 1,
+      "message": "Yes, assuming that change is adopted this would change to PSA_SUCCESS.\n\nThe backend_wait_signals() call is not needed for agent API calls because its purpose is to determine whether to block the running partition to wait for work to complete but in the agent API case we never want to do that.",
+      "parentUuid": "f5edcb58_995238cb",
       "range": {
         "startLine": 183,
         "startChar": 14,
@@ -107,6 +155,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "009d280f_dcdf8b14",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-07-19T22:06:42Z",
+      "side": 1,
+      "message": "Not yet, at least.\nAt this point, client_data doesn\u0027t get stored at all. The existing mechanism is used, which uses caller_data.",
+      "parentUuid": "e7cfb563_8e0373da",
+      "range": {
+        "startLine": 200,
+        "startChar": 20,
+        "endLine": 200,
+        "endChar": 28
+      },
+      "revId": "184de618f8efed3bdc5b304894acdf6fe68fcebb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f7a24dd_57189b2e",
         "filename": "secure_fw/spm/core/backend_ipc.c",
         "patchSetId": 9
@@ -118,6 +190,30 @@
       "writtenOn": "2023-07-19T06:41:54Z",
       "side": 1,
       "message": "I guess this assumes the Agents do not provide any services.\nI\u0027m not sure if we have this rule.",
+      "range": {
+        "startLine": 202,
+        "startChar": 46,
+        "endLine": 202,
+        "endChar": 55
+      },
+      "revId": "184de618f8efed3bdc5b304894acdf6fe68fcebb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5713f3b_ee00809b",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-07-19T22:06:42Z",
+      "side": 1,
+      "message": "I originally introduced a new list for asynchronous connections, but Sherry suggested using p_handles instead - https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/21907/comment/079fd298_a1f23180/\n\nThat rule feels reasonable to me. The purpose of the agent is to act as a proxy for the NSPE, and proxies by definition should be transparent. Maybe the answer is to make that explicit somewhere?",
+      "parentUuid": "0f7a24dd_57189b2e",
       "range": {
         "startLine": 202,
         "startChar": 46,
@@ -174,6 +270,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1069e60b_49d85341",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-07-19T22:06:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ca936216_f71dbdee",
+      "range": {
+        "startLine": 205,
+        "startChar": 12,
+        "endLine": 209,
+        "endChar": 37
+      },
+      "revId": "184de618f8efed3bdc5b304894acdf6fe68fcebb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb800b69_3f65c3af",
@@ -187,6 +307,30 @@
       "writtenOn": "2023-07-19T06:41:54Z",
       "side": 1,
       "message": "I guess this is expected to return STATUS_NEED_SCHEDULE.\nBut I\u0027m not sure it would as the backend_wait_signal was not called in backend_messaging.",
+      "range": {
+        "startLine": 213,
+        "startChar": 15,
+        "endLine": 213,
+        "endChar": 36
+      },
+      "revId": "184de618f8efed3bdc5b304894acdf6fe68fcebb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be47b8ad_a76cfdae",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-07-19T22:06:42Z",
+      "side": 1,
+      "message": "Not necessarily. It flags the signal as asserted. Whether it returns STATUS_NEED_SCHEDULE depends on whether the agent has called psa_wait() yet or not. In practice, of course, if it hasn\u0027t yet made that call it\u0027s already runnable anyway.\n\nI guess the key point is that the agent has to explicitly call psa_wait() to tell SPM that it\u0027s ready to handle asynchronous responses to earlier requests.",
+      "parentUuid": "cb800b69_3f65c3af",
       "range": {
         "startLine": 213,
         "startChar": 15,
@@ -222,6 +366,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b4c7eda_3d822b22",
+        "filename": "secure_fw/spm/core/psa_api.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-07-19T22:06:42Z",
+      "side": 1,
+      "message": "docs/design_docs/services/secure_partition_manager.rst states that \"The `NS Agent` ... runs with the second-lowest priority under `IPC model implementation` (The IDLE thread has the lowest priority)\", so I don\u0027t believe that this exact scenario is possible.\n\nWe could have multiple responses waiting for the agent to pick them up, though, so I think you\u0027re right that it needs to be stored in the handle.",
+      "parentUuid": "c22d3bc2_d611773e",
+      "range": {
+        "startLine": 147,
+        "startChar": 25,
+        "endLine": 147,
+        "endChar": 36
+      },
+      "revId": "184de618f8efed3bdc5b304894acdf6fe68fcebb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50e32554_5a05de03",
         "filename": "secure_fw/spm/core/psa_api.c",
         "patchSetId": 9
@@ -233,6 +401,30 @@
       "writtenOn": "2023-07-19T06:41:54Z",
       "side": 1,
       "message": "Please add some explanation on this.",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 1
+      },
+      "revId": "184de618f8efed3bdc5b304894acdf6fe68fcebb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74f3fa64_c54c0960",
+        "filename": "secure_fw/spm/core/psa_api.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-07-19T22:06:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "50e32554_5a05de03",
       "range": {
         "startLine": 273,
         "startChar": 0,
