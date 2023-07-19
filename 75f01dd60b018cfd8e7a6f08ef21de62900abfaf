@@ -16,6 +16,29 @@
       "message": "When we tried to go through the implementation and then found the original design is a bit ideal that wants to cover so many unnecessary cases. Actually, we can simplify it by adding some constraints. The obvious change is the in-progress status is not needed anymore, hence we can just return PSA_SUCCESS to the agent API caller and then require it to fetch services reply by a psa_get.",
       "revId": "75f01dd60b018cfd8e7a6f08ef21de62900abfaf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8767bbc_08fbfc3c",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-19T02:21:49Z",
+      "side": 1,
+      "message": "What if the status code is returned from SPM, which means there is no message delivered to the RoT Service because of errors.\nAnd then there would be no ACK messege either.\nAnd then this request would be \"lost\" - no reply to client.",
+      "range": {
+        "startLine": 261,
+        "startChar": 14,
+        "endLine": 261,
+        "endChar": 34
+      },
+      "revId": "75f01dd60b018cfd8e7a6f08ef21de62900abfaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
