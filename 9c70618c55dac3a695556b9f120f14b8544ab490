@@ -123,6 +123,24 @@
       "parentUuid": "f298e691_b6a701f7",
       "revId": "9c70618c55dac3a695556b9f120f14b8544ab490",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "642dca2a_074ffde2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-20T03:33:52Z",
+      "side": 1,
+      "message": "\u003e It\u0027s required only when they want to use the RPC test framework.\n\u003e When they do, it\u0027s their responsibility to provide the configuration anyway.\n\nDoesn\u0027t it imply that this eRPC config shall be put under eRPC folder in tests?\nIn the entire TF-M SPE, there is none of eRPC configs. No other config in TF-M relies on this config file, vice versa. Why shall this config file be put under secure side?\n\nThis config file is only used in NSPE and only used in eRPC. It doesn\u0027t make sense to put it under TF-M and then specially export it to NSPE while building TF-M. How does TF-M build knows whether this file shall be exported? It is actually always exported unconditionally.\n\nSince it is platform specific, it makes sense to move it under eRPC folder: if you want to enable eRPC test for a platform, define its configs under eRPC.",
+      "parentUuid": "0576d651_1222a604",
+      "revId": "9c70618c55dac3a695556b9f120f14b8544ab490",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
