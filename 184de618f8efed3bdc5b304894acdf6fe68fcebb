@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c57853c_edeb2a49",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-20T08:12:25Z",
+      "side": 1,
+      "message": "I think keeping is_tfm_rpc_msg here is OK for now.\nSince a lot of details need to be worked out, we can make the improvements later.",
+      "parentUuid": "41394007_0b1cc518",
+      "range": {
+        "startLine": 182,
+        "startChar": 8,
+        "endLine": 182,
+        "endChar": 22
+      },
+      "revId": "184de618f8efed3bdc5b304894acdf6fe68fcebb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5edcb58_995238cb",
         "filename": "secure_fw/spm/core/backend_ipc.c",
         "patchSetId": 9
@@ -120,6 +144,30 @@
       "side": 1,
       "message": "Yes, assuming that change is adopted this would change to PSA_SUCCESS.\n\nThe backend_wait_signals() call is not needed for agent API calls because its purpose is to determine whether to block the running partition to wait for work to complete but in the agent API case we never want to do that.",
       "parentUuid": "f5edcb58_995238cb",
+      "range": {
+        "startLine": 183,
+        "startChar": 14,
+        "endLine": 183,
+        "endChar": 38
+      },
+      "revId": "184de618f8efed3bdc5b304894acdf6fe68fcebb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25e21eaf_924b1dd5",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-20T08:12:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d4fc92d4_aa7855f9",
       "range": {
         "startLine": 183,
         "startChar": 14,
@@ -214,6 +262,30 @@
       "side": 1,
       "message": "I originally introduced a new list for asynchronous connections, but Sherry suggested using p_handles instead - https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/21907/comment/079fd298_a1f23180/\n\nThat rule feels reasonable to me. The purpose of the agent is to act as a proxy for the NSPE, and proxies by definition should be transparent. Maybe the answer is to make that explicit somewhere?",
       "parentUuid": "0f7a24dd_57189b2e",
+      "range": {
+        "startLine": 202,
+        "startChar": 46,
+        "endLine": 202,
+        "endChar": 55
+      },
+      "revId": "184de618f8efed3bdc5b304894acdf6fe68fcebb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3c57b3a_3ebccc67",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-20T08:12:25Z",
+      "side": 1,
+      "message": "Well, I heard from Ken that later the MB Agents might provide some RoT Services and then this \"p_handles\" would be used to chain the handles of service requests.\n\nBut again, it is OK to use it for the time being.",
+      "parentUuid": "e5713f3b_ee00809b",
       "range": {
         "startLine": 202,
         "startChar": 46,
@@ -331,6 +403,30 @@
       "side": 1,
       "message": "Not necessarily. It flags the signal as asserted. Whether it returns STATUS_NEED_SCHEDULE depends on whether the agent has called psa_wait() yet or not. In practice, of course, if it hasn\u0027t yet made that call it\u0027s already runnable anyway.\n\nI guess the key point is that the agent has to explicitly call psa_wait() to tell SPM that it\u0027s ready to handle asynchronous responses to earlier requests.",
       "parentUuid": "cb800b69_3f65c3af",
+      "range": {
+        "startLine": 213,
+        "startChar": 15,
+        "endLine": 213,
+        "endChar": 36
+      },
+      "revId": "184de618f8efed3bdc5b304894acdf6fe68fcebb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0908207_f3829864",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-20T08:12:25Z",
+      "side": 1,
+      "message": "Ah, I got it.\nWhen the Agent calls the Agent APIs, it has to call psa_wait() to make the schedule to let the RoT Service run.\nSo at this point, the Agent should be already waiting for signals.\nThus, the backend_wait_signals() is not needed either.\n\nWell, these actually reflect what is async APIs - the async APIs do not \"wait\" for anything.\nSo the SPM does not need wait_signal and assert_signal for them.",
+      "parentUuid": "be47b8ad_a76cfdae",
       "range": {
         "startLine": 213,
         "startChar": 15,
