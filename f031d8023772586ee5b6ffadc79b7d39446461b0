@@ -16,6 +16,24 @@
       "message": "Hi Chris,\nCan this patch be applied at the top of https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/21907?",
       "revId": "f031d8023772586ee5b6ffadc79b7d39446461b0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65249e37_b1b874ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-07-20T22:46:38Z",
+      "side": 1,
+      "message": "I was thinking maybe this one before that one, but I\u0027m ok either way.\n\nI do think https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/21287 should go in next\n\nI tried cherry-picking this one on top of 21907, and it almost worked. I created https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/22117 to fix it. So we could merge those three patches of mine (21287, 21907 and 22117) and then this one.",
+      "parentUuid": "7b93d554_1ab9344a",
+      "revId": "f031d8023772586ee5b6ffadc79b7d39446461b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
