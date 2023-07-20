@@ -34,6 +34,24 @@
       "parentUuid": "7b60175f_cb8c9965",
       "revId": "991417f37bb7035ef6c10eee78afb58973008663",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1341b762_3a7084a7",
+        "filename": "secure_fw/spm/core/psa_interface_cross.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-20T03:35:16Z",
+      "side": 1,
+      "message": "Sorry. I mean that you add indentation before __asem volatie(. It can tell readers where this macro body begins.",
+      "parentUuid": "7f3e520f_9e1d2033",
+      "revId": "991417f37bb7035ef6c10eee78afb58973008663",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
