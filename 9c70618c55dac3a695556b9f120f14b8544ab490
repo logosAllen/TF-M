@@ -105,6 +105,24 @@
       "parentUuid": "e887741e_d83caea1",
       "revId": "9c70618c55dac3a695556b9f120f14b8544ab490",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0576d651_1222a604",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-20T02:46:33Z",
+      "side": 1,
+      "message": "This file is *optional*.\nIt\u0027s required only when they want to use the RPC test framework.\nWhen they do, it\u0027s their responsibility to provide the configuration anyway.\nAnd the configuration in this file should be fixed. It is an integration-level config file.",
+      "parentUuid": "f298e691_b6a701f7",
+      "revId": "9c70618c55dac3a695556b9f120f14b8544ab490",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
