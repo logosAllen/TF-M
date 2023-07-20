@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fbe593a6_16b488fb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-07-20T03:09:59Z",
+      "side": 1,
+      "message": "Let\u0027s no mentioning URL here in case there are changes in the domain name or path. You can just put the file name: \u0027mailbox_ns_agent_update\u0027 as the hint and users can search for it.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 93
+      },
+      "revId": "37183ce8e70618728f2709103d3a1889a1ec6070",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcbab717_962c4526",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-07-20T03:09:59Z",
+      "side": 1,
+      "message": "Hi Chris,\n\nCould you check if you can apply some of your changes based on this?\n\nThe API should work in this patch; but there are some TODOs as you can see in the change - should have less affect to your patches.",
+      "revId": "37183ce8e70618728f2709103d3a1889a1ec6070",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e5b81b19_5e8ea334",
         "filename": "secure_fw/partitions/lib/runtime/psa_api_ipc.c",
         "patchSetId": 5
@@ -14,6 +54,29 @@
       "writtenOn": "2023-07-19T09:54:16Z",
       "side": 1,
       "message": "Please add a blank line.",
+      "revId": "37183ce8e70618728f2709103d3a1889a1ec6070",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aae2ccce_ff8078c6",
+        "filename": "secure_fw/partitions/lib/runtime/psa_api_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-07-20T03:09:59Z",
+      "side": 1,
+      "message": "nit: make \u0027vecs\u0027 align with \u0027handle\u0027 in the above line would makes it look neat.",
+      "range": {
+        "startLine": 40,
+        "startChar": 42,
+        "endLine": 40,
+        "endChar": 46
+      },
       "revId": "37183ce8e70618728f2709103d3a1889a1ec6070",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -54,6 +117,23 @@
         "endLine": 92,
         "endChar": 30
       },
+      "revId": "37183ce8e70618728f2709103d3a1889a1ec6070",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2376a8e2_880e8419",
+        "filename": "secure_fw/spm/core/agent_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-07-20T03:09:59Z",
+      "side": 1,
+      "message": "Add some comments above these globals:\n\n  /*\n   * TODO: these global variables will be replaced with\n   * local storage mechanism after depended patches\n   * are done. Before that, only ONE Mailbox NS Agent\n   * is allowed in the system.\n   */",
       "revId": "37183ce8e70618728f2709103d3a1889a1ec6070",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
