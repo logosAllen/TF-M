@@ -70,6 +70,30 @@
       },
       "revId": "83cedfa4c1139b92fe464056e8a13e0ceaf7253e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0914e6f_5b312c32",
+        "filename": "docs/getting_started/tfm_getting_started.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-20T03:20:43Z",
+      "side": 1,
+      "message": "As an \"advanced\" developer, you don\u0027t have to follow exactly this document.\nThis is for people who are \"getting started\".\nWhen Jason followed the instructions to run the fast model, he didn\u0027t see any log outputs.\nThis only happens on a Linux machine, of course. That\u0027s why you didn\u0027t see in for the Windows part. And I\u0027m also curious why nobody has ever raised this.\n\nOK, let\u0027s add some separate descriptions for these two parameters.",
+      "parentUuid": "4dddd8a6_28616087",
+      "range": {
+        "startLine": 338,
+        "startChar": 0,
+        "endLine": 339,
+        "endChar": 58
+      },
+      "revId": "83cedfa4c1139b92fe464056e8a13e0ceaf7253e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
