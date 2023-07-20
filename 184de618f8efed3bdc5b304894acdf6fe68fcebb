@@ -486,6 +486,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3dac4884_c4f84c08",
+        "filename": "secure_fw/spm/core/psa_api.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-07-20T15:32:38Z",
+      "side": 1,
+      "message": "Hmmm. I don\u0027t think we can just move the existing reply_value into the connection, because query_state() doesn\u0027t get passed the connection, only the thread. That points towards a reply_value in the partition for the synchronous case and in the connection for the asynchronous case, which is a bit of a mess.",
+      "parentUuid": "4b4c7eda_3d822b22",
+      "range": {
+        "startLine": 147,
+        "startChar": 25,
+        "endLine": 147,
+        "endChar": 36
+      },
+      "revId": "184de618f8efed3bdc5b304894acdf6fe68fcebb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50e32554_5a05de03",
         "filename": "secure_fw/spm/core/psa_api.c",
         "patchSetId": 9
