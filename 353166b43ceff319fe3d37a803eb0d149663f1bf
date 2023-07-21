@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe76e073_d2c5f547",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/kmu_drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-07-21T08:21:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "630a82a0_a58aead3",
+      "revId": "353166b43ceff319fe3d37a803eb0d149663f1bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bb3e8d2_a073b1c7",
@@ -35,6 +53,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70906be8_09afc61c",
+        "filename": "platform/ext/target/arm/rss/common/provisioning/bl1_provisioning.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-07-21T08:21:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bb3e8d2_a073b1c7",
+      "revId": "353166b43ceff319fe3d37a803eb0d149663f1bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a5f00d8_912dae4a",
@@ -48,6 +84,30 @@
       "writtenOn": "2023-07-20T17:59:20Z",
       "side": 1,
       "message": "Is same key being used for encrypting both CM and DM bundle?",
+      "range": {
+        "startLine": 72,
+        "startChar": 33,
+        "endLine": 72,
+        "endChar": 49
+      },
+      "revId": "353166b43ceff319fe3d37a803eb0d149663f1bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "367b28b4_4070c6d8",
+        "filename": "platform/ext/target/arm/rss/common/provisioning/bundle_dm/CMakeLists.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-07-21T08:21:10Z",
+      "side": 1,
+      "message": "They\u0027re encrypted with keys that are both derived from the same key (the actual derivation is done inside the provisioning script.)",
+      "parentUuid": "5a5f00d8_912dae4a",
       "range": {
         "startLine": 72,
         "startChar": 33,
