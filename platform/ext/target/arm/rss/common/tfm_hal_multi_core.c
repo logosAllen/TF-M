@@ -19,3 +19,20 @@ void tfm_hal_wait_for_ns_cpu_ready(void)
     /* Nothing to do, all necessary synchronization done by BL2 */
     return;
 }
+
+void tfm_hal_get_secure_access_attr(const void *p, size_t s,
+                                    struct mem_attr_info_t *p_attr)
+{
+    /* Check static memory layout to get memory attributes */
+    tfm_get_secure_mem_region_attr(p, s, p_attr);
+#if TFM_LVL >= 2
+    p_attr->is_mpu_enabled = true;
+#endif
+}
+
+void tfm_hal_get_ns_access_attr(const void *p, size_t s,
+                                struct mem_attr_info_t *p_attr)
+{
+    /* Check static memory layout to get memory attributes */
+    tfm_get_ns_mem_region_attr(p, s, p_attr);
+}
