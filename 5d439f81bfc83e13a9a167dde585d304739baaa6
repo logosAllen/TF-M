@@ -34,6 +34,24 @@
       "parentUuid": "2a60e008_74eed811",
       "revId": "5d439f81bfc83e13a9a167dde585d304739baaa6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d4c1619_f4c1e17f",
+        "filename": "secure_fw/spm/core/psa_call_api.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-07-21T23:23:42Z",
+      "side": 0,
+      "message": "I added https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/22157 to add those checks inside the agent API",
+      "parentUuid": "40f397af_d917bf25",
+      "revId": "5d439f81bfc83e13a9a167dde585d304739baaa6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
