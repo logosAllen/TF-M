@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a60e008_74eed811",
+        "filename": "secure_fw/spm/core/psa_call_api.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-21T03:06:05Z",
+      "side": 0,
+      "message": "A bit concern about removing this check.\nIt would be mandatory, required by PSA FF-M.",
+      "revId": "5d439f81bfc83e13a9a167dde585d304739baaa6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}

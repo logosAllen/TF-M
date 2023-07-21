@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "597d54bd_2bda8a7a",
+        "filename": "secure_fw/spm/core/psa_api.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-21T03:06:05Z",
+      "side": 1,
+      "message": "nit: better to set it to a common error value.",
+      "range": {
+        "startLine": 98,
+        "startChar": 23,
+        "endLine": 98,
+        "endChar": 34
+      },
+      "revId": "acae4d199b00c0e13b819acd96c6ec9c2260412e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfdd606e_832ef3bf",
+        "filename": "secure_fw/spm/core/tfm_spe_mailbox.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-21T03:06:05Z",
+      "side": 1,
+      "message": "nit: Can you please extend it as\n\n    if (psa_ret !\u003d PSA_SUCCESS) {\n        sync \u003d true;\n    }\n\nOtherwise, this simplified operation will bring lots of complaints in other stricter check tools.",
+      "range": {
+        "startLine": 194,
+        "startChar": 8,
+        "endLine": 194,
+        "endChar": 38
+      },
+      "revId": "acae4d199b00c0e13b819acd96c6ec9c2260412e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd665314_f2a73c93",
+        "filename": "secure_fw/spm/core/tfm_spe_mailbox.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-21T03:06:05Z",
+      "side": 1,
+      "message": "nit: Single-line comment should put /* */ at the same line.",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 7
+      },
+      "revId": "acae4d199b00c0e13b819acd96c6ec9c2260412e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
