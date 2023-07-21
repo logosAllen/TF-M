@@ -582,6 +582,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ecbcaee_2fb0d863",
+        "filename": "secure_fw/spm/core/psa_api.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-21T02:09:59Z",
+      "side": 1,
+      "message": "Yeah, sorry for being unclear.\nWhen I said \"reply value has to be stored in the handle\", I really meant that it should be \"duplicated\" in connection handle.\nI\u0027m not sure if there is another way out.",
+      "parentUuid": "3dac4884_c4f84c08",
+      "range": {
+        "startLine": 147,
+        "startChar": 25,
+        "endLine": 147,
+        "endChar": 36
+      },
+      "revId": "184de618f8efed3bdc5b304894acdf6fe68fcebb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50e32554_5a05de03",
         "filename": "secure_fw/spm/core/psa_api.c",
         "patchSetId": 9
