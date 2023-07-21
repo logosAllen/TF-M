@@ -78,19 +78,9 @@ SECTIONS
         KEEP(*(.vectors))
         . = ALIGN(4);
         __vectors_end__ = .;
-    } > FLASH
 
-#if defined(S_CODE_VECTOR_TABLE_SIZE)
-    ASSERT(. <= ADDR(.TFM_VECTORS) + S_CODE_VECTOR_TABLE_SIZE, ".TFM_VECTORS section size overflow.")
-    . = ADDR(.TFM_VECTORS) + S_CODE_VECTOR_TABLE_SIZE;
-#endif
-
-#if defined(CONFIG_TFM_USE_TRUSTZONE) && !defined(TFM_LINKER_VENEERS_LOCATION_END)
-    VENEERS()
-#endif
-
-    .copy.table ALIGN(4) :
-    {
+        /* .copy.table */
+        . = ALIGN(4);
         __copy_table_start__ = .;
 #ifdef RAM_VECTORS_SUPPORT
         /* Copy interrupt vectors from flash to RAM */
@@ -116,10 +106,9 @@ SECTIONS
         LONG (SIZEOF(.ER_CODE_SRAM) / 4)
 #endif
         __copy_table_end__ = .;
-    } > FLASH
 
-    .zero.table ALIGN(4) :
-    {
+        /* .zero.table */
+        . = ALIGN(4);
         __zero_table_start__ = .;
         LONG (ADDR(.TFM_BSS))
         LONG (SIZEOF(.TFM_BSS) / 4)
@@ -134,6 +123,15 @@ SECTIONS
 #endif
         __zero_table_end__ = .;
     } > FLASH
+
+#if defined(S_CODE_VECTOR_TABLE_SIZE)
+    ASSERT(. <= ADDR(.TFM_VECTORS) + S_CODE_VECTOR_TABLE_SIZE, ".TFM_VECTORS section size overflow.")
+    . = ADDR(.TFM_VECTORS) + S_CODE_VECTOR_TABLE_SIZE;
+#endif
+
+#if defined(CONFIG_TFM_USE_TRUSTZONE) && !defined(TFM_LINKER_VENEERS_LOCATION_END)
+    VENEERS()
+#endif
 
     /**** Section for holding partition RO load data */
     /*

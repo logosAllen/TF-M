@@ -53,10 +53,7 @@ SECTIONS
         __vectors_end__ = .;
         *startup*(.text*)
         . = ALIGN(4);
-    } > FLASH
 
-    .copy.table : ALIGN(4)
-    {
         __copy_table_start__ = .;
         LONG (LOADADDR(.TFM_DATA))
         LONG (ADDR(.TFM_DATA))
@@ -70,10 +67,8 @@ SECTIONS
         LONG (ADDR(.TFM_APP_ROT_LINKER_DATA))
         LONG (SIZEOF(.TFM_APP_ROT_LINKER_DATA) / 4)
         __copy_table_end__ = .;
-    } > FLASH
 
-    .zero.table : ALIGN(4)
-    {
+        . = ALIGN(4);
         __zero_table_start__ = .;
         LONG (ADDR(.TFM_BSS))
         LONG (SIZEOF(.TFM_BSS) / 4)
