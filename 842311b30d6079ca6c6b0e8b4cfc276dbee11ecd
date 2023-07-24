@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9da7d2f4_fef823be",
+        "filename": "docs/getting_started/tfm_getting_started.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-24T05:57:09Z",
+      "side": 1,
+      "message": "\u003e In case there is no log output.\n\nIIUC, Log output is still there while just no term can receive it.\nPerhaps it can be rephrase a bit to make this case more clear.\n\n    While you are logging a Linux system via SSH, telnet might not be enabled to dump log.\n\nBesides, it is a bit strange that I also use SSH to log on Ubuntu system while the log is always available.",
+      "range": {
+        "startLine": 347,
+        "startChar": 11,
+        "endLine": 347,
+        "endChar": 81
+      },
+      "revId": "842311b30d6079ca6c6b0e8b4cfc276dbee11ecd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b107ef2f_a2f80a05",
+        "filename": "docs/getting_started/tfm_getting_started.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-24T05:57:09Z",
+      "side": 1,
+      "message": "add",
+      "range": {
+        "startLine": 348,
+        "startChar": 11,
+        "endLine": 348,
+        "endChar": 15
+      },
+      "revId": "842311b30d6079ca6c6b0e8b4cfc276dbee11ecd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
