@@ -16,6 +16,24 @@
       "message": "Hi,\n\nAgent API checks the in/out vector with MEM_CHECK_NONSECURE, which is quite specific and affects other Agent API clients.\n\nIdeally, the address mapped into SPE should have the attribute \u0027secure access\u0027, hence it should pass the check with the secure attribute:\n\n                                           +------------------------+\n                                           |  Mailbox NS Agent MMIO |\n  +-----------------+     +----------+     +-----------------+      |\n  | NSPE ADDR SPACE | \u003c\u003d\u003d | SHARED   | \u003d\u003d\u003e |  SPE ADDR SPACE |      |\n  |  (0xA-0xB)      |     | MEMORY   |     |    (0xC-0xD)    |      |\n  +-----------------+     +----------+     +-----------------+------+\n\n\n\"0xC-0xD\" should be claimed as the MMIO asset of Mailbox NS Agent (Will be added into MPU table when booting).\n\nI guess there might be some platforms applies a simplified implementation that:\n\n- SHARED MEMORY can be accessed by SPE always with the address \u00270xA-0xB\u0027.\n\nIn this case \u00270xA-0xB\u0027 should be claimed as an asset of Mailbox NS Agent so SPM will always pass the checking since it is a valid asset of Mailbox NS Agent so it will be appended into the MPU page table.\n\n(Or is there any reason that the address can\u0027t be appended?).\n\nAnd checking if the data in the shared memory is properly placed needs to be done by Mailbox NS Agent itself, before calling psa_agent_psa_* API, not in agent API implementation.",
       "revId": "de8135ecc2421a8e6bd514ee30f0277996e4cf48",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f314ede_ed989640",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-07-24T08:10:47Z",
+      "side": 1,
+      "message": "Sorry, two inaccurate places:\n\n- psa_agent_psa*  -\u003e agent_psa_*\n- MPU table -\u003e MPU region.",
+      "parentUuid": "a3667119_af336447",
+      "revId": "de8135ecc2421a8e6bd514ee30f0277996e4cf48",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
