@@ -119,7 +119,7 @@ int32_t boot_platform_init(void)
 #endif /* CRYPTO_HW_ACCELERATOR */
 
     /* Init KMU */
-    result = bl1_trng_generate_random(prbg_seed, sizeof(prbg_seed));
+    result = cc3xx_rng_get_random(prbg_seed, sizeof(prbg_seed));
     if (result != 0) {
         return result;
     }
