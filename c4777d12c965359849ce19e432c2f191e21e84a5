@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e62d88c_2dfbc97a",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-25T06:58:36Z",
+      "side": 1,
+      "message": "I put \"svc\" here because these functions are called by the SVC handler.\nI guess later these related naming should remove the \"svc\".",
+      "range": {
+        "startLine": 42,
+        "startChar": 34,
+        "endLine": 42,
+        "endChar": 38
+      },
+      "revId": "c4777d12c965359849ce19e432c2f191e21e84a5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ea0351a_4ddaf180",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-25T06:58:36Z",
+      "side": 1,
+      "message": "Should use the exc_ret value which is passed by the original PSA API call.\nYou can refer to the deprivileged FLIH implementation on how this is saved.",
+      "range": {
+        "startLine": 87,
+        "startChar": 11,
+        "endLine": 87,
+        "endChar": 32
+      },
+      "revId": "c4777d12c965359849ce19e432c2f191e21e84a5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bf8deef_63b1dccd",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-25T06:58:36Z",
+      "side": 1,
+      "message": "Putting \"svc\" here is a little bit confusing as this is the context to run in Thread mode.\nSo probably \"psa_api_ctx_ctrl\" should be better.",
+      "range": {
+        "startLine": 93,
+        "startChar": 26,
+        "endLine": 93,
+        "endChar": 29
+      },
+      "revId": "c4777d12c965359849ce19e432c2f191e21e84a5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef7069bf_be8c0021",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-25T06:58:36Z",
+      "side": 1,
+      "message": "Should use SPM stack.\nPlease refer to cross_call_entering_c on how to get the right stack.",
+      "range": {
+        "startLine": 96,
+        "startChar": 14,
+        "endLine": 96,
+        "endChar": 23
+      },
+      "revId": "c4777d12c965359849ce19e432c2f191e21e84a5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b9405b8_98f82d37",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-25T06:58:36Z",
+      "side": 1,
+      "message": "Why not psp_svc directly.",
+      "range": {
+        "startLine": 103,
+        "startChar": 39,
+        "endLine": 103,
+        "endChar": 60
+      },
+      "revId": "c4777d12c965359849ce19e432c2f191e21e84a5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69c94b4a_75e753c7",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-25T06:58:36Z",
+      "side": 1,
+      "message": "I believe you should call the tfm_arch_init_context to do these jobs.\nYour code looks like doing the same.\nOf course, you\u0027ll need to expand tfm_arch_init_context to support more \"params\".",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 102
+      },
+      "revId": "c4777d12c965359849ce19e432c2f191e21e84a5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "608b2601_f6960fc9",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-25T06:58:36Z",
+      "side": 1,
+      "message": "Avoid using \"svc\" anymore.",
+      "range": {
+        "startLine": 115,
+        "startChar": 7,
+        "endLine": 115,
+        "endChar": 15
+      },
+      "revId": "c4777d12c965359849ce19e432c2f191e21e84a5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e917c72b_2208d77a",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-25T06:58:36Z",
+      "side": 1,
+      "message": "I guess you can merge this to prepare_to_thread_mode, it\u0027s not \"hanlding\" anyway.\nAnd perhaps, the naming of prepare_to_thread_mode could be better.",
+      "range": {
+        "startLine": 124,
+        "startChar": 15,
+        "endLine": 124,
+        "endChar": 38
+      },
+      "revId": "c4777d12c965359849ce19e432c2f191e21e84a5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
