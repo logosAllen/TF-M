@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "854b3ea4_43e6c24e",
+        "filename": "docs/getting_started/tfm_getting_started.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-25T02:55:40Z",
+      "side": 1,
+      "message": "Sorry for the nit.\n\nPerhaps this line shall be wrapped into code directive, as line 327 does.\n\n    .. code-block:: bash\n\n       --parameter fvp_mps2.UART0.out_file\u003d/dev/stdout\n\nI checked the current rendered output. It looks weird.\nhttps://ci-builds.trustedfirmware.org/static-files/M5OlmkkWhZ_OxeXjauQIZZVry7vFuiw2m6OluilFkgIxNjkwMjUzNzE2MjYyOjk6YW5vbnltb3VzOmpvYi90Zi1tLWJ1aWxkLWRvY3MvMTA1OTcvYXJ0aWZhY3Q\u003d/trusted-firmware-m/build/docs/user_guide/html/getting_started/index.html",
+      "range": {
+        "startLine": 349,
+        "startChar": 0,
+        "endLine": 349,
+        "endChar": 62
+      },
+      "revId": "4e8f793231a9bb9e1f01af1bb3309d2a80b1c490",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
