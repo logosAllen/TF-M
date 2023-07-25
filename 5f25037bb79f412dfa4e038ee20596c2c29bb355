@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0394ca0e_ce8974c6",
+        "filename": "docs/getting_started/tfm_getting_started.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-25T03:15:31Z",
+      "side": 1,
+      "message": "Thanks for adding this info.\n\nI\u0027m wondering if this shall be moved to `Introduction` section.\nIf you go through this `getting started` page, it gives simple instructions  to set up environment and build/run TF-M binaries.\n\nThis repo section is a piece of pure information/introduction, rather than instructions/guidelines. `Introduction` sounds like a better place.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 12
+      },
+      "revId": "5f25037bb79f412dfa4e038ee20596c2c29bb355",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43bf8e7d_b239f172",
+        "filename": "docs/getting_started/tfm_getting_started.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-25T03:15:31Z",
+      "side": 1,
+      "message": "Additional/extra(?) tools for testing, verification and profiling of TF-M.\n\nEssential tools for developing and building TF-M are kept under trusted-firmware-m. Those are non-essential/extra tools under tf-m-tools.\nTools for TF-M development shall be moved to trusted-firmware-m as they sound like essential one.",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 63
+      },
+      "revId": "5f25037bb79f412dfa4e038ee20596c2c29bb355",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caed8ace_977784bf",
+        "filename": "docs/getting_started/tfm_getting_started.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-25T03:15:31Z",
+      "side": 1,
+      "message": "I\u0027d suggest to quote and rephrase the introduction of tf-m-extras:\n\n  \"The Trusted Firmware-M (TF-M) Extras repository is the extension of the TF-M main repository to host the examples, demonstrations, third-party modules, third-party secure partitions, etc.\"\n\nIn another word, tf-m-extras doesn\u0027t only contain extra partitions, but also consists of demos and examples.\nBesides, \"extra\" partitions is vague. \"3rd-party\" is commonly used.",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 64
+      },
+      "revId": "5f25037bb79f412dfa4e038ee20596c2c29bb355",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "494c2062_6c98e560",
+        "filename": "docs/getting_started/tfm_getting_started.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-25T03:15:31Z",
+      "side": 1,
+      "message": "Imoo, those 2 repos are usually categorized into CI repos.\nSee https://git.trustedfirmware.org/.\n\nThose 2 repos are rarely used or contributed by community developers or vendors. It shall have no impact on TF-M functionalities or vendor features.\n\nI\u0027d suggest to remove them from this list.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 48
+      },
+      "revId": "5f25037bb79f412dfa4e038ee20596c2c29bb355",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
