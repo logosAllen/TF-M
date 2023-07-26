@@ -10,6 +10,7 @@
 
 #include <stdint.h>
 #include "aapcs_local.h"
+#include "async.h"
 #include "critical_section.h"
 #include "compiler_ext_defs.h"
 #include "config_spm.h"
@@ -59,7 +60,7 @@ static uint32_t query_state(struct thread_t *p_thrd, uint32_t *p_retval)
     struct critical_section_t cs_signal = CRITICAL_SECTION_STATIC_INIT;
     struct partition_t *p_pt = NULL;
     uint32_t state = p_thrd->state;
-    psa_signal_t signal_ret = 0;
+    psa_signal_t retval_signals = 0;
 
     /* Get current partition of thread. */
     p_pt = TO_CONTAINER(p_thrd->p_context_ctrl,
@@ -67,25 +68,33 @@ static uint32_t query_state(struct thread_t *p_thrd, uint32_t *p_retval)
 
     CRITICAL_SECTION_ENTER(cs_signal);
 
-    signal_ret = p_pt->signals_waiting & p_pt->signals_asserted;
+    retval_signals = p_pt->signals_waiting & p_pt->signals_asserted;
 
-    if (signal_ret) {
+    if (retval_signals) {
         /*
-         * If the partition is waiting some signals and any of them is asserted,
-         * change thread to be THRD_STATE_RET_VAL_AVAIL and fill the retval. If
-         * the waiting signal is TFM_IPC_REPLY_SIGNAL, it means the Secure
-         * Partition is waiting for the services to be fulfilled, then the
-         * return value comes from the backend_replying() by the server
-         * Partition. For other waiting signals by psa_wait(), the return value
-         * is just the signal.
+         * Signal 'ASYNC_MSG_REPLY' can only be waited in one of below cases:
+         *
+         *   - A common Secure Partition is calling Client API, and the signal
+         *     is **NOT** recorded in 'signals_allowed'. When the backend
+         *     replies the signal in this case, a handle/status value saved in
+         *     'reply_value' is to be returned instead of 'retval_signals'.
+         *
+         *   - An asynchronous component is calling 'psa_wait' with the
+         *     signal among the waiting pattern. The signal is recorded in
+         *     'signals_allowed'.
+         *
+         * Using 'signals_allowed' to check if the target is a common or
+         * asynchronous component.
          */
-        if (signal_ret == TFM_IPC_REPLY_SIGNAL) {
-            p_pt->signals_asserted &= ~TFM_IPC_REPLY_SIGNAL;
+        if ((retval_signals ^ (p_pt->signals_allowed & ASYNC_MSG_REPLY))
+                            == ASYNC_MSG_REPLY) {
+            p_pt->signals_asserted &= ~ASYNC_MSG_REPLY;
             *p_retval = (uint32_t)p_pt->reply_value;
         } else {
-            *p_retval = signal_ret;
+            *p_retval = retval_signals;
         }
 
+        /* Clear 'signals_waiting' to indicate out of waiting stage. */
         p_pt->signals_waiting = 0;
         state = THRD_STATE_RET_VAL_AVAIL;
     } else if (p_pt->signals_waiting != 0) {
@@ -179,7 +188,7 @@ psa_status_t backend_messaging(struct service_t *service,
      */
 
     if (!is_tfm_rpc_msg(handle)) {
-        ret = backend_wait_signals(handle->p_client, TFM_IPC_REPLY_SIGNAL);
+        ret = backend_wait_signals(handle->p_client, ASYNC_MSG_REPLY);
     } else {
         ret = PSA_SUCCESS;
     }
@@ -195,7 +204,7 @@ psa_status_t backend_replying(struct connection_t *handle, int32_t status)
         tfm_rpc_client_call_reply(handle, status);
     } else {
         handle->p_client->reply_value = (uintptr_t)status;
-        return backend_assert_signal(handle->p_client, TFM_IPC_REPLY_SIGNAL);
+        return backend_assert_signal(handle->p_client, ASYNC_MSG_REPLY);
     }
 
     /*
