@@ -85,10 +85,7 @@ FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_memory_check(
  *         check resource accessibility. The platform needs to manage
  *         the settings with internal mechanism, and return a value
  *         to SPM. SPM delivers this value back to platform when
- *         necessary. And SPM checks this value to decide if the
- *         platform-specific settings need to be updated. Hence
- *         multiple partitions can have the same value if they have
- *         the same platform-specific settings, depending on isolation level.
+ *         necessary.
  *
  * \param[in]   p_ldinf           Partition load information.
  * \param[in]   p_boundary        Pointer of the boundary value
@@ -116,15 +113,12 @@ bool tfm_hal_boundary_need_switch(uintptr_t boundary_from,
 /**
  * \brief  Activate one Secure Partition boundary.
  *
- * \param[in]   p_ldinf         Partition load information.
  * \param[in]   boundary        Platform boundary value for partition.
  *
  * \return TFM_HAL_SUCCESS          The isolation boundaries update succeeded.
  *         TFM_HAL_ERROR_GENERIC    Failed to update the isolation boundaries.
  */
-FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_activate_boundary(
-                            const struct partition_load_info_t *p_ldinf,
-                            uintptr_t boundary);
+FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_activate_boundary(uintptr_t boundary);
 #endif /* TFM_ISOLATION_LEVEL > 1 */
 
 #ifdef __cplusplus

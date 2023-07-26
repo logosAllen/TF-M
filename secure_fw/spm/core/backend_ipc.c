@@ -314,7 +314,7 @@ uint32_t backend_system_run(void)
     p_cur_pt = TO_CONTAINER(CURRENT_THREAD->p_context_ctrl,
                             struct partition_t, ctx_ctrl);
 
-    FIH_CALL(tfm_hal_activate_boundary, fih_rc, p_cur_pt->p_ldinf, p_cur_pt->boundary);
+    FIH_CALL(tfm_hal_activate_boundary, fih_rc, p_cur_pt->boundary);
     if (fih_not_eq(fih_rc, fih_int_encode(TFM_HAL_SUCCESS))) {
         tfm_core_panic();
     }
@@ -399,8 +399,7 @@ uint64_t ipc_schedule(void)
          */
         if (tfm_hal_boundary_need_switch(p_part_curr->boundary,
                                          p_part_next->boundary)) {
-            FIH_CALL(tfm_hal_activate_boundary, fih_rc,
-                     p_part_next->p_ldinf, p_part_next->boundary);
+            FIH_CALL(tfm_hal_activate_boundary, fih_rc, p_part_next->boundary);
             if (fih_not_eq(fih_rc, fih_int_encode(TFM_HAL_SUCCESS))) {
                 tfm_core_panic();
             }

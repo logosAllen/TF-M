@@ -13,10 +13,28 @@
 #include "tfm_multi_core.h"
 #include "tfm_hal_isolation.h"
 #include "mpu_config.h"
-#include "mmio_defs.h"
+#include "utilities.h"
 
-#define PROT_BOUNDARY_VAL \
-    ((1U << HANDLE_ATTR_PRIV_POS) & HANDLE_ATTR_PRIV_MASK)
+/* Macros to encode boundary attributes. */
+#define HANDLE_CUSTOMIZE_POS            0
+#define HANDLE_CUSTOMIZE_MASK           (0x1UL << HANDLE_CUSTOMIZE_POS)
+#define HANDLE_ATTR_NS_POS              30
+#define HANDLE_ATTR_NS_MASK             (0x1UL << HANDLE_ATTR_NS_POS)
+#define HANDLE_ATTR_PRIV_POS            31
+#define HANDLE_ATTR_PRIV_MASK           (0x1UL << HANDLE_ATTR_PRIV_POS)
+#define HANDLE_SET_ATTR_PRIV(boundary)                  \
+    ((uintptr_t)((uint32_t)boundary | HANDLE_ATTR_PRIV_MASK | HANDLE_CUSTOMIZE_MASK))
+#define HANDLE_SET_ATTR_NS(boundary)                    \
+    ((uintptr_t)((uint32_t)boundary | HANDLE_ATTR_NS_MASK | HANDLE_CUSTOMIZE_MASK))
+#define HANDLE_IS_PRIV(boundary)                        \
+    ((!!((uint32_t)boundary & HANDLE_CUSTOMIZE_MASK)) & \
+     (!!((uint32_t)boundary & HANDLE_ATTR_PRIV_MASK)))
+#define HANDLE_IS_NS_AGENT(boundary)                    \
+    ((!!((uint32_t)boundary & HANDLE_CUSTOMIZE_MASK)) & \
+     (!!((uint32_t)boundary & HANDLE_ATTR_NS_MASK)))
+#define HANDLE_GET_PLDINFO(boundary)                    \
+    (struct partition_load_info_t *)(boundary &         \
+     ~(HANDLE_CUSTOMIZE_MASK | HANDLE_ATTR_NS_MASK | HANDLE_ATTR_PRIV_MASK))
 
 #ifdef CONFIG_TFM_ENABLE_MEMORY_PROTECT
 
@@ -89,7 +107,7 @@ enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(
 
 #endif /* CONFIG_TFM_ENABLE_MEMORY_PROTECT */
 
-    *p_spm_boundary = (uintptr_t)PROT_BOUNDARY_VAL;
+    *p_spm_boundary = HANDLE_SET_ATTR_PRIV(*p_spm_boundary);
 
     return TFM_HAL_SUCCESS;
 }
@@ -110,11 +128,11 @@ enum tfm_hal_status_t tfm_hal_memory_check(uintptr_t boundary,
         return TFM_HAL_ERROR_INVALID_INPUT;
     }
 
-    if (!((uint32_t)boundary & HANDLE_ATTR_PRIV_MASK)) {
+    if (!HANDLE_IS_PRIV(boundary)) {
         flags |= MEM_CHECK_MPU_UNPRIV;
     }
 
-    if ((uint32_t)boundary & HANDLE_ATTR_NS_MASK) {
+    if (HANDLE_IS_NS_AGENT(boundary)) {
         flags |= MEM_CHECK_NONSECURE;
     }
 
@@ -127,49 +145,24 @@ enum tfm_hal_status_t tfm_hal_memory_check(uintptr_t boundary,
 }
 
 /*
- * Implementation of tfm_hal_bind_boundary() on Corstone1000:
+ * Bind boundary value with the address of p_ldinf, making other HAL
+ * implementation more convenient.
+ * This reference defines a boundary encoding scheme based on p_ldinf address:
+ *  -Bit[0]:  Flag to indicate whether customized flag is encoded in boundary value.
+ *            0: Boundary value is p_ldinf address, no flag encoded.
+ *            1: Customized flag (priv/unpriv, ns_agent) is encoded into boundary.
+ *  -Bit[30]: Privilege flag
+ *  -Bit[31]: NS agent flag
  *
- * The API encodes some attributes into a handle and returns it to SPM.
- * The attributes include isolation boundaries, privilege, and MMIO information.
- * When scheduler switches running partitions, SPM compares the handle between
- * partitions to know if boundary update is necessary. If update is required,
- * SPM passes the handle to platform to do platform settings and update
- * isolation boundaries.
- *
- * The handle should be unique under isolation level 3. The implementation
- * encodes an index at the highest 8 bits to assure handle uniqueness. While
- * under isolation level 1/2, handles may not be unique.
- *
- * The encoding format assignment:
- * - For isolation level 3
- *      BIT | 31        24 | 23         20 | ... | 7           4 | 3       0 |
- *          | Unique Index | Region Attr 5 | ... | Region Attr 1 | Base Attr |
- *
- *      In which the "Region Attr i" is:
- *      BIT |       3      | 2        0 |
- *          | 1: RW, 0: RO | MMIO Index |
- *
- *      In which the "Base Attr" is:
- *      BIT |               1                |                           0                     |
- *          | 1: privileged, 0: unprivileged | 1: Trustzone-specific NSPE, 0: Secure partition |
- *
- * - For isolation level 1/2
- *      BIT | 31     2 |              1                |                           0                     |
- *          | Reserved |1: privileged, 0: unprivileged | 1: Trustzone-specific NSPE, 0: Secure partition |
- *
- * This is a reference implementation on Corstone1000, and may have some limitations.
- * 1. The maximum number of allowed MMIO regions is 5.
- * 2. Highest 8 bits are for index. It supports 256 unique handles at most.
- *
+ * Note: This implementation relies on memory address alignment. If the target has
+ * a specific usage for LSB of p_ldinf address, please double check before applying
+ * this reference implementation.
  */
-
 enum tfm_hal_status_t tfm_hal_bind_boundary(
                                     const struct partition_load_info_t *p_ldinf,
                                     uintptr_t *p_boundary)
 {
     bool privileged;
-    bool ns_agent;
-    uint32_t partition_attrs = 0;
 
     if (!p_ldinf || !p_boundary) {
         return TFM_HAL_ERROR_GENERIC;
@@ -181,12 +174,11 @@ enum tfm_hal_status_t tfm_hal_bind_boundary(
     privileged = IS_PSA_ROT(p_ldinf);
 #endif
 
-    ns_agent = IS_NS_AGENT(p_ldinf);
-    partition_attrs = ((uint32_t)privileged << HANDLE_ATTR_PRIV_POS) &
-                        HANDLE_ATTR_PRIV_MASK;
-    partition_attrs |= ((uint32_t)ns_agent << HANDLE_ATTR_NS_POS) &
-                        HANDLE_ATTR_NS_MASK;
-    *p_boundary = (uintptr_t)partition_attrs;
+    *p_boundary = (privileged)?
+                  HANDLE_SET_ATTR_PRIV(p_ldinf) :
+                  (uintptr_t)p_ldinf;
+    *p_boundary = IS_NS_AGENT(p_ldinf)?
+                  HANDLE_SET_ATTR_NS(*p_boundary) : *p_boundary;
 
     /* NOTE: Need to add validation of numbered MMIO if platform requires. */
     /* Platform does not have a need for MMIO yet. */
@@ -195,17 +187,13 @@ enum tfm_hal_status_t tfm_hal_bind_boundary(
 }
 
 #if TFM_ISOLATION_LEVEL > 1
-enum tfm_hal_status_t tfm_hal_activate_boundary(
-                             const struct partition_load_info_t *p_ldinf,
-                             uintptr_t boundary)
+enum tfm_hal_status_t tfm_hal_activate_boundary(uintptr_t boundary)
 {
     CONTROL_Type ctrl;
-    uint32_t local_handle = (uint32_t)boundary;
-    bool privileged = !!(local_handle & HANDLE_ATTR_PRIV_MASK);
 
     /* Privileged level is required to be set always */
     ctrl.w = __get_CONTROL();
-    ctrl.b.nPRIV = privileged ? 0 : 1;
+    ctrl.b.nPRIV = HANDLE_IS_PRIV(boundary) ? 0 : 1;
     __set_CONTROL(ctrl.w);
 
     return TFM_HAL_SUCCESS;
@@ -218,10 +206,10 @@ bool tfm_hal_boundary_need_switch(uintptr_t boundary_from,
         return false;
     }
 
-    if (((uint32_t)boundary_from & HANDLE_ATTR_PRIV_MASK) &&
-        ((uint32_t)boundary_to & HANDLE_ATTR_PRIV_MASK)) {
+    if (HANDLE_IS_PRIV(boundary_from) && HANDLE_IS_PRIV(boundary_to)) {
         return false;
     }
+
     return true;
 }
 #endif /* TFM_ISOLATION_LEVEL > 1 */
