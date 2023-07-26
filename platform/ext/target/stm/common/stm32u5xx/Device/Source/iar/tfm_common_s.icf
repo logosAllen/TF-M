@@ -85,10 +85,6 @@ define block TFM_PSA_CODE_END with alignment = 32, size = 0 { };
      */
 define block TFM_APP_CODE_END with alignment = 32, size = 0 { };
 
-
-    /**** Base address of secure data area */
-define block TFM_SECURE_DATA_START with size = 0 { };
-
     /* Shared area between BL2 and runtime to exchange data */
 define block TFM_SHARED_DATA with alignment = 32, size = BOOT_TFM_SHARED_DATA_SIZE { };
 define block ARM_LIB_STACK with alignment = 32, size = S_MSP_STACK_SIZE - 0x8 { };
@@ -244,10 +240,6 @@ define block DATA with fixed order {
     block TFM_APP_RW_STACK_END,
 
     /* Privileged RAM starts here */
-    /**** Base address of secure data area */
-    block  TFM_SECURE_DATA_START,
-
-
     overlay HEAP_OVL,
 
     block ER_TFM_DATA,

@@ -267,12 +267,6 @@ SECTIONS
     } > FLASH
     __exidx_end = .;
 
-    /**** Base address of secure data area */
-    .tfm_secure_data_start :
-    {
-        . = ABSOLUTE(S_DATA_START) ;
-    } > RAM
-
    /* Position tag */
     . = ALIGN(TFM_LINKER_PT_PRIV_RWZI_ALIGNMENT);
     Image$$PT_PRIV_RWZI_START$$Base = .;
