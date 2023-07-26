@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2020-2023, Arm Limited. All rights reserved.
  * Copyright 2020-2022 NXP. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
@@ -20,6 +20,7 @@
 #include "tfm_hal_isolation.h"
 #include "region_defs.h"
 #include "tfm_peripherals_def.h"
+#include "utilities.h"
 #include "load/partition_defs.h"
 #include "load/asset_defs.h"
 #include "load/spm_load_api.h"
@@ -27,14 +28,33 @@
 
 extern const struct memory_region_limits memory_regions;
 
+/* Macros to encode boundary attributes. */
+#define HANDLE_CUSTOMIZE_POS            0
+#define HANDLE_CUSTOMIZE_MASK           (0x1UL << HANDLE_CUSTOMIZE_POS)
+#define HANDLE_ATTR_NS_POS              30
+#define HANDLE_ATTR_NS_MASK             (0x1UL << HANDLE_ATTR_NS_POS)
+#define HANDLE_ATTR_PRIV_POS            31
+#define HANDLE_ATTR_PRIV_MASK           (0x1UL << HANDLE_ATTR_PRIV_POS)
+#define HANDLE_SET_ATTR_PRIV(boundary)                  \
+    ((uintptr_t)((uint32_t)boundary | HANDLE_ATTR_PRIV_MASK | HANDLE_CUSTOMIZE_MASK))
+#define HANDLE_SET_ATTR_NS(boundary)                    \
+    ((uintptr_t)((uint32_t)boundary | HANDLE_ATTR_NS_MASK | HANDLE_CUSTOMIZE_MASK))
+#define HANDLE_IS_PRIV(boundary)                        \
+    ((!!((uint32_t)boundary & HANDLE_CUSTOMIZE_MASK)) & \
+     (!!((uint32_t)boundary & HANDLE_ATTR_PRIV_MASK)))
+#define HANDLE_IS_NS_AGENT(boundary)                    \
+    ((!!((uint32_t)boundary & HANDLE_CUSTOMIZE_MASK)) & \
+     (!!((uint32_t)boundary & HANDLE_ATTR_NS_MASK)))
+#define HANDLE_GET_PLDINFO(boundary)                    \
+    (struct partition_load_info_t *)(boundary &         \
+     ~(HANDLE_CUSTOMIZE_MASK | HANDLE_ATTR_NS_MASK | HANDLE_ATTR_PRIV_MASK))
+
 /* Define Peripherals NS address range for the platform */
 #define PERIPHERALS_BASE_NS_START (0x40000000)
 #define PERIPHERALS_BASE_NS_END   (0x4FFFFFFF)
 
 /* It can be retrieved from the MPU_TYPE register. */
 #define MPU_REGION_NUM                  8
-#define PROT_BOUNDARY_VAL \
-    ((1U << HANDLE_ATTR_PRIV_POS) & HANDLE_ATTR_PRIV_MASK)
 
 #ifdef CONFIG_TFM_ENABLE_MEMORY_PROTECT
 static uint32_t n_configured_regions = 0;
@@ -46,7 +66,6 @@ REGION_DECLARE(Image$$, TFM_SP_META_PTR, $$ZI$$Limit);
 #endif
 
 #if TFM_ISOLATION_LEVEL == 3
-static uint32_t idx_boundary_handle = 0;
 REGION_DECLARE(Image$$, PT_RO_START, $$Base);
 REGION_DECLARE(Image$$, PT_RO_END, $$Base);
 REGION_DECLARE(Image$$, PT_PRIV_RWZI_START, $$Base);
@@ -278,65 +297,49 @@ FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_set_up_static_boundaries(
     }
 #endif
 
-    *p_spm_boundary = (uintptr_t)PROT_BOUNDARY_VAL;
+    *p_spm_boundary = HANDLE_SET_ATTR_PRIV(*p_spm_boundary);
 
     FIH_RET(fih_int_encode(TFM_HAL_SUCCESS));
 }
 
+
 /*
- * Implementation of tfm_hal_bind_boundary():
+ * Bind boundary value with the address of p_ldinf, making other HAL
+ * implementation more convenient.
+ * This reference defines a boundary encoding scheme based on p_ldinf address:
+ *  -Bit[0]:  Flag to indicate whether customized flag is encoded in boundary value.
+ *            0: Boundary value is p_ldinf address, no flag encoded.
+ *            1: Customized flag (priv/unpriv, ns_agent) is encoded into boundary.
+ *  -Bit[30]: Privilege flag
+ *  -Bit[31]: NS agent flag
  *
- * The API encodes some attributes into a handle and returns it to SPM.
- * The attributes include isolation boundaries, privilege, and MMIO information.
- * When scheduler switches running partitions, SPM compares the handle between
- * partitions to know if boundary update is necessary. If update is required,
- * SPM passes the handle to platform to do platform settings and update
- * isolation boundaries.
- *
- * The handle should be unique under isolation level 3. The implementation
- * encodes an index at the highest 8 bits to assure handle uniqueness. While
- * under isolation level 1/2, handles may not be unique.
- *
- * The encoding format assignment:
- * - For isolation level 3
- *      BIT | 31        24 | 23         20 | ... | 7           4 | 3       0 |
- *          | Unique Index | Region Attr 5 | ... | Region Attr 1 | Base Attr |
- *
- *      In which the "Region Attr i" is:
- *      BIT |       3      | 2        0 |
- *          | 1: RW, 0: RO | MMIO Index |
- *
- *      In which the "Base Attr" is:
- *      BIT |               1                |                           0                     |
- *          | 1: privileged, 0: unprivileged | 1: Trustzone-specific NSPE, 0: Secure partition |
- *
- * - For isolation level 1/2
- *      BIT | 31     2 |              1                |                           0                     |
- *          | Reserved |1: privileged, 0: unprivileged | 1: Trustzone-specific NSPE, 0: Secure partition |
- *
- * This is a reference implementation, and may have some
- * limitations.
- * 1. The maximum number of allowed MMIO regions is 5.
- * 2. Highest 8 bits are for index. It supports 256 unique handles at most.
+ * Note: This implementation relies on memory address alignment. If the target has
+ * a specific usage for LSB of p_ldinf address, please double check before applying
+ * this reference implementation.
  */
 FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_bind_boundary(
                                     const struct partition_load_info_t *p_ldinf,
                                     uintptr_t *p_boundary)
 {
-    uint32_t i, j;
     bool privileged;
-    bool ns_agent;
-    uint32_t partition_attrs = 0;
+#if CONFIG_TFM_MMIO_REGION_ENABLE == 1
+    uint32_t i, j;
     const struct asset_desc_t *p_asset;
     struct platform_data_t *plat_data_ptr;
 #if TFM_ISOLATION_LEVEL == 2
     struct mpu_armv8m_region_cfg_t localcfg;
     fih_int fih_rc = FIH_FAILURE;
-#endif
+#endif /* TFM_ISOLATION_LEVEL == 2 */
+#endif /* CONFIG_TFM_MMIO_REGION_ENABLE == 1 */
 
     if (!p_ldinf || !p_boundary) {
         FIH_RET(fih_int_encode(TFM_HAL_ERROR_GENERIC));
     }
+
+    /* Address of p_ldinf should be 4 bytes aligned. */
+    SPM_ASSERT(((uint32_t)p_ldinf & 0x1UL) == 0);
+
+    *p_boundary = (uintptr_t)p_ldinf;
 
 #if TFM_ISOLATION_LEVEL == 1
     privileged = true;
@@ -344,7 +347,15 @@ FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_bind_boundary(
     privileged = IS_PSA_ROT(p_ldinf);
 #endif
 
-    ns_agent = IS_NS_AGENT(p_ldinf);
+    if (privileged) {
+        *p_boundary = HANDLE_SET_ATTR_PRIV(*p_boundary);
+    }
+
+    if (IS_NS_AGENT(p_ldinf)) {
+        *p_boundary = HANDLE_SET_ATTR_NS(*p_boundary);
+    }
+
+#if CONFIG_TFM_MMIO_REGION_ENABLE == 1
     p_asset = LOAD_INFO_ASSET(p_ldinf);
 
     /*
@@ -390,33 +401,9 @@ FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_bind_boundary(
                 FIH_RET(fih_int_encode(TFM_HAL_ERROR_GENERIC));
             }
         }
-#elif TFM_ISOLATION_LEVEL == 3
-        /* Encode MMIO attributes into the "partition_attrs". */
-        partition_attrs <<= HANDLE_PER_ATTR_BITS;
-        partition_attrs |= ((j + 1) & HANDLE_ATTR_INDEX_MASK);
-        if (p_asset[i].attr & ASSET_ATTR_READ_WRITE) {
-            partition_attrs |= HANDLE_ATTR_RW_POS;
-        }
-#endif
+#endif /* TFM_ISOLATION_LEVEL == 2 */
     }
-
-#if TFM_ISOLATION_LEVEL == 3
-    partition_attrs <<= HANDLE_PER_ATTR_BITS;
-    /*
-     * Highest 8 bits are reserved for index, if they are non-zero, MMIO numbers
-     * must have exceeded the limit of 5.
-     */
-    if (partition_attrs & HANDLE_INDEX_MASK) {
-        FIH_RET(fih_int_encode(TFM_HAL_ERROR_GENERIC));
-    }
-    HANDLE_ENCODE_INDEX(partition_attrs, idx_boundary_handle);
-#endif
-
-    partition_attrs |= ((uint32_t)privileged << HANDLE_ATTR_PRIV_POS) &
-                        HANDLE_ATTR_PRIV_MASK;
-    partition_attrs |= ((uint32_t)ns_agent << HANDLE_ATTR_NS_POS) &
-                        HANDLE_ATTR_NS_MASK;
-    *p_boundary = (uintptr_t)partition_attrs;
+#endif /* CONFIG_TFM_MMIO_REGION_ENABLE == 1 */
 
     FIH_RET(fih_int_encode(TFM_HAL_SUCCESS));
 }
@@ -444,11 +431,11 @@ FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_memory_check(
         FIH_RET(fih_int_encode(TFM_HAL_ERROR_INVALID_INPUT));
     }
 
-    if (!((uint32_t)boundary & HANDLE_ATTR_PRIV_MASK)) {
+    if (!HANDLE_IS_PRIV(boundary)) {
         flags |= CMSE_MPU_UNPRIV;
     }
 
-    if ((uint32_t)boundary & HANDLE_ATTR_NS_MASK) {
+    if (HANDLE_IS_NS_AGENT(boundary)) {
         CONTROL_Type ctrl;
         ctrl.w = __TZ_get_CONTROL_NS();
         if (ctrl.b.nPRIV == 1) {
@@ -474,26 +461,26 @@ bool tfm_hal_boundary_need_switch(uintptr_t boundary_from,
         return false;
     }
 
-    if (((uint32_t)boundary_from & HANDLE_ATTR_PRIV_MASK) &&
-        ((uint32_t)boundary_to & HANDLE_ATTR_PRIV_MASK)) {
+    if (HANDLE_IS_PRIV(boundary_from) && HANDLE_IS_PRIV(boundary_to)) {
         return false;
     }
+
     return true;
 }
 
-FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_activate_boundary(
-                             const struct partition_load_info_t *p_ldinf,
-                             uintptr_t boundary)
+FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_activate_boundary(uintptr_t boundary)
 {
     CONTROL_Type ctrl;
-    uint32_t local_handle = (uint32_t)boundary;
-    bool privileged = !!(local_handle & HANDLE_ATTR_PRIV_MASK);
+    bool privileged = HANDLE_IS_PRIV(boundary);
 #if TFM_ISOLATION_LEVEL == 3
-    fih_int fih_rc = FIH_FAILURE;
-    struct mpu_armv8m_region_cfg_t localcfg;
-    uint32_t i, mmio_index;
+#if CONFIG_TFM_MMIO_REGION_ENABLE == 1
     struct platform_data_t *plat_data_ptr;
+#endif
+    struct partition_load_info_t *p_ldinf = HANDLE_GET_PLDINFO(boundary);
+    struct mpu_armv8m_region_cfg_t localcfg;
+    uint32_t i;
     const struct asset_desc_t *rt_mem;
+    fih_int fih_rc = FIH_FAILURE;
 #endif
 
     /* Privileged level is required to be set always */
@@ -502,76 +489,61 @@ FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_activate_boundary(
     __set_CONTROL(ctrl.w);
 
 #if TFM_ISOLATION_LEVEL == 3
-    if (!p_ldinf) {
-        FIH_RET(fih_int_encode(TFM_HAL_ERROR_GENERIC));
-    }
-
     /* Update regions, for unprivileged partitions only */
     if (privileged) {
         FIH_RET(fih_int_encode(TFM_HAL_SUCCESS));
     }
 
+    if (!p_ldinf) {
+        FIH_RET(fih_int_encode(TFM_HAL_ERROR_GENERIC));
+    }
+
     /* Setup runtime memory first */
     localcfg.attr_exec = MPU_ARMV8M_XN_EXEC_NEVER;
     localcfg.attr_sh = MPU_ARMV8M_SH_NONE;
-    localcfg.region_attridx = MPU_ARMV8M_MAIR_ATTR_DATA_IDX;
-    localcfg.attr_access = MPU_ARMV8M_AP_RW_PRIV_UNPRIV;
+
     rt_mem = LOAD_INFO_ASSET(p_ldinf);
     /*
      * The first item is the only runtime memory asset.
      * Platforms with many memory assets please check this part.
      */
-    for (i = 0;
-         i < p_ldinf->nassets && !(rt_mem[i].attr & ASSET_ATTR_MMIO);
-         i++) {
+    for (i = 0; i < p_ldinf->nassets; i++) {
         localcfg.region_nr = n_configured_regions + i;
-        localcfg.region_base = rt_mem[i].mem.start;
-        localcfg.region_limit = rt_mem[i].mem.limit;
-
-        if (mpu_armv8m_region_enable(&dev_mpu_s, &localcfg) != MPU_ARMV8M_OK) {
-            FIH_RET(fih_int_encode(TFM_HAL_ERROR_GENERIC));
+        if (!(rt_mem[i].attr & ASSET_ATTR_MMIO)) {
+            localcfg.region_attridx = MPU_ARMV8M_MAIR_ATTR_DATA_IDX;
+            localcfg.attr_access = MPU_ARMV8M_AP_RW_PRIV_UNPRIV;
+            localcfg.region_base = rt_mem[i].mem.start;
+            localcfg.region_limit = rt_mem[i].mem.limit;
+            FIH_CALL(mpu_armv8m_region_enable, fih_rc, &dev_mpu_s, &localcfg);
+            if (fih_not_eq(fih_rc, fih_int_encode(MPU_ARMV8M_OK))) {
+                FIH_RET(fih_int_encode(TFM_HAL_ERROR_GENERIC));
+            }
         }
-        FIH_CALL(mpu_armv8m_region_enable, fih_rc, &dev_mpu_s, &localcfg);
-        if (fih_not_eq(fih_rc, fih_int_encode(MPU_ARMV8M_OK))) {
-            FIH_RET(fih_int_encode(TFM_HAL_ERROR_GENERIC));
+#if CONFIG_TFM_MMIO_REGION_ENABLE == 1
+        else {
+            plat_data_ptr = REFERENCE_TO_PTR(rt_mem[i].dev.dev_ref,
+                                             struct platform_data_t *);
+            localcfg.region_attridx = MPU_ARMV8M_MAIR_ATTR_DEVICE_IDX;
+            localcfg.attr_access = (rt_mem[i].attr & ASSET_ATTR_READ_WRITE)?
+                                    MPU_ARMV8M_AP_RW_PRIV_UNPRIV :
+                                    MPU_ARMV8M_AP_RO_PRIV_UNPRIV;
+            localcfg.region_base = plat_data_ptr->periph_start;
+            localcfg.region_limit = plat_data_ptr->periph_limit;
+            FIH_CALL(mpu_armv8m_region_enable, fih_rc, &dev_mpu_s, &localcfg);
+            if (fih_not_eq(fih_rc, fih_int_encode(MPU_ARMV8M_OK))) {
+                FIH_RET(fih_int_encode(TFM_HAL_ERROR_GENERIC));
+            }
         }
+#endif /* CONFIG_TFM_MMIO_REGION_ENABLE == 1 */
     }
-
-    /* Named MMIO part */
-    local_handle = local_handle & (~HANDLE_INDEX_MASK);
-    local_handle >>= HANDLE_PER_ATTR_BITS;
-    mmio_index = local_handle & HANDLE_ATTR_INDEX_MASK;
-
-    localcfg.region_attridx = MPU_ARMV8M_MAIR_ATTR_DEVICE_IDX;
-
-    i = n_configured_regions + i;
-    while (mmio_index && i < MPU_REGION_NUM) {
-        plat_data_ptr =
-          (struct platform_data_t *)partition_named_mmio_list[mmio_index - 1];
-        localcfg.region_nr = i++;
-        localcfg.attr_access = (local_handle & HANDLE_ATTR_RW_POS)?
-                            MPU_ARMV8M_AP_RW_PRIV_UNPRIV :
-                            MPU_ARMV8M_AP_RO_PRIV_UNPRIV;
-        localcfg.region_base = plat_data_ptr->periph_start;
-        localcfg.region_limit = plat_data_ptr->periph_limit;
-
-        FIH_CALL(mpu_armv8m_region_enable, fih_rc, &dev_mpu_s, &localcfg);
-        if (fih_not_eq(fih_rc, fih_int_encode(MPU_ARMV8M_OK))) {
-            FIH_RET(fih_int_encode(TFM_HAL_ERROR_GENERIC));
-        }
-
-        local_handle >>= HANDLE_PER_ATTR_BITS;
-        mmio_index = local_handle & HANDLE_ATTR_INDEX_MASK;
-    }
-
     /* Disable unused regions */
-    while (i < MPU_REGION_NUM) {
-        FIH_CALL(mpu_armv8m_region_disable, fih_rc, &dev_mpu_s, i++);
+    for (i = n_configured_regions + i; i < MPU_REGION_NUM; i++) {
+        FIH_CALL(mpu_armv8m_region_disable, fih_rc, &dev_mpu_s, i);
         if (fih_not_eq(fih_rc, fih_int_encode(MPU_ARMV8M_OK))) {
             FIH_RET(fih_int_encode(TFM_HAL_ERROR_GENERIC));
         }
     }
-#endif
+#endif /* TFM_ISOLATION_LEVEL == 3 */
     FIH_RET(fih_int_encode(TFM_HAL_SUCCESS));
 }
 #endif /* TFM_ISOLATION_LEVEL > 1 */
