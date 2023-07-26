@@ -141,6 +141,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "17974ff1_fef29a5c",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-07-26T06:11:08Z",
+      "side": 1,
+      "message": "\"tfm_arch_init_context\" includes the action to seal the thread stack. This action isn\u0027t needed here.",
+      "parentUuid": "69c94b4a_75e753c7",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 102
+      },
+      "revId": "c4777d12c965359849ce19e432c2f191e21e84a5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "608b2601_f6960fc9",
         "filename": "secure_fw/spm/core/tfm_svcalls.c",
         "patchSetId": 8
@@ -152,6 +176,30 @@
       "writtenOn": "2023-07-25T06:58:36Z",
       "side": 1,
       "message": "Avoid using \"svc\" anymore.",
+      "range": {
+        "startLine": 115,
+        "startChar": 7,
+        "endLine": 115,
+        "endChar": 15
+      },
+      "revId": "c4777d12c965359849ce19e432c2f191e21e84a5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d8ca723_a30a2b46",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-07-26T06:11:08Z",
+      "side": 1,
+      "message": "These functions will be executed in Thread mode. But they are still called by triggering svc handler. So I think whether they can be still named \"svc_func\".",
+      "parentUuid": "608b2601_f6960fc9",
       "range": {
         "startLine": 115,
         "startChar": 7,
