@@ -272,12 +272,10 @@ SECTIONS
     /**** Base address of secure data area */
     .tfm_secure_data_start :
     {
-        . = ABSOLUTE(S_DATA_START) ;
+        /* Position tag */
+        . = ALIGN(TFM_LINKER_PT_PRIV_RWZI_ALIGNMENT);
+        Image$$PT_PRIV_RWZI_START$$Base = .;
     } > RAM
-
-   /* Position tag */
-    . = ALIGN(TFM_LINKER_PT_PRIV_RWZI_ALIGNMENT);
-    Image$$PT_PRIV_RWZI_START$$Base = .;
 
     /* shared_data and msp_stack are overlapping on purpose when
      * msp_stack is extended until the beginning of RAM, when shared_date
