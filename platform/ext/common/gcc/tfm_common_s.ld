@@ -263,12 +263,6 @@ SECTIONS
     VENEERS()
 #endif
 
-    /**** Base address of secure data area */
-    .tfm_secure_data_start :
-    {
-        . = ABSOLUTE(S_DATA_START) ;
-    } > RAM
-
     /*
      * MPU on Armv6-M/v7-M core in multi-core topology may require more strict
      * alignment that MPU region base address must align with the MPU region
@@ -286,7 +280,7 @@ SECTIONS
     /* The code sharing between bootloader and runtime requires to share the
      * global variables.
      */
-    .TFM_SHARED_SYMBOLS ALIGN(TFM_LINKER_SHARED_SYMBOLS_ALIGNMENT) :
+    .TFM_SHARED_SYMBOLS : ALIGN(TFM_LINKER_SHARED_SYMBOLS_ALIGNMENT)
     {
         . += SHARED_SYMBOL_AREA_SIZE;
     } > RAM
@@ -296,7 +290,7 @@ SECTIONS
      * msp_stack is extended until the beginning of RAM, when shared_date
      * was read out by partitions
      */
-    .tfm_bl2_shared_data ALIGN(TFM_LINKER_BL2_SHARED_DATA_ALIGNMENT) :
+    .tfm_bl2_shared_data : ALIGN(TFM_LINKER_BL2_SHARED_DATA_ALIGNMENT)
     {
         . += BOOT_TFM_SHARED_DATA_SIZE;
     } > RAM
@@ -319,7 +313,7 @@ SECTIONS
 
 #if defined(ENABLE_HEAP)
     __heap_size__ = S_HEAP_SIZE;
-    .heap ALIGN(8) :
+    .heap : ALIGN(8)
     {
         __end__ = .;
         PROVIDE(end = .);
@@ -331,7 +325,7 @@ SECTIONS
 #endif
 
 #if defined(CONFIG_TFM_PARTITION_META)
-    .TFM_SP_META_PTR ALIGN(TFM_LINKER_SP_META_PTR_ALIGNMENT) (NOLOAD):
+    .TFM_SP_META_PTR (NOLOAD) : ALIGN(TFM_LINKER_SP_META_PTR_ALIGNMENT)
     {
         *(.bss.SP_META_PTR_SPRTL_INST)
         . = ALIGN(TFM_LINKER_SP_META_PTR_ALIGNMENT);
@@ -344,7 +338,7 @@ SECTIONS
     . = ALIGN(TFM_LINKER_APP_ROT_LINKER_DATA_ALIGNMENT);
     Image$$TFM_APP_RW_STACK_START$$Base = .;
 
-    .TFM_APP_ROT_LINKER_DATA ALIGN(TFM_LINKER_APP_ROT_LINKER_DATA_ALIGNMENT) :
+    .TFM_APP_ROT_LINKER_DATA : ALIGN(TFM_LINKER_APP_ROT_LINKER_DATA_ALIGNMENT)
     {
         *tfm_app_rot_partition*:(SORT_BY_ALIGNMENT(.data*))
         *(TFM_*_APP-ROT_ATTR_RW)
@@ -370,14 +364,6 @@ SECTIONS
 
 #if defined(__ARM_ARCH_6M__) || defined(__ARM_ARCH_7M__) || \
     defined(__ARM_ARCH_7EM__)
-#ifdef S_DATA_PRIV_START
-    /**** Privileged data area base address specified by Armv6-M/v7-M platform */
-    .tfm_secure_priv_data_boundary :
-    {
-        . = ABSOLUTE(S_DATA_PRIV_START) ;
-    } > RAM
-#endif
-
     /*
      * Move BL2 shared area and MSP stack to the beginning of privileged data
      * area on Armv6-M/v7-M platforms.

@@ -141,10 +141,6 @@ LR_CODE S_CODE_START S_CODE_SIZE {
                   S_RAM_CODE_START + S_RAM_CODE_SIZE)
 #endif
 
-    /**** Base address of secure data area */
-    TFM_SECURE_DATA_START S_DATA_START {
-    }
-
     /*
      * MPU on Armv6-M/v7-M core in multi-core topology may require more strict
      * alignment that MPU region base address must align with the MPU region
@@ -209,12 +205,6 @@ LR_CODE S_CODE_START S_CODE_SIZE {
 
 #if defined(__ARM_ARCH_6M__) || defined(__ARM_ARCH_7M__) || \
     defined(__ARM_ARCH_7EM__)
-#ifdef S_DATA_PRIV_START
-    /**** Privileged data area base address specified by Armv6-M/v7-M platform */
-    TFM_SECURE_PRIV_DATA_BOUNDARY S_DATA_PRIV_START {
-    }
-#endif
-
     /*
      * Move BL2 shared area and MSP stack to the beginning of privileged data
      * area on Armv6-M/v7-M platforms.
