@@ -186,10 +186,6 @@ LR_CODE S_CODE_START {
                   S_RAM_CODE_START + S_RAM_CODE_SIZE)
 #endif
 
-    /**** Base address of secure data area */
-    TFM_SECURE_DATA_START S_DATA_START {
-    }
-
     /* Shared area between BL2 and runtime to exchange data */
     TFM_SHARED_DATA +0 ALIGN 32 OVERLAY EMPTY BOOT_TFM_SHARED_DATA_SIZE {
     }
