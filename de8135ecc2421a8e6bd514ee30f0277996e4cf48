@@ -52,6 +52,24 @@
       "parentUuid": "9f314ede_ed989640",
       "revId": "de8135ecc2421a8e6bd514ee30f0277996e4cf48",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc92c777_37e38ae9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-07-26T10:04:19Z",
+      "side": 1,
+      "message": "I saw the points - for some compact systems, to avoid memory copy and double-times checking, using SPM HAL for memory checking is expected. The implementation uses non-secure memory directly as in/out vec to save the copy. And ask SPM to check the memory because NS Agent thinks itself might not be qualified (Unprivileged mailbox can not access particular registers e.g.) to check if the memory is Non-secure accessible; and even if it can, this implementation could save one memory checking inside NS Agent as these checking are mostly duplicated. For such a system, yes, it is doable.\n\nAnd the solution can be estimated as:\n\n- Use ctrl_param to tell the source info of vectors.\n- Pass in extra flags \u0027TFM_HAL_ACCESS_NS\u0027 based on source info.\n\nThis solution does not affect Trustzone-M so let it uses boundary-based checking as usual - SPM can judge the source info of in/out vectors by checking the exact state and privileged level NSPE client is running with; but mailbox Agent TOLD SPM the NS client info then it is the only one can tell SPM the source info of the vectors. This can be done at the beginning of Client API by calling an internal agent-specific hooker (as Sherry\u0027s patch is doing).\n\nWe need to chekc if current patch is a proper change.",
+      "parentUuid": "b4e0602e_df10ae13",
+      "revId": "de8135ecc2421a8e6bd514ee30f0277996e4cf48",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
