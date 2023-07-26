@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d381d08_6c393fba",
+        "filename": "interface/include/psa/service.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-26T10:00:03Z",
+      "side": 1,
+      "message": "Please remove the blank line as others don\u0027t have either.",
+      "revId": "0df7fa81678833aaa5a4a9aa6f7a0200d3d593c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "206bc8dd_661ae0ea",
+        "filename": "secure_fw/spm/core/psa_interface_cross.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-26T10:00:03Z",
+      "side": 1,
+      "message": "Should it be above line 48?",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 30
+      },
+      "revId": "0df7fa81678833aaa5a4a9aa6f7a0200d3d593c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "037f2b3d_15fa80ae",
+        "filename": "secure_fw/spm/core/psa_interface_svc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-26T10:00:03Z",
+      "side": 1,
+      "message": "A blank line please.",
+      "revId": "0df7fa81678833aaa5a4a9aa6f7a0200d3d593c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4183552_5079f460",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-26T10:00:03Z",
+      "side": 1,
+      "message": "Putting them in psa_api.h for the time being should be OK as there is a plan to rename those PSA API related files.\nAnd remember to define NULL functions for them and then the NULL definition in agent_api.h can be removed.",
+      "range": {
+        "startLine": 41,
+        "startChar": 20,
+        "endLine": 41,
+        "endChar": 42
+      },
+      "revId": "0df7fa81678833aaa5a4a9aa6f7a0200d3d593c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
