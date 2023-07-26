@@ -229,6 +229,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f0313c9_9f361a7f",
+        "filename": "secure_fw/partitions/lib/runtime/psa_api_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-26T08:56:50Z",
+      "side": 1,
+      "message": "Oops, so one of them has to be duplicated.",
+      "parentUuid": "c7752e80_33c074a1",
+      "range": {
+        "startLine": 92,
+        "startChar": 13,
+        "endLine": 92,
+        "endChar": 30
+      },
+      "revId": "37183ce8e70618728f2709103d3a1889a1ec6070",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2376a8e2_880e8419",
@@ -311,6 +335,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "358b7f8d_fac85fcf",
+        "filename": "secure_fw/spm/core/psa_interface_cross.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-26T08:56:50Z",
+      "side": 1,
+      "message": "I meant, the order with #ifdef TFM_MULTI_CORE_TOPOLOGY and __naked.\nAnyway, the same as \"missing\".",
+      "parentUuid": "22c17f84_9f544592",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 30
+      },
+      "revId": "37183ce8e70618728f2709103d3a1889a1ec6070",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fcd6996_b84c9fc7",
@@ -348,6 +396,30 @@
       "side": 1,
       "message": "This function need the condition of #if CONFIG_TFM_CONNECTION_BASED_SERVICE_API \u003d\u003d 1",
       "parentUuid": "0fcd6996_b84c9fc7",
+      "range": {
+        "startLine": 247,
+        "startChar": 13,
+        "endLine": 247,
+        "endChar": 36
+      },
+      "revId": "37183ce8e70618728f2709103d3a1889a1ec6070",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ec3b418_767cebd3",
+        "filename": "secure_fw/spm/core/psa_interface_cross.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-26T08:56:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4469c9ed_d660c68b",
       "range": {
         "startLine": 247,
         "startChar": 13,
@@ -407,6 +479,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b2dfd372_4c4c22ad",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-26T08:56:50Z",
+      "side": 1,
+      "message": "That\u0027s really a headache.\nWell, let\u0027s leave it here for the time being.",
+      "parentUuid": "4b1ea2c4_2ebc9654",
+      "range": {
+        "startLine": 41,
+        "startChar": 20,
+        "endLine": 41,
+        "endChar": 42
+      },
+      "revId": "37183ce8e70618728f2709103d3a1889a1ec6070",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0cf5a693_54767235",
         "filename": "secure_fw/spm/core/tfm_svcalls.c",
         "patchSetId": 5
@@ -442,6 +538,30 @@
       "side": 1,
       "message": "The SVC number for these two handlers is also defined with the same condition which ensures the one-to-one map. How will the system handle the NULL svc handler? And may I know the benefit of your proposal?",
       "parentUuid": "0cf5a693_54767235",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 30
+      },
+      "revId": "37183ce8e70618728f2709103d3a1889a1ec6070",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd1b1ba0_cc72f7a2",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-26T08:56:50Z",
+      "side": 1,
+      "message": "If the function is NULL, then something must be wrong and the system panics.\nThe benefit is that if you didn\u0027t define a NULL function, in this function table you\u0027d end up with:\n#if SOME_CONFIG_IS_ENABLED\n(psa_api_svc_func_t)tfm_spm_the_corresponding_function,\n#else\nNULL\n#endif\nThis makes the code unreadable.\nThe SVC number index part is used to get the corresponding function so they have to be mapped correctly and we didn\u0027t want the #if-#else to mess up the code.",
+      "parentUuid": "3f6c392d_e9ea50f0",
       "range": {
         "startLine": 75,
         "startChar": 0,
