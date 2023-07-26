@@ -68,8 +68,7 @@ uint32_t tfm_flih_prepare_depriv_flih(struct partition_t *p_owner_sp,
 #if TFM_ISOLATION_LEVEL > 1
     if (tfm_hal_boundary_need_switch(p_curr_sp->boundary,
                                      p_owner_sp->boundary)) {
-        FIH_CALL(tfm_hal_activate_boundary, fih_rc,
-                 p_owner_sp->p_ldinf, p_owner_sp->boundary);
+        FIH_CALL(tfm_hal_activate_boundary, fih_rc, p_owner_sp->boundary);
     }
 #endif
 
@@ -103,8 +102,7 @@ uint32_t tfm_flih_return_to_isr(psa_flih_result_t result,
 
     if (tfm_hal_boundary_need_switch(p_owner_sp->boundary,
                                      p_prev_sp->boundary)) {
-        FIH_CALL(tfm_hal_activate_boundary, fih_rc,
-                 p_prev_sp->p_ldinf, p_prev_sp->boundary);
+        FIH_CALL(tfm_hal_activate_boundary, fih_rc, p_prev_sp->boundary);
     }
 
     /* Restore current component */
