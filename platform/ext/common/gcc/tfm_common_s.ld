@@ -266,7 +266,7 @@ SECTIONS
     /**** Base address of secure data area */
     .tfm_secure_data_start :
     {
-        . = ABSOLUTE(S_DATA_START) ;
+        . = ALIGN(4);
     } > RAM
 
     /*
