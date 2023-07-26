@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020-2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2020-2023, Arm Limited. All rights reserved.
  * Copyright (c) 2022 Cypress Semiconductor Corporation (an Infineon
  * company) or an affiliate of Cypress Semiconductor Corporation. All rights
  * reserved.
@@ -14,15 +14,34 @@
 #include "target_cfg.h"
 #include "tfm_api.h"
 #include "tfm_hal_defs.h"
+#include "tfm_hal_isolation.h"
 #include "tfm_multi_core.h"
 #include "tfm_plat_defs.h"
 #include "tfm_peripherals_def.h"
+#include "utilities.h"
 #include "load/asset_defs.h"
 #include "load/spm_load_api.h"
-#include "tfm_hal_isolation.h"
 
-#define PROT_BOUNDARY_VAL \
-    ((1U << HANDLE_ATTR_PRIV_POS) & HANDLE_ATTR_PRIV_MASK)
+/* Macros to encode boundary attributes. */
+#define HANDLE_CUSTOMIZE_POS            0
+#define HANDLE_CUSTOMIZE_MASK           (0x1UL << HANDLE_CUSTOMIZE_POS)
+#define HANDLE_ATTR_NS_POS              30
+#define HANDLE_ATTR_NS_MASK             (0x1UL << HANDLE_ATTR_NS_POS)
+#define HANDLE_ATTR_PRIV_POS            31
+#define HANDLE_ATTR_PRIV_MASK           (0x1UL << HANDLE_ATTR_PRIV_POS)
+#define HANDLE_SET_ATTR_PRIV(boundary)                  \
+    ((uintptr_t)((uint32_t)boundary | HANDLE_ATTR_PRIV_MASK | HANDLE_CUSTOMIZE_MASK))
+#define HANDLE_SET_ATTR_NS(boundary)                    \
+    ((uintptr_t)((uint32_t)boundary | HANDLE_ATTR_NS_MASK | HANDLE_CUSTOMIZE_MASK))
+#define HANDLE_IS_PRIV(boundary)                        \
+    ((!!((uint32_t)boundary & HANDLE_CUSTOMIZE_MASK)) & \
+     (!!((uint32_t)boundary & HANDLE_ATTR_PRIV_MASK)))
+#define HANDLE_IS_NS_AGENT(boundary)                    \
+    ((!!((uint32_t)boundary & HANDLE_CUSTOMIZE_MASK)) & \
+     (!!((uint32_t)boundary & HANDLE_ATTR_NS_MASK)))
+#define HANDLE_GET_PLDINFO(boundary)                    \
+    (struct partition_load_info_t *)(boundary &         \
+     ~(HANDLE_CUSTOMIZE_MASK | HANDLE_ATTR_NS_MASK | HANDLE_ATTR_PRIV_MASK))
 
 enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(
                                             uintptr_t *p_spm_boundary)
@@ -41,7 +60,7 @@ enum tfm_hal_status_t tfm_hal_set_up_static_boundaries(
         return TFM_HAL_ERROR_GENERIC;
     }
 
-    *p_spm_boundary = (uintptr_t)PROT_BOUNDARY_VAL;
+    *p_spm_boundary = HANDLE_SET_ATTR_PRIV(*p_spm_boundary);
 
     return TFM_HAL_SUCCESS;
 }
@@ -62,11 +81,11 @@ enum tfm_hal_status_t tfm_hal_memory_check(uintptr_t boundary,
         return TFM_HAL_ERROR_INVALID_INPUT;
     }
 
-    if (!((uint32_t)boundary & HANDLE_ATTR_PRIV_MASK)) {
+    if (!HANDLE_IS_PRIV(boundary)) {
         flags |= MEM_CHECK_MPU_UNPRIV;
     }
 
-    if ((uint32_t)boundary & HANDLE_ATTR_NS_MASK) {
+    if (HANDLE_IS_NS_AGENT(boundary)) {
         flags |= MEM_CHECK_NONSECURE;
     }
 
@@ -92,23 +111,33 @@ enum tfm_hal_status_t tfm_hal_bind_boundary(
                                     const struct partition_load_info_t *p_ldinf,
                                     uintptr_t *p_boundary)
 {
-    uint32_t i, j;
     bool privileged;
-    bool ns_agent;
-    uint32_t partition_attrs = 0;
+#if CONFIG_TFM_MMIO_REGION_ENABLE == 1
+    uint32_t i, j;
     const struct asset_desc_t *p_asset;
+#endif
 
     if (!p_ldinf || !p_boundary) {
         return TFM_HAL_ERROR_GENERIC;
     }
 
+    *p_boundary = (uintptr_t)p_ldinf;
+
 #if TFM_ISOLATION_LEVEL == 1
     privileged = true;
 #else
     privileged = IS_PSA_ROT(p_ldinf);
+
+    if (privileged) {
+         *p_boundary = HANDLE_SET_ATTR_PRIV(*p_boundary);
+    }
 #endif
 
-    ns_agent = IS_NS_AGENT(p_ldinf);
+    if (IS_NS_AGENT(p_ldinf)) {
+         *p_boundary = HANDLE_SET_ATTR_NS(*p_boundary);
+    }
+
+#if CONFIG_TFM_MMIO_REGION_ENABLE == 1
     p_asset = LOAD_INFO_ASSET(p_ldinf);
 
     /*
@@ -131,11 +160,7 @@ enum tfm_hal_status_t tfm_hal_bind_boundary(
             return TFM_HAL_ERROR_GENERIC;
         }
     }
-    partition_attrs = ((uint32_t)privileged << HANDLE_ATTR_PRIV_POS) &
-                        HANDLE_ATTR_PRIV_MASK;
-    partition_attrs |= ((uint32_t)ns_agent << HANDLE_ATTR_NS_POS) &
-                        HANDLE_ATTR_NS_MASK;
-    *p_boundary = (uintptr_t)partition_attrs;
+#endif /* CONFIG_TFM_MMIO_REGION_ENABLE == 1 */
 
     return TFM_HAL_SUCCESS;
 }
@@ -148,23 +173,20 @@ bool tfm_hal_boundary_need_switch(uintptr_t boundary_from,
         return false;
     }
 
-    if (((uint32_t)boundary_from & HANDLE_ATTR_PRIV_MASK) &&
-        ((uint32_t)boundary_to & HANDLE_ATTR_PRIV_MASK)) {
+     if (HANDLE_IS_PRIV(boundary_from) && HANDLE_IS_PRIV(boundary_to)) {
         return false;
     }
+
     return true;
 }
 
-enum tfm_hal_status_t tfm_hal_activate_boundary(
-                             const struct partition_load_info_t *p_ldinf,
-                             uintptr_t boundary)
+enum tfm_hal_status_t tfm_hal_activate_boundary(uintptr_t boundary)
 {
     CONTROL_Type ctrl;
-    bool privileged = !!((uint32_t)boundary & HANDLE_ATTR_PRIV_MASK);
 
     /* Privileged level is required to be set always */
     ctrl.w = __get_CONTROL();
-    ctrl.b.nPRIV = privileged ? 0 : 1;
+    ctrl.b.nPRIV = HANDLE_IS_PRIV(boundary) ? 0 : 1;
     __set_CONTROL(ctrl.w);
 
     return TFM_HAL_SUCCESS;
