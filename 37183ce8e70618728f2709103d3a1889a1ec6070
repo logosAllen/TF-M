@@ -642,6 +642,30 @@
       },
       "revId": "37183ce8e70618728f2709103d3a1889a1ec6070",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4d50b25_93afc7e8",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-07-27T09:15:26Z",
+      "side": 1,
+      "message": "If the newly conditionally added number has a value within the values already defined, then two handler array instance should be defined. One for the condition met case and the other for the condition miss met case. The benefit of defining a SVC number conditional is avoiding the case that if one SVC number is designed as should never be used while that svc number is triggered by someone, then the system will panic.",
+      "parentUuid": "5911b2ad_6e1342af",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 30
+      },
+      "revId": "37183ce8e70618728f2709103d3a1889a1ec6070",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
