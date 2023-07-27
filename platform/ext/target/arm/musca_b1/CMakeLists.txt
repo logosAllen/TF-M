@@ -111,6 +111,11 @@ target_compile_options(platform_s
         ${COMPILER_CMSE_FLAG}
 )
 
+target_compile_definitions(platform_s
+    PUBLIC
+        $<$<BOOL:${TFM_PROFILING_TEST}>:TFM_PROFILING_TEST>
+)
+
 target_sources(tfm_sprt
     PRIVATE
         # The SLIH test Partition accesses the timer as ARoT Partitions.

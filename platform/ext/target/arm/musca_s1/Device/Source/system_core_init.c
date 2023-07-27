@@ -73,3 +73,22 @@ void SystemInit(void)
   PeripheralClock = SYSTEM_CLOCK;
   RefClock        = SYSTEM_REFCLK;
 }
+
+#ifdef TFM_PROFILING_TEST
+void prof_hal_init (void)
+{
+  /*SysTick->LOAD  = 0xFFFFFF;*/
+  /*SysTick->VAL   = 0UL;*/
+  /*SysTick->CTRL  = SysTick_CTRL_CLKSOURCE_Msk |*/
+                   /*SysTick_CTRL_ENABLE_Msk;*/
+  *((volatile uint32_t *)0xE000EDFC) |= 0x01000000;
+  *((volatile uint32_t *)0xE0001000) |= 0x1;
+  *((volatile uint32_t *)0xE0001004) = 0x0;
+}
+
+uint32_t prof_hal_get_count (void)
+{
+    /*return SysTick->VAL;*/
+    return *((volatile uint32_t *)0xE0001004);
+}
+#endif

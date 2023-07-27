@@ -39,6 +39,8 @@ them are disabled by default.
 +---------------------+--------------------------------------------------------------------+
 | TEST_NS_MULTI_CORE  | Build non-secure regression multi-core tests.                      |
 +---------------------+--------------------------------------------------------------------+
+| TEST_NS_PROF        | Build non-secure profiling tests.                                  |
++---------------------+--------------------------------------------------------------------+
 | TEST_S_ATTESTATION  | Build secure regression Attestation tests.                         |
 +---------------------+--------------------------------------------------------------------+
 | TEST_S_CRYPTO       | Build secure regression Crypto tests.                              |
@@ -52,6 +54,8 @@ them are disabled by default.
 | TEST_S_FWU          | Build secure regression FWU tests.                                 |
 +---------------------+--------------------------------------------------------------------+
 | TEST_S_IPC          | Build secure regression IPC tests.                                 |
++---------------------+--------------------------------------------------------------------+
+| TEST_S_PROF         | Build secure profiling tests.                                      |
 +---------------------+--------------------------------------------------------------------+
 
 Individual test suites can be enabled when their dependencies like partitions or

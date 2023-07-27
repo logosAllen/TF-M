@@ -116,6 +116,7 @@ target_compile_definitions(platform_s
     PUBLIC
         $<$<BOOL:${TEST_NS_FPU}>:TEST_NS_FPU>
         $<$<BOOL:${TEST_S_FPU}>:TEST_S_FPU>
+        $<$<BOOL:${TFM_PROFILING_TEST}>:TFM_PROFILING_TEST>
 )
 
 #========================= Platform Non-Secure ================================#
