@@ -469,11 +469,15 @@ bool tfm_hal_boundary_need_switch(uintptr_t boundary_from,
     return true;
 }
 
-enum tfm_hal_status_t
-tfm_hal_activate_boundary(uintptr_t boundary)
+enum tfm_hal_status_t tfm_hal_switch_boundary(uintptr_t boundary_from,
+                                              uintptr_t boundary_to)
 {
     /* Privileged level is required to be set always */
     CONTROL_Type ctrl;
+
+    if (!tfm_hal_boundary_need_switch(boundary_from, boundary_to)) {
+        return TFM_HAL_SUCCESS;
+    }
 
     ctrl.w = __get_CONTROL();
     ctrl.b.nPRIV = HANDLE_IS_PRIV(boundary) ? 0 : 1;

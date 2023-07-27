@@ -492,9 +492,14 @@ bool tfm_hal_boundary_need_switch(uintptr_t boundary_from,
     return true;
 }
 
-FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_activate_boundary(uintptr_t boundary)
+FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_switch_boundary(uintptr_t boundary_from,
+                                                            uintptr_t boundary_to)
 {
     CONTROL_Type ctrl;
+
+    if (!tfm_hal_boundary_need_switch(boundary_from, boundary_to)) {
+        FIH_RET(fih_int_encode(TFM_HAL_SUCCESS));
+    }
 
     /* Privileged level is required to be set always */
     ctrl.w = __get_CONTROL();
