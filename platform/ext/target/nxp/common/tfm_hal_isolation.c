@@ -469,20 +469,25 @@ bool tfm_hal_boundary_need_switch(uintptr_t boundary_from,
     return true;
 }
 
-FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_activate_boundary(uintptr_t boundary)
+FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_switch_boundary(uintptr_t boundary_from,
+                                                            uintptr_t boundary_to)
 {
     CONTROL_Type ctrl;
-    bool privileged = HANDLE_IS_PRIV(boundary);
+    bool privileged = HANDLE_IS_PRIV(boundary_to);
 #if TFM_ISOLATION_LEVEL == 3
 #if CONFIG_TFM_MMIO_REGION_ENABLE == 1
     struct platform_data_t *plat_data_ptr;
 #endif
-    struct partition_load_info_t *p_ldinf = HANDLE_GET_PLDINFO(boundary);
+    struct partition_load_info_t *p_ldinf = HANDLE_GET_PLDINFO(boundary_to);
     struct mpu_armv8m_region_cfg_t localcfg;
     uint32_t i;
     const struct asset_desc_t *rt_mem;
     fih_int fih_rc = FIH_FAILURE;
 #endif
+
+    if (!tfm_hal_boundary_need_switch(boundary_from, boundary_to)) {
+        FIH_RET(fih_int_encode(TFM_HAL_SUCCESS));
+    }
 
     /* Privileged level is required to be set always */
     ctrl.w = __get_CONTROL();
