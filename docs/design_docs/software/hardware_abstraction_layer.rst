@@ -441,7 +441,7 @@ tfm_hal_bind_boundary()
 
 This API binds partition with a platform-generated boundary. The boundary is
 bound by writing the generated value into ``p_boundary``. And this bound
-boundary is used in subsequent calls to `tfm_hal_activate_boundary()`_ when
+boundary is used in subsequent calls to `tfm_hal_switch_boundary()`_ when
 boundary's owner partition get scheduled for running.
 
 **Parameter**
@@ -454,28 +454,32 @@ boundary's owner partition get scheduled for running.
 - ``TFM_HAL_SUCCESS`` - The boundary has been bound successfully.
 - ``TFM_HAL_ERROR_GENERIC`` - Failed to bind the handle.
 
-tfm_hal_activate_boundary()
+tfm_hal_switch_boundary()
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 **Prototype**
 
 .. code-block:: c
 
-  enum tfm_hal_status_t tfm_hal_activate_boundary(
-                              const struct partition_load_info_t *p_ldinf,
-                              uintptr_t boundary);
+  enum tfm_hal_status_t tfm_hal_switch_boundary(
+                              uintptr_t boundary_from,
+                              uintptr_t boundary_to);
 
 **Description**
 
-This API requires the platform to activate the boundary to ensure the given
-Secure Partition can run successfully.
+This API requires the platform to switch the boundary if the target
+partition is in a different domain, which ensures the given Secure
+Partition can run successfully.
 
 The access permissions outside the boundary is platform-dependent.
 
 **Parameter**
 
-- ``p_ldinf`` - The load information of the partition that is going to be run.
-- ``boundary`` - The boundary for the owner partition of ``p_ldinf``. This
-                 value is bound in function ``tfm_hal_bind_boundary``.
+- ``boundary_from`` - The boundary for the partition to be switched from.
+                      This value is bound with ``p_ldinf`` in function
+                      ``tfm_hal_bind_boundary``.
+- ``boundary_to`` - The boundary for the partition to be switched to.
+                    This value is bound with ``p_ldinf`` in function
+                    ``tfm_hal_bind_boundary``.
 
 **Return Values**
 
