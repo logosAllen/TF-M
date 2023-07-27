@@ -618,6 +618,30 @@
       },
       "revId": "37183ce8e70618728f2709103d3a1889a1ec6070",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5911b2ad_6e1342af",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-27T05:56:14Z",
+      "side": 1,
+      "message": "What if the conditional APIs are in the middle of the table?\nWhat if more APIs were added in the future?\n\nNULL is the placeholder to ensure that an API function can be found by using the index bits of the SVC number.\nIf a function does not exist in the table, for example, the psa_connect API, then the next function - psa_close - would take its place (index 3).\nWhen some calls psa_close, the handler uses the index 4 to get the corresponding API. However, the psa_close is actually placed at index 3.",
+      "parentUuid": "c5064be6_a5566d39",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 30
+      },
+      "revId": "37183ce8e70618728f2709103d3a1889a1ec6070",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
