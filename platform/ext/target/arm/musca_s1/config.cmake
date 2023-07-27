@@ -21,3 +21,4 @@ endif()
 # Platform-specific configurations
 set(CONFIG_TFM_USE_TRUSTZONE            ON)
 set(TFM_MULTI_CORE_TOPOLOGY             OFF)
+set(PLATFORM_PROFILING_TEST_SUPPORT     ON)

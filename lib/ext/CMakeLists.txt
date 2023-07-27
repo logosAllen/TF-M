@@ -21,3 +21,4 @@ if (${PLATFORM_PSA_ADAC_SECURE_DEBUG})
 endif()
 
 add_subdirectory(tf-m-extras)
+add_subdirectory(tf-m-tools)

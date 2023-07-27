@@ -40,6 +40,8 @@ set(PLATFORM_PSA_ADAC_VERSION           "4c35930fb6df95400ea4fe5722acaaa594ac3b8
 
 set(PLATFORM_IS_FVP                     FALSE       CACHE BOOL      "Whether to enable FVP or FPGA build of the platform.")
 
+set(TFM_PROF_PATH                       ""          CACHE PATH      "Profiler tool source path")
+
 ####################################################################################################
 # These configurations below are also referred by Kconfig configuration system,
 # together with TF-M Header File Config System options.

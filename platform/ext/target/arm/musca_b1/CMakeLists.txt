@@ -109,6 +109,7 @@ target_sources(platform_s
 target_compile_options(platform_s
     PUBLIC
         ${COMPILER_CMSE_FLAG}
+        $<$<BOOL:${TFM_PROFILING_TEST}>:TFM_PROFILING_TEST>
 )
 
 target_sources(tfm_sprt

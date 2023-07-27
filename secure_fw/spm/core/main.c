@@ -17,6 +17,10 @@
 #include "tfm_version.h"
 #include "tfm_plat_otp.h"
 #include "tfm_plat_provisioning.h"
+#ifdef TFM_PROFILING_TEST
+#include "prof_if_s.h"
+#include "prof_hal.h"
+#endif
 
 uintptr_t spm_boundary = (uintptr_t)NULL;
 
@@ -83,6 +87,10 @@ static fih_int tfm_core_init(void)
 
 int main(void)
 {
+#ifdef TFM_PROFILING_TEST
+    prof_hal_init();
+#endif
+
     fih_int fih_rc = FIH_FAILURE;
 
     /* set Main Stack Pointer limit */
@@ -94,6 +102,10 @@ int main(void)
     if (fih_not_eq(fih_rc, fih_int_encode(TFM_SUCCESS))) {
         tfm_core_panic();
     }
+
+#ifdef TFM_PROFILING_TEST
+    PROF_DO_CALIBRATE(20);
+#endif
 
     /* All isolation should have been set up at this point */
     FIH_LABEL_CRITICAL_POINT();

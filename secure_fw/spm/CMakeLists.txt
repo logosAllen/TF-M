@@ -30,6 +30,8 @@ target_include_directories(tfm_spm
         ${CMAKE_CURRENT_SOURCE_DIR}
         ${CMAKE_CURRENT_SOURCE_DIR}/include
         ${CMAKE_CURRENT_SOURCE_DIR}/core
+        $<$<BOOL:${TFM_PROFILING_TEST}>:${TFM_PROF_PATH}>
+        $<$<BOOL:${TFM_PROFILING_TEST}>:${TFM_PROF_PATH}/export>
     PRIVATE
         ${CMAKE_SOURCE_DIR}
         ${CMAKE_SOURCE_DIR}/secure_fw/include
@@ -74,6 +76,7 @@ target_sources(tfm_spm
         $<$<STREQUAL:${TFM_SYSTEM_ARCHITECTURE},armv6-m>:core/arch/tfm_arch_v6m_v7m.c>
         $<$<STREQUAL:${TFM_SYSTEM_ARCHITECTURE},armv7-m>:core/arch/tfm_arch_v6m_v7m.c>
         ${CMAKE_SOURCE_DIR}/platform/ext/common/tfm_hal_nvic.c
+        $<$<BOOL:${TFM_PROFILING_TEST}>:${TFM_PROF_PATH}/profiler.c>
 )
 
 target_include_directories(tfm_spm_defs
@@ -109,6 +112,7 @@ target_compile_definitions(tfm_spm
         $<$<STREQUAL:${CONFIG_TFM_FLOAT_ABI},hard>:CONFIG_TFM_FLOAT_ABI=2>
         $<$<STREQUAL:${CONFIG_TFM_FLOAT_ABI},soft>:CONFIG_TFM_FLOAT_ABI=0>
         $<$<BOOL:${CONFIG_TFM_STACK_WATERMARKS}>:CONFIG_TFM_STACK_WATERMARKS>
+        $<$<BOOL:${TFM_PROFILING_TEST}>:TFM_PROFILING_TEST>
 )
 
 target_compile_options(tfm_spm
