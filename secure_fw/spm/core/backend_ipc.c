@@ -295,8 +295,10 @@ void backend_init_comp_assuredly(struct partition_t *p_pt, uint32_t service_sett
 uint32_t backend_system_run(void)
 {
     uint32_t control;
-    struct partition_t *p_cur_pt;
+#if TFM_ISOLATION_LEVEL > 1
     fih_int fih_rc = FIH_FAILURE;
+    struct partition_t *p_cur_pt;
+#endif
 
 #if CONFIG_TFM_PSA_API_CROSS_CALL == 1
     SPM_ASSERT(SPM_THREAD_CONTEXT);
@@ -308,6 +310,7 @@ uint32_t backend_system_run(void)
     partition_meta_indicator_pos = (uintptr_t *)PART_LOCAL_STORAGE_PTR_POS;
     control = thrd_start_scheduler(&CURRENT_THREAD);
 
+#if TFM_ISOLATION_LEVEL > 1
     p_cur_pt = TO_CONTAINER(CURRENT_THREAD->p_context_ctrl,
                             struct partition_t, ctx_ctrl);
 
@@ -315,6 +318,7 @@ uint32_t backend_system_run(void)
     if (fih_not_eq(fih_rc, fih_int_encode(TFM_HAL_SUCCESS))) {
         tfm_core_panic();
     }
+#endif
 
     return control;
 }
@@ -388,6 +392,7 @@ uint64_t ipc_schedule(void)
             tfm_core_panic();
         }
 
+#if TFM_ISOLATION_LEVEL > 1
         /*
          * If required, let the platform update boundary based on its
          * implementation. Change privilege, MPU or other configurations.
@@ -400,6 +405,8 @@ uint64_t ipc_schedule(void)
                 tfm_core_panic();
             }
         }
+#endif
+
         ARCH_FLUSH_FP_CONTEXT();
 
         AAPCS_DUAL_U32_SET_A1(ctx_ctrls, (uint32_t)pth_next->p_context_ctrl);

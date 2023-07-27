@@ -194,6 +194,7 @@ enum tfm_hal_status_t tfm_hal_bind_boundary(
     return TFM_HAL_SUCCESS;
 }
 
+#if TFM_ISOLATION_LEVEL > 1
 enum tfm_hal_status_t tfm_hal_activate_boundary(
                              const struct partition_load_info_t *p_ldinf,
                              uintptr_t boundary)
@@ -223,3 +224,4 @@ bool tfm_hal_boundary_need_switch(uintptr_t boundary_from,
     }
     return true;
 }
+#endif /* TFM_ISOLATION_LEVEL > 1 */
