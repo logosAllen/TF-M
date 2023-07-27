@@ -111,14 +111,16 @@ bool tfm_hal_boundary_need_switch(uintptr_t boundary_from,
                                   uintptr_t boundary_to);
 
 /**
- * \brief  Activate one Secure Partition boundary.
+ * \brief  Switch boundary if they are in different domain.
  *
- * \param[in]   boundary        Platform boundary value for partition.
+ * \param[in]   boundary_from       Platform boundary value for partition to be switched from.
+ * \param[in]   boundary_to         Platform boundary value for partition to be switched to.
  *
  * \return TFM_HAL_SUCCESS          The isolation boundaries update succeeded.
  *         TFM_HAL_ERROR_GENERIC    Failed to update the isolation boundaries.
  */
-FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_activate_boundary(uintptr_t boundary);
+FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_switch_boundary(uintptr_t boundary_from,
+                                                            uintptr_t boundary_to);
 #endif /* TFM_ISOLATION_LEVEL > 1 */
 
 #ifdef __cplusplus
