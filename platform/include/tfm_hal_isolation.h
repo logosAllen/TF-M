@@ -57,19 +57,6 @@ FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_set_up_static_boundaries(
                                                 uintptr_t *p_spm_boundary);
 
 /**
- * \brief  Activate one Secure Partition boundary.
- *
- * \param[in]   p_ldinf         Partition load information.
- * \param[in]   boundary        Platform boundary value for partition.
- *
- * \return TFM_HAL_SUCCESS          The isolation boundaries update succeeded.
- *         TFM_HAL_ERROR_GENERIC    Failed to update the isolation boundaries.
- */
-FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_activate_boundary(
-                            const struct partition_load_info_t *p_ldinf,
-                            uintptr_t boundary);
-
-/**
  * \brief  This API checks if a given range of memory can be accessed with
  *         specified access types in boundary. The boundary belongs to
  *         a partition which contains all asset info.
@@ -113,6 +100,7 @@ FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_bind_boundary(
                                     const struct partition_load_info_t *p_ldinf,
                                     uintptr_t *p_boundary);
 
+#if TFM_ISOLATION_LEVEL > 1
 /**
  * \brief  This API let the platform decide if a boundary switch is needed.
  *
@@ -124,6 +112,20 @@ FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_bind_boundary(
  */
 bool tfm_hal_boundary_need_switch(uintptr_t boundary_from,
                                   uintptr_t boundary_to);
+
+/**
+ * \brief  Activate one Secure Partition boundary.
+ *
+ * \param[in]   p_ldinf         Partition load information.
+ * \param[in]   boundary        Platform boundary value for partition.
+ *
+ * \return TFM_HAL_SUCCESS          The isolation boundaries update succeeded.
+ *         TFM_HAL_ERROR_GENERIC    Failed to update the isolation boundaries.
+ */
+FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_activate_boundary(
+                            const struct partition_load_info_t *p_ldinf,
+                            uintptr_t boundary);
+#endif /* TFM_ISOLATION_LEVEL > 1 */
 
 #ifdef __cplusplus
 }

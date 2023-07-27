@@ -65,11 +65,13 @@ uint32_t tfm_flih_prepare_depriv_flih(struct partition_t *p_owner_sp,
                  ((struct context_ctrl_t *)p_owner_sp->thrd.p_context_ctrl)->sp;
     }
 
+#if TFM_ISOLATION_LEVEL > 1
     if (tfm_hal_boundary_need_switch(p_curr_sp->boundary,
                                      p_owner_sp->boundary)) {
         FIH_CALL(tfm_hal_activate_boundary, fih_rc,
                  p_owner_sp->p_ldinf, p_owner_sp->boundary);
     }
+#endif
 
     /*
      * The CURRENT_COMPONENT has been stored on MSP by the SVC call, safe to

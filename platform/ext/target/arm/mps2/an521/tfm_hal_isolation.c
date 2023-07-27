@@ -506,6 +506,66 @@ FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_bind_boundary(
     FIH_RET(fih_int_encode(TFM_HAL_SUCCESS));
 }
 
+FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_memory_check(
+                                           uintptr_t boundary, uintptr_t base,
+                                           size_t size, uint32_t access_type)
+{
+    int flags = 0;
+
+    /* If size is zero, this indicates an empty buffer and base is ignored */
+    if (size == 0) {
+        FIH_RET(fih_int_encode(TFM_HAL_SUCCESS));
+    }
+
+    if (!base) {
+        FIH_RET(fih_int_encode(TFM_HAL_ERROR_INVALID_INPUT));
+    }
+
+    if ((access_type & TFM_HAL_ACCESS_READWRITE) == TFM_HAL_ACCESS_READWRITE) {
+        flags |= CMSE_MPU_READWRITE;
+    } else if (access_type & TFM_HAL_ACCESS_READABLE) {
+        flags |= CMSE_MPU_READ;
+    } else {
+        FIH_RET(fih_int_encode(TFM_HAL_ERROR_INVALID_INPUT));
+    }
+
+    if (!((uint32_t)boundary & HANDLE_ATTR_PRIV_MASK)) {
+        flags |= CMSE_MPU_UNPRIV;
+    }
+
+    if ((uint32_t)boundary & HANDLE_ATTR_NS_MASK) {
+        CONTROL_Type ctrl;
+        ctrl.w = __TZ_get_CONTROL_NS();
+        if (ctrl.b.nPRIV == 1) {
+            flags |= CMSE_MPU_UNPRIV;
+        } else {
+            flags &= ~CMSE_MPU_UNPRIV;
+        }
+        flags |= CMSE_NONSECURE;
+    }
+
+    if (cmse_check_address_range((void *)base, size, flags) != NULL) {
+        FIH_RET(fih_int_encode(TFM_HAL_SUCCESS));
+    } else {
+        FIH_RET(fih_int_encode(TFM_HAL_ERROR_MEM_FAULT));
+    }
+}
+
+#if TFM_ISOLATION_LEVEL > 1
+bool tfm_hal_boundary_need_switch(uintptr_t boundary_from,
+                                  uintptr_t boundary_to)
+{
+    if (boundary_from == boundary_to) {
+        return false;
+    }
+
+    if (((uint32_t)boundary_from & HANDLE_ATTR_PRIV_MASK) &&
+        ((uint32_t)boundary_to & HANDLE_ATTR_PRIV_MASK)) {
+        return false;
+    }
+    return true;
+}
+
 FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_activate_boundary(
                              const struct partition_load_info_t *p_ldinf,
                              uintptr_t boundary)
@@ -602,62 +662,4 @@ FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_activate_boundary(
 #endif /* TFM_ISOLATION_LEVEL == 3 */
     FIH_RET(fih_int_encode(TFM_HAL_SUCCESS));
 }
-
-FIH_RET_TYPE(enum tfm_hal_status_t) tfm_hal_memory_check(
-                                           uintptr_t boundary, uintptr_t base,
-                                           size_t size, uint32_t access_type)
-{
-    int flags = 0;
-
-    /* If size is zero, this indicates an empty buffer and base is ignored */
-    if (size == 0) {
-        FIH_RET(fih_int_encode(TFM_HAL_SUCCESS));
-    }
-
-    if (!base) {
-        FIH_RET(fih_int_encode(TFM_HAL_ERROR_INVALID_INPUT));
-    }
-
-    if ((access_type & TFM_HAL_ACCESS_READWRITE) == TFM_HAL_ACCESS_READWRITE) {
-        flags |= CMSE_MPU_READWRITE;
-    } else if (access_type & TFM_HAL_ACCESS_READABLE) {
-        flags |= CMSE_MPU_READ;
-    } else {
-        FIH_RET(fih_int_encode(TFM_HAL_ERROR_INVALID_INPUT));
-    }
-
-    if (!((uint32_t)boundary & HANDLE_ATTR_PRIV_MASK)) {
-        flags |= CMSE_MPU_UNPRIV;
-    }
-
-    if ((uint32_t)boundary & HANDLE_ATTR_NS_MASK) {
-        CONTROL_Type ctrl;
-        ctrl.w = __TZ_get_CONTROL_NS();
-        if (ctrl.b.nPRIV == 1) {
-            flags |= CMSE_MPU_UNPRIV;
-        } else {
-            flags &= ~CMSE_MPU_UNPRIV;
-        }
-        flags |= CMSE_NONSECURE;
-    }
-
-    if (cmse_check_address_range((void *)base, size, flags) != NULL) {
-        FIH_RET(fih_int_encode(TFM_HAL_SUCCESS));
-    } else {
-        FIH_RET(fih_int_encode(TFM_HAL_ERROR_MEM_FAULT));
-    }
-}
-
-bool tfm_hal_boundary_need_switch(uintptr_t boundary_from,
-                                  uintptr_t boundary_to)
-{
-    if (boundary_from == boundary_to) {
-        return false;
-    }
-
-    if (((uint32_t)boundary_from & HANDLE_ATTR_PRIV_MASK) &&
-        ((uint32_t)boundary_to & HANDLE_ATTR_PRIV_MASK)) {
-        return false;
-    }
-    return true;
-}
+#endif /* TFM_ISOLATION_LEVEL > 1 */
