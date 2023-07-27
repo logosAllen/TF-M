@@ -154,21 +154,6 @@ tfm_hal_bind_boundary(const struct partition_load_info_t *p_ldinf,
     return TFM_HAL_SUCCESS;
 }
 
-enum tfm_hal_status_t
-tfm_hal_activate_boundary(const struct partition_load_info_t *p_ldinf,
-                          uintptr_t boundary)
-{
-    /* Privileged level is required to be set always */
-    CONTROL_Type ctrl;
-    ctrl.w = __get_CONTROL();
-
-    ctrl.b.nPRIV = ((uint32_t)boundary & HANDLE_ATTR_PRIV_MASK) ? 0 : 1;
-
-    __set_CONTROL(ctrl.w);
-
-    return TFM_HAL_SUCCESS;
-}
-
 #if !defined(__SAUREGION_PRESENT) || (__SAUREGION_PRESENT == 0)
 static bool accessible_to_region(const void *p, size_t s, int flags)
 {
@@ -448,6 +433,7 @@ enum tfm_hal_status_t mpu_init_cfg(void)
     return TFM_HAL_SUCCESS;
 }
 
+#if TFM_ISOLATION_LEVEL > 1
 bool tfm_hal_boundary_need_switch(uintptr_t boundary_from,
                                   uintptr_t boundary_to)
 {
@@ -461,3 +447,19 @@ bool tfm_hal_boundary_need_switch(uintptr_t boundary_from,
     }
     return true;
 }
+
+enum tfm_hal_status_t
+tfm_hal_activate_boundary(const struct partition_load_info_t *p_ldinf,
+                          uintptr_t boundary)
+{
+    /* Privileged level is required to be set always */
+    CONTROL_Type ctrl;
+    ctrl.w = __get_CONTROL();
+
+    ctrl.b.nPRIV = ((uint32_t)boundary & HANDLE_ATTR_PRIV_MASK) ? 0 : 1;
+
+    __set_CONTROL(ctrl.w);
+
+    return TFM_HAL_SUCCESS;
+}
+#endif /* TFM_ISOLATION_LEVEL > 1 */

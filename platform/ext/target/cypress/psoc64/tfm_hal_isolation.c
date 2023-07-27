@@ -140,6 +140,21 @@ enum tfm_hal_status_t tfm_hal_bind_boundary(
     return TFM_HAL_SUCCESS;
 }
 
+#if TFM_ISOLATION_LEVEL > 1
+bool tfm_hal_boundary_need_switch(uintptr_t boundary_from,
+                                  uintptr_t boundary_to)
+{
+    if (boundary_from == boundary_to) {
+        return false;
+    }
+
+    if (((uint32_t)boundary_from & HANDLE_ATTR_PRIV_MASK) &&
+        ((uint32_t)boundary_to & HANDLE_ATTR_PRIV_MASK)) {
+        return false;
+    }
+    return true;
+}
+
 enum tfm_hal_status_t tfm_hal_activate_boundary(
                              const struct partition_load_info_t *p_ldinf,
                              uintptr_t boundary)
@@ -154,17 +169,4 @@ enum tfm_hal_status_t tfm_hal_activate_boundary(
 
     return TFM_HAL_SUCCESS;
 }
-
-bool tfm_hal_boundary_need_switch(uintptr_t boundary_from,
-                                  uintptr_t boundary_to)
-{
-    if (boundary_from == boundary_to) {
-        return false;
-    }
-
-    if (((uint32_t)boundary_from & HANDLE_ATTR_PRIV_MASK) &&
-        ((uint32_t)boundary_to & HANDLE_ATTR_PRIV_MASK)) {
-        return false;
-    }
-    return true;
-}
+#endif /* TFM_ISOLATION_LEVEL > 1 */

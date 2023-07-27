@@ -248,21 +248,6 @@ enum tfm_hal_status_t tfm_hal_bind_boundary(
     return TFM_HAL_SUCCESS;
 }
 
-enum tfm_hal_status_t tfm_hal_activate_boundary(
-                             const struct partition_load_info_t *p_ldinf,
-                             uintptr_t boundary)
-{
-    CONTROL_Type ctrl;
-    bool privileged = !!((uint32_t)boundary & HANDLE_ATTR_PRIV_MASK);
-
-    /* Privileged level is required to be set always */
-    ctrl.w = __get_CONTROL();
-    ctrl.b.nPRIV = privileged ? 0 : 1;
-    __set_CONTROL(ctrl.w);
-
-    return TFM_HAL_SUCCESS;
-}
-
 enum tfm_hal_status_t tfm_hal_memory_check(uintptr_t boundary, uintptr_t base,
                                            size_t size, uint32_t access_type)
 {
@@ -307,6 +292,7 @@ enum tfm_hal_status_t tfm_hal_memory_check(uintptr_t boundary, uintptr_t base,
     }
 }
 
+#if TFM_ISOLATION_LEVEL > 1
 bool tfm_hal_boundary_need_switch(uintptr_t boundary_from,
                                   uintptr_t boundary_to)
 {
@@ -320,3 +306,19 @@ bool tfm_hal_boundary_need_switch(uintptr_t boundary_from,
     }
     return true;
 }
+
+enum tfm_hal_status_t tfm_hal_activate_boundary(
+                             const struct partition_load_info_t *p_ldinf,
+                             uintptr_t boundary)
+{
+    CONTROL_Type ctrl;
+    bool privileged = !!((uint32_t)boundary & HANDLE_ATTR_PRIV_MASK);
+
+    /* Privileged level is required to be set always */
+    ctrl.w = __get_CONTROL();
+    ctrl.b.nPRIV = privileged ? 0 : 1;
+    __set_CONTROL(ctrl.w);
+
+    return TFM_HAL_SUCCESS;
+}
+#endif /* TFM_ISOLATION_LEVEL > 1 */
