@@ -31,6 +31,10 @@
 /* Declare the global component list */
 struct partition_head_t partition_listhead;
 
+#if TFM_ISOLATION_LEVEL > 1
+extern uintptr_t spm_boundary;
+#endif
+
 #if CONFIG_TFM_PSA_API_CROSS_CALL == 1
 /* Instance for SPM_THREAD_CONTEXT */
 
@@ -314,7 +318,7 @@ uint32_t backend_system_run(void)
     p_cur_pt = TO_CONTAINER(CURRENT_THREAD->p_context_ctrl,
                             struct partition_t, ctx_ctrl);
 
-    FIH_CALL(tfm_hal_activate_boundary, fih_rc, p_cur_pt->boundary);
+    FIH_CALL(tfm_hal_switch_boundary, fih_rc, spm_boundary, p_cur_pt->boundary);
     if (fih_not_eq(fih_rc, fih_int_encode(TFM_HAL_SUCCESS))) {
         tfm_core_panic();
     }
@@ -393,16 +397,10 @@ uint64_t ipc_schedule(void)
         }
 
 #if TFM_ISOLATION_LEVEL > 1
-        /*
-         * If required, let the platform update boundary based on its
-         * implementation. Change privilege, MPU or other configurations.
-         */
-        if (tfm_hal_boundary_need_switch(p_part_curr->boundary,
-                                         p_part_next->boundary)) {
-            FIH_CALL(tfm_hal_activate_boundary, fih_rc, p_part_next->boundary);
-            if (fih_not_eq(fih_rc, fih_int_encode(TFM_HAL_SUCCESS))) {
-                tfm_core_panic();
-            }
+        FIH_CALL(tfm_hal_switch_boundary, fih_rc,
+                 p_part_curr->boundary, p_part_next->boundary);
+        if (fih_not_eq(fih_rc, fih_int_encode(TFM_HAL_SUCCESS))) {
+            tfm_core_panic();
         }
 #endif
 
