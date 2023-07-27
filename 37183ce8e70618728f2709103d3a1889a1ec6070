@@ -501,6 +501,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de1c58d5_511b57b6",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-07-27T02:19:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b2dfd372_4c4c22ad",
+      "range": {
+        "startLine": 41,
+        "startChar": 20,
+        "endLine": 41,
+        "endChar": 42
+      },
+      "revId": "37183ce8e70618728f2709103d3a1889a1ec6070",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cf5a693_54767235",
@@ -562,6 +586,30 @@
       "side": 1,
       "message": "If the function is NULL, then something must be wrong and the system panics.\nThe benefit is that if you didn\u0027t define a NULL function, in this function table you\u0027d end up with:\n#if SOME_CONFIG_IS_ENABLED\n(psa_api_svc_func_t)tfm_spm_the_corresponding_function,\n#else\nNULL\n#endif\nThis makes the code unreadable.\nThe SVC number index part is used to get the corresponding function so they have to be mapped correctly and we didn\u0027t want the #if-#else to mess up the code.",
       "parentUuid": "3f6c392d_e9ea50f0",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 30
+      },
+      "revId": "37183ce8e70618728f2709103d3a1889a1ec6070",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5064be6_a5566d39",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-07-27T02:19:41Z",
+      "side": 1,
+      "message": "The newly added handlers are added at the end of this array. If SOME_CONFIG_IS_ENABLED is not defined, then these handlers do not exist at all in the array. They are not NULL if in that case.",
+      "parentUuid": "dd1b1ba0_cc72f7a2",
       "range": {
         "startLine": 75,
         "startChar": 0,
