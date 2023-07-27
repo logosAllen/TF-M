@@ -47,6 +47,15 @@ int rss_derive_cpak_seed(enum rss_kmu_slot_id_t slot);
 int rss_derive_dak_seed(enum rss_kmu_slot_id_t slot);
 
 /**
+ * \brief                     Derive the RoT CDI, and lock in a KMU slot.
+ *
+ * \param[in]  kmu_output_slot The slot to derive and lock the seed into.
+ *
+ * \return                    0 on success, non-zero on error.
+ */
+int rss_derive_rot_cdi(enum rss_kmu_slot_id_t slot);
+
+/**
  * \brief                     Derive the VHUK, and lock in a KMU slot.
 
  * \param[in]  vhuk_seeds     A buffer containing the seed values.
