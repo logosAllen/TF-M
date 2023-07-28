@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ae56686_d603d35f",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-07-28T09:51:16Z",
+      "side": 1,
+      "message": "The new field p_async in connection_t is added instead of using the existing p_handles in connection_t. Is this target to enable mailbox agent partition to provide other services besides the requested delivery?\nIf so, there is a problem: the async and sync connections cannot be linked into a single thread. partition-\u003ephandles is updated to point to the newly inserted connection when a sync connection is inserted at https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/secure_fw/spm/core/backend_ipc.c#n171 while partition-\u003ep_handles  always points to the first inserted async connection when inserting an async connect here. So async and sync connection will not be linked together successfully even though there are two fields(p_handles and p_async ) in connection_t.\nMy proposed solution is adding a new field in partition_t like p_async which points to the first inserted async connection. If there is no intent to enable the mailbox agent partition to provide other services, then there is no need to add the p_async field in connect_t.",
+      "range": {
+        "startLine": 215,
+        "startChar": 11,
+        "endLine": 215,
+        "endChar": 29
+      },
+      "revId": "9709ca369e185c5cc414cce1dbc48d6b09fba6d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
