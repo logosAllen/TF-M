@@ -45,6 +45,29 @@
       },
       "revId": "902d8b78236e876016415963380551c5c66b2b4a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f909281c_2e7bc9d7",
+        "filename": "secure_fw/spm/core/psa_call_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-07-28T10:07:39Z",
+      "side": 1,
+      "message": "What will happen if SPM checks Non-secure vectors without NONSECURE flag? Will it fail?\n\nThe rationale is, agent got the address of NS vectors so it might access it; SPM needs to ensure agent can access this memory.\n\nIf agent is just forwarding the pointers without access, I think we need to figure out a mechanism to tell SPM to skip it; and then for this case, I think a failure checking is expected to ensure agent cannot access the memory.\n\nIdeas?",
+      "range": {
+        "startLine": 173,
+        "startChar": 9,
+        "endLine": 173,
+        "endChar": 28
+      },
+      "revId": "902d8b78236e876016415963380551c5c66b2b4a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
