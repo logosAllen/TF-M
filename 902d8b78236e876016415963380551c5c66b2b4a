@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13cfe9e1_c17f27ea",
+        "filename": "secure_fw/spm/core/agent_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-07-28T08:21:31Z",
+      "side": 1,
+      "message": "I have two questions:\n\n1. In some platforms, such as Arm corstone1000 platform, the host and secure enclave have their own address space for the shared memory. Here the target is to test whether the host has access to the address of a secure enclave. Does this secure address be converted into a host address when checking permission in tfm_has_access_to_region?\n\n2. In the RSS platform, the value of invec.base is an address within the secure enclave. The message received from mhu is the data stream of the input data in vec.base.  The MHU handler allocates a buffer to store the received request. And then the data in invec.base from host is copied into that buffer. See https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/platform/ext/target/arm/rss/common/rss_comms/rss_comms_protocol_embed.c#n50. In this case, the permission check here should fail: host does not have access to the allocated secure enclave buffer.",
+      "range": {
+        "startLine": 35,
+        "startChar": 12,
+        "endLine": 37,
+        "endChar": 56
+      },
+      "revId": "902d8b78236e876016415963380551c5c66b2b4a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a09703be_2e29d408",
+        "filename": "secure_fw/spm/core/psa_call_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-07-28T08:21:31Z",
+      "side": 1,
+      "message": "Before this change, MEM_CHECK_NONSECURE flag is set when checking permission. On RSS platform, the outvec is allocated from a buffer of secure enclave, so the host side should have no access to invec and outvec. Also the data in invec.base is also copied into secure enclave buffer. So the host side should neither have no access to invec.base. In wonder how the check pass before this patch on RSS platform.",
+      "range": {
+        "startLine": 126,
+        "startChar": 13,
+        "endLine": 126,
+        "endChar": 33
+      },
+      "revId": "902d8b78236e876016415963380551c5c66b2b4a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
