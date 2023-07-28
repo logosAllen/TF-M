@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29ffbfaa_e1d45840",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-07-28T06:14:08Z",
+      "side": 1,
+      "message": "About naming, there will be unified adjustments later.",
+      "parentUuid": "5e62d88c_2dfbc97a",
+      "range": {
+        "startLine": 42,
+        "startChar": 34,
+        "endLine": 42,
+        "endChar": 38
+      },
+      "revId": "c4777d12c965359849ce19e432c2f191e21e84a5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ea0351a_4ddaf180",
         "filename": "secure_fw/spm/core/tfm_svcalls.c",
         "patchSetId": 8
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-25T06:58:36Z",
       "side": 1,
       "message": "Should use the exc_ret value which is passed by the original PSA API call.\nYou can refer to the deprivileged FLIH implementation on how this is saved.",
+      "range": {
+        "startLine": 87,
+        "startChar": 11,
+        "endLine": 87,
+        "endChar": 32
+      },
+      "revId": "c4777d12c965359849ce19e432c2f191e21e84a5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afe50401_a96b0036",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-07-28T06:14:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ea0351a_4ddaf180",
       "range": {
         "startLine": 87,
         "startChar": 11,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a78e2bae_ac2bc637",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-07-28T06:14:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bf8deef_63b1dccd",
+      "range": {
+        "startLine": 93,
+        "startChar": 26,
+        "endLine": 93,
+        "endChar": 29
+      },
+      "revId": "c4777d12c965359849ce19e432c2f191e21e84a5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef7069bf_be8c0021",
@@ -93,6 +165,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "921b3712_6b01be6b",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-07-28T06:14:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef7069bf_be8c0021",
+      "range": {
+        "startLine": 96,
+        "startChar": 14,
+        "endLine": 96,
+        "endChar": 23
+      },
+      "revId": "c4777d12c965359849ce19e432c2f191e21e84a5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b9405b8_98f82d37",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-07-25T06:58:36Z",
       "side": 1,
       "message": "Why not psp_svc directly.",
+      "range": {
+        "startLine": 103,
+        "startChar": 39,
+        "endLine": 103,
+        "endChar": 60
+      },
+      "revId": "c4777d12c965359849ce19e432c2f191e21e84a5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a174d5be_0f896a0c",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-07-28T06:14:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b9405b8_98f82d37",
       "range": {
         "startLine": 103,
         "startChar": 39,
@@ -177,6 +297,30 @@
       "side": 1,
       "message": "I guess including the seal here does not harm while calling the function makes the code much clearer.\nIf you\u0027re still concerned about it, you can create a new arch function that does not do stack seal and does not put additional context on the stack.\nAnd this new function might be able to be shared with the deprivileged FLIH.\nThey neither need stack seal and additional context.\n\nSo I suggest using the tfm_arch_init_context for the time being and improve it later.",
       "parentUuid": "17974ff1_fef29a5c",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 102
+      },
+      "revId": "c4777d12c965359849ce19e432c2f191e21e84a5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccb0dbdf_1ffe728c",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-07-28T06:14:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfe196d7_e8c6a1ea",
       "range": {
         "startLine": 104,
         "startChar": 0,
@@ -271,6 +415,30 @@
       "writtenOn": "2023-07-25T06:58:36Z",
       "side": 1,
       "message": "I guess you can merge this to prepare_to_thread_mode, it\u0027s not \"hanlding\" anyway.\nAnd perhaps, the naming of prepare_to_thread_mode could be better.",
+      "range": {
+        "startLine": 124,
+        "startChar": 15,
+        "endLine": 124,
+        "endChar": 38
+      },
+      "revId": "c4777d12c965359849ce19e432c2f191e21e84a5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "910b5ade_a406ae0d",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-07-28T06:14:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e917c72b_2208d77a",
       "range": {
         "startLine": 124,
         "startChar": 15,
