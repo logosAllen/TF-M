@@ -13,14 +13,14 @@ The SPE component that maintains the non-secure clients' request is called
 one other isolation mechanism that implements individual PEs in physically
 isolated cores respectively. NSPE and SPE transfer non-secure client requests
 via inter-processor communication based on mailboxes. The component that
-handles inter-processor communication messages is called ``mailbox NS Agent``.
+handles inter-processor communication messages is called ``Mailbox NS Agent``.
 
 .. note::
   There may be hardware components and software solutions containing 'mailbox'
   in their names. The concept ``mailbox`` in this document represent the
   mechanism described above, which is not referring to the external concepts.
 
-When the first version ``mailbox NS Agent`` was introduced, the generic FFM
+When the first version ``Mailbox NS Agent`` was introduced, the generic FFM
 interrupt handling was not ready. Hence a customized solution
 ``Multiple Core`` is implemented. This customized implementation:
 
@@ -36,7 +36,7 @@ maintenance. To address the issue, an updated design shall:
   ``processes``.)
 - Can use FF-M compliant interrupt mechanism and APIs.
 
-Following the above guidelines makes the ``mailbox NS agent`` work like a
+Following the above guidelines makes the ``Mailbox NS Agent`` work like a
 ``partition``. The agent has an endless loop and waits for signals, calls FFM
 API based on the parsing result on the communication messages. But there are
 still issues after looking closer to the requirements of the agent:
@@ -71,13 +71,13 @@ a generic secure partition.
 
 .. note::
   3 non-SPM component types here: FFM-compliant Secure Partition
-  (aka ``partition``), Trustzone-based NS Agent (aka ``Trustzone NS agent``)
-  and mailbox-based NS Agent (aka ``mailbox NS agent``).
-  ``Trustzone NS agent`` is mentioned here for the comparison purpose. The
+  (aka ``partition``), Trustzone-based NS Agent (aka ``Trustzone NS Agent``)
+  and mailbox-based NS Agent (aka ``Mailbox NS Agent``).
+  ``Trustzone NS Agent`` is mentioned here for the comparison purpose. The
   implementation details for this NS agent type is not introduced here.
 
 To make the programming model close to the FFM compliance, the
-``mailbox NS agent`` is designed as:
+``Mailbox NS Agent`` is designed as:
 
 - Working like a standard Secure Partition under the IPC model, has one
   single thread, can call FFM standard API.
@@ -101,10 +101,31 @@ acknowledges are also required.
 .. note::
   A standard Secure Partition gets errors when calling the ``Extended API``.
 
+
+Non-secure IOVEC
+================
 The secure mapped memory for mailbox communication is one of the agent's
 assets. As the agent has the capability to forward and represent non-secure
 clients, it is the agent's duty to identify the non-secure clients it is
 representing.
+
+While in practice, there are also cases that Non-secure clients package the
+vector descriptors (psa_invec/psa_outvec) as mailbox payloads directly to skip
+the extra copying of vector descriptors to agent's local memory.
+
+The previous SPM does not support checking NSPE-created IOVECs and their
+descriptors. While this functionality can be supported if the platform can
+implement the Non-secure memory checking in SPM HAL. When Mailbox NS Agent API
+is there, it can perform specific operations such as Non-secure memory checking
+and vector descriptor copying.
+
+As Mailbox NS Agent forwards the NSPE vectors to SPM, SPM needs to ensure one
+of the below cases:
+
+1. Both the NS client and the agent can access the vectors. This is the usual
+   case because SPE could access NSPE memory in most of the designs.
+2. NS client can access the vectors while Agent cannot because of a
+   forwarding-only purpose.
 
 Updated programming interfaces
 ==============================
@@ -149,9 +170,10 @@ always fetched initiative by the agent with a ``psa_get``.
 
 .. code-block:: c
 
+  /* Agent local allocation and assembly IOVEC type */
   struct client_vectors {
-      psa_invec     * in_vec;
-      psa_outvec    * out_vec;
+      psa_invec     in_vecs[PSA_MAX_IOVEC];
+      psa_outvec    out_vecs[PSA_MAX_IOVEC];
   };
 
   struct client_params {
@@ -159,20 +181,36 @@ always fetched initiative by the agent with a ``psa_get``.
       const void *client_data;
   };
 
-  psa_status_t agent_psa_call(psa_handle_t handle, int32_t ctrl_param,
-                              const struct client_vectors *vecs,
-                              const struct client_params *params);
+  psa_status_t agent_psa_call(psa_handle_t handle, uint32_t control,
+                              const struct client_vectors  *vectors,
+                              const struct client_params   *params);
 
 Compared to the standard ``psa_call``, this API:
 
-- Is asynchronous.
 - Squashes the ``psa_invec_t`` and ``psa_outvec_t`` into a new composited
-  parameter ``vecs`` to make the ABI APCS compliant.
-- one extra parameter ``params`` for ``agent_psa_call`` stands for the
+  parameter ``vectors``.
+- One extra parameter ``params`` for ``agent_psa_call`` stands for the
   auxiliary data added. This member is ignored for connection-based services
   because ``agent_psa_connect`` already assigned one hence this member is for
-  stateless services only. And the same, ZERO or positive values are ignored
-  during the ``agent_psa_call`` lifecycle.
+  stateless services only.
+- Has a composited agrument 'control'.
+
+The encoding scheme for ``control``:
+
+.. parsed-literal::
+
+  Bit      : Description
+  [     31]: 1 - 'client_vectors' in Non-secure memory.
+             0 - 'client_vectors' in the agent's memory.
+  [30 - 27]: Reserved
+  [     26]: 1 - 'invec' in Non-secure memory
+             0 - 'invec' in Secure memory
+  [27 - 24]: 'invec' size in bytes
+  [23 - 21]: Reserved
+  [     20]: 1 - 'outvec' in Non-secure memory
+             0 - 'outvec' in Secure memory
+  [19 - 16]: 'outvec' size in bytes
+  [15 -  0]: signed 16 psa_call type
 
 .. note::
   For stateless services, a temporary ``psa_handle_t`` is allocated and
@@ -247,12 +285,26 @@ Code Example
                   client_param.ns_client_id = ns_msg.client_id;
                   client_param.client_data  = &ns_msg;
 
+  #ifdef AGENT_LOCAL_IOVEC_DESCRIPTIOR
+                  struct client_vectors local_vecs;
                   status = agent_psa_call(ns_msg.handle,
                                           PARAM_PACK(ns_msg.type,
-                                                    INVEC_LEN(ns_msg),
-                                                    OUTVEC_LEN(ns_msg)),
-                                          VECTORS(ns_msg),
+                                                     INVEC_LEN(ns_msg),
+                                                     OUTVEC_LEN(ns_msg)),
+                                          ASSEMBLE_VECTORS(local_vecs,
+                                                           ns_msg),
                                           &client_param);
+  #else
+                  status = agent_psa_call(ns_msg.handle,
+                                          PARAM_PACK((ns_msg.type,
+                                                     (INVEC_LEN(ns_msg) |
+                                                      INVEC_NONSECURE),
+                                                     (OUTVEC_LEN(ns_msg)|
+                                                      OUTVEC_NONSECURE) |
+                                                     IOVEC_NONSECURE,
+                                          DIRECT_VECTORS(ns_msg),
+                                          &client_param);
+  #end
               }
               /*
                * The service access reply is always fetched by a later
@@ -284,7 +336,7 @@ implementation logic for ``psa_call`` in SPM is:
 .. code-block:: c
 
   psa_status_t tfm_spm_client_psa_call(psa_handle_t handle,
-                                       uint32_t ctrl_param,
+                                       uint32_t control,
                                        const psa_invec *inptr,
                                        psa_outvec *outptr);
 
@@ -292,8 +344,8 @@ And the prototype for agent-specific ``agent_psa_call``:
 
 .. code-block:: c
 
-  psa_status_t agent_psa_call(psa_handle_t handle, int32_t ctrl_param,
-                              const struct client_vectors *vecs,
+  psa_status_t agent_psa_call(psa_handle_t handle, int32_t control,
+                              const struct client_vectors *vectors,
                               const struct client_params *params);
 
 
@@ -305,7 +357,7 @@ implementation. The procedure after ``tfm_agent_psa_call()`` gets called is
 slightly different compared to a classic ``psa_call`` procedure (Error handling
 is not described here as it works as usual):
 
-- Extract ``inptr`` and ``outptr`` from ``vecs`` before calling
+- Extract ``inptr`` and ``outptr`` from ``vectors`` before calling
   ``tfm_spm_client_psa_call``.
 - After ``tfm_spm_client_psa_call`` created a ``psa_msg_t`` instance, the
   member ``client_id`` in the instance needs to be updated to a value given by
@@ -332,6 +384,31 @@ Here is the pseudo-code for this solution:
 
 .. code-block:: c
 
+  psa_status_t tfm_spm_agent_psa_call(psa_handle_t handle, int32_t control,
+                                      const struct client_vectors *vectors,
+                                      const struct client_params *params)
+  {
+      psa_status_t status;
+
+      LOCAL_STORAGE_STORE(params.ns_client_id);
+      LOCAL_STORAGE_STORE(params.client_data);
+      LOCAL_STORAGE_STORE(control);
+
+      /* Clear agent-specific bits to make control an usual param. */
+      control &= ~CTRLPARAM_MASK;
+
+      status = tfm_spm_client_psa_call(handle,
+                                       control,
+                                       vectors->invecs,
+                                       vectors->outvecs);
+
+      LOCAL_STORAGE_POP(control);
+      LOCAL_STORAGE_POP(params.client_data);
+      LOCAL_STORAGE_POP(params.ns_client_id);
+
+      return status;
+  }
+
   psa_status_t tfm_spm_client_psa_call(psa_handle_t handle,
                                        uint32_t ctrl_param,
                                        const psa_invec *inptr,
@@ -339,15 +416,32 @@ Here is the pseudo-code for this solution:
   {
       ...
       if (CALLER()->flags & MAILBOX_AGENT) {
-          post_handling_mailbox(p_connection);
+          status = mailbox_post_handling(p_connection, inptr, outptr);
+      }
+
+      if (status == PROCEED_IOVECS) {
+          /* The commone IOVEC processing procedure. */
       }
       ...
   }
 
-  void post_handling_mailbox(connection_t *p_conn)
+  int32_t mailbox_post_handling(connection_t *p_conn,
+                                const psa_invec *inptr,
+                                psa_outvec *outptr)
   {
       p_conn->msg.client_id   = LOCAL_STORAGE()->client_param.ns_client_id;
       p_conn->msg.client_data = LOCAL_STORAGE()->client_param.client_data;
+      control                 = LOCAL_STORAGE()->control;
+
+      if (control & IOVEC_NONSECURE) {
+          /* Peform NS memory checking if vectors in NS memory */
+          CHECK_NS_ACESSIBILITY_AND_COPY(p_conn, control, inptr);
+          CHECK_NS_ACESSIBILITY_AND_COPY(p_conn, control, outptr);
+          /* Tell SPM common routine that vectors has been processed */
+          return VECTOR_PROCESSED;
+      }
+
+      return PROCEED_IOVECS;
   }
 
 The ``client_data`` saved in the connection instance will be returned to the
