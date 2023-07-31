@@ -666,6 +666,30 @@
       },
       "revId": "37183ce8e70618728f2709103d3a1889a1ec6070",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45c87873_1c795f74",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-31T05:47:43Z",
+      "side": 1,
+      "message": "If I added a new SVC basing on your patch, for example,\n#ifdef TFM_MULTI_CORE_TOPOLOGY\n#define TFM_SVC_AGENT_PSA_CALL          TFM_SVC_NUM_PSA_API_THREAD(20)\n#if CONFIG_TFM_CONNECTION_BASED_SERVICE_API \u003d\u003d 1\n#define TFM_SVC_AGENT_PSA_CONNECT       TFM_SVC_NUM_PSA_API_THREAD(21)\n#endif\n#endif\n\n#define TFM_SVC_SOME_DUMMY_EXAMPLE      TFM_SVC_NUM_PSA_API_THREAD(22)\n\nIn the function table, it will end up:\n#ifdef TFM_MULTI_CORE_TOPOLOGY\n    (psa_api_svc_func_t)tfm_spm_agent_psa_call,\n#if CONFIG_TFM_CONNECTION_BASED_SERVICE_API \u003d\u003d 1\n    (psa_api_svc_func_t)tfm_spm_agent_psa_connect,\n#else\n    NULL,\n#endif\n#else\n    NULL,\n    NULL\n#endif\n    (psa_api_svc_func_t)tfm_spm_some_example\n\nThis makes the code unreadable.\nThus, we do the trick in the function declaration.\n#ifdef TFM_MULTI_CORE_TOPOLOGY\npsa_status_t tfm_spm_agent_psa_call();\n#else\n#define tfm_spm_agent_psa_call NULL\n#endif\n\nAs for the SVC numbers, they are just some definitions.\nIt\u0027s totally fine to define them always.\nWhen the corresponding function does not exist, it is NULL in the table and the system still panics.",
+      "parentUuid": "b4d50b25_93afc7e8",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 30
+      },
+      "revId": "37183ce8e70618728f2709103d3a1889a1ec6070",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
