@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12c0c52d_bb5114b9",
+        "filename": "platform/include/tfm_hal_isolation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-07-31T15:45:05Z",
+      "side": 1,
+      "message": "Why not remove this function? It\u0027s no longer part of the HAL",
+      "revId": "fa2ed979e4b1383fa3e5038a9b026d6175c1ceba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
