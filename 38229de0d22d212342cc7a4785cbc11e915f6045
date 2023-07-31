@@ -16,6 +16,24 @@
       "message": "I wonder if we could get rid of a number of conditionals if we provide a macro for this in the isolation level 1 case:\n\n#if TFM_ISOLATION_LEVEL \u003e 1\n...\n#else\n#define tfm_hal_boundary_need_switch(from, to) false\n#endif",
       "revId": "38229de0d22d212342cc7a4785cbc11e915f6045",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "645314c2_2cbc2457",
+        "filename": "platform/include/tfm_hal_isolation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-07-31T15:45:47Z",
+      "side": 1,
+      "message": "Hmmm. I see a later patch in the series makes further changes here, so this is probably not worth it.",
+      "parentUuid": "d9eb2ccf_b4b49c84",
+      "revId": "38229de0d22d212342cc7a4785cbc11e915f6045",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
