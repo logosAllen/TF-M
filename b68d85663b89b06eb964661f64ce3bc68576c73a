@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dd0934d_5c8077c4",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-31T09:21:05Z",
+      "side": 1,
+      "message": "Sorry Chris, I guess I was wrong about this part.\nYou still do to set_ret_val even for Agents because they need to get the signal value.\nThe different is not within the state, but in the value to p_retval.\n\nKen\u0027s working on a patch for this.\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/22223",
+      "range": {
+        "startLine": 85,
+        "startChar": 12,
+        "endLine": 87,
+        "endChar": 44
+      },
+      "revId": "b68d85663b89b06eb964661f64ce3bc68576c73a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
