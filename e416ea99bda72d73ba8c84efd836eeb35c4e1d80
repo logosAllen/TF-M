@@ -1,0 +1,314 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "479d48b2_fb2ed5e1",
+        "filename": "config/config_base.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-31T03:51:55Z",
+      "side": 1,
+      "message": "I\u0027d suggest to move this into tf-m-tools or profiling specific config file.\nIt is not a TF-M dedicated config. It is neither a mandatory one.",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 40
+      },
+      "revId": "e416ea99bda72d73ba8c84efd836eeb35c4e1d80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cde8b014_20992dbc",
+        "filename": "docs/configuration/test_configuration.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-31T03:51:55Z",
+      "side": 1,
+      "message": "Is profiling a test?\nImoo, it is a profiling tool, rather than really testing something.",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 22
+      },
+      "revId": "e416ea99bda72d73ba8c84efd836eeb35c4e1d80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b59df80_5710676a",
+        "filename": "lib/ext/tf-m-tools/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-31T03:51:55Z",
+      "side": 1,
+      "message": "As this filename shows, it is dedicated to tf-m-tools rather than profiling tool.\nI\u0027d suggest to put all these profiling configuration steps into a dedicated config file, which further includes lib/ext/tf-m-tools/CMakeLists.txt to fetch tf-m-tools repo if necessary.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 32
+      },
+      "revId": "e416ea99bda72d73ba8c84efd836eeb35c4e1d80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afc6081e_8c7cf6d3",
+        "filename": "lib/ext/tf-m-tools/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-31T03:51:55Z",
+      "side": 1,
+      "message": "This shall be moved out of if() block.",
+      "range": {
+        "startLine": 14,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 111
+      },
+      "revId": "e416ea99bda72d73ba8c84efd836eeb35c4e1d80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a8d0eb6_51ab781f",
+        "filename": "lib/ext/tf-m-tools/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-31T03:51:55Z",
+      "side": 1,
+      "message": "Perhaps it might conflict with a case that tf-m-tools path is specified but TFM_PROF_PATH is not.\nThen the local tf-m-tools repo can be overridden by git fetch.",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 110
+      },
+      "revId": "e416ea99bda72d73ba8c84efd836eeb35c4e1d80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6afc8d2_9bd498e4",
+        "filename": "platform/ext/target/arm/mps2/an521/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-31T03:51:55Z",
+      "side": 1,
+      "message": "What\u0027s the benefit to bring in another config TFM_PROFILING_TEST besides TFM_S_PROF and TFM_NS_PROF?",
+      "range": {
+        "startLine": 132,
+        "startChar": 19,
+        "endLine": 132,
+        "endChar": 37
+      },
+      "revId": "e416ea99bda72d73ba8c84efd836eeb35c4e1d80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c27fc7b_40e5de7f",
+        "filename": "platform/ext/target/arm/mps2/an521/cmsis_core/system_core_init.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-31T03:51:55Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 70,
+        "startChar": 30,
+        "endLine": 70,
+        "endChar": 32
+      },
+      "revId": "e416ea99bda72d73ba8c84efd836eeb35c4e1d80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "948a36f7_cbd13945",
+        "filename": "platform/ext/target/arm/mps2/an521/cmsis_core/system_core_init.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-31T03:51:55Z",
+      "side": 1,
+      "message": "Put a space between /* and comment.",
+      "revId": "e416ea99bda72d73ba8c84efd836eeb35c4e1d80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c908f0db_c164a76b",
+        "filename": "platform/ext/target/arm/mps2/an521/cmsis_core/system_core_init.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-31T03:51:55Z",
+      "side": 1,
+      "message": "Align /* with other lines.",
+      "range": {
+        "startLine": 73,
+        "startChar": 19,
+        "endLine": 73,
+        "endChar": 21
+      },
+      "revId": "e416ea99bda72d73ba8c84efd836eeb35c4e1d80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbb7e577_1f09f07b",
+        "filename": "platform/ext/target/arm/mps2/an521/cmsis_core/system_core_init.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-31T03:51:55Z",
+      "side": 1,
+      "message": "Why not using SysTick-\u003eVAL?",
+      "range": {
+        "startLine": 74,
+        "startChar": 25,
+        "endLine": 74,
+        "endChar": 35
+      },
+      "revId": "e416ea99bda72d73ba8c84efd836eeb35c4e1d80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d20f980_f8c942fe",
+        "filename": "platform/ext/target/arm/mps2/an521/cmsis_core/system_core_init.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-31T03:51:55Z",
+      "side": 1,
+      "message": "Pls insert a blank line between functions.",
+      "revId": "e416ea99bda72d73ba8c84efd836eeb35c4e1d80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95b3c10f_7281b56b",
+        "filename": "platform/ext/target/arm/mps2/an521/config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-31T03:51:55Z",
+      "side": 1,
+      "message": "Then it shall be disabled by default instead",
+      "range": {
+        "startLine": 29,
+        "startChar": 36,
+        "endLine": 29,
+        "endChar": 45
+      },
+      "revId": "e416ea99bda72d73ba8c84efd836eeb35c4e1d80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8616f344_c252f433",
+        "filename": "platform/ext/target/arm/musca_b1/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-31T03:51:55Z",
+      "side": 1,
+      "message": "Why not moving this definitions adding into common platform cmake file?",
+      "range": {
+        "startLine": 116,
+        "startChar": 19,
+        "endLine": 116,
+        "endChar": 37
+      },
+      "revId": "e416ea99bda72d73ba8c84efd836eeb35c4e1d80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11dd00d8_c8766d93",
+        "filename": "platform/ext/target/arm/musca_s1/config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-07-31T03:51:55Z",
+      "side": 1,
+      "message": "This flag is unclear to me.\nI probably miss some changes in the config file but it is unclear how this flag can control TFM_PROFILING_TEST to be active or not.",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 40
+      },
+      "revId": "e416ea99bda72d73ba8c84efd836eeb35c4e1d80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
