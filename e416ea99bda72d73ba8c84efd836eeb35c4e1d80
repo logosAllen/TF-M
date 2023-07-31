@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cae05a2_9b38bb56",
+        "filename": "config/config_base.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-07-31T04:33:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "479d48b2_fb2ed5e1",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 40
+      },
+      "revId": "e416ea99bda72d73ba8c84efd836eeb35c4e1d80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cde8b014_20992dbc",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-31T03:51:55Z",
       "side": 1,
       "message": "Is profiling a test?\nImoo, it is a profiling tool, rather than really testing something.",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 22
+      },
+      "revId": "e416ea99bda72d73ba8c84efd836eeb35c4e1d80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b994bb0_c340b3b5",
+        "filename": "docs/configuration/test_configuration.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-07-31T04:33:43Z",
+      "side": 1,
+      "message": "It has test cases and test services about PSA interfaces. I\u0027d think it is a \u0027regression\u0027 test although it is irrelative with security.",
+      "parentUuid": "cde8b014_20992dbc",
       "range": {
         "startLine": 42,
         "startChar": 2,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e039376b_7423bc28",
+        "filename": "lib/ext/tf-m-tools/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-07-31T04:33:43Z",
+      "side": 1,
+      "message": "That works for me.",
+      "parentUuid": "7b59df80_5710676a",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 32
+      },
+      "revId": "e416ea99bda72d73ba8c84efd836eeb35c4e1d80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "afc6081e_8c7cf6d3",
         "filename": "lib/ext/tf-m-tools/CMakeLists.txt",
         "patchSetId": 2
@@ -83,6 +155,30 @@
       "writtenOn": "2023-07-31T03:51:55Z",
       "side": 1,
       "message": "This shall be moved out of if() block.",
+      "range": {
+        "startLine": 14,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 111
+      },
+      "revId": "e416ea99bda72d73ba8c84efd836eeb35c4e1d80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6a600aa_bbba1f9d",
+        "filename": "lib/ext/tf-m-tools/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-07-31T04:33:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "afc6081e_8c7cf6d3",
       "range": {
         "startLine": 14,
         "startChar": 8,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0282058_cabab247",
+        "filename": "lib/ext/tf-m-tools/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-07-31T04:33:43Z",
+      "side": 1,
+      "message": "According to the implementation in this file, the tf-m-tools will be downloaded into cmake build directory. The overridden happens only if the user given path is same as the \"${CMAKE_BINARY_DIR}/lib/ext\".\n\nYou are right, although overridden can be avoided, but two repos are confusing. Let me find a proper way.",
+      "parentUuid": "6a8d0eb6_51ab781f",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 110
+      },
+      "revId": "e416ea99bda72d73ba8c84efd836eeb35c4e1d80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a6afc8d2_9bd498e4",
         "filename": "platform/ext/target/arm/mps2/an521/CMakeLists.txt",
         "patchSetId": 2
@@ -129,6 +249,30 @@
       "writtenOn": "2023-07-31T03:51:55Z",
       "side": 1,
       "message": "What\u0027s the benefit to bring in another config TFM_PROFILING_TEST besides TFM_S_PROF and TFM_NS_PROF?",
+      "range": {
+        "startLine": 132,
+        "startChar": 19,
+        "endLine": 132,
+        "endChar": 37
+      },
+      "revId": "e416ea99bda72d73ba8c84efd836eeb35c4e1d80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe146f35_87c9d855",
+        "filename": "platform/ext/target/arm/mps2/an521/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-07-31T04:33:43Z",
+      "side": 1,
+      "message": "I want to use a simplified internal flag to control the build. Otherwise, we may see too many regression test related configs(TEST_NS/S_\u003c\u003e)",
+      "parentUuid": "a6afc8d2_9bd498e4",
       "range": {
         "startLine": 132,
         "startChar": 19,
@@ -179,6 +323,48 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7fb3918_5bd42a80",
+        "filename": "platform/ext/target/arm/mps2/an521/cmsis_core/system_core_init.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-07-31T04:33:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5c27fc7b_40e5de7f",
+      "range": {
+        "startLine": 70,
+        "startChar": 30,
+        "endLine": 70,
+        "endChar": 32
+      },
+      "revId": "e416ea99bda72d73ba8c84efd836eeb35c4e1d80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e9d88af_ad96cdba",
+        "filename": "platform/ext/target/arm/mps2/an521/cmsis_core/system_core_init.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-07-31T04:33:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "948a36f7_cbd13945",
+      "revId": "e416ea99bda72d73ba8c84efd836eeb35c4e1d80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c908f0db_c164a76b",
@@ -192,6 +378,30 @@
       "writtenOn": "2023-07-31T03:51:55Z",
       "side": 1,
       "message": "Align /* with other lines.",
+      "range": {
+        "startLine": 73,
+        "startChar": 19,
+        "endLine": 73,
+        "endChar": 21
+      },
+      "revId": "e416ea99bda72d73ba8c84efd836eeb35c4e1d80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be21e9c7_d566b70e",
+        "filename": "platform/ext/target/arm/mps2/an521/cmsis_core/system_core_init.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-07-31T04:33:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c908f0db_c164a76b",
       "range": {
         "startLine": 73,
         "startChar": 19,
@@ -225,6 +435,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dada0c96_975ca937",
+        "filename": "platform/ext/target/arm/mps2/an521/cmsis_core/system_core_init.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-07-31T04:33:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bbb7e577_1f09f07b",
+      "range": {
+        "startLine": 74,
+        "startChar": 25,
+        "endLine": 74,
+        "endChar": 35
+      },
+      "revId": "e416ea99bda72d73ba8c84efd836eeb35c4e1d80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d20f980_f8c942fe",
@@ -238,6 +472,24 @@
       "writtenOn": "2023-07-31T03:51:55Z",
       "side": 1,
       "message": "Pls insert a blank line between functions.",
+      "revId": "e416ea99bda72d73ba8c84efd836eeb35c4e1d80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6c3aacc_3f22f2c0",
+        "filename": "platform/ext/target/arm/mps2/an521/cmsis_core/system_core_init.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-07-31T04:33:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2d20f980_f8c942fe",
       "revId": "e416ea99bda72d73ba8c84efd836eeb35c4e1d80",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -288,6 +540,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f847ff0_4c9fc129",
+        "filename": "platform/ext/target/arm/musca_b1/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-07-31T04:33:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8616f344_c252f433",
+      "range": {
+        "startLine": 116,
+        "startChar": 19,
+        "endLine": 116,
+        "endChar": 37
+      },
+      "revId": "e416ea99bda72d73ba8c84efd836eeb35c4e1d80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11dd00d8_c8766d93",
@@ -301,6 +577,30 @@
       "writtenOn": "2023-07-31T03:51:55Z",
       "side": 1,
       "message": "This flag is unclear to me.\nI probably miss some changes in the config file but it is unclear how this flag can control TFM_PROFILING_TEST to be active or not.",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 40
+      },
+      "revId": "e416ea99bda72d73ba8c84efd836eeb35c4e1d80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02abfbb1_c7094fed",
+        "filename": "platform/ext/target/arm/musca_s1/config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-07-31T04:33:43Z",
+      "side": 1,
+      "message": "It is checked in test repo. https://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/22093/4/test/config/check_config.cmake",
+      "parentUuid": "11dd00d8_c8766d93",
       "range": {
         "startLine": 24,
         "startChar": 4,
