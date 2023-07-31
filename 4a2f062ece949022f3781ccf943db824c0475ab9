@@ -49,6 +49,54 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c8112833_202397ab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-07-31T03:20:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cceab102_36710e4c",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 12
+      },
+      "revId": "4a2f062ece949022f3781ccf943db824c0475ab9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9969cb9_a63edbe2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-07-31T03:20:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f184539d_06f79ad4",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 19
+      },
+      "revId": "4a2f062ece949022f3781ccf943db824c0475ab9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9e9cbac1_cb0afb5c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -77,6 +125,30 @@
       "writtenOn": "2023-07-28T07:44:52Z",
       "side": 1,
       "message": "Should here explain that, the \u0027unrecorded\u0027 means it is common secure partition and not NS mailbox agent? As there is no comment in line #234 to explain \u0027record\u0027.",
+      "range": {
+        "startLine": 78,
+        "startChar": 18,
+        "endLine": 78,
+        "endChar": 55
+      },
+      "revId": "4a2f062ece949022f3781ccf943db824c0475ab9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27285dc0_5f4ae200",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-07-31T03:20:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6f2cf249_05c88719",
       "range": {
         "startLine": 78,
         "startChar": 18,
