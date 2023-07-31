@@ -22,6 +22,29 @@
       },
       "revId": "b68d85663b89b06eb964661f64ce3bc68576c73a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59d4804c_13f6208e",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-07-31T10:01:46Z",
+      "side": 1,
+      "message": "If you\u0027re assuming this, why do you need the p_async then?\nI was suggesting the new p_async because Agents might provide RoT Service in the future.\n\nLet\u0027s assume Agents doesn\u0027t.\nThen would the following code do?\n\n        if (client-\u003ep_handles) {\n            struct connection_t *node \u003d client-\u003ep_handles;\n\n            while (node-\u003ep_handles!\u003d NULL) {\n                node \u003d node-\u003ep_handles;\n            }\n            node-\u003ep_handles\u003d handle;\n        } else {\n            client-\u003ep_handles \u003d handle;\n        }\nor you should use one of the utilities in lists.h",
+      "range": {
+        "startLine": 208,
+        "startChar": 23,
+        "endLine": 208,
+        "endChar": 66
+      },
+      "revId": "b68d85663b89b06eb964661f64ce3bc68576c73a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
