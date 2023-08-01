@@ -16,6 +16,24 @@
       "message": "Why not remove this function? It\u0027s no longer part of the HAL",
       "revId": "fa2ed979e4b1383fa3e5038a9b026d6175c1ceba",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8145df6_ff94eace",
+        "filename": "platform/include/tfm_hal_isolation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-08-01T03:20:15Z",
+      "side": 1,
+      "message": "SPM backend needs this function to decide which kind of ABI is needed by the partition (see next patch). \n\nThe encode scheme of boundary value is platform-implemented. So SPM needs to query HAL whether the boundaries are same.",
+      "parentUuid": "12c0c52d_bb5114b9",
+      "revId": "fa2ed979e4b1383fa3e5038a9b026d6175c1ceba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
