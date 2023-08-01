@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9dd1322_6a947d5c",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-01T02:29:18Z",
+      "side": 1,
+      "message": "I prefer the previous version:\nFF-M Secure Partitions are not allowed to call psa_wait with the ASYNC_MSG_REPLY signal thus the ASYNC_MSG_REPLY bit is not set in \"signals_allowed\".",
+      "range": {
+        "startLine": 79,
+        "startChar": 15,
+        "endLine": 81,
+        "endChar": 45
+      },
+      "revId": "a38aa70b32ea1de6d332e71c7fe072f9f4193208",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "810c6ec1_1bddc6d6",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-01T02:29:18Z",
+      "side": 1,
+      "message": "So why not use \"signals_allowed \u0026 ASYNC_MSG_REPLY \u003d\u003d 0 \u0026\u0026 retval_signals \u003d\u003d ASYNC_MSG_REPLY\"\nWhat\u0027s the benifit of the XOR version?",
+      "range": {
+        "startLine": 95,
+        "startChar": 13,
+        "endLine": 96,
+        "endChar": 46
+      },
+      "revId": "a38aa70b32ea1de6d332e71c7fe072f9f4193208",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
