@@ -16,6 +16,236 @@
       "message": "This update addresses the case that IOVEC descriptor and vectors in Non-secure memory.",
       "revId": "23b29eb481e5cd739d2c43a67ed53e9f61baea21",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "005717e1_d8db280a",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-01T03:27:08Z",
+      "side": 1,
+      "message": "``psa_invec``/``psa_outvec``",
+      "range": {
+        "startLine": 113,
+        "startChar": 20,
+        "endLine": 113,
+        "endChar": 29
+      },
+      "revId": "23b29eb481e5cd739d2c43a67ed53e9f61baea21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b53bcc08_680e5757",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-01T03:27:08Z",
+      "side": 1,
+      "message": "mailbox message payloads",
+      "range": {
+        "startLine": 113,
+        "startChar": 45,
+        "endLine": 113,
+        "endChar": 53
+      },
+      "revId": "23b29eb481e5cd739d2c43a67ed53e9f61baea21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f875fa8f_9712da26",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-01T03:27:08Z",
+      "side": 1,
+      "message": "What is the current implementation in TF-M code?\nDoes it package the vector descriptors?",
+      "range": {
+        "startLine": 112,
+        "startChar": 45,
+        "endLine": 113,
+        "endChar": 18
+      },
+      "revId": "23b29eb481e5cd739d2c43a67ed53e9f61baea21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3e4cb20_ca5d5564",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-01T03:27:08Z",
+      "side": 1,
+      "message": "nit: It is a bit tricky to compare \"previous\" and \"current\" in a design doc, as the current code implementation is actually the \"previous\" in this doc.\n\nI\u0027d suggest to focus on the new feature instead since it is an additional feature, instead of a replacement.",
+      "range": {
+        "startLine": 116,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 13
+      },
+      "revId": "23b29eb481e5cd739d2c43a67ed53e9f61baea21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f1131ee_e20f0a78",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-01T03:27:08Z",
+      "side": 1,
+      "message": "Can you rephrase \"is there\" with a more specific description?",
+      "range": {
+        "startLine": 118,
+        "startChar": 53,
+        "endLine": 119,
+        "endChar": 8
+      },
+      "revId": "23b29eb481e5cd739d2c43a67ed53e9f61baea21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09839026_a3c2cfdf",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-01T03:27:08Z",
+      "side": 1,
+      "message": "each one or at least one or either one ?",
+      "range": {
+        "startLine": 122,
+        "startChar": 74,
+        "endLine": 122,
+        "endChar": 77
+      },
+      "revId": "23b29eb481e5cd739d2c43a67ed53e9f61baea21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d406c41b_faad82b9",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-01T03:27:08Z",
+      "side": 1,
+      "message": "cases below.",
+      "range": {
+        "startLine": 123,
+        "startChar": 7,
+        "endLine": 123,
+        "endChar": 18
+      },
+      "revId": "23b29eb481e5cd739d2c43a67ed53e9f61baea21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eebafbe5_3949472f",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-01T03:27:08Z",
+      "side": 1,
+      "message": "common",
+      "range": {
+        "startLine": 125,
+        "startChar": 72,
+        "endLine": 125,
+        "endChar": 77
+      },
+      "revId": "23b29eb481e5cd739d2c43a67ed53e9f61baea21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "296135fc_1be53748",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-01T03:27:08Z",
+      "side": 1,
+      "message": "The description shall be extended a bit.",
+      "range": {
+        "startLine": 128,
+        "startChar": 3,
+        "endLine": 128,
+        "endChar": 26
+      },
+      "revId": "23b29eb481e5cd739d2c43a67ed53e9f61baea21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ac95d85_a41ddcab",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-01T03:27:08Z",
+      "side": 1,
+      "message": "It is an uint32_t data type now.",
+      "range": {
+        "startLine": 387,
+        "startChar": 59,
+        "endLine": 387,
+        "endChar": 67
+      },
+      "revId": "23b29eb481e5cd739d2c43a67ed53e9f61baea21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
