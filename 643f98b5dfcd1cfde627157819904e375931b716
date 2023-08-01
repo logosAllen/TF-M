@@ -68,6 +68,24 @@
       "message": "Is there any difference from \"STORAGE\"? 🤔",
       "revId": "643f98b5dfcd1cfde627157819904e375931b716",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2785fc2_7cc4643a",
+        "filename": "config/tests/config_test_psa_api.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-08-01T10:01:30Z",
+      "side": 1,
+      "message": "STORAGE covers INTERNAL_TRUSTED_STORAGE and PROTECTED_STORAGE.",
+      "parentUuid": "5edc269b_1bfad26c",
+      "revId": "643f98b5dfcd1cfde627157819904e375931b716",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
