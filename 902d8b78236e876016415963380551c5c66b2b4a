@@ -116,6 +116,30 @@
       },
       "revId": "902d8b78236e876016415963380551c5c66b2b4a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6d38400_2c0871f6",
+        "filename": "secure_fw/spm/core/psa_call_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-08-01T03:25:24Z",
+      "side": 1,
+      "message": "Good. I have updated the document to address the issue that NSPE creates FFM IOVEC compliant payload: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/22282\nThis doc patch is mainly for discussion so isn\u0027t expecting a fast review and merge.\n\nAbout your patch series, if it could work for PSoC then it is all fine, just need to figure out a way to ask corstone platform to follow up in case a CI fail appears.",
+      "parentUuid": "48299b48_a496f61a",
+      "range": {
+        "startLine": 173,
+        "startChar": 9,
+        "endLine": 173,
+        "endChar": 28
+      },
+      "revId": "902d8b78236e876016415963380551c5c66b2b4a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
