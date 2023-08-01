@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b931e53_f87db648",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-01T03:54:48Z",
+      "side": 1,
+      "message": "The patch itself implies more changes compared to the description in the commit message.\nThere are a lot of changes replacing SVC/CROSS_CALL flags with BACKEND flags. What is the purpose?",
+      "revId": "b0c9029ec9ced5cdc589d2233df2105e6a591b8a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
