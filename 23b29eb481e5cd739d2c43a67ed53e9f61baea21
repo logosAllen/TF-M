@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "084d1761_aded5f12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-08-01T06:00:27Z",
+      "side": 1,
+      "message": "As the existing implementation assembles psa_invec and psa_outvec as the payload, may need to ask NSPE to assemble the payload as \u0027struct client_vectors\u0027 to let NS Agent perform a direct calling API with payloads get.\n\nTo extremely save the storage, the in/outvec in structure might needs to be flexible instead of PSA_MAX_IOVEC.",
+      "revId": "23b29eb481e5cd739d2c43a67ed53e9f61baea21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "005717e1_d8db280a",
