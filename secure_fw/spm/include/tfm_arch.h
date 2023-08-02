@@ -349,4 +349,12 @@ uint32_t tfm_arch_trigger_pendsv(void);
  */
 void arch_cross_call(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3);
 
+/*
+ * Reset MSP to msp_base.
+ * Use PSP as the current stack in Thread mode.
+ * Execute two init functions in turn.
+ */
+void arch_clean_stack_and_launch(void *param, uintptr_t spm_init_func,
+                                 uintptr_t ns_agent_entry, uint32_t msp_base);
+
 #endif
