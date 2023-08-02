@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7dd6dc6_216ebdbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-08-02T09:00:29Z",
+      "side": 1,
+      "message": "Before this patch: invec.base and outvec.base is checked with MEM_CHECK_NONSECURE attribute. invec and outvec is checked with MEM_CHECK_NONSECURE.\nWith this patch: invec.base and outvec.base is still checked with MEM_CHECK_NONSECURE attribute. Local copy of invec and outvec is checked with MEM_CHECK_SECURE.\nEven though, on some platforms, it can happen that the invec.base and outvec.base is secure address(input data is copied into local secure address). In that case, the check against invec.base and outvec.base with MEM_CHECK_NONSECURE can fail. But this is not caused by this patch. Before this patch, this case can also happen. Based on that, this patch looks good to me.",
+      "revId": "450596f143e5e2a49a537104ad582a87a57d74ad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93112684_2a9d1f31",
+        "filename": "secure_fw/spm/core/tfm_spe_mailbox.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-08-02T09:00:29Z",
+      "side": 1,
+      "message": "Is this necessary?",
+      "range": {
+        "startLine": 210,
+        "startChar": 16,
+        "endLine": 211,
+        "endChar": 47
+      },
+      "revId": "450596f143e5e2a49a537104ad582a87a57d74ad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
