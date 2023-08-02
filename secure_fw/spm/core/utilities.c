@@ -9,10 +9,20 @@
 #include "fih.h"
 #include "utilities.h"
 #include "tfm_hal_platform.h"
+#include "tfm_spm_log.h"
+#include "cmsis_compiler.h"
 
 void tfm_core_panic(void)
 {
+    uint32_t *curr_stack;
+
     fih_delay();
+
+    curr_stack = (uint32_t *)__get_PSP();
+
+    for (uint32_t i = 0; i < 64; i++) {
+        SPMLOG_ERRMSGVAL("curr_stack:  ", curr_stack[i]);
+    }
 
 #ifdef CONFIG_TFM_HALT_ON_CORE_PANIC
 
