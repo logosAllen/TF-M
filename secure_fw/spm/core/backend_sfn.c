@@ -21,6 +21,7 @@
 #include "psa/error.h"
 #include "psa/service.h"
 #include "spm.h"
+#include "memory_symbols.h"
 
 /* SFN Partition state */
 #define SFN_PARTITION_STATE_NOT_INITED        0
@@ -125,8 +126,6 @@ void backend_init_comp_assuredly(struct partition_t *p_pt,
                                  uint32_t service_set)
 {
     const struct partition_load_info_t *p_pldi = p_pt->p_ldinf;
-    struct context_ctrl_t ns_agent_ctrl;
-    void *param = NULL;
 
     p_pt->p_handles = NULL;
     p_pt->state = SFN_PARTITION_STATE_NOT_INITED;
@@ -138,23 +137,57 @@ void backend_init_comp_assuredly(struct partition_t *p_pt,
      * needs to be specific cared here.
      */
     if (IS_NS_AGENT(p_pldi)) {
-        if (IS_NS_AGENT_TZ(p_pldi)) {
-            /* NS agent TZ expects NSPE entry point as the parameter */
-            param = (void *)tfm_hal_get_ns_entry_point();
-        }
-        ARCH_CTXCTRL_INIT(&ns_agent_ctrl,
-                          LOAD_ALLOCED_STACK_ADDR(p_pldi),
-                          p_pldi->stack_size);
-        tfm_arch_init_context(&ns_agent_ctrl, (uintptr_t)spm_thread_fn,
-                              param, p_pldi->entry);
-        tfm_arch_refresh_hardware_context(&ns_agent_ctrl);
         SET_CURRENT_COMPONENT(p_pt);
     }
 }
 
 uint32_t backend_system_run(void)
 {
-    return EXC_RETURN_THREAD_PSP;
+    void *param = NULL;
+    struct context_ctrl_t ctx_ctrl;
+    struct sfn_init_t *init_ctrl = NULL;
+    const struct partition_load_info_t *pldi = NULL;
+    struct partition_t *partition = GET_CURRENT_COMPONENT();
+
+    SPM_ASSERT(partition != NULL);
+
+    pldi = partition->p_ldinf;
+
+    if (!IS_NS_AGENT_TZ(pldi)) {
+        tfm_core_panic();
+    }
+
+    /* NS agent TZ expects NSPE entry point as the parameter */
+    param = (void *)tfm_hal_get_ns_entry_point();
+
+    ARCH_CTXCTRL_INIT(&ctx_ctrl,
+                      LOAD_ALLOCED_STACK_ADDR(pldi),
+                      pldi->stack_size);
+
+    ctx_ctrl.sp = (uint32_t)arch_seal_thread_stack((uintptr_t)ctx_ctrl.sp);
+
+    ARCH_CTXCTRL_ALLOCATE_STACK(&ctx_ctrl, sizeof(struct sfn_init_t));
+
+    init_ctrl = (struct sfn_init_t *)ARCH_CTXCTRL_ALLOCATED_PTR(&ctx_ctrl);
+
+    /* Dummy operation */
+    (void)ctx_ctrl.exc_ret;
+    (void)ctx_ctrl.sp_base;
+
+    /* Assemble init structure pushed into Process stack. */
+    init_ctrl->second_entry = pldi->entry;
+    init_ctrl->first_entry  = (uintptr_t)spm_thread_fn;
+    init_ctrl->param        = param;
+
+    arch_update_process_sp(ctx_ctrl.sp, ctx_ctrl.sp_limit);
+    /*
+     * Reset MSP, use PSP as the current stack.
+     * Execute init functions.
+     */
+
+    arch_clean_stack_and_launch(SPM_BOOT_STACK_BOTTOM);
+
+    return 0;
 }
 
 psa_signal_t backend_wait_signals(struct partition_t *p_pt, psa_signal_t signals)

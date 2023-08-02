@@ -35,6 +35,8 @@
 
 #define XPSR_T32            0x01000000
 
+#define CONTROL_SPSEL_PSP   0x00000002  /* In Thread mode use SP_process as the current stack. */
+
 /* Define IRQ level */
 #if defined(__ARM_ARCH_8_1M_MAIN__) || defined(__ARM_ARCH_8M_MAIN__)
 #define SecureFault_IRQnLVL      (0)
@@ -127,6 +129,14 @@ struct context_flih_ret_t {
     uint32_t psp;                         /* PSP when interrupt exception ocurrs               */
     uint32_t psplim;                      /* PSPLIM when interrupt exception ocurrs when       */
     struct tfm_state_context_t state_ctx; /* ctx on SVC_PREPARE_DEPRIV_FLIH                    */
+};
+
+/* The entries and parameters of init function */
+struct sfn_init_t {
+    void            *param;               /* Parameters for first entry point */
+    uintptr_t       first_entry;          /* First entry point                */
+    uintptr_t       second_entry;         /* Second entry point               */
+    uint32_t        dummy;                /* dummy value for 8 bytes aligned  */
 };
 
 /* Assign stack and stack limit to the context control instance. */
@@ -319,5 +329,15 @@ uint32_t tfm_arch_trigger_pendsv(void);
  * The return value is stored in r0 for the PSA API to return.
  */
 void tfm_arch_thread_fn_call(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3);
+
+/*
+ * Reset MSP.
+ * Use PSP as the current stack.
+ * Before calling "arch_clean_stack_and_launch", the entry address of first init function,
+ * the entry address of second init function and the parameter for first init function are
+ * pushed into Process stack via specific structure named "sfn_init_t".
+ * Execute two init functions in turn.
+ */
+void arch_clean_stack_and_launch(uint32_t msp_base);
 
 #endif
