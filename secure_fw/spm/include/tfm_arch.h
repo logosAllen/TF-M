@@ -35,6 +35,8 @@
 
 #define XPSR_T32            0x01000000
 
+#define CONTROL_SPSEL_PSP   0x00000002  /* In Thread mode use SP_process as the current stack. */
+
 /* Define IRQ level */
 #if defined(__ARM_ARCH_8_1M_MAIN__) || defined(__ARM_ARCH_8M_MAIN__)
 #define SecureFault_IRQnLVL      (0)
@@ -132,11 +134,19 @@ struct context_ctrl_t {
 struct context_flih_ret_t {
     uint64_t stack_seal;                  /* Two words stack seal                              */
     struct tfm_additional_context_t addi_ctx;
-    uint32_t exc_return;                  /* exception return value on SVC_PREPARE_DEPRIV_FLIH */
-    uint32_t dummy;                       /* dummy value for 8 bytes aligned                   */
+    uint32_t exc_return;                  /* Exception return value on SVC_PREPARE_DEPRIV_FLIH */
+    uint32_t dummy;                       /* Dummy value for 8 bytes aligned                   */
     uint32_t psp;                         /* PSP when interrupt exception ocurrs               */
     uint32_t psplim;                      /* PSPLIM when interrupt exception ocurrs when       */
-    struct tfm_state_context_t state_ctx; /* ctx on SVC_PREPARE_DEPRIV_FLIH                    */
+    struct tfm_state_context_t state_ctx; /* Ctx on SVC_PREPARE_DEPRIV_FLIH                    */
+};
+
+/* The entries and parameters of init function */
+struct sfn_init_t {
+    void            *param;                  /* Parameters for secure_partition_entry */
+    uintptr_t       secure_partition_entry;  /* Secure partition init entry point     */
+    uintptr_t       ns_agent_entry;          /* Ns agent init entry point             */
+    uint32_t        dummy;                   /* Dummy value for 8 bytes aligned       */
 };
 
 /* Assign stack and stack limit to the context control instance. */
@@ -348,5 +358,15 @@ uint32_t tfm_arch_trigger_pendsv(void);
  * r12. These input parameters a0~a3 come from standard PSA interface input.
  */
 void arch_cross_call(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3);
+
+/*
+ * Reset MSP.
+ * Use PSP as the current stack.
+ * Before calling "arch_clean_stack_and_launch", the entry address of first init function,
+ * the entry address of second init function and the parameter for first init function are
+ * pushed into Process stack via specific structure named "sfn_init_t".
+ * Execute two init functions in turn.
+ */
+void arch_clean_stack_and_launch(uint32_t msp_base);
 
 #endif
