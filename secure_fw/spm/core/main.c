@@ -17,6 +17,8 @@
 #include "tfm_version.h"
 #include "tfm_plat_otp.h"
 #include "tfm_plat_provisioning.h"
+#include "tfm_arch.h"
+#include "critical_section.h"
 
 #ifdef CONFIG_TFM_ENALBE_PROFILING
 #include "prof_intf_s.h"
@@ -85,6 +87,22 @@ static fih_int tfm_core_init(void)
     FIH_RET(fih_int_encode(SPM_SUCCESS));
 }
 
+#if CONFIG_TFM_SPM_BACKEND_IPC == 1
+static void ipc_spm_init(void)
+{
+    struct critical_section_t cs_signal = CRITICAL_SECTION_STATIC_INIT;
+
+    CRITICAL_SECTION_ENTER(cs_signal);
+    tfm_spm_init();
+    CRITICAL_SECTION_LEAVE(cs_signal);
+    tfm_core_handler_mode();
+}
+    #define SPM_INIT ipc_spm_init
+#elif CONFIG_TFM_SPM_BACKEND_SFN == 1
+    #define SPM_INIT tfm_spm_init
+#endif
+
+
 int main(void)
 {
 #ifdef CONFIG_TFM_ENALBE_PROFILING
@@ -123,8 +141,8 @@ int main(void)
     }
 #endif
 
-    /* Move to handler mode for further SPM initialization. */
-    tfm_core_handler_mode();
+    /* Further SPM initialization. */
+    SPM_INIT();
 
     return 0;
 }

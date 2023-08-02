@@ -26,15 +26,15 @@
  * Runtime model-specific component initialization routine. This
  * is an `assuredly` function, would panic if any error occurred.
  */
-void backend_init_comp_assuredly(struct partition_t *p_pt,
-                                 uint32_t service_setting);
+struct partition_load_info_t* backend_init_comp_assuredly(struct partition_t *p_pt,
+                                                          uint32_t service_setting);
 
 /*
  * Runtime model-specific kick-off method for the whole system.
  * Returns a hardware-specific control value, which is transparent
  * to SPM common logic.
  */
-uint32_t backend_system_run(void);
+uint32_t backend_system_run(struct partition_load_info_t *pldi);
 
 /* Runtime model-specific message handling mechanism. */
 psa_status_t backend_messaging(struct service_t *p_serv,

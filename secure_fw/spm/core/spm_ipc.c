@@ -302,6 +302,8 @@ uint32_t tfm_spm_init(void)
     struct partition_t *partition;
     uint32_t service_setting;
     fih_int fih_rc = FIH_FAILURE;
+    struct partition_load_info_t *pldi;
+    struct partition_load_info_t *pldi_tmp;
 
     spm_init_connection_space();
 
@@ -332,10 +334,13 @@ uint32_t tfm_spm_init(void)
             tfm_core_panic();
         }
 
-        backend_init_comp_assuredly(partition, service_setting);
+        pldi_tmp = backend_init_comp_assuredly(partition, service_setting);
+        if (pldi_tmp != NULL) {
+            pldi = pldi_tmp;
+        }
     }
 
-    return backend_system_run();
+    return backend_system_run(pldi);
 }
 
 void update_caller_outvec_len(struct connection_t *handle)

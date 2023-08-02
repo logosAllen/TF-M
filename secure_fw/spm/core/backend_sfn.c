@@ -120,12 +120,9 @@ static uint32_t spm_thread_fn(uint32_t param)
 }
 
 /* Parameters are treated as assuredly */
-void backend_init_comp_assuredly(struct partition_t *p_pt,
-                                 uint32_t service_set)
+struct partition_load_info_t* backend_init_comp_assuredly(struct partition_t *p_pt, uint32_t service_set)
 {
     const struct partition_load_info_t *p_pldi = p_pt->p_ldinf;
-    struct context_ctrl_t ns_agent_ctrl;
-    void *param = NULL;
 
     p_pt->p_handles = NULL;
     p_pt->state = SFN_PARTITION_STATE_NOT_INITED;
@@ -137,23 +134,32 @@ void backend_init_comp_assuredly(struct partition_t *p_pt,
      * needs to be specific cared here.
      */
     if (IS_NS_AGENT(p_pldi)) {
-        if (IS_NS_AGENT_TZ(p_pldi)) {
-            /* NS agent TZ expects NSPE entry point as the parameter */
-            param = (void *)tfm_hal_get_ns_entry_point();
-        }
-        ARCH_CTXCTRL_INIT(&ns_agent_ctrl,
-                          LOAD_ALLOCED_STACK_ADDR(p_pldi),
-                          p_pldi->stack_size);
-        tfm_arch_init_context(&ns_agent_ctrl, (uintptr_t)spm_thread_fn,
-                              param, p_pldi->entry);
-        tfm_arch_refresh_hardware_context(&ns_agent_ctrl);
         SET_CURRENT_COMPONENT(p_pt);
+        return p_pldi;
     }
+
+    return NULL;
 }
 
-uint32_t backend_system_run(void)
+uint32_t backend_system_run(struct partition_load_info_t *pldi)
 {
-    return EXC_RETURN_THREAD_PSP;
+    void *param = NULL;
+    uint32_t psp = arch_seal_thread_stack(((LOAD_ALLOCED_STACK_ADDR(pldi)) +
+                                  (uint32_t)((pldi)->stack_size)) & ~0x7);
+
+    /* restore psp */
+    __set_PSP((uintptr_t)(psp));
+
+    /* set sp -> psp */
+    __set_CONTROL_SPSEL(1);
+
+    /* NS agent TZ expects NSPE entry point as the parameter */
+    if (IS_NS_AGENT_TZ(pldi)) {
+        param = (void *)tfm_hal_get_ns_entry_point();
+    }
+
+    spm_thread_fn(param);
+    ((sfn_init_fn_t)(pldi)->entry)(param);
 }
 
 psa_status_t backend_wait_signals(struct partition_t *p_pt, psa_signal_t signals)

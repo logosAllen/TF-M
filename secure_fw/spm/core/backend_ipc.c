@@ -292,7 +292,8 @@ typedef thrd_fn_t (*comp_init_fn_t)(struct partition_t *, uint32_t, uint32_t *);
 comp_init_fn_t comp_init_fns[] = {partition_init, ns_agent_tz_init};
 
 /* Parameters are treated as assuredly */
-void backend_init_comp_assuredly(struct partition_t *p_pt, uint32_t service_setting)
+struct partition_load_info_t* backend_init_comp_assuredly(struct partition_t *p_pt,
+                                                          uint32_t service_setting)
 {
     const struct partition_load_info_t *p_pldi = p_pt->p_ldinf;
     thrd_fn_t thrd_entry;
@@ -311,15 +312,21 @@ void backend_init_comp_assuredly(struct partition_t *p_pt, uint32_t service_sett
     thrd_entry = (comp_init_fns[index])(p_pt, service_setting, &param);
 
     thrd_start(&p_pt->thrd, thrd_entry, THRD_GENERAL_EXIT, (void *)param);
+
+    /* Dummy return, just align with the same function prototype of SFN model */
+    return NULL;
 }
 
-uint32_t backend_system_run(void)
+uint32_t backend_system_run(struct partition_load_info_t *pldi)
 {
     uint32_t control;
     struct partition_t *p_cur_pt;
     fih_int fih_rc = FIH_FAILURE;
 
     SPM_ASSERT(SPM_THREAD_CONTEXT);
+
+    /* Dummy operation */
+    (void *)pldi;
 
     /* Init thread callback function. */
     thrd_set_query_callback(query_state);
