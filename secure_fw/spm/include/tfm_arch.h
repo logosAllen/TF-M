@@ -132,11 +132,11 @@ struct context_ctrl_t {
 struct context_flih_ret_t {
     uint64_t stack_seal;                  /* Two words stack seal                              */
     struct tfm_additional_context_t addi_ctx;
-    uint32_t exc_return;                  /* exception return value on SVC_PREPARE_DEPRIV_FLIH */
-    uint32_t dummy;                       /* dummy value for 8 bytes aligned                   */
+    uint32_t exc_return;                  /* Exception return value on SVC_PREPARE_DEPRIV_FLIH */
+    uint32_t dummy;                       /* Dummy value for 8 bytes aligned                   */
     uint32_t psp;                         /* PSP when interrupt exception ocurrs               */
     uint32_t psplim;                      /* PSPLIM when interrupt exception ocurrs when       */
-    struct tfm_state_context_t state_ctx; /* ctx on SVC_PREPARE_DEPRIV_FLIH                    */
+    struct tfm_state_context_t state_ctx; /* Ctx on SVC_PREPARE_DEPRIV_FLIH                    */
 };
 
 /* Assign stack and stack limit to the context control instance. */
@@ -348,5 +348,13 @@ uint32_t tfm_arch_trigger_pendsv(void);
  * r12. These input parameters a0~a3 come from standard PSA interface input.
  */
 void arch_cross_call(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3);
+
+/*
+ * Reset MSP.
+ * Use PSP as the current stack.
+ * Execute two init functions in turn.
+ */
+void arch_clean_stack_and_launch(void *param, uintptr_t spm_init_func,
+                                 uintptr_t ns_agent_entry, uint32_t msp_base);
 
 #endif
