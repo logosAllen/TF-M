@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f191101c_5382b111",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-08-02T05:51:41Z",
+      "side": 1,
+      "message": "There is a misunderstanding here. Let me make it clear.\nIn patchset 7, I proposed using the existing one. And then I noticed that in the next patchset, it is updated to use the existing one. But in patch set 20, I noticed that you changed it back(p_async is added back). So I guess you want to support providing other services. In my comment, I posted the question \"Is this target to enable mailbox agent partition to provide other services besides the requested delivery?\". The following statement is based on the answer \"yes\". If the answer is \"no\". Then I still keep proposing using the existing one.",
+      "parentUuid": "353b579d_c9f12596",
+      "range": {
+        "startLine": 215,
+        "startChar": 11,
+        "endLine": 215,
+        "endChar": 29
+      },
+      "revId": "9709ca369e185c5cc414cce1dbc48d6b09fba6d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "946bba3d_44bb6103",
         "filename": "secure_fw/spm/core/psa_api.c",
         "patchSetId": 20
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "That was in response to Kevin\u0027s comment https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/21907/comment/c22d3bc2_d611773e/\n\nBasically a concern that we may lose return values when there are multiple asynchronous results for a single partition.",
       "parentUuid": "946bba3d_44bb6103",
+      "range": {
+        "startLine": 150,
+        "startChar": 14,
+        "endLine": 150,
+        "endChar": 34
+      },
+      "revId": "9709ca369e185c5cc414cce1dbc48d6b09fba6d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8c9960a_b106c65e",
+        "filename": "secure_fw/spm/core/psa_api.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-08-02T05:51:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7a9ae68d_e2dc20a7",
       "range": {
         "startLine": 150,
         "startChar": 14,
