@@ -93,6 +93,30 @@
       },
       "revId": "b68d85663b89b06eb964661f64ce3bc68576c73a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "234042e8_c1ca06bf",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-02T02:54:20Z",
+      "side": 1,
+      "message": "And reference spm_get_handle_by_signal on how to get the last handle so that FIFO mechanism is applied.",
+      "parentUuid": "122e9fb6_64157001",
+      "range": {
+        "startLine": 208,
+        "startChar": 23,
+        "endLine": 208,
+        "endChar": 66
+      },
+      "revId": "b68d85663b89b06eb964661f64ce3bc68576c73a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
