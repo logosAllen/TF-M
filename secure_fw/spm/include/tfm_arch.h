@@ -18,6 +18,7 @@
 #include "fih.h"
 #include "tfm_hal_device_header.h"
 #include "cmsis_compiler.h"
+#include "compiler_ext_defs.h"
 
 #if defined(__ARM_ARCH_8_1M_MAIN__) || \
     defined(__ARM_ARCH_8M_MAIN__)  || defined(__ARM_ARCH_8M_BASE__)
@@ -34,6 +35,8 @@
 #define SCHEDULER_UNLOCKED  0
 
 #define XPSR_T32            0x01000000
+
+#define CONTROL_SPSEL_PSP   0x00000002  /* In Thread mode use SP_process as the current stack. */
 
 /* Define IRQ level */
 #if defined(__ARM_ARCH_8_1M_MAIN__) || defined(__ARM_ARCH_8M_MAIN__)
@@ -137,6 +140,14 @@ struct context_flih_ret_t {
     uint32_t psp;                         /* PSP when interrupt exception ocurrs               */
     uint32_t psplim;                      /* PSPLIM when interrupt exception ocurrs when       */
     struct tfm_state_context_t state_ctx; /* ctx on SVC_PREPARE_DEPRIV_FLIH                    */
+};
+
+/* The entrys and parameters of init function */
+struct sfn_init_t
+{
+    void            *param;               /* Parameters for first entry point */
+    uintptr_t       first_entry;          /* First entry point                */
+    uintptr_t       second_entry;         /* Second entry point               */
 };
 
 /* Assign stack and stack limit to the context control instance. */
@@ -264,6 +275,47 @@ __STATIC_INLINE bool tfm_arch_is_priv(void)
     }
 
     return false;
+}
+
+/**
+ * \brief Reset MSP.
+ *        Use PSP as the current stack.
+ *        Before calling "arch_clean_stack_and_launch", the entry address of first init function,
+ *        the entry address of second init function and the parameter for first init function are
+ *        pushed into Process stack via specific structure named "sfn_init_t".
+ *        Execute two init functions in turn.
+ *
+ * \param[in] msp_base   new msp value to be set
+ *
+ * \return void
+ */
+__STATIC_INLINE void arch_clean_stack_and_launch(uint32_t msp_base)
+{
+    __ASM volatile(
+        SYNTAX_UNIFIED
+        "msr  msp, r0                        \n"  /* Reset MSP */
+        "movs r0, #"M2S(CONTROL_SPSEL_PSP)"  \n"
+        "mrs  r1,  control                   \n"
+        "orrs r1, r1, r0                     \n"  /*
+                                                   * CONTROL.SPSEL, bit [1], stack-pointer select.
+                                                   * 0: Use SP_main as the current stack.
+                                                   * 1: In Thread mode use PSP as the current stack
+                                                   */
+        "msr  control, r1                    \n"  /* Use PSP as the current stack, SPSEL = 1 */
+        "isb                                 \n"
+        "pop  {r0-r3}                        \n"  /*
+                                                   * r0: the parameter for first init function,
+                                                   * r1: first init function address,
+                                                   * r2: second init function address.
+                                                   * r3: dummy
+                                                   */
+        "mov  lr, r2                         \n"  /*
+                                                   * Second init function is exectued when first init function returns.
+                                                   * The return value of first init function is passed to second init
+                                                   * function through "r0".
+                                                   */
+        "mov  pc, r1                         \n"  /* Execute first init function */
+    );
 }
 
 #if (CONFIG_TFM_FLOAT_ABI >= 1) && CONFIG_TFM_LAZY_STACKING
