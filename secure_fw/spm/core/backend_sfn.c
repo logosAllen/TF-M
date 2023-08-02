@@ -32,6 +32,10 @@ struct partition_head_t partition_listhead;
 /* Current running partition. */
 struct partition_t *p_current_partition;
 
+static uint32_t saved_param;
+static uint32_t saved_psp;
+static struct partition_load_info_t saved_partition_load_info;
+
 /*
  * Send message and wake up the SP who is waiting on message queue, block the
  * current component state and activate the next component.
@@ -148,12 +152,22 @@ void backend_init_comp_assuredly(struct partition_t *p_pt,
                               param, p_pldi->entry);
         tfm_arch_refresh_hardware_context(&ns_agent_ctrl);
         SET_CURRENT_COMPONENT(p_pt);
+
+        /* save func execution info */
+        saved_param = (uint32_t)param;
+        saved_psp = __get_PSP();
+        saved_partition_load_info = *p_pldi;
     }
 }
 
 uint32_t backend_system_run(void)
 {
-    return EXC_RETURN_THREAD_PSP;
+    /* restore psp */
+    __set_PSP((uintptr_t)(saved_psp + 0x20));
+    /* set sp -> psp */
+    __set_CONTROL_SPSEL(1);
+    spm_thread_fn(saved_param);
+    ((sfn_init_fn_t)saved_partition_load_info.entry)((void *)saved_param);
 }
 
 psa_status_t backend_wait_signals(struct partition_t *p_pt, psa_signal_t signals)
