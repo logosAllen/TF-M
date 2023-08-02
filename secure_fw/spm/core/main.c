@@ -17,6 +17,8 @@
 #include "tfm_version.h"
 #include "tfm_plat_otp.h"
 #include "tfm_plat_provisioning.h"
+#include "tfm_arch.h"
+#include "critical_section.h"
 
 #ifdef CONFIG_TFM_ENALBE_PROFILING
 #include "prof_intf_s.h"
@@ -92,6 +94,9 @@ int main(void)
 #endif
 
     fih_int fih_rc = FIH_FAILURE;
+#if CONFIG_TFM_SPM_BACKEND_IPC == 1
+    struct critical_section_t cs_signal = CRITICAL_SECTION_STATIC_INIT;
+#endif
 
     /* set Main Stack Pointer limit */
     tfm_arch_set_msplim(SPM_BOOT_STACK_TOP);
@@ -124,7 +129,16 @@ int main(void)
 #endif
 
     /* Move to handler mode for further SPM initialization. */
+#if CONFIG_TFM_SPM_BACKEND_IPC == 1
+    CRITICAL_SECTION_ENTER(cs_signal);
+    tfm_spm_init();
+    CRITICAL_SECTION_LEAVE(cs_signal);
     tfm_core_handler_mode();
+#endif
+
+#if CONFIG_TFM_SPM_BACKEND_SFN == 1
+    tfm_spm_init();
+#endif
 
     return 0;
 }
