@@ -103,6 +103,37 @@ __naked uint32_t arch_attempt_schedule(void)
 }
 #endif
 
+#if CONFIG_TFM_SPM_BACKEND_SFN == 1
+__naked void arch_clean_stack_and_launch(void *param, uintptr_t spm_init_func,
+                                         uintptr_t ns_agent_entry, uint32_t msp_base)
+{
+    __ASM volatile(
+        SYNTAX_UNIFIED
+        "msr  msp, r3                        \n" /* Reset MSP */
+        "push {r0}                           \n"
+        "movs r0, #"M2S(CONTROL_SPSEL_Msk)"  \n"
+        "mrs  r3, control                    \n"
+        "orrs r3, r3, r0                     \n" /*
+                                                  * CONTROL.SPSEL, bit [1], stack-pointer
+                                                  * select.
+                                                  * 0: Use SP_main as the current stack.
+                                                  * 1: In Thread mode use PSP as the
+                                                  * current stack
+                                                  */
+        "pop  {r0}                           \n"
+        "msr  control, r3                    \n" /* Use PSP as the current stack */
+        "isb                                 \n"
+        "mov  lr, r2                         \n" /*
+                                                  * Second init function is exectued when
+                                                  * first init function returns. The return
+                                                  * value of first init function is passed
+                                                  * to second init function through "r0".
+                                                  */
+        "bx   r1                             \n" /* Execute first init function */
+    );
+}
+#endif
+
 void tfm_arch_init_context(void *p_ctx_ctrl,
                            uintptr_t pfn, void *param, uintptr_t pfnlr)
 {
