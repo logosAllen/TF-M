@@ -21,6 +21,7 @@
 #include "psa/error.h"
 #include "psa/service.h"
 #include "spm.h"
+#include "memory_symbols.h"
 
 /* SFN Partition state */
 #define SFN_PARTITION_STATE_NOT_INITED        0
@@ -124,8 +125,6 @@ void backend_init_comp_assuredly(struct partition_t *p_pt,
                                  uint32_t service_set)
 {
     const struct partition_load_info_t *p_pldi = p_pt->p_ldinf;
-    struct context_ctrl_t ns_agent_ctrl;
-    void *param = NULL;
 
     p_pt->p_handles = NULL;
     p_pt->state = SFN_PARTITION_STATE_NOT_INITED;
@@ -137,23 +136,52 @@ void backend_init_comp_assuredly(struct partition_t *p_pt,
      * needs to be specific cared here.
      */
     if (IS_NS_AGENT(p_pldi)) {
-        if (IS_NS_AGENT_TZ(p_pldi)) {
-            /* NS agent TZ expects NSPE entry point as the parameter */
-            param = (void *)tfm_hal_get_ns_entry_point();
-        }
-        ARCH_CTXCTRL_INIT(&ns_agent_ctrl,
-                          LOAD_ALLOCED_STACK_ADDR(p_pldi),
-                          p_pldi->stack_size);
-        tfm_arch_init_context(&ns_agent_ctrl, (uintptr_t)spm_thread_fn,
-                              param, p_pldi->entry);
-        tfm_arch_refresh_hardware_context(&ns_agent_ctrl);
         SET_CURRENT_COMPONENT(p_pt);
     }
 }
 
 uint32_t backend_system_run(void)
 {
-    return EXC_RETURN_THREAD_PSP;
+    uint32_t psp_limt;
+    void *param = NULL;
+    uintptr_t *psp = NULL;
+    const struct partition_load_info_t *pldi = NULL;
+    struct partition_t *partition = GET_CURRENT_COMPONENT();
+
+    if (!partition) {
+        tfm_core_panic();
+    } else {
+        pldi = partition->p_ldinf;
+    }
+
+    /* NS agent TZ expects NSPE entry point as the parameter */
+    if (IS_NS_AGENT_TZ(pldi)) {
+        param = (void *)tfm_hal_get_ns_entry_point();
+    } else {
+        tfm_core_panic();
+    }
+
+    psp = (uintptr_t*)arch_seal_thread_stack(((LOAD_ALLOCED_STACK_ADDR(pldi)) +
+                                  (uint32_t)((pldi)->stack_size)) & ~0x7);
+    psp_limt = ((uint32_t)(LOAD_ALLOCED_STACK_ADDR(pldi)) + 7) & ~0x7;
+
+    tfm_arch_set_psplim(psp_limt);
+
+    /*
+     * Push parameters to psp stack according to
+     * the rules made by "arch_clean_stack_and_launch".
+     */
+    psp[0]  = (uintptr_t)(pldi->entry);
+    psp[-1] = (uintptr_t)spm_thread_fn;
+    psp[-2] = (uintptr_t)param;
+
+    /*
+     * Set MSP, set and use PSP as the current stack.
+     * Execute init functions.
+     */
+    arch_clean_stack_and_launch((uint32_t)&psp[-2], SPM_BOOT_STACK_BOTTOM);
+
+    return 0;
 }
 
 psa_status_t backend_wait_signals(struct partition_t *p_pt, psa_signal_t signals)

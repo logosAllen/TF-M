@@ -266,6 +266,44 @@ __STATIC_INLINE bool tfm_arch_is_priv(void)
     return false;
 }
 
+/**
+ * \brief Set MSP, set and use PSP as the current stack.
+ *        Execute init functions including function A and function B.
+ *        Before calling "arch_clean_stack_and_launch", the address of function B,
+ *        the address of function A and the parameter for function A should be pushed in turn.
+ *        The function A and function B is executed in turn.
+ *
+ * \param[in] psp_base new psp value to be set
+ * \param[in] msp_base new msp value to be set
+ *
+ * \return void
+ */
+__STATIC_INLINE void arch_clean_stack_and_launch(uint32_t psp_base, uint32_t msp_base)
+{
+    __ASM volatile(
+        "msr msp, r1             \n"  /* Set MSP */
+        "msr psp, r0             \n"  /* Set PSP */
+        "mrs r1,  control        \n"
+        "orr r1, r1, #2          \n"  /*
+                                       * CONTROL.SPSEL, bit [1], stack-pointer select.
+                                       * 0: Use SP_main as the current stack.
+                                       * 1: In Thread mode use PSP as the current stack
+                                       */
+        "msr control, r1         \n"  /* Use PSP as the current stack, SPSEL = 1 */
+        "isb                     \n"
+        "pop {r0-r2}             \n"  /*
+                                       * r0: the parameter for function A,
+                                       * r1: function A address,
+                                       * r2: function B address.
+                                       */
+        "mov lr, r2              \n"  /*
+                                       * Function B is exectued when function A returns.
+                                       * The return value of function A is passed to function B through "r0".
+                                       */
+        "mov pc, r1              \n"  /* Execute function A */
+    );
+}
+
 #if (CONFIG_TFM_FLOAT_ABI >= 1) && CONFIG_TFM_LAZY_STACKING
 #define ARCH_FLUSH_FP_CONTEXT()  __asm volatile("vmov.f32  s0, s0 \n":::"memory")
 #else
