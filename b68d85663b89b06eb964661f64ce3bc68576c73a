@@ -117,6 +117,30 @@
       },
       "revId": "b68d85663b89b06eb964661f64ce3bc68576c73a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5e9c0d8_c9a7e900",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-08-02T22:44:11Z",
+      "side": 1,
+      "message": "Got it. It\u0027s reversing the list ordering. I was fixated on a FIFO list having the first item at the head, but SPM actually uses this list the other way round.",
+      "parentUuid": "234042e8_c1ca06bf",
+      "range": {
+        "startLine": 208,
+        "startChar": 23,
+        "endLine": 208,
+        "endChar": 66
+      },
+      "revId": "b68d85663b89b06eb964661f64ce3bc68576c73a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
