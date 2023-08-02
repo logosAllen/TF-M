@@ -69,6 +69,30 @@
       },
       "revId": "b68d85663b89b06eb964661f64ce3bc68576c73a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "122e9fb6_64157001",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-02T02:44:30Z",
+      "side": 1,
+      "message": "We were assuming the Agent would need to provide some service, of course not really \"services\", could be something like a doorbell (an example that Ken gave).\n\nWell, let\u0027s forget about that first and assume Agents do not provide any services.\n\nI think UNI_LIST_INSERT_AFTER() should work.\nThe naming is a little confusing. It is to assert \"node\" after \"posi\".\nIf you call it with UNI_LIST_INSERT_AFTER(client, handle, p_handles), it will make the client-\u003ep_handles point to \"handle\" and then handle-\u003ep_handles point to the original client-\u003ep_handles.\n\nIt is used to chain all the RoT Service request handles.\nIt should work for the Agent to chain all the RoT service handles it requests.\nWell, I just realized this Macro is a little tricky because it relies on the naming consistency between the \"posi\" and \"node\", i.e. the \"p_handles\" in this case whilst they are in different structs.\nThat\u0027s why I always had trouble reading your code.\nI mixed up partition_t with connect_t, I thought they were the same thing.\n\nAnyway, you can still use UNI_LIST_INSERT_AFTER() for now, later we might improve it.",
+      "parentUuid": "302915ca_cbf77274",
+      "range": {
+        "startLine": 208,
+        "startChar": 23,
+        "endLine": 208,
+        "endChar": 66
+      },
+      "revId": "b68d85663b89b06eb964661f64ce3bc68576c73a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
