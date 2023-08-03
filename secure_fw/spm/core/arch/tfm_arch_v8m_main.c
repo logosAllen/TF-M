@@ -153,16 +153,18 @@ __attribute__((naked)) void SVC_Handler(void)
     "PUSH    {r1, r2}                        \n" /* Orig_exc_return, dummy */
     "BL      spm_svc_handler                 \n"
     "MOV     lr, r0                          \n"
-    "POP     {r1, r2}                        \n" /* Orig_exc_return, dummy */
-    "POP     {r2, r3}                        \n" /* PSP PSPLIM */
+    "LDR     r1, [sp]                        \n" /* Get orig_exc_return value */
     "AND     r0, #8                          \n" /* Mode bit */
     "AND     r1, #8                          \n"
     "SUBS    r0, r1                          \n" /* Compare EXC_RETURN values */
     "BGT     to_flih_func                    \n"
     "BLT     from_flih_func                  \n"
+    "ADD     sp, #16                         \n" /*
+                                                  * "Unstack" unused orig_exc_return,
+                                                  * dummy, PSP, PSPLIM
+                                                  */
     "BX      lr                              \n"
     "to_flih_func:                           \n"
-    "PUSH    {r2, r3}                        \n" /* PSP PSPLIM */
     "ANDS    r3, lr, #"M2S(EXC_RETURN_DCRS)" \n" /* Check DCRS */
     "ITT     ne                              \n" /* Skip saving callee */
     "PUSHNE  {r4-r11}                        \n" /* Save callee */
@@ -181,6 +183,10 @@ __attribute__((naked)) void SVC_Handler(void)
     "PUSH    {r4, r5}                        \n" /* Seal stack before EXC_RET */
     "BX      lr                              \n"
     "from_flih_func:                         \n"
+    "ADD     sp, #16                         \n" /*
+                                                  * "Unstack" unused orig_exc_return,
+                                                  * dummy, PSP, PSPLIM
+                                                  */
     "POP     {r4, r5}                        \n" /* Seal stack */
     "ANDS    r3, lr, #"M2S(EXC_RETURN_DCRS)" \n" /* Check DCRS */
     "ITT     ne                              \n" /* Skip loading callee */
@@ -189,7 +195,10 @@ __attribute__((naked)) void SVC_Handler(void)
                                                   * integrity signature
                                                   */
     "POPNE   {r4-r11}                        \n" /* Load callee */
-    "POP     {r1, r2}                        \n" /* PSP PSPLIM */
+    "ADD     sp, #16                         \n" /*
+                                                  * "Unstack" unused orig_exc_return,
+                                                  * dummy, PSP, PSPLIM
+                                                  */
     "BX      lr                              \n"
     );
 }
