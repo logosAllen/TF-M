@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d0384df_41549a97",
+        "filename": "config/tests/config_test_psa_api.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-03T04:23:59Z",
+      "side": 1,
+      "message": "Imo, it is vague to combine \"STORAGE\" with \"PROTECTED_STORAGE\".\n\nAlthough the settings are the same, the logics are actually different.\n\"STORAGE\" requires to explicitly enable both ITS and PS while \"PROTECTD_STORAGE\" explicitly enables PS and ITS is enabled since PS depends on it. This is different.\n\nIn other words, I\u0027d suggest to keep \"STORAGE\" block and add ITS/PS options instead of replacing \"STORAGE\".",
+      "range": {
+        "startLine": 35,
+        "startChar": 55,
+        "endLine": 35,
+        "endChar": 90
+      },
+      "revId": "de5b775ec811f183f1f7f2a181c346761637b315",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
