@@ -16,6 +16,24 @@
       "message": "A space between additional and context.\n\nOr is it intended?",
       "revId": "e8c53b5c348b8dfa2934bff4c344a9e3ba72a7fc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c012656_bc8bea59",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-03T03:23:38Z",
+      "side": 1,
+      "message": "No, it\u0027s a typo.\nFixed. Thanks.",
+      "parentUuid": "b7c4a1c6_073a1e66",
+      "revId": "e8c53b5c348b8dfa2934bff4c344a9e3ba72a7fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
