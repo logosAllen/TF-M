@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42309fa8_6eeb44dd",
+        "filename": "secure_fw/spm/core/agent_api.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-03T09:31:13Z",
+      "side": 1,
+      "message": "Suggest making more use of the line limit.\nIt is 100 charactors per line now.",
+      "range": {
+        "startLine": 15,
+        "startChar": 51,
+        "endLine": 15,
+        "endChar": 53
+      },
+      "revId": "0e3bbabf1653b28e851ca75a2757ff0f84921af8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17abc624_9510d8e5",
+        "filename": "secure_fw/spm/core/agent_api.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-03T09:31:13Z",
+      "side": 1,
+      "message": "Suggest: \"the feature is done\"",
+      "range": {
+        "startLine": 16,
+        "startChar": 33,
+        "endLine": 17,
+        "endChar": 11
+      },
+      "revId": "0e3bbabf1653b28e851ca75a2757ff0f84921af8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "735faea8_d7c327de",
+        "filename": "secure_fw/spm/core/agent_api.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-03T09:31:13Z",
+      "side": 1,
+      "message": "Suggest breaking this to a new line.",
+      "range": {
+        "startLine": 17,
+        "startChar": 13,
+        "endLine": 17,
+        "endChar": 25
+      },
+      "revId": "0e3bbabf1653b28e851ca75a2757ff0f84921af8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62168f8f_9844ba5c",
+        "filename": "secure_fw/spm/core/agent_api.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-03T09:31:13Z",
+      "side": 1,
+      "message": "Please fix the intention.",
+      "range": {
+        "startLine": 24,
+        "startChar": 36,
+        "endLine": 24,
+        "endChar": 37
+      },
+      "revId": "0e3bbabf1653b28e851ca75a2757ff0f84921af8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca41af0b_271ffa4b",
+        "filename": "secure_fw/spm/core/agent_api.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-03T09:31:13Z",
+      "side": 1,
+      "message": "You can simplify this to \"GET_CURRENT_COMPONENT()-\u003ep_ldinf\" if this is the only usage of curr_partition.",
+      "range": {
+        "startLine": 33,
+        "startChar": 29,
+        "endLine": 33,
+        "endChar": 52
+      },
+      "revId": "0e3bbabf1653b28e851ca75a2757ff0f84921af8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7258c95e_d3a805ab",
+        "filename": "secure_fw/spm/core/agent_api.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-03T09:31:13Z",
+      "side": 1,
+      "message": "Looks like you can do \"return tfm_spm_client_psa_call\" directly.",
+      "range": {
+        "startLine": 41,
+        "startChar": 11,
+        "endLine": 41,
+        "endChar": 18
+      },
+      "revId": "0e3bbabf1653b28e851ca75a2757ff0f84921af8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf2cc255_dbccc303",
+        "filename": "secure_fw/spm/core/agent_api.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-03T09:31:13Z",
+      "side": 1,
+      "message": "You can simplify this to \"GET_CURRENT_COMPONENT()-\u003ep_ldinf\" if this is the only usage of curr_partition.",
+      "range": {
+        "startLine": 51,
+        "startChar": 29,
+        "endLine": 51,
+        "endChar": 52
+      },
+      "revId": "0e3bbabf1653b28e851ca75a2757ff0f84921af8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42837724_366f4937",
+        "filename": "secure_fw/spm/core/psa_call_api.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-03T09:31:13Z",
+      "side": 1,
+      "message": "Please add a blank line here.",
+      "range": {
+        "startLine": 202,
+        "startChar": 5,
+        "endLine": 202,
+        "endChar": 6
+      },
+      "revId": "0e3bbabf1653b28e851ca75a2757ff0f84921af8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9569fb9_512e2229",
+        "filename": "secure_fw/spm/core/psa_interface_cross.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-03T09:31:13Z",
+      "side": 1,
+      "message": "Should this be\n#ifdef TFM_MULTI_CORE_TOPOLOGY\n__naked\n__section(\".psa_interface_cross_call\")",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 30
+      },
+      "revId": "0e3bbabf1653b28e851ca75a2757ff0f84921af8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b49c7f5c_7b965eb1",
+        "filename": "secure_fw/spm/core/psa_interface_svc.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-03T09:31:13Z",
+      "side": 1,
+      "message": "Please make them on the same line as others.",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 12
+      },
+      "revId": "0e3bbabf1653b28e851ca75a2757ff0f84921af8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a2c0f65_56f9df7b",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-03T09:31:13Z",
+      "side": 1,
+      "message": "Please move them into the psa_api.h.\nDon\u0027t mind the \"psa\" prefix.\nWe have plan to rename this file.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 6
+      },
+      "revId": "0e3bbabf1653b28e851ca75a2757ff0f84921af8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
