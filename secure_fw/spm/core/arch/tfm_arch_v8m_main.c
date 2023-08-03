@@ -153,16 +153,17 @@ __attribute__((naked)) void SVC_Handler(void)
     "PUSH    {r1, r2}                        \n" /* Orig_exc_return, dummy */
     "BL      spm_svc_handler                 \n"
     "MOV     lr, r0                          \n"
-    "POP     {r1, r2}                        \n" /* Orig_exc_return, dummy */
-    "POP     {r2, r3}                        \n" /* PSP PSPLIM */
+    "LDR     r1, [sp]                        \n"
     "AND     r0, #8                          \n" /* Mode bit */
     "AND     r1, #8                          \n"
     "SUBS    r0, r1                          \n" /* Compare EXC_RETURN values */
     "BGT     to_flih_func                    \n"
     "BLT     from_flih_func                  \n"
+    "POP     {r1, r2}                        \n" /* Orig_exc_return, dummy */
+    "POP     {r2, r3}                        \n" /* PSP PSPLIM */
     "BX      lr                              \n"
     "to_flih_func:                           \n"
-    "PUSH    {r2, r3}                        \n" /* PSP PSPLIM */
+    "POP     {r1, r2}                        \n"
     "ANDS    r3, lr, #"M2S(EXC_RETURN_DCRS)" \n" /* Check DCRS */
     "ITT     ne                              \n" /* Skip saving callee */
     "PUSHNE  {r4-r11}                        \n" /* Save callee */
@@ -178,10 +179,15 @@ __attribute__((naked)) void SVC_Handler(void)
     "MOV     r9, r4                          \n"
     "MOV     r10, r4                         \n"
     "MOV     r11, r4                         \n"
+    "PUSH    {r1, r2}                        \n"
     "PUSH    {r4, r5}                        \n" /* Seal stack before EXC_RET */
     "BX      lr                              \n"
     "from_flih_func:                         \n"
+    "POP     {r1, r2}                        \n"
+    "POP     {r2, r3}                        \n"
     "POP     {r4, r5}                        \n" /* Seal stack */
+    "POP     {r1, r2}                        \n"
+    "MOV     lr, r1                          \n"
     "ANDS    r3, lr, #"M2S(EXC_RETURN_DCRS)" \n" /* Check DCRS */
     "ITT     ne                              \n" /* Skip loading callee */
     "ADDSNE  sp, #8                          \n" /* SP offset for
