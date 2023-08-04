@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "daa5b774_9642f48f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-04T07:02:28Z",
+      "side": 1,
+      "message": "nit: Please wrap the commit message lines.\nAlthough code line limit is 100 chars now, commit message shall still follow 72 char limit.\nIt is a common convention.\n\nYou can see the current commit message rendered by gerrit is showed with strange line break.",
+      "range": {
+        "startLine": 9,
+        "startChar": 65,
+        "endLine": 9,
+        "endChar": 86
+      },
+      "revId": "6276c9afd70086dfd4bce7d52ebb04ec93145c14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "efa0602e_5288792a",
