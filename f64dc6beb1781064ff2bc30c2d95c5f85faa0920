@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16b7fa38_8f94b64f",
+        "filename": "platform/ext/common/gcc/tfm_common_s.ld",
+        "patchSetId": 9
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-04T07:32:08Z",
+      "side": 0,
+      "message": "Could you elaborate more?\nWhy would the ABSOLUTE cause any issues?\nAnd why 4-byte alignment there?",
+      "range": {
+        "startLine": 269,
+        "startChar": 12,
+        "endLine": 269,
+        "endChar": 20
+      },
+      "revId": "f64dc6beb1781064ff2bc30c2d95c5f85faa0920",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
