@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "500f9b43_d3baa7c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-08-04T03:47:03Z",
+      "side": 1,
+      "message": "Looks good to me.",
+      "revId": "d7beb07775e1c16714a592f44646b63dfc2ac79f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5b68e1e_6a431a62",
+        "filename": "secure_fw/spm/core/psa_api.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-08-04T03:47:03Z",
+      "side": 1,
+      "message": "tab",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 1
+      },
+      "revId": "d7beb07775e1c16714a592f44646b63dfc2ac79f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
