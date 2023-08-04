@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d516f235_23cb8bdf",
+        "filename": "secure_fw/spm/core/agent_api.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-08-04T02:32:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "42309fa8_6eeb44dd",
+      "range": {
+        "startLine": 15,
+        "startChar": 51,
+        "endLine": 15,
+        "endChar": 53
+      },
+      "revId": "0e3bbabf1653b28e851ca75a2757ff0f84921af8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17abc624_9510d8e5",
@@ -70,6 +94,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28583253_ba99962d",
+        "filename": "secure_fw/spm/core/agent_api.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-08-04T02:32:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "17abc624_9510d8e5",
+      "range": {
+        "startLine": 16,
+        "startChar": 33,
+        "endLine": 17,
+        "endChar": 11
+      },
+      "revId": "0e3bbabf1653b28e851ca75a2757ff0f84921af8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d686954_9de79791",
+        "filename": "secure_fw/spm/core/agent_api.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-08-04T02:32:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "735faea8_d7c327de",
+      "range": {
+        "startLine": 17,
+        "startChar": 13,
+        "endLine": 17,
+        "endChar": 25
+      },
+      "revId": "0e3bbabf1653b28e851ca75a2757ff0f84921af8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62168f8f_9844ba5c",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-08-03T09:31:13Z",
       "side": 1,
       "message": "Please fix the intention.",
+      "range": {
+        "startLine": 24,
+        "startChar": 36,
+        "endLine": 24,
+        "endChar": 37
+      },
+      "revId": "0e3bbabf1653b28e851ca75a2757ff0f84921af8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa12eff0_744f39a0",
+        "filename": "secure_fw/spm/core/agent_api.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-08-04T02:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62168f8f_9844ba5c",
       "range": {
         "startLine": 24,
         "startChar": 36,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b3a193d_ba1e32ff",
+        "filename": "secure_fw/spm/core/agent_api.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-08-04T02:32:55Z",
+      "side": 1,
+      "message": "Any benefit?",
+      "parentUuid": "ca41af0b_271ffa4b",
+      "range": {
+        "startLine": 33,
+        "startChar": 29,
+        "endLine": 33,
+        "endChar": 52
+      },
+      "revId": "0e3bbabf1653b28e851ca75a2757ff0f84921af8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7258c95e_d3a805ab",
         "filename": "secure_fw/spm/core/agent_api.c",
         "patchSetId": 11
@@ -129,6 +249,30 @@
       "writtenOn": "2023-08-03T09:31:13Z",
       "side": 1,
       "message": "Looks like you can do \"return tfm_spm_client_psa_call\" directly.",
+      "range": {
+        "startLine": 41,
+        "startChar": 11,
+        "endLine": 41,
+        "endChar": 18
+      },
+      "revId": "0e3bbabf1653b28e851ca75a2757ff0f84921af8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0b475d7_fc6aa80c",
+        "filename": "secure_fw/spm/core/agent_api.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-08-04T02:32:55Z",
+      "side": 1,
+      "message": "They should be the same in assembly. But updated it anyway.",
+      "parentUuid": "7258c95e_d3a805ab",
       "range": {
         "startLine": 41,
         "startChar": 11,
@@ -164,6 +308,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a964a467_a306b87a",
+        "filename": "secure_fw/spm/core/agent_api.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-08-04T02:32:55Z",
+      "side": 1,
+      "message": "This can make it more read-friendly. Any benefit of this suggestion?",
+      "parentUuid": "bf2cc255_dbccc303",
+      "range": {
+        "startLine": 51,
+        "startChar": 29,
+        "endLine": 51,
+        "endChar": 52
+      },
+      "revId": "0e3bbabf1653b28e851ca75a2757ff0f84921af8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42837724_366f4937",
         "filename": "secure_fw/spm/core/psa_call_api.c",
         "patchSetId": 11
@@ -175,6 +343,54 @@
       "writtenOn": "2023-08-03T09:31:13Z",
       "side": 1,
       "message": "Please add a blank line here.",
+      "range": {
+        "startLine": 202,
+        "startChar": 5,
+        "endLine": 202,
+        "endChar": 6
+      },
+      "revId": "0e3bbabf1653b28e851ca75a2757ff0f84921af8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89acba0b_78a7e9df",
+        "filename": "secure_fw/spm/core/psa_call_api.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-08-04T02:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42837724_366f4937",
+      "range": {
+        "startLine": 202,
+        "startChar": 5,
+        "endLine": 202,
+        "endChar": 6
+      },
+      "revId": "0e3bbabf1653b28e851ca75a2757ff0f84921af8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5171e6bf_a917e5e2",
+        "filename": "secure_fw/spm/core/psa_call_api.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-08-04T02:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42837724_366f4937",
       "range": {
         "startLine": 202,
         "startChar": 5,
@@ -198,6 +414,30 @@
       "writtenOn": "2023-08-03T09:31:13Z",
       "side": 1,
       "message": "Should this be\n#ifdef TFM_MULTI_CORE_TOPOLOGY\n__naked\n__section(\".psa_interface_cross_call\")",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 30
+      },
+      "revId": "0e3bbabf1653b28e851ca75a2757ff0f84921af8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1f2c8eb_da9b5b09",
+        "filename": "secure_fw/spm/core/psa_interface_cross.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-08-04T02:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9569fb9_512e2229",
       "range": {
         "startLine": 48,
         "startChar": 0,
@@ -233,6 +473,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "11f8e600_dd38f8b5",
+        "filename": "secure_fw/spm/core/psa_interface_svc.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-08-04T02:32:55Z",
+      "side": 1,
+      "message": "Updateed it anyway.",
+      "parentUuid": "b49c7f5c_7b965eb1",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 12
+      },
+      "revId": "0e3bbabf1653b28e851ca75a2757ff0f84921af8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a2c0f65_56f9df7b",
         "filename": "secure_fw/spm/core/tfm_svcalls.c",
         "patchSetId": 11
@@ -244,6 +508,30 @@
       "writtenOn": "2023-08-03T09:31:13Z",
       "side": 1,
       "message": "Please move them into the psa_api.h.\nDon\u0027t mind the \"psa\" prefix.\nWe have plan to rename this file.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 6
+      },
+      "revId": "0e3bbabf1653b28e851ca75a2757ff0f84921af8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c7cd824_e36515a8",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-08-04T02:32:55Z",
+      "side": 1,
+      "message": "Can you explain the reason of your suggestion?",
+      "parentUuid": "8a2c0f65_56f9df7b",
       "range": {
         "startLine": 40,
         "startChar": 0,
