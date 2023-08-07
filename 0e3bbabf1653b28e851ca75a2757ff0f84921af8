@@ -262,6 +262,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57c4e7fc_fccca8fe",
+        "filename": "secure_fw/spm/core/agent_api.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-08-07T02:58:15Z",
+      "side": 1,
+      "message": "Then I prefer keeping it as it is.",
+      "parentUuid": "e7a9fca0_6165796c",
+      "range": {
+        "startLine": 33,
+        "startChar": 29,
+        "endLine": 33,
+        "endChar": 52
+      },
+      "revId": "0e3bbabf1653b28e851ca75a2757ff0f84921af8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7258c95e_d3a805ab",
         "filename": "secure_fw/spm/core/agent_api.c",
         "patchSetId": 11
@@ -368,6 +392,30 @@
       "side": 1,
       "message": "Well, I have the opposite opinion on this. (See the other comment as well.)\nIn your code, I have to figure out how the value of \"curr_partition\" is assigned.\nBut again, in this particular case, I wouldn\u0027t have any because the naming is good enough and the assignment is just above.\n\nI think fewer variables makes code more readable.\nImaging you wouldn\u0027t usually write the following code either,\n\nbool is_ns_agent_mailbox \u003d IS_NS_AGENT_MAILBOX(curr_partition-\u003ep_ldinf);\n...\nif (!is_ns_agent_mailbox) {\n...\n\nunless you\u0027ll need IS_NS_AGENT_MAILBOX(curr_partition-\u003ep_ldinf) somewhere else.",
       "parentUuid": "a964a467_a306b87a",
+      "range": {
+        "startLine": 51,
+        "startChar": 29,
+        "endLine": 51,
+        "endChar": 52
+      },
+      "revId": "0e3bbabf1653b28e851ca75a2757ff0f84921af8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "833343c6_58e16523",
+        "filename": "secure_fw/spm/core/agent_api.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-08-07T02:58:15Z",
+      "side": 1,
+      "message": "Then I prefer keeping it as it is.",
+      "parentUuid": "f6120b53_c68113ea",
       "range": {
         "startLine": 51,
         "startChar": 29,
@@ -604,6 +652,30 @@
       "side": 1,
       "message": "Which part?\nIs it moving to psa_api.h? - Function declarations are usually done in header files.\nOr the \"psa\" prefix of the file name? - Just because the file would contain PSA interfaces only.",
       "parentUuid": "5c7cd824_e36515a8",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 6
+      },
+      "revId": "0e3bbabf1653b28e851ca75a2757ff0f84921af8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b232510d_ce104335",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-08-07T02:58:15Z",
+      "side": 1,
+      "message": "Well, function declaration is usually located in in header files as they can be called by other files. But this is not function declaration. The macros defined here are only used in this source file.",
+      "parentUuid": "1cfea5c6_66eece28",
       "range": {
         "startLine": 40,
         "startChar": 0,
