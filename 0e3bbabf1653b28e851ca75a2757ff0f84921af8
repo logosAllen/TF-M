@@ -452,6 +452,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82e0fa28_9c85b11b",
+        "filename": "secure_fw/spm/core/agent_api.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-08-07T10:07:47Z",
+      "side": 1,
+      "message": "The variable is used next to it is created. And I do not think creating a variable would make the code hard to read. I have a good reason for adding this variable: it helps in debugging.",
+      "parentUuid": "dafb0df5_acb77248",
+      "range": {
+        "startLine": 51,
+        "startChar": 29,
+        "endLine": 51,
+        "endChar": 52
+      },
+      "revId": "0e3bbabf1653b28e851ca75a2757ff0f84921af8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42837724_366f4937",
         "filename": "secure_fw/spm/core/psa_call_api.c",
         "patchSetId": 11
@@ -724,6 +748,30 @@
       "side": 1,
       "message": "I\u0027m not just talking about the Macros here but also the \"extern\" part here.\nThey should be put into some header file as they are not \"only used in this source file\" but also in the agent_api.c\n\nPlease check psa_api.h to see how we did for the other APIs.\nIf you have different opinions on this approach, please create another patch with your proposals and then let\u0027s discuss there.",
       "parentUuid": "b232510d_ce104335",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 6
+      },
+      "revId": "0e3bbabf1653b28e851ca75a2757ff0f84921af8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "926a4657_2c5e8478",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-08-07T10:07:47Z",
+      "side": 1,
+      "message": "Agree to move the function declaration to psa_api.h. For the macros, I prefer keeping it here as they are only used in this source file.\n\n\"If you have different opinions on this approach, please create another patch with your proposals and then let\u0027s discuss there.\":\nI think when the author of the patch and the reviewer have different opinions, what the author should do is discuss it and make an agreement finally instead of accepting the reviewers\u0027 opinions unconditionally.",
+      "parentUuid": "b5e8e4fe_28fdf0ab",
       "range": {
         "startLine": 40,
         "startChar": 0,
