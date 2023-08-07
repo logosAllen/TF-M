@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4bc0dd2_ef751b85",
+        "filename": "platform/ext/common/armclang/tfm_isolation_l3.sct.template",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2023-08-07T12:20:10Z",
+      "side": 1,
+      "message": "Yes, that is the reason. And the check would fail when configuring the MPU region.",
+      "parentUuid": "dda3e897_5cac1727",
+      "range": {
+        "startLine": 256,
+        "startChar": 4,
+        "endLine": 256,
+        "endChar": 77
+      },
+      "revId": "0565cb338e511209d2d007f36443863b705e59d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5f70856a_3683e665",
         "filename": "platform/ext/common/tfm_hal_isolation_v8m.c",
         "patchSetId": 2
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4389d79f_a542b83d",
+        "filename": "platform/ext/common/tfm_hal_isolation_v8m.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2023-08-07T12:20:10Z",
+      "side": 1,
+      "message": "Added it.",
+      "parentUuid": "5f70856a_3683e665",
+      "range": {
+        "startLine": 349,
+        "startChar": 0,
+        "endLine": 354,
+        "endChar": 13
+      },
+      "revId": "0565cb338e511209d2d007f36443863b705e59d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac01947a_a63c34e7",
         "filename": "platform/ext/target/arm/musca_b1/Native_Driver/mpu_armv8m_drv.c",
         "patchSetId": 2
@@ -60,6 +108,30 @@
       "writtenOn": "2023-08-04T06:50:49Z",
       "side": 1,
       "message": "Would adding \"the lower 5 bits of MPU ...\" be clearer?",
+      "range": {
+        "startLine": 99,
+        "startChar": 7,
+        "endLine": 99,
+        "endChar": 10
+      },
+      "revId": "0565cb338e511209d2d007f36443863b705e59d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f758efc9_3d59d911",
+        "filename": "platform/ext/target/arm/musca_b1/Native_Driver/mpu_armv8m_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2023-08-07T12:20:10Z",
+      "side": 1,
+      "message": "I have rewritten parts of the comment.",
+      "parentUuid": "ac01947a_a63c34e7",
       "range": {
         "startLine": 99,
         "startChar": 7,
