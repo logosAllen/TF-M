@@ -45,6 +45,30 @@
       },
       "revId": "427a07d257a742d264d3a54f423b5b13adac00fc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c57e6c16_2ca8bc1b",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-08-07T06:16:26Z",
+      "side": 1,
+      "message": "Ummmmm... Do you mean to directly call switch_boundary function here without checking which isolation level it is?\n\nCurrent implementation in these series of patches is to call tfm_hal_switch_boundary func here when isolation level is higher than 1. Whether the \"switch\" operation is actually operated is decided by HAL. Please see the change in next patch. \nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/22286/8/secure_fw/spm/core/backend_ipc.c#399\n\nThe reason to wrap these lines in \"#if TFM_ISOLATION_LEVEL \u003e 1\" is to reduce code size for isolation level 1. Because in isolation level 1 there is no boundary inside SPE. Thus both \"need_switch\" and \"activate_boundary\" functions are not actually needed. And that is the purpose of this patch.",
+      "parentUuid": "c6a15719_c52cf51e",
+      "range": {
+        "startLine": 395,
+        "startChar": 0,
+        "endLine": 395,
+        "endChar": 27
+      },
+      "revId": "427a07d257a742d264d3a54f423b5b13adac00fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
