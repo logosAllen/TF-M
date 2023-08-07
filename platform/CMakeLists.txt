@@ -84,6 +84,7 @@ target_sources(platform_s
         $<$<BOOL:${PLATFORM_DEFAULT_OTP}>:ext/common/template/otp_flash.c>
         $<$<BOOL:${PLATFORM_DEFAULT_PROVISIONING}>:ext/common/provisioning.c>
         $<$<OR:$<BOOL:${TEST_S_FPU}>,$<BOOL:${TEST_NS_FPU}>>:${CMAKE_SOURCE_DIR}/platform/ext/common/test_interrupt.c>
+        $<$<BOOL:${TFM_PROF_TEST}>:ext/common/tfm_hal_prof.c>
 )
 
 # If this is not added to the tfm_s it will not correctly override the weak
