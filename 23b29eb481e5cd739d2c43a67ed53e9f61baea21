@@ -307,6 +307,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8138e311_5ced4f8f",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-08-08T05:13:50Z",
+      "side": 1,
+      "message": "Yes. As described in line 105, this change gives a chance for passing the NSPE-encapsulated IOVECs to SPM directly. While the old design covers the case that NSPE/SPE communication is a customized one (openAMP e.g.), and MAILBOX NS AGENT converts such communication payloads into a local IOVEC descriptor and then forward to SPM.\n\nA:\n        NSPE assembles \u0027struct client_vectors\u0027 in non-secure memory;\n        ping agent\n        agent gets the vector address from non-secure memory;\n        call agent_psa_call\n\nB:\n\n        NSPE send request into SPE in a customized format;\n        ping agent\n        agent gets the parameters from the customized format;\n        agent assembles a local allocated \u0027struct client_vectors\u0027\n        call agent_psa_call",
+      "parentUuid": "7571443c_ee785ac9",
+      "range": {
+        "startLine": 288,
+        "startChar": 9,
+        "endLine": 288,
+        "endChar": 38
+      },
+      "revId": "23b29eb481e5cd739d2c43a67ed53e9f61baea21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ac95d85_a41ddcab",
         "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
         "patchSetId": 2
