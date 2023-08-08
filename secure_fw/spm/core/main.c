@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2017-2023, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -17,6 +17,11 @@
 #include "tfm_version.h"
 #include "tfm_plat_otp.h"
 #include "tfm_plat_provisioning.h"
+
+#ifdef TFM_PROF_TEST
+#include "prof_if_s.h"
+#include "prof_hal.h"
+#endif
 
 uintptr_t spm_boundary = (uintptr_t)NULL;
 
@@ -83,6 +88,11 @@ static fih_int tfm_core_init(void)
 
 int main(void)
 {
+#ifdef TFM_PROF_TEST
+    prof_hal_init();
+    PROF_DO_CALIBRATE(20);
+#endif
+
     fih_int fih_rc = FIH_FAILURE;
 
     /* set Main Stack Pointer limit */
