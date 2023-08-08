@@ -13,6 +13,10 @@ config TFM_CODE_SHARING
     help
       This feature is only officially tested on AN521 and Musca-B1 platforms.
 
+config CONFIG_TFM_ENALBE_PROFILING
+    bool "Enable profiling for TF-M"
+    default n
+
 ################################# NS ###########################################
 
 menu "NS support"
