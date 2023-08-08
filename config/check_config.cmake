@@ -115,6 +115,11 @@ if(TFM_S_REG_TEST OR TFM_NS_REG_TEST)
     include(${TFM_TEST_PATH}/config/check_config.cmake)
 endif()
 
+########################### Profiling check config #############################
+
+# TF-M profiling shall not run together with regression tests
+tfm_invalid_config(CONFIG_TFM_ENALBE_PROFILING AND (TEST_NS OR TEST_S))
+
 ###################### Compiler check for FP support ###########################
 
 include(config/cp_check.cmake)
