@@ -476,6 +476,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cda45f0c_e79d087b",
+        "filename": "secure_fw/spm/core/agent_api.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-08T02:53:29Z",
+      "side": 1,
+      "message": "I don\u0027t think debugging purposes should have priority.\nAnd as I have said, this piece of code does not really benefit.\nWhat I\u0027ve suggested is only a convention that is worth following.\nIt\u0027s just a good practise.\n\nI\u0027m OK to slip it if others are OK with this, it\u0027s not in the code guide anyway.",
+      "parentUuid": "82e0fa28_9c85b11b",
+      "range": {
+        "startLine": 51,
+        "startChar": 29,
+        "endLine": 51,
+        "endChar": 52
+      },
+      "revId": "0e3bbabf1653b28e851ca75a2757ff0f84921af8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42837724_366f4937",
         "filename": "secure_fw/spm/core/psa_call_api.c",
         "patchSetId": 11
@@ -772,6 +796,30 @@
       "side": 1,
       "message": "Agree to move the function declaration to psa_api.h. For the macros, I prefer keeping it here as they are only used in this source file.\n\n\"If you have different opinions on this approach, please create another patch with your proposals and then let\u0027s discuss there.\":\nI think when the author of the patch and the reviewer have different opinions, what the author should do is discuss it and make an agreement finally instead of accepting the reviewers\u0027 opinions unconditionally.",
       "parentUuid": "b5e8e4fe_28fdf0ab",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 6
+      },
+      "revId": "0e3bbabf1653b28e851ca75a2757ff0f84921af8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e863f9fd_ca4da661",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-08T02:53:29Z",
+      "side": 1,
+      "message": "\"instead of accepting the reviewers\u0027 opinions unconditionally\"\nThis is too subjective.\n\nI was trying to help decoupling an irrelevant issue from your patch.\nWe are discussing a general change to all, i.e. you should apply your different approach to all the other APIs, not only yours.\nThus a separate patch is appreciated, either prior to your current patch or after it.",
+      "parentUuid": "926a4657_2c5e8478",
       "range": {
         "startLine": 40,
         "startChar": 0,
