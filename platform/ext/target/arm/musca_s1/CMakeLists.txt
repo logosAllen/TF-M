@@ -104,6 +104,7 @@ target_sources(platform_s
         Libraries/mt25ql_flash_lib.c
         ${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
+        $<$<BOOL:${TFM_PROF_TEST}>:${CMAKE_CURRENT_SOURCE_DIR}/tfm_hal_prof.c>
 )
 
 target_compile_options(platform_s
