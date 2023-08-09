@@ -21,6 +21,7 @@
 #include "psa/error.h"
 #include "psa/service.h"
 #include "spm.h"
+#include "tfm_rpc.h"
 
 /* SFN Partition state */
 #define SFN_PARTITION_STATE_NOT_INITED        0
@@ -71,6 +72,9 @@ psa_status_t backend_messaging(struct service_t *service,
 
 psa_status_t backend_replying(struct connection_t *handle, int32_t status)
 {
+    if (is_tfm_rpc_msg(handle)) {
+        tfm_rpc_client_call_reply(handle, status);
+    }
     SET_CURRENT_COMPONENT(handle->p_client);
 
     /*
