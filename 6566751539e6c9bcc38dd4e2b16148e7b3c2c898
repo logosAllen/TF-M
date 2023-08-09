@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c662609_227d0860",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-08-09T03:38:00Z",
+      "side": 1,
+      "message": "I\u0027d like to revert the order as the implementation of the first is based on the second.\n\nOr, you can just add \u0027select cross-call or SVC ABI types\u0027 in the first bullet.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 32
+      },
+      "revId": "6566751539e6c9bcc38dd4e2b16148e7b3c2c898",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
