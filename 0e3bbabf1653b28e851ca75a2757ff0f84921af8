@@ -852,6 +852,30 @@
       },
       "revId": "0e3bbabf1653b28e851ca75a2757ff0f84921af8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84381668_84151967",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-08-09T06:00:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1a0b452b_b7280c14",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 6
+      },
+      "revId": "0e3bbabf1653b28e851ca75a2757ff0f84921af8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
