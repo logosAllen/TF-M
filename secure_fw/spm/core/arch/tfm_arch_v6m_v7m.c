@@ -107,7 +107,7 @@ __attribute__((naked)) void PendSV_Handler(void)
                                                  * integrity signature offset
                                                  */
         "   mov     r3, lr                  \n"
-        "   stm     r0!, {r2, r3}           \n" /* Save struct context_ctrl_t */
+        "   stm     r0!, {r2, r3}           \n" /* Save struct control_context_t */
         "   ldm     r1!, {r2, r3}           \n" /* Load ctx of next thread */
         "   mov     lr, r3                  \n"
         "   adds    r2, #24                 \n" /* Pop dummy data for
