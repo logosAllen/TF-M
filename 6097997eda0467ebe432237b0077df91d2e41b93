@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c9c197ea_e9afc57d",
+        "filename": "config/tfm_prof.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-08-09T09:06:37Z",
+      "side": 1,
+      "message": "I cannot move the `include(${TFM_PROF_PATH}/tfm_profiling/config.cmake)` to the lib/ext/tf-m-tools/CMakeLists.txt.\n\nThe TFM_PARTITION_LOG_LEVEL in the profiler config file must be set as \u0027INFO\u0027 before including  tfm_secure_log.cmake. Otherwise, the log api in SPE will not work.\n\nA workaround way is set \u0027INFO\u0027 in tfm_secure_log.cmake. What do you think of it?",
+      "parentUuid": "040bd8c2_48afcb66",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 64
+      },
+      "revId": "6097997eda0467ebe432237b0077df91d2e41b93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "16e72517_994f4ffb",
         "filename": "config/tfm_prof.cmake",
         "patchSetId": 8
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "The  CMakeLists.txt under tf-m-tools is a pure config file to download tf-m-tools. I can move this specific config for profiling to tf-m-tools.",
       "parentUuid": "a71dcbd9_28518dd7",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 52
+      },
+      "revId": "6097997eda0467ebe432237b0077df91d2e41b93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18097834_3e2b50aa",
+        "filename": "config/tfm_prof.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-08-09T09:06:37Z",
+      "side": 1,
+      "message": "\u003e If you moved the above codes, then set_config.cmake can include this directly.\n\nIn TF-M root/CMakeLists.txt, the order is set_config, then add \u0027lib/ext\u0027 directory. So, in set_config.cmake, the config.cmake cannot be included.\n\nWe can refer the tf-m-tests repo: https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/config/post_config.cmake#n17. It is downloaded during configuration. It is not included by \u0027add_subdirectory\u0027 command in under \u0027lib/ext\u0027. See https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/lib/ext/CMakeLists.txt\n\nIf you can accept moving TFM_PARTITION_LOG_LEVEL_INFO to tfm_secure_log.cmake, the requirement of including profiler/config in set_config can be ommitted.",
+      "parentUuid": "7d40ca79_15b79058",
       "range": {
         "startLine": 21,
         "startChar": 0,
