@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21710790_bfb28584",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-09T03:15:44Z",
+      "side": 1,
+      "message": "This part is the same case as https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/20978/comment/4ae8bee6_d362644d/",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 44
+      },
+      "revId": "861f978da1722a3ce432faafa1a80ab014fbde35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
