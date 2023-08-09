@@ -16,6 +16,24 @@
       "message": "The general preferred way is creating PRs into mcuboot repo and update the mcuboot version used in TF-M. May I know the reason that this patch does not follow that way?",
       "revId": "e4cae6095ccc7aa3badd86ba051fce0f8432405e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f70cfc8_287f5eb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2023-08-09T08:48:47Z",
+      "side": 1,
+      "message": "Updated the mcuboot hash and removed the patch file.",
+      "parentUuid": "bf25789c_0fb465a0",
+      "revId": "e4cae6095ccc7aa3badd86ba051fce0f8432405e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
