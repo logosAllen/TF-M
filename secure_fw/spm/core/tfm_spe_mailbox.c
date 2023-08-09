@@ -24,6 +24,7 @@
 
 
 static struct secure_mailbox_queue_t spe_mailbox_queue;
+uint32_t waiting_reply = 0;
 
 /*
  * Local copies of invecs and outvecs associated with each mailbox message
@@ -256,9 +257,16 @@ static int32_t tfm_mailbox_dispatch(const struct mailbox_msg_t *msg_ptr,
     }
 
     /* Any synchronous result should be returned immediately */
+#if CONFIG_TFM_SPM_BACKEND_IPC == 1
     if (sync) {
+#else
+    if (waiting_reply) {
+#endif
         *reply_slots |= (1 << idx);
         mailbox_direct_reply(idx, (uint32_t)psa_ret);
+#if CONFIG_TFM_SPM_BACKEND_SFN == 1
+        waiting_reply = 0;
+#endif
     }
 
     return MAILBOX_SUCCESS;
@@ -270,27 +278,24 @@ int32_t tfm_mailbox_handle_msg(void)
     mailbox_queue_status_t mask_bits, pend_slots, reply_slots = 0;
     struct ns_mailbox_queue_t *ns_queue = spe_mailbox_queue.ns_queue;
     struct mailbox_msg_t *msg_ptr;
-
     SPM_ASSERT(ns_queue != NULL);
-
     tfm_mailbox_hal_enter_critical();
 
     pend_slots = get_nspe_queue_pend_status(ns_queue);
-
     tfm_mailbox_hal_exit_critical();
-
     /* Check if NSPE mailbox did assert a PSA client call request */
     if (!pend_slots) {
         return MAILBOX_NO_PEND_EVENT;
     }
-
     for (idx = 0; idx < NUM_MAILBOX_QUEUE_SLOT; idx++) {
         mask_bits = (1 << idx);
         /* Check if current NSPE mailbox queue slot is pending for handling */
         if (!(pend_slots & mask_bits)) {
             continue;
         }
-
+#if CONFIG_TFM_SPM_BACKEND_SFN == 1
+        waiting_reply = 1;
+#endif
         /*
          * TODO
          * The operations are simplified here. Use the SPE mailbox queue
@@ -327,12 +332,14 @@ int32_t tfm_mailbox_handle_msg(void)
         /* Clean up the current slot index under processing */
         spe_mailbox_queue.cur_proc_slot_idx = NUM_MAILBOX_QUEUE_SLOT;
     }
-
     tfm_mailbox_hal_enter_critical();
 
     /* Clean the NSPE mailbox pending status. */
+#if CONFIG_TFM_SPM_BACKEND_SFN == 1
+    clear_nspe_queue_pend_status(ns_queue, reply_slots);
+#else
     clear_nspe_queue_pend_status(ns_queue, pend_slots);
-
+#endif
     /* Set the NSPE mailbox replied status */
     set_nspe_queue_replied_status(ns_queue, reply_slots);
 
@@ -373,15 +380,17 @@ int32_t tfm_mailbox_reply_msg(mailbox_msg_handle_t handle, int32_t reply)
     }
 
     mailbox_direct_reply(idx, (uint32_t)reply);
-
     tfm_mailbox_hal_enter_critical();
 
     /* Set the NSPE mailbox replied status */
     set_nspe_queue_replied_status(ns_queue, (1 << idx));
-
+#if CONFIG_TFM_SPM_BACKEND_SFN == 1
+    clear_nspe_queue_pend_status(ns_queue, (1 << idx));
+#endif
     tfm_mailbox_hal_exit_critical();
 
     tfm_mailbox_hal_notify_peer();
+    waiting_reply = 0;
 
     return MAILBOX_SUCCESS;
 }
