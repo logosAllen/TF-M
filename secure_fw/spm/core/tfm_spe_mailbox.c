@@ -256,7 +256,10 @@ static int32_t tfm_mailbox_dispatch(const struct mailbox_msg_t *msg_ptr,
     }
 
     /* Any synchronous result should be returned immediately */
-    if (sync) {
+#if CONFIG_TFM_SPM_BACKEND_IPC == 1
+    if (sync)
+#endif
+    {
         *reply_slots |= (1 << idx);
         mailbox_direct_reply(idx, (uint32_t)psa_ret);
     }

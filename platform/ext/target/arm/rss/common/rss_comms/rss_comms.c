@@ -113,7 +113,10 @@ static void rss_comms_handle_req(void)
         /* Deliver PSA Client call request to handler in SPM. */
         req_to_process = queue_entry;
         status = message_dispatch(req_to_process);
-        if (status != PSA_SUCCESS) {
+#if CONFIG_TFM_SPM_BACKEND_IPC == 1
+        if (status != PSA_SUCCESS)
+#endif
+        {
             SPMLOG_DBGMSGVAL("[RSS-COMMS] Message dispatch failed: ", status);
             rss_comms_reply(req_to_process, status);
         }
