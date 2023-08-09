@@ -118,7 +118,7 @@ __attribute__((naked)) void PendSV_Handler(void)
                                                              * integrity signature
                                                              */
         "   stmia   r0, {r2, lr}                        \n" /* Save curr ctx:
-                                                             * PSP, LR
+                                                             * PSP, LR into control_context_t
                                                              */
         "   ldmia   r1!, {r2, lr}                       \n" /* Load next ctx:
                                                              * PSP, LR

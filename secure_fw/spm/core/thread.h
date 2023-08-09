@@ -44,7 +44,7 @@ struct thread_t {
     uint8_t         priority;           /* Priority                          */
     uint8_t         state;              /* State                             */
     uint16_t        flags;              /* Flags and align, DO NOT REMOVE!   */
-    void            *p_context_ctrl;    /* Context control (sp, splimit, lr) */
+    void            *p_ctlctx;          /* Control context (sp, splimit, lr) */
     struct thread_t *next;              /* Next thread in list               */
 };
 
@@ -63,14 +63,14 @@ extern struct thread_t *p_curr_thrd;
  *
  * Parameters:
  *  p_thrd         -    Pointer of caller provided thread_t struct to be init
- *  p_ctx_ctrl     -    Initial Context control (sp, splimit, lr)
+ *  p_ctlctx       -    Pointer of initial control context (sp, splimit e.g.)
  *  priority       -    Initial priority
  */
-#define THRD_INIT(p_thrd, p_ctx_ctrl, prio) do {                         \
+#define THRD_INIT(p_thrd, p_ctlctx, prio) do {                           \
                         (p_thrd)->priority       = (uint8_t)(prio);      \
                         (p_thrd)->state          = THRD_STATE_CREATING;  \
                         (p_thrd)->flags          = 0;                    \
-                        (p_thrd)->p_context_ctrl = p_ctx_ctrl;           \
+                        (p_thrd)->p_ctlctx       = p_ctlctx;             \
                     } while (0)
 
 /*
@@ -93,7 +93,7 @@ extern struct thread_t *p_curr_thrd;
  *  x              -     Context pointer to be bound with the current thread.
  */
 #define THRD_UPDATE_CUR_CTXCTRL(x)          \
-                                CURRENT_THREAD->p_context_ctrl = (void *)(x)
+                                CURRENT_THREAD->p_ctlctx = (void *)(x)
 
 /*
  * Init the global query state callback function pointer.

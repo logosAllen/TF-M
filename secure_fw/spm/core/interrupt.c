@@ -43,7 +43,7 @@ uint32_t tfm_flih_prepare_depriv_flih(struct partition_t *p_owner_sp,
 {
     struct partition_t *p_curr_sp;
     uintptr_t sp_base, sp_limit, curr_stack, ctx_stack;
-    struct context_ctrl_t flih_ctx_ctrl;
+    struct control_context_t flih_ctlctx;
     fih_int fih_rc = FIH_FAILURE;
 
     /* Come too early before runtime setup, should not happen. */
@@ -62,7 +62,7 @@ uint32_t tfm_flih_prepare_depriv_flih(struct partition_t *p_owner_sp,
         ctx_stack = curr_stack;
     } else {
         ctx_stack =
-                 ((struct context_ctrl_t *)p_owner_sp->thrd.p_context_ctrl)->sp;
+                 ((struct control_context_t *)p_owner_sp->thrd.p_ctlctx)->sp;
     }
 
     if (tfm_hal_boundary_need_switch(p_curr_sp->boundary,
@@ -77,16 +77,16 @@ uint32_t tfm_flih_prepare_depriv_flih(struct partition_t *p_owner_sp,
      */
     SET_CURRENT_COMPONENT(p_owner_sp);
 
-    flih_ctx_ctrl.sp_limit = sp_limit;
-    flih_ctx_ctrl.sp       = ctx_stack;
+    flih_ctlctx.sp_limit = sp_limit;
+    flih_ctlctx.sp       = ctx_stack;
 
-    tfm_arch_init_context(&flih_ctx_ctrl,
+    tfm_arch_init_context(&flih_ctlctx,
                           flih_func, NULL,
                           (uintptr_t)tfm_flih_func_return);
 
-    (void)tfm_arch_refresh_hardware_context(&flih_ctx_ctrl);
+    (void)tfm_arch_refresh_hardware_context(&flih_ctlctx);
 
-    return flih_ctx_ctrl.exc_ret;
+    return flih_ctlctx.exc_ret;
 }
 
 /* Go back to ISR from FLIH functions */

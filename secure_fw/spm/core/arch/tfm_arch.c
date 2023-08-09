@@ -34,12 +34,12 @@ __naked void tfm_arch_free_msp_and_exc_ret(uint32_t msp_base,
 
 extern uint32_t scheduler_lock;
 
-void tfm_arch_set_context_ret_code(void *p_ctx_ctrl, uint32_t ret_code)
+void tfm_arch_set_context_ret_code(void *p_ctlctx, uint32_t ret_code)
 {
-    struct context_ctrl_t *ctx_ctrl = (struct context_ctrl_t *)p_ctx_ctrl;
+    struct control_context_t *ctlctx = (struct control_context_t *)p_ctlctx;
 
     /* Write the return value to the state context on stack. */
-    ((struct full_context_t *)ctx_ctrl->sp)->stat_ctx.r0 = ret_code;
+    ((struct full_context_t *)ctlctx->sp)->stat_ctx.r0 = ret_code;
 }
 
 __naked void arch_acquire_sched_lock(void)
@@ -92,11 +92,11 @@ __naked uint32_t tfm_arch_trigger_pendsv(void)
 }
 #endif
 
-void tfm_arch_init_context(void *p_ctx_ctrl,
+void tfm_arch_init_context(void *p_ctlctx,
                            uintptr_t pfn, void *param, uintptr_t pfnlr)
 {
-    uintptr_t sp = ((struct context_ctrl_t *)p_ctx_ctrl)->sp;
-    uintptr_t sp_limit = ((struct context_ctrl_t *)p_ctx_ctrl)->sp_limit;
+    uintptr_t sp = ((struct control_context_t *)p_ctlctx)->sp;
+    uintptr_t sp_limit = ((struct control_context_t *)p_ctlctx)->sp_limit;
     struct full_context_t *p_tctx =
             (struct full_context_t *)arch_seal_thread_stack(sp);
 
@@ -111,20 +111,20 @@ void tfm_arch_init_context(void *p_ctx_ctrl,
 
     ARCH_CTXCTRL_EXCRET_PATTERN(&p_tctx->stat_ctx, param, pfn, pfnlr);
 
-    ((struct context_ctrl_t *)p_ctx_ctrl)->exc_ret  = EXC_RETURN_THREAD_PSP;
-    ((struct context_ctrl_t *)p_ctx_ctrl)->sp       = (uintptr_t)p_tctx;
+    ((struct control_context_t *)p_ctlctx)->exc_ret  = EXC_RETURN_THREAD_PSP;
+    ((struct control_context_t *)p_ctlctx)->sp       = (uintptr_t)p_tctx;
 }
 
-uint32_t tfm_arch_refresh_hardware_context(void *p_ctx_ctrl)
+uint32_t tfm_arch_refresh_hardware_context(void *p_ctlctx)
 {
-    struct context_ctrl_t *ctx_ctrl;
+    struct control_context_t *ctlctx;
     struct tfm_state_context_t *sc;
 
-    ctx_ctrl  = (struct context_ctrl_t *)p_ctx_ctrl;
-    sc = &(((struct full_context_t *)(ctx_ctrl->sp))->stat_ctx);
+    ctlctx  = (struct control_context_t *)p_ctlctx;
+    sc = &(((struct full_context_t *)(ctlctx->sp))->stat_ctx);
 
-    tfm_arch_set_psplim(ctx_ctrl->sp_limit);
+    tfm_arch_set_psplim(ctlctx->sp_limit);
     __set_PSP((uintptr_t)sc);
 
-    return ctx_ctrl->exc_ret;
+    return ctlctx->exc_ret;
 }
