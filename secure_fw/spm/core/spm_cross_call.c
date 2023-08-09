@@ -32,8 +32,8 @@ uint64_t cross_call_entering_c(void)
      * Check if caller stack is within SPM stack. If not, then stack needs to
      * switch.
      */
-    if ((caller->ctx_ctrl.sp <= SPM_THREAD_CONTEXT->sp_limit) ||
-        (caller->ctx_ctrl.sp >  SPM_THREAD_CONTEXT->sp_base)) {
+    if ((caller->ctlctx.sp <= SPM_THREAD_CONTEXT->sp_limit) ||
+        (caller->ctlctx.sp >  SPM_THREAD_CONTEXT->sp_base)) {
         sp       = SPM_THREAD_CONTEXT->sp;
         sp_limit = SPM_THREAD_CONTEXT->sp_limit;
     }

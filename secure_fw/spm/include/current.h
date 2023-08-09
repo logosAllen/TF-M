@@ -12,9 +12,9 @@
 
 #if CONFIG_TFM_SPM_BACKEND_SFN != 1
 /* Get current component */
-#define GET_CURRENT_COMPONENT()  GET_CTX_OWNER(CURRENT_THREAD->p_context_ctrl)
+#define GET_CURRENT_COMPONENT()  GET_CTX_OWNER(CURRENT_THREAD->p_ctlctx)
 /* Set current component */
-#define SET_CURRENT_COMPONENT(p) THRD_UPDATE_CUR_CTXCTRL(&(p)->ctx_ctrl)
+#define SET_CURRENT_COMPONENT(p) THRD_UPDATE_CUR_CTXCTRL(&(p)->ctlctx)
 #else
 extern struct partition_t *p_current_partition;
 /* Get current component */

@@ -107,12 +107,11 @@ struct full_context_t {
 #define CROSS_RETCODE_EMPTY         0xEEEEEEED
 #define CROSS_RETCODE_UPDATED       0xEEEEEEEE
 
-/* Context control.
- * CAUTION: Assembly references this structure. DO CHECK the below functions
- * before changing the structure:
-       'PendSV_Handler'
+/* Control context structure.
+ * CAUTION: 'PendSV_Handler' assembly references this structure when operating
+ * contexts, DO SEARCH 'control_context_t' in all sources.
  */
-struct context_ctrl_t {
+struct control_context_t {
     uint32_t                sp;           /* Stack pointer (higher address).
                                            * THIS MUST BE THE FIRST MEMBER OF
                                            * THE STRUCT.
@@ -176,7 +175,7 @@ struct cross_call_abi_frame_t {
  * the hardware acts in a 'Decrease-then-store' behaviour.
  */
 #define ARCH_CLAIM_CTXCTRL_INSTANCE(name, stack_buf, stack_size)          \
-            struct context_ctrl_t name = {                                \
+            struct control_context_t name = {                             \
                 .sp        = (uint32_t)&stack_buf[stack_size],            \
                 .sp_base   = (uint32_t)&stack_buf[stack_size],            \
                 .sp_limit  = (uint32_t)stack_buf,                         \
@@ -291,19 +290,19 @@ void tfm_arch_free_msp_and_exc_ret(uint32_t msp_base, uint32_t exc_return);
  * psa_wait(), by manipulating the control context - this is usaully setting the
  * R0 register of the thread context.
  */
-void tfm_arch_set_context_ret_code(void *p_ctx_ctrl, uint32_t ret_code);
+void tfm_arch_set_context_ret_code(void *p_ctlctx, uint32_t ret_code);
 
 /* Init a thread context on thread stack and update the control context. */
-void tfm_arch_init_context(void *p_ctx_ctrl,
+void tfm_arch_init_context(void *p_ctlctx,
                            uintptr_t pfn, void *param, uintptr_t pfnlr);
 
 /*
  * Refresh the HW (sp, splimit) according to the given control context and
  * returns the EXC_RETURN payload (caller might need it for following codes).
  *
- * The p_ctx_ctrl must have been initialized by 'tfm_arch_init_context'.
+ * The p_ctlctx must have been initialized by 'tfm_arch_init_context'.
  */
-uint32_t tfm_arch_refresh_hardware_context(void *p_ctx_ctrl);
+uint32_t tfm_arch_refresh_hardware_context(void *p_ctlctx);
 
 /*
  * Lock the scheduler. Any scheduling attempt during locked period will not

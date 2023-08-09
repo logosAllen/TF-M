@@ -36,7 +36,7 @@ struct partition_head_t partition_listhead;
 /* Instance for SPM_THREAD_CONTEXT */
 
 #ifdef CONFIG_TFM_USE_TRUSTZONE
-struct context_ctrl_t *p_spm_thread_context;
+struct control_context_t *p_spm_thread_context;
 #else
 /* If ns_agent_tz isn't used, we need to provide a stack for SPM to use */
 static uint8_t spm_thread_stack[CONFIG_TFM_SPM_THREAD_STACK_SIZE] __aligned(8);
@@ -44,7 +44,7 @@ ARCH_CLAIM_CTXCTRL_INSTANCE(spm_thread_context,
                             spm_thread_stack,
                             sizeof(spm_thread_stack));
 
-struct context_ctrl_t *p_spm_thread_context = &spm_thread_context;
+struct control_context_t *p_spm_thread_context = &spm_thread_context;
 #endif
 
 #endif
@@ -63,8 +63,8 @@ static uint32_t query_state(struct thread_t *p_thrd, uint32_t *p_retval)
     psa_signal_t retval_signals = 0;
 
     /* Get current partition of thread. */
-    p_pt = TO_CONTAINER(p_thrd->p_context_ctrl,
-                        struct partition_t, ctx_ctrl);
+    p_pt = TO_CONTAINER(p_thrd->p_ctlctx,
+                        struct partition_t, ctlctx);
 
     CRITICAL_SECTION_ENTER(cs_signal);
 
@@ -117,14 +117,14 @@ static void prv_process_metadata(struct partition_t *p_pt)
 {
     const struct partition_load_info_t *p_pt_ldi;
     const struct service_load_info_t *p_srv_ldi;
-    struct context_ctrl_t *ctx_ctrl;
+    struct control_context_t *ctlctx;
     struct runtime_metadata_t *p_rt_meta;
     service_fn_t *p_sfn_table;
     uint32_t allocate_size;
 
     p_pt_ldi = p_pt->p_ldinf;
     p_srv_ldi = LOAD_INFO_SERVICE(p_pt_ldi);
-    ctx_ctrl = &p_pt->ctx_ctrl;
+    ctlctx = &p_pt->ctlctx;
 
     /* common runtime metadata */
     allocate_size = sizeof(*p_rt_meta);
@@ -134,9 +134,9 @@ static void prv_process_metadata(struct partition_t *p_pt)
         allocate_size += sizeof(service_fn_t) * p_pt_ldi->nservices;
     }
 
-    ARCH_CTXCTRL_ALLOCATE_STACK(ctx_ctrl, allocate_size);
+    ARCH_CTXCTRL_ALLOCATE_STACK(ctlctx, allocate_size);
     p_rt_meta = (struct runtime_metadata_t *)
-                                    ARCH_CTXCTRL_ALLOCATED_PTR(ctx_ctrl);
+                                    ARCH_CTXCTRL_ALLOCATED_PTR(ctlctx);
 
     p_rt_meta->entry = p_pt_ldi->entry;
 #if TFM_ISOLATION_LEVEL == 1
@@ -263,7 +263,7 @@ static thrd_fn_t ns_agent_tz_init(struct partition_t *p_pt,
 
 #if (CONFIG_TFM_PSA_API_CROSS_CALL == 1)
     /* Get the context from ns_agent_tz */
-    SPM_THREAD_CONTEXT = &p_pt->ctx_ctrl;
+    SPM_THREAD_CONTEXT = &p_pt->ctlctx;
 #endif
 
     thrd_entry = POSITION_TO_ENTRY(p_pt->p_ldinf->entry, thrd_fn_t);
@@ -293,13 +293,13 @@ void backend_init_comp_assuredly(struct partition_t *p_pt, uint32_t service_sett
     uint32_t param;
     int32_t index = PARTITION_TYPE_TO_INDEX(p_pldi->flags);
 
-    ARCH_CTXCTRL_INIT(&p_pt->ctx_ctrl,
+    ARCH_CTXCTRL_INIT(&p_pt->ctlctx,
                       LOAD_ALLOCED_STACK_ADDR(p_pldi),
                       p_pldi->stack_size);
 
     watermark_stack(p_pt);
 
-    THRD_INIT(&p_pt->thrd, &p_pt->ctx_ctrl,
+    THRD_INIT(&p_pt->thrd, &p_pt->ctlctx,
               TO_THREAD_PRIORITY(PARTITION_PRIORITY(p_pldi->flags)));
 
     thrd_entry = (comp_init_fns[index])(p_pt, service_setting, &param);
@@ -323,8 +323,8 @@ uint32_t backend_system_run(void)
     partition_meta_indicator_pos = (uintptr_t *)PART_LOCAL_STORAGE_PTR_POS;
     control = thrd_start_scheduler(&CURRENT_THREAD);
 
-    p_cur_pt = TO_CONTAINER(CURRENT_THREAD->p_context_ctrl,
-                            struct partition_t, ctx_ctrl);
+    p_cur_pt = TO_CONTAINER(CURRENT_THREAD->p_ctlctx,
+                            struct partition_t, ctlctx);
 
     FIH_CALL(tfm_hal_activate_boundary, fih_rc, p_cur_pt->p_ldinf, p_cur_pt->boundary);
     if (fih_not_eq(fih_rc, fih_int_encode(TFM_HAL_SUCCESS))) {
@@ -379,9 +379,9 @@ psa_status_t backend_assert_signal(struct partition_t *p_pt, psa_signal_t signal
 uint64_t ipc_schedule(void)
 {
     fih_int fih_rc = FIH_FAILURE;
-    AAPCS_DUAL_U32_T ctx_ctrls;
+    AAPCS_DUAL_U32_T ctlctxs;
     struct partition_t *p_part_curr, *p_part_next;
-    struct context_ctrl_t *p_curr_ctx;
+    struct control_context_t *p_curr_ctx;
     struct thread_t *pth_next;
     struct critical_section_t cs = CRITICAL_SECTION_STATIC_INIT;
 
@@ -389,9 +389,9 @@ uint64_t ipc_schedule(void)
     CRITICAL_SECTION_ENTER(cs);
 
     pth_next = thrd_next();
-    p_curr_ctx = (struct context_ctrl_t *)(CURRENT_THREAD->p_context_ctrl);
+    p_curr_ctx = (struct control_context_t *)(CURRENT_THREAD->p_ctlctx);
 
-    AAPCS_DUAL_U32_SET(ctx_ctrls, (uint32_t)p_curr_ctx, (uint32_t)p_curr_ctx);
+    AAPCS_DUAL_U32_SET(ctlctxs, (uint32_t)p_curr_ctx, (uint32_t)p_curr_ctx);
 
     p_part_curr = GET_CURRENT_COMPONENT();
     p_part_next = GET_THRD_OWNER(pth_next);
@@ -417,7 +417,7 @@ uint64_t ipc_schedule(void)
         }
         ARCH_FLUSH_FP_CONTEXT();
 
-        AAPCS_DUAL_U32_SET_A1(ctx_ctrls, (uint32_t)pth_next->p_context_ctrl);
+        AAPCS_DUAL_U32_SET_A1(ctlctxs, (uint32_t)pth_next->p_ctlctx);
 
         CURRENT_THREAD = pth_next;
     }
@@ -428,5 +428,5 @@ uint64_t ipc_schedule(void)
     }
     CRITICAL_SECTION_LEAVE(cs);
 
-    return AAPCS_DUAL_U32_AS_U64(ctx_ctrls);
+    return AAPCS_DUAL_U32_AS_U64(ctlctxs);
 }

@@ -131,7 +131,9 @@ __attribute__((naked)) void PendSV_Handler(void)
                                                              */
         "v8b_pendsv_callee_saved:                       \n"
         "   pop     {r0, r1}                            \n"
-        "   stm     r0!, {r2, r3}                       \n" /* Save curr ctx */
+        "   stm     r0!, {r2, r3}                       \n" /* control_context_t
+                                                             * Save curr ctx
+                                                             */
         "   ldm     r1!, {r2, r3}                       \n" /* Load next ctx */
         "   mov     lr, r3                              \n"
         "   push    {r0, r1}                            \n"
