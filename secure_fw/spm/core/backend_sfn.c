@@ -21,6 +21,7 @@
 #include "psa/error.h"
 #include "psa/service.h"
 #include "spm.h"
+#include "tfm_rpc.h"
 
 /* SFN Partition state */
 #define SFN_PARTITION_STATE_NOT_INITED        0

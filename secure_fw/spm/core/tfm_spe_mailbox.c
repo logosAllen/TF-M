@@ -256,7 +256,10 @@ static int32_t tfm_mailbox_dispatch(const struct mailbox_msg_t *msg_ptr,
     }
 
     /* Any synchronous result should be returned immediately */
-    if (sync) {
+#if CONFIG_TFM_SPM_BACKEND_IPC == 1
+    if (sync)
+#endif
+    {
         *reply_slots |= (1 << idx);
         mailbox_direct_reply(idx, (uint32_t)psa_ret);
     }
@@ -274,16 +277,13 @@ int32_t tfm_mailbox_handle_msg(void)
     SPM_ASSERT(ns_queue != NULL);
 
     tfm_mailbox_hal_enter_critical();
-
     pend_slots = get_nspe_queue_pend_status(ns_queue);
-
     tfm_mailbox_hal_exit_critical();
 
     /* Check if NSPE mailbox did assert a PSA client call request */
     if (!pend_slots) {
         return MAILBOX_NO_PEND_EVENT;
     }
-
     for (idx = 0; idx < NUM_MAILBOX_QUEUE_SLOT; idx++) {
         mask_bits = (1 << idx);
         /* Check if current NSPE mailbox queue slot is pending for handling */
@@ -327,10 +327,26 @@ int32_t tfm_mailbox_handle_msg(void)
         /* Clean up the current slot index under processing */
         spe_mailbox_queue.cur_proc_slot_idx = NUM_MAILBOX_QUEUE_SLOT;
     }
-
     tfm_mailbox_hal_enter_critical();
 
-    /* Clean the NSPE mailbox pending status. */
+    /* Clean the NSPE mailbox pending status:
+     *
+     * In SFN model, the slots except the 'reply_slots' have been replied to
+     * nonsecure core and the corresponding pend status has been cleared when
+     * repling to nonsecure. Only the 'reply_slots' pend status has not been
+     * cleared. After the slot is replied to nonsecure, it can be reused by
+     * nonsecure again and the pend status can be set again when secure core
+     * runs here. If clearing 'reply_slots' pend status again, the newly set
+     * request would be missed.
+     *
+     * In IPC model, the slots except reply_slots are handled successfully by
+     * SPM: forwared to the target service partition. These slots will not be
+     * replied to nonsecure until 'ASYNC_REPLY' is fetched by the agent thread.
+     * But the corresponding pend status still need to be cleared here.
+     * Otherwise, nexttime this function is called, the slot will take as a
+     * service request again.
+     */
+
     clear_nspe_queue_pend_status(ns_queue, pend_slots);
 
     /* Set the NSPE mailbox replied status */
@@ -373,12 +389,10 @@ int32_t tfm_mailbox_reply_msg(mailbox_msg_handle_t handle, int32_t reply)
     }
 
     mailbox_direct_reply(idx, (uint32_t)reply);
-
     tfm_mailbox_hal_enter_critical();
 
     /* Set the NSPE mailbox replied status */
     set_nspe_queue_replied_status(ns_queue, (1 << idx));
-
     tfm_mailbox_hal_exit_critical();
 
     tfm_mailbox_hal_notify_peer();
