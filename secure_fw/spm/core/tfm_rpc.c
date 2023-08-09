@@ -135,6 +135,7 @@ void tfm_rpc_client_call_handler(void)
     rpc_ops.handle_req();
 }
 
+#if CONFIG_TFM_SPM_BACKEND_IPC == 1
 void tfm_rpc_client_call_reply(void)
 {
     psa_msg_t msg;
@@ -149,6 +150,14 @@ void tfm_rpc_client_call_reply(void)
         handle->status = TFM_HANDLE_STATUS_IDLE;
     }
 }
+#else
+void tfm_rpc_client_call_reply(const void *owner, int32_t ret)
+{
+    const struct connection_t *handle = (const struct connection_t *)owner;
+
+    rpc_ops.reply(handle->caller_data, ret);
+}
+#endif
 
 void tfm_rpc_set_caller_data(struct connection_t *handle, int32_t client_id)
 {
