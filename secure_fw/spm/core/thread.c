@@ -49,7 +49,7 @@ struct thread_t *thrd_next(void)
         p_thrd->state = query_state_cb(p_thrd, &retval);
 
         if (p_thrd->state == THRD_STATE_RET_VAL_AVAIL) {
-            tfm_arch_set_context_ret_code(p_thrd->p_context_ctrl, retval);
+            tfm_arch_set_context_ret_code(p_thrd->p_ctlctx, retval);
             p_thrd->state = THRD_STATE_RUNNABLE;
         }
 
@@ -88,7 +88,7 @@ void thrd_start(struct thread_t *p_thrd, thrd_fn_t fn, thrd_fn_t exit_fn, void *
     /* Insert a new thread with priority */
     insert_by_prior(&LIST_HEAD, p_thrd);
 
-    tfm_arch_init_context(p_thrd->p_context_ctrl, (uintptr_t)fn, param,
+    tfm_arch_init_context(p_thrd->p_ctlctx, (uintptr_t)fn, param,
                           (uintptr_t)exit_fn);
 
     /* Mark it as RUNNABLE after insertion */
@@ -123,5 +123,5 @@ uint32_t thrd_start_scheduler(struct thread_t **ppth)
         *ppth = pth;
     }
 
-    return tfm_arch_refresh_hardware_context(pth->p_context_ctrl);
+    return tfm_arch_refresh_hardware_context(pth->p_ctlctx);
 }

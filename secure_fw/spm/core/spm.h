@@ -59,7 +59,7 @@
 
 /* Get partition by thread or context data */
 #define GET_THRD_OWNER(x)        TO_CONTAINER(x, struct partition_t, thrd)
-#define GET_CTX_OWNER(x)         TO_CONTAINER(x, struct partition_t, ctx_ctrl)
+#define GET_CTX_OWNER(x)         TO_CONTAINER(x, struct partition_t, ctlctx)
 
 /* RoT connection handle list */
 struct connection_t {
@@ -103,7 +103,7 @@ struct partition_t {
     volatile uint32_t                  signals_asserted;
 #if CONFIG_TFM_SPM_BACKEND_IPC == 1
     void                               *p_metadata;
-    struct context_ctrl_t              ctx_ctrl;
+    struct control_context_t           ctlctx;
     struct thread_t                    thrd;            /* IPC model */
     uintptr_t                          reply_value;
 #else

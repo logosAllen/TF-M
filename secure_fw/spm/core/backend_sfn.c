@@ -124,7 +124,7 @@ void backend_init_comp_assuredly(struct partition_t *p_pt,
                                  uint32_t service_set)
 {
     const struct partition_load_info_t *p_pldi = p_pt->p_ldinf;
-    struct context_ctrl_t ns_agent_ctrl;
+    struct control_context_t ns_agent_ctlctx;
     void *param = NULL;
 
     p_pt->p_handles = NULL;
@@ -141,12 +141,12 @@ void backend_init_comp_assuredly(struct partition_t *p_pt,
             /* NS agent TZ expects NSPE entry point as the parameter */
             param = (void *)tfm_hal_get_ns_entry_point();
         }
-        ARCH_CTXCTRL_INIT(&ns_agent_ctrl,
+        ARCH_CTXCTRL_INIT(&ns_agent_ctlctx,
                           LOAD_ALLOCED_STACK_ADDR(p_pldi),
                           p_pldi->stack_size);
-        tfm_arch_init_context(&ns_agent_ctrl, (uintptr_t)spm_thread_fn,
+        tfm_arch_init_context(&ns_agent_ctlctx, (uintptr_t)spm_thread_fn,
                               param, p_pldi->entry);
-        tfm_arch_refresh_hardware_context(&ns_agent_ctrl);
+        tfm_arch_refresh_hardware_context(&ns_agent_ctlctx);
         SET_CURRENT_COMPONENT(p_pt);
     }
 }
