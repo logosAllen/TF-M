@@ -22,6 +22,23 @@
       },
       "revId": "6566751539e6c9bcc38dd4e2b16148e7b3c2c898",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3950298d_20ac48b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-09T04:06:39Z",
+      "side": 1,
+      "message": "The implementation LGTM to me.\n\nJust a minor concern about the potential memory footprint increase. Can you please check the memory footprint change brought by this patch?\n\nIt looks like the SVC ABI will be included unconditionally even if there is no ARoT partition in L2/L3. Although it doesn\u0027t make too much sense in real use cases, perhaps it is more flexible to automatically exclude SVC call if it is unnecessary (this information can be retrieved while manifest tool is parsing partition metadata)",
+      "revId": "6566751539e6c9bcc38dd4e2b16148e7b3c2c898",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
