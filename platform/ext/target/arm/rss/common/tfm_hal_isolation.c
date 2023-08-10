@@ -26,6 +26,15 @@
 #include "load/asset_defs.h"
 #include "load/spm_load_api.h"
 
+/* Allowed named MMIO of this platform.
+ * Platform RSS only has named MMIO.
+ */
+static const uintptr_t partition_named_mmio_list[] = {
+    (uintptr_t)TFM_PERIPHERAL_STD_UART,
+    (uintptr_t)TFM_PERIPHERAL_TIMER0,
+    (uintptr_t)TFM_PERIPHERAL_DMA0_CH0
+};
+
 /* It can be retrieved from the MPU_TYPE register. */
 #define MPU_REGION_NUM                  16
 #define PROT_BOUNDARY_VAL \
