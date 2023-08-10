@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59f167a1_379f91f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-08-10T03:29:59Z",
+      "side": 1,
+      "message": "Generally looks good to me.\nA minor comment on coding format.\nThanks!",
+      "revId": "2f2c705d41e13be23a553c55c2ea0f6fe405f9bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1c23061_38014558",
+        "filename": "platform/ext/target/arm/drivers/mpu/armv8m/mpu_armv8m_drv.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-08-10T03:29:59Z",
+      "side": 1,
+      "message": "Could you please align the comment format as below? Thanks~\n\n /*\n  *\n  */",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 6
+      },
+      "revId": "2f2c705d41e13be23a553c55c2ea0f6fe405f9bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
