@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "027ce410_7ad3c39d",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-10T06:59:08Z",
+      "side": 1,
+      "message": "This is dummy POP (the values POPed out is not used).\nI think they can be simplied to adding the sp by 16.",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 21
+      },
+      "revId": "e6110339e5359776c163ef712ba6354c80d24969",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cacf3304_2d131af3",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-10T06:59:08Z",
+      "side": 1,
+      "message": "I don\u0027t think you need to POP them out and PUSH them back (line 182).\nSimply change the struct context_flih_ret_t should do:\n\nstruct context_flih_ret_t {\n    uint64_t stack_seal;        /* Two words stack seal */\n    struct tfm_additional_context_t addi_ctx;\n    uint32_t exc_return;        /* exception return value on SVC_PREPARE_DEPRIV_FLIH */\n    uint32_t dummy;             /* dummy value for 8 bytes aligned */\n    uint32_t psp;       /* PSP when interrupt exception ocurrs              */\n    uint32_t psplim;    /* PSPLIM when interrupt exception ocurrs when      */\n    struct tfm_state_context_t state_ctx; /* ctx on SVC_PREPARE_DEPRIV_FLIH */\n};",
+      "range": {
+        "startLine": 166,
+        "startChar": 4,
+        "endLine": 166,
+        "endChar": 21
+      },
+      "revId": "e6110339e5359776c163ef712ba6354c80d24969",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c97bc2c6_521ed22b",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-10T06:59:08Z",
+      "side": 1,
+      "message": "Adding the sp by 16 should work",
+      "range": {
+        "startLine": 186,
+        "startChar": 4,
+        "endLine": 187,
+        "endChar": 22
+      },
+      "revId": "e6110339e5359776c163ef712ba6354c80d24969",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ef1f5cd_7ffe11b2",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-10T06:59:08Z",
+      "side": 1,
+      "message": "Should reply on the return value from spm_svc_handler (from tfm_flih_return_to_isr).",
+      "range": {
+        "startLine": 190,
+        "startChar": 13,
+        "endLine": 190,
+        "endChar": 15
+      },
+      "revId": "e6110339e5359776c163ef712ba6354c80d24969",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71d7b964_c95a7c6c",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-10T06:59:08Z",
+      "side": 1,
+      "message": "Then here you need one more POP of the newly added \u003cOrig_exc_return, dummy\u003e (or another adding the sp by 16) to clear those pushed by the tfm_flih_deprivileged_handling routine.",
+      "range": {
+        "startLine": 198,
+        "startChar": 5,
+        "endLine": 198,
+        "endChar": 21
+      },
+      "revId": "e6110339e5359776c163ef712ba6354c80d24969",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d08c2f87_28a890bf",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-10T06:59:08Z",
+      "side": 1,
+      "message": "Simply \"dummy\" should be fine.",
+      "range": {
+        "startLine": 135,
+        "startChar": 13,
+        "endLine": 135,
+        "endChar": 29
+      },
+      "revId": "e6110339e5359776c163ef712ba6354c80d24969",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
