@@ -16,11 +16,10 @@
 #include "psa/service.h"
 
 
-struct client_vectors {
-    const psa_invec *in_vec;
-    psa_outvec      *out_vec;
+union client_vector {
+    psa_invec      in_vec;
+    psa_outvec    out_vec;
 };
-
 
 struct client_params {
     int32_t     ns_client_id;
@@ -29,20 +28,20 @@ struct client_params {
 
 
 /**
- * \brief psa_call() interface for NS agents
+ * \brief Specific psa_call() variants for agents
  *
  * \param[in] handle            Service handle to the established connection,
  *                              \ref psa_handle_t
- * \param[in] ctrl_param        Parameters combined in uint32_t,
- *                              includes request type, in_num and out_num.
- * \param[in] vecs              Combines the psa_invec and psa_outvec params
+ * \param[in] control           A composited uint32_t value for controlling purpose,
+ *                              containing call types, numbers of in/out vectors and
+ *                              attributes of vectors.
+ * \param[in] vectors           Combines the psa_invec and psa_outvec params
  *                              for the psa_call() to be made.
- * \param[in] params            NS agent's client identifier.
- *                              Ignored for connection-based services.
- *                              ns_client_id identifies the NS client.
- *                              Zero or positive values are ignored and SPM
- *                              uses the agent's ID instead.
- *                              client_data is treated as opaque by SPM.
+ * \param[in] params_stateless  Extra parameter containing NS client ID and specific
+ *                              user data when accessing stateless services.
+ *                              This argument is unnecessary when the service is
+ *                              connection-based, because the NS client's information
+ *                              is provided by agent_psa_connect.
  *
  * \retval PSA_SUCCESS          Success.
  * \retval "Does not return"    The call is invalid, one or more of the
@@ -54,14 +53,14 @@ struct client_params {
  * \arg                           The message is unrecognized by the RoT
  *                                Service or incorrectly formatted.
  */
-psa_status_t agent_psa_call(psa_handle_t handle, uint32_t ctrl_param,
-                            const struct client_vectors *vecs,
-                            const struct client_params *params);
+psa_status_t agent_psa_call(psa_handle_t handle, uint32_t control,
+                            const union client_vector *vectors,
+                            const struct client_params *params_stateless);
 
 #if CONFIG_TFM_CONNECTION_BASED_SERVICE_API == 1
 
 /**
- * \brief psa_connect() interface for NS agents
+ * \brief Specific agent_psa_connect() variants for agents
  *
  * \param[in] sid                       RoT Service identity.
  * \param[in] version                   The version of the RoT Service.

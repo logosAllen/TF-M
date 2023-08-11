@@ -233,10 +233,9 @@ void psa_unmap_outvec_cross(psa_handle_t msg_handle, uint32_t outvec_idx,
 #ifdef TFM_PARTITION_NS_AGENT_MAILBOX
 __naked
 __section(".psa_interface_cross_call")
-psa_status_t agent_psa_call_cross(psa_handle_t handle,
-                                  uint32_t ctrl_param,
-                                  const struct client_vectors *vecs,
-                                  const struct client_params *params)
+psa_status_t agent_psa_call_cross(psa_handle_t handle, uint32_t control,
+                                  const union client_vector *vectors,
+                                  const struct client_params *params_stateless)
 {
     __asm volatile(
         SYNTAX_UNIFIED

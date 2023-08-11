@@ -175,7 +175,7 @@ static psa_status_t prepare_params_for_psa_call(struct client_call_params_t *spm
     psa_status_t ret = PSA_SUCCESS;
 
     spm_params->handle = s_map_entry->msg.params.psa_call_params.handle;
-    spm_params->type = s_map_entry->msg.params.psa_call_params.type;
+    spm_params->control = s_map_entry->msg.params.psa_call_params.type;
     spm_params->in_len = s_map_entry->msg.params.psa_call_params.in_len;
     spm_params->out_len = s_map_entry->msg.params.psa_call_params.out_len;
     spm_params->ns_client_id = s_map_entry->msg.client_id;

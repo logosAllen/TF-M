@@ -66,9 +66,9 @@ struct psa_api_tbl_t {
     void             (*psa_unmap_outvec)(psa_handle_t msg_handle, uint32_t outvec_idx, size_t len);
 #endif /* PSA_FRAMEWORK_HAS_MM_IOVEC */
 #ifdef TFM_PARTITION_NS_AGENT_MAILBOX
-    psa_status_t     (*agent_psa_call)(psa_handle_t handle, uint32_t ctrl_param,
-                                       const struct client_vectors *vecs,
-                                       const struct client_params *params);
+    psa_status_t     (*agent_psa_call)(psa_handle_t handle, uint32_t control,
+                                       const union client_vector *vectors,
+                                       const struct client_params *params_stateless);
 #if CONFIG_TFM_CONNECTION_BASED_SERVICE_API == 1
     psa_handle_t     (*agent_psa_connect)(uint32_t sid, uint32_t version,
                                           const struct client_params *params);

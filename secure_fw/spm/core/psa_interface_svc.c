@@ -160,10 +160,9 @@ __naked void psa_eoi_svc(psa_signal_t irq_signal)
 #endif /* CONFIG_TFM_FLIH_API == 1 || CONFIG_TFM_SLIH_API == 1 */
 
 #ifdef TFM_PARTITION_NS_AGENT_MAILBOX
-__naked psa_status_t agent_psa_call_svc(psa_handle_t handle,
-                                        uint32_t ctrl_param,
-                                        const struct client_vectors *vecs,
-                                        const struct client_params *params)
+__naked psa_status_t agent_psa_call_svc(psa_handle_t handle, uint32_t control,
+                                        const union client_vector *vectors,
+                                        const struct client_params *params_stateless)
 {
     __asm volatile("svc     "M2S(TFM_SVC_AGENT_PSA_CALL)"      \n"
                    "bx      lr                                 \n");

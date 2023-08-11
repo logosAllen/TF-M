@@ -466,12 +466,13 @@ parameters are passed from non-secure core to secure core via mailbox.
   struct client_call_params_t {
       uint32_t        sid;
       psa_handle_t    handle;
-      int32_t         type;
-      const psa_invec *in_vec;
+      int32_t         control;
+      union client_vector *iovec;
       size_t          in_len;
-      psa_outvec      *out_vec;
       size_t          out_len;
       uint32_t        version;
+      int32_t         ns_client_id;
+      void            *client_data;
   };
 
 Mailbox operations callbacks

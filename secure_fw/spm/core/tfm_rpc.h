@@ -19,6 +19,7 @@
 
 #include <stdbool.h>
 #include <stdint.h>
+#include "ffm/agent_api.h"
 #include "cmsis_compiler.h"
 #include "psa/client.h"
 #include "psa/service.h"
@@ -34,16 +35,15 @@
  * The parameters are passed from non-secure core to secure core.
  */
 struct client_call_params_t {
-    uint32_t        sid;
-    psa_handle_t    handle;
-    int32_t         type;
-    const psa_invec *in_vec;
-    size_t          in_len;
-    psa_outvec      *out_vec;
-    size_t          out_len;
-    uint32_t        version;
-    int32_t         ns_client_id;
-    void            *client_data;
+    uint32_t            sid;
+    psa_handle_t        handle;
+    int32_t             control;
+    union client_vector *iovec;
+    size_t              in_len;
+    size_t              out_len;
+    uint32_t            version;
+    int32_t             ns_client_id;
+    void                *client_data;
 };
 
 /*
