@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b9fa532_881c73c6",
+        "filename": "secure_fw/partitions/crypto/psa_driver_api/tfm_builtin_key_loader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-11T10:28:06Z",
+      "side": 0,
+      "message": "Hi Summer, could you keep the doxygen_only for PSA_CRYPTO_DRIVER_TFM_BUILTIN_KEY_LOADER? This is used as a documentation step (to generate documentation when doxygen is produced, regarding that particular define). The define itself is used as part of mbed TLS only hence why you don\u0027t see any usage in the TF-M codebase.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 29
+      },
+      "revId": "d770aad4bfc1ff4f3fa0f457ac43d7d2f25a5013",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
