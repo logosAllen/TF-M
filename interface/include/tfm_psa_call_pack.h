@@ -17,8 +17,8 @@ extern "C" {
 /*
  *  31           30-28   27    26-24  23-20   19     18-16   15-0
  * +------------+-----+------+-------+-----+-------+-------+------+
- * | NS vector  |     |      | invec |     |       | outvec| type |
- * | descriptor | Res | Res  | number| Res | Res   | number|      |
+ * | NS vector  |     | NS   | invec |     | NS    | outvec| type |
+ * | descriptor | Res | invec| number| Res | outvec| number|      |
  * +------------+-----+------+-------+-----+-------+-------+------+
  *
  * Res: Reserved.
@@ -32,7 +32,12 @@ extern "C" {
 #define OUT_LEN_MASK         (0x7UL << OUT_LEN_OFFSET)
 
 /* Skip shift for assembly reference convenience */
-#define NS_VEC_DESC_BIT   0x80000000UL
+#define NS_VEC_DESC_BIT      0x80000000UL
+
+#define NS_INVEC_OFFSET      27
+#define NS_INVEC_BIT         (1UL << NS_INVEC_OFFSET)
+#define NS_OUTVEC_OFFSET     19
+#define NS_OUTVEC_BIT        (1UL << NS_OUTVEC_OFFSET)
 
 #define PARAM_PACK(type, in_len, out_len)                          \
         ((((uint32_t)(type)) & TYPE_MASK)                        | \
@@ -50,6 +55,9 @@ extern "C" {
 
 #define PARAM_NS_VEC_DESC(ctrl_param)    ((ctrl_param) | NS_VEC_DESC_BIT)
 #define PARAM_IS_NS_VEC_DESC(ctrl_param) ((ctrl_param) & NS_VEC_DESC_BIT)
+
+#define PARAM_IS_NS_INVEC(ctrl_param)    ((ctrl_param) & NS_INVEC_BIT)
+#define PARAM_IS_NS_OUTVEC(ctrl_param)    ((ctrl_param) & NS_OUTVEC_BIT)
 
 psa_status_t tfm_psa_call_pack(psa_handle_t handle,
                                uint32_t ctrl_param,
