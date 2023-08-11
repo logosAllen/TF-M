@@ -41,7 +41,7 @@ psa_status_t tfm_psa_call_veneer(psa_handle_t handle,
                                  psa_outvec *out_vec)
 {
     return tfm_psa_call_pack(handle,
-                             PARAM_NS_VECTOR_DESC(ctrl_param),
+                             PARAM_NS_VEC_DESC(ctrl_param),
                              in_vec, out_vec);
 }
 

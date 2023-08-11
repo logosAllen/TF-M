@@ -18,7 +18,6 @@
 
 extern struct service_t *stateless_services_ref_tbl[];
 
-
 static psa_status_t tfm_process_call_vectors(struct connection_t *p_connection,
                                              uint32_t            ctrl_param,
                                              const psa_invec     *inptr,
@@ -31,7 +30,6 @@ static psa_status_t tfm_process_call_vectors(struct connection_t *p_connection,
     uint32_t   ns_access   = 0;
     size_t     ivec_num    = PARAM_UNPACK_IN_LEN(ctrl_param);
     size_t     ovec_num    = PARAM_UNPACK_OUT_LEN(ctrl_param);
-    struct partition_t *curr_partition = GET_CURRENT_COMPONENT();
 
     /* in_len + out_len SHOULD < PSA_MAX_IOVEC */
     if ((ivec_num > SIZE_MAX - ovec_num) ||
@@ -39,7 +37,17 @@ static psa_status_t tfm_process_call_vectors(struct connection_t *p_connection,
         return PSA_ERROR_PROGRAMMER_ERROR;
     }
 
-    if (PARAM_IS_NS_VECTOR_DESC(ctrl_param)) {
+#ifdef TFM_PARTITION_NS_AGENT_MAILBOX
+    SPM_ASSERT(((void *)inptr) == ((void *)outptr));
+    /*
+     * 'agent_psa_call' in/out vectors are put together. A '&'
+     * operation is not a real deference.
+     * Update code here when 'union client_vectors' is changed.
+     */
+    outptr = &inptr[ivec_num];
+#endif
+
+    if (PARAM_IS_NS_VEC_DESC(ctrl_param)) {
         ns_access = TFM_HAL_ACCESS_NS;
     }
 
@@ -87,45 +95,49 @@ static psa_status_t tfm_process_call_vectors(struct connection_t *p_connection,
         }
     }
 
+    if (PARAM_IS_NS_INVEC(ctrl_param)) {
+        /* Vector descriptor is non-secure then vectors are non-secure. */
+        ns_access = TFM_HAL_ACCESS_NS;
+    }
+
     /*
-     * The ns_agent_mailbox partition is responsible for validating the invecs and
-     * outvecs it passes.
-     * For all other partitions, that validation is done here.
+     * For client input vector, it is a PROGRAMMER ERROR if the provided payload
+     * memory reference was invalid or not readable.
      */
-    if (!IS_NS_AGENT_MAILBOX(curr_partition->p_ldinf)) {
-        /*
-         * For client input vector, it is a PROGRAMMER ERROR if the provided payload
-         * memory reference was invalid or not readable.
-         */
-        for (i = 0; i < ivec_num; i++) {
-            FIH_CALL(tfm_hal_memory_check, fih_rc,
-                     curr_partition->boundary, (uintptr_t)ivecs_local[i].base,
-                     ivecs_local[i].len, TFM_HAL_ACCESS_READABLE | ns_access);
-            if (fih_not_eq(fih_rc, fih_int_encode(PSA_SUCCESS))) {
-                return PSA_ERROR_PROGRAMMER_ERROR;
-            }
-
-            p_connection->msg.in_size[i]    = ivecs_local[i].len;
-            p_connection->invec_base[i]     = ivecs_local[i].base;
-            p_connection->invec_accessed[i] = 0;
+     for (i = 0; i < ivec_num; i++) {
+        FIH_CALL(tfm_hal_memory_check, fih_rc,
+                  curr_partition->boundary, (uintptr_t)ivecs_local[i].base,
+                  ivecs_local[i].len, TFM_HAL_ACCESS_READABLE | ns_access);
+        if (fih_not_eq(fih_rc, fih_int_encode(PSA_SUCCESS))) {
+            return PSA_ERROR_PROGRAMMER_ERROR;
         }
 
-        /*
-         * For client output vector, it is a PROGRAMMER ERROR if the provided
-         * payload memory reference was invalid or not read-write.
-         */
-        for (i = 0; i < ovec_num; i++) {
-            FIH_CALL(tfm_hal_memory_check, fih_rc,
-                     curr_partition->boundary, (uintptr_t)ovecs_local[i].base,
-                     ovecs_local[i].len, TFM_HAL_ACCESS_READWRITE | ns_access);
-            if (fih_not_eq(fih_rc, fih_int_encode(PSA_SUCCESS))) {
-                return PSA_ERROR_PROGRAMMER_ERROR;
-            }
+        p_connection->msg.in_size[i]    = ivecs_local[i].len;
+        p_connection->invec_base[i]     = ivecs_local[i].base;
+        p_connection->invec_accessed[i] = 0;
+    }
 
-            p_connection->msg.out_size[i]   = ovecs_local[i].len;
-            p_connection->outvec_base[i]    = ovecs_local[i].base;
-            p_connection->outvec_written[i] = 0;
+    if (ns_access == TFM_HAL_ACCESS_NS    &&
+        !PARAM_IS_NS_VEC_DESC(ctrl_param) &&
+        !PARAM_IS_NS_OUTVEC(ctrl_param)) {
+            ns_access = 0;
+    }
+
+    /*
+     * For client output vector, it is a PROGRAMMER ERROR if the provided
+     * payload memory reference was invalid or not read-write.
+     */
+    for (i = 0; i < ovec_num; i++) {
+        FIH_CALL(tfm_hal_memory_check, fih_rc,
+                    curr_partition->boundary, (uintptr_t)ovecs_local[i].base,
+                    ovecs_local[i].len, TFM_HAL_ACCESS_READWRITE | ns_access);
+        if (fih_not_eq(fih_rc, fih_int_encode(PSA_SUCCESS))) {
+            return PSA_ERROR_PROGRAMMER_ERROR;
         }
+
+        p_connection->msg.out_size[i]   = ovecs_local[i].len;
+        p_connection->outvec_base[i]    = ovecs_local[i].base;
+        p_connection->outvec_written[i] = 0;
     }
 
     p_connection->caller_outvec = outptr;
@@ -133,10 +145,10 @@ static psa_status_t tfm_process_call_vectors(struct connection_t *p_connection,
     return PSA_SUCCESS;
 }
 
-psa_status_t tfm_spm_client_psa_call(psa_handle_t handle,
-                                     uint32_t ctrl_param,
+psa_status_t tfm_spm_client_psa_call(psa_handle_t    handle,
+                                     uint32_t        ctrl_param,
                                      const psa_invec *inptr,
-                                     psa_outvec *outptr)
+                                     psa_outvec      *outptr)
 {
     struct connection_t *p_connection;
     struct service_t *service;
@@ -221,7 +233,7 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle,
 #endif
     }
 
-    /* There are vectors. */
+    /* There are vectors if 'ctrl_param' contains not only the 'type'. */
     if (ctrl_param != type) {
         status = tfm_process_call_vectors(p_connection, ctrl_param,
                                           inptr, outptr);
