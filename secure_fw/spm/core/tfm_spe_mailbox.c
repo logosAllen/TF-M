@@ -21,6 +21,7 @@
 #include "tfm_spe_mailbox.h"
 #include "tfm_rpc.h"
 #include "tfm_multi_core.h"
+#include "tfm_psa_call_pack.h"
 
 
 static struct secure_mailbox_queue_t spe_mailbox_queue;
@@ -30,9 +31,9 @@ static struct secure_mailbox_queue_t spe_mailbox_queue;
  * while it is being processed.
  */
 struct vectors {
-    psa_invec in_vec[PSA_MAX_IOVEC];
-    psa_outvec out_vec[PSA_MAX_IOVEC];
+    union client_vector iovec[PSA_MAX_IOVEC];
     psa_outvec *original_out_vec;
+    size_t in_len;
     size_t out_len;
     bool in_use;
 };
@@ -139,7 +140,8 @@ static void mailbox_direct_reply(uint8_t idx, uint32_t result)
     /* Copy outvec lengths back if necessary */
     if (vectors[idx].in_use) {
         for (int i = 0; i < vectors[idx].out_len; i++) {
-            vectors[idx].original_out_vec[i].len = vectors[idx].out_vec[i].len;
+            vectors[idx].original_out_vec[i].len =
+                vectors[idx].iovec[i + vectors[idx].in_len].out_vec.len;
         }
         vectors[idx].in_use = false;
     }
@@ -180,6 +182,7 @@ static int32_t tfm_mailbox_dispatch(const struct mailbox_msg_t *msg_ptr,
     psa_status_t psa_ret = PSA_ERROR_GENERIC_ERROR;
     /* assume asynchronous */
     bool sync = false;
+    int i = 0;
 
     SPM_ASSERT(params != NULL);
     SPM_ASSERT(psa_ret != NULL);
@@ -197,35 +200,41 @@ static int32_t tfm_mailbox_dispatch(const struct mailbox_msg_t *msg_ptr,
         break;
 
     case MAILBOX_PSA_CALL:
-        /* TODO check vector validity before use */
-        /* Make local copy of invecs and outvecs */
-        vectors[idx].in_use = true;
-        vectors[idx].out_len = params->psa_call_params.out_len;
-        vectors[idx].original_out_vec = params->psa_call_params.out_vec;
-        for (int i = 0; i < PSA_MAX_IOVEC; i++) {
-            if (i < params->psa_call_params.in_len) {
-                vectors[idx].in_vec[i] = params->psa_call_params.in_vec[i];
-            } else {
-                vectors[idx].in_vec[i].base = 0;
-                vectors[idx].in_vec[i].len = 0;
-            }
-        }
-        for (int i = 0; i < PSA_MAX_IOVEC; i++) {
-            if (i < params->psa_call_params.out_len) {
-                vectors[idx].out_vec[i] = params->psa_call_params.out_vec[i];
-            } else {
-                vectors[idx].out_vec[i].base = 0;
-                vectors[idx].out_vec[i].len = 0;
-            }
-        }
         spm_params.handle = params->psa_call_params.handle;
-        spm_params.type = params->psa_call_params.type;
-        spm_params.in_vec = vectors[idx].in_vec;
+        spm_params.control = PARAM_PACK(params->psa_call_params.type,
+                                        params->psa_call_params.in_len,
+                                        params->psa_call_params.out_len);
         spm_params.in_len = params->psa_call_params.in_len;
-        spm_params.out_vec = vectors[idx].out_vec;
         spm_params.out_len = params->psa_call_params.out_len;
         spm_params.ns_client_id = msg_ptr->client_id;
         spm_params.client_data = NULL;
+
+        /* TODO check vector validity before use */
+        /* Make local copy of invecs and outvecs */
+        vectors[idx].in_use = true;
+        vectors[idx].in_len = params->psa_call_params.in_len;
+        vectors[idx].out_len = params->psa_call_params.out_len;
+        vectors[idx].original_out_vec = params->psa_call_params.out_vec;
+        for (i = 0; i < vectors[idx].in_len; i++) {
+            vectors[idx].iovec[i].in_vec = params->psa_call_params.in_vec[i];
+        }
+
+        spm_params.control = PARAM_SET_NS_INVEC(spm_params.control);
+
+        for (; i < vectors[idx].in_len + vectors[idx].out_len; i++) {
+            vectors[idx].iovec[i].out_vec =
+                params->psa_call_params.out_vec[i - vectors[idx].in_len];
+        }
+
+        spm_params.control = PARAM_SET_NS_OUTVEC(spm_params.control);
+
+        for (; i < PSA_MAX_IOVEC; i++) {
+            vectors[idx].iovec[i].in_vec.base = 0;
+            vectors[idx].iovec[i].in_vec.len = 0;
+        }
+
+        spm_params.iovec = vectors[idx].iovec;
+
         psa_ret = tfm_rpc_psa_call(&spm_params);
         if (psa_ret != PSA_SUCCESS) {
             sync = true;

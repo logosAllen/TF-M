@@ -149,7 +149,7 @@ always fetched initiative by the agent with a ``psa_get``.
 
 .. code-block:: c
 
-  struct client_vectors {
+  struct client_vector {
       psa_invec     * in_vec;
       psa_outvec    * out_vec;
   };
@@ -160,7 +160,7 @@ always fetched initiative by the agent with a ``psa_get``.
   };
 
   psa_status_t agent_psa_call(psa_handle_t handle, int32_t ctrl_param,
-                              const struct client_vectors *vecs,
+                              const struct client_vector *vecs,
                               const struct client_params *params);
 
 Compared to the standard ``psa_call``, this API:
@@ -293,7 +293,7 @@ And the prototype for agent-specific ``agent_psa_call``:
 .. code-block:: c
 
   psa_status_t agent_psa_call(psa_handle_t handle, int32_t ctrl_param,
-                              const struct client_vectors *vecs,
+                              const struct client_vector *vecs,
                               const struct client_params *params);
 
 

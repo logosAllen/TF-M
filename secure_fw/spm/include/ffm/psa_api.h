@@ -79,12 +79,16 @@
  *
  * \param[in] handle            Service handle to the established connection,
  *                              \ref psa_handle_t
- * \param[in] ctrl_param        Parameters combined in uint32_t,
- *                              includes request type, in_num and out_num.
- * \param[in] vecs              Pointer of client_vectors structures.
- *                              \ref vecs
- * \param[in] params            Pointer to client_params structure.
- *                              \ref params
+ * \param[in] control           A composited uint32_t value for controlling purpose,
+ *                              containing call types, numbers of in/out vectors and
+ *                              attributes of vectors.
+ * \param[in] vectors           Combines the psa_invec and psa_outvec params
+ *                              for the psa_call() to be made.
+ * \param[in] params_stateless  Extra parameter containing NS client ID and specific
+ *                              user data when accessing stateless services.
+ *                              This argument is unnecessary when the service is
+ *                              connection-based, because the NS client's information
+ *                              is provided by agent_psa_connect.
  *
  * \retval PSA_SUCCESS          Success.
  * \retval "Does not return"    The call is invalid, one or more of the
@@ -96,10 +100,9 @@
  * \arg                           The message is unrecognized by the RoT
  *                                Service or incorrectly formatted.
  */
-psa_status_t tfm_spm_agent_psa_call(psa_handle_t handle,
-                                    uint32_t ctrl_param,
-                                    const struct client_vectors *vecs,
-                                    const struct client_params *params);
+psa_status_t tfm_spm_agent_psa_call(psa_handle_t handle, uint32_t control,
+                                    const union client_vector *vectors,
+                                    const struct client_params *params_stateless);
 
 #if CONFIG_TFM_CONNECTION_BASED_SERVICE_API == 1
 

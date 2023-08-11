@@ -25,22 +25,36 @@ static struct client_request_t *req_to_process;
 static psa_status_t message_dispatch(struct client_request_t *req)
 {
     enum tfm_plat_err_t plat_err;
+    union client_vector iovecs[PSA_MAX_IOVEC];
+    uint8_t i;
 
     /* Create the call parameters */
     struct client_call_params_t spm_params = {
         .handle = req->handle,
-        .type = req->type,
-        .in_vec = req->in_vec,
+        .control = req->type,
+        .iovec = iovecs,
         .in_len = req->in_len,
-        .out_vec = req->out_vec,
         .out_len = req->out_len,
         .ns_client_id = req->client_id,
         .client_data = NULL,
     };
 
+    for (i = 0; i < spm_params.in_len; i++) {
+        iovecs[i].in_vec = req->in_vec[i];
+    }
+
+    for (; i < spm_params.in_len + spm_params.out_len; i++) {
+        iovecs[i].out_vec = req->out_vec[i - spm_params.in_len];
+    }
+
+    for (; i < PSA_MAX_IOVEC; i++) {
+        iovecs[i].out_vec.base = NULL;
+        iovecs[i].out_vec.len = 0;
+    }
+
     SPMLOG_DBGMSG("[RSS-COMMS] Dispatching message\r\n");
     SPMLOG_DBGMSGVAL("handle=", spm_params.handle);
-    SPMLOG_DBGMSGVAL("type=", spm_params.type);
+    SPMLOG_DBGMSGVAL("control=", spm_params.control);
     SPMLOG_DBGMSGVAL("in_len=", spm_params.in_len);
     SPMLOG_DBGMSGVAL("out_len=", spm_params.out_len);
     if (spm_params.in_len > 0) {
@@ -69,9 +83,9 @@ static psa_status_t message_dispatch(struct client_request_t *req)
     }
 
     plat_err = comms_permissions_service_check(spm_params.handle,
-                                               spm_params.in_vec,
+                                               spm_params.iovec,
                                                spm_params.in_len,
-                                               spm_params.type);
+                                               spm_params.control);
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {
         SPMLOG_ERRMSG("[RSS-COMMS] Call not permitted\r\n");
         return PSA_ERROR_NOT_PERMITTED;
