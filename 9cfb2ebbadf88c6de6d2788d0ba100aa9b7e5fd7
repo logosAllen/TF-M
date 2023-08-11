@@ -337,6 +337,24 @@
       "message": "FYI:\nZephyr TFM compilation has 3 warnings:\nc:\\_ddm\\zephyr\\zephyr_latest\\zephyrproject\\modules\\tee\\tf-m\\trusted-firmware-m\\platform\\include\\tfm_plat_crypto_keys.h:15: warning: \"MBEDTLS_PSA_CRYPTO_KEY_ID_ENCODES_OWNER\" redefined",
       "revId": "9cfb2ebbadf88c6de6d2788d0ba100aa9b7e5fd7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df48b4f7_eb7fd21d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-11T13:36:03Z",
+      "side": 1,
+      "message": "thanks for the heads up - still planning to rework this patch as soon as I can.",
+      "parentUuid": "32ab721b_4830e0ed",
+      "revId": "9cfb2ebbadf88c6de6d2788d0ba100aa9b7e5fd7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
