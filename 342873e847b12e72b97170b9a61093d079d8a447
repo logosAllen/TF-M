@@ -33,6 +33,24 @@
       "message": "Curious why move this into another customzied section (ER_TFM_CODE) can solve the problem; looks like the following text section affects. Can you help to confirm that?",
       "revId": "342873e847b12e72b97170b9a61093d079d8a447",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df4da0e4_03b85a04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-08-11T05:44:15Z",
+      "side": 1,
+      "message": "The default flag for data statement like LONG will be implicitly be made read-write. If you put data statement with code, it will keep the code flags.",
+      "parentUuid": "5677adb0_5ac37c3a",
+      "revId": "342873e847b12e72b97170b9a61093d079d8a447",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
