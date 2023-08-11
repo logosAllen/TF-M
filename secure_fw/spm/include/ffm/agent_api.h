@@ -16,11 +16,10 @@
 #include "psa/service.h"
 
 
-struct client_vectors {
-    const psa_invec *in_vec;
-    psa_outvec      *out_vec;
+union client_vectors {
+    psa_invec      in_vecs;
+    psa_outvec    out_vecs;
 };
-
 
 struct client_params {
     int32_t     ns_client_id;
@@ -33,11 +32,11 @@ struct client_params {
  *
  * \param[in] handle            Service handle to the established connection,
  *                              \ref psa_handle_t
- * \param[in] ctrl_param        Parameters combined in uint32_t,
+ * \param[in] control           Parameters combined in uint32_t,
  *                              includes request type, in_num and out_num.
- * \param[in] vecs              Combines the psa_invec and psa_outvec params
+ * \param[in] vectors           Combines the psa_invec and psa_outvec params
  *                              for the psa_call() to be made.
- * \param[in] params            NS agent's client identifier.
+ * \param[in] stateless_params  NS agent's client identifier.
  *                              Ignored for connection-based services.
  *                              ns_client_id identifies the NS client.
  *                              Zero or positive values are ignored and SPM
@@ -54,9 +53,9 @@ struct client_params {
  * \arg                           The message is unrecognized by the RoT
  *                                Service or incorrectly formatted.
  */
-psa_status_t agent_psa_call(psa_handle_t handle, uint32_t ctrl_param,
-                            const struct client_vectors *vecs,
-                            const struct client_params *params);
+psa_status_t agent_psa_call(psa_handle_t handle, uint32_t control,
+                            const union  client_vectors  *vectors,
+                            const struct client_params   *stateless_params);
 
 #if CONFIG_TFM_CONNECTION_BASED_SERVICE_API == 1
 

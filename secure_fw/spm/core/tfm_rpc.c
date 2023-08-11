@@ -56,22 +56,13 @@ psa_status_t tfm_rpc_psa_call(const struct client_call_params_t *params)
 {
     SPM_ASSERT(params != NULL);
 
-    /* TODO: Is the lifetime of this variable appropriate ? */
-    const struct client_vectors vecs = {
-        .in_vec = params->in_vec,
-        .out_vec = params->out_vec,
-    };
     const struct client_params client_params = {
         .ns_client_id = params->ns_client_id,
         .client_data = params->client_data,
     };
 
-    return agent_psa_call(params->handle,
-                          PARAM_PACK(params->type,
-                                     params->in_len,
-                                     params->out_len),
-                          &vecs,
-                          &client_params);
+    return agent_psa_call(params->handle, params->control,
+                          params->iovec, &client_params);
 }
 
 /* Following PSA APIs are only needed by connection-based services */

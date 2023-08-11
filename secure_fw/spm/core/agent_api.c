@@ -15,52 +15,21 @@
 #include "tfm_psa_call_pack.h"
 #include "current.h"
 
-psa_status_t tfm_spm_agent_psa_call(psa_handle_t handle,
-                                    uint32_t ctrl_param,
-                                    const struct client_vectors *vecs,
-                                    const struct client_params *params)
+psa_status_t tfm_spm_agent_psa_call(psa_handle_t handle, uint32_t control,
+                                    const union  client_vectors  *vectors,
+                                    const struct client_params   *stateless_params)
 {
-    struct partition_t *curr_partition;
+    psa_invec *inptr = (psa_invec *)(&vectors->in_vecs);
+    size_t ivec_num = PARAM_UNPACK_IN_LEN(control);
 
-    size_t in_num = PARAM_UNPACK_IN_LEN(ctrl_param);
-    size_t out_num = PARAM_UNPACK_OUT_LEN(ctrl_param);
-
-    (void)params;
+    (void)stateless_params;
 
     /*
-     * Validate the parameters.
-     * SPM will reject overlapping vectors.
-     * Note that the caller must pass a copy of the two vector arrays in its
-     * own address space, so we don't need to check the arrays themselves or
-     * make a copy to avoid TOCTOU attacks
+     * A '&' and '->' combination does not perform a real deference
+     * but just address operations so memory check can be skipped.
      */
-    for (int i = 0; i < in_num; i++) {
-        const psa_invec invec = vecs->in_vec[i];
-
-        if (tfm_has_access_to_region(invec.base,
-                                     invec.len,
-                                     MEM_CHECK_NONSECURE | MEM_CHECK_MPU_READ) != SPM_SUCCESS) {
-            return PSA_ERROR_PROGRAMMER_ERROR;
-        }
-    }
-    for (int i = 0; i < out_num; i++) {
-        const psa_outvec outvec = vecs->out_vec[i];
-
-        if (tfm_has_access_to_region(outvec.base,
-                                     outvec.len,
-                                     MEM_CHECK_NONSECURE | MEM_CHECK_MPU_READWRITE) != SPM_SUCCESS) {
-            return PSA_ERROR_PROGRAMMER_ERROR;
-        }
-    }
-
-    curr_partition = GET_CURRENT_COMPONENT();
-
-    if (!IS_NS_AGENT_MAILBOX(curr_partition->p_ldinf)) {
-        tfm_core_panic();
-    }
-
-    return tfm_spm_client_psa_call(handle, ctrl_param,
-                                   vecs->in_vec, vecs->out_vec);
+    return tfm_spm_client_psa_call(handle, control, inptr,
+                                   (psa_outvec *)&inptr[ivec_num]);
 }
 
 #if CONFIG_TFM_CONNECTION_BASED_SERVICE_API == 1

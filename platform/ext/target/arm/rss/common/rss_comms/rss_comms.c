@@ -29,7 +29,7 @@ static psa_status_t message_dispatch(struct client_request_t *req)
     /* Create the call parameters */
     struct client_call_params_t spm_params = {
         .handle = req->handle,
-        .type = req->type,
+        .control = req->type,
         .in_vec = req->in_vec,
         .in_len = req->in_len,
         .out_vec = req->out_vec,
@@ -40,7 +40,7 @@ static psa_status_t message_dispatch(struct client_request_t *req)
 
     SPMLOG_DBGMSG("[RSS-COMMS] Dispatching message\r\n");
     SPMLOG_DBGMSGVAL("handle=", spm_params.handle);
-    SPMLOG_DBGMSGVAL("type=", spm_params.type);
+    SPMLOG_DBGMSGVAL("control=", spm_params.control);
     SPMLOG_DBGMSGVAL("in_len=", spm_params.in_len);
     SPMLOG_DBGMSGVAL("out_len=", spm_params.out_len);
     if (spm_params.in_len > 0) {
@@ -71,7 +71,7 @@ static psa_status_t message_dispatch(struct client_request_t *req)
     plat_err = comms_permissions_service_check(spm_params.handle,
                                                spm_params.in_vec,
                                                spm_params.in_len,
-                                               spm_params.type);
+                                               spm_params.control);
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {
         SPMLOG_ERRMSG("[RSS-COMMS] Call not permitted\r\n");
         return PSA_ERROR_NOT_PERMITTED;
