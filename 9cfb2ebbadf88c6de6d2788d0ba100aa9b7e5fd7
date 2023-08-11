@@ -320,6 +320,23 @@
       "parentUuid": "e69747f5_1229f4d8",
       "revId": "9cfb2ebbadf88c6de6d2788d0ba100aa9b7e5fd7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32ab721b_4830e0ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000325
+      },
+      "writtenOn": "2023-08-11T12:00:25Z",
+      "side": 1,
+      "message": "FYI:\nZephyr TFM compilation has 3 warnings:\nc:\\_ddm\\zephyr\\zephyr_latest\\zephyrproject\\modules\\tee\\tf-m\\trusted-firmware-m\\platform\\include\\tfm_plat_crypto_keys.h:15: warning: \"MBEDTLS_PSA_CRYPTO_KEY_ID_ENCODES_OWNER\" redefined",
+      "revId": "9cfb2ebbadf88c6de6d2788d0ba100aa9b7e5fd7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
