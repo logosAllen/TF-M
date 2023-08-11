@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83317c73_b3768229",
+        "filename": "docs/platform/arm/rss/readme.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-08-11T10:27:46Z",
+      "side": 1,
+      "message": "will first wait for the TP mode to be set by a debugger (setting the ``tp_mode`` variable in the current stack frame is easiest). BL1_1 will then wait for provisioning bundles to be input at the base of VM0 and VM1 in the same way as when ``TFM_DUMMY_PROVISIONING`` is enabled, except that it will not automatically perform the reset once each provisioning state is complete.",
+      "range": {
+        "startLine": 179,
+        "startChar": 19,
+        "endLine": 180,
+        "endChar": 8
+      },
+      "revId": "ad965b48ba74b29befb5312742dc372883789e47",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
