@@ -27,19 +27,11 @@ enum psa_drv_slot_number_t {
 #include "platform_builtin_key_loader_ids.h"
 #endif
 
-#ifdef __DOXYGEN_ONLY__
-/**
- *  \brief Enables the tfm_builtin_key_loader driver in the PSA Crypto
- *         core subsystem
- */
-#define PSA_CRYPTO_DRIVER_TFM_BUILTIN_KEY_LOADER
-
 /**
  * \brief Configures the tfm_builtin_key_loader driver to perform the key
  *        derivation required to produce platform keys using PSA Crypto APIs
  */
 #define TFM_BUILTIN_KEY_LOADER_DERIVE_KEY_USING_PSA
-#endif /* __DOXYGEN_ONLY__ */
 
 /**
  * \brief The PSA driver location for TF-M builtin keys. Arbitrary within the
