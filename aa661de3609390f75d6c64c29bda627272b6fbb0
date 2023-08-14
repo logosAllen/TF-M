@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "92bba244_61dce2e8",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-08-14T03:36:52Z",
+      "side": 1,
+      "message": "Here should be:\n\n  #if CONFIG_TFM_SPM_BACKEND_IPC \u003d\u003d 1\n      } else if (signals * ASYNC_MSG_REPLY) {\n  #endif\n      tfm_rpc_client_call_reply();\n  } else {\n      psa_panic();\n  }",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 31
+      },
+      "revId": "aa661de3609390f75d6c64c29bda627272b6fbb0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d207b235_51b92178",
         "filename": "secure_fw/spm/core/backend_sfn.c",
         "patchSetId": 4
@@ -14,6 +37,24 @@
       "writtenOn": "2023-08-11T06:24:35Z",
       "side": 1,
       "message": "Please insert a blank line between operations.",
+      "revId": "aa661de3609390f75d6c64c29bda627272b6fbb0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "617d3610_7779c563",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-08-14T03:36:52Z",
+      "side": 1,
+      "message": "I dont think the reply to NS should be done here, it should be done in:\n\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/22566/4/secure_fw/spm/core/tfm_rpc.c#153\n\nthis line gets called by:\n\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/22566/4/secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c#46\n\nCheck the commens there.",
+      "parentUuid": "d207b235_51b92178",
       "revId": "aa661de3609390f75d6c64c29bda627272b6fbb0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -59,6 +100,29 @@
         "startChar": 7,
         "endLine": 171,
         "endChar": 30
+      },
+      "revId": "aa661de3609390f75d6c64c29bda627272b6fbb0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fba685d_1dd8161f",
+        "filename": "secure_fw/spm/core/tfm_rpc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-08-14T03:36:52Z",
+      "side": 1,
+      "message": "The difference between sfn and ipc is there is no psa_get for client, so here you just need to:\n\n    #if CONFIG_TFM_SPM_BACKEND_IPC \u003d\u003d 1\n        psa_msg_t msg;\n        status \u003d psa_get(ASYNC_MSG_REPLY, \u0026msg);\n    #endif\n\n\nin SFN model, the rhandle is the client_data we passed to SPM so we dont need to reply on msg.rhandle to get it - can be added as one parameter for tfm_rpc_client_call_reply. And status as well -- SFN psa_call tells us the status code already when it is returned, we can pass the value to here as another parameter.\n\n  tfm_rpc_client_call_reply(handle, status);",
+      "range": {
+        "startLine": 141,
+        "startChar": 4,
+        "endLine": 141,
+        "endChar": 14
       },
       "revId": "aa661de3609390f75d6c64c29bda627272b6fbb0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
