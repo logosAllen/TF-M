@@ -275,7 +275,7 @@ target_sources(tfm_spm
 )
 
 if(NOT PLATFORM_DEFAULT_PROVISIONING)
-    add_subdirectory(${CMAKE_CURRENT_LIST_DIR}/provisioning provisioning)
+    add_subdirectory(${PLATFORM_DIR}/ext/target/arm/mps3/common/provisioning provisioning)
 endif()
 
 #========================= platform_region_defs ===============================#
