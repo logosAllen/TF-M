@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e35c03b7_c01b7b8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-08-14T08:28:03Z",
+      "side": 1,
+      "message": "The process is still as planned:\n\n   agent_psa_call\n       -\u003etfm_spm_agent_psa_call ----------\u003e tfm_spm_client_psa_call\n                                                    |\n         tfm_agent_psa_call_preprocess \u003c------------+\n                     |\n                     +--------------------\u003e tfm_spm_client_psa_call  ------\u003e backend* ....\n\nCheck the hint points in comments.",
+      "revId": "00ce8251af590bd00008dc60def2b9ed4a4a925e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f5dbd2f_f45e9424",
+        "filename": "secure_fw/partitions/lib/runtime/psa_api_ipc.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-08-14T08:28:03Z",
+      "side": 1,
+      "message": "Needs to raise a discussion about this or MAILBOX_NS_AGENT thing.",
+      "range": {
+        "startLine": 34,
+        "startChar": 7,
+        "endLine": 34,
+        "endChar": 30
+      },
+      "revId": "00ce8251af590bd00008dc60def2b9ed4a4a925e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1ca2a06_addce750",
+        "filename": "secure_fw/spm/core/agent_api.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-08-14T08:28:03Z",
+      "side": 1,
+      "message": "define a specific function here, the prototype can be put in spm.h, and the implementation here. This function is an SPM internal function:\n\n  psa_status_t tfm_agent_psa_call_preprocess(p_connection, psa_invec *, psa_outvec *, uint32_t ctrl_param);\n\nHint:\nHere psa_status_t is an example, feel free to check if other types can match the requirments.\n\nIn this function, we need to:\n\n- Check if there is a valid ns_mailbox_client_id and client_data. So here we need to set ns_mailbox_client_id every time agent API gets called, and clear it to zero after used. If there is non valid client id, means agent is not calling ns agent API, return a specific status to tell tfm_psa_call.\n- Update the client_id in p_connection.\n- Validate memory and copy vectors into *invec and *outvec, and return proper status code to the caller that it can skip the memory validate.(The memory validation added in Chris\u0027 patch can be moved to here).",
+      "revId": "00ce8251af590bd00008dc60def2b9ed4a4a925e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a23e398_9297d831",
+        "filename": "secure_fw/spm/core/psa_call_api.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-08-14T08:28:03Z",
+      "side": 1,
+      "message": "Investigate if here can be an ideal place for calling \u0027tfm_agent_psa_call_preprocess\u0027:\n\n   status \u003d tfm_agent_psa_call_preprocess(...);\n   if (status \u003d\u003d PSA_ERROR_NOT_PERMITTED) {\n       // This status code indicates the preprocess is failed, and then follow the usual process such as check vectors.\n   } else {\n      // A successful preprocess would lead to:\n      //   - no blocking\n      //   - skip vector validates.\n   }\n\nHint:\nWe might need to create a dedicated vector validating function for easier usage.",
+      "revId": "00ce8251af590bd00008dc60def2b9ed4a4a925e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
