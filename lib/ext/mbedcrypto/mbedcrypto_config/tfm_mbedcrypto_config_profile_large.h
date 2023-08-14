@@ -301,7 +301,11 @@
  *
  * This module provides the CTR_DRBG AES random number generator.
  */
+#ifdef PSA_API_TEST_CRYPTO
+/* Since psa arch crypto tests do some heavy tests, select CTR_DRBG for it
+ * which is more faster than HMAC_DRBG. */
 #define MBEDTLS_CTR_DRBG_C
+#endif
 
 /**
  * \def MBEDTLS_ENTROPY_C
