@@ -45,6 +45,29 @@
       },
       "revId": "3b6cfc1a1398905f02e7f1160ea13869888d8446",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e77b6efa_96507d83",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-08-14T03:22:44Z",
+      "side": 1,
+      "message": "Does the variable \u0027saved_psp\u0027 save psp, psp_limit? It looks like a function\u0027s comment.",
+      "range": {
+        "startLine": 37,
+        "startChar": 3,
+        "endLine": 37,
+        "endChar": 92
+      },
+      "revId": "3b6cfc1a1398905f02e7f1160ea13869888d8446",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
