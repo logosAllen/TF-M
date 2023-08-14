@@ -1,0 +1,143 @@
+From 7704e84889122d09a89f01b69b9826fdd89feb01 Mon Sep 17 00:00:00 2001
+From: Summer Qin <summer.qin@arm.com>
+Date: Tue, 29 Aug 2023 14:39:46 +0800
+Subject: [PATCH] Switch the execute order between crypto test 1 and 16
+
+HMAC_DRBG random generator is slower than CTR_DRBG, and this
+will influence the time spending for test 16 RSA 2048. Placing
+test 16 at the beginning will be faster and mitigate this issue.
+
+Signed-off-by: Summer Qin <summer.qin@arm.com>
+---
+ api-tests/dev_apis/crypto/test_c001/test_c001.c       |  2 +-
+ api-tests/dev_apis/crypto/test_c001/test_c001.h       |  4 ++--
+ api-tests/dev_apis/crypto/test_c001/test_entry_c001.c |  4 ++--
+ api-tests/dev_apis/crypto/test_c016/test_c016.c       |  2 +-
+ api-tests/dev_apis/crypto/test_c016/test_c016.h       | 10 +++++-----
+ api-tests/dev_apis/crypto/test_c016/test_entry_c016.c |  4 ++--
+ 6 files changed, 13 insertions(+), 13 deletions(-)
+
+diff --git a/api-tests/dev_apis/crypto/test_c001/test_c001.c b/api-tests/dev_apis/crypto/test_c001/test_c001.c
+index bee43b2..aea9bf7 100644
+--- a/api-tests/dev_apis/crypto/test_c001/test_c001.c
++++ b/api-tests/dev_apis/crypto/test_c001/test_c001.c
+@@ -19,7 +19,7 @@
+ #include "val_target.h"
+ #include "test_c001.h"
+ 
+-const client_test_t test_c001_crypto_list[] = {
++const client_test_t test_c016_crypto_list[] = {
+     NULL,
+     psa_generate_random_without_init_test,
+     psa_crypto_init_test,
+diff --git a/api-tests/dev_apis/crypto/test_c001/test_c001.h b/api-tests/dev_apis/crypto/test_c001/test_c001.h
+index 1ff5a33..f8301fe 100644
+--- a/api-tests/dev_apis/crypto/test_c001/test_c001.h
++++ b/api-tests/dev_apis/crypto/test_c001/test_c001.h
+@@ -18,7 +18,7 @@
+ #define _TEST_C001_CLIENT_TESTS_H_
+ 
+ #include "val_crypto.h"
+-#define test_entry CONCAT(test_entry_, c001)
++#define test_entry CONCAT(test_entry_, c016)
+ #define val CONCAT(val, test_entry)
+ #define psa CONCAT(psa, test_entry)
+ 
+@@ -26,7 +26,7 @@
+ 
+ extern val_api_t *val;
+ extern psa_api_t *psa;
+-extern const client_test_t test_c001_crypto_list[];
++extern const client_test_t test_c016_crypto_list[];
+ 
+ int32_t psa_crypto_init_test(caller_security_t caller);
+ int32_t multiple_psa_crypto_init_test(caller_security_t caller);
+diff --git a/api-tests/dev_apis/crypto/test_c001/test_entry_c001.c b/api-tests/dev_apis/crypto/test_c001/test_entry_c001.c
+index 103d6ee..c3f8df5 100644
+--- a/api-tests/dev_apis/crypto/test_c001/test_entry_c001.c
++++ b/api-tests/dev_apis/crypto/test_c001/test_entry_c001.c
+@@ -19,7 +19,7 @@
+ #include "val_target.h"
+ #include "test_c001.h"
+ 
+-#define TEST_NUM  VAL_CREATE_TEST_ID(VAL_CRYPTO_BASE, 1)
++#define TEST_NUM  VAL_CREATE_TEST_ID(VAL_CRYPTO_BASE, 16)
+ #define TEST_DESC "Testing crypto key management APIs | UT:  psa_crypto_init\n"
+ 
+ TEST_PUBLISH(TEST_NUM, test_entry);
+@@ -41,7 +41,7 @@ void test_entry(val_api_t *val_api, psa_api_t *psa_api)
+     }
+ 
+     /* Execute list of tests available in test[num]_client_tests_list from Non-secure side*/
+-    status = val->execute_non_secure_tests(TEST_NUM, test_c001_crypto_list, FALSE);
++    status = val->execute_non_secure_tests(TEST_NUM, test_c016_crypto_list, FALSE);
+ 
+     if (VAL_ERROR(status))
+     {
+diff --git a/api-tests/dev_apis/crypto/test_c016/test_c016.c b/api-tests/dev_apis/crypto/test_c016/test_c016.c
+index cde0940..5e42ba5 100644
+--- a/api-tests/dev_apis/crypto/test_c016/test_c016.c
++++ b/api-tests/dev_apis/crypto/test_c016/test_c016.c
+@@ -20,7 +20,7 @@
+ #include "test_c016.h"
+ #include "test_data.h"
+ 
+-const client_test_t test_c016_crypto_list[] = {
++const client_test_t test_c001_crypto_list[] = {
+     NULL,
+     psa_generate_key_test,
+     NULL,
+diff --git a/api-tests/dev_apis/crypto/test_c016/test_c016.h b/api-tests/dev_apis/crypto/test_c016/test_c016.h
+index c4790c1..3e30bdc 100644
+--- a/api-tests/dev_apis/crypto/test_c016/test_c016.h
++++ b/api-tests/dev_apis/crypto/test_c016/test_c016.h
+@@ -14,19 +14,19 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+ **/
+-#ifndef _TEST_C016_CLIENT_TESTS_H_
+-#define _TEST_C016_CLIENT_TESTS_H_
++#ifndef _TEST_C001_CLIENT_TESTS_H_
++#define _TEST_C001_CLIENT_TESTS_H_
+ 
+ #include "val_crypto.h"
+-#define test_entry CONCAT(test_entry_, c016)
++#define test_entry CONCAT(test_entry_, c001)
+ #define val CONCAT(val, test_entry)
+ #define psa CONCAT(psa, test_entry)
+ 
+ extern val_api_t *val;
+ extern psa_api_t *psa;
+-extern const client_test_t test_c016_crypto_list[];
++extern const client_test_t test_c001_crypto_list[];
+ 
+ int32_t psa_generate_key_test(caller_security_t caller);
+ extern void crypto_common_exit_action(void);
+ 
+-#endif /* _TEST_C016_CLIENT_TESTS_H_ */
++#endif /* _TEST_C001_CLIENT_TESTS_H_ */
+diff --git a/api-tests/dev_apis/crypto/test_c016/test_entry_c016.c b/api-tests/dev_apis/crypto/test_c016/test_entry_c016.c
+index 13809e1..8e1346a 100644
+--- a/api-tests/dev_apis/crypto/test_c016/test_entry_c016.c
++++ b/api-tests/dev_apis/crypto/test_c016/test_entry_c016.c
+@@ -19,7 +19,7 @@
+ #include "val_target.h"
+ #include "test_c016.h"
+ 
+-#define TEST_NUM  VAL_CREATE_TEST_ID(VAL_CRYPTO_BASE, 16)
++#define TEST_NUM  VAL_CREATE_TEST_ID(VAL_CRYPTO_BASE, 1)
+ #define TEST_DESC "Testing crypto generator functions APIs | UT: psa_generate_key\n"
+ 
+ TEST_PUBLISH(TEST_NUM, test_entry);
+@@ -41,7 +41,7 @@ void test_entry(val_api_t *val_api, psa_api_t *psa_api)
+     }
+ 
+     /* Execute list of tests available in test[num]_crypto_list from Non-secure side*/
+-    status = val->execute_non_secure_tests(TEST_NUM, test_c016_crypto_list, FALSE);
++    status = val->execute_non_secure_tests(TEST_NUM, test_c001_crypto_list, FALSE);
+ 
+     if (VAL_ERROR(status))
+     {
+-- 
+2.25.1
+
