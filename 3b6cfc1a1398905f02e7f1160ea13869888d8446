@@ -68,6 +68,259 @@
       },
       "revId": "3b6cfc1a1398905f02e7f1160ea13869888d8446",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4547f71_672efa08",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-08-14T05:23:27Z",
+      "side": 1,
+      "message": "It is very similar to cross_call_exiting_c. Is there any pre-patch to make the two to one common function?\n\nAh, I find here it uses some static variables. This can be fine. I see the comming secure context management, may be this can be refined later.\n\nAs there is already a function name called tfm_spm_func_return. I\u0027d like a specific name related to \u0027thread mode\u0027, like spm_thread_mode_return, spm_thread_(mode)_exit.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 1
+      },
+      "revId": "3b6cfc1a1398905f02e7f1160ea13869888d8446",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a84e820c_bd17de22",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-08-14T05:23:27Z",
+      "side": 1,
+      "message": "Some \u0027\u003d\u0027 symbols are aligned with TAB, while some not.",
+      "range": {
+        "startLine": 102,
+        "startChar": 14,
+        "endLine": 102,
+        "endChar": 19
+      },
+      "revId": "3b6cfc1a1398905f02e7f1160ea13869888d8446",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd09eed1_7e93aeed",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-08-14T05:23:27Z",
+      "side": 1,
+      "message": "Can this become a common macro? It is also be checked in L1.",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 5
+      },
+      "revId": "3b6cfc1a1398905f02e7f1160ea13869888d8446",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "854ae537_022548c3",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-08-14T05:23:27Z",
+      "side": 1,
+      "message": "Build",
+      "range": {
+        "startLine": 112,
+        "startChar": 7,
+        "endLine": 112,
+        "endChar": 8
+      },
+      "revId": "3b6cfc1a1398905f02e7f1160ea13869888d8446",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74c5ddad_bd15a6cd",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-08-14T05:23:27Z",
+      "side": 1,
+      "message": "Any comment for this step?",
+      "range": {
+        "startLine": 123,
+        "startChar": 4,
+        "endLine": 123,
+        "endChar": 12
+      },
+      "revId": "3b6cfc1a1398905f02e7f1160ea13869888d8446",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bf2b586_a69bf137",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-08-14T05:23:27Z",
+      "side": 1,
+      "message": "spm_thread_enter/start? Personally, I\u0027d like enter/exit.",
+      "range": {
+        "startLine": 135,
+        "startChar": 12,
+        "endLine": 135,
+        "endChar": 34
+      },
+      "revId": "3b6cfc1a1398905f02e7f1160ea13869888d8446",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e94e4a7a_c4d48414",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-08-14T05:23:27Z",
+      "side": 1,
+      "message": "Is it necessary?",
+      "range": {
+        "startLine": 164,
+        "startChar": 4,
+        "endLine": 164,
+        "endChar": 10
+      },
+      "revId": "3b6cfc1a1398905f02e7f1160ea13869888d8446",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67e6f457_57e8975c",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-08-14T05:23:27Z",
+      "side": 1,
+      "message": "Avoid",
+      "range": {
+        "startLine": 169,
+        "startChar": 7,
+        "endLine": 169,
+        "endChar": 8
+      },
+      "revId": "3b6cfc1a1398905f02e7f1160ea13869888d8446",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d978156c_e90198c2",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-08-14T05:23:27Z",
+      "side": 1,
+      "message": "Why is psa_flih_result_t?",
+      "range": {
+        "startLine": 282,
+        "startChar": 25,
+        "endLine": 282,
+        "endChar": 42
+      },
+      "revId": "3b6cfc1a1398905f02e7f1160ea13869888d8446",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f621ef60_dc9a2228",
+        "filename": "secure_fw/spm/core/tfm_svcalls.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-08-14T05:23:27Z",
+      "side": 1,
+      "message": "Is this function SVC specific? If so, can it be named as tfm_spn_svc_func_return?",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 24
+      },
+      "revId": "3b6cfc1a1398905f02e7f1160ea13869888d8446",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d3069af_8bfd210b",
+        "filename": "secure_fw/spm/include/interface/svc_num.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-08-14T05:23:27Z",
+      "side": 1,
+      "message": "TFM_SVC_SPM_FUNC_RETURN can be more specific.",
+      "range": {
+        "startLine": 75,
+        "startChar": 8,
+        "endLine": 75,
+        "endChar": 27
+      },
+      "revId": "3b6cfc1a1398905f02e7f1160ea13869888d8446",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
