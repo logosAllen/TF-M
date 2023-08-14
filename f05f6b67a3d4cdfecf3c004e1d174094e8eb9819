@@ -16,6 +16,24 @@
       "message": "IIUC, the commit message implies that Mbed TLS HKDF is replaced by another approach to load built-in key. However, HKDF might be also used in TLS communication to derive session key.\nMay I know if this removal will impact TLS functionalities?\n\nCC @Sherry and @Xinyu",
       "revId": "f05f6b67a3d4cdfecf3c004e1d174094e8eb9819",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26a71fb1_d392eaaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-14T07:00:02Z",
+      "side": 1,
+      "message": "Note this is not removing support for HKDF, but just for the support for it through mbedtls_* APIs (and keep it for the PSA_* APIs). I believe anyway the TLS protocol has profiles which just rely on the TLS PRF to perform key derivation (but you might need to ask mbed TLS team for more TLS specific details).",
+      "parentUuid": "aa3aebd4_e224c613",
+      "revId": "f05f6b67a3d4cdfecf3c004e1d174094e8eb9819",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
