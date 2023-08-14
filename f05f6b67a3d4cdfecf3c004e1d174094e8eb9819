@@ -69,6 +69,24 @@
       "message": "Causes no issues with RSS that I can find",
       "revId": "f05f6b67a3d4cdfecf3c004e1d174094e8eb9819",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d15788d_b5ece7dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-14T11:01:21Z",
+      "side": 1,
+      "message": "/**\n * \\brief Configures the tfm_builtin_key_loader driver to perform the key\n *        derivation required to produce platform keys using PSA Crypto APIs\n */\n#define TFM_BUILTIN_KEY_LOADER_DERIVE_KEY_USING_PSA\n\nI don\u0027t see particular issues with the brief explanation of it, but please let me know if you\u0027d like to rephrase it. Note also that we\u0027re planning to make this option deprecate anyway now that we have figured out that using PSA does not increase the overall code size, we will just make this the default and remove the option altogether.",
+      "parentUuid": "4704050d_aed7b3b9",
+      "revId": "f05f6b67a3d4cdfecf3c004e1d174094e8eb9819",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
