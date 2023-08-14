@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "26666207_503b57b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-14T09:40:31Z",
+      "side": 1,
+      "message": "Does the current patch set work?\nIf yes, I\u0027d suggest creating new patches for these new comments.",
+      "parentUuid": "e35c03b7_c01b7b8c",
+      "revId": "00ce8251af590bd00008dc60def2b9ed4a4a925e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f5dbd2f_f45e9424",
         "filename": "secure_fw/partitions/lib/runtime/psa_api_ipc.c",
         "patchSetId": 17
