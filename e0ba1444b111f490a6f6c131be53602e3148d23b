@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90440230_3dbadda0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-15T03:22:11Z",
+      "side": 1,
+      "message": "NIT: `the saved EXC_RETURN`",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "e0ba1444b111f490a6f6c131be53602e3148d23b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad1a1ff9_b1864848",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-15T03:22:11Z",
+      "side": 1,
+      "message": "Almost there, remember to take care of the other archs.",
+      "revId": "e0ba1444b111f490a6f6c131be53602e3148d23b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ce67080_38f6c7ce",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-15T03:22:11Z",
+      "side": 1,
+      "message": "Registers are not clear, the original comments should be good enough.",
+      "range": {
+        "startLine": 159,
+        "startChar": 66,
+        "endLine": 159,
+        "endChar": 80
+      },
+      "revId": "e0ba1444b111f490a6f6c131be53602e3148d23b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aff256fe_e18b3b0a",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-15T03:22:11Z",
+      "side": 1,
+      "message": "NIT: Indention alignments (with the above line).",
+      "range": {
+        "startLine": 137,
+        "startChar": 24,
+        "endLine": 137,
+        "endChar": 25
+      },
+      "revId": "e0ba1444b111f490a6f6c131be53602e3148d23b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
