@@ -130,7 +130,7 @@ patch_bundle = struct_pack([
 
 code = struct_pack([code], pad_to=0xB000)
 values = struct_pack([patch_bundle, values[len(patch_bundle):]], pad_to=0x3800)
-data = struct_pack([values, data], pad_to=0x3E00)
+data = struct_pack([values, data], pad_to=0x3D00)
 
 ccm_iv = secrets.token_bytes(12)
 
