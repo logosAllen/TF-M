@@ -13,6 +13,7 @@
 
 #include "region.h"
 #include "region_defs.h"
+#include "tfm_errors.h"
 #include "tfm_hal_multi_core.h"
 #include "tfm_multi_core.h"
 #include "tfm_arch.h"
@@ -250,8 +251,7 @@ static void mem_attr_init(struct mem_attr_info_t *p_attr)
  * \return TFM_SUCCESS if the check passes,
  *         TFM_ERROR_GENERIC otherwise.
  */
-static enum tfm_status_e security_attr_check(struct security_attr_info_t attr,
-                                             uint8_t flags)
+static int32_t security_attr_check(struct security_attr_info_t attr, uint8_t flags)
 {
     bool secure_access;
 
@@ -281,8 +281,7 @@ static enum tfm_status_e security_attr_check(struct security_attr_info_t attr,
  * \return TFM_SUCCESS if the check passes,
  *         TFM_ERROR_GENERIC otherwise.
  */
-static enum tfm_status_e ns_mem_attr_check(struct mem_attr_info_t attr,
-                                           uint8_t flags)
+static int32_t ns_mem_attr_check(struct mem_attr_info_t attr, uint8_t flags)
 {
     /*
      * Non-secure privileged/unprivileged check is skipped.
@@ -314,8 +313,7 @@ static enum tfm_status_e ns_mem_attr_check(struct mem_attr_info_t attr,
  * \return TFM_SUCCESS if the check passes,
  *         TFM_ERROR_GENERIC otherwise.
  */
-static enum tfm_status_e secure_mem_attr_check(struct mem_attr_info_t attr,
-                                               uint8_t flags)
+static int32_t secure_mem_attr_check(struct mem_attr_info_t attr, uint8_t flags)
 {
 #if TFM_ISOLATION_LEVEL == 1
     /* Privileged/unprivileged is ignored in TFM_ISOLATION_LEVEL == 1 */
@@ -367,8 +365,7 @@ static enum tfm_status_e secure_mem_attr_check(struct mem_attr_info_t attr,
  * \return TFM_SUCCESS if the check passes,
  *         TFM_ERROR_GENERIC otherwise.
  */
-static enum tfm_status_e mem_attr_check(struct mem_attr_info_t attr,
-                                        uint8_t flags)
+static int32_t mem_attr_check(struct mem_attr_info_t attr, uint8_t flags)
 {
     if (!attr.is_valid) {
         return TFM_ERROR_GENERIC;
@@ -381,8 +378,7 @@ static enum tfm_status_e mem_attr_check(struct mem_attr_info_t attr,
     return secure_mem_attr_check(attr, flags);
 }
 
-enum tfm_status_e tfm_has_access_to_region(const void *p, size_t s,
-                                           uint32_t flags)
+int32_t tfm_has_access_to_region(const void *p, size_t s, uint32_t flags)
 {
     struct security_attr_info_t security_attr;
     struct mem_attr_info_t mem_attr;
@@ -434,9 +430,9 @@ enum tfm_status_e tfm_has_access_to_region(const void *p, size_t s,
     return mem_attr_check(mem_attr, flags);
 }
 
-enum tfm_status_e check_address_range(const void *p, size_t s,
-                                      uintptr_t region_start,
-                                      uintptr_t region_limit)
+int32_t check_address_range(const void *p, size_t s,
+                            uintptr_t region_start,
+                            uintptr_t region_limit)
 {
     int32_t range_in_region;
 

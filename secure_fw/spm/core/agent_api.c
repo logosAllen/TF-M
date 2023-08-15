@@ -10,6 +10,7 @@
 
 #include "ffm/psa_api.h"
 #include "psa/error.h"
+#include "tfm_errors.h"
 #include "tfm_multi_core.h"
 #include "tfm_psa_call_pack.h"
 

@@ -10,7 +10,7 @@
 #include "array.h"
 #include "tfm_boot_status.h"
 #include "region_defs.h"
-#include "tfm_api.h"
+#include "tfm_errors.h"
 #include "psa_manifest/pid.h"
 #include "internal_status_code.h"
 #include "utilities.h"
