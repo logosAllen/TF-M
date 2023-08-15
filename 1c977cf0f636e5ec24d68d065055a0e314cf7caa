@@ -3,6 +3,126 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54affe0c_9698fa55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-15T15:33:14Z",
+      "side": 1,
+      "message": "users",
+      "range": {
+        "startLine": 11,
+        "startChar": 31,
+        "endLine": 11,
+        "endChar": 36
+      },
+      "revId": "1c977cf0f636e5ec24d68d065055a0e314cf7caa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f842219_57dba90b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-15T15:33:14Z",
+      "side": 1,
+      "message": "extra space",
+      "range": {
+        "startLine": 11,
+        "startChar": 48,
+        "endLine": 11,
+        "endChar": 49
+      },
+      "revId": "1c977cf0f636e5ec24d68d065055a0e314cf7caa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "674a599b_ae24b69d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-15T15:33:14Z",
+      "side": 1,
+      "message": "overbidding other external sources.",
+      "range": {
+        "startLine": 12,
+        "startChar": 40,
+        "endLine": 12,
+        "endChar": 71
+      },
+      "revId": "1c977cf0f636e5ec24d68d065055a0e314cf7caa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a644860_29d28024",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-15T15:33:14Z",
+      "side": 1,
+      "message": "A point is missing here: such as a list append operation generates a non-cache out-of-tree build list, rather than the default cache variable.",
+      "revId": "1c977cf0f636e5ec24d68d065055a0e314cf7caa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2b5099f_3fbc259e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-15T15:33:14Z",
+      "side": 1,
+      "message": "And what does this patch improve then?",
+      "revId": "1c977cf0f636e5ec24d68d065055a0e314cf7caa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac5ed9ed_743c594c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-15T15:33:14Z",
+      "side": 1,
+      "message": "Thanks for spotting this issue and improving it.\nPerhaps it requires more enhancements to thoroughly fix the issue.\n\nEven if with this patch, it may still require to enforces users to always use list(APPEND instead of set(). Otherwise, putting external_config.cmake very early in pre_config.cmake will override those set() and therefore those extra paths don\u0027t take effect then. ",
+      "revId": "1c977cf0f636e5ec24d68d065055a0e314cf7caa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cefc0236_7ad5f396",
         "filename": "config/external_config.cmake",
         "patchSetId": 1
@@ -14,6 +134,29 @@
       "writtenOn": "2023-08-15T08:00:39Z",
       "side": 1,
       "message": "Since the default values are all empty, can we just get rid of them?",
+      "revId": "1c977cf0f636e5ec24d68d065055a0e314cf7caa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab888675_cb456370",
+        "filename": "config/pre_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-15T15:33:14Z",
+      "side": 1,
+      "message": "\"external_config\" is confusing and might mislead users as any config imported from other projects.\n\nPerhaps \"extra_build_config.cmake\"?",
+      "range": {
+        "startLine": 30,
+        "startChar": 35,
+        "endLine": 30,
+        "endChar": 50
+      },
       "revId": "1c977cf0f636e5ec24d68d065055a0e314cf7caa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
