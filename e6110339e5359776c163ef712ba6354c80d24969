@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0e64d80_79cbf8a8",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-08-15T02:28:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "027ce410_7ad3c39d",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 21
+      },
+      "revId": "e6110339e5359776c163ef712ba6354c80d24969",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cacf3304_2d131af3",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "224e8299_1cfdb1f8",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-08-15T02:28:47Z",
+      "side": 1,
+      "message": "Good idea",
+      "parentUuid": "cacf3304_2d131af3",
+      "range": {
+        "startLine": 166,
+        "startChar": 4,
+        "endLine": 166,
+        "endChar": 21
+      },
+      "revId": "e6110339e5359776c163ef712ba6354c80d24969",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c97bc2c6_521ed22b",
         "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
         "patchSetId": 1
@@ -60,6 +108,30 @@
       "writtenOn": "2023-08-10T06:59:08Z",
       "side": 1,
       "message": "Adding the sp by 16 should work",
+      "range": {
+        "startLine": 186,
+        "startChar": 4,
+        "endLine": 187,
+        "endChar": 22
+      },
+      "revId": "e6110339e5359776c163ef712ba6354c80d24969",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b54703b7_40998146",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-08-15T02:28:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c97bc2c6_521ed22b",
       "range": {
         "startLine": 186,
         "startChar": 4,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4568b3bd_38298d3f",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-08-15T02:28:47Z",
+      "side": 1,
+      "message": "the lr value when calling tfm_flih_deprivileged_handling?",
+      "parentUuid": "8ef1f5cd_7ffe11b2",
+      "range": {
+        "startLine": 190,
+        "startChar": 13,
+        "endLine": 190,
+        "endChar": 15
+      },
+      "revId": "e6110339e5359776c163ef712ba6354c80d24969",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71d7b964_c95a7c6c",
         "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
         "patchSetId": 1
@@ -106,6 +202,30 @@
       "writtenOn": "2023-08-10T06:59:08Z",
       "side": 1,
       "message": "Then here you need one more POP of the newly added \u003cOrig_exc_return, dummy\u003e (or another adding the sp by 16) to clear those pushed by the tfm_flih_deprivileged_handling routine.",
+      "range": {
+        "startLine": 198,
+        "startChar": 5,
+        "endLine": 198,
+        "endChar": 21
+      },
+      "revId": "e6110339e5359776c163ef712ba6354c80d24969",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "207a7997_1f3a0a59",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-08-15T02:28:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71d7b964_c95a7c6c",
       "range": {
         "startLine": 198,
         "startChar": 5,
@@ -129,6 +249,30 @@
       "writtenOn": "2023-08-10T06:59:08Z",
       "side": 1,
       "message": "Simply \"dummy\" should be fine.",
+      "range": {
+        "startLine": 135,
+        "startChar": 13,
+        "endLine": 135,
+        "endChar": 29
+      },
+      "revId": "e6110339e5359776c163ef712ba6354c80d24969",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9bdb419_9ffe3fff",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-08-15T02:28:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d08c2f87_28a890bf",
       "range": {
         "startLine": 135,
         "startChar": 13,
