@@ -16,6 +16,24 @@
       "message": "Hi Chris, the change in https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/22157 did not work for RSS, for reasons mentioned in the commit message.\n\nI have it working acceptably in this patch, but I don\u0027t think the design is ideal from an RSS PoV.\n\nCalling the tfm_multi_core_mem_check.c functions from the agent has some downsides:\n- The bulk of the code in that file is related to exhaustively checking the input pointer against the static region definitions, which is unnecessary on v8M because we can just use the TT instruction via the cmse_check_address_range intrinsic to immediately check if access would be allowed.\n- It expects \"NS\" calls from the mailbox agent to correspond to the NS_CODE/NS_DATA regions, but this isn\u0027t the case for us.\n\nFrom my PoV, it would be preferable to call the tfm_hal_memory_check() function from the agent, since this would allow RSS platform code to implement it in the usual v8M way. If a platform needs to check that mailbox vectors are in a special location, then an extra boundary flag could still enable a platform to handle that as a special case within the same API.\n\nI also think that \"tfm_multi_core_mem_check.c\" may be better off being refactored into a platform/common isolation implementation for v6M/v7M, comparable to \"tfm_hal_isolation_v8m.c\", though it\u0027s not critical for us as long as it\u0027s not mandatory to use it.",
       "revId": "14f215fd976a1bb20a872c8c61a00de878269645",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "990a694d_8a27d105",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-08-15T09:08:40Z",
+      "side": 1,
+      "message": "Thank Jamie for the fix.\n\nIn the mailbox agent API design, the NS memory checking duty is assigned to the agent to ease the SPM, or SPM HAL needs to handle the details of each NSPE - it is convenient for Trustzone Agent, but not convenient for the mailbox NS Agent, especially when there are multiple remote NSPEs.\n\nBy creating some mailbox agent \u0027common\u0027 check would make mailbox agent another common component so which would make the design more rational.",
+      "parentUuid": "64cc684d_2a961ec8",
+      "revId": "14f215fd976a1bb20a872c8c61a00de878269645",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
