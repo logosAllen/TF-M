@@ -14,12 +14,21 @@
 extern "C" {
 #endif
 
-#define TYPE_OFFSET     16U
-#define TYPE_MASK       (0xFFFFUL << TYPE_OFFSET)
-#define IN_LEN_OFFSET   8U
-#define IN_LEN_MASK     (0xFFUL << IN_LEN_OFFSET)
-#define OUT_LEN_OFFSET  0U
-#define OUT_LEN_MASK    (0xFFUL << OUT_LEN_OFFSET)
+/*
+ *  31           30-28   27    26-24  23-20   19     18-16   15-0
+ * +------------+-----+------+-------+-----+-------+-------+------+
+ * |            |     |      | invec |     |       | outvec| type |
+ * | TBU        | Res | TBU  | number| Res | TBU   | number|      |
+ * +------------+-----+------+-------+-----+-------+-------+------+
+ *
+ * TBU: To be used in a future patch.
+ */
+#define TYPE_OFFSET     0UL
+#define TYPE_MASK       0xFFFFUL
+#define IN_LEN_OFFSET   24UL
+#define IN_LEN_MASK     (0x7UL << IN_LEN_OFFSET)
+#define OUT_LEN_OFFSET  16UL
+#define OUT_LEN_MASK    (0x7UL << OUT_LEN_OFFSET)
 
 #define PARAM_PACK(type, in_len, out_len)                        \
         (((((uint32_t)type) << TYPE_OFFSET) & TYPE_MASK)       | \
