@@ -5,7 +5,7 @@
  *
  */
 
-#include "tfm_api.h"
+#include "tfm_errors.h"
 #include "service_api.h"
 #include "attest.h"
 #include "psa/initial_attestation.h"
