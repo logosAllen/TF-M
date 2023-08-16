@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f83b505_49aa2890",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-16T03:47:49Z",
+      "side": 1,
+      "message": "Triggered tfm-extra-build and fixing issues.",
+      "parentUuid": "9f1157ed_74f65412",
+      "revId": "f81459b04d0e094483aa7996408a4ffa7f3da1d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04a85959_5cd66aef",
@@ -41,6 +59,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e702060a_b3e75082",
+        "filename": "interface/include/tfm_veneers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-16T03:47:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "04a85959_5cd66aef",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 23
+      },
+      "revId": "f81459b04d0e094483aa7996408a4ffa7f3da1d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5f7804b_3c8ee791",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-08-16T03:44:02Z",
       "side": 1,
       "message": "Why does it require this directive here?\nSuppose it is only used inside SPE.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 6
+      },
+      "revId": "f81459b04d0e094483aa7996408a4ffa7f3da1d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9de519ca_1e1fe3ce",
+        "filename": "secure_fw/include/tfm_errors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-16T03:47:49Z",
+      "side": 1,
+      "message": "Hmmm, just copy-paste.\nI guess you\u0027re right.\nWe don\u0027t need them.",
+      "parentUuid": "b5f7804b_3c8ee791",
       "range": {
         "startLine": 11,
         "startChar": 0,
@@ -100,6 +166,24 @@
       "writtenOn": "2023-08-16T03:44:02Z",
       "side": 1,
       "message": "What about other error code?",
+      "revId": "f81459b04d0e094483aa7996408a4ffa7f3da1d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45b9c5a4_9b522793",
+        "filename": "secure_fw/include/tfm_errors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-16T03:47:49Z",
+      "side": 1,
+      "message": "I speculate they were for the Library Mode.\nThey are used not now.",
+      "parentUuid": "e79f397e_5f632462",
       "revId": "f81459b04d0e094483aa7996408a4ffa7f3da1d8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
