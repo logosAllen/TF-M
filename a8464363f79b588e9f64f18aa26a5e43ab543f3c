@@ -128,6 +128,30 @@
       },
       "revId": "a8464363f79b588e9f64f18aa26a5e43ab543f3c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "685729c2_67f4d19c",
+        "filename": "secure_fw/spm/core/main.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-16T06:36:37Z",
+      "side": 1,
+      "message": "If this calibration number should be tweak according to scenarios, it would be more convenient to wrap this function all in another simple function or a marco.\nTherefore, this number can be defined inside tf-m-tools repo and is transparent to TF-M.\nBesides, then a config flag can be defined in tf-m-tools profiling to control this macro value. The value can be adjusted during port to find out a perfect value for the current use case.",
+      "parentUuid": "bfb28809_f9e6c02a",
+      "range": {
+        "startLine": 94,
+        "startChar": 22,
+        "endLine": 94,
+        "endChar": 24
+      },
+      "revId": "a8464363f79b588e9f64f18aa26a5e43ab543f3c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
