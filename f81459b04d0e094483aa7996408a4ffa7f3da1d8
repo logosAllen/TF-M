@@ -1,6 +1,69 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f1157ed_74f65412",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-16T03:44:02Z",
+      "side": 1,
+      "message": "Can you please trigger a CI to verify this set of patches?",
+      "revId": "f81459b04d0e094483aa7996408a4ffa7f3da1d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04a85959_5cd66aef",
+        "filename": "interface/include/tfm_veneers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-16T03:44:02Z",
+      "side": 1,
+      "message": "Those includes shall be outside #ifdef __cplusplus directive.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 23
+      },
+      "revId": "f81459b04d0e094483aa7996408a4ffa7f3da1d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5f7804b_3c8ee791",
+        "filename": "secure_fw/include/tfm_errors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-16T03:44:02Z",
+      "side": 1,
+      "message": "Why does it require this directive here?\nSuppose it is only used inside SPE.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 6
+      },
+      "revId": "f81459b04d0e094483aa7996408a4ffa7f3da1d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbc28dde_de72e55b",
@@ -20,6 +83,23 @@
         "endLine": 15,
         "endChar": 45
       },
+      "revId": "f81459b04d0e094483aa7996408a4ffa7f3da1d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e79f397e_5f632462",
+        "filename": "secure_fw/include/tfm_errors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-16T03:44:02Z",
+      "side": 1,
+      "message": "What about other error code?",
       "revId": "f81459b04d0e094483aa7996408a4ffa7f3da1d8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
