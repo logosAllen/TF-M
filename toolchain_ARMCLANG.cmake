@@ -67,7 +67,10 @@ macro(tfm_toolchain_reset_linker_flags)
         --strict
         --symbols
         --xref
-        $<$<AND:$<VERSION_GREATER:${TFM_ISOLATION_LEVEL},1>,$<STREQUAL:"${TEST_PSA_API}","IPC">>:--no-merge>
+        # Without no-merge, armlink is able to share strings across regions.
+        # This can cause MPU faults at higher isolation levels if unpriviliged
+        # code reuses a string from a privileged region.
+        $<$<VERSION_GREATER:${TFM_ISOLATION_LEVEL},1>:--no-merge>
         # Suppress link warnings that are consistant (and therefore hopefully
         # harmless)
         # https://developer.arm.com/documentation/100074/0608/linker-errors-and-warnings/list-of-the-armlink-error-and-warning-messages
