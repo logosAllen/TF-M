@@ -231,7 +231,9 @@ list(APPEND CONFIG_FILE_LIST
 # Set up ENV variables for the tfm_kconfig.py which are then consumed by Kconfig files.
 set(KCONFIG_ENV_VARS "TFM_SOURCE_DIR=${CMAKE_SOURCE_DIR} \
                       PLATFORM_PATH=${PLATFORM_KCONFIG_PATH} \
-                      CMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE_LOWERCASE}")
+                      CMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE_LOWERCASE} \
+                      EXTRA_S_TEST_SUITE_PATH=${EXTRA_S_TEST_SUITE_PATH}\
+                      EXTRA_NS_TEST_SUITE_PATH=${EXTRA_NS_TEST_SUITE_PATH}")
 
 if(MENUCONFIG)
     # Note: Currently, only GUI menuconfig can be supported with CMake integration
