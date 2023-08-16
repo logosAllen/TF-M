@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0982ca8a_779b41d4",
+        "filename": "config/tfm_prof.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-08-16T05:52:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30c5ac15_2811f774",
+      "revId": "a8464363f79b588e9f64f18aa26a5e43ab543f3c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7dd5e730_b72c0a71",
@@ -41,6 +59,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd864eed_faef3113",
+        "filename": "secure_fw/spm/core/main.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-08-16T05:52:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dd5e730_b72c0a71",
+      "range": {
+        "startLine": 22,
+        "startChar": 15,
+        "endLine": 22,
+        "endChar": 17
+      },
+      "revId": "a8464363f79b588e9f64f18aa26a5e43ab543f3c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c099661_4ab1841e",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-08-14T04:17:13Z",
       "side": 1,
       "message": "Is 20 a fixed number?\nIf so, actually you wrap PROF_DO_CALIBRATE(20) into another macro/function prof_init_calibrate() to hide the value 20.",
+      "range": {
+        "startLine": 94,
+        "startChar": 22,
+        "endLine": 94,
+        "endChar": 24
+      },
+      "revId": "a8464363f79b588e9f64f18aa26a5e43ab543f3c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfb28809_f9e6c02a",
+        "filename": "secure_fw/spm/core/main.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-08-16T05:52:17Z",
+      "side": 1,
+      "message": "It is not fixed. I\u0027ll define a Macro locally.\n\nThe profiling is more accurate if the calibration number is bigger. I have considered if it is necessary to define a macro in profiler repo. However, it is not convenient to change it as it is cross-repo if user chooses remote repo to build it.",
+      "parentUuid": "4c099661_4ab1841e",
       "range": {
         "startLine": 94,
         "startChar": 22,

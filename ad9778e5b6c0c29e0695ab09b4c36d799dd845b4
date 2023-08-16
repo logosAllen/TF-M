@@ -22,6 +22,30 @@
       },
       "revId": "ad9778e5b6c0c29e0695ab09b4c36d799dd845b4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16c66b7e_65f9b5a8",
+        "filename": "secure_fw/spm/core/main.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-08-16T05:52:17Z",
+      "side": 1,
+      "message": "They are included in an INTERFACE library: secure_prof_psa_client_api. And this is linked by tfm_partitons which be linked by tfm_spm. Thus, the header file can be included.\n\nPerhaps, an individual INTERFACE specific library is better? Currently, as there is only one profiling case, this way can work.\n\nIn NSPE main_ns.c, PROF_DO_CALIBRATE is not required so prof_intf_ns.h is not included.",
+      "parentUuid": "0b466968_c74433a4",
+      "range": {
+        "startLine": 22,
+        "startChar": 10,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "ad9778e5b6c0c29e0695ab09b4c36d799dd845b4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
