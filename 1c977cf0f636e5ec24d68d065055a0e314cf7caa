@@ -47,6 +47,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a978b1ce_2b615c0c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-08-16T03:35:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f842219_57dba90b",
+      "range": {
+        "startLine": 11,
+        "startChar": 48,
+        "endLine": 11,
+        "endChar": 49
+      },
+      "revId": "1c977cf0f636e5ec24d68d065055a0e314cf7caa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8194daf7_5086ef33",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-08-16T03:35:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54affe0c_9698fa55",
+      "range": {
+        "startLine": 11,
+        "startChar": 31,
+        "endLine": 11,
+        "endChar": 36
+      },
+      "revId": "1c977cf0f636e5ec24d68d065055a0e314cf7caa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "674a599b_ae24b69d",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-08-15T15:33:14Z",
       "side": 1,
       "message": "overbidding other external sources.",
+      "range": {
+        "startLine": 12,
+        "startChar": 40,
+        "endLine": 12,
+        "endChar": 71
+      },
+      "revId": "1c977cf0f636e5ec24d68d065055a0e314cf7caa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14ce0949_c936f23b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-08-16T03:35:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "674a599b_ae24b69d",
       "range": {
         "startLine": 12,
         "startChar": 40,
@@ -87,6 +159,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d8d3ce1_2a3ca62a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-08-16T03:35:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a644860_29d28024",
+      "revId": "1c977cf0f636e5ec24d68d065055a0e314cf7caa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2b5099f_3fbc259e",
@@ -100,6 +190,24 @@
       "writtenOn": "2023-08-15T15:33:14Z",
       "side": 1,
       "message": "And what does this patch improve then?",
+      "revId": "1c977cf0f636e5ec24d68d065055a0e314cf7caa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e2178a5_352c4626",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-08-16T03:35:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2b5099f_3fbc259e",
       "revId": "1c977cf0f636e5ec24d68d065055a0e314cf7caa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -151,6 +259,30 @@
       "writtenOn": "2023-08-15T15:33:14Z",
       "side": 1,
       "message": "\"external_config\" is confusing and might mislead users as any config imported from other projects.\n\nPerhaps \"extra_build_config.cmake\"?",
+      "range": {
+        "startLine": 30,
+        "startChar": 35,
+        "endLine": 30,
+        "endChar": 50
+      },
+      "revId": "1c977cf0f636e5ec24d68d065055a0e314cf7caa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fc82d6c_0ac03b76",
+        "filename": "config/pre_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-08-16T03:35:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab888675_cb456370",
       "range": {
         "startLine": 30,
         "startChar": 35,
