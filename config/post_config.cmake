@@ -5,6 +5,9 @@
 #
 #-------------------------------------------------------------------------------
 
+# External sources
+include(${CMAKE_SOURCE_DIR}/config/extra_build_config.cmake)
+
 # Load defaults, setting options not already set
 include(config/config_base.cmake)
 

@@ -28,7 +28,7 @@ config TEST_BL2
 
 config TFM_S_REG_TEST
     bool
-    default y if EXTRA_S_TEST_SUITE_PATH != ""
+    default y if "$(EXTRA_S_TEST_SUITE_PATH)" != ""
     default n
     help
       By default all secure regression tests are disabled.
@@ -41,7 +41,7 @@ config TFM_S_REG_TEST
 
 config TFM_NS_REG_TEST
     bool
-    default y if EXTRA_NS_TEST_SUITE_PATH != ""
+    default y if "$(EXTRA_NS_TEST_SUITE_PATH)" != ""
     default n
     help
       By default all non-secure regression tests are disabled.
@@ -363,25 +363,5 @@ config TFM_FWU_TEST_QUERY_WITH_NULL
 
 endmenu
 endif
-
-################################# Extra tests ##################################
-
-menu "Extra tests"
-
-config EXTRA_S_TEST_SUITE_PATH
-    string "Secure extra test suite"
-    default ""
-    help
-      An extra test suite folder contains source code, CMakeLists.txt and cmake
-      configuration file
-
-config EXTRA_NS_TEST_SUITE_PATH
-    string "Non-secure extra test suite"
-    default ""
-    help
-      An extra test suite folder contains source code, CMakeLists.txt and cmake
-      configuration file
-
-endmenu
 
 endmenu
