@@ -1,0 +1,97 @@
+0
+
+================================================================================
+
+20
+
+SFN
+secure psa_connect average is 1266 CPU cycles
+secure psa_call average is 1648 CPU cycles
+secure psa_close average is 831 CPU cycles
+secure psa_call stateless average is 2124 CPU cycles
+Non-Secure system starting...
+non-secure psa_connect average is 2246 CPU cycles
+non-secure psa_call average is 2475 CPU cycles
+non-secure psa_close average is 1724 CPU cycles
+non-secure psa_call stateless average is 2953 CPU cycles
+
+L1
+secure psa_connect average is 5069 CPU cycles
+secure psa_call average is 5434 CPU cycles
+secure psa_close average is 4623 CPU cycles
+secure psa_call stateless average is 5944 CPU cycles
+Non-Secure system starting...
+non-secure psa_connect average is 6093 CPU cycles
+non-secure psa_call average is 6459 CPU cycles
+non-secure psa_close average is 5717 CPU cycles
+non-secure psa_call stateless average is 6942 CPU cycles
+
+L2
+secure psa_connect average is 4960 CPU cycles
+secure psa_call average is 5325 CPU cycles
+secure psa_close average is 4514 CPU cycles
+secure psa_call stateless average is 5835 CPU cycles
+Non-Secure system starting...
+non-secure psa_connect average is 5884 CPU cycles
+non-secure psa_call average is 6258 CPU cycles
+non-secure psa_close average is 5492 CPU cycles
+non-secure psa_call stateless average is 6685 CPU cycles
+
+L3
+secure psa_connect average is 5500 CPU cycles
+secure psa_call average is 5865 CPU cycles
+secure psa_close average is 5054 CPU cycles
+secure psa_call stateless average is 6375 CPU cycles
+Non-Secure system starting...
+non-secure psa_connect average is 6439 CPU cycles
+non-secure psa_call average is 6799 CPU cycles
+non-secure psa_close average is 6033 CPU cycles
+non-secure psa_call stateless average is 7246 CPU cycles
+
+================================================================================
+
+50
+SFN
+ecure psa_connect average is 1266 CPU cycles
+secure psa_call average is 1648 CPU cycles
+secure psa_close average is 831 CPU cycles
+secure psa_call stateless average is 2124 CPU cycles
+Non-Secure system starting...
+non-secure psa_connect average is 2246 CPU cycles
+non-secure psa_call average is 2475 CPU cycles
+non-secure psa_close average is 1724 CPU cycles
+non-secure psa_call stateless average is 2953 CPU cycles
+
+L1
+secure psa_connect average is 5069 CPU cycles
+secure psa_call average is 5434 CPU cycles
+secure psa_close average is 4623 CPU cycles
+secure psa_call stateless average is 5944 CPU cycles
+Non-Secure system starting...
+non-secure psa_connect average is 6093 CPU cycles
+non-secure psa_call average is 6459 CPU cycles
+non-secure psa_close average is 5717 CPU cycles
+non-secure psa_call stateless average is 6942 CPU cycles
+
+L2
+secure psa_connect average is 4960 CPU cycles
+secure psa_call average is 5325 CPU cycles
+secure psa_close average is 4514 CPU cycles
+secure psa_call stateless average is 5835 CPU cycles
+Non-Secure system starting...
+non-secure psa_connect average is 5884 CPU cycles
+non-secure psa_call average is 6258 CPU cycles
+non-secure psa_close average is 5492 CPU cycles
+non-secure psa_call stateless average is 6685 CPU cycles
+
+L3
+secure psa_connect average is 5500 CPU cycles
+secure psa_call average is 5865 CPU cycles
+secure psa_close average is 5054 CPU cycles
+secure psa_call stateless average is 6375 CPU cycles
+Non-Secure system starting...
+non-secure psa_connect average is 6439 CPU cycles
+non-secure psa_call average is 6799 CPU cycles
+non-secure psa_close average is 6033 CPU cycles
+non-secure psa_call stateless average is 7246 CPU cycles
+

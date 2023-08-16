@@ -23,7 +23,7 @@
 #include "prof_hal.h"
 
 /* Profiling calibration rounds. More rounds, more accurate. */
-#define PROF_CALI_NUM 50
+#define PROF_CALI_NUM 0
 #endif
 
 uintptr_t spm_boundary = (uintptr_t)NULL;
