@@ -141,6 +141,30 @@
       },
       "revId": "214c72e026c6e11e9ac0bef46de9738d58d9123d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6b0afe6_0dcdc4d4",
+        "filename": "interface/include/tfm_psa_call_pack.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-17T07:15:25Z",
+      "side": 1,
+      "message": "Ack\n\nBut it might not be perfect yet though.\nctrl_param \u0026 TYPE_MASK shall be a unsigned int type. Static check tool might complaint when it is converted to a int16_t.",
+      "parentUuid": "b2fbeab6_05a2287d",
+      "range": {
+        "startLine": 38,
+        "startChar": 9,
+        "endLine": 38,
+        "endChar": 27
+      },
+      "revId": "214c72e026c6e11e9ac0bef46de9738d58d9123d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
