@@ -22,6 +22,29 @@
       },
       "revId": "634eaeab9d701f15a9e7f5fba6f8f83869f3252c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b1eb2dc_ac8bc859",
+        "filename": "secure_fw/spm/core/main.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-17T03:10:41Z",
+      "side": 1,
+      "message": "Is it necessary to export this function call and this macro in TF-M?\n\nWhy not just moving this calibration into prof_hal_init()?\nOtherwise, please define another function or macro to wrap \"PROF_DO_CALIBRATE(PROF_CALI_NUM);\" to hide the PROF_CALI_NUM, which should  be transparent to TF-M.",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 37
+      },
+      "revId": "634eaeab9d701f15a9e7f5fba6f8f83869f3252c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
