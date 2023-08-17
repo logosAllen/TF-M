@@ -117,6 +117,30 @@
       },
       "revId": "214c72e026c6e11e9ac0bef46de9738d58d9123d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2fbeab6_05a2287d",
+        "filename": "interface/include/tfm_psa_call_pack.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-08-17T07:08:04Z",
+      "side": 1,
+      "message": "timeline:\n\n- psa_call defines int32_t type with 6 params; which fails to pass ABI check when creating veneer stub; also creates trouble for other ABI such as svc.\n- Then proposed a packed version psa_call, encodes inlen and outlen with type into \u0027ctrl_param\u0027, and FF-M allows the implementation to indicate the actual range for type with preprocessor: PSA_TYPE_MIN and PSA_TYPE_MAX. And we choose int16_t as the actual type (32767 ~ -32768).\n- The psa_call implementation in SPM is still legacy and work with default int32_t type. hence we need to typecast to int32_t for the code (Not sure if convert the working variableto int16_t would cause arch test issues so we didnt change the working variable.).\n\nHere we firstly pick out the int16_t value by (int16_t)x\u0026mask, then convert to int32_t -- a typecast between int16 to int32 would keep the sign bit. Without this int16_t the result would be wrong (brought by dual-core patches several days ago and Jiangliang fixes it).",
+      "parentUuid": "4e67916a_71ad1238",
+      "range": {
+        "startLine": 38,
+        "startChar": 9,
+        "endLine": 38,
+        "endChar": 27
+      },
+      "revId": "214c72e026c6e11e9ac0bef46de9738d58d9123d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
