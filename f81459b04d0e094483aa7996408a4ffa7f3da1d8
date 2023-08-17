@@ -312,6 +312,24 @@
       "parentUuid": "fd532b4c_2815959c",
       "revId": "f81459b04d0e094483aa7996408a4ffa7f3da1d8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "151e60e5_c420d9f9",
+        "filename": "secure_fw/include/tfm_errors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-17T09:06:12Z",
+      "side": 1,
+      "message": "\u003e I just wanted to clean up some legacy codes.\n\nWell, it then needs double check if those removed error codes do be legacy one, which were used by Library model only.\nIf it is possible that an error is a common one, better to keep it.",
+      "parentUuid": "90cbfe7f_160d9c96",
+      "revId": "f81459b04d0e094483aa7996408a4ffa7f3da1d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
