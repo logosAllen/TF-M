@@ -17,19 +17,21 @@ extern "C" {
 /*
  *  31           30-28   27    26-24  23-20   19     18-16   15-0
  * +------------+-----+------+-------+-----+-------+-------+------+
- * |            |     |      | invec |     |       | outvec| type |
- * | Res        | Res | Res  | number| Res | Res   | number|      |
+ * | NS vector  |     |      | invec |     |       | outvec| type |
+ * | descriptor | Res | Res  | number| Res | Res   | number|      |
  * +------------+-----+------+-------+-----+-------+-------+------+
  *
  * Res: Reserved.
  */
-#define TYPE_MASK       0xFFFFUL
+#define TYPE_MASK            0xFFFFUL
 
-#define IN_LEN_OFFSET   24
-#define IN_LEN_MASK     (0x7UL << IN_LEN_OFFSET)
+#define IN_LEN_OFFSET        24
+#define IN_LEN_MASK          (0x7UL << IN_LEN_OFFSET)
 
-#define OUT_LEN_OFFSET  16
-#define OUT_LEN_MASK    (0x7UL << OUT_LEN_OFFSET)
+#define OUT_LEN_OFFSET       16
+#define OUT_LEN_MASK         (0x7UL << OUT_LEN_OFFSET)
+
+#define NS_VECTOR_DESC_BIT   0x80000000UL
 
 #define PARAM_PACK(type, in_len, out_len)                          \
         ((((uint32_t)(type)) & TYPE_MASK)                        | \
@@ -44,6 +46,9 @@ extern "C" {
 
 #define PARAM_UNPACK_OUT_LEN(ctrl_param)                           \
         ((size_t)(((ctrl_param) & OUT_LEN_MASK) >> OUT_LEN_OFFSET))
+
+#define PARAM_NS_VECTOR_DESC(ctrl_param)    ((ctrl_param) | NS_VECTOR_DESC_BIT)
+#define PARAM_IS_NS_VECTOR_DESC(ctrl_param) ((ctrl_param) & NS_VECTOR_DESC_BIT)
 
 psa_status_t tfm_psa_call_pack(psa_handle_t handle,
                                uint32_t ctrl_param,
