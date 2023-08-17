@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3451772c_632edf17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-17T03:06:10Z",
+      "side": 1,
+      "message": "Thank Jaime for spotting this issue.\nCan I double check the behavior? IIUC, the unexpected access to a shared string from non-privileged agent, will be captured by MPU. It sounds like this issue hasn\u0027t trigger any serious issue, such as disclosure of privileged region.",
+      "revId": "2afa662349e0127bf831dc531e6c7e42616c0228",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
