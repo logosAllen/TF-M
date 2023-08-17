@@ -47,7 +47,8 @@ psa_status_t psa_call(psa_handle_t handle, int32_t type,
     return tfm_ns_interface_dispatch(
                                 (veneer_fn)tfm_psa_call_veneer,
                                 (uint32_t)handle,
-                                PARAM_PACK(type, in_len, out_len),
+                                PARAM_SET_NS_VEC(
+                                    PARAM_PACK(type, in_len, out_len)),
                                 (uint32_t)in_vec,
                                 (uint32_t)out_vec);
 }
