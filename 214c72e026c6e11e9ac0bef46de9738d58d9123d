@@ -69,6 +69,30 @@
       },
       "revId": "214c72e026c6e11e9ac0bef46de9738d58d9123d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e63d6df0_fb2f4e45",
+        "filename": "interface/include/tfm_psa_call_pack.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-17T06:51:55Z",
+      "side": 1,
+      "message": "int16_t (or uint16_t) shall be put in front of ctrl_param then.\n\n  ((int32_t)((int16_t)(ctrl_param) \u0026 TYPE_MASK))",
+      "parentUuid": "2579e323_fc44930e",
+      "range": {
+        "startLine": 38,
+        "startChar": 9,
+        "endLine": 38,
+        "endChar": 27
+      },
+      "revId": "214c72e026c6e11e9ac0bef46de9738d58d9123d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
