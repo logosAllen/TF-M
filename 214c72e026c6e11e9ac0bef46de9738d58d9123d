@@ -93,6 +93,30 @@
       },
       "revId": "214c72e026c6e11e9ac0bef46de9738d58d9123d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e67916a_71ad1238",
+        "filename": "interface/include/tfm_psa_call_pack.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-17T06:53:09Z",
+      "side": 1,
+      "message": "Hmmm, no. TYPE_MASK is a unsigned long and ctrl_param shall be aligned.\nActually I\u0027m confused with this int16_t type cast. What does it do here?",
+      "parentUuid": "e63d6df0_fb2f4e45",
+      "range": {
+        "startLine": 38,
+        "startChar": 9,
+        "endLine": 38,
+        "endChar": 27
+      },
+      "revId": "214c72e026c6e11e9ac0bef46de9738d58d9123d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
