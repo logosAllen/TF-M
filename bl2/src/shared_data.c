@@ -159,11 +159,11 @@ static int collect_image_measurement_and_metadata(
  * @return                0 on success; nonzero on failure.
  */
 int boot_save_shared_data(const struct image_header *hdr,
-                          const struct flash_area *fap)
+                          const struct flash_area *fap,
+                          const uint8_t active_slot,
+                          const int max_app_size)
 {
     const struct flash_area *temp_fap;
-    uint8_t mcuboot_image_id = 0;
-    uint8_t i;
     int32_t rc;
 #ifdef TFM_PARTITION_FIRMWARE_UPDATE
     struct image_version image_ver;
@@ -181,27 +181,7 @@ int boot_save_shared_data(const struct image_header *hdr,
     };
 #endif /* CONFIG_TFM_BOOT_STORE_MEASUREMENTS && !MCUBOOT_MEASURED_BOOT */
 
-    if (hdr == NULL || fap == NULL) {
-        return -1;
-    }
-
-    /* Look for the given flash area to determine the image ID. */
-    for (i = 0; i < MCUBOOT_IMAGE_NUMBER; i++) {
-        if (flash_area_open(FLASH_AREA_IMAGE_PRIMARY(i), &temp_fap) == 0 &&
-            fap == temp_fap) {
-            mcuboot_image_id = i;
-            break;
-        }
-#if defined(MCUBOOT_DIRECT_XIP) || defined(MCUBOOT_RAM_LOAD)
-        else if (flash_area_open(FLASH_AREA_IMAGE_SECONDARY(i), &temp_fap) == 0 &&
-                 fap == temp_fap) {
-            mcuboot_image_id = i;
-            break;
-        }
-#endif
-    }
-
-    if (i == MCUBOOT_IMAGE_NUMBER) {
+    if (hdr == NULL || fap == NULL || active_slot == UINT32_MAX) {
         return -1;
     }
 
@@ -209,7 +189,7 @@ int boot_save_shared_data(const struct image_header *hdr,
     image_ver = hdr->ih_ver;
 
     /* Currently hardcode it to 0 which indicates the full image. */
-    fwu_minor = SET_FWU_MINOR(mcuboot_image_id, SW_VERSION);
+    fwu_minor = SET_FWU_MINOR(active_slot, SW_VERSION);
     rc = boot_add_data_to_shared_area(TLV_MAJOR_FWU,
                                       fwu_minor,
                                       sizeof(image_ver),
@@ -221,7 +201,7 @@ int boot_save_shared_data(const struct image_header *hdr,
 
 #if defined(CONFIG_TFM_BOOT_STORE_MEASUREMENTS) && !defined(MCUBOOT_MEASURED_BOOT)
     /* Determine the index of the measurement slot. */
-    slot_id = BOOT_MEASUREMENT_SLOT_RT_0 + mcuboot_image_id;
+    slot_id = BOOT_MEASUREMENT_SLOT_RT_0 + active_slot;
 
     switch (slot_id) {
     case BOOT_MEASUREMENT_SLOT_RT_0:
