@@ -176,6 +176,30 @@
       },
       "revId": "a8464363f79b588e9f64f18aa26a5e43ab543f3c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "366ccbc7_bb48cc54",
+        "filename": "secure_fw/spm/core/main.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-17T02:47:16Z",
+      "side": 1,
+      "message": "Sorry for misleading you.\n\nMy point is to hide this calibration value from TF-M, rather than exploiting a hard-coded value or a marco in TF-M source code. If required, make it configurable inside tf-m-tools. What value is more proper is not the key point.\n\nImo, TF-M should only see the function calls of tf-m-tools profiling. Any hard-coded or configurable variables shall be transparent in TF-M and defined via header files included from profiling.",
+      "parentUuid": "1db49c67_5cda4c8c",
+      "range": {
+        "startLine": 94,
+        "startChar": 22,
+        "endLine": 94,
+        "endChar": 24
+      },
+      "revId": "a8464363f79b588e9f64f18aa26a5e43ab543f3c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
