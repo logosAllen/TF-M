@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c88ddeb6_b68b542d",
+        "filename": "secure_fw/spm/core/main.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-08-17T07:50:14Z",
+      "side": 1,
+      "message": "Ack. To make it as an individual library requires a re-struct refinement to profiler source. I\u0027ll do in next refine patch.",
+      "parentUuid": "820e9411_867ae390",
+      "range": {
+        "startLine": 22,
+        "startChar": 9,
+        "endLine": 22,
+        "endChar": 24
+      },
+      "revId": "634eaeab9d701f15a9e7f5fba6f8f83869f3252c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b1eb2dc_ac8bc859",
         "filename": "secure_fw/spm/core/main.c",
         "patchSetId": 11
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-17T03:10:41Z",
       "side": 1,
       "message": "Is it necessary to export this function call and this macro in TF-M?\n\nWhy not just moving this calibration into prof_hal_init()?\nOtherwise, please define another function or macro to wrap \"PROF_DO_CALIBRATE(PROF_CALI_NUM);\" to hide the PROF_CALI_NUM, which should  be transparent to TF-M.",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 37
+      },
+      "revId": "634eaeab9d701f15a9e7f5fba6f8f83869f3252c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26164354_225a61e7",
+        "filename": "secure_fw/spm/core/main.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-08-17T07:50:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7b1eb2dc_ac8bc859",
       "range": {
         "startLine": 97,
         "startChar": 4,
