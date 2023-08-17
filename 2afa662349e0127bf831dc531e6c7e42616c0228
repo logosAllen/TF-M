@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "172f3952_f47f6207",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-08-17T11:19:58Z",
+      "side": 1,
+      "message": "In my case what I see is the following:\n- In \"rss_comms_hal.c\" line 67, there is the string \"[COMMS] Received message\\r\\n\". The compiler breaks this up into smaller strings, one of which is just \"\\r\\n\".\n- These strings go into rss_comms_hal.o(.rodata.str1.1), which is in libplatform_s.a. They get located to the end of ER_TFM_CODE region with all the rest of the strings from code in this region.\n- I have an AppRoT partition, with its own strings that get placed in TFM_APP_ROT_LINKER region. The linker discovers the common \"\\r\\n\" string, drops it from TFM_APP_ROT_LINKER and references the one in ER_TFM_CODE instead. From linker\u0027s PoV it\u0027s fine because it\u0027s just two pieces of code reading the same constant value.\n- At runtime, the AppRoT partition dereferences the string in ER_TFM_CODE -\u003e MPU fault.\n\nAnother thought: I suppose the FF-M does not require RO constants to be isolated? We could try to collect all these strings to a common region, and configure it unpriv in the MPU? It would make it possible to keep the code size saving. Though it would use up an extra MPU region.",
+      "parentUuid": "bc35ae3e_69ab2d43",
+      "range": {
+        "startLine": 9,
+        "startChar": 48,
+        "endLine": 10,
+        "endChar": 7
+      },
+      "revId": "2afa662349e0127bf831dc531e6c7e42616c0228",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3451772c_632edf17",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-08-17T03:06:10Z",
       "side": 1,
       "message": "Thank Jaime for spotting this issue.\nCan I double check the behavior? IIUC, the unexpected access to a shared string from non-privileged agent, will be captured by MPU. It sounds like this issue hasn\u0027t trigger any serious issue, such as disclosure of privileged region.",
+      "revId": "2afa662349e0127bf831dc531e6c7e42616c0228",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2365a751_50ae349d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-08-17T11:19:58Z",
+      "side": 1,
+      "message": "Yes, it\u0027s not a security issue because the MPU correctly blocks the access and raises a MemManage exception, so execution is blocked.",
+      "parentUuid": "3451772c_632edf17",
       "revId": "2afa662349e0127bf831dc531e6c7e42616c0228",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
