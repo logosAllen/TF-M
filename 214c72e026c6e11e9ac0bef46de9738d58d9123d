@@ -165,6 +165,30 @@
       },
       "revId": "214c72e026c6e11e9ac0bef46de9738d58d9123d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33fb4913_05cdba1f",
+        "filename": "interface/include/tfm_psa_call_pack.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-08-17T07:22:18Z",
+      "side": 1,
+      "message": "When signed/unsigned typecast is required (encoding numbers into transmission data e.g.) the programmers have to know how C is performing such cast exactly and pass the tools checking in someway. Let\u0027s fix the issue when tools report it.",
+      "parentUuid": "e6b0afe6_0dcdc4d4",
+      "range": {
+        "startLine": 38,
+        "startChar": 9,
+        "endLine": 38,
+        "endChar": 27
+      },
+      "revId": "214c72e026c6e11e9ac0bef46de9738d58d9123d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
