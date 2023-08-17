@@ -330,6 +330,24 @@
       "parentUuid": "90cbfe7f_160d9c96",
       "revId": "f81459b04d0e094483aa7996408a4ffa7f3da1d8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49bcc0d7_82695da7",
+        "filename": "secure_fw/include/tfm_errors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-17T09:45:31Z",
+      "side": 1,
+      "message": "How to carry out this?\nI guess to ask Ken for reviewing?\nFrom my best knowledge, the following are for Library Mode:\n\n- TFM_ERROR_SECURE_DOMAIN_LOCKED\n- TFM_ERROR_NO_ACTIVE_PARTITION,\n- TFM_SECURE_LOCK_FAILED,\n- TFM_SECURE_UNLOCK_FAILED\n\nFor the others, TFM_ERROR_NOT_IN_RANGE might be useful.",
+      "parentUuid": "151e60e5_c420d9f9",
+      "revId": "f81459b04d0e094483aa7996408a4ffa7f3da1d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
