@@ -45,6 +45,30 @@
       },
       "revId": "214c72e026c6e11e9ac0bef46de9738d58d9123d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2579e323_fc44930e",
+        "filename": "interface/include/tfm_psa_call_pack.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-08-17T06:49:01Z",
+      "side": 1,
+      "message": "Well, the legacy type in psa_call() is int32_t, hence in the code it is:\n\n  int32_t type \u003d PARAM_UNPACK_TYPE(...):",
+      "parentUuid": "8e592fa2_3e16af9a",
+      "range": {
+        "startLine": 38,
+        "startChar": 9,
+        "endLine": 38,
+        "endChar": 27
+      },
+      "revId": "214c72e026c6e11e9ac0bef46de9738d58d9123d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
