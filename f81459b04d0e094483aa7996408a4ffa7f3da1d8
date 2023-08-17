@@ -195,6 +195,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b4327ab_78db0690",
+        "filename": "secure_fw/include/tfm_errors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-17T07:40:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "94e3e2b3_bc25cfb2",
+      "range": {
+        "startLine": 15,
+        "startChar": 44,
+        "endLine": 15,
+        "endChar": 45
+      },
+      "revId": "f81459b04d0e094483aa7996408a4ffa7f3da1d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e79f397e_5f632462",
@@ -244,6 +268,24 @@
       "side": 1,
       "message": "It is fine to me to just keep the error code in use.\n\nOn the other hand, it could be more helpful if error code is already defined when developers requires a new error code to represent a particular error. In other words, error code shall be pre-defined for later use.\n\nIt of course requires to review the existing error code to check if each one is useful in current TF-M implementation.",
       "parentUuid": "45b9c5a4_9b522793",
+      "revId": "f81459b04d0e094483aa7996408a4ffa7f3da1d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90cbfe7f_160d9c96",
+        "filename": "secure_fw/include/tfm_errors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-17T07:40:01Z",
+      "side": 1,
+      "message": "I fully agree.\nBut these might only apply when you introduce some new features, for example, we defined the HAL error codes in advance.\n\nHowever, it\u0027s not the goal of this patch.\nI just wanted to clean up some legacy codes.",
+      "parentUuid": "fd532b4c_2815959c",
       "revId": "f81459b04d0e094483aa7996408a4ffa7f3da1d8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
