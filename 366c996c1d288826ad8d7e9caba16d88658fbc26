@@ -16,6 +16,345 @@
       "message": "Added @Jamie as a reviewer to get another pair of eyes on this",
       "revId": "366c996c1d288826ad8d7e9caba16d88658fbc26",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43f76735_deeda18d",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-08-18T11:20:51Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 21,
+        "startChar": 50,
+        "endLine": 21,
+        "endChar": 53
+      },
+      "revId": "366c996c1d288826ad8d7e9caba16d88658fbc26",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d37d4387_0402fdaa",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-08-18T11:20:51Z",
+      "side": 1,
+      "message": "Doesn\u0027t seem to match up with the amount in the comment, is it bytes vs. bits? Would be good to clarify",
+      "range": {
+        "startLine": 25,
+        "startChar": 35,
+        "endLine": 25,
+        "endChar": 52
+      },
+      "revId": "366c996c1d288826ad8d7e9caba16d88658fbc26",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a4887c7_5ea84a54",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-08-18T11:20:51Z",
+      "side": 1,
+      "message": "It\u0027s one more than the max that can be represented, it\u0027s a bit inconsistent with the signed version above which is max representable value, and usual usage of e.g. UINT8_MAX. Would have to change all the comparison to \u003c\u003d as well though.",
+      "range": {
+        "startLine": 32,
+        "startChar": 35,
+        "endLine": 32,
+        "endChar": 37
+      },
+      "revId": "366c996c1d288826ad8d7e9caba16d88658fbc26",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d386cac_3d2427b2",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-08-18T11:20:51Z",
+      "side": 1,
+      "message": "There\u0027s also a reg_next_free in pka_state, but seems to be ignored in favour of this global. I guess it\u0027s intentional that register allocation is done globally rather than per-state? But in that case seems like the reg_next_free in pka_state should be removed.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 38
+      },
+      "revId": "366c996c1d288826ad8d7e9caba16d88658fbc26",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55d72fc8_d6ebd248",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-08-18T11:20:51Z",
+      "side": 1,
+      "message": "void",
+      "range": {
+        "startLine": 81,
+        "startChar": 17,
+        "endLine": 81,
+        "endChar": 19
+      },
+      "revId": "366c996c1d288826ad8d7e9caba16d88658fbc26",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dd3a3a7_3e50b27b",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-08-18T11:20:51Z",
+      "side": 1,
+      "message": "on next line",
+      "range": {
+        "startLine": 100,
+        "startChar": 63,
+        "endLine": 100,
+        "endChar": 65
+      },
+      "revId": "366c996c1d288826ad8d7e9caba16d88658fbc26",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8a5ce52_709bf4ce",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-08-18T11:20:51Z",
+      "side": 1,
+      "message": "void",
+      "range": {
+        "startLine": 167,
+        "startChar": 39,
+        "endLine": 167,
+        "endChar": 41
+      },
+      "revId": "366c996c1d288826ad8d7e9caba16d88658fbc26",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33d2afe3_e7440314",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-08-18T11:20:51Z",
+      "side": 1,
+      "message": "Is it really supposed to do nothing in this case? Also the function seems to unused anyway, and it\u0027s not in the header.",
+      "revId": "366c996c1d288826ad8d7e9caba16d88658fbc26",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d5879be_8c377062",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-08-18T11:20:51Z",
+      "side": 1,
+      "message": "void",
+      "range": {
+        "startLine": 290,
+        "startChar": 26,
+        "endLine": 290,
+        "endChar": 28
+      },
+      "revId": "366c996c1d288826ad8d7e9caba16d88658fbc26",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb7fc298_798ba0ce",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-08-18T11:20:51Z",
+      "side": 1,
+      "message": "Is this branch meant to do nothing? Could maybe do with a comment and/or an assert(false) if it\u0027s because it\u0027s never supposed to happen.",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 316,
+        "endChar": 52
+      },
+      "revId": "366c996c1d288826ad8d7e9caba16d88658fbc26",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1df5a368_e0a1461c",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-08-18T11:20:51Z",
+      "side": 1,
+      "message": "static",
+      "range": {
+        "startLine": 398,
+        "startChar": 0,
+        "endLine": 398,
+        "endChar": 1
+      },
+      "revId": "366c996c1d288826ad8d7e9caba16d88658fbc26",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e564b899_bada6426",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-08-18T11:20:51Z",
+      "side": 1,
+      "message": "Is this the right check here? The parameter is 1\u003c\u003cidx for this one, so looks like it would be different to the others where the parameter is used without shift.",
+      "range": {
+        "startLine": 710,
+        "startChar": 4,
+        "endLine": 710,
+        "endChar": 44
+      },
+      "revId": "366c996c1d288826ad8d7e9caba16d88658fbc26",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d954daa0_6e3e783e",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-08-18T11:20:51Z",
+      "side": 1,
+      "message": "Similar to above",
+      "range": {
+        "startLine": 733,
+        "startChar": 4,
+        "endLine": 733,
+        "endChar": 45
+      },
+      "revId": "366c996c1d288826ad8d7e9caba16d88658fbc26",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd5c114f_1a1459b7",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-08-18T11:20:51Z",
+      "side": 1,
+      "message": "This one\u0027s missing from the header",
+      "range": {
+        "startLine": 875,
+        "startChar": 5,
+        "endLine": 875,
+        "endChar": 27
+      },
+      "revId": "366c996c1d288826ad8d7e9caba16d88658fbc26",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f90f53b9_be95f98b",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-08-18T11:20:51Z",
+      "side": 1,
+      "message": "void",
+      "range": {
+        "startLine": 40,
+        "startChar": 39,
+        "endLine": 40,
+        "endChar": 41
+      },
+      "revId": "366c996c1d288826ad8d7e9caba16d88658fbc26",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
