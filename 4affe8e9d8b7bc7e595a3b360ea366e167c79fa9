@@ -16,6 +16,24 @@
       "message": "@David @Ken is there any reason CI is seemingly not seeing the mcuboot git properly? I\u0027ve tried using the commit ID and the CI job fails saying it doesn\u0027t exist, but it does. I can see the commit when I browse the repository online, I can manually clone mcuboot and switch to that commit ID. So I changed to get `main` and in CI it shows `main` as being an old revision",
       "revId": "4affe8e9d8b7bc7e595a3b360ea366e167c79fa9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5cc46d5_61ab6215",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-08-18T05:23:12Z",
+      "side": 1,
+      "message": "Hi Jamie, \n\nCI downloads MCUBoot from the mirror repo in tf.org.\nhttps://git.trustedfirmware.org/mirror/mcuboot.git/\n\nSo the latest patch in GitHub has one-day delay to be synced to the mirror repo. Now the latest commit is also available in CI.",
+      "parentUuid": "4ced4202_b78d7999",
+      "revId": "4affe8e9d8b7bc7e595a3b360ea366e167c79fa9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
