@@ -105,6 +105,9 @@
 #define CC3XX_CONFIG_RNG_RING_OSCILLATOR_ID 0
 #endif /* !CC_RNG_RING_OSCILLATOR_ID */
 
+/* Whether functions and printing to debug the PKA engine are available */
+#define CC3XX_PKA_DEBUG_ENABLE
+
 /* Whether DPA mitigations are enabled. Has a code-size and performance cost */
 #define CC3XX_CONFIG_DPA_MITIGATIONS_ENABLE
 
