@@ -366,6 +366,24 @@
       "parentUuid": "49bcc0d7_82695da7",
       "revId": "f81459b04d0e094483aa7996408a4ffa7f3da1d8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ea3ddd8_1c18344b",
+        "filename": "secure_fw/include/tfm_errors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-18T03:25:48Z",
+      "side": 1,
+      "message": "Just noticed that we already have an `internal_status_code.h` within SPM.\nPlan to switch to that one.",
+      "parentUuid": "41b5bc26_77410e24",
+      "revId": "f81459b04d0e094483aa7996408a4ffa7f3da1d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
