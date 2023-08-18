@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "753898b3_e7043b56",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-08-18T14:06:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43f76735_deeda18d",
+      "range": {
+        "startLine": 21,
+        "startChar": 50,
+        "endLine": 21,
+        "endChar": 53
+      },
+      "revId": "366c996c1d288826ad8d7e9caba16d88658fbc26",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d37d4387_0402fdaa",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-08-18T11:20:51Z",
       "side": 1,
       "message": "Doesn\u0027t seem to match up with the amount in the comment, is it bytes vs. bits? Would be good to clarify",
+      "range": {
+        "startLine": 25,
+        "startChar": 35,
+        "endLine": 25,
+        "endChar": 52
+      },
+      "revId": "366c996c1d288826ad8d7e9caba16d88658fbc26",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b49464d8_c3032e82",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-08-18T14:06:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d37d4387_0402fdaa",
       "range": {
         "startLine": 25,
         "startChar": 35,
@@ -87,6 +135,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a5bddf6_914aacfb",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-08-18T14:06:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a4887c7_5ea84a54",
+      "range": {
+        "startLine": 32,
+        "startChar": 35,
+        "endLine": 32,
+        "endChar": 37
+      },
+      "revId": "366c996c1d288826ad8d7e9caba16d88658fbc26",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d386cac_3d2427b2",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-08-18T11:20:51Z",
       "side": 1,
       "message": "There\u0027s also a reg_next_free in pka_state, but seems to be ignored in favour of this global. I guess it\u0027s intentional that register allocation is done globally rather than per-state? But in that case seems like the reg_next_free in pka_state should be removed.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 38
+      },
+      "revId": "366c996c1d288826ad8d7e9caba16d88658fbc26",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e617d79_09e8e111",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-08-18T14:06:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d386cac_3d2427b2",
       "range": {
         "startLine": 40,
         "startChar": 0,
@@ -133,6 +229,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ee601d0_2bf94bc8",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-08-18T14:06:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55d72fc8_d6ebd248",
+      "range": {
+        "startLine": 81,
+        "startChar": 17,
+        "endLine": 81,
+        "endChar": 19
+      },
+      "revId": "366c996c1d288826ad8d7e9caba16d88658fbc26",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9dd3a3a7_3e50b27b",
@@ -156,6 +276,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36b1336a_bd159f84",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-08-18T14:06:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dd3a3a7_3e50b27b",
+      "range": {
+        "startLine": 100,
+        "startChar": 63,
+        "endLine": 100,
+        "endChar": 65
+      },
+      "revId": "366c996c1d288826ad8d7e9caba16d88658fbc26",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8a5ce52_709bf4ce",
@@ -169,6 +313,30 @@
       "writtenOn": "2023-08-18T11:20:51Z",
       "side": 1,
       "message": "void",
+      "range": {
+        "startLine": 167,
+        "startChar": 39,
+        "endLine": 167,
+        "endChar": 41
+      },
+      "revId": "366c996c1d288826ad8d7e9caba16d88658fbc26",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eacfe2e7_fcf2a6e0",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-08-18T14:06:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8a5ce52_709bf4ce",
       "range": {
         "startLine": 167,
         "startChar": 39,
@@ -219,6 +387,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "483911ea_4752700e",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-08-18T14:06:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d5879be_8c377062",
+      "range": {
+        "startLine": 290,
+        "startChar": 26,
+        "endLine": 290,
+        "endChar": 28
+      },
+      "revId": "366c996c1d288826ad8d7e9caba16d88658fbc26",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb7fc298_798ba0ce",
@@ -232,6 +424,30 @@
       "writtenOn": "2023-08-18T11:20:51Z",
       "side": 1,
       "message": "Is this branch meant to do nothing? Could maybe do with a comment and/or an assert(false) if it\u0027s because it\u0027s never supposed to happen.",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 316,
+        "endChar": 52
+      },
+      "revId": "366c996c1d288826ad8d7e9caba16d88658fbc26",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01ebc350_c12f9cdb",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-08-18T14:06:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb7fc298_798ba0ce",
       "range": {
         "startLine": 306,
         "startChar": 0,
@@ -265,6 +481,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaabc58d_2514bed4",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-08-18T14:06:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1df5a368_e0a1461c",
+      "range": {
+        "startLine": 398,
+        "startChar": 0,
+        "endLine": 398,
+        "endChar": 1
+      },
+      "revId": "366c996c1d288826ad8d7e9caba16d88658fbc26",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e564b899_bada6426",
@@ -278,6 +518,30 @@
       "writtenOn": "2023-08-18T11:20:51Z",
       "side": 1,
       "message": "Is this the right check here? The parameter is 1\u003c\u003cidx for this one, so looks like it would be different to the others where the parameter is used without shift.",
+      "range": {
+        "startLine": 710,
+        "startChar": 4,
+        "endLine": 710,
+        "endChar": 44
+      },
+      "revId": "366c996c1d288826ad8d7e9caba16d88658fbc26",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6633c17d_0cd9d8be",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-08-18T14:06:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e564b899_bada6426",
       "range": {
         "startLine": 710,
         "startChar": 4,
@@ -311,6 +575,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e31a146_b946a51c",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-08-18T14:06:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d954daa0_6e3e783e",
+      "range": {
+        "startLine": 733,
+        "startChar": 4,
+        "endLine": 733,
+        "endChar": 45
+      },
+      "revId": "366c996c1d288826ad8d7e9caba16d88658fbc26",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd5c114f_1a1459b7",
@@ -334,6 +622,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08b235fd_28fac9bb",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-08-18T14:06:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd5c114f_1a1459b7",
+      "range": {
+        "startLine": 875,
+        "startChar": 5,
+        "endLine": 875,
+        "endChar": 27
+      },
+      "revId": "366c996c1d288826ad8d7e9caba16d88658fbc26",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f90f53b9_be95f98b",
@@ -347,6 +659,30 @@
       "writtenOn": "2023-08-18T11:20:51Z",
       "side": 1,
       "message": "void",
+      "range": {
+        "startLine": 40,
+        "startChar": 39,
+        "endLine": 40,
+        "endChar": 41
+      },
+      "revId": "366c996c1d288826ad8d7e9caba16d88658fbc26",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa89b8e9_e2020e8e",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-08-18T14:06:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f90f53b9_be95f98b",
       "range": {
         "startLine": 40,
         "startChar": 39,
