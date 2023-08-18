@@ -83,6 +83,7 @@ static fih_int tfm_core_init(void)
 
 int main(void)
 {
+    __asm("B .");
     fih_int fih_rc = FIH_FAILURE;
 
     /* set Main Stack Pointer limit */
