@@ -1,0 +1,245 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60c1aea8_a8852fcd",
+        "filename": "platform/ext/target/cypress/psoc64/Device/Source/system_psoc6_cm0plus.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-21T03:46:23Z",
+      "side": 1,
+      "message": "It is unnecessary to add WEAK attribute for PendSV_Handler in a platform file, since platform specific implementation usually shall not be overridden.\n\nOn the other hand, if a dummy PendSV_Handler is a common implementation for SFN + mailbox use case, what about moving this dummy one into tfm_arch_v6m_v7m.c?\nThen PendSV_Handler() can be declared with WEAK attribute to let the common dummy implementation be overridden by platform specific one.",
+      "range": {
+        "startLine": 535,
+        "startChar": 0,
+        "endLine": 535,
+        "endChar": 45
+      },
+      "revId": "8f0b38e83d8a942856d0ef02eb458b97def91167",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bd52039_714f2ade",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-21T03:46:23Z",
+      "side": 1,
+      "message": "Please insert a blank line between operations.",
+      "revId": "8f0b38e83d8a942856d0ef02eb458b97def91167",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8922aa6b_010d745d",
+        "filename": "secure_fw/spm/core/psa_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-21T03:46:23Z",
+      "side": 1,
+      "message": "What about\n\n    /*\n     * When IPC model is using the asynchronous agent API, retain the handle\n     * until the response has been collected by the agent.\n     */\n    #if CONFIG_TFM_SPM_BACKEND_IPC \u003d\u003d 1\n        if (is_tfm_rpc_msg(handle)) {\n            return ret;\n        }\n    #endif\n\n    /*\n     * When in SFN model or when asynchronous agent API is not used in IPC model,\n     * free the handle immediately.\n     */\n    if (handle-\u003estatus \u003d\u003d TFM_HANDLE_STATUS_TO_FREE) {\n        spm_free_connection(handle);\n    } else {\n        handle-\u003estatus \u003d TFM_HANDLE_STATUS_IDLE;\n    }\n\n    return ret;",
+      "range": {
+        "startLine": 288,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 1
+      },
+      "revId": "8f0b38e83d8a942856d0ef02eb458b97def91167",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7df90f05_755bd019",
+        "filename": "secure_fw/spm/core/psa_interface_sfn.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-21T03:46:23Z",
+      "side": 1,
+      "message": "Hmmm, perhaps TFM_PARTITION_NS_AGENT_MAILBOX fits better",
+      "range": {
+        "startLine": 65,
+        "startChar": 7,
+        "endLine": 65,
+        "endChar": 30
+      },
+      "revId": "8f0b38e83d8a942856d0ef02eb458b97def91167",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d04c1b3_f13574f0",
+        "filename": "secure_fw/spm/core/tfm_spe_mailbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-21T03:46:23Z",
+      "side": 1,
+      "message": "Better to define it as static variable in this file. A global variable is not recommended according to some coding requirements defined by some static check tools.\n\nAlternatively, I\u0027m wondering if you can define a waiting_reply in secure_mailbox_queue structure. It becomes static naturally and you don\u0027t have to define it here.",
+      "revId": "8f0b38e83d8a942856d0ef02eb458b97def91167",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f7854bd_8aca62c1",
+        "filename": "secure_fw/spm/core/tfm_spe_mailbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-21T03:46:23Z",
+      "side": 1,
+      "message": "waiting_reply looks like always \u003d\u003d 1 as it is set in line 297",
+      "range": {
+        "startLine": 263,
+        "startChar": 4,
+        "endLine": 263,
+        "endChar": 24
+      },
+      "revId": "8f0b38e83d8a942856d0ef02eb458b97def91167",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "391f0e11_39886fad",
+        "filename": "secure_fw/spm/core/tfm_spe_mailbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-21T03:46:23Z",
+      "side": 1,
+      "message": "It looks like SFN and IPC can reuse `waiting_reply` in this function, to get rid of those directives.",
+      "range": {
+        "startLine": 263,
+        "startChar": 8,
+        "endLine": 263,
+        "endChar": 21
+      },
+      "revId": "8f0b38e83d8a942856d0ef02eb458b97def91167",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e66cdde8_923ae13f",
+        "filename": "secure_fw/spm/core/tfm_spe_mailbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-21T03:46:23Z",
+      "side": 1,
+      "message": "The comment should be updated accordingly.",
+      "range": {
+        "startLine": 337,
+        "startChar": 30,
+        "endLine": 337,
+        "endChar": 38
+      },
+      "revId": "8f0b38e83d8a942856d0ef02eb458b97def91167",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8069979c_09c0353a",
+        "filename": "secure_fw/spm/core/tfm_spe_mailbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-21T03:46:23Z",
+      "side": 1,
+      "message": "Any plan to update the implementations of flags to improve IPC logic and align both models?",
+      "range": {
+        "startLine": 339,
+        "startChar": 43,
+        "endLine": 339,
+        "endChar": 54
+      },
+      "revId": "8f0b38e83d8a942856d0ef02eb458b97def91167",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e106f302_6ffdd7c5",
+        "filename": "secure_fw/spm/core/tfm_spe_mailbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-21T03:46:23Z",
+      "side": 1,
+      "message": "Does SFN also implement 2 ways of replies? These operations are duplicated with those in tfm_mailbox_handle_msg().",
+      "range": {
+        "startLine": 388,
+        "startChar": 0,
+        "endLine": 388,
+        "endChar": 55
+      },
+      "revId": "8f0b38e83d8a942856d0ef02eb458b97def91167",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "184fee39_92ad3dcb",
+        "filename": "secure_fw/spm/core/tfm_spe_mailbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-21T03:46:23Z",
+      "side": 1,
+      "message": "waiting_reply should be already cleaned in line 268?",
+      "range": {
+        "startLine": 393,
+        "startChar": 4,
+        "endLine": 393,
+        "endChar": 18
+      },
+      "revId": "8f0b38e83d8a942856d0ef02eb458b97def91167",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
