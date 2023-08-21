@@ -1,0 +1,29 @@
+From e3d2b716b1a9fad5b1daca38cb05c56ca79568b6 Mon Sep 17 00:00:00 2001
+From: Summer Qin <summer.qin@arm.com>
+Date: Mon, 21 Aug 2023 11:07:46 +0800
+Subject: [PATCH] Crypto: Expand the timeout for crypto test
+
+Expand the timeout for crypto test since tfm is switch to use
+HMAC_DRBG which is slower than CTR_DRBG.
+
+Signed-off-by: Summer Qin <summer.qin@arm.com>
+---
+ api-tests/platform/targets/tgt_dev_apis_tfm_an521/target.cfg | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/api-tests/platform/targets/tgt_dev_apis_tfm_an521/target.cfg b/api-tests/platform/targets/tgt_dev_apis_tfm_an521/target.cfg
+index b40bc33..264aff6 100644
+--- a/api-tests/platform/targets/tgt_dev_apis_tfm_an521/target.cfg
++++ b/api-tests/platform/targets/tgt_dev_apis_tfm_an521/target.cfg
+@@ -32,7 +32,7 @@ watchdog.0.num_of_tick_per_micro_sec = 0x3;         //(sys_feq/1000000)
+ watchdog.0.timeout_in_micro_sec_low = 0xF4240;      //1.0  sec :  1 * 1000 * 1000
+ watchdog.0.timeout_in_micro_sec_medium = 0x1E8480;  //2.0  sec :  2 * 1000 * 1000
+ watchdog.0.timeout_in_micro_sec_high = 0x4C4B40;    //5.0  sec :  5 * 1000 * 1000
+-watchdog.0.timeout_in_micro_sec_crypto = 0x1312D00; //18.0 sec : 18 * 1000 * 1000
++watchdog.0.timeout_in_micro_sec_crypto = 0x1908B100; //420.0 sec : 420 * 1000 * 1000
+ 
+ // Range of 1KB Non-volatile memory to preserve data over reset. Ex, NVRAM and FLASH
+ nvmem.num =1;
+-- 
+2.25.1
+
