@@ -135,6 +135,30 @@
       },
       "revId": "17c40d3178adf65fd0786a88560343b4343fb8a2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24135513_19ec5958",
+        "filename": "lib/ext/psa_arch_tests/0001-Crypto-Expand-the-timeout-for-crypto-test.patch",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-08-21T08:39:57Z",
+      "side": 1,
+      "message": "After change to ctr_drbg, it spends about 9 minutes to pass test 216 check4 case.\nI use FVP_MPS2_AEMv8M version 11.19.14 (Sep  8 2022). I did not change the watchdog timeout.",
+      "parentUuid": "5736c620_e2a4a946",
+      "range": {
+        "startLine": 23,
+        "startChar": 56,
+        "endLine": 23,
+        "endChar": 62
+      },
+      "revId": "17c40d3178adf65fd0786a88560343b4343fb8a2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
