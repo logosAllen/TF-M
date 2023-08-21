@@ -63,6 +63,30 @@
       },
       "revId": "17c40d3178adf65fd0786a88560343b4343fb8a2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10625085_e60eb9d9",
+        "filename": "lib/ext/psa_arch_tests/0001-Crypto-Expand-the-timeout-for-crypto-test.patch",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-21T07:32:52Z",
+      "side": 1,
+      "message": "Hmmm, imo, 420 seconds are not a reasonable latency. I\u0027m not a crypto expert but most of communications/operations can time out if a crypto operation might takes 7 mins to complete.\nPerhaps it is reasonable value in this test case for trying a max limit and probably it measures a whole latency of running multiple test cases. While anyway it requires a justification to specify the very large increase from 18s to 420s. (If a single crypto operation takes 5,6 min to complete, you might need to take a look even it is expected to be slow on M cores.)",
+      "parentUuid": "eeefb0dc_080719a8",
+      "range": {
+        "startLine": 23,
+        "startChar": 56,
+        "endLine": 23,
+        "endChar": 62
+      },
+      "revId": "17c40d3178adf65fd0786a88560343b4343fb8a2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
