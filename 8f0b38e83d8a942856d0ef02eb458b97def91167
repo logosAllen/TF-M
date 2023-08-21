@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "132968bc_63f0ac70",
+        "filename": "platform/ext/target/cypress/psoc64/Device/Source/system_psoc6_cm0plus.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-08-21T08:10:05Z",
+      "side": 1,
+      "message": "All the other platforms have defined the weak pendsv_handler in their own startup.c just like other default exception handlers. So I defined it in this file.",
+      "parentUuid": "60c1aea8_a8852fcd",
+      "range": {
+        "startLine": 535,
+        "startChar": 0,
+        "endLine": 535,
+        "endChar": 45
+      },
+      "revId": "8f0b38e83d8a942856d0ef02eb458b97def91167",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3bd52039_714f2ade",
         "filename": "secure_fw/spm/core/backend_sfn.c",
         "patchSetId": 5
@@ -37,6 +61,24 @@
       "writtenOn": "2023-08-21T03:46:23Z",
       "side": 1,
       "message": "Please insert a blank line between operations.",
+      "revId": "8f0b38e83d8a942856d0ef02eb458b97def91167",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c9969ae_99766172",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-08-21T08:10:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bd52039_714f2ade",
       "revId": "8f0b38e83d8a942856d0ef02eb458b97def91167",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7901b1c_094e30af",
+        "filename": "secure_fw/spm/core/psa_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-08-21T08:10:05Z",
+      "side": 1,
+      "message": "Make sense.",
+      "parentUuid": "8922aa6b_010d745d",
+      "range": {
+        "startLine": 288,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 1
+      },
+      "revId": "8f0b38e83d8a942856d0ef02eb458b97def91167",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7df90f05_755bd019",
         "filename": "secure_fw/spm/core/psa_interface_sfn.c",
         "patchSetId": 5
@@ -77,6 +143,30 @@
       "writtenOn": "2023-08-21T03:46:23Z",
       "side": 1,
       "message": "Hmmm, perhaps TFM_PARTITION_NS_AGENT_MAILBOX fits better",
+      "range": {
+        "startLine": 65,
+        "startChar": 7,
+        "endLine": 65,
+        "endChar": 30
+      },
+      "revId": "8f0b38e83d8a942856d0ef02eb458b97def91167",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b3a8975_cd70b4f1",
+        "filename": "secure_fw/spm/core/psa_interface_sfn.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-08-21T08:10:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7df90f05_755bd019",
       "range": {
         "startLine": 65,
         "startChar": 7,
@@ -152,6 +242,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f72597ce_2a18e2a4",
+        "filename": "secure_fw/spm/core/tfm_spe_mailbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-08-21T08:10:05Z",
+      "side": 1,
+      "message": "In IPC model, sync is set to 1 if the tfm_rpc_psa_call/connect returns a failture error code.\nIn SFN model, waiting_reply is set to 1 before calling tfm_rpc_psa_call/connect and cleared to 0 if the service function call is successful.\nSo in case of tfm_rpc_psa_call sync and waiting_reply are all set to 1 if failure happens. But in case of tfm_rpc_psa_connect, in case of success, waiting_reply is cleared to 0 while the  psa_ret is the connection handle allocated. So sync would be set to 1 in this case.\nSo they cannot be merged into one variable.",
+      "parentUuid": "391f0e11_39886fad",
+      "range": {
+        "startLine": 263,
+        "startChar": 8,
+        "endLine": 263,
+        "endChar": 21
+      },
+      "revId": "8f0b38e83d8a942856d0ef02eb458b97def91167",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6bba050_b0fc73a6",
+        "filename": "secure_fw/spm/core/tfm_spe_mailbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-08-21T08:10:05Z",
+      "side": 1,
+      "message": "It is cleared at line 393.",
+      "parentUuid": "6f7854bd_8aca62c1",
+      "range": {
+        "startLine": 263,
+        "startChar": 4,
+        "endLine": 263,
+        "endChar": 24
+      },
+      "revId": "8f0b38e83d8a942856d0ef02eb458b97def91167",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e66cdde8_923ae13f",
         "filename": "secure_fw/spm/core/tfm_spe_mailbox.c",
         "patchSetId": 5
@@ -163,6 +301,30 @@
       "writtenOn": "2023-08-21T03:46:23Z",
       "side": 1,
       "message": "The comment should be updated accordingly.",
+      "range": {
+        "startLine": 337,
+        "startChar": 30,
+        "endLine": 337,
+        "endChar": 38
+      },
+      "revId": "8f0b38e83d8a942856d0ef02eb458b97def91167",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2895b7a_74d35f13",
+        "filename": "secure_fw/spm/core/tfm_spe_mailbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-08-21T08:10:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e66cdde8_923ae13f",
       "range": {
         "startLine": 337,
         "startChar": 30,
@@ -198,6 +360,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "056cc7b8_08b1b9dc",
+        "filename": "secure_fw/spm/core/tfm_spe_mailbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-08-21T08:10:05Z",
+      "side": 1,
+      "message": "I think it is hard to unify it in IPC and SFN model. I added some comments to explain the reason.",
+      "parentUuid": "8069979c_09c0353a",
+      "range": {
+        "startLine": 339,
+        "startChar": 43,
+        "endLine": 339,
+        "endChar": 54
+      },
+      "revId": "8f0b38e83d8a942856d0ef02eb458b97def91167",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e106f302_6ffdd7c5",
         "filename": "secure_fw/spm/core/tfm_spe_mailbox.c",
         "patchSetId": 5
@@ -221,6 +407,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d2b2a321_58985709",
+        "filename": "secure_fw/spm/core/tfm_spe_mailbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-08-21T08:10:05Z",
+      "side": 1,
+      "message": "Yes, if the service call is successful, it is returned directly. And at line 392 it notifies nonsecure. After receiving the notification, nonsecure core can reuse the slot again. If the pend status is not cleared here and clear it in the tfm_mailbox_handle_msg(), then the newly request will be cleared then.",
+      "parentUuid": "e106f302_6ffdd7c5",
+      "range": {
+        "startLine": 388,
+        "startChar": 0,
+        "endLine": 388,
+        "endChar": 55
+      },
+      "revId": "8f0b38e83d8a942856d0ef02eb458b97def91167",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "184fee39_92ad3dcb",
         "filename": "secure_fw/spm/core/tfm_spe_mailbox.c",
         "patchSetId": 5
@@ -232,6 +442,30 @@
       "writtenOn": "2023-08-21T03:46:23Z",
       "side": 1,
       "message": "waiting_reply should be already cleaned in line 268?",
+      "range": {
+        "startLine": 393,
+        "startChar": 4,
+        "endLine": 393,
+        "endChar": 18
+      },
+      "revId": "8f0b38e83d8a942856d0ef02eb458b97def91167",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bff40e3_4c32058e",
+        "filename": "secure_fw/spm/core/tfm_spe_mailbox.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-08-21T08:10:05Z",
+      "side": 1,
+      "message": "In SFN model, this funtion can be called before returning to line 268. If the service function called is successful, then tfm_mailbox_reply_msg is called.",
+      "parentUuid": "184fee39_92ad3dcb",
       "range": {
         "startLine": 393,
         "startChar": 4,
