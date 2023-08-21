@@ -104,26 +104,6 @@ __STATIC_INLINE bool is_stack_alloc_fp_space(uint32_t lr)
 }
 
 /**
- * \brief Get value of PSPLIM register.
- *
- * \retval psplim        Register value in PSPLIM register.
- */
-__STATIC_INLINE uint32_t tfm_arch_get_psplim(void)
-{
-    return __get_PSPLIM();
-}
-
-/**
- * \brief Set PSPLIM register.
- *
- * \param[in] psplim        Register value to be written into PSPLIM.
- */
-__STATIC_INLINE void tfm_arch_set_psplim(uint32_t psplim)
-{
-    __set_PSPLIM(psplim);
-}
-
-/**
  * \brief Set MSP limit value.
  *
  * \param[in] msplim        MSP limit value to be written.
@@ -168,8 +148,8 @@ __STATIC_INLINE void tfm_arch_check_msp_sealing(void)
 
 /*
  * Update thread stack to architecture registers.
- * The stack 'bottom' is higher address in this architecture,
- * and 'toplimit' is the limit of top which is lower address.
+ * The stack 'bottom' is a higher address in this architecture,
+ * and 'toplimit' is the limit of top which is a lower address.
  */
 __STATIC_INLINE void arch_update_thread_stack(uint32_t bottom,
                                               uint32_t toplimit)
@@ -177,6 +157,40 @@ __STATIC_INLINE void arch_update_thread_stack(uint32_t bottom,
     __set_PSP(bottom);
     __set_PSPLIM(toplimit);
     __ISB();
+}
+
+/* Perform an 'alloca' but towards thread stack 'toplimit'. */
+__STATIC_INLINE uintptr_t arch_thread_stack_toplimit_alloca(size_t sz)
+{
+    uintptr_t address;
+
+    /*
+     * Set PSPLIM directly and leave the overflow check to hardware. Perform
+     * a runtime round-up as PSPLIM requires a double-word alignment.
+     */
+    sz = (sz + 0x7) & ~0x7;
+
+    address   =  __get_PSPLIM();
+    __set_PSPLIM(address + sz);
+
+    return address;
+}
+
+/*
+ * Release stack bytes allocated by 'arch_thread_stack_toplimit_alloca'.
+ * The value of 'sz' must equal to the closest allocation argument 'sz'.
+ */
+__STATIC_INLINE void arch_thread_stack_toplimit_freeca(size_t sz)
+{
+    sz = (sz + 0x7) & ~0x7;
+    __set_PSPLIM(__get_PSPLIM() - sz);
+}
+
+/* Get the address of the last allocated buffer. */
+__STATIC_INLINE uintptr_t arch_thread_stack_last_allocated(size_t sz)
+{
+    sz = (sz + 0x7) & ~0x7;
+    return (uintptr_t)(__get_PSPLIM() - sz);
 }
 
 #endif

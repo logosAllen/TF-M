@@ -102,26 +102,6 @@ __STATIC_INLINE bool is_stack_alloc_fp_space(uint32_t lr)
 #endif
 
 /**
- * \brief Get PSP Limit.
- *
- * \retval psp limit        Limit of PSP stack.
- */
-__STATIC_INLINE uint32_t tfm_arch_get_psplim(void)
-{
-    return psp_limit;
-}
-
-/**
- * \brief Set PSP limit value.
- *
- * \param[in] psplim        PSP limit value to be written.
- */
-__STATIC_INLINE void tfm_arch_set_psplim(uint32_t psplim)
-{
-    psp_limit = psplim;
-}
-
-/**
  * \brief Set MSP limit value.
  *
  * \param[in] msplim        MSP limit value to be written.
@@ -167,6 +147,45 @@ __STATIC_INLINE void arch_update_thread_stack(uint32_t bottom,
     __set_PSP(bottom);
     psp_limit = toplimit;
     __ISB();
+}
+
+/* Perform an 'alloca' but towards thread stack 'toplimit'. */
+__STATIC_INLINE uintptr_t arch_thread_stack_toplimit_alloca(size_t sz)
+{
+    uintptr_t address;
+
+    /*
+     * A pseudo PSPLIM by variable 'psp_limit' requiring word-aligned should
+     * be fundamental, applying an assert here instead of runtime round-up.
+     */
+    SPM_ASSERT((sz & 0x3) == 0);
+    SPM_ASSERT((psp_limit < SIZE_MAX - sz) && (psp_limit + sz < __get_PSP()));
+
+    address   =  psp_limit;
+    psp_limit += sz;
+
+    return address;
+}
+
+/*
+ * Release stack bytes allocated by 'arch_thread_stack_toplimit_alloca'.
+ * The value of 'sz' must equal to the closest allocation argument 'sz'.
+ */
+__STATIC_INLINE void arch_thread_stack_toplimit_freeca(size_t sz)
+{
+    SPM_ASSERT((sz & 0x3) == 0);
+    SPM_ASSERT((sz < psp_limit) && (psp_limit - sz < __get_PSP()));
+
+    psp_limit -= sz;
+}
+
+/* Get the address of the last allocated buffer. */
+__STATIC_INLINE uintptr_t arch_thread_stack_last_allocated(size_t sz)
+{
+    SPM_ASSERT((sz & 0x3) == 0);
+    SPM_ASSERT((sz < psp_limit) && (psp_limit - sz < __get_PSP()));
+
+    return (uintptr_t)(psp_limit - sz);
 }
 
 #endif /* __TFM_ARCH_V6M_V7M_H__ */

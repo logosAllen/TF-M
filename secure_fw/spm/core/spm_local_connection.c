@@ -14,28 +14,7 @@
 #pragma message("CONFIG_TFM_CONN_HANDLE_MAX_NUM is not used in SFN model without connection-based services.")
 #endif
 
-/*
- * Bits [2:0] of PSPLIM are reserved in v8m,
- * so PSPLIM has to be 8 bytes aligned when allocating space for connection.
- */
-#define CONNECTION_SIZE        ((sizeof(struct connection_t) + 7) & ~0x7)
 #define FIXED_STATIC_HANDLE    ((psa_handle_t)0x1000)
-
-static inline struct connection_t *alloc_conn_from_stack_top(void)
-{
-    uint32_t stack_top = tfm_arch_get_psplim();
-
-    tfm_arch_set_psplim(stack_top + CONNECTION_SIZE);
-
-    return (struct connection_t *)stack_top;
-}
-
-static inline void free_conn_from_stack_top(void)
-{
-    uint32_t stack_top = tfm_arch_get_psplim();
-
-    tfm_arch_set_psplim(stack_top - CONNECTION_SIZE);
-}
 
 /*********************** Connection handle conversion APIs *******************/
 
@@ -63,8 +42,8 @@ struct connection_t *handle_to_connection(psa_handle_t handle)
         return NULL;
     }
 
-    p_connection = (struct connection_t *)
-                   (tfm_arch_get_psplim() - CONNECTION_SIZE);
+    p_connection = (struct connection_t *)arch_thread_stack_last_allocated(
+                                                        sizeof(*p_connection));
 
     return p_connection;
 }
@@ -81,7 +60,8 @@ void spm_init_connection_space(void)
 
 struct connection_t *spm_allocate_connection(void)
 {
-    return alloc_conn_from_stack_top();
+    return (struct connection_t *)arch_thread_stack_toplimit_alloca(
+                                                sizeof(struct connection_t));
 }
 
 psa_status_t spm_validate_connection(const struct connection_t *p_connection)
@@ -92,7 +72,5 @@ psa_status_t spm_validate_connection(const struct connection_t *p_connection)
 
 void spm_free_connection(struct connection_t *p_connection)
 {
-    (void)p_connection;
-
-    free_conn_from_stack_top();
+    arch_thread_stack_toplimit_freeca(sizeof(*p_connection));
 }
