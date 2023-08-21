@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "885cdf27_104d0f99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-08-21T02:24:48Z",
+      "side": 1,
+      "message": "I think the overlap detection and memory-check can put in one loop to save the continuous looping:\n\n\n   foreach(invec, invecs)\n        memory_check(invec, access);\n        foreach(prev_vec, [0, invec])\n            checkoverlap(invec, prev_vec);",
+      "revId": "f625dfb11a20189bd503124107b3b191afffbefa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
