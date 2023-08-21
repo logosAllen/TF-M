@@ -159,6 +159,30 @@
       },
       "revId": "17c40d3178adf65fd0786a88560343b4343fb8a2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae1bd628_b464eceb",
+        "filename": "lib/ext/psa_arch_tests/0001-Crypto-Expand-the-timeout-for-crypto-test.patch",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-21T09:14:55Z",
+      "side": 1,
+      "message": "Just to clarify: it seems that FVPs don\u0027t take into consideration the timeout (i.e. apparently the timer is not fully modeled there, so it will just wait until the test passes). But we run this test also on the board which timeouts in CI, and Summer is now checking which value makes the board happy. Note that Qemu as well timeouts, I normally use qemu for day to day debugging but we don\u0027t have a qemu-based psa-arch-test run in CI, so not sure we should do anything specifically to accomodate Qemu\u0027s behaviour. Hopefully the value that works for the board, will work for Qemu setup as well. Apologies for a bit of confusion, but it\u0027s quite a weird issue.",
+      "parentUuid": "24135513_19ec5958",
+      "range": {
+        "startLine": 23,
+        "startChar": 56,
+        "endLine": 23,
+        "endChar": 62
+      },
+      "revId": "17c40d3178adf65fd0786a88560343b4343fb8a2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
