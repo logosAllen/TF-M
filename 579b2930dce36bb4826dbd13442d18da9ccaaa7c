@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1ffa875_be3564c7",
+        "filename": "config/extra_build_config.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-08-21T08:01:48Z",
+      "side": 1,
+      "message": "As Kevin said, we can just skip the definitions here. It won\u0027t effect the usage of them and the robustness you said. I defined here is just to list these specific extra configs as a reference.\n\nA good question is that multiple-setup brings replacement. From CMAKE usage document, I cannot find a way to check the conflicts. It is necessary to tell users in the doc guide and the comments in this file that it\u0027s better to use list(append).",
+      "parentUuid": "66eb41fc_dfd0cf13",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 38
+      },
+      "revId": "579b2930dce36bb4826dbd13442d18da9ccaaa7c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3b31728d_db5a411b",
         "filename": "config/post_config.cmake",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-21T04:17:53Z",
       "side": 1,
       "message": "Can you make it more specific? Such as extra partition and tests sources?",
+      "range": {
+        "startLine": 8,
+        "startChar": 2,
+        "endLine": 8,
+        "endChar": 11
+      },
+      "revId": "579b2930dce36bb4826dbd13442d18da9ccaaa7c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02cc4289_1dd9d4cf",
+        "filename": "config/post_config.cmake",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-08-21T08:01:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3b31728d_db5a411b",
       "range": {
         "startLine": 8,
         "startChar": 2,
