@@ -420,6 +420,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "50bd0c0c_d4fa9cf4",
+        "filename": "secure_fw/spm/include/ffm/psa_api.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-08-21T09:33:02Z",
+      "side": 1,
+      "message": "May I know how the \"tf-m\" convention comes out?",
+      "parentUuid": "d5fed046_b72e4777",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 6
+      },
+      "revId": "00ce8251af590bd00008dc60def2b9ed4a4a925e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "766185fa_661a2ff1",
         "filename": "secure_fw/spm/include/ffm/psa_api.h",
         "patchSetId": 17
@@ -479,6 +503,30 @@
       "side": 1,
       "message": "It depends on how you look at them.\nThey are actually function declarations to `NULL`.\nThe other functions in this file are already doing this, please follow first.\n\nBesides, if you separate them, the logic is very hard to understand in complex cases.",
       "parentUuid": "2ba6e4f1_513dd4ef",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 6
+      },
+      "revId": "00ce8251af590bd00008dc60def2b9ed4a4a925e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ef9e802_e289649e",
+        "filename": "secure_fw/spm/include/ffm/psa_api.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-08-21T09:33:02Z",
+      "side": 1,
+      "message": "Make sense in some way. Updated.",
+      "parentUuid": "e255ac67_98a11a87",
       "range": {
         "startLine": 96,
         "startChar": 0,
