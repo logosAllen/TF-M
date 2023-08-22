@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48d73b71_d65ca0a3",
+        "filename": "secure_fw/spm/include/tfm_arch_v8m.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-08-22T03:52:05Z",
+      "side": 1,
+      "message": "Need to set PSPLIM before setting PSP, because the comparison between PSP and PSPLIM is processed when PSP is updated. If the target PSP value is lower than the current PSPLIM, unexpected error will be caused.",
+      "revId": "346745c332b0b4320000ed72bc8c3b2ee0bb7938",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
