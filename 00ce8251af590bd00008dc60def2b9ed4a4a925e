@@ -255,6 +255,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb7d4e86_1331e39f",
+        "filename": "secure_fw/spm/core/spm_ipc.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-22T03:35:50Z",
+      "side": 1,
+      "message": "Sorry, maybe I was not clear. I meant\n\n```\n    if (ns_caller) {\n        if (IS_NS_AGENT_MAILBOX((GET_CURRENT_COMPONENT())-\u003ep_ldinf)) {\n            client_id \u003d ns_mailbox_client_id;\n        } else {\n            client_id \u003d tfm_nspm_get_current_client_id();\n        }\n    } else {\n        client_id \u003d tfm_spm_partition_get_running_partition_id();\n    }\n```\n\nBecause when `!TFM_PARTITION_NS_AGENT_MAILBOX`, `IS_NS_AGENT_MAILBOX` is always `false`.\nSo this should be the same as the current code.\nAnd the code is much clear.",
+      "parentUuid": "a15b1751_f9d78717",
+      "range": {
+        "startLine": 296,
+        "startChar": 7,
+        "endLine": 296,
+        "endChar": 30
+      },
+      "revId": "00ce8251af590bd00008dc60def2b9ed4a4a925e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b128a57e_247d2232",
         "filename": "secure_fw/spm/core/spm_ipc.c",
         "patchSetId": 17
