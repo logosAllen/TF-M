@@ -33,6 +33,24 @@
       "message": "A bit concern about this workaround.\nThe purpose of PSA Arch tests is to verify whether a specific config of TF-M implementation is compliant with PSA specifications. However, with this workaround, actually the config of base and Profile Large is different from that verified by PSA arch tests.\nIn other words, even though the tweaked Profile Large passes PSA arch tests, it is not guaranteed that the default Profile Large can work as expected.\n\nFurthermore, it is still unclear why it takes so long to complete HMAC_DRBG related tests? If base and Profile Large adopt it, will it also take so long in actual use cases?\n\nWhat\u0027s the overall benefit of switching CTR_DRBG into HMAC_DRBG? If it only optimizes 1KB memory footprint, is it worth bringing in so much latency and complexity?\n\n",
       "revId": "f0337377b18b775ce5c75a2d94f9a62fc795837d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4401e021_3d11bcec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-22T09:44:42Z",
+      "side": 1,
+      "message": "Benefit of switching off CTR_DRBG and using HMAC_DRBG is just the code size reduction. Performance penalty is due to Mbed TLS and unfortunately there is not much we can do about it. Profiles are examples of configuration, but we use them to showcase TF-M\u0027s capabilities and mostly the concern with TF-M\u0027s capabilities is with the code size. If a partner cares about performance they will be able to switch it back.\n\nAlternative to this would be to increase the CI timeout for psa-arch-tests, or just keep things as is, but we will miss on an easy optimisation of 1KB+ just for one test that takes too long on CI.",
+      "parentUuid": "ea2e0aef_851eecd4",
+      "revId": "f0337377b18b775ce5c75a2d94f9a62fc795837d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
