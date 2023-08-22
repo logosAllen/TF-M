@@ -1,0 +1,216 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c44cdb9e_aba77d79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-08-22T07:50:07Z",
+      "side": 1,
+      "message": "Hi Sherry,\n\nSome modifications in mailbox logic are actually unnecessary. This patch should mainly happen inside Mailbox NS Agent mainly; but yes one problem is the existing implementation is coupled with SPM tightly hence some sources are not moved into Agent yet, for example, tfm_rpc.c.\n\nSo the main change should happen mainly in \u0027secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c\u0027,  with some other tiny modifications in tfm_rpc.c/tfm_spe_mailbox.c. Check comments there.\n\nIPC model:\n\n   TIMEPOINT A:\n   if (MAILBOX_IRQ)  -\u003e agent_psa_call(); (Retain the handle).\n\n   TIMEPOINT B:\n   if (ASYNC_MSG_REPLY)    -\u003e  reply to NS; -\u003e Free the handle.\n\nAnd SFN:\n\n   TIMEPINT A:\n   if (MAILBOX_IRQ)  -\u003e agent_psa_call(); -\u003e (Handles are freed) -\u003e reply to NS;",
+      "revId": "7c99cc10eeb8e60074519c99d3917afdaed8d931",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edbec614_6623254a",
+        "filename": "platform/ext/target/cypress/psoc64/Device/Source/system_psoc6_cm0plus.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-08-22T07:50:07Z",
+      "side": 1,
+      "message": "Guess this was introduced because psoc put a hard symbol in the vector table. Could you find a better place for it? For example, I saw many handlers like \u0027NvicMux5_IRQHandler\u0027 is just referenced once but there is no link error reported.",
+      "range": {
+        "startLine": 536,
+        "startChar": 5,
+        "endLine": 536,
+        "endChar": 19
+      },
+      "revId": "7c99cc10eeb8e60074519c99d3917afdaed8d931",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d13e85ff_22ec1326",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-08-22T07:50:07Z",
+      "side": 1,
+      "message": "Modification in this file can be unnecessary.",
+      "revId": "7c99cc10eeb8e60074519c99d3917afdaed8d931",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad746fcb_ab448660",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-08-22T07:50:07Z",
+      "side": 1,
+      "message": "Move this change before return and do:\n\n  if(is_tfm_rpc_msg(handle)) {\n        spm_free_connection(handle);\n  }",
+      "range": {
+        "startLine": 75,
+        "startChar": 8,
+        "endLine": 75,
+        "endChar": 22
+      },
+      "revId": "7c99cc10eeb8e60074519c99d3917afdaed8d931",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c862c9fc_94056a16",
+        "filename": "secure_fw/spm/core/psa_api.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-08-22T07:50:07Z",
+      "side": 1,
+      "message": "Modification in this file can be unnecessary.",
+      "revId": "7c99cc10eeb8e60074519c99d3917afdaed8d931",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93468b11_a5e00c8b",
+        "filename": "secure_fw/spm/core/tfm_rpc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-08-22T07:50:07Z",
+      "side": 1,
+      "message": "The original code is not proper hence limits your modification.\npsa_get is a partition API but here the code is spm/core/tfm_rpc.c. This file should be moved to partititons/mailbox_ns_agent, but you can keep it here and move it in a followed up patch.\n\nThis function is a partition function, so it should not get called by SPM directly.",
+      "range": {
+        "startLine": 142,
+        "startChar": 26,
+        "endLine": 142,
+        "endChar": 33
+      },
+      "revId": "7c99cc10eeb8e60074519c99d3917afdaed8d931",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25e88d2b_ffbf28af",
+        "filename": "secure_fw/spm/core/tfm_rpc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-08-22T07:50:07Z",
+      "side": 1,
+      "message": "Sorry gave a quick comment. I did not realize that the tfm_mailbox_dispatch won\u0027t keep the return value to caller. In IPC psa get can return the status but in SFN there is no place to do that.\n\nYou can keep this function, and modify:\n\n  #if CONFIG_TFM_SPM_BACKEND_IPC \u003d\u003d 1\n      psa_msg_t msg;\n      psa_status_t status \u003d psa_get(ASYNC_MSG_REPLY, \u0026msg);\n      struct connection_t *handle \u003d (struct connection_t *)msg.rhandle;\n\n      rpc_ops.reply(handle-\u003ecaller_data, status);\n\n      if (handle-\u003estatus \u003d\u003d TFM_HANDLE_STATUS_TO_FREE) {\n          spm_free_connection(handle);\n      } else {\n           handle-\u003estatus \u003d TFM_HANDLE_STATUS_IDLE;\n      }\n  }\n  #else\n      rpc_ops.reply(rpc_ops.get_caller_data(client_id), status);\n  #endif\n\n\u0027client_id\u0027 and \u0027status\u0027 can be global variables, the value is recorded in:\n\ntfm_mailbox_dispatch sets the status from psa_ret;\nclient_id can be recorded by \u0027msg_ptr-\u003eclient_id\u0027;\nAnd the message handle may be helpful:\n\u0027spe_mailbox_queue.queue[idx].msg_handle\u0027 is the mailbox_message_handle.",
+      "range": {
+        "startLine": 154,
+        "startChar": 5,
+        "endLine": 154,
+        "endChar": 30
+      },
+      "revId": "7c99cc10eeb8e60074519c99d3917afdaed8d931",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e203d1c0_bff24938",
+        "filename": "secure_fw/spm/core/tfm_spe_mailbox.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-08-22T07:50:07Z",
+      "side": 1,
+      "message": "Here you might need to change it like this:\n\n  if (psa_ret \u003c 0) {\n      sync \u003d true;\n  }\n\nBecause service might return positive values under SFN model and here may treat positive values as error.",
+      "range": {
+        "startLine": 231,
+        "startChar": 8,
+        "endLine": 233,
+        "endChar": 9
+      },
+      "revId": "7c99cc10eeb8e60074519c99d3917afdaed8d931",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88155e3e_a2319eb7",
+        "filename": "secure_fw/spm/core/tfm_spe_mailbox.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-08-22T07:50:07Z",
+      "side": 1,
+      "message": "dito",
+      "range": {
+        "startLine": 244,
+        "startChar": 12,
+        "endLine": 244,
+        "endChar": 20
+      },
+      "revId": "7c99cc10eeb8e60074519c99d3917afdaed8d931",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a284b6cd_c1c88250",
+        "filename": "secure_fw/spm/core/tfm_spe_mailbox.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-08-22T07:50:07Z",
+      "side": 1,
+      "message": "This long paragraph abuses the pronouns and brings confusion, here is one example: what are \u0027These slots\u0027?\n\nMy guess is:\n\nreply_slots are used for \u0027to be replied to ns\u0027 slots, which are waiting for the FFM API to reply.\npend_slots are used for \u0027incoming requests\u0027, but they have been handled here so we need to clear the status.\n\nYou don\u0027t need to change this file actually, the existing logic can work even for SFN model. Will comment in the overall comment.",
+      "range": {
+        "startLine": 350,
+        "startChar": 54,
+        "endLine": 350,
+        "endChar": 65
+      },
+      "revId": "7c99cc10eeb8e60074519c99d3917afdaed8d931",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
