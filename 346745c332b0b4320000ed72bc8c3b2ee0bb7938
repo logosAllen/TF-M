@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "179079bf_ccb1bb93",
+        "filename": "secure_fw/spm/core/interrupt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-22T04:15:18Z",
+      "side": 1,
+      "message": "Nit: imoo, `arch_update_thread_stack()` sounds like updating stack content, instead of PSP and PSPLIM.\n\nPerhaps `arch_update_thread_sp()` instead?",
+      "range": {
+        "startLine": 111,
+        "startChar": 4,
+        "endLine": 111,
+        "endChar": 28
+      },
+      "revId": "346745c332b0b4320000ed72bc8c3b2ee0bb7938",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "48d73b71_d65ca0a3",
         "filename": "secure_fw/spm/include/tfm_arch_v8m.h",
         "patchSetId": 1
