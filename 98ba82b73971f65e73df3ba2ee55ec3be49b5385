@@ -125,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e24e27b_7a310a54",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-22T06:07:16Z",
+      "side": 1,
+      "message": "IIUC, simple alphabetic order is OK.",
+      "parentUuid": "22af77e0_fdfe6c5b",
+      "revId": "98ba82b73971f65e73df3ba2ee55ec3be49b5385",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "38889c73_2d89b828",
         "filename": "secure_fw/spm/core/tfm_svcalls.h",
         "patchSetId": 15
