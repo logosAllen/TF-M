@@ -161,6 +161,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4aa52439_da834f84",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-22T08:05:14Z",
+      "side": 1,
+      "message": "Looks like it\u0027s unclear.\nAnd what\u0027s private/public is unclear either.\nAnd it\u0027s only my memory of \"inclusions with paths at the end\".\nSo I\u0027d say let\u0027s keep this part as is.",
+      "parentUuid": "f822cb9c_cc6ab288",
+      "revId": "98ba82b73971f65e73df3ba2ee55ec3be49b5385",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc36f82f_aa17543d",
         "filename": "secure_fw/spm/core/tfm_svcalls.c",
         "patchSetId": 15
