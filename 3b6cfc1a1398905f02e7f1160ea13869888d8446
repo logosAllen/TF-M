@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a1fea9d_9511688b",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-08-22T02:32:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22c6d09d_15e934c9",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 8
+      },
+      "revId": "3b6cfc1a1398905f02e7f1160ea13869888d8446",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "142f37a2_3d3ffc2f",
@@ -118,6 +142,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e831a4f8_7035290b",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-08-22T02:32:33Z",
+      "side": 1,
+      "message": "Done\nIn this situation, \"because\" is clearer than \"as\" here. I learned it from advanced technical writing training yesterday.",
+      "parentUuid": "142f37a2_3d3ffc2f",
+      "range": {
+        "startLine": 37,
+        "startChar": 3,
+        "endLine": 37,
+        "endChar": 93
+      },
+      "revId": "3b6cfc1a1398905f02e7f1160ea13869888d8446",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b785ba3b_4ebf9265",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-08-22T02:32:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5f0ba69_c156af06",
+      "range": {
+        "startLine": 37,
+        "startChar": 3,
+        "endLine": 37,
+        "endChar": 92
+      },
+      "revId": "3b6cfc1a1398905f02e7f1160ea13869888d8446",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4547f71_672efa08",
@@ -131,6 +203,30 @@
       "writtenOn": "2023-08-14T05:23:27Z",
       "side": 1,
       "message": "It is very similar to cross_call_exiting_c. Is there any pre-patch to make the two to one common function?\n\nAh, I find here it uses some static variables. This can be fine. I see the comming secure context management, may be this can be refined later.\n\nAs there is already a function name called tfm_spm_func_return. I\u0027d like a specific name related to \u0027thread mode\u0027, like spm_thread_mode_return, spm_thread_(mode)_exit.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 1
+      },
+      "revId": "3b6cfc1a1398905f02e7f1160ea13869888d8446",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bd5147e_da67603e",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-08-22T02:32:33Z",
+      "side": 1,
+      "message": "thread_mode_spm_return.\nWhen designing secure context management, I will take your advice.",
+      "parentUuid": "e4547f71_672efa08",
       "range": {
         "startLine": 71,
         "startChar": 0,
@@ -164,6 +260,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eca04970_fcc47eb4",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-08-22T02:32:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a84e820c_bd17de22",
+      "range": {
+        "startLine": 102,
+        "startChar": 14,
+        "endLine": 102,
+        "endChar": 19
+      },
+      "revId": "3b6cfc1a1398905f02e7f1160ea13869888d8446",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd09eed1_7e93aeed",
@@ -177,6 +297,30 @@
       "writtenOn": "2023-08-14T05:23:27Z",
       "side": 1,
       "message": "Can this become a common macro? It is also be checked in L1.",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 5
+      },
+      "revId": "3b6cfc1a1398905f02e7f1160ea13869888d8446",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28f8d6a3_a7ee7b6f",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-08-22T02:32:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd09eed1_7e93aeed",
       "range": {
         "startLine": 105,
         "startChar": 0,
@@ -210,6 +354,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c753de7b_552a9950",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-08-22T02:32:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "854ae537_022548c3",
+      "range": {
+        "startLine": 112,
+        "startChar": 7,
+        "endLine": 112,
+        "endChar": 8
+      },
+      "revId": "3b6cfc1a1398905f02e7f1160ea13869888d8446",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74c5ddad_bd15a6cd",
@@ -223,6 +391,30 @@
       "writtenOn": "2023-08-14T05:23:27Z",
       "side": 1,
       "message": "Any comment for this step?",
+      "range": {
+        "startLine": 123,
+        "startChar": 4,
+        "endLine": 123,
+        "endChar": 12
+      },
+      "revId": "3b6cfc1a1398905f02e7f1160ea13869888d8446",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d25a3725_34276206",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-08-22T02:32:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74c5ddad_bd15a6cd",
       "range": {
         "startLine": 123,
         "startChar": 4,
@@ -258,6 +450,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0bf57f7_71263034",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-08-22T02:32:33Z",
+      "side": 1,
+      "message": "prepare_to_thread_mode_spm",
+      "parentUuid": "7bf2b586_a69bf137",
+      "range": {
+        "startLine": 135,
+        "startChar": 12,
+        "endLine": 135,
+        "endChar": 34
+      },
+      "revId": "3b6cfc1a1398905f02e7f1160ea13869888d8446",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e94e4a7a_c4d48414",
         "filename": "secure_fw/spm/core/tfm_svcalls.c",
         "patchSetId": 13
@@ -281,6 +497,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "51f1d8a5_ce650c4f",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-08-22T02:32:33Z",
+      "side": 1,
+      "message": "According to some coding rules, it is necessary. Or it will cause a warning when checked.",
+      "parentUuid": "e94e4a7a_c4d48414",
+      "range": {
+        "startLine": 164,
+        "startChar": 4,
+        "endLine": 164,
+        "endChar": 10
+      },
+      "revId": "3b6cfc1a1398905f02e7f1160ea13869888d8446",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67e6f457_57e8975c",
         "filename": "secure_fw/spm/core/tfm_svcalls.c",
         "patchSetId": 13
@@ -292,6 +532,30 @@
       "writtenOn": "2023-08-14T05:23:27Z",
       "side": 1,
       "message": "Avoid",
+      "range": {
+        "startLine": 169,
+        "startChar": 7,
+        "endLine": 169,
+        "endChar": 8
+      },
+      "revId": "3b6cfc1a1398905f02e7f1160ea13869888d8446",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f399316_27d74e41",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-08-22T02:32:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67e6f457_57e8975c",
       "range": {
         "startLine": 169,
         "startChar": 7,
@@ -327,6 +591,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c0b7c2a0_787cac99",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-08-22T02:32:33Z",
+      "side": 1,
+      "message": "psa_status_t",
+      "parentUuid": "d978156c_e90198c2",
+      "range": {
+        "startLine": 282,
+        "startChar": 25,
+        "endLine": 282,
+        "endChar": 42
+      },
+      "revId": "3b6cfc1a1398905f02e7f1160ea13869888d8446",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f621ef60_dc9a2228",
         "filename": "secure_fw/spm/core/tfm_svcalls.h",
         "patchSetId": 13
@@ -350,6 +638,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f3c70a67_9118f0af",
+        "filename": "secure_fw/spm/core/tfm_svcalls.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-08-22T02:32:33Z",
+      "side": 1,
+      "message": "tfm_svc_thread_mode_spm_return",
+      "parentUuid": "f621ef60_dc9a2228",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 24
+      },
+      "revId": "3b6cfc1a1398905f02e7f1160ea13869888d8446",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9d3069af_8bfd210b",
         "filename": "secure_fw/spm/include/interface/svc_num.h",
         "patchSetId": 13
@@ -361,6 +673,30 @@
       "writtenOn": "2023-08-14T05:23:27Z",
       "side": 1,
       "message": "TFM_SVC_SPM_FUNC_RETURN can be more specific.",
+      "range": {
+        "startLine": 75,
+        "startChar": 8,
+        "endLine": 75,
+        "endChar": 27
+      },
+      "revId": "3b6cfc1a1398905f02e7f1160ea13869888d8446",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "462a2af6_7c77bba8",
+        "filename": "secure_fw/spm/include/interface/svc_num.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-08-22T02:32:33Z",
+      "side": 1,
+      "message": "TFM_SVC_THREAD_MODE_SPM_RETURN",
+      "parentUuid": "9d3069af_8bfd210b",
       "range": {
         "startLine": 75,
         "startChar": 8,
