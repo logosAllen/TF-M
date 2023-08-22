@@ -34,6 +34,24 @@
       "parentUuid": "ff05b707_fdfc7b4f",
       "revId": "cf082bf55d13b013c156da8a6223b44a4dedbcf6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "272f11f0_fb64b9e9",
+        "filename": "secure_fw/spm/include/interface/svc_num.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-22T08:14:11Z",
+      "side": 0,
+      "message": "Yep, if you decide to do that.\nI think it\u0027s OK not to add.\nI only added blank lines between first-level categories.",
+      "parentUuid": "348e827d_13385473",
+      "revId": "cf082bf55d13b013c156da8a6223b44a4dedbcf6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
