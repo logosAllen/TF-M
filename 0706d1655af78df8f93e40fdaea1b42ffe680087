@@ -22,6 +22,30 @@
       },
       "revId": "0706d1655af78df8f93e40fdaea1b42ffe680087",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2eef5f0_db8ad6c4",
+        "filename": "secure_fw/spm/core/main.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-08-22T06:42:38Z",
+      "side": 1,
+      "message": "Currently is here.\n\nhttps://review.trustedfirmware.org/c/TF-M/tf-m-tools/+/22700\n\nLet me check the doc later. If it is not necessary to be put here, I can move it to the secure client partition, as it is the secure profiling entry.\n\nHowever, with this change, we cannot split the secure profiling and non-secure profiling later.  Yet, it is not a mainly requirement.",
+      "parentUuid": "118158f2_dc995470",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 17
+      },
+      "revId": "0706d1655af78df8f93e40fdaea1b42ffe680087",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
