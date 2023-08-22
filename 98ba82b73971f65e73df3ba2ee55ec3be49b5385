@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e92cbe05_94dc9b66",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-08-22T03:46:23Z",
+      "side": 1,
+      "message": "Not saying need to 100% follow the comments, the issues here:\n\n- It is quite \u0027program level\u0027 detail, telling how did you do it, and keeps mentioning details registers like LR, PC, and so on. But the code can tell users what has been done, actually.\n\nBasically a commit message:\n\n- Showcase keywords, for a later \u0027git blame\u0027 search or something. Let users could search commit-message to find the feature they want.\n- Telling the purpose of this patch and GENERALLY how did you do it, to help readers to read the code - if the code is simple enough you can just skip introducing the logic in commit message. If the logic is complicated and not straight enough for human reading you can list down the key points. The reader should not be a kindergarten kid so they need to know some concepts like EXC_RETURN so you can feel free to mention it.\n\nThe example:\n\n  FFM API implementation works in Thread Mode\n\n  Prior to this patch, only isolation level 1 supports working in \n  Thread Mode, and now all isolation levels support it. Working in \n  Thread Mode could reduce the non-preemptable execution period and \n  then provides a faster interrupt response.\n\n  - Construct thread mode FFM API required context and use \n    EXC_RETURN to run into FFM API implementation in Thread Mode.\n  - Scheme for returning from FFM API is similar - another SVC code \n    for returning.",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 52
+      },
+      "revId": "98ba82b73971f65e73df3ba2ee55ec3be49b5385",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aa15cd1_4ab63c93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-08-22T03:46:23Z",
+      "side": 1,
+      "message": "Very close, let\u0027s see if there are other comments.",
+      "revId": "98ba82b73971f65e73df3ba2ee55ec3be49b5385",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c5b6180_43da0816",
+        "filename": "secure_fw/spm/core/spm.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-08-22T03:46:23Z",
+      "side": 1,
+      "message": "This is quite specific and being called just TWO places so you can just repeat it in source instead of creating preprocessor.\n\nBut since you have made it so let\u0027s keep it here and find a chance to recover it.\n\nSome macros could help user to understand the code like GETPSP, CURRENT_THREAD; but this MACRO won\u0027t, because how to name this MACRO is too hard then you will find out keeping the code would be better.",
+      "range": {
+        "startLine": 65,
+        "startChar": 8,
+        "endLine": 65,
+        "endChar": 43
+      },
+      "revId": "98ba82b73971f65e73df3ba2ee55ec3be49b5385",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
