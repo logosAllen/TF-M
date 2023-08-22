@@ -103,6 +103,47 @@
       "message": "May I know the purpose to resort this list?",
       "revId": "98ba82b73971f65e73df3ba2ee55ec3be49b5385",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22af77e0_fdfe6c5b",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-22T05:48:37Z",
+      "side": 1,
+      "message": "I asked Chendi to re-sort it in convenience.\nHe added an inclusion with path and I found the inclusions with path were not at the end.\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/21662/12/secure_fw/spm/core/tfm_svcalls.c#28\n\nHowever my intention was only to put inclusions with path at the end of the list.",
+      "parentUuid": "b4410ea9_b2f89c99",
+      "revId": "98ba82b73971f65e73df3ba2ee55ec3be49b5385",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38889c73_2d89b828",
+        "filename": "secure_fw/spm/core/tfm_svcalls.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-22T05:48:37Z",
+      "side": 1,
+      "message": "NIT (if you have new PS, then update, if not, then it\u0027s OK): `PSA API`",
+      "range": {
+        "startLine": 24,
+        "startChar": 22,
+        "endLine": 24,
+        "endChar": 29
+      },
+      "revId": "98ba82b73971f65e73df3ba2ee55ec3be49b5385",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
