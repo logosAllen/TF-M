@@ -16,6 +16,24 @@
       "message": "Insert a blank line after line 75",
       "revId": "cf082bf55d13b013c156da8a6223b44a4dedbcf6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "348e827d_13385473",
+        "filename": "secure_fw/spm/include/interface/svc_num.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-08-22T06:57:43Z",
+      "side": 0,
+      "message": "Maybe this file needs many blank lines like this.",
+      "parentUuid": "ff05b707_fdfc7b4f",
+      "revId": "cf082bf55d13b013c156da8a6223b44a4dedbcf6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
