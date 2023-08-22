@@ -26,6 +26,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "274c13ef_13c9f868",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-22T07:45:21Z",
+      "side": 1,
+      "message": "I guess these are for exception return, if you will do it, then it is not needed.",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 58
+      },
+      "revId": "0a8914e9e7f9b7bf49d612601247c402a67602cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f2f0a80_7a69d013",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-22T07:45:21Z",
+      "side": 1,
+      "message": "I guess the load info has everything you need.\nTry to \"save\" the load info should be enough.\nProbably, return it and pass to backend_system_run could be a better approach.",
+      "range": {
+        "startLine": 159,
+        "startChar": 8,
+        "endLine": 159,
+        "endChar": 34
+      },
+      "revId": "0a8914e9e7f9b7bf49d612601247c402a67602cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7258010_01109eec",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-22T07:45:21Z",
+      "side": 1,
+      "message": "Not sure if it is needed to swith stack in assembly?",
+      "range": {
+        "startLine": 168,
+        "startChar": 4,
+        "endLine": 168,
+        "endChar": 26
+      },
+      "revId": "0a8914e9e7f9b7bf49d612601247c402a67602cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5646d4e_d3c0a192",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-22T07:45:21Z",
+      "side": 1,
+      "message": "You don\u0027t need to save it, calling tfm_hal_get_ns_entry_point works fine.\nYou don\u0027t need to call it in backend_init_comp_assuredly either.",
+      "range": {
+        "startLine": 170,
+        "startChar": 61,
+        "endLine": 170,
+        "endChar": 72
+      },
+      "revId": "0a8914e9e7f9b7bf49d612601247c402a67602cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "569e5a94_f7a55300",
         "filename": "secure_fw/spm/core/main.c",
         "patchSetId": 2
@@ -60,6 +152,30 @@
       "writtenOn": "2023-08-22T04:05:30Z",
       "side": 1,
       "message": "ideally here should be just one:\n\n  ...\n  SPM_INIT();\n  ...\n\nFor IPC:\n\n  SPM_INIT \u003d\u003d tfm_spm_init_svc;\n\n  tfm_spm_init_svc -\u003e SVC -\u003e tfm_spm_init -\u003e backend -\u003e reset_msp and EXC_RETURN\n\n\nFor SFN:\n\n   SPM_INIT \u003d\u003d tfm_spm_init\n\n   tfm_spm_init -\u003e backend -\u003e I think you have set PSP and PSP limit for NS Agent, hence here you just need to use assembler to set thread.SP \u003d PSP should be fine, remember to reset MSP.",
+      "range": {
+        "startLine": 132,
+        "startChar": 4,
+        "endLine": 132,
+        "endChar": 16
+      },
+      "revId": "0a8914e9e7f9b7bf49d612601247c402a67602cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf3950e8_46c391ac",
+        "filename": "secure_fw/spm/core/main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-22T07:45:21Z",
+      "side": 1,
+      "message": "Perhaps, it\u0027s worth introducing a `backend_init()` API so that you wouldn\u0027t be trapped with the existing init flow and APIs (backend_init_comp_assuredly and backend_system_run)",
+      "parentUuid": "b5af2209_2a14dee3",
       "range": {
         "startLine": 132,
         "startChar": 4,
