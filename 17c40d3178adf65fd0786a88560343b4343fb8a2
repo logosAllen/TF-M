@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a6ed382_a8d31e62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-22T10:05:53Z",
+      "side": 1,
+      "message": "We can abandon this patch, as apaprently the timer works only on Qemu, and debugging this is out of the scope for TF-M. Could be raised to psa-arch-tests repo. Anyway there is no help now in changing that timeout value.",
+      "revId": "17c40d3178adf65fd0786a88560343b4343fb8a2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fc502dc_6417129e",
