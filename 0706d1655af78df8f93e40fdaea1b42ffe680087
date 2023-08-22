@@ -70,6 +70,30 @@
       },
       "revId": "0706d1655af78df8f93e40fdaea1b42ffe680087",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed95e433_b3bc9ef6",
+        "filename": "secure_fw/spm/core/main.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-08-22T08:34:46Z",
+      "side": 1,
+      "message": "From the api usage it doesn\u0027t work in NS side, see: https://git.trustedfirmware.org/TF-M/tf-m-tools.git/tree/profiling/profiler/profiler.c#n61\n\nIf NSPE has separate \u0027database\u0027, the calibration can be split I think.\n\nAnother reply to prof_init(). I find \u0027hal\u0027 can be omitted. Thanks.",
+      "parentUuid": "ab0e34e2_77c85cba",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 17
+      },
+      "revId": "0706d1655af78df8f93e40fdaea1b42ffe680087",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
