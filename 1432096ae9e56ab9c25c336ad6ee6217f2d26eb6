@@ -70,6 +70,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3cdb0e6_237b09f1",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ctr_drbg.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-22T14:32:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e79ef2c3_78262db5",
+      "range": {
+        "startLine": 61,
+        "startChar": 12,
+        "endLine": 61,
+        "endChar": 16
+      },
+      "revId": "1432096ae9e56ab9c25c336ad6ee6217f2d26eb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88d5f19c_2155e508",
@@ -83,6 +107,30 @@
       "writtenOn": "2023-08-17T10:12:07Z",
       "side": 1,
       "message": "Nit: These are `out` in the rest of the driver\n\nAnd in this case I think it can be avoided altogether.",
+      "range": {
+        "startLine": 68,
+        "startChar": 13,
+        "endLine": 68,
+        "endChar": 20
+      },
+      "revId": "1432096ae9e56ab9c25c336ad6ee6217f2d26eb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3a2bf7e_e0e47f5b",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ctr_drbg.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-22T14:32:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88d5f19c_2155e508",
       "range": {
         "startLine": 68,
         "startChar": 13,
@@ -116,6 +164,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd0d627e_ec73ecea",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ctr_drbg.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-22T14:32:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "930ca081_d698b379",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 3
+      },
+      "revId": "1432096ae9e56ab9c25c336ad6ee6217f2d26eb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22746807_690d534b",
@@ -129,6 +201,30 @@
       "writtenOn": "2023-08-17T10:12:07Z",
       "side": 1,
       "message": "I can\u0027t quite parse this, maybe it could be expanded further",
+      "range": {
+        "startLine": 93,
+        "startChar": 7,
+        "endLine": 93,
+        "endChar": 79
+      },
+      "revId": "1432096ae9e56ab9c25c336ad6ee6217f2d26eb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6677742_8236dd83",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ctr_drbg.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-22T14:32:35Z",
+      "side": 1,
+      "message": "you\u0027re right: this is a consideration that arises from the spec. If a system is not able to guarantee SEEDLEN bits of entropy, it needs to further derive them at this point starting from what is available. But this does not apply to our case where we assume that entropy_len is indeed CC3XX_CTR_DRBG_SEEDLEN from the caller. I should better clarify this.",
+      "parentUuid": "22746807_690d534b",
       "range": {
         "startLine": 93,
         "startChar": 7,
@@ -162,6 +258,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3ae3e4e_9781eef2",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ctr_drbg.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-22T14:32:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34a8d070_268315ba",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 1
+      },
+      "revId": "1432096ae9e56ab9c25c336ad6ee6217f2d26eb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b448b02c_7590b6b6",
@@ -175,6 +295,30 @@
       "writtenOn": "2023-08-17T10:12:07Z",
       "side": 1,
       "message": "I find these multi-item initialisers make it harder to understand what\u0027s going on.\n\nAlso, TF-M/MISRA require all variable declarations at the start of the function (also in other functions)",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 5
+      },
+      "revId": "1432096ae9e56ab9c25c336ad6ee6217f2d26eb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "384ba339_be386189",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ctr_drbg.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-22T14:32:35Z",
+      "side": 1,
+      "message": "Followed MISRA prescription",
+      "parentUuid": "b448b02c_7590b6b6",
       "range": {
         "startLine": 106,
         "startChar": 0,
@@ -208,6 +352,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c5ac36a_4831da9e",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ctr_drbg.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-22T14:32:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4722716d_69c277ed",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 107,
+        "endChar": 23
+      },
+      "revId": "1432096ae9e56ab9c25c336ad6ee6217f2d26eb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2471edef_837f4793",
@@ -221,6 +389,30 @@
       "writtenOn": "2023-08-17T10:12:07Z",
       "side": 1,
       "message": "the strict MISRA means we can\u0027t even do this (hence why lots of the rest of the driver declares `size_t idx` at the start of functions",
+      "range": {
+        "startLine": 109,
+        "startChar": 13,
+        "endLine": 109,
+        "endChar": 22
+      },
+      "revId": "1432096ae9e56ab9c25c336ad6ee6217f2d26eb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83bd87dd_181159e6",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ctr_drbg.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-22T14:32:35Z",
+      "side": 1,
+      "message": "aligned to MISRA rules and removed the loop variable definition although I believe it clutters the code but, better to align to misra.",
+      "parentUuid": "2471edef_837f4793",
       "range": {
         "startLine": 109,
         "startChar": 13,
@@ -254,6 +446,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afaec344_6ec50cb1",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ctr_drbg.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-22T14:32:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c19669cc_74cba201",
+      "range": {
+        "startLine": 114,
+        "startChar": 11,
+        "endLine": 114,
+        "endChar": 18
+      },
+      "revId": "1432096ae9e56ab9c25c336ad6ee6217f2d26eb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89c1d81a_9a1f6e6b",
@@ -267,6 +483,30 @@
       "writtenOn": "2023-08-17T10:12:07Z",
       "side": 1,
       "message": "I\u0027d separate this into separate lines, since then it\u0027s more clear that there\u0027s both a function call and an error handle.",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 3
+      },
+      "revId": "1432096ae9e56ab9c25c336ad6ee6217f2d26eb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f55986a4_f10b862c",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ctr_drbg.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-22T14:32:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89c1d81a_9a1f6e6b",
       "range": {
         "startLine": 117,
         "startChar": 0,
@@ -300,6 +540,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8509fdd_df7ac16c",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ctr_drbg.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-22T14:32:35Z",
+      "side": 1,
+      "message": "the pattern that I followed here was mainly to align to misra\u0027s single point of exit recommendation. plus I think he makes the code easier to read when you know exactly where it\u0027s going to exit. But I just learned that in misra:2012 this is just advisory, so I dropped it now unless there is a wrap up operation to perform",
+      "parentUuid": "becd4981_62a17046",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 7
+      },
+      "revId": "1432096ae9e56ab9c25c336ad6ee6217f2d26eb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e10b997_33ea43f8",
@@ -313,6 +577,30 @@
       "writtenOn": "2023-08-17T10:12:07Z",
       "side": 1,
       "message": "I think this maybe answers the question about whether we should have a bit or byte api :)",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 2
+      },
+      "revId": "1432096ae9e56ab9c25c336ad6ee6217f2d26eb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2761ba2_25987067",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ctr_drbg.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-22T14:32:35Z",
+      "side": 1,
+      "message": "Ah yes but this is my own constraint :) The spec doesn\u0027t constrains this at all. Although the PSA APIs are all byte oriented IIRC. Plus the complexity to get the proper truncation for bit oriented I don\u0027t think they\u0027re worth the added complexity",
+      "parentUuid": "3e10b997_33ea43f8",
       "range": {
         "startLine": 144,
         "startChar": 0,
@@ -346,6 +634,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a3a4e02_6b432034",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ctr_drbg.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-22T14:32:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35fe90d4_567ab59c",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 7
+      },
+      "revId": "1432096ae9e56ab9c25c336ad6ee6217f2d26eb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f5e7bd3_6fc1b695",
@@ -359,6 +671,30 @@
       "writtenOn": "2023-08-17T10:12:07Z",
       "side": 1,
       "message": "Ideally this macro doesn\u0027t exist because we factor out the bit-sizes, but I think the `/ 8` is also preferable as it\u0027s more clear what\u0027s happening (It\u0027s also what is used in other places). Maybe a comment to mention that a bit to byte conversion is happening with it.",
+      "range": {
+        "startLine": 164,
+        "startChar": 47,
+        "endLine": 164,
+        "endChar": 60
+      },
+      "revId": "1432096ae9e56ab9c25c336ad6ee6217f2d26eb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ce17537_69822aa3",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ctr_drbg.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-22T14:32:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f5e7bd3_6fc1b695",
       "range": {
         "startLine": 164,
         "startChar": 47,
@@ -415,6 +751,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e7213b6_611c5893",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ctr_drbg.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-22T14:32:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c250dee5_7513ed5a",
+      "range": {
+        "startLine": 166,
+        "startChar": 12,
+        "endLine": 166,
+        "endChar": 16
+      },
+      "revId": "1432096ae9e56ab9c25c336ad6ee6217f2d26eb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7dcd400_cb8d7692",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ctr_drbg.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-22T14:32:35Z",
+      "side": 1,
+      "message": "the generation happens processing blocks of SEEDLEN bytes as per spec, it could be a separate define, but it would just map straightaway back to SEEDLEN as that is the definition",
+      "parentUuid": "320286c5_45f8f59c",
+      "range": {
+        "startLine": 166,
+        "startChar": 17,
+        "endLine": 166,
+        "endChar": 39
+      },
+      "revId": "1432096ae9e56ab9c25c336ad6ee6217f2d26eb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb6d0b50_b2394c0a",
@@ -428,6 +812,30 @@
       "writtenOn": "2023-08-17T10:12:07Z",
       "side": 1,
       "message": "if we instead split this into a loop which ran all of the whole invocations (where `len_bits - produced_bits \u003e CC3XX_CTR_DRBG_SEEDLEN`) and then a single case outside the loop for all remaining bytes, we could simplify the logic",
+      "range": {
+        "startLine": 168,
+        "startChar": 27,
+        "endLine": 168,
+        "endChar": 35
+      },
+      "revId": "1432096ae9e56ab9c25c336ad6ee6217f2d26eb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61b3895e_fd803433",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ctr_drbg.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-22T14:32:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb6d0b50_b2394c0a",
       "range": {
         "startLine": 168,
         "startChar": 27,
@@ -461,6 +869,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eef8256c_4086138c",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ctr_drbg.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-22T14:32:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f061853_22f2b45b",
+      "range": {
+        "startLine": 172,
+        "startChar": 48,
+        "endLine": 172,
+        "endChar": 50
+      },
+      "revId": "1432096ae9e56ab9c25c336ad6ee6217f2d26eb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9441702_39cd93bd",
@@ -484,6 +916,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e86bbda_24901f0c",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ctr_drbg.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-22T14:32:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9441702_39cd93bd",
+      "range": {
+        "startLine": 207,
+        "startChar": 22,
+        "endLine": 207,
+        "endChar": 45
+      },
+      "revId": "1432096ae9e56ab9c25c336ad6ee6217f2d26eb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a33acaa6_30d42081",
@@ -497,6 +953,30 @@
       "writtenOn": "2023-08-17T10:12:07Z",
       "side": 1,
       "message": "With a couple of extra checks, we could handle any size of additional_input \u003c\u003d CC3XX_CTR_DRBG_SEEDLEN. Would this violate some spec? It would seem to be a nicer interface. (Same in _instantiate)",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 2
+      },
+      "revId": "1432096ae9e56ab9c25c336ad6ee6217f2d26eb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e7b7b41_22b7bfa8",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ctr_drbg.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-22T14:32:35Z",
+      "side": 1,
+      "message": "the spec allows for additional_input to be less than SEEDLEN, but then these functions would need to pad it to SEEDLEN with zeros. I directly assumed that the caller will forward a properly formatted buffer to SEEDLEN, so that we avoid a copy here (and a 256-bit stack allocated buffer).",
+      "parentUuid": "a33acaa6_30d42081",
       "range": {
         "startLine": 209,
         "startChar": 0,
@@ -553,6 +1033,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b24f9ae_db081b19",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ctr_drbg.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-22T14:32:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "411fe597_fce15eee",
+      "range": {
+        "startLine": 41,
+        "startChar": 12,
+        "endLine": 41,
+        "endChar": 13
+      },
+      "revId": "1432096ae9e56ab9c25c336ad6ee6217f2d26eb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c7a361d_9b1a6eb5",
@@ -566,6 +1070,30 @@
       "writtenOn": "2023-08-17T10:12:07Z",
       "side": 1,
       "message": "we use _init for all the other modules, might be worth aligning them\n\nConversely, we\u0027re missing an _uninit function",
+      "range": {
+        "startLine": 58,
+        "startChar": 26,
+        "endLine": 58,
+        "endChar": 38
+      },
+      "revId": "1432096ae9e56ab9c25c336ad6ee6217f2d26eb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d8df30f_6774da38",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ctr_drbg.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-22T14:32:35Z",
+      "side": 1,
+      "message": "the functions map to the spec names. Re to un-init function, do we really need one? Only thing that would be done would be securely clearing the state, shouldn\u0027t we leave it to the caller?",
+      "parentUuid": "0c7a361d_9b1a6eb5",
       "range": {
         "startLine": 58,
         "startChar": 26,
@@ -624,6 +1152,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4a1c8eb_467cd389",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ctr_drbg.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-22T14:32:35Z",
+      "side": 1,
+      "message": "Yes, I have answered this in the implementation itself that constraints to having byte aligned quantities. Forgot to change the name of v and k to more explicative ones (they map to the spec now). will do on the next pass.",
+      "parentUuid": "793fca9e_c6bb2e70",
+      "range": {
+        "startLine": 76,
+        "startChar": 11,
+        "endLine": 76,
+        "endChar": 19
+      },
+      "revId": "1432096ae9e56ab9c25c336ad6ee6217f2d26eb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "64e01d25_68efc47a",
         "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg.h",
         "patchSetId": 9
@@ -635,6 +1187,30 @@
       "writtenOn": "2023-08-17T10:12:07Z",
       "side": 1,
       "message": "Can\u0027t the generic interface take a drbg identifier as a parameter?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 1
+      },
+      "revId": "1432096ae9e56ab9c25c336ad6ee6217f2d26eb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ce03efd_108a3095",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-22T14:32:35Z",
+      "side": 1,
+      "message": "so something like:\n\ndrbg_state_s {\n  \u003cid\u003e\n  \u003cunion_of_contexts\u003e\n}\n\nI think I interpreted your original request about a generic interface in the other way round, i.e. only one type for drbg interface is set at build time. While If I understand correctly now, you\u0027re aiming more at a runtime generic interface.",
+      "parentUuid": "64e01d25_68efc47a",
       "range": {
         "startLine": 25,
         "startChar": 0,
@@ -681,6 +1257,30 @@
       "writtenOn": "2023-08-17T10:12:07Z",
       "side": 1,
       "message": "I\u0027d prefer not to have function bodies in headers. It\u0027s done in the endian helpers, but those are a special case since the code in the function bodies is never actually used, as the compiler converts them to the required swap instruction. (I\u0027m actually not sure if this is the case for bswap_64, and if it isn\u0027t then I\u0027ll put in a `cc3xx_endian_helpers.c` to follow the same principle)",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 1
+      },
+      "revId": "1432096ae9e56ab9c25c336ad6ee6217f2d26eb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b13a5c4a_018eda02",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-22T14:32:35Z",
+      "side": 1,
+      "message": "using static inline functions here is the only way I could figure to provide a generic interface that wasn\u0027t requiring a dedicated C module. Could do as you suggest, but in that case we need a cc3xx_drbg.c that acts as interface. Which anyway matches with your \"runtime\" generic interface if I understand it correctly.",
+      "parentUuid": "21030a58_f66cc2f2",
       "range": {
         "startLine": 77,
         "startChar": 0,
