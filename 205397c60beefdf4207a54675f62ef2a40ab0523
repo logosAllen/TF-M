@@ -34,6 +34,24 @@
       "parentUuid": "82a36242_152a58df",
       "revId": "205397c60beefdf4207a54675f62ef2a40ab0523",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12524918_fe4d1586",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-23T06:30:40Z",
+      "side": 1,
+      "message": "Perhaps you can let a common library to link to manifest_tool.\nAs those partition libraries have already linked to that common library, it implicitly builds the dependency on manifest_tool. It doesn\u0027t require developer to explicitly add the dependency.",
+      "parentUuid": "3b2a8baf_f5b16517",
+      "revId": "205397c60beefdf4207a54675f62ef2a40ab0523",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
