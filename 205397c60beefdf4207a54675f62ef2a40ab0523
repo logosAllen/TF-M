@@ -16,6 +16,24 @@
       "message": "I\u0027m wondering if it is a bit heavyweight for developers.\nThis workaround actually requires developer to add explicitly dependencies in every component that *perhaps* implicitly/explicitly depends on manifests.\nUnless it can be clearly documented in which case this dependency shall be added, it actually implies that it is better to add this dependency everywhere to avoid any issue.\n\nAlternatively, does it work if manifest_tool is forced to always be re-built in cmake build?",
       "revId": "205397c60beefdf4207a54675f62ef2a40ab0523",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b2a8baf_f5b16517",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-23T06:12:10Z",
+      "side": 1,
+      "message": "The add_dependencies is to tell cmake that these targets reply on the manifest tool generated files, so please build it after the manifest tool finishes running.\nSo either way the dependency is needed.",
+      "parentUuid": "82a36242_152a58df",
+      "revId": "205397c60beefdf4207a54675f62ef2a40ab0523",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
