@@ -94,6 +94,30 @@
       },
       "revId": "0706d1655af78df8f93e40fdaea1b42ffe680087",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad79104d_04d72ac3",
+        "filename": "secure_fw/spm/core/main.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-23T02:38:49Z",
+      "side": 1,
+      "message": "If you check the interface header files, both S and NS have a PROF_DO_CALIBRATE interface and it is recommended to `do/redo calibration before running the profiling.`\n\nSo calibration should be moved to \"profiling cases\".\n\nFor the initialization, let\u0027s keep it here for the time being.\n\nBTW, I think a PROF_INIT() interface is missing in the Secure interface.\nThe functions in prof_common.h are not expected to be called by users directly.",
+      "parentUuid": "ed95e433_b3bc9ef6",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 17
+      },
+      "revId": "0706d1655af78df8f93e40fdaea1b42ffe680087",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
