@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b6047f3_a3fde670",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-23T04:08:05Z",
+      "side": 1,
+      "message": "Imoo, if so far there is no use case of multiple NS client IDs in dual-core cases, it is unnecessary to support it right now in this patch.\nIt is not easy now to pass NS client ID from mailbox to SPM, unless mailbox APIs and structures have been updated already. Support for multiple NS client IDs can be postponed a bit until other dependencies are completed.\n\nOn the other hand, this workaround of multi-ns-client-ID is not covered by CI. NS side doesn\u0027t implement any test cases to verify multiple NS client IDs in dual-core scenarios. If you prefer to merge this workaround at first, please add according test cases in tf-m-tests to cover this workaround.",
+      "revId": "3d7ede76fb935c535411fbb88f7f2edc76511760",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8532b9e6_5d754cd3",
+        "filename": "secure_fw/partitions/lib/runtime/psa_api_ipc.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-23T04:08:05Z",
+      "side": 1,
+      "message": "Suggest to combine agent_psa_call() and agent_psa_connect() together into a single #ifdef TFM_PARTITION_NS_AGENT_MAILBOX directive block.\n\nTFM_PARTITION_NS_AGENT_MAILBOX is more high-level/significant than CONFIG_TFM_CONNECTION_BASED_SERVICE_API.\nOr in another word, TFM_PARTITION_NS_AGENT_MAILBOX is more cared by developers as it determines the whole TF-M structured.",
+      "range": {
+        "startLine": 34,
+        "startChar": 7,
+        "endLine": 34,
+        "endChar": 37
+      },
+      "revId": "3d7ede76fb935c535411fbb88f7f2edc76511760",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb822a75_df3632e2",
+        "filename": "secure_fw/spm/core/agent_api.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-23T04:08:05Z",
+      "side": 1,
+      "message": "There can be multiple ongoing NS clients with different client IDs. It doesn\u0027t make sense to use global variables to store the client IDs. When SPM is getting the so-called \"current\" NS client ID stored in ns_mailbox_client_id, the value of ns_mailbox_client_id is actually always changing.\n\nPlease also see my comment in https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/21974/1/secure_fw/spm/core/spm_ipc.c#46.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 24
+      },
+      "revId": "3d7ede76fb935c535411fbb88f7f2edc76511760",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
