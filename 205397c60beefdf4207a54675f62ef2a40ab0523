@@ -70,6 +70,24 @@
       "parentUuid": "12524918_fe4d1586",
       "revId": "205397c60beefdf4207a54675f62ef2a40ab0523",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e74b3a1_9c874504",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-23T07:18:44Z",
+      "side": 1,
+      "message": "\u003e It might be the same\n\nIt is different. For example, you can let tfm_config links to manifest_tool (perhaps tfm_config is not a good example).\nNo matter whether developers are aware of manifest tool dependency or not, they have to include tfm_cofnig anyway. Therefore, it implicitly builds up the dependency.",
+      "parentUuid": "12524918_fe4d1586",
+      "revId": "205397c60beefdf4207a54675f62ef2a40ab0523",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
