@@ -1011,6 +1011,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7ba3fef_824d4887",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ctr_drbg.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-23T12:05:17Z",
+      "side": 1,
+      "message": "actually for all but one of them, anyway I extended the update function to take into account less than SEEDLEN bits of update, for that specific case.",
+      "parentUuid": "2850a3da_91d8cecc",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 2
+      },
+      "revId": "1432096ae9e56ab9c25c336ad6ee6217f2d26eb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04175057_ed3310f8",
@@ -1142,6 +1166,30 @@
       "side": 1,
       "message": "I still think there\u0027s value to be gained by having unified terminology throughout the driver - it allows the user to naturally assume how to initialise the drbg, without having to know the specific terminology used.\n\nPotentially, we can use the spec names in the individual modules and _init in the generic interface, though this might prove to be even more confusing.\n\nI don\u0027t feel that we should leave that to the caller, IMO. I think if we leave it to the caller, it\u0027ll be missed as some guidance in a comment, whereas if an explicit uninit function exists it\u0027s more likely to be used correctly.",
       "parentUuid": "5d8df30f_6774da38",
+      "range": {
+        "startLine": 58,
+        "startChar": 26,
+        "endLine": 58,
+        "endChar": 38
+      },
+      "revId": "1432096ae9e56ab9c25c336ad6ee6217f2d26eb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15e71499_ac489d84",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ctr_drbg.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-23T12:05:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f0620ff_5a43f53e",
       "range": {
         "startLine": 58,
         "startChar": 26,
@@ -1293,6 +1341,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1dc6259_1fef3025",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-23T12:05:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96433ef2_9b6dd29e",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 1
+      },
+      "revId": "1432096ae9e56ab9c25c336ad6ee6217f2d26eb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c06bd72_01e45c26",
@@ -1377,6 +1449,30 @@
       "side": 1,
       "message": "I think having a c file for the generic interface is perfectly reasonable",
       "parentUuid": "b13a5c4a_018eda02",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 1
+      },
+      "revId": "1432096ae9e56ab9c25c336ad6ee6217f2d26eb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30566771_9ef5639a",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-23T12:05:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "198ab6c7_dcfe6e04",
       "range": {
         "startLine": 77,
         "startChar": 0,
