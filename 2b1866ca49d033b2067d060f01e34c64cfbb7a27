@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd87b829_03d81927",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-23T08:35:46Z",
+      "side": 1,
+      "message": "I guess this code should move to prepare_to_thread_mode_spm as well.",
+      "range": {
+        "startLine": 266,
+        "startChar": 8,
+        "endLine": 266,
+        "endChar": 38
+      },
+      "revId": "2b1866ca49d033b2067d060f01e34c64cfbb7a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
