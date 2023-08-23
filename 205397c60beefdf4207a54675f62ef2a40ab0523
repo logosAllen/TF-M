@@ -52,6 +52,24 @@
       "parentUuid": "3b2a8baf_f5b16517",
       "revId": "205397c60beefdf4207a54675f62ef2a40ab0523",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58741a67_8b7b3e8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-23T07:06:57Z",
+      "side": 1,
+      "message": "It might be the same: Secure Partitions need to do one more thing, either link that target, or add_dependencies by themselves.\nI\u0027m not sure if we have an existing common library for this purpose.\nLooks like it must be an interface library to transit the dependency.\n\nEventually, I would like to hide all manifest tool related stuffs in additional this dependency, for example, the add_sources of the generated files.\nBut that\u0027s a long way to go.",
+      "parentUuid": "12524918_fe4d1586",
+      "revId": "205397c60beefdf4207a54675f62ef2a40ab0523",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
