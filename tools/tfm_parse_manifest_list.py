@@ -38,6 +38,12 @@ sid_list = []
 ffm_manifest_attributes = ['psa_framework_version', 'name', 'type', 'priority', 'model', 'entry_point', \
 'stack_size', 'description', 'entry_init', 'heap_size', 'mmio_regions', 'services', 'irqs', 'dependencies']
 
+# Summary of manifest-service attributes defined by FFM-services in  1.0 for use in the Secure Partition manifest file.
+ffm_manifest_services_attributes_v10 = ['name', 'sid', 'non_secure_clients', 'description', 'version', 'version_policy']
+
+# Summary of manifest-service attributes defined by FFM-services in  1.1 for use in the Secure Partition manifest file.
+ffm_manifest_services_attributes_v11 = ffm_manifest_services_attributes_v10 + ['connection_based', 'stateless_handle', 'mm_iovec']
+
 class TemplateLoader(BaseLoader):
     """
     Template loader class.
@@ -230,10 +236,20 @@ def manifest_attribute_check(manifest, manifest_item):
         - manifest_item:   the manifest items in manifest lists
     """
     allowed_attributes = ffm_manifest_attributes + manifest_item.get('non_ffm_attributes', [])
+    service_list = manifest.get('services', [])
     for keyword in manifest.keys():
         if keyword not in allowed_attributes:
             logging.error('The Non-FFM attribute {} is used by {} without registration.'.format(keyword, manifest['name']))
             exit(1)
+        for service in service_list:
+            if manifest['psa_framework_version'] == 1.0:
+                if set(service) > set(ffm_manifest_services_attributes_v10):
+                    logging.error('The Non-FFM-services attribute {} is used by {} without registration.'.format(keyword_service, manifest['name']))
+                    exit(1)
+            if manifest['psa_framework_version'] == 1.1:
+                if set(service) > set(ffm_manifest_services_attributes_v10):
+                    logging.error('The Non-FFM-services attribute {} is used by {} without registration.'.format(keyword_service, manifest['name']))
+                    exit(1)
 
 def process_partition_manifests(manifest_lists, configs):
     """
