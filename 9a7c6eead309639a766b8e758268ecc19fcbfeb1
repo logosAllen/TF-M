@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d4d8817_00fb0ec4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-08-23T13:28:37Z",
+      "side": 1,
+      "message": "Since this fix has files being added to the BL2 and secure runtimes, I suspect it will also need to be done for BL1. Can you please test this with a platform which builds BL1 (arm/rss/tc or arm/corstone1000) on the compiler version with the bug?\n\nAlso, I think it would be easier to add this file to `platform_s`, `platform_bl2`, `platform_bl1` etc in platform/cmakelists.txt instead of spreading it across the multiple cmakelists",
+      "revId": "9a7c6eead309639a766b8e758268ecc19fcbfeb1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
