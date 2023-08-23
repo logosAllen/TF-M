@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f3c6ff80_2064749d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-08-23T08:15:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e92cbe05_94dc9b66",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 52
+      },
+      "revId": "98ba82b73971f65e73df3ba2ee55ec3be49b5385",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8aa15cd1_4ab63c93",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 15
@@ -78,6 +102,30 @@
       "side": 1,
       "message": "I\u0027d suggest to implement it as a simple function.\nBesides, this macro is \"Checking\" something but it doesn\u0027t return whether the check passes or not. Please update the naming.",
       "parentUuid": "9c5b6180_43da0816",
+      "range": {
+        "startLine": 65,
+        "startChar": 8,
+        "endLine": 65,
+        "endChar": 43
+      },
+      "revId": "98ba82b73971f65e73df3ba2ee55ec3be49b5385",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1bd0637_4121159f",
+        "filename": "secure_fw/spm/core/spm.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-08-23T08:15:39Z",
+      "side": 1,
+      "message": "Cancel this macro and reserve source codes.",
+      "parentUuid": "2c1b2c77_7455ba7f",
       "range": {
         "startLine": 65,
         "startChar": 8,
@@ -179,6 +227,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8808ff8_ea97062c",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-08-23T08:15:39Z",
+      "side": 1,
+      "message": "Sorted by simple alphabetic order.\nInclusions with paths are put at the end.\nInclusions with the same initial character are put by the comparison result of string length. The shorter ones are in front.",
+      "parentUuid": "4aa52439_da834f84",
+      "revId": "98ba82b73971f65e73df3ba2ee55ec3be49b5385",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc36f82f_aa17543d",
         "filename": "secure_fw/spm/core/tfm_svcalls.c",
         "patchSetId": 15
@@ -190,6 +256,30 @@
       "writtenOn": "2023-08-22T06:14:05Z",
       "side": 1,
       "message": "Fix the indention please.",
+      "range": {
+        "startLine": 98,
+        "startChar": 34,
+        "endLine": 98,
+        "endChar": 43
+      },
+      "revId": "98ba82b73971f65e73df3ba2ee55ec3be49b5385",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "954c3d31_509cc024",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-08-23T08:15:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc36f82f_aa17543d",
       "range": {
         "startLine": 98,
         "startChar": 34,
@@ -223,6 +313,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38a27c10_46a5a492",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-08-23T08:15:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdabf957_3c13a7a4",
+      "range": {
+        "startLine": 111,
+        "startChar": 13,
+        "endLine": 111,
+        "endChar": 20
+      },
+      "revId": "98ba82b73971f65e73df3ba2ee55ec3be49b5385",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "532463a6_f9d1fd6d",
@@ -236,6 +350,30 @@
       "writtenOn": "2023-08-22T06:14:05Z",
       "side": 1,
       "message": "What\u0027s this check for?\nI think it might not be necessary.\nThis function is a static function called by the SVC handler.\nIt is guaranteed.",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 5
+      },
+      "revId": "98ba82b73971f65e73df3ba2ee55ec3be49b5385",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c844333_d30d457b",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-08-23T08:15:39Z",
+      "side": 1,
+      "message": "Deleted.",
+      "parentUuid": "532463a6_f9d1fd6d",
       "range": {
         "startLine": 146,
         "startChar": 0,
@@ -269,6 +407,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e981d875_939b0441",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-08-23T08:15:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09751353_a956aee9",
+      "range": {
+        "startLine": 162,
+        "startChar": 27,
+        "endLine": 162,
+        "endChar": 43
+      },
+      "revId": "98ba82b73971f65e73df3ba2ee55ec3be49b5385",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "335e2935_dfe30dbd",
@@ -292,6 +454,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "049263ba_7957861c",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-08-23T08:15:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "335e2935_dfe30dbd",
+      "range": {
+        "startLine": 169,
+        "startChar": 4,
+        "endLine": 169,
+        "endChar": 80
+      },
+      "revId": "98ba82b73971f65e73df3ba2ee55ec3be49b5385",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a4c2a06_c076870d",
@@ -305,6 +491,30 @@
       "writtenOn": "2023-08-22T06:14:05Z",
       "side": 1,
       "message": "I\u0027d suggest hiding this part, along with line #263, into the `prepare_to_thread_mode_spm`.\nThen here\n\n```\nreturn prepare_to_thread_mode_spm(svc_number, svc_args);\n```\n\nJust like the other handlers, details are hidden.",
+      "range": {
+        "startLine": 267,
+        "startChar": 0,
+        "endLine": 271,
+        "endChar": 9
+      },
+      "revId": "98ba82b73971f65e73df3ba2ee55ec3be49b5385",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e81a1dcc_67c820f9",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-08-23T08:15:39Z",
+      "side": 1,
+      "message": "return prepare_to_thread_mode_spm(svc_number, svc_args, exc_return);",
+      "parentUuid": "4a4c2a06_c076870d",
       "range": {
         "startLine": 267,
         "startChar": 0,
@@ -376,6 +586,30 @@
       "side": 1,
       "message": "Sorry, it\u0027s Patch Set.",
       "parentUuid": "3a0df021_6de88ba9",
+      "range": {
+        "startLine": 24,
+        "startChar": 22,
+        "endLine": 24,
+        "endChar": 29
+      },
+      "revId": "98ba82b73971f65e73df3ba2ee55ec3be49b5385",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "628444d2_97318a49",
+        "filename": "secure_fw/spm/core/tfm_svcalls.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-08-23T08:15:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e2755fd_9388f318",
       "range": {
         "startLine": 24,
         "startChar": 22,
