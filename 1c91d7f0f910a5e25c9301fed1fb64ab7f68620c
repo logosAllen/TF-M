@@ -70,6 +70,24 @@
       "parentUuid": "882a7ae4_351af889",
       "revId": "1c91d7f0f910a5e25c9301fed1fb64ab7f68620c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeeb04bf_3bd2c252",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-08-23T11:11:22Z",
+      "side": 1,
+      "message": "Yes, Chris made this change to RSS\u0027s tfm_hal_isolation.c, but in this set of patches I am trying to use the standard one for RSS to cut down on code duplication, so the change needs to move here. It should be generally a reasonable change because checking the NS MPU only makes sense if the call has come from the TZ NS.",
+      "parentUuid": "de00004b_ed1a37f8",
+      "revId": "1c91d7f0f910a5e25c9301fed1fb64ab7f68620c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
