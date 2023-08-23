@@ -1058,6 +1058,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aabde81_a151bcea",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ctr_drbg.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-23T12:07:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04175057_ed3310f8",
+      "range": {
+        "startLine": 40,
+        "startChar": 7,
+        "endLine": 40,
+        "endChar": 29
+      },
+      "revId": "1432096ae9e56ab9c25c336ad6ee6217f2d26eb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "411fe597_fce15eee",
@@ -1223,6 +1247,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "185c7e5f_8178a7c1",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ctr_drbg.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-23T12:07:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "627a3552_0fcbc3b7",
+      "range": {
+        "startLine": 69,
+        "startChar": 32,
+        "endLine": 69,
+        "endChar": 70
+      },
+      "revId": "1432096ae9e56ab9c25c336ad6ee6217f2d26eb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "793fca9e_c6bb2e70",
@@ -1260,6 +1308,30 @@
       "side": 1,
       "message": "Yes, I have answered this in the implementation itself that constraints to having byte aligned quantities. Forgot to change the name of v and k to more explicative ones (they map to the spec now). will do on the next pass.",
       "parentUuid": "793fca9e_c6bb2e70",
+      "range": {
+        "startLine": 76,
+        "startChar": 11,
+        "endLine": 76,
+        "endChar": 19
+      },
+      "revId": "1432096ae9e56ab9c25c336ad6ee6217f2d26eb6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceee5029_97ffe5be",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ctr_drbg.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-23T12:07:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4a1c8eb_467cd389",
       "range": {
         "startLine": 76,
         "startChar": 11,
