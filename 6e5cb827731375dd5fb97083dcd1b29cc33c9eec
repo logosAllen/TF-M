@@ -124,6 +124,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a32bbc3a_dbd03991",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2023-08-24T15:28:25Z",
+      "side": 1,
+      "message": "it fails because mcuboot detects a duplicated tlv present in shared area. Since active_slot is alaways PRIMARY_SLOT. The same TLV is created twice for SPE and NSPE. The code removing image id detection with fap must be kept, and image_id must be used to compute fwu_minor.",
+      "parentUuid": "f8162479_812edb10",
+      "revId": "6e5cb827731375dd5fb97083dcd1b29cc33c9eec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f0943f5a_ca0d6a7a",
         "filename": "config/config_base.cmake",
         "patchSetId": 6
