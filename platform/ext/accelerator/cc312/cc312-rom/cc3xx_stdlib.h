@@ -16,6 +16,15 @@ extern "C" {
 #endif
 
 /**
+ * \brief This is a requirement for the maximum number of words that can
+ *        be copied through a single call to \ref cc3xx_dpa_hardened_word_copy
+ *
+ * \note This isn't a configurable value in cc3xx_config.h as the initial values
+ *       of the permutation buffer need to be updated if it is increased.
+ */ 
+#define CC3XX_STDLIB_SECURE_COPY_MAX_WORDS (8)
+
+/**
  * \brief                        Copy a series of words in a randomised order.
  *                               Intended to be used as a DPA countermeasure
  *                               when copying key materal.
@@ -29,6 +38,15 @@ extern "C" {
  */
 void cc3xx_dpa_hardened_word_copy(volatile uint32_t *dst,
                                   volatile const uint32_t *src, size_t word_count);
+/**
+ * \brief Securely erases the buffer pointed by buf by overwriting it with random values. Assumes
+ *        the size of the buffer in bytes is a multiple of 4
+ *
+ * \param[in,out] buf       Pointer to the input buffer, must be 4 byte aligned
+ * \param[in]     len_words Length in words of the input buffer
+ *
+ */
+void cc3xx_secure_erase_buffer(uint32_t *buf, size_t len_words);
 
 #ifdef __cplusplus
 }
