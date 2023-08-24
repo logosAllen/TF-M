@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2302dbb_9ffbb0a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-08-24T03:29:08Z",
+      "side": 1,
+      "message": "Actually, NS client ID parameter in the mailbox already exists before this change. But it is not used when forwarding the request in SPM.\n\nAdding tests is a very good coding practice. I will add it.",
+      "parentUuid": "7b6047f3_a3fde670",
+      "revId": "3d7ede76fb935c535411fbb88f7f2edc76511760",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8532b9e6_5d754cd3",
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e272ab25_4bb875b3",
+        "filename": "secure_fw/partitions/lib/runtime/psa_api_ipc.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-08-24T03:29:08Z",
+      "side": 1,
+      "message": "On the other hand, the agent_psa_call and psa_call are very similar. Putting them together can help users understand these APIs.",
+      "parentUuid": "8532b9e6_5d754cd3",
+      "range": {
+        "startLine": 34,
+        "startChar": 7,
+        "endLine": 34,
+        "endChar": 37
+      },
+      "revId": "3d7ede76fb935c535411fbb88f7f2edc76511760",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb822a75_df3632e2",
         "filename": "secure_fw/spm/core/agent_api.c",
         "patchSetId": 21
@@ -54,6 +96,30 @@
       "writtenOn": "2023-08-23T04:08:05Z",
       "side": 1,
       "message": "There can be multiple ongoing NS clients with different client IDs. It doesn\u0027t make sense to use global variables to store the client IDs. When SPM is getting the so-called \"current\" NS client ID stored in ns_mailbox_client_id, the value of ns_mailbox_client_id is actually always changing.\n\nPlease also see my comment in https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/21974/1/secure_fw/spm/core/spm_ipc.c#46.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 24
+      },
+      "revId": "3d7ede76fb935c535411fbb88f7f2edc76511760",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e15bae9_1851f93f",
+        "filename": "secure_fw/spm/core/agent_api.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-08-24T03:29:08Z",
+      "side": 1,
+      "message": "Thanks for the valuable comment.\n\nIn the secure core, if there is only one mailbox agent running, then it means that there is only one mailbox thread. Even though there are many requests, the mailbox thread only handles one request at a time. Take the psa_call request as an example, \u0027ns_mailbox_client_id\u0027 is set before calling \u0027tfm_spm_client_psa_call\u0027 at https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/21962/21/secure_fw/spm/core/agent_api.c#70. Then the \u0027ns_mailbox_client_id\u0027 is asserted into the connection structure in \u0027tfm_spm_client_psa_call\u0027. After the request handling is finished, it starts to handle the next request. \u0027ns_mailbox_client_id\u0027 is reset to the new value of the next request. So this solution can support multiple NS clients.\n\nBut this comment reminds me that the psa_close parameter should also be changed to include the client parameter just like the psa_agent_connect does. A new agent_psa_close API should be added:\n    psa_status_t agent_psa_call(psa_handle_t handle,\n                                const struct client_params *params)\n@Ken Do you think that makes sense?",
+      "parentUuid": "eb822a75_df3632e2",
       "range": {
         "startLine": 22,
         "startChar": 0,
