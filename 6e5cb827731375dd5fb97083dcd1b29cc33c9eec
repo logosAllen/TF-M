@@ -176,6 +176,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e625b84_f47bbef7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2023-08-25T08:43:43Z",
+      "side": 1,
+      "message": "stm board works with 2 separate images SPE and NSPE. So 2 TLVs providing FWU info need to be provided in shared area. With patch 7, the same TLV minor value was provided for SPE and NSPE image version.",
+      "parentUuid": "57f33fe6_d8a7964d",
+      "revId": "6e5cb827731375dd5fb97083dcd1b29cc33c9eec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0943f5a_ca0d6a7a",
