@@ -140,6 +140,42 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "670a1b58_5dc83b5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2023-08-25T07:34:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c75b28c_66e54dac",
+      "revId": "6e5cb827731375dd5fb97083dcd1b29cc33c9eec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57f33fe6_d8a7964d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2023-08-25T07:34:04Z",
+      "side": 1,
+      "message": "Done, but this still seems like a bug given it passes on every other platform. It is my understanding a full image (secure and non-secure) are linked, I don\u0027t see why it would be writing out the TLVs twice.",
+      "parentUuid": "a32bbc3a_dbd03991",
+      "revId": "6e5cb827731375dd5fb97083dcd1b29cc33c9eec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0943f5a_ca0d6a7a",
@@ -153,6 +189,30 @@
       "writtenOn": "2023-08-18T03:41:17Z",
       "side": 1,
       "message": "Shorten the commit pls.\n\"258a6c7\" is long enough to identify the commit.",
+      "range": {
+        "startLine": 31,
+        "startChar": 41,
+        "endLine": 31,
+        "endChar": 48
+      },
+      "revId": "6e5cb827731375dd5fb97083dcd1b29cc33c9eec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc4a5c17_e17e59bd",
+        "filename": "config/config_base.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2023-08-25T07:34:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0943f5a_ca0d6a7a",
       "range": {
         "startLine": 31,
         "startChar": 41,
