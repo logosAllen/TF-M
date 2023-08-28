@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9e42178_a8ad332c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-28T07:12:28Z",
+      "side": 1,
+      "message": "It is significant to support multiple NS client ID in dual-core. While I\u0027m not sure if it is essential to implement this support in this patch. Supporting multiple NS client ID in dual-core platforms shall be a separated (set) of patch(s).",
+      "parentUuid": "b2302dbb_9ffbb0a1",
+      "revId": "3d7ede76fb935c535411fbb88f7f2edc76511760",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8532b9e6_5d754cd3",
@@ -85,6 +103,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89b6d2b6_e77caefa",
+        "filename": "secure_fw/partitions/lib/runtime/psa_api_ipc.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-28T07:12:28Z",
+      "side": 1,
+      "message": "Not really. They are executed in different and independent routines, which are implemented for different use cases.\n\nSeparating them can help users understand the differences. The similarity of API definitions might confuse users actually.",
+      "parentUuid": "e272ab25_4bb875b3",
+      "range": {
+        "startLine": 34,
+        "startChar": 7,
+        "endLine": 34,
+        "endChar": 37
+      },
+      "revId": "3d7ede76fb935c535411fbb88f7f2edc76511760",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb822a75_df3632e2",
         "filename": "secure_fw/spm/core/agent_api.c",
         "patchSetId": 21
@@ -120,6 +162,30 @@
       "side": 1,
       "message": "Thanks for the valuable comment.\n\nIn the secure core, if there is only one mailbox agent running, then it means that there is only one mailbox thread. Even though there are many requests, the mailbox thread only handles one request at a time. Take the psa_call request as an example, \u0027ns_mailbox_client_id\u0027 is set before calling \u0027tfm_spm_client_psa_call\u0027 at https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/21962/21/secure_fw/spm/core/agent_api.c#70. Then the \u0027ns_mailbox_client_id\u0027 is asserted into the connection structure in \u0027tfm_spm_client_psa_call\u0027. After the request handling is finished, it starts to handle the next request. \u0027ns_mailbox_client_id\u0027 is reset to the new value of the next request. So this solution can support multiple NS clients.\n\nBut this comment reminds me that the psa_close parameter should also be changed to include the client parameter just like the psa_agent_connect does. A new agent_psa_close API should be added:\n    psa_status_t agent_psa_call(psa_handle_t handle,\n                                const struct client_params *params)\n@Ken Do you think that makes sense?",
       "parentUuid": "eb822a75_df3632e2",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 24
+      },
+      "revId": "3d7ede76fb935c535411fbb88f7f2edc76511760",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1be62677_caa54163",
+        "filename": "secure_fw/spm/core/agent_api.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-28T07:12:28Z",
+      "side": 1,
+      "message": "In theory it is fine to be implemented as you proposed (I\u0027m sorry that I misunderstood the timing of setting client id).\n\nUsing a global variable to pass values between module is not a good practice, unless you don\u0027t have any other choice. It still couples SPM, mailbox agent and RPC layer tightly.\n\nConceptually, there is no such *current* NS client while SPE is handling a NS client request on dual-core. It is a different term/concept compared to that on Armv8-M single core. It is confusing to mix \"getting current NS client ID\" in tfm_spm_get_client_id().\nFurthermore, tfm_spm_get_client_id() can be called anywhere else inside SPM. When it is called, it is hard to guarantee that this *current* NS client is valid.\n\nIt is neither scalable enough to rely on global variables. If there are multiple agents as we discussed, or agents stay in different domains from that of SPM, this approach will be revert and the whole implementation will be reworked.\n\nIIUC, it is urgent yet to support multiple NS client ID on dual-core platform.\nI\u0027d suggest to design and review the idea in the community.",
+      "parentUuid": "7e15bae9_1851f93f",
       "range": {
         "startLine": 22,
         "startChar": 0,
