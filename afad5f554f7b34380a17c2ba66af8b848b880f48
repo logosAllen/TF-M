@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36f24d8d_7df8fd8f",
+        "filename": "config/extra_build_config.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-28T03:41:57Z",
+      "side": 1,
+      "message": "It could be clearer if:\n\n```\nThis file lists the available config options for extra generated files and Secure Partitions.\n\n```",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 17
+      },
+      "revId": "afad5f554f7b34380a17c2ba66af8b848b880f48",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2fc69e0_adb9ce21",
+        "filename": "config/extra_build_config.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-28T03:41:57Z",
+      "side": 1,
+      "message": "I think this is necessary. It\u0027s obvious enough.",
+      "range": {
+        "startLine": 9,
+        "startChar": 19,
+        "endLine": 9,
+        "endChar": 73
+      },
+      "revId": "afad5f554f7b34380a17c2ba66af8b848b880f48",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66ce228f_85482470",
+        "filename": "config/extra_build_config.cmake",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-28T03:41:57Z",
+      "side": 1,
+      "message": "```\nAlthough these configs are set as CACHE variables by default, it is recommended to use list(APPEND) command in CMake files because they are treated as lists in the build system.\n```",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 8
+      },
+      "revId": "afad5f554f7b34380a17c2ba66af8b848b880f48",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
