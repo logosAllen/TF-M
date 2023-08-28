@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "102d8cf2_16c4d121",
+        "filename": "config/extra_build_config.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-08-28T05:54:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1337c1a2_bf204927",
+      "range": {
+        "startLine": 9,
+        "startChar": 19,
+        "endLine": 9,
+        "endChar": 73
+      },
+      "revId": "1982a719b31b9e1c5bdb733821a1f95beefe5af4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbc31e90_a781b2cb",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-28T03:34:33Z",
       "side": 1,
       "message": "It can be more specific: While them are set via CMake files/configs.",
+      "range": {
+        "startLine": 10,
+        "startChar": 33,
+        "endLine": 11,
+        "endChar": 6
+      },
+      "revId": "1982a719b31b9e1c5bdb733821a1f95beefe5af4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "924f9cc6_80985c39",
+        "filename": "config/extra_build_config.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-08-28T05:54:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbc31e90_a781b2cb",
       "range": {
         "startLine": 10,
         "startChar": 33,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99d4dd01_77cfeb62",
+        "filename": "config/extra_build_config.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-08-28T05:54:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "984fb326_e306ab8b",
+      "range": {
+        "startLine": 15,
+        "startChar": 28,
+        "endLine": 15,
+        "endChar": 41
+      },
+      "revId": "1982a719b31b9e1c5bdb733821a1f95beefe5af4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dade1619_beacfea8",
@@ -87,6 +159,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "423e280f_a1bf7ccc",
+        "filename": "config/post_config.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-08-28T05:54:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dade1619_beacfea8",
+      "revId": "1982a719b31b9e1c5bdb733821a1f95beefe5af4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff23a6ef_345a7ce3",
@@ -100,6 +190,30 @@
       "writtenOn": "2023-08-28T03:34:33Z",
       "side": 1,
       "message": "Can you wrap the long line?",
+      "range": {
+        "startLine": 10,
+        "startChar": 46,
+        "endLine": 10,
+        "endChar": 47
+      },
+      "revId": "1982a719b31b9e1c5bdb733821a1f95beefe5af4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e305e7e8_d5601544",
+        "filename": "platform/ext/target/arm/mps2/an521/config.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-08-28T05:54:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff23a6ef_345a7ce3",
       "range": {
         "startLine": 10,
         "startChar": 46,
