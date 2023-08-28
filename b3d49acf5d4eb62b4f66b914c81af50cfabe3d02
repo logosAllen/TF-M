@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1f9920a_c873e702",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-28T09:02:48Z",
+      "side": 1,
+      "message": "Imo, it is more about that PSA Arch test cannot fully support TF-M profiles. It is definitely necessary to test TF-M profiles.\n\nPerhaps it can be rephrased as\n   \n   # PSA Arch crypto test intends to test all PSA crypto APIs. Therefore PSA Arch test cannot support\n   # to test TF-M Profile Medium, Profile Medium-ARoT-less and Profile Small.",
+      "range": {
+        "startLine": 47,
+        "startChar": 60,
+        "endLine": 48,
+        "endChar": 78
+      },
+      "revId": "b3d49acf5d4eb62b4f66b914c81af50cfabe3d02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
