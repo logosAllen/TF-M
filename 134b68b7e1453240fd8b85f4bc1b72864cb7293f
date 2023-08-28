@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99135720_1eca85d0",
+        "filename": "secure_fw/spm/core/main.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-28T07:37:20Z",
+      "side": 1,
+      "message": "Did you miss the last part of the previous comment: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/22238/13..17/secure_fw/spm/core/main.c#b91\n\nBasically, I think we should avoid including the prof_common.h.\nSo a new PROF_INIT() should be added to the secure interface.\nAs NS should not call this, NS interface wouldn\u0027t have it.",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 13
+      },
+      "revId": "134b68b7e1453240fd8b85f4bc1b72864cb7293f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
