@@ -166,5 +166,10 @@ psa_handle_t agent_psa_connect(uint32_t sid, uint32_t version,
 {
     return PART_METADATA()->psa_fns->agent_psa_connect(sid, version, params);
 }
+
+void agent_psa_close(psa_handle_t handle, const struct client_params *params)
+{
+    PART_METADATA()->psa_fns->agent_psa_close(handle, params);
+}
 #endif
 #endif

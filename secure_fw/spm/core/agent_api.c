@@ -78,4 +78,17 @@ psa_handle_t tfm_spm_agent_psa_connect(uint32_t sid, uint32_t version,
     return tfm_spm_client_psa_connect(sid, version);
 }
 
+void tfm_spm_agent_psa_close(psa_handle_t handle,
+                             const struct client_params *params)
+{
+    (void)params;
+
+    struct partition_t *curr_partition = GET_CURRENT_COMPONENT();
+
+    if (!IS_NS_AGENT_MAILBOX(curr_partition->p_ldinf)) {
+        tfm_core_panic();
+    }
+
+    tfm_spm_client_psa_close(handle);
+}
 #endif /* CONFIG_TFM_CONNECTION_BASED_SERVICE_API == 1 */
