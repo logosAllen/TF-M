@@ -250,6 +250,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fea81c4e_b64c36a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2023-08-29T10:37:31Z",
+      "side": 1,
+      "message": "This is required now as TF-M in zephyr currently does not build because the version of MCUboot being brought in has these changes, hence the update in this PR.",
+      "parentUuid": "b57fa1c5_e4d22861",
+      "revId": "6e5cb827731375dd5fb97083dcd1b29cc33c9eec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f0943f5a_ca0d6a7a",
         "filename": "config/config_base.cmake",
         "patchSetId": 6
