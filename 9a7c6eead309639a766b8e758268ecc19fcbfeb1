@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f22f612_c6dbfc6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-08-29T07:50:28Z",
+      "side": 1,
+      "message": "I am sorry that there are some problems with local compilation on arm/rss/tc and arm/corstone1000. Can you help to create a separate patch and verify it in your side?\nAbout adding the workaround to platforms, that needs extra efforts so let\u0027s create a follow-up task for this.",
+      "parentUuid": "3339a181_892988de",
+      "revId": "9a7c6eead309639a766b8e758268ecc19fcbfeb1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c14bc16_1aa6e4fd",
@@ -49,6 +67,24 @@
       "writtenOn": "2023-08-23T14:43:23Z",
       "side": 1,
       "message": "Can you add a comment on this file describing why it\u0027s required, maybe link some reference to the issue? Otherwise reading the source code this source file would come up quite as an enigma.",
+      "revId": "9a7c6eead309639a766b8e758268ecc19fcbfeb1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ee3ce25_ee0b6c0b",
+        "filename": "platform/ext/common/syscalls_stub.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-08-29T07:50:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c14bc16_1aa6e4fd",
       "revId": "9a7c6eead309639a766b8e758268ecc19fcbfeb1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
