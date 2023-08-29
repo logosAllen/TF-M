@@ -51,6 +51,24 @@
       "message": "Any conclusion for this patch pls?",
       "revId": "14f215fd976a1bb20a872c8c61a00de878269645",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f71ca6c_8fa25a67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-08-29T12:54:55Z",
+      "side": 1,
+      "message": "I think this patch can be merged as a hotfix to fix RSS messaging. We can consider any better designs for the memory check afterwards.",
+      "parentUuid": "367ebae1_702da267",
+      "revId": "14f215fd976a1bb20a872c8c61a00de878269645",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
