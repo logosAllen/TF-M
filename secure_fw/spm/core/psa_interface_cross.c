@@ -258,6 +258,21 @@ psa_handle_t agent_psa_connect_cross(uint32_t sid, uint32_t version,
         "pop    {r4, pc}                                    \n"
     );
 }
+
+__naked
+__section(".psa_interface_cross_call")
+void agent_psa_close_cross(psa_handlt_t handle,
+                           const struct client_params *params)
+{
+    __asm volatile(
+        SYNTAX_UNIFIED
+        "push   {r4, lr}                                    \n"
+        "ldr    r4, =tfm_spm_agent_psa_close              \n"
+        "mov    r12, r4                                     \n"
+        "bl     arch_cross_call                             \n"
+        "pop    {r4, pc}                                    \n"
+    );
+}
 #endif /* CONFIG_TFM_CONNECTION_BASED_SERVICE_API == 1 */
 #endif /* TFM_PARTITION_NS_AGENT_MAILBOX */
 
@@ -302,6 +317,7 @@ const struct psa_api_tbl_t psa_api_cross = {
                                 agent_psa_call_cross,
 #if CONFIG_TFM_CONNECTION_BASED_SERVICE_API == 1
                                 agent_psa_connect_cross,
+                                agent_psa_close_cross,
 #endif /* CONFIG_TFM_CONNECTION_BASED_SERVICE_API == 1 */
 #endif /* TFM_PARTITION_NS_AGENT_MAILBOX */
                             };
