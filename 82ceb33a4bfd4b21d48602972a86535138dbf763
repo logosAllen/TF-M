@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0404f04b_8c1ab0fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-29T10:18:00Z",
+      "side": 1,
+      "message": "Minor comment. Otherwise LGTM",
+      "revId": "82ceb33a4bfd4b21d48602972a86535138dbf763",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cda31060_b2e076d4",
+        "filename": "secure_fw/spm/include/ffm/psa_api.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-29T10:18:00Z",
+      "side": 1,
+      "message": "If the directive starts with \"ifndef\", both this comment and that in line 132 shall be\n\n    /* !TFM_PARTITION_NS_AGENT_MAILBOX */\n\nI\u0027d suggest to use \"ifdef\" instead as line 108 does, which is more readable.",
+      "range": {
+        "startLine": 79,
+        "startChar": 9,
+        "endLine": 79,
+        "endChar": 40
+      },
+      "revId": "82ceb33a4bfd4b21d48602972a86535138dbf763",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
