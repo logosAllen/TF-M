@@ -1,0 +1,22 @@
+#-------------------------------------------------------------------------------
+# Copyright (c) 2023, Arm Limited. All rights reserved.
+#
+# SPDX-License-Identifier: BSD-3-Clause
+#
+#-------------------------------------------------------------------------------
+
+# This file contains manifest attributes defined by FF-M
+
+{
+  "top-level": [
+    'psa_framework_version', 'name', 'type','priority', 'model', 'entry_point', 'stack_size',
+    'description', 'entry_init', 'heap_size', 'dependencies', 'mmio_regions', 'services', 'irqs'
+  ],
+  # Second-level attributes
+  'services': [
+    'name', 'sid', 'non_secure_clients', 'description', 'version', 'version_policy',
+    'connection_based', 'stateless_handle', 'mm_iovec'
+    ],
+  'mmio_regions': ['name', 'base', 'size', 'permission'],
+  'irqs': ['source', 'signal', 'name', 'handling']
+}

@@ -34,22 +34,6 @@ TFM_PID_BASE = 256
 # variable for checking for duplicated sid
 sid_list = []
 
-# Top-level manifest attributes defined by FFM
-ffm_manifest_attributes = \
-    ['psa_framework_version', 'name', 'type', 'priority', 'model', 'entry_point', 'stack_size', \
-     'description', 'entry_init', 'heap_size', 'mmio_regions', 'services', 'irqs', 'dependencies']
-
-# (Second-level) Manifest attributes defined by FF-M within "service" attribute
-ffm_manifest_services_attributes = \
-    ['name', 'sid', 'non_secure_clients', 'description', 'version', 'version_policy', \
-     'connection_based', 'stateless_handle', 'mm_iovec']
-
-# (Second-level) Manifest attributes defined by FF-M within "mmio_regions" attribute
-ffm_manifest_mmio_regions_attributes = ['name', 'base', 'size', 'permission']
-
-# (Second-level) Manifest attributes defined by FF-M within "irqs" attribute
-ffm_manifest_irqs_attributes = ['source', 'signal', 'name', 'handling']
-
 class TemplateLoader(BaseLoader):
     """
     Template loader class.
@@ -253,8 +237,11 @@ def manifest_attribute_check(manifest, manifest_item):
         - manifest_item:   the manifest items in manifest lists
     """
 
+    with open(os.path.join(sys.path[0], 'manifest_attributes.yaml')) as manifest_attr_file:
+        manifest_attributes = yaml.safe_load(manifest_attr_file)
+
     # Top-level attributes check
-    allowed_attributes = ffm_manifest_attributes + manifest_item.get('non_ffm_attributes', [])
+    allowed_attributes = manifest_attributes['top-level'] + manifest_item.get('non_ffm_attributes', [])
     for keyword in manifest.keys():
         if keyword not in allowed_attributes:
             logging.error('The Non-FFM attribute "{}" is used by "{}" without registration.'
@@ -265,7 +252,7 @@ def manifest_attribute_check(manifest, manifest_item):
     services = manifest.get('services', [])
     for srv in services:
         for attr in srv.keys():
-            if attr not in ffm_manifest_services_attributes:
+            if attr not in manifest_attributes['services']:
                 logging.error('Inavlid attribute "{}" used by "{}" in "services".'
                               .format(attr, manifest['name']))
                 exit(1)
@@ -274,7 +261,7 @@ def manifest_attribute_check(manifest, manifest_item):
     mmio_regions = manifest.get('mmio_regions', [])
     for reg in mmio_regions:
         for attr in reg.keys():
-            if attr not in ffm_manifest_mmio_regions_attributes:
+            if attr not in manifest_attributes['mmio_regions']:
                 logging.error('Inavlid attribute "{}" used by "{}" in "mmio_regions".'
                               .format(attr, manifest['name']))
                 exit(1)
@@ -283,7 +270,7 @@ def manifest_attribute_check(manifest, manifest_item):
     irqs = manifest.get('irqs', [])
     for irq in irqs:
         for attr in irq.keys():
-            if attr not in ffm_manifest_irqs_attributes:
+            if attr not in manifest_attributes['irqs']:
                 logging.error('Inavlid attribute "{}" used by "{}" in "irqs".'
                               .format(attr, manifest['name']))
                 exit(1)
