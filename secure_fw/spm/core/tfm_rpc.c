@@ -94,7 +94,7 @@ void tfm_rpc_psa_close(const struct client_call_params_t *params)
 {
     SPM_ASSERT(params != NULL);
 
-    psa_close(params->handle);
+    agent_psa_close(params->handle);
 }
 
 #endif /* CONFIG_TFM_CONNECTION_BASED_SERVICE_API */

@@ -122,11 +122,32 @@ psa_status_t tfm_spm_agent_psa_call(psa_handle_t handle,
  */
 psa_handle_t tfm_spm_agent_psa_connect(uint32_t sid, uint32_t version,
                                        const struct client_params *params);
+
+/**
+ * \brief handler for \ref agent_psa_close.
+ *
+ * \param[in] handle            Service handle to the connection to be closed,
+ *                              \ref psa_handle_t
+ * \param[in] params            Pointer to client_params structure.
+ *                              \ref params
+ *
+ * \retval PSA_SUCCESS          Success.
+ * \retval PSA_ERROR_PROGRAMMER_ERROR The call is invalid, one or more of the
+ *                              following are true:
+ * \arg                           Called with a stateless handle.
+ * \arg                           An invalid handle was provided that is not
+ *                                the null handle.
+ * \arg                           The connection is handling a request.
+ */
+void tfm_spm_agent_psa_close(psa_handle_t handle,
+                             const struct client_params *params);
 #else /* CONFIG_TFM_CONNECTION_BASED_SERVICE_API == 1 */
 #define tfm_spm_agent_psa_connect           NULL
+#define tfm_spm_agent_psa_close             NULL
 #endif /* CONFIG_TFM_CONNECTION_BASED_SERVICE_API == 1 */
 #else /* TFM_PARTITION_NS_AGENT_MAILBOX */
 #define tfm_spm_agent_psa_connect           NULL
+#define tfm_spm_agent_psa_close             NULL
 #define tfm_spm_agent_psa_call              NULL
 #endif /* TFM_PARTITION_NS_AGENT_MAILBOX */
 

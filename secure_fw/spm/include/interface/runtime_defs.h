@@ -72,6 +72,8 @@ struct psa_api_tbl_t {
 #if CONFIG_TFM_CONNECTION_BASED_SERVICE_API == 1
     psa_handle_t     (*agent_psa_connect)(uint32_t sid, uint32_t version,
                                           const struct client_params *params);
+    void             (*agent_psa_close)(psa_handle_t handle,
+                                        const struct client_params *params);
 #endif /* CONFIG_TFM_CONNECTION_BASED_SERVICE_API == 1 */
 #endif /* TFM_PARTITION_NS_AGENT_MAILBOX */
 };
