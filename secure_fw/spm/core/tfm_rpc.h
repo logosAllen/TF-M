@@ -124,7 +124,7 @@ psa_status_t tfm_rpc_psa_call(psa_handle_t handle, uint32_t control,
  * \arg                           An invalid handle was provided that is not
  *                                the null handle..
  */
-void tfm_rpc_psa_close(psa_handle_t handle);
+void tfm_rpc_psa_close(psa_handle_t handle, int32_t ns_client_id);
 
 /**
  * \brief Register underlying mailbox communication operations.
