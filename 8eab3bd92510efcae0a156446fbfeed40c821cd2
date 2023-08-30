@@ -18,6 +18,69 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "357b81aa_2b52ac53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-30T11:17:34Z",
+      "side": 1,
+      "message": "few minor comments while going through the module to learn it.",
+      "revId": "8eab3bd92510efcae0a156446fbfeed40c821cd2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14425f29_d74564e4",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-30T11:17:34Z",
+      "side": 1,
+      "message": "Just to clarify, PKA_MAX_OVERFLOW_SIZE is the maximum additional size of the result that can happen during an overflow, i.e. results greater than this total are automatically reduced in HW thus not visible to SW?",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "8eab3bd92510efcae0a156446fbfeed40c821cd2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a51d253_4986e1e8",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-30T11:17:34Z",
+      "side": 1,
+      "message": "probably redundant, as we discussed offline.",
+      "range": {
+        "startLine": 124,
+        "startChar": 4,
+        "endLine": 124,
+        "endChar": 24
+      },
+      "revId": "8eab3bd92510efcae0a156446fbfeed40c821cd2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b75fba10_095410ae",
@@ -60,6 +123,99 @@
         "startChar": 4,
         "endLine": 134,
         "endChar": 20
+      },
+      "revId": "8eab3bd92510efcae0a156446fbfeed40c821cd2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9bab65c_5d9ae2c6",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-30T11:17:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e6f09dab_b5868060",
+      "range": {
+        "startLine": 134,
+        "startChar": 4,
+        "endLine": 134,
+        "endChar": 20
+      },
+      "revId": "8eab3bd92510efcae0a156446fbfeed40c821cd2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34c5dcad_270b8a6c",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-30T11:17:34Z",
+      "side": 1,
+      "message": "cc3xx_pka_reg_id_t",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 16
+      },
+      "revId": "8eab3bd92510efcae0a156446fbfeed40c821cd2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b72c800_a11a1566",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-30T11:17:34Z",
+      "side": 1,
+      "message": "Good to document what does this represent and when the caller of the API is supposed to use one or the other",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 26
+      },
+      "revId": "8eab3bd92510efcae0a156446fbfeed40c821cd2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d0d16f0_c7c51ebc",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-08-30T11:17:34Z",
+      "side": 1,
+      "message": "cc3xx_pka_reg_id_t",
+      "range": {
+        "startLine": 38,
+        "startChar": 17,
+        "endLine": 38,
+        "endChar": 33
       },
       "revId": "8eab3bd92510efcae0a156446fbfeed40c821cd2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
