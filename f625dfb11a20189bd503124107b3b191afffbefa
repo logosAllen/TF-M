@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "90cae7e4_30696277",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-30T08:39:01Z",
+      "side": 1,
+      "message": "Either be more specific, or be vague and leave the details to message body.",
+      "range": {
+        "startLine": 7,
+        "startChar": 36,
+        "endLine": 7,
+        "endChar": 46
+      },
+      "revId": "f625dfb11a20189bd503124107b3b191afffbefa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "885cdf27_104d0f99",
@@ -14,6 +37,144 @@
       "writtenOn": "2023-08-21T02:24:48Z",
       "side": 1,
       "message": "I think the overlap detection and memory-check can put in one loop to save the continuous looping:\n\n\n   foreach(invec, invecs)\n        memory_check(invec, access);\n        foreach(prev_vec, [0, invec])\n            checkoverlap(invec, prev_vec);",
+      "revId": "f625dfb11a20189bd503124107b3b191afffbefa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c87218d9_2d96a2b1",
+        "filename": "interface/include/tfm_psa_call_pack.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-30T08:39:01Z",
+      "side": 1,
+      "message": "This should be done in the previous patch.",
+      "range": {
+        "startLine": 35,
+        "startChar": 26,
+        "endLine": 35,
+        "endChar": 29
+      },
+      "revId": "f625dfb11a20189bd503124107b3b191afffbefa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afd17377_a91fb0b3",
+        "filename": "secure_fw/spm/core/agent_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-30T08:39:01Z",
+      "side": 1,
+      "message": "They can be on the same line.",
+      "range": {
+        "startLine": 27,
+        "startChar": 35,
+        "endLine": 28,
+        "endChar": 53
+      },
+      "revId": "f625dfb11a20189bd503124107b3b191afffbefa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8df73d4_1b072b77",
+        "filename": "secure_fw/spm/core/psa_call_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-30T08:39:01Z",
+      "side": 1,
+      "message": "Is this already done?",
+      "range": {
+        "startLine": 46,
+        "startChar": 29,
+        "endLine": 46,
+        "endChar": 62
+      },
+      "revId": "f625dfb11a20189bd503124107b3b191afffbefa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a3193aa_b1a9178b",
+        "filename": "secure_fw/spm/core/psa_call_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-30T08:39:01Z",
+      "side": 1,
+      "message": "Should be done in the previous patch.",
+      "range": {
+        "startLine": 237,
+        "startChar": 25,
+        "endLine": 237,
+        "endChar": 69
+      },
+      "revId": "f625dfb11a20189bd503124107b3b191afffbefa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61d8c324_409a69c5",
+        "filename": "secure_fw/spm/core/tfm_rpc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-30T08:39:01Z",
+      "side": 1,
+      "message": "I don\u0027t get it.\nCould you explain on how this works?",
+      "range": {
+        "startLine": 68,
+        "startChar": 26,
+        "endLine": 68,
+        "endChar": 69
+      },
+      "revId": "f625dfb11a20189bd503124107b3b191afffbefa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb06323b_c35393ac",
+        "filename": "secure_fw/spm/include/ffm/agent_api.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-30T08:39:01Z",
+      "side": 1,
+      "message": "I guess this should be `in_vecs[PSA_MAX_IOVEC]`",
+      "range": {
+        "startLine": 19,
+        "startChar": 26,
+        "endLine": 19,
+        "endChar": 27
+      },
       "revId": "f625dfb11a20189bd503124107b3b191afffbefa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
