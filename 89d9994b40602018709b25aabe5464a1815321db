@@ -146,6 +146,30 @@
       },
       "revId": "89d9994b40602018709b25aabe5464a1815321db",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a9b3e4d_d1a9e2c4",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-30T07:14:13Z",
+      "side": 1,
+      "message": "I\u0027d strongly recommended to keep the comment.\nHow can a user understand why PSA Arch Crypto tests shall not be enabled with TF-M Profiles?\n\nDon\u0027t miss up comment with commit message. When this commit is merged, users can only see this comment for help. How should users know a commit message explains it? It is not user-friendly to ask them to search for commit message.",
+      "parentUuid": "120ad983_3343c058",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 74
+      },
+      "revId": "89d9994b40602018709b25aabe5464a1815321db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
