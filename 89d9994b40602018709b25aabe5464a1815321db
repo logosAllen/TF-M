@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b2b13983_6b1a2218",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-08-30T07:04:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9dfc2c7e_c800e096",
+      "range": {
+        "startLine": 7,
+        "startChar": 6,
+        "endLine": 7,
+        "endChar": 35
+      },
+      "revId": "89d9994b40602018709b25aabe5464a1815321db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1d8bf103_5fa680db",
         "filename": "config/check_config.cmake",
         "patchSetId": 3
@@ -90,6 +114,30 @@
       "writtenOn": "2023-08-30T06:55:31Z",
       "side": 1,
       "message": "Remove it. It is explained in commit message and it is clear when user is reading the code here.",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 74
+      },
+      "revId": "89d9994b40602018709b25aabe5464a1815321db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "120ad983_3343c058",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-08-30T07:04:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "06ddd38b_b8ce81ae",
       "range": {
         "startLine": 47,
         "startChar": 2,
