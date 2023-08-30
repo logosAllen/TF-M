@@ -162,6 +162,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a069e1d_d784c9c5",
+        "filename": "secure_fw/spm/core/interrupt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-08-30T06:20:21Z",
+      "side": 1,
+      "message": "Finally, I renamed it arch_update_process_sp:\n\n- Use \u0027sp\u0027 to indicate this operation is towards the hardware register;\n- Use \u0027process\u0027 to indicate it is for user application process (There are scenarios that isolation is applied to make user application in a process instead of thread, TFM is a good example).",
+      "parentUuid": "264e6650_69756c57",
+      "range": {
+        "startLine": 111,
+        "startChar": 4,
+        "endLine": 111,
+        "endChar": 28
+      },
+      "revId": "346745c332b0b4320000ed72bc8c3b2ee0bb7938",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "48d73b71_d65ca0a3",
         "filename": "secure_fw/spm/include/tfm_arch_v8m.h",
         "patchSetId": 1
