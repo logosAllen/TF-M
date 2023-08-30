@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ebc0fa5_7adf7427",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-30T08:13:36Z",
+      "side": 1,
+      "message": "`caller`?",
+      "range": {
+        "startLine": 13,
+        "startChar": 57,
+        "endLine": 13,
+        "endChar": 61
+      },
+      "revId": "09adc6cf1a5827aba38e56e1d73d48899a37eacc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f99d9467_87d824fe",
+        "filename": "interface/include/tfm_psa_call_pack.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-30T08:13:36Z",
+      "side": 1,
+      "message": "What does this mean?",
+      "range": {
+        "startLine": 34,
+        "startChar": 3,
+        "endLine": 34,
+        "endChar": 48
+      },
+      "revId": "09adc6cf1a5827aba38e56e1d73d48899a37eacc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "906b977e_b2804982",
+        "filename": "secure_fw/spm/core/psa_call_api.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-30T08:13:36Z",
+      "side": 1,
+      "message": "Is it necessary to `\u003d {0}` to initialize as I see the memset(0) is removed.",
+      "range": {
+        "startLine": 27,
+        "startChar": 40,
+        "endLine": 27,
+        "endChar": 42
+      },
+      "revId": "09adc6cf1a5827aba38e56e1d73d48899a37eacc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85acc7d4_a9b66011",
+        "filename": "secure_fw/spm/core/psa_call_api.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-30T08:13:36Z",
+      "side": 1,
+      "message": "It took me a while to figure out what this `vectors` is.\nPlease be more specific, e.g. `psa_in/out vectors`.",
+      "range": {
+        "startLine": 224,
+        "startChar": 17,
+        "endLine": 224,
+        "endChar": 24
+      },
+      "revId": "09adc6cf1a5827aba38e56e1d73d48899a37eacc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53df6e62_7e0b7225",
+        "filename": "secure_fw/spm/core/psa_call_api.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-30T08:13:36Z",
+      "side": 1,
+      "message": "Is it reliable?\nDo you need to discard the NS DES bit?",
+      "range": {
+        "startLine": 225,
+        "startChar": 8,
+        "endLine": 225,
+        "endChar": 26
+      },
+      "revId": "09adc6cf1a5827aba38e56e1d73d48899a37eacc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
