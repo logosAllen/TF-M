@@ -217,6 +217,24 @@
       "parentUuid": "48d73b71_d65ca0a3",
       "revId": "346745c332b0b4320000ed72bc8c3b2ee0bb7938",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79da95fe_b374c728",
+        "filename": "secure_fw/spm/include/tfm_arch_v8m.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-08-30T07:54:15Z",
+      "side": 1,
+      "message": "\u003e Can you help to check if we are using MSP, the PSP check would trigger?\n\nNo, it wouldn\u0027t be triggered.",
+      "parentUuid": "4d15d574_62fb4002",
+      "revId": "346745c332b0b4320000ed72bc8c3b2ee0bb7938",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
