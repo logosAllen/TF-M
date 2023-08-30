@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ef88d9c_f36007ee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-08-30T09:50:05Z",
+      "side": 1,
+      "message": "it is the function name.\n\nOr just: spm_process_in_out_vectors(); (This function is static in this patch, but might be called by agent_api later so it will have a prototype so better assign the namespace: spm).",
+      "parentUuid": "4ebc0fa5_7adf7427",
+      "range": {
+        "startLine": 13,
+        "startChar": 57,
+        "endLine": 13,
+        "endChar": 61
+      },
+      "revId": "09adc6cf1a5827aba38e56e1d73d48899a37eacc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f99d9467_87d824fe",
         "filename": "interface/include/tfm_psa_call_pack.h",
         "patchSetId": 6
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-30T08:13:36Z",
       "side": 1,
       "message": "What does this mean?",
+      "range": {
+        "startLine": 34,
+        "startChar": 3,
+        "endLine": 34,
+        "endChar": 48
+      },
+      "revId": "09adc6cf1a5827aba38e56e1d73d48899a37eacc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcbad3b0_5e854224",
+        "filename": "interface/include/tfm_psa_call_pack.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-08-30T09:50:05Z",
+      "side": 1,
+      "message": "inline assembly would reference this. If you include shit operations then inline assembly would be trouble.",
+      "parentUuid": "f99d9467_87d824fe",
       "range": {
         "startLine": 34,
         "startChar": 3,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0c058a3e_5b4c3dd2",
+        "filename": "secure_fw/spm/core/psa_call_api.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-08-30T09:50:05Z",
+      "side": 1,
+      "message": "No. Only valid slots are copied into the message and the message is cleared already.",
+      "parentUuid": "906b977e_b2804982",
+      "range": {
+        "startLine": 27,
+        "startChar": 40,
+        "endLine": 27,
+        "endChar": 42
+      },
+      "revId": "09adc6cf1a5827aba38e56e1d73d48899a37eacc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85acc7d4_a9b66011",
         "filename": "secure_fw/spm/core/psa_call_api.c",
         "patchSetId": 6
@@ -83,6 +155,30 @@
       "writtenOn": "2023-08-30T08:13:36Z",
       "side": 1,
       "message": "It took me a while to figure out what this `vectors` is.\nPlease be more specific, e.g. `psa_in/out vectors`.",
+      "range": {
+        "startLine": 224,
+        "startChar": 17,
+        "endLine": 224,
+        "endChar": 24
+      },
+      "revId": "09adc6cf1a5827aba38e56e1d73d48899a37eacc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0809803c_0fa6c9f8",
+        "filename": "secure_fw/spm/core/psa_call_api.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-08-30T09:50:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "85acc7d4_a9b66011",
       "range": {
         "startLine": 224,
         "startChar": 17,
@@ -106,6 +202,30 @@
       "writtenOn": "2023-08-30T08:13:36Z",
       "side": 1,
       "message": "Is it reliable?\nDo you need to discard the NS DES bit?",
+      "range": {
+        "startLine": 225,
+        "startChar": 8,
+        "endLine": 225,
+        "endChar": 26
+      },
+      "revId": "09adc6cf1a5827aba38e56e1d73d48899a37eacc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da56935d_a35d6f9c",
+        "filename": "secure_fw/spm/core/psa_call_api.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-08-30T09:50:05Z",
+      "side": 1,
+      "message": "If there are no vectors, then NS DES bit should not be set.\n\nWell, here missed one type case as type is signed.",
+      "parentUuid": "53df6e62_7e0b7225",
       "range": {
         "startLine": 225,
         "startChar": 8,
