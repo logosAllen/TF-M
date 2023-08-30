@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87e71d9c_0c7e3c63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-08-30T08:51:55Z",
+      "side": 1,
+      "message": "Well, most of my suggestions were for the two continuous `#endif`.\nI guess that\u0027s worth adding the annotations.\n\nAs for the #else part, it\u0027s hard to define what\u0027s the threshold of the number of lines between the #if and #else that the annotations should be added.\nThere is only one cased I commented and it\u0027s because I saw the annotation was added for the other #else nearby. So I think it\u0027s better to be aligned.",
+      "parentUuid": "676dfeff_25362162",
+      "revId": "7090d737fa756ebc242a38027fd9fc1732bb1634",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "868c7ed4_d6bab7df",
