@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faa02732_163721a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-08-31T03:21:16Z",
+      "side": 1,
+      "message": "Looks fine, because of dependencies, some parts still use shortcut such as SPM context. Let\u0027s do it in a followed patch.",
+      "revId": "28112d8d32429187ea2fe8bfb8bf8ed131438dfd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
