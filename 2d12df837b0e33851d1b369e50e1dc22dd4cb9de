@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29151d2a_f8b0e436",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-31T07:14:10Z",
+      "side": 1,
+      "message": "I\u0027m confused why you guys love deleting comments.\n\nIt is very difficult for me to understand those assembly code, without enough comments.\nPlease add comments for those critical assembly operation as many as you can.\n\nFor example, why you move backward 4 words on the stack? What was stored in these 4 words? Why are they just left behind?",
+      "revId": "2d12df837b0e33851d1b369e50e1dc22dd4cb9de",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5b4dd31_ebb4505d",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-31T07:14:10Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "2d12df837b0e33851d1b369e50e1dc22dd4cb9de",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
