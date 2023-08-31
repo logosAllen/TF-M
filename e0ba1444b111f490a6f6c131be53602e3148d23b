@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6b8f8811_85be3c67",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-08-31T06:34:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90440230_3dbadda0",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "e0ba1444b111f490a6f6c131be53602e3148d23b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ad1a1ff9_b1864848",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -54,6 +78,30 @@
       "writtenOn": "2023-08-31T03:25:08Z",
       "side": 1,
       "message": "What\u0027s in [SP]? Can you pls add a comment?",
+      "range": {
+        "startLine": 153,
+        "startChar": 17,
+        "endLine": 153,
+        "endChar": 21
+      },
+      "revId": "e0ba1444b111f490a6f6c131be53602e3148d23b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e431462e_d0e77ccf",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-08-31T06:34:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8ba1d79_f5ae38d3",
       "range": {
         "startLine": 153,
         "startChar": 17,
@@ -113,6 +161,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77c55f32_e22d6372",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-08-31T06:34:42Z",
+      "side": 1,
+      "message": "deleted",
+      "parentUuid": "21be3617_f5e122ba",
+      "range": {
+        "startLine": 159,
+        "startChar": 66,
+        "endLine": 159,
+        "endChar": 80
+      },
+      "revId": "e0ba1444b111f490a6f6c131be53602e3148d23b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "87edc457_86f7e4d8",
         "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
         "patchSetId": 3
@@ -124,6 +196,24 @@
       "writtenOn": "2023-08-31T03:25:08Z",
       "side": 1,
       "message": "Please add back comments",
+      "revId": "e0ba1444b111f490a6f6c131be53602e3148d23b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6818c2f3_5da6c32e",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-08-31T06:34:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87edc457_86f7e4d8",
       "revId": "e0ba1444b111f490a6f6c131be53602e3148d23b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -141,6 +231,30 @@
       "writtenOn": "2023-08-15T03:22:11Z",
       "side": 1,
       "message": "NIT: Indention alignments (with the above line).",
+      "range": {
+        "startLine": 137,
+        "startChar": 24,
+        "endLine": 137,
+        "endChar": 25
+      },
+      "revId": "e0ba1444b111f490a6f6c131be53602e3148d23b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0706e925_ae156991",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-08-31T06:34:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aff256fe_e18b3b0a",
       "range": {
         "startLine": 137,
         "startChar": 24,
