@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8ba1d79_f5ae38d3",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-31T03:25:08Z",
+      "side": 1,
+      "message": "What\u0027s in [SP]? Can you pls add a comment?",
+      "range": {
+        "startLine": 153,
+        "startChar": 17,
+        "endLine": 153,
+        "endChar": 21
+      },
+      "revId": "e0ba1444b111f490a6f6c131be53602e3148d23b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8ce67080_38f6c7ce",
         "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
         "patchSetId": 3
@@ -84,6 +107,23 @@
         "endLine": 159,
         "endChar": 80
       },
+      "revId": "e0ba1444b111f490a6f6c131be53602e3148d23b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87edc457_86f7e4d8",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-08-31T03:25:08Z",
+      "side": 1,
+      "message": "Please add back comments",
       "revId": "e0ba1444b111f490a6f6c131be53602e3148d23b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
