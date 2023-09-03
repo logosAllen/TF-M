@@ -48,7 +48,7 @@ uint32_t scheduler_lock = SCHEDULER_UNLOCKED;
 #if CONFIG_TFM_SPM_BACKEND_IPC == 1
 
 __naked
-void arch_cross_call(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+void tfm_arch_thread_fn_call(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     __asm volatile(
         "   push    {r4-r6, lr}             \n"
@@ -66,7 +66,9 @@ void arch_cross_call(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
                                                  * avoid potential stack
                                                  * overflow.
                                                  */
-        "   movne   sp, r0                  \n" /* To SPM stack */
+        "   movne   sp, r0                  \n" /* Switch to the SPM stack if
+                                                 * caller is NOT NS agent.
+                                                 */
         "   msrne   psplim, r1              \n"
         "   cpsie   i                       \n"
         "   isb                             \n"
