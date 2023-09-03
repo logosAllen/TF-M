@@ -18,6 +18,7 @@
 #include "svc_num.h"
 #include "tfm_arch.h"
 #include "tfm_hal_device_header.h"
+#include "tfm_thread_fn_calls.h"
 #include "tfm_svcalls.h"
 #include "utilities.h"
 #include "core_ext.h"
@@ -38,8 +39,8 @@ uint32_t scheduler_lock = SCHEDULER_UNLOCKED;
 #if CONFIG_TFM_SPM_BACKEND_IPC == 1
 
 #pragma required = ipc_schedule
-#pragma required = cross_call_entering_c
-#pragma required = cross_call_exiting_c
+#pragma required = thread_fn_call_entering
+#pragma required = thread_fn_call_exiting
 
 #endif /* CONFIG_TFM_SPM_BACKEND_IPC == 1*/
 
@@ -48,14 +49,14 @@ uint32_t scheduler_lock = SCHEDULER_UNLOCKED;
 #if CONFIG_TFM_SPM_BACKEND_IPC == 1
 
 __naked
-void arch_cross_call(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+void tfm_arch_thread_fn_call(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     __asm volatile(
         "   push    {r4-r6, lr}             \n"
         "   push    {r0-r4, r12}            \n"
         "   cpsid   i                       \n"
         "   isb                             \n"
-        "   bl      cross_call_entering_c   \n" /* r0: new SP, r1: new PSPLIM */
+        "   bl      thread_fn_call_entering \n" /* r0: new SP, r1: new PSPLIM */
         "   mrs     r5, psplim              \n"
         "   mov     r6, sp                  \n"
         "   cmp     r0, #0                  \n"
@@ -66,7 +67,9 @@ void arch_cross_call(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
                                                  * avoid potential stack
                                                  * overflow.
                                                  */
-        "   movne   sp, r0                  \n" /* To SPM stack */
+        "   movne   sp, r0                  \n" /* Switch to the SPM stack if
+                                                 * caller is NOT NS agent.
+                                                 */
         "   msrne   psplim, r1              \n"
         "   cpsie   i                       \n"
         "   isb                             \n"
@@ -76,8 +79,8 @@ void arch_cross_call(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
         "   blx     r12                     \n"
         "   cpsid   i                       \n"
         "   isb                             \n"
-        "   bl      cross_call_exiting_c    \n"
-        "   mov     r2, #0                  \n" /* Back to caller new stack */
+        "   bl      thread_fn_call_exiting  \n"
+        "   mov     r2, #0                  \n" /* Back to caller stack */
         "   msr     psplim, r2              \n"
         "   mov     sp, r6                  \n"
         "   msr     psplim, r5              \n"

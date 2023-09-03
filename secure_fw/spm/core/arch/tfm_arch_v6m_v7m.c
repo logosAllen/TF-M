@@ -12,6 +12,7 @@
 #include "spm.h"
 #include "tfm_arch.h"
 #include "tfm_hal_device_header.h"
+#include "tfm_thread_fn_calls.h"
 #include "tfm_svcalls.h"
 #include "svc_num.h"
 
@@ -34,8 +35,8 @@ uint32_t scheduler_lock = SCHEDULER_UNLOCKED;
 #if CONFIG_TFM_SPM_BACKEND_IPC == 1
 
 #pragma required = ipc_schedule
-#pragma required = cross_call_entering_c
-#pragma required = cross_call_exiting_c
+#pragma required = thread_fn_call_entering
+#pragma required = thread_fn_call_exiting
 
 #endif /* CONFIG_TFM_SPM_BACKEND_IPC == 1*/
 
@@ -44,7 +45,7 @@ uint32_t scheduler_lock = SCHEDULER_UNLOCKED;
 #if CONFIG_TFM_SPM_BACKEND_IPC == 1
 
 __naked
-void arch_cross_call(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
+void tfm_arch_thread_fn_call(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
 {
     __asm volatile(
         SYNTAX_UNIFIED
@@ -53,11 +54,13 @@ void arch_cross_call(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
         "   push   {r0-r5}                  \n"
         "   cpsid  i                        \n"
         "   isb                             \n"
-        "   bl     cross_call_entering_c    \n" /* r0: new SP */
+        "   bl     thread_fn_call_entering  \n" /* r0: new SP */
         "   cmp    r0, #0                   \n"
         "   beq    v6v7_branch_to_target    \n"
         "   mov    r6, sp                   \n"
-        "   mov    sp, r0                   \n" /* switch stack */
+        "   mov    sp, r0                   \n" /* Switch to the SPM stack if
+                                                 * caller is NOT an NS agent.
+                                                 */
         "v6v7_branch_to_target:             \n"
         "   cpsie  i                        \n"
         "   isb                             \n"
@@ -67,8 +70,8 @@ void arch_cross_call(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
         "   blx    r4                       \n"
         "   cpsid  i                        \n"
         "   isb                             \n"
-        "   bl     cross_call_exiting_c     \n"
-        "   mov    sp, r6                   \n" /* switch stack */
+        "   bl     thread_fn_call_exiting   \n"
+        "   mov    sp, r6                   \n" /* Back to caller stack */
         "   cpsie  i                        \n"
         "   isb                             \n"
         "   pop    {r4-r6, pc}              \n"

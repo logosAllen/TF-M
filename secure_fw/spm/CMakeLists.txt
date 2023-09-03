@@ -47,7 +47,7 @@ target_sources(tfm_spm
         core/arch/tfm_arch.c
         core/main.c
         core/spm_ipc.c
-        $<$<BOOL:${CONFIG_TFM_SPM_BACKEND_IPC}>:core/spm_cross_call.c>
+        $<$<BOOL:${CONFIG_TFM_SPM_BACKEND_IPC}>:core/tfm_thread_fn_calls.c>
         core/rom_loader.c
         core/psa_api.c
         core/psa_call_api.c

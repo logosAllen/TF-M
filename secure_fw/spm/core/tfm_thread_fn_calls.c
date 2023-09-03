@@ -5,7 +5,6 @@
  *
  */
 
-#include <stdint.h>
 #include "config_impl.h"
 #include "compiler_ext_defs.h"
 #include "current.h"
@@ -15,9 +14,10 @@
 #include "ffm/psa_api.h"
 #include "internal_status_code.h"
 #include "aapcs_local.h"
+#include "tfm_thread_fn_calls.h"
 
 __used
-uint64_t cross_call_entering_c(void)
+uint64_t thread_fn_call_entering(void)
 {
     struct partition_t *caller = GET_CURRENT_COMPONENT();
     uint32_t sp = 0, sp_limit = 0;
@@ -46,7 +46,7 @@ uint64_t cross_call_entering_c(void)
 }
 
 __used
-psa_status_t cross_call_exiting_c(psa_status_t status)
+psa_status_t thread_fn_call_exiting(psa_status_t status)
 {
     uint32_t sched_attempted;
 
