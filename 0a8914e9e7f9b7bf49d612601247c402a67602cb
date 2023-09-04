@@ -26,6 +26,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "012b79c4_834f9b9f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-09-04T05:50:14Z",
+      "side": 1,
+      "message": "I think here it works on isolation level 2/3.\n\nDoes the \u0027final part\u0027 mean the following SPM program? If so, I think the \u0027following part\u0027 is better.",
+      "range": {
+        "startLine": 11,
+        "startChar": 7,
+        "endLine": 11,
+        "endChar": 21
+      },
+      "revId": "0a8914e9e7f9b7bf49d612601247c402a67602cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "467ad6c0_e7c7e279",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-09-04T05:50:14Z",
+      "side": 1,
+      "message": "It just explains what you have done in this patch. Can you give some background of this patch and the reason of the change?",
+      "range": {
+        "startLine": 9,
+        "startChar": 3,
+        "endLine": 11,
+        "endChar": 37
+      },
+      "revId": "0a8914e9e7f9b7bf49d612601247c402a67602cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff1cf78c_0b21a9a6",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-09-04T05:50:14Z",
+      "side": 1,
+      "message": "Could you try to avoid using public variables?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 0
+      },
+      "revId": "0a8914e9e7f9b7bf49d612601247c402a67602cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "274c13ef_13c9f868",
         "filename": "secure_fw/spm/core/backend_sfn.c",
         "patchSetId": 2
