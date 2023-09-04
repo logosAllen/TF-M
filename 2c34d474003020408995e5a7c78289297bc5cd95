@@ -16,6 +16,92 @@
       "message": "Could help to reply to the previous comments even though you might addressed some of them in your new patchset?",
       "revId": "2c34d474003020408995e5a7c78289297bc5cd95",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2e5fbe0_94d0d7d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-04T09:19:53Z",
+      "side": 1,
+      "message": "This patch is a bit handcraft and just can work. Please study the comments and create an well-abstracted version.",
+      "revId": "2c34d474003020408995e5a7c78289297bc5cd95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af665cec_44019d19",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-04T09:19:53Z",
+      "side": 1,
+      "message": "We applied this check is because SFN model aligns with IPC model mostly. (The reason why we are returning a EXC_RETURN pattern is because we want to use the exception routine to NS Agent). Now it is the time to change it since you are decoupling it from IPC model.\n\nAs the SFN partitions are placed in storage sorted by order (priority), so just apply a sequential initialization should be fine. Check the tooling and search \u0027part_load_priority_lowest\u0027 to know the partitions are assembled into the final image.",
+      "range": {
+        "startLine": 143,
+        "startChar": 8,
+        "endLine": 143,
+        "endChar": 19
+      },
+      "revId": "2c34d474003020408995e5a7c78289297bc5cd95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "423efc20_2254ebd0",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-04T09:19:53Z",
+      "side": 1,
+      "message": "As SFN model start up with a thread mode + MSP, here what you need to do is to:\n\n1. Reset MSP to initial;\n2. Set SP to PSP;\n3. Jump to the routine \u0027spm_thread_fn\u0027.\n\nThese 3 steps might need to be put in one segment of assembly code somewhere in the arch. Do not manipulate architecture registers  here in this backend source.",
+      "range": {
+        "startLine": 163,
+        "startChar": 9,
+        "endLine": 163,
+        "endChar": 27
+      },
+      "revId": "2c34d474003020408995e5a7c78289297bc5cd95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e140aa5f_fd6bc0bb",
+        "filename": "secure_fw/spm/core/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-04T09:19:53Z",
+      "side": 1,
+      "message": "I think here we might need to define different routines for respective models:\n\n  #ifdef SFN\n  #defien SPM_INIT()  spm_init() /* Renamed from tfm_spm_init(); */\n  #else\n  #define SPM_INIT()  __asm volatile (\u0027 copy the content of tfm_core_handler_mode into here\u0027)\n\nThen the routine would be:\n\n  SPM_INIT() -----+-[IPC]-SVC-\u003espm_init()-\u003e tfm_arch_free_msp_and_exc_ret -\u003e EXC_RETURN to PendSV\n                  |\n                  +-[SFN]-----\u003espm_init()-\u003e assembly to call spm_thread_fn",
+      "range": {
+        "startLine": 134,
+        "startChar": 4,
+        "endLine": 134,
+        "endChar": 16
+      },
+      "revId": "2c34d474003020408995e5a7c78289297bc5cd95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
