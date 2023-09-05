@@ -16,6 +16,24 @@
       "message": "Just out of curiosity: any particular motivation to update this code?",
       "revId": "f6bf80a6483847ffddf9c82e5a8c3050cd774169",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26d66b94_2c82e7de",
+        "filename": "secure_fw/partitions/initial_attestation/attest_token_encode.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-09-05T09:28:04Z",
+      "side": 0,
+      "message": "Since there were only two possible places to return from function, to simply the code, I removed this variable \u0027return_value\u0027.",
+      "parentUuid": "faf1e4ea_e2112057",
+      "revId": "f6bf80a6483847ffddf9c82e5a8c3050cd774169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
