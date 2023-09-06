@@ -54,7 +54,7 @@ void arch_cross_call(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
         "   push   {r0-r5}                  \n"
         "   cpsid  i                        \n"
         "   isb                             \n"
-        "   bl     cross_call_entering_c    \n" /* r0: new SP, r1: new PSPLIM */
+        "   bl     arch_spm_check_stack     \n" /* r0: new SP, r1: new PSPLIM */
         "   mrs    r6, psplim               \n"
         "   mov    r7, sp                   \n"
         "   cmp    r0, #0                   \n"
@@ -76,7 +76,7 @@ void arch_cross_call(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
         "   blx    r5                       \n"
         "   cpsid  i                        \n"
         "   isb                             \n"
-        "   bl     cross_call_exiting_c     \n"
+        "   bl     arch_spm_check_return    \n"
         "   movs   r2, #0                   \n" /* Back to caller new stack */
         "   msr    psplim, r2               \n"
         "   mov    sp, r7                   \n"
