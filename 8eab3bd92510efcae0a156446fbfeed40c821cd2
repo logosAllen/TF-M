@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "27325388_37cdb2c7",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-06T16:24:48Z",
+      "side": 1,
+      "message": "The first part is correct - this extra space is used by the hardware to perform the reduction, so the software should only use/view the amount of bytes it requested in pka_init.",
+      "parentUuid": "14425f29_d74564e4",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "8eab3bd92510efcae0a156446fbfeed40c821cd2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a51d253_4986e1e8",
         "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
         "patchSetId": 3
@@ -71,6 +95,30 @@
       "writtenOn": "2023-08-30T11:17:34Z",
       "side": 1,
       "message": "probably redundant, as we discussed offline.",
+      "range": {
+        "startLine": 124,
+        "startChar": 4,
+        "endLine": 124,
+        "endChar": 24
+      },
+      "revId": "8eab3bd92510efcae0a156446fbfeed40c821cd2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e672a1f_3ee4717a",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-06T16:24:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a51d253_4986e1e8",
       "range": {
         "startLine": 124,
         "startChar": 4,
@@ -175,6 +223,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce220937_8fa323e8",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-06T16:24:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34c5dcad_270b8a6c",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 16
+      },
+      "revId": "8eab3bd92510efcae0a156446fbfeed40c821cd2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b72c800_a11a1566",
@@ -198,6 +270,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c84ef276_ed7c4915",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-06T16:24:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b72c800_a11a1566",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 26
+      },
+      "revId": "8eab3bd92510efcae0a156446fbfeed40c821cd2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d0d16f0_c7c51ebc",
@@ -211,6 +307,30 @@
       "writtenOn": "2023-08-30T11:17:34Z",
       "side": 1,
       "message": "cc3xx_pka_reg_id_t",
+      "range": {
+        "startLine": 38,
+        "startChar": 17,
+        "endLine": 38,
+        "endChar": 33
+      },
+      "revId": "8eab3bd92510efcae0a156446fbfeed40c821cd2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27495ee8_80d1211d",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-06T16:24:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d0d16f0_c7c51ebc",
       "range": {
         "startLine": 38,
         "startChar": 17,
