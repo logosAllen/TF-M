@@ -37,6 +37,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8625f2d_2f12ee8e",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-09-06T09:49:11Z",
+      "side": 1,
+      "message": "-\u003e \"*a* specific\"\n\nAlso you can probably remove \"set\"",
+      "revId": "0c1865e956d668f60f0649a36f48fec22771f8c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29b91c99_a0d2440d",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-09-06T09:49:11Z",
+      "side": 1,
+      "message": "I think \"This specific ``Agent API``...\" or \"These specific ``Agent API`` functions...\" would be better (the singular agent API, which is part of the overall TF-M API, contains multiple functions)",
+      "revId": "0c1865e956d668f60f0649a36f48fec22771f8c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d3da7322_bc3e7c53",
         "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
         "patchSetId": 7
@@ -807,6 +841,23 @@
         "endLine": 194,
         "endChar": 18
       },
+      "revId": "0c1865e956d668f60f0649a36f48fec22771f8c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbafd771_2a8ec7df",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-09-06T09:49:11Z",
+      "side": 1,
+      "message": "typo \"agrument\"",
       "revId": "0c1865e956d668f60f0649a36f48fec22771f8c4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
