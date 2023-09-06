@@ -347,4 +347,17 @@ uint32_t tfm_arch_trigger_pendsv(void);
  */
 void arch_cross_call(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3);
 
+/*
+ * Executes with interrupt unmasked.Check the necessity of switching to SPM
+ * stack and lock scheduler. Return value is the pair of SPM SP and PSPLIM if
+ * necessary. Otherwise, zeros.
+ */
+uint64_t arch_spm_check_stack(void);
+
+/*
+ * Executes with interrupt masked.
+ * Check return value from backend and trigger scheduler in PendSV if necessary.
+ */
+uint32_t arch_spm_check_return(uint32_t result);
+
 #endif
