@@ -53,7 +53,7 @@ void arch_cross_call(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
         "   push   {r0-r5}                  \n"
         "   cpsid  i                        \n"
         "   isb                             \n"
-        "   bl     cross_call_entering_c    \n" /* r0: new SP */
+        "   bl     arch_spm_check_stack     \n" /* r0: new SP */
         "   cmp    r0, #0                   \n"
         "   beq    v6v7_branch_to_target    \n"
         "   mov    r6, sp                   \n"
@@ -67,7 +67,7 @@ void arch_cross_call(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
         "   blx    r4                       \n"
         "   cpsid  i                        \n"
         "   isb                             \n"
-        "   bl     cross_call_exiting_c     \n"
+        "   bl     arch_spm_check_return    \n"
         "   mov    sp, r6                   \n" /* switch stack */
         "   cpsie  i                        \n"
         "   isb                             \n"
