@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eb8cc88_5c5c5795",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-06T09:41:05Z",
+      "side": 1,
+      "message": "Replied important comments.\n\nUnion is to connect variable numbers of psa_invec and psa_outvec. It looks a bit strange (rarely to see) but I want to keep the \u0027const\u0027 (perform read-only check) qualifier in psa_invec as the hint for \u0027input\u0027. Or we can just define a new type (Exactly the same as psa_outvec) to avoid union type but lose the \u0027read-only\u0027 hint for input vectors.\n\nWell, if union is quite strange then let\u0027s define a new type, and require a sequence that input vectors must be put ahead and perform the read-only check for input vectors.\n\nIdeas?",
+      "revId": "0c1865e956d668f60f0649a36f48fec22771f8c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3da7322_bc3e7c53",
@@ -301,6 +318,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5fa04990_101a5dc6",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-06T09:41:05Z",
+      "side": 1,
+      "message": "Are you suggesting supporting NSPE-organized vectors only and removing the agent assembling option?\n\nThere are cases like PSoC that assemble the vectors in FFM-defined format, and there are other cases like CS1K has a copy for OUTVEC in the agent and \u0027memcpy\u0027 back to the NS client after the secure access is replied - then for this OUTVEC, there would be issues when performing memory checks towards it on the platform respectively - SPM needs to know the memory attribute of the OUTVEC (S or NS) for checking, and the agent is the right person to tell SPM this information (And it is a duty as it can represent NS clients).\n\nThere are just several lines checking \u0027control\u0027 and assigning corresponding flags for mem-check HAL so it should be fine for performance.\n\nTurn to the agents\u0027 local vector assembling - we can not require the mailbox to align with FFM-defined style, As far as I know, there are platforms that do have limitations in protocol/hardware (For example, the data interface is FIFO-like, instead of memory-address-based). It would be the communication/protocol libraries\u0027 difficulty when doing the translating, but not Agent API\u0027s - for those FFM-style compliant implementations, there are tiny costs only (mentioned in the above paragraph).",
+      "parentUuid": "0a1bcfbe_1463010c",
+      "range": {
+        "startLine": 117,
+        "startChar": 7,
+        "endLine": 117,
+        "endChar": 27
+      },
+      "revId": "0c1865e956d668f60f0649a36f48fec22771f8c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5888ae42_9a610277",
         "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
         "patchSetId": 7
@@ -572,6 +613,30 @@
       "side": 1,
       "message": "I might misunderstand something.\n\nIf an union is used, how can the S side distinguish whether it is a invec or outvec inside a client_vector union in a client_vector array?\nIt requires a further policy to explicitly enforces, for example, that invec must be placed before outvec.\n\nBesides, current client_vectors defines pointers to vecs while this proposal directly includes instance instead.\nIt doesn\u0027t actually save memory.",
       "parentUuid": "e2d231eb_062727d9",
+      "range": {
+        "startLine": 172,
+        "startChar": 2,
+        "endLine": 172,
+        "endChar": 8
+      },
+      "revId": "0c1865e956d668f60f0649a36f48fec22771f8c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2a9a6af_113bd0de",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-06T09:41:05Z",
+      "side": 1,
+      "message": "Introducing two extra pointers for psa_invec and psa_outvec in \u0027client_vector\u0027 causes more time memory-check (Check client vector -\u003e copy to local -\u003e check psa_invec pointer -\u003e copy to local -\u003e check psa_outvec -\u003e copy to local).\n\nUsing a combined type for psa_invec/psa_outvec INSTANCEs is to make variable length vector array possible.\n\nYes, it does require putting psa_invec before psa_outvec. Compared to allowing free/interleaved vectors, requiring a sequence is efficient. This part needs to be emphasized somewhere in the document.",
+      "parentUuid": "8fdcef9d_dbccb6a7",
       "range": {
         "startLine": 172,
         "startChar": 2,
