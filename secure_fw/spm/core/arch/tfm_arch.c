@@ -5,7 +5,11 @@
  *
  */
 
+#include "aapcs_local.h"
 #include "compiler_ext_defs.h"
+#include "ffm/psa_api.h"
+#include "ffm/backend.h"
+#include "internal_status_code.h"
 #include "security_defs.h"
 #include "tfm_arch.h"
 #include "tfm_core_trustzone.h"
@@ -90,7 +94,57 @@ __naked uint32_t tfm_arch_trigger_pendsv(void)
         "bx      lr                                    \n"
     );
 }
+
+uint64_t arch_spm_check_stack(void)
+{
+    struct partition_t *caller = GET_CURRENT_COMPONENT();
+    uint32_t sp = 0;
+    uint32_t sp_limit = 0;
+    AAPCS_DUAL_U32_T spm_stack_info;
+
+#if TFM_ISOLATION_LEVEL == 1
+    /* PSA APIs must be called from Thread mode */
+    if (__get_active_exc_num() != EXC_NUM_THREAD_MODE) {
+        tfm_core_panic();
+    }
 #endif
+
+    /*
+     * Check if caller stack is within SPM stack. If not, then stack needs to
+     * switch. Otherwise, return zeros.
+     */
+    if ((caller->ctx_ctrl.sp <= SPM_THREAD_CONTEXT->sp_limit) ||
+        (caller->ctx_ctrl.sp >  SPM_THREAD_CONTEXT->sp_base)) {
+        sp       = SPM_THREAD_CONTEXT->sp;
+        sp_limit = SPM_THREAD_CONTEXT->sp_limit;
+    }
+
+    AAPCS_DUAL_U32_SET(spm_stack_info, sp, sp_limit);
+
+    arch_acquire_sched_lock();
+
+    return AAPCS_DUAL_U32_AS_U64(spm_stack_info);
+}
+
+uint32_t arch_spm_check_return(uint32_t result)
+{
+    uint32_t sched_attempted;
+
+    spm_handle_programmer_errors(result);
+
+    /* Release scheduler lock and check the record of schedule attempt. */
+    sched_attempted = arch_release_sched_lock();
+
+    /* Interrupt is masked, PendSV will not happen immediately. */
+    if (result == STATUS_NEED_SCHEDULE ||
+        sched_attempted == SCHEDULER_ATTEMPTED) {
+        tfm_arch_trigger_pendsv();
+    }
+
+    return result;
+}
+
+#endif /* CONFIG_TFM_SPM_BACKEND_IPC == 1 */
 
 void tfm_arch_init_context(void *p_ctx_ctrl,
                            uintptr_t pfn, void *param, uintptr_t pfnlr)

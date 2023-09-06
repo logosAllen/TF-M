@@ -57,6 +57,10 @@ union u64_in_u32_regs_t {
 #define AAPCS_DUAL_U32_SET_A1(v, a1)                            \
                             (v).u32_regs.r1 = (uint32_t)(a1)
 
+#define AAPCS_DUAL_U32_GET_R0(v) (uint32_t)((v) & 0xFFFFFFFF)
+
+#define AAPCS_DUAL_U32_GET_R1(v) (uint32_t)((v) >> 32)
+
 #define AAPCS_DUAL_U32_AS_U64(v) (v).u64_val
 
 #endif /* __TFM_AAPCS_LOCAL_H__ */
