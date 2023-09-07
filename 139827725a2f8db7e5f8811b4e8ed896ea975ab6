@@ -57,6 +57,24 @@
       "parentUuid": "0b05c1c1_33f0af54",
       "revId": "139827725a2f8db7e5f8811b4e8ed896ea975ab6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f53ba03b_464ac8af",
+        "filename": "secure_fw/spm/ns_client_ext/tfm_ns_ctx.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-09-07T03:36:59Z",
+      "side": 1,
+      "message": "Welcome back.\n\nIt is fine to share the same set of API for on-core and off-core NSPES although it would sound a bit confusing to \"load/save ns context\" in NS mailbox scenario.\n\nWhile IIUC, it is likely that RTOSes already define API to support Cortex-M TrustZone, either by using their own API or by reusing CMSISI ones. It should be more popular to reuse RTOS APIs.\n\nAnother minor issue: you have to maintain 2 separated on-core and off-core implementations of the same set of API, for a RTOS integration or a bare-metal app. It requires to manage which implementation should be activated, by adding additional directives in RTOS/app code.",
+      "parentUuid": "37910baa_dcaea6e8",
+      "revId": "139827725a2f8db7e5f8811b4e8ed896ea975ab6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
