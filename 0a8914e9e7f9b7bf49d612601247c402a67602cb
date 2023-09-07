@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e306ebf7_08194483",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-09-07T05:48:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f926754_1fc3b8ca",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 37
+      },
+      "revId": "0a8914e9e7f9b7bf49d612601247c402a67602cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "012b79c4_834f9b9f",
@@ -70,6 +94,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76c6ff2d_a60652b4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-09-07T05:48:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "012b79c4_834f9b9f",
+      "range": {
+        "startLine": 11,
+        "startChar": 7,
+        "endLine": 11,
+        "endChar": 21
+      },
+      "revId": "0a8914e9e7f9b7bf49d612601247c402a67602cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7219df3_7eb26d06",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-09-07T05:48:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "467ad6c0_e7c7e279",
+      "range": {
+        "startLine": 9,
+        "startChar": 3,
+        "endLine": 11,
+        "endChar": 37
+      },
+      "revId": "0a8914e9e7f9b7bf49d612601247c402a67602cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff1cf78c_0b21a9a6",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-09-04T05:50:14Z",
       "side": 1,
       "message": "Could you try to avoid using public variables?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 0
+      },
+      "revId": "0a8914e9e7f9b7bf49d612601247c402a67602cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4766a417_ba04d023",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-09-07T05:48:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff1cf78c_0b21a9a6",
       "range": {
         "startLine": 35,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b74083e_b497e21f",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-09-07T05:48:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "274c13ef_13c9f868",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 58
+      },
+      "revId": "0a8914e9e7f9b7bf49d612601247c402a67602cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f2f0a80_7a69d013",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-08-22T07:45:21Z",
       "side": 1,
       "message": "I guess the load info has everything you need.\nTry to \"save\" the load info should be enough.\nProbably, return it and pass to backend_system_run could be a better approach.",
+      "range": {
+        "startLine": 159,
+        "startChar": 8,
+        "endLine": 159,
+        "endChar": 34
+      },
+      "revId": "0a8914e9e7f9b7bf49d612601247c402a67602cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c959078f_aef68265",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-09-07T05:48:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f2f0a80_7a69d013",
       "range": {
         "startLine": 159,
         "startChar": 8,
@@ -164,6 +308,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e1b6df4b_6a505dcd",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-09-07T05:48:57Z",
+      "side": 1,
+      "message": "It\u0027s tested necessary that SP is switched to PSP.",
+      "parentUuid": "b7258010_01109eec",
+      "range": {
+        "startLine": 168,
+        "startChar": 4,
+        "endLine": 168,
+        "endChar": 26
+      },
+      "revId": "0a8914e9e7f9b7bf49d612601247c402a67602cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5646d4e_d3c0a192",
         "filename": "secure_fw/spm/core/backend_sfn.c",
         "patchSetId": 2
@@ -175,6 +343,30 @@
       "writtenOn": "2023-08-22T07:45:21Z",
       "side": 1,
       "message": "You don\u0027t need to save it, calling tfm_hal_get_ns_entry_point works fine.\nYou don\u0027t need to call it in backend_init_comp_assuredly either.",
+      "range": {
+        "startLine": 170,
+        "startChar": 61,
+        "endLine": 170,
+        "endChar": 72
+      },
+      "revId": "0a8914e9e7f9b7bf49d612601247c402a67602cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dc5b372_a31e3436",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-09-07T05:48:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5646d4e_d3c0a192",
       "range": {
         "startLine": 170,
         "startChar": 61,
@@ -198,6 +390,30 @@
       "writtenOn": "2023-08-22T04:05:30Z",
       "side": 1,
       "message": "There should be only one instance running init, so why do you protect it in a critical section? You can use a flag inside tfm_spm_init to avoid reentrant call.",
+      "range": {
+        "startLine": 125,
+        "startChar": 4,
+        "endLine": 125,
+        "endChar": 26
+      },
+      "revId": "0a8914e9e7f9b7bf49d612601247c402a67602cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8fd7018_245ca22b",
+        "filename": "secure_fw/spm/core/main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-09-07T05:48:57Z",
+      "side": 1,
+      "message": "Pendsv is triggered during initialization. Previously triggered in svc, pendsv would not be executed due to priority.\nNow in Thread mode, it will be executed after pendsv is triggered, interrupting the initialization and causing a fault.",
+      "parentUuid": "569e5a94_f7a55300",
       "range": {
         "startLine": 125,
         "startChar": 4,
@@ -268,6 +484,30 @@
       "writtenOn": "2023-08-22T04:05:30Z",
       "side": 1,
       "message": "Two points here:\n\ntfm_arch_check_msp_sealing is only called here before tfm_arch_free_msp_and_exc_ret, so the functionality can be covered into tfm_arch_free_msp_and_exc_ret actually to save one extra interface.\n\nYou are setting exc_return to EXC_RETURN_THREAD_PSP then why not just pass EXC_RETURN_THREAD_PSP as the parameter to tfm_arch_free_msp_and_exc_ret?",
+      "range": {
+        "startLine": 97,
+        "startChar": 8,
+        "endLine": 97,
+        "endChar": 34
+      },
+      "revId": "0a8914e9e7f9b7bf49d612601247c402a67602cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5029582_f137f4eb",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-09-07T05:48:57Z",
+      "side": 1,
+      "message": "\"tfm_arch_free_msp_and_exc_ret\" is naked. So Create a new function to call “tfm_arch_check_msp_sealing” and “tfm_arch_free_msp_and_exc_ret” sequentially?\n\n\"exc_return\" is used as the return value later. So it need to be assigned here.",
+      "parentUuid": "b5ffb167_869e3c7d",
       "range": {
         "startLine": 97,
         "startChar": 8,

@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "55005666_59fe7fdc",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-09-07T05:48:57Z",
+      "side": 1,
+      "message": "During debugging, I find that NS Agent is not the last partition. After NS Agent, \"load_a_partition_assuredly\" returns valid partition.",
+      "parentUuid": "af665cec_44019d19",
+      "range": {
+        "startLine": 143,
+        "startChar": 8,
+        "endLine": 143,
+        "endChar": 19
+      },
+      "revId": "2c34d474003020408995e5a7c78289297bc5cd95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "423efc20_2254ebd0",
         "filename": "secure_fw/spm/core/backend_sfn.c",
         "patchSetId": 3
@@ -94,6 +118,30 @@
       "writtenOn": "2023-09-04T09:19:53Z",
       "side": 1,
       "message": "I think here we might need to define different routines for respective models:\n\n  #ifdef SFN\n  #defien SPM_INIT()  spm_init() /* Renamed from tfm_spm_init(); */\n  #else\n  #define SPM_INIT()  __asm volatile (\u0027 copy the content of tfm_core_handler_mode into here\u0027)\n\nThen the routine would be:\n\n  SPM_INIT() -----+-[IPC]-SVC-\u003espm_init()-\u003e tfm_arch_free_msp_and_exc_ret -\u003e EXC_RETURN to PendSV\n                  |\n                  +-[SFN]-----\u003espm_init()-\u003e assembly to call spm_thread_fn",
+      "range": {
+        "startLine": 134,
+        "startChar": 4,
+        "endLine": 134,
+        "endChar": 16
+      },
+      "revId": "2c34d474003020408995e5a7c78289297bc5cd95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25f94915_76ad7956",
+        "filename": "secure_fw/spm/core/main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-09-07T05:48:57Z",
+      "side": 1,
+      "message": "When CONFIG_TFM_SPM_BACKEND_IPC \u003d\u003d 1, most initialization steps are adjusted to be executed in Thread mode and just some operations are triggered by SVC. So SPM_INIT() is not equal to __asm volatile (\u0027 copy the content of tfm_core_handler_mode into here\u0027).",
+      "parentUuid": "e140aa5f_fd6bc0bb",
       "range": {
         "startLine": 134,
         "startChar": 4,
