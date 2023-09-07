@@ -115,6 +115,9 @@
 #define CC3XX_CONFIG_PKA_MAX_VIRT_REG_AMOUNT 64
 #endif /* CC3XX_CONFIG_PKA_MAX_VIRT_REG_AMOUNT */
 
+/* Whether functions and printing to debug the PKA engine are available */
+#define CC3XX_PKA_DEBUG_ENABLE
+
 /* Whether DPA mitigations are enabled. Has a code-size and performance cost */
 #define CC3XX_CONFIG_DPA_MITIGATIONS_ENABLE
 
