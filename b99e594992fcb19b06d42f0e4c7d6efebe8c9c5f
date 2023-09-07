@@ -1,0 +1,970 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e449605a_958efdd6",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "I think we don\u0027t need to strictly not write the state if the ID is invalid, so this duplicate check probably can be removed.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 1
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e71e9d0_7a2fd3dd",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_ctr.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "Fun fact, since `add_si` accepts a signed immediate, it\u0027s entirely reasonable to pass `-1` as that immediate :) Would make for slightly less code size I think to swap the argument not the function",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 24
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d656c08a_205b8a34",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_ctr.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "Again, I think making this a uint32_t and casting would be better than using an alignment attribute\n\nSame for other buffers which use this",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 5
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a9fd9c9_b2998309",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_ctr.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "instead, adding \u003d {0} on the array declaration is better I think",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 7
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d919aa3a_82306304",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_ctr.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "On second thoughts, can\u0027t we have AES output directly into this buffer?",
+      "range": {
+        "startLine": 111,
+        "startChar": 11,
+        "endLine": 111,
+        "endChar": 23
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39ddfdce_a5537d8f",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_ctr.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "I\u0027d name this one `personalized_entropy`",
+      "range": {
+        "startLine": 126,
+        "startChar": 12,
+        "endLine": 126,
+        "endChar": 25
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f5d75d6_032dc84b",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_ctr.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "And this one `seed_material`, since it\u0027s what is used for seeding, and I think `seed_material` being `entropy` or `personalized_entropy` makes things more clear.",
+      "range": {
+        "startLine": 127,
+        "startChar": 13,
+        "endLine": 127,
+        "endChar": 22
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "699db011_ec374743",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_ctr.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "I\u0027d prefer this was split into two lines, which is IMO more readable",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 7
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abe85e99_7d0921bc",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_ctr.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "I think aes_state would be a better name",
+      "range": {
+        "startLine": 188,
+        "startChar": 29,
+        "endLine": 188,
+        "endChar": 30
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34f5c726_950592cd",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_ctr.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "Nit: I\u0027d prefer an explicit !\u003d 0 since this is maths and not a boolean variable",
+      "range": {
+        "startLine": 236,
+        "startChar": 8,
+        "endLine": 236,
+        "endChar": 32
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7ff3c14_5471450b",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_ctr.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "Because CTR mode produces a cipher stream and then XORs the plaintext, it\u0027s reasonable to call it with non-block sizes (and the low-level implementation supports this IIRC) so it\u0027d be reasonable to remove `aes_output` and skip this step",
+      "range": {
+        "startLine": 237,
+        "startChar": 36,
+        "endLine": 237,
+        "endChar": 46
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f5e07cf_0b8c6e93",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_ctr.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "_finish uninitializes the engine, so aes_get_state must be called before this (and also aes_uninit doesn\u0027t need to be called)",
+      "range": {
+        "startLine": 246,
+        "startChar": 10,
+        "endLine": 246,
+        "endChar": 26
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69d5a085_aa24d400",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_ctr.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "And then we could skip this step as well",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 5
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b04f4a35_04a162c3",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_ctr.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "I\u0027d align the terminology, with this again being `personalized_entropy`",
+      "range": {
+        "startLine": 288,
+        "startChar": 12,
+        "endLine": 288,
+        "endChar": 25
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71cd4241_c5a0512b",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_ctr.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "and this being `seed_material`",
+      "range": {
+        "startLine": 289,
+        "startChar": 13,
+        "endLine": 289,
+        "endChar": 17
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "647873aa_492912ff",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_ctr.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "This might break if the state size becomes a non-multiple of 4. Maybe use this function on just the secret bits and then do a memset over the whole state",
+      "range": {
+        "startLine": 325,
+        "startChar": 0,
+        "endLine": 325,
+        "endChar": 9
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bf7ede6_b5c313b8",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_ctr.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "AES_BLOCK_SIZE ?",
+      "range": {
+        "startLine": 22,
+        "startChar": 33,
+        "endLine": 22,
+        "endChar": 35
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f2b106e_440f053e",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_ctr.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "Instead of aligning the struct, can\u0027t we just declare v and k as uint32_t[]s? We can always grab a uint8_t pointer if we need one",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 1
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deda02cb_72440f5a",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_ctr.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "I\u0027m not clear on what the difference is between @brief and \\brief, but the rest of the comments are using \\brief so it\u0027d be good to align them if there\u0027s no difference",
+      "range": {
+        "startLine": 66,
+        "startChar": 3,
+        "endLine": 66,
+        "endChar": 9
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9811bf61_6a255372",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_hash.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "Nit: This would be easier to read with more newlines between function calls",
+      "range": {
+        "startLine": 26,
+        "startChar": 3,
+        "endLine": 44,
+        "endChar": 23
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49784be1_a55e8feb",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_hash.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "I\u0027m not sure I\u0027d use `mask` here, but I\u0027m not sure what I\u0027d rename it to. Overall this function is quite dense and difficult to understand - could it be simpler if we handled things in bytes? (As I assume again we\u0027re disallowing non-byte sizes)",
+      "range": {
+        "startLine": 51,
+        "startChar": 12,
+        "endLine": 51,
+        "endChar": 28
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25e35ff9_85390922",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_hash.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "What\u0027s the _df here?",
+      "range": {
+        "startLine": 62,
+        "startChar": 19,
+        "endLine": 62,
+        "endChar": 26
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2db7a15_ab21af69",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_hash.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "I\u0027d use uint8_t **data, and also rename to make it clear that it\u0027s multiple buffer, so uint8_t **hash_inputs",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 1
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8608daf6_34b501b4",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_hash.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "and size_t *hash_input_lengths",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 1
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5802560a_a48a37ff",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_hash.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "This is pretty opaque and hard to parse, maybe a round_up macro / inline function would be better?",
+      "range": {
+        "startLine": 68,
+        "startChar": 29,
+        "endLine": 68,
+        "endChar": 95
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be10517b_59583d9a",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_hash.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "I\u0027d avoid `_no_` as an abbreviation of `number` (which I assume it is) since it could also mean the literal `no`.",
+      "range": {
+        "startLine": 70,
+        "startChar": 12,
+        "endLine": 70,
+        "endChar": 27
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93e4823a_dd4d8e61",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_hash.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "Again split onto two lines, and potentially rename so it\u0027s more clear what the two are indexing, at the very least idx_j should be something like hash_input_idx",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 3
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e928ce5_5d2de543",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_hash.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "I\u0027d do / sizeof(uint32_t) because then it\u0027s easier to see why the division is happening.",
+      "range": {
+        "startLine": 72,
+        "startChar": 38,
+        "endLine": 72,
+        "endChar": 39
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5d822e1_78732024",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_hash.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "I didn\u0027t even realise you could but multiple statements in like this - I think it\u0027d be preferable to just move the out imcrement into the function though since this is unusual and might be misunderstood",
+      "range": {
+        "startLine": 77,
+        "startChar": 37,
+        "endLine": 77,
+        "endChar": 72
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c058c482_88d4c8d8",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_hash.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "I don\u0027t like that we\u0027re assuming the lengths of data and data_len, this should be a parameter to the function IMO. Plus this 3 is _very_ opaque",
+      "range": {
+        "startLine": 89,
+        "startChar": 32,
+        "endLine": 89,
+        "endChar": 33
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4815c6db_13c01d5a",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_hash.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "With an if/else we can save performing two copies on each hash output by calling hash_finish directly into the output. Additionally, I think the logic of this loop might be nicer if we again split it into the full output cases first, and then a cleanup case at the end. We might be able to eliminate mask_last_output that way too, which would solve the conundrum of it\u0027s naming.",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 1
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d037b7d3_160466af",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_hash.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "I think this would be better split onto multiple lines, same below",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 9
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fa404ea_41956e4b",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_hash.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "I\u0027d suggest a more descriptive name, since hash_gen makes it sound like this generates a hash, which makes it hard to be clear how this is different to cc3xx_hash_etc",
+      "range": {
+        "startLine": 141,
+        "startChar": 19,
+        "endLine": 141,
+        "endChar": 27
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d822d3f2_eb871968",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_hash.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "round_up\n\nAlso, m isn\u0027t a particularly descriptive variable name. If this is from a specification, then something like m_some_description would be better",
+      "range": {
+        "startLine": 145,
+        "startChar": 15,
+        "endLine": 145,
+        "endChar": 41
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8766b298_55ac6d11",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_hash.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "again could this be a uint32_t[]?",
+      "range": {
+        "startLine": 146,
+        "startChar": 12,
+        "endLine": 146,
+        "endChar": 68
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fd7053d_01d611dd",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_hash.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "sizeof(uint32_t)",
+      "range": {
+        "startLine": 147,
+        "startChar": 37,
+        "endLine": 147,
+        "endChar": 38
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cb44a85_09967401",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_hash.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "sizeof(uint32_t)",
+      "range": {
+        "startLine": 149,
+        "startChar": 55,
+        "endLine": 149,
+        "endChar": 56
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2abaf2ac_41fa3316",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_hash.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "The fixes I mentioned to cc3xx_dpa_hardened_word_copy will make this all much nicer :)",
+      "range": {
+        "startLine": 151,
+        "startChar": 8,
+        "endLine": 151,
+        "endChar": 36
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caa45205_395b954c",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_hash.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "As with the previous loop, comments about copies and mask_last_output.",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 1
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f412670_ddd033ff",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_hash.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "I think the endianness conversions going on here with the reseed counter are quite hard to follow",
+      "range": {
+        "startLine": 209,
+        "startChar": 14,
+        "endLine": 209,
+        "endChar": 30
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00883348_568d8cd5",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_hash.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "hash_output_buffer",
+      "range": {
+        "startLine": 222,
+        "startChar": 13,
+        "endLine": 222,
+        "endChar": 17
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0edcfba1_f27289db",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_hash.c",
+        "patchSetId": 29
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-07T15:32:57Z",
+      "side": 1,
+      "message": "Again splitting into multiple lines",
+      "range": {
+        "startLine": 300,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 9
+      },
+      "revId": "b99e594992fcb19b06d42f0e4c7d6efebe8c9c5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
