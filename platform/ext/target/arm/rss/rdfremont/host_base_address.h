@@ -33,6 +33,14 @@
 #define ALIGN_DOWN(num, align)  ((num) & ~((align) - 1))
 #endif
 
+/*
+ * Location of AP SRAM.
+ */
+#define HOST_AP_SHARED_SRAM_PHYS_BASE 0x0
+#define HOST_AP_SHARED_SRAM_PHYS_SIZE 0x100000
+#define HOST_AP_SHARED_SRAM_PHYS_LIMIT \
+    (HOST_AP_SHARED_SRAM_PHYS_BASE + HOST_AP_SHARED_SRAM_PHYS_SIZE-1)
+
 /* Host Addresses for ATU setup */
 #define RSS_ATU_BASE_ID 0
 
