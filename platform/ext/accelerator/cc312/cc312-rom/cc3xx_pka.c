@@ -116,6 +116,59 @@ static cc3xx_pka_reg_id_t arg_mapping_slots[PKA_MAPPING_SLOT_AMOUNT];
 static struct cc3xx_pka_state_t pka_state;
 
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+static void pka_read_reg(cc3xx_pka_reg_id_t reg_id, uint32_t *data, size_t len,
+                                  bool is_little_endian);
+
+uint32_t pka_mem[1024 * 6 / sizeof(uint32_t)] = {0};
+uint32_t pka_reg_offsets[CC3XX_CONFIG_PKA_MAX_VIRT_REG_AMOUNT];
+uint32_t pka_reg_print_buf[1024];
+
+void pka_mem_dump(void)
+{
+    size_t idx;
+
+    /* Wait for operations to finish */
+    while(!P_CC3XX->pka.pka_done){}
+
+    P_CC3XX->pka.pka_sram_raddr = 0;
+    for (idx = 0; idx < sizeof(pka_mem) / sizeof(uint32_t); idx++) {
+        pka_mem[idx] = P_CC3XX->pka.pka_sram_rdata;
+    }
+
+    for (idx = 0; idx < CC3XX_CONFIG_PKA_MAX_VIRT_REG_AMOUNT; idx++) {
+        if (virt_regs[idx].is_mapped) {
+            pka_reg_offsets[idx] = P_CC3XX->pka.memory_map[virt_regs[idx].phys_reg];
+        } else {
+            pka_reg_offsets[idx] = virt_regs[idx].sram_addr;
+        }
+    }
+}
+
+void print_reg_buf(uint32_t *buf)
+{
+    bool leading_zero = 1;
+    for (int I = pka_state.reg_size / 4 - 1; I >= 0; I--) {
+        if (buf[I] || !leading_zero) {
+            leading_zero = 0;
+            printf("%08X", buf[I]);
+        }
+    }
+}
+
+void pka_debug_print(cc3xx_pka_reg_id_t res)
+{
+    printf("[output] r%d (%08X:%08X:%d) = ", res,
+        P_CC3XX->pka.memory_map[virt_regs[res].phys_reg],
+        virt_regs[res].sram_addr,
+        virt_regs[res].is_mapped);
+    pka_read_reg(res, pka_reg_print_buf, pka_state.reg_size, true);
+    print_reg_buf(pka_reg_print_buf);
+    printf(" ");
+}
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
+
+
 static inline uint32_t pka_addr_from_byte_addr(uint32_t offset)
 {
     return offset / sizeof(uint32_t);
@@ -359,6 +412,17 @@ static void pka_write_reg(cc3xx_pka_reg_id_t reg_id, const uint32_t *data,
         while(!P_CC3XX->pka.pka_done) {}
     }
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+
+    printf("PKA executed %s: ", __func__);
+    printf("[output] r%d (%08X) = ", reg_id,
+        P_CC3XX->pka.memory_map[virt_regs[reg_id].phys_reg]);
+    pka_read_reg(reg_id, pka_reg_print_buf, pka_state.reg_size, true);
+    print_reg_buf(pka_reg_print_buf);
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 }
 
 void cc3xx_pka_write_reg_swap_endian(cc3xx_pka_reg_id_t reg_id, const uint32_t *data,
@@ -413,12 +477,34 @@ void cc3xx_pka_read_reg(cc3xx_pka_reg_id_t reg_id, uint32_t *data, size_t len)
 {
     pka_read_reg(reg_id, data, len, false);
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+
+    printf("PKA executed %s: ", __func__);
+    printf("[output] r%d (%08X) = ", reg_id,
+        P_CC3XX->pka.memory_map[virt_regs[reg_id].phys_reg]);
+    pka_read_reg(reg_id, pka_reg_print_buf, pka_state.reg_size, true);
+    print_reg_buf(pka_reg_print_buf);
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 }
 
 void cc3xx_pka_read_reg_swap_endian(cc3xx_pka_reg_id_t reg_id, uint32_t *data, size_t len)
 {
     pka_read_reg(reg_id, (uint32_t *)data, len, true);
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+
+    printf("PKA executed %s: ", __func__);
+    printf("[output] r%d (%08X) = ", reg_id,
+        P_CC3XX->pka.memory_map[virt_regs[reg_id].phys_reg]);
+    pka_read_reg(reg_id, pka_reg_print_buf, pka_state.reg_size, true);
+    print_reg_buf(pka_reg_print_buf);
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 }
 
 /* Calculate the Barrett Tag (https://en.wikipedia.org/wiki/Barrett_reduction)
@@ -494,6 +580,7 @@ void cc3xx_pka_set_modulus(const uint32_t *N, size_t N_len,
     } else {
         calc_Np();
     }
+
 }
 
 void cc3xx_pka_get_state(struct cc3xx_pka_state_t *state, uint32_t save_reg_am,
@@ -620,6 +707,28 @@ static uint32_t opcode_construct(enum cc3xx_pka_operation_t op,
     /* Set the actual operation */
     opcode |= (op & 0b11111) << 27;
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    printf("(opcode 0x%08X) ", opcode);
+
+    printf("[input 0]");
+    if (r0_is_immediate) {
+        printf("imm = %08X", r0);
+    } else {
+        printf("r%d (%08X) = ", r0, P_CC3XX->pka.memory_map[virt_regs[r0].phys_reg]);
+        pka_read_reg(r0, pka_reg_print_buf, pka_state.reg_size, true);
+        print_reg_buf(pka_reg_print_buf);
+    }
+
+    printf(", [input 1] ");
+    if (r1_is_immediate) {
+        printf("imm1 = %08X", r1);
+    } else {
+        printf("r%d (%08X) = ", r1, P_CC3XX->pka.memory_map[virt_regs[r1].phys_reg]);
+        pka_read_reg(r1, pka_reg_print_buf, pka_state.reg_size, true);
+        print_reg_buf(pka_reg_print_buf);
+    }
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
+
     return opcode;
 }
 
@@ -676,6 +785,17 @@ void cc3xx_pka_set_to_power_of_two(cc3xx_pka_reg_id_t r0, uint32_t power)
 
     P_CC3XX->pka.pka_sram_wdata = final_word;
     while(!P_CC3XX->pka.pka_done) {}
+
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+
+    printf("PKA executed %s: ", __func__);
+    printf("[output] r%d = ", r0);
+    pka_read_reg(r0, pka_reg_print_buf, pka_state.reg_size, true);
+    print_reg_buf(pka_reg_print_buf);
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 }
 
 #ifdef CC3XX_CONFIG_RNG_ENABLE
@@ -690,6 +810,16 @@ cc3xx_err_t cc3xx_pka_set_to_random(cc3xx_pka_reg_id_t r0)
     }
 
     cc3xx_pka_write_reg(r0, random_buf, sizeof(random_buf));
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+
+    printf("PKA executed %s: ", __func__);
+    printf("[output] r%d = ", r0);
+    pka_read_reg(r0, pka_reg_print_buf, pka_state.reg_size, true);
+    print_reg_buf(pka_reg_print_buf);
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 
     return CC3XX_ERR_SUCCESS;
 }
@@ -699,9 +829,22 @@ void cc3xx_pka_add(cc3xx_pka_reg_id_t r0, cc3xx_pka_reg_id_t r1, cc3xx_pka_reg_i
 {
     while(!P_CC3XX->pka.pka_pipe_rdy) {}
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("PKA executed %s: ", __func__);
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
+
     P_CC3XX->pka.opcode = opcode_construct(CC3XX_PKA_OPCODE_ADD_INC,
                                            PKA_OP_SIZE_REGISTER,
                                            false, r0, false, r1, false, res);
+
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    pka_debug_print(res);
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 }
 
 void cc3xx_pka_add_si(cc3xx_pka_reg_id_t r0, int32_t imm, cc3xx_pka_reg_id_t res)
@@ -714,9 +857,22 @@ void cc3xx_pka_add_si(cc3xx_pka_reg_id_t r0, int32_t imm, cc3xx_pka_reg_id_t res
      */
     while(!P_CC3XX->pka.pka_pipe_rdy) {}
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("PKA executed %s: ", __func__);
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
+
     P_CC3XX->pka.opcode = opcode_construct(CC3XX_PKA_OPCODE_ADD_INC,
                                            PKA_OP_SIZE_REGISTER,
                                            false, r0, true, imm, false, res);
+
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    pka_debug_print(res);
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 }
 
 void cc3xx_pka_sub(cc3xx_pka_reg_id_t r0, cc3xx_pka_reg_id_t r1, cc3xx_pka_reg_id_t res)
@@ -726,9 +882,22 @@ void cc3xx_pka_sub(cc3xx_pka_reg_id_t r0, cc3xx_pka_reg_id_t r1, cc3xx_pka_reg_i
      */
     while(!P_CC3XX->pka.pka_pipe_rdy) {}
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("PKA executed %s: ", __func__);
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
+
     P_CC3XX->pka.opcode = opcode_construct(CC3XX_PKA_OPCODE_SUB_DEC_NEG,
                                            PKA_OP_SIZE_REGISTER,
                                            false, r0, false, r1, false, res);
+
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    pka_debug_print(res);
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 }
 
 void cc3xx_pka_sub_si(cc3xx_pka_reg_id_t r0, int32_t imm, cc3xx_pka_reg_id_t res)
@@ -741,9 +910,22 @@ void cc3xx_pka_sub_si(cc3xx_pka_reg_id_t r0, int32_t imm, cc3xx_pka_reg_id_t res
      */
     while(!P_CC3XX->pka.pka_pipe_rdy) {}
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("PKA executed %s: ", __func__);
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
+
     P_CC3XX->pka.opcode = opcode_construct(CC3XX_PKA_OPCODE_SUB_DEC_NEG,
                                            PKA_OP_SIZE_REGISTER,
                                            false, r0, true, imm, false, res);
+
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    pka_debug_print(res);
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 }
 
 void cc3xx_pka_neg(cc3xx_pka_reg_id_t r0, cc3xx_pka_reg_id_t res)
@@ -753,9 +935,22 @@ void cc3xx_pka_neg(cc3xx_pka_reg_id_t r0, cc3xx_pka_reg_id_t res)
      */
     while(!P_CC3XX->pka.pka_pipe_rdy) {}
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("PKA executed %s: ", __func__);
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
+
     P_CC3XX->pka.opcode = opcode_construct(CC3XX_PKA_OPCODE_SUB_DEC_NEG,
                                            PKA_OP_SIZE_REGISTER,
                                            true, 0, false, r0, false, res);
+
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    pka_debug_print(res);
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 }
 
 void cc3xx_pka_mod_add(cc3xx_pka_reg_id_t r0, cc3xx_pka_reg_id_t r1, cc3xx_pka_reg_id_t res)
@@ -769,9 +964,23 @@ void cc3xx_pka_mod_add(cc3xx_pka_reg_id_t r0, cc3xx_pka_reg_id_t r1, cc3xx_pka_r
      */
     while(!P_CC3XX->pka.pka_pipe_rdy) {}
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("PKA executed %s: ", __func__);
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
+
     P_CC3XX->pka.opcode = opcode_construct(CC3XX_PKA_OPCODE_MODADD_MODINC,
                                            PKA_OP_SIZE_REGISTER,
                                            false, r0, false, r1, false, res);
+
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    pka_debug_print(res);
+    pka_debug_print(0);
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 }
 
 void cc3xx_pka_mod_add_si(cc3xx_pka_reg_id_t r0, int32_t imm, cc3xx_pka_reg_id_t res)
@@ -789,9 +998,22 @@ void cc3xx_pka_mod_add_si(cc3xx_pka_reg_id_t r0, int32_t imm, cc3xx_pka_reg_id_t
      */
     while(!P_CC3XX->pka.pka_pipe_rdy) {}
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("PKA executed %s: ", __func__);
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
+
     P_CC3XX->pka.opcode = opcode_construct(CC3XX_PKA_OPCODE_MODADD_MODINC,
                                            PKA_OP_SIZE_REGISTER,
                                            false, r0, true, imm, false, res);
+
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    pka_debug_print(res);
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 }
 
 void cc3xx_pka_mod_sub(cc3xx_pka_reg_id_t r0, cc3xx_pka_reg_id_t r1, cc3xx_pka_reg_id_t res)
@@ -805,9 +1027,22 @@ void cc3xx_pka_mod_sub(cc3xx_pka_reg_id_t r0, cc3xx_pka_reg_id_t r1, cc3xx_pka_r
      */
     while(!P_CC3XX->pka.pka_pipe_rdy) {}
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("PKA executed %s: ", __func__);
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
+
     P_CC3XX->pka.opcode = opcode_construct(CC3XX_PKA_OPCODE_MODSUB_MODDEC_MODNEG,
                                            PKA_OP_SIZE_REGISTER,
                                            false, r0, false, r1, false, res);
+
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    pka_debug_print(res);
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 }
 
 void cc3xx_pka_mod_sub_si(cc3xx_pka_reg_id_t r0, int32_t imm, cc3xx_pka_reg_id_t res)
@@ -825,9 +1060,22 @@ void cc3xx_pka_mod_sub_si(cc3xx_pka_reg_id_t r0, int32_t imm, cc3xx_pka_reg_id_t
      */
     while(!P_CC3XX->pka.pka_pipe_rdy) {}
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("PKA executed %s: ", __func__);
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
+
     P_CC3XX->pka.opcode = opcode_construct(CC3XX_PKA_OPCODE_MODSUB_MODDEC_MODNEG,
                                            PKA_OP_SIZE_REGISTER,
                                            false, r0, true, imm, false, res);
+
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    pka_debug_print(res);
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 }
 
 void cc3xx_pka_mod_neg(cc3xx_pka_reg_id_t r0, cc3xx_pka_reg_id_t res)
@@ -840,9 +1088,22 @@ void cc3xx_pka_mod_neg(cc3xx_pka_reg_id_t r0, cc3xx_pka_reg_id_t res)
      */
     while(!P_CC3XX->pka.pka_pipe_rdy) {}
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("PKA executed %s: ", __func__);
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
+
     P_CC3XX->pka.opcode = opcode_construct(CC3XX_PKA_OPCODE_MODSUB_MODDEC_MODNEG,
                                            PKA_OP_SIZE_REGISTER,
                                            true, 0, false, r0, false, res);
+
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    pka_debug_print(res);
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 }
 
 void cc3xx_pka_and(cc3xx_pka_reg_id_t r0, cc3xx_pka_reg_id_t r1, cc3xx_pka_reg_id_t res)
@@ -852,9 +1113,22 @@ void cc3xx_pka_and(cc3xx_pka_reg_id_t r0, cc3xx_pka_reg_id_t r1, cc3xx_pka_reg_i
      */
     while(!P_CC3XX->pka.pka_pipe_rdy) {}
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("PKA executed %s: ", __func__);
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
+
     P_CC3XX->pka.opcode = opcode_construct(CC3XX_PKA_OPCODE_AND_TST0_CLR0,
                                            PKA_OP_SIZE_REGISTER,
                                            false, r0, false, r1, false, res);
+
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    pka_debug_print(res);
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 }
 
 void cc3xx_pka_and_si(cc3xx_pka_reg_id_t r0, uint32_t mask, cc3xx_pka_reg_id_t res)
@@ -866,9 +1140,22 @@ void cc3xx_pka_and_si(cc3xx_pka_reg_id_t r0, uint32_t mask, cc3xx_pka_reg_id_t r
      */
     while(!P_CC3XX->pka.pka_pipe_rdy) {}
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("PKA executed %s: ", __func__);
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
+
     P_CC3XX->pka.opcode = opcode_construct(CC3XX_PKA_OPCODE_AND_TST0_CLR0,
                                            PKA_OP_SIZE_REGISTER,
                                            false, r0, true, mask, false, res);
+
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    pka_debug_print(res);
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 }
 
 bool cc3xx_pka_test_bit(cc3xx_pka_reg_id_t r0, uint32_t idx)
@@ -880,9 +1167,16 @@ bool cc3xx_pka_test_bit(cc3xx_pka_reg_id_t r0, uint32_t idx)
      */
     while(!P_CC3XX->pka.pka_pipe_rdy) {}
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("PKA executed %s: ", __func__);
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
+
     P_CC3XX->pka.opcode = opcode_construct(CC3XX_PKA_OPCODE_AND_TST0_CLR0,
                                            PKA_OP_SIZE_REGISTER,
                                            false, r0, true, 0x1 << idx, true, 0);
+
 
     /* We need the pipeline to finish before we read the status register for the
      * result.
@@ -903,9 +1197,22 @@ void cc3xx_pka_clear_bit(cc3xx_pka_reg_id_t r0, uint32_t idx, cc3xx_pka_reg_id_t
      */
     while(!P_CC3XX->pka.pka_pipe_rdy) {}
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("PKA executed %s: ", __func__);
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
+
     P_CC3XX->pka.opcode = opcode_construct(CC3XX_PKA_OPCODE_AND_TST0_CLR0,
                                            PKA_OP_SIZE_REGISTER,
                                            false, r0, true, ~(1 << idx), false, res);
+
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    pka_debug_print(res);
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 }
 
 void cc3xx_pka_clear(cc3xx_pka_reg_id_t r0)
@@ -915,9 +1222,21 @@ void cc3xx_pka_clear(cc3xx_pka_reg_id_t r0)
      */
     while(!P_CC3XX->pka.pka_pipe_rdy) {}
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("PKA executed %s: ", __func__);
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
+
     P_CC3XX->pka.opcode = opcode_construct(CC3XX_PKA_OPCODE_AND_TST0_CLR0,
                                            PKA_OP_SIZE_REGISTER,
                                            false, r0, true, 0, false, r0);
+
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 }
 
 void cc3xx_pka_or(cc3xx_pka_reg_id_t r0, cc3xx_pka_reg_id_t r1, cc3xx_pka_reg_id_t res)
@@ -927,9 +1246,22 @@ void cc3xx_pka_or(cc3xx_pka_reg_id_t r0, cc3xx_pka_reg_id_t r1, cc3xx_pka_reg_id
      */
     while(!P_CC3XX->pka.pka_pipe_rdy) {}
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("PKA executed %s: ", __func__);
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
+
     P_CC3XX->pka.opcode = opcode_construct(CC3XX_PKA_OPCODE_OR_COPY_SET0,
                                            PKA_OP_SIZE_REGISTER,
                                            false, r0, false, r1, false, res);
+
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    pka_debug_print(res);
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 }
 
 void cc3xx_pka_or_si(cc3xx_pka_reg_id_t r0, uint32_t mask, cc3xx_pka_reg_id_t res)
@@ -941,9 +1273,22 @@ void cc3xx_pka_or_si(cc3xx_pka_reg_id_t r0, uint32_t mask, cc3xx_pka_reg_id_t re
      */
     while(!P_CC3XX->pka.pka_pipe_rdy) {}
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("PKA executed %s: ", __func__);
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
+
     P_CC3XX->pka.opcode = opcode_construct(CC3XX_PKA_OPCODE_OR_COPY_SET0,
                                            PKA_OP_SIZE_REGISTER,
                                            false, r0, true, mask, false, res);
+
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    pka_debug_print(res);
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 }
 
 void cc3xx_pka_copy(cc3xx_pka_reg_id_t r0, cc3xx_pka_reg_id_t res)
@@ -953,9 +1298,22 @@ void cc3xx_pka_copy(cc3xx_pka_reg_id_t r0, cc3xx_pka_reg_id_t res)
      */
     while(!P_CC3XX->pka.pka_pipe_rdy) {}
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("PKA executed %s: ", __func__);
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
+
     P_CC3XX->pka.opcode = opcode_construct(CC3XX_PKA_OPCODE_OR_COPY_SET0,
                                            PKA_OP_SIZE_REGISTER,
                                            false, r0, true, 0, false, res);
+
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    pka_debug_print(res);
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 }
 
 void cc3xx_pka_set_bit(cc3xx_pka_reg_id_t r0, uint32_t idx, cc3xx_pka_reg_id_t res)
@@ -967,9 +1325,22 @@ void cc3xx_pka_set_bit(cc3xx_pka_reg_id_t r0, uint32_t idx, cc3xx_pka_reg_id_t r
      */
     while(!P_CC3XX->pka.pka_pipe_rdy) {}
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("PKA executed %s: ", __func__);
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
+
     P_CC3XX->pka.opcode = opcode_construct(CC3XX_PKA_OPCODE_AND_TST0_CLR0,
                                            PKA_OP_SIZE_REGISTER,
                                            false, r0, true, 1 << idx, false, res);
+
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    pka_debug_print(res);
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 }
 
 void cc3xx_pka_xor(cc3xx_pka_reg_id_t r0, cc3xx_pka_reg_id_t r1, cc3xx_pka_reg_id_t res)
@@ -979,9 +1350,22 @@ void cc3xx_pka_xor(cc3xx_pka_reg_id_t r0, cc3xx_pka_reg_id_t r1, cc3xx_pka_reg_i
      */
     while(!P_CC3XX->pka.pka_pipe_rdy) {}
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("PKA executed %s: ", __func__);
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
+
     P_CC3XX->pka.opcode = opcode_construct(CC3XX_PKA_OPCODE_XOR_FLIP0_INVERT_COMPARE,
                                            PKA_OP_SIZE_REGISTER,
                                            false, r0, false, r1, false, res);
+
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    pka_debug_print(res);
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 }
 
 void cc3xx_pka_xor_si(cc3xx_pka_reg_id_t r0, uint32_t mask, cc3xx_pka_reg_id_t res)
@@ -993,9 +1377,22 @@ void cc3xx_pka_xor_si(cc3xx_pka_reg_id_t r0, uint32_t mask, cc3xx_pka_reg_id_t r
      */
     while(!P_CC3XX->pka.pka_pipe_rdy) {}
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("PKA executed %s: ", __func__);
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
+
     P_CC3XX->pka.opcode = opcode_construct(CC3XX_PKA_OPCODE_XOR_FLIP0_INVERT_COMPARE,
                                            PKA_OP_SIZE_REGISTER,
                                            false, r0, true, mask, false, res);
+
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    pka_debug_print(res);
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 }
 
 void cc3xx_pka_flip_bit(cc3xx_pka_reg_id_t r0, uint32_t idx, cc3xx_pka_reg_id_t res)
@@ -1007,9 +1404,22 @@ void cc3xx_pka_flip_bit(cc3xx_pka_reg_id_t r0, uint32_t idx, cc3xx_pka_reg_id_t 
      */
     while(!P_CC3XX->pka.pka_pipe_rdy) {}
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("PKA executed %s: ", __func__);
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
+
     P_CC3XX->pka.opcode = opcode_construct(CC3XX_PKA_OPCODE_XOR_FLIP0_INVERT_COMPARE,
                                            PKA_OP_SIZE_REGISTER,
                                            false, r0, true, 1 << idx, false, res);
+
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    pka_debug_print(res);
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 }
 
 bool cc3xx_pka_are_equal(cc3xx_pka_reg_id_t r0, cc3xx_pka_reg_id_t r1)
@@ -1019,14 +1429,27 @@ bool cc3xx_pka_are_equal(cc3xx_pka_reg_id_t r0, cc3xx_pka_reg_id_t r1)
      */
     while(!P_CC3XX->pka.pka_pipe_rdy) {}
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("PKA executed %s: ", __func__);
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
+
     P_CC3XX->pka.opcode = opcode_construct(CC3XX_PKA_OPCODE_XOR_FLIP0_INVERT_COMPARE,
                                            PKA_OP_SIZE_REGISTER,
                                            false, r0, false, r1, true, 0);
+
 
     /* We need the pipeline to finish before we read the status register for the
      * result.
      */
     while(!P_CC3XX->pka.pka_done) {}
+
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 
     /* Return ALU_OUT_ZERO */
     return P_CC3XX->pka.pka_status & (0b1 << 12);
@@ -1039,14 +1462,27 @@ bool cc3xx_pka_are_equal_si(cc3xx_pka_reg_id_t r0, int32_t imm)
      */
     while(!P_CC3XX->pka.pka_pipe_rdy) {}
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("PKA executed %s: ", __func__);
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
+
     P_CC3XX->pka.opcode = opcode_construct(CC3XX_PKA_OPCODE_XOR_FLIP0_INVERT_COMPARE,
                                            PKA_OP_SIZE_REGISTER,
                                            false, r0, true, imm, true, 0);
+
 
     /* We need the pipeline to finish before we read the status register for the
      * result.
      */
     while(!P_CC3XX->pka.pka_done) {}
+
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 
     /* Return ALU_OUT_ZERO */
     return P_CC3XX->pka.pka_status & (0b1 << 12);
@@ -1059,6 +1495,12 @@ bool cc3xx_pka_less_than(cc3xx_pka_reg_id_t r0, cc3xx_pka_reg_id_t r1)
      */
     while(!P_CC3XX->pka.pka_pipe_rdy) {}
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("PKA executed %s: ", __func__);
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
+
     P_CC3XX->pka.opcode = opcode_construct(CC3XX_PKA_OPCODE_SUB_DEC_NEG,
                                            PKA_OP_SIZE_REGISTER,
                                            false, r0, false, r1, true, 0);
@@ -1067,6 +1509,12 @@ bool cc3xx_pka_less_than(cc3xx_pka_reg_id_t r0, cc3xx_pka_reg_id_t r1)
      * register.
      */
     while(!P_CC3XX->pka.pka_done) {}
+
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 
     /* Return the value of ALU_SIGN_OUT */
     return P_CC3XX->pka.pka_status & (0b1 << 8);
@@ -1078,6 +1526,12 @@ bool cc3xx_pka_less_than_si(cc3xx_pka_reg_id_t r0, int32_t imm)
      * Note that the previous operations may still be in progress at this point.
      */
     while(!P_CC3XX->pka.pka_pipe_rdy) {}
+
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("PKA executed %s: ", __func__);
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 
     P_CC3XX->pka.opcode = opcode_construct(CC3XX_PKA_OPCODE_SUB_DEC_NEG,
                                            PKA_OP_SIZE_REGISTER,
@@ -1121,9 +1575,22 @@ void cc3xx_pka_shift_right_fill_0_ui(cc3xx_pka_reg_id_t r0, uint32_t shift, cc3x
     assert(shift != 0);
     shift -= 1;
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("PKA executed %s: ", __func__);
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
+
     P_CC3XX->pka.opcode = opcode_construct(CC3XX_PKA_OPCODE_SHR0,
                                            PKA_OP_SIZE_REGISTER,
                                            false, r0, true, shift, false, res);
+
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    pka_debug_print(res);
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 }
 
 void cc3xx_pka_shift_right_fill_1_ui(cc3xx_pka_reg_id_t r0, uint32_t shift, cc3xx_pka_reg_id_t res)
@@ -1143,9 +1610,22 @@ void cc3xx_pka_shift_right_fill_1_ui(cc3xx_pka_reg_id_t r0, uint32_t shift, cc3x
     assert(shift != 0);
     shift -= 1;
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("PKA executed %s: ", __func__);
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
+
     P_CC3XX->pka.opcode = opcode_construct(CC3XX_PKA_OPCODE_SHR1,
                                            PKA_OP_SIZE_REGISTER,
                                            false, r0, true, shift, false, res);
+
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    pka_debug_print(res);
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 }
 
 void cc3xx_pka_shift_left_fill_0_ui(cc3xx_pka_reg_id_t r0, uint32_t shift, cc3xx_pka_reg_id_t res)
@@ -1165,9 +1645,22 @@ void cc3xx_pka_shift_left_fill_0_ui(cc3xx_pka_reg_id_t r0, uint32_t shift, cc3xx
     assert(shift != 0);
     shift -= 1;
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("PKA executed %s: ", __func__);
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
+
     P_CC3XX->pka.opcode = opcode_construct(CC3XX_PKA_OPCODE_SHL0,
                                            PKA_OP_SIZE_REGISTER,
                                            false, r0, true, shift, false, res);
+
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    pka_debug_print(res);
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 }
 
 void cc3xx_pka_shift_left_fill_1_ui(cc3xx_pka_reg_id_t r0, uint32_t shift, cc3xx_pka_reg_id_t res)
@@ -1182,9 +1675,22 @@ void cc3xx_pka_shift_left_fill_1_ui(cc3xx_pka_reg_id_t r0, uint32_t shift, cc3xx
 
     shift -= 1;
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("PKA executed %s: ", __func__);
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
+
     P_CC3XX->pka.opcode = opcode_construct(CC3XX_PKA_OPCODE_SHL1,
                                            PKA_OP_SIZE_REGISTER,
                                            false, r0, true, shift, false, res);
+
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    pka_debug_print(res);
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 }
 
 void cc3xx_pka_mul_low_half(cc3xx_pka_reg_id_t r0, cc3xx_pka_reg_id_t r1, cc3xx_pka_reg_id_t res)
@@ -1194,9 +1700,21 @@ void cc3xx_pka_mul_low_half(cc3xx_pka_reg_id_t r0, cc3xx_pka_reg_id_t r1, cc3xx_
      */
     while(!P_CC3XX->pka.pka_pipe_rdy) {}
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("PKA executed %s: ", __func__);
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
+
     P_CC3XX->pka.opcode = opcode_construct(CC3XX_PKA_OPCODE_MULLOW,
                                            PKA_OP_SIZE_REGISTER,
                                            false, r0, false, r1, false, res);
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    pka_debug_print(res);
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 }
 
 void cc3xx_pka_mul_high_half(cc3xx_pka_reg_id_t r0, cc3xx_pka_reg_id_t r1, cc3xx_pka_reg_id_t res)
@@ -1206,9 +1724,21 @@ void cc3xx_pka_mul_high_half(cc3xx_pka_reg_id_t r0, cc3xx_pka_reg_id_t r1, cc3xx
      */
     while(!P_CC3XX->pka.pka_pipe_rdy) {}
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("PKA executed %s: ", __func__);
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
+
     P_CC3XX->pka.opcode = opcode_construct(CC3XX_PKA_OPCODE_MULHIGH,
                                            PKA_OP_SIZE_REGISTER,
                                            false, r0, false, r1, false, res);
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    pka_debug_print(res);
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 }
 
 void cc3xx_pka_div(cc3xx_pka_reg_id_t r0, cc3xx_pka_reg_id_t r1, cc3xx_pka_reg_id_t quotient,
@@ -1237,10 +1767,26 @@ void cc3xx_pka_div(cc3xx_pka_reg_id_t r0, cc3xx_pka_reg_id_t r1, cc3xx_pka_reg_i
      */
     while(!P_CC3XX->pka.pka_pipe_rdy) {}
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("PKA executed %s: ", __func__);
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
+
     P_CC3XX->pka.opcode = opcode_construct(CC3XX_PKA_OPCODE_DIV,
                                            PKA_OP_SIZE_REGISTER,
                                            false, temp_r0, false, temp_r1,
                                            false, quotient);
+
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    pka_debug_print(r0);
+    pka_debug_print(r1);
+    pka_debug_print(quotient);
+    pka_debug_print(remainder);
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 
     /* Now clobber the remainder register */
     cc3xx_pka_copy(temp_r0, remainder);
@@ -1262,6 +1808,12 @@ void cc3xx_pka_mod_mul(cc3xx_pka_reg_id_t r0, cc3xx_pka_reg_id_t r1, cc3xx_pka_r
      */
     while(!P_CC3XX->pka.pka_pipe_rdy) {}
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("PKA executed %s: ", __func__);
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
+
     /* This operation uses PKA_OP_SIZE_N, instead of _REGISTER. This is not
      * because it performs reduction, since mod_add uses _REGISTER, but because
      * it does not use the ALU, but the special-purpose modular multiplier.
@@ -1269,6 +1821,13 @@ void cc3xx_pka_mod_mul(cc3xx_pka_reg_id_t r0, cc3xx_pka_reg_id_t r1, cc3xx_pka_r
     P_CC3XX->pka.opcode = opcode_construct(CC3XX_PKA_OPCODE_MODMUL,
                                            PKA_OP_SIZE_N,
                                            false, r0, false, r1, false, res);
+
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    pka_debug_print(res);
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 }
 
 void cc3xx_pka_mod_exp(cc3xx_pka_reg_id_t r0, cc3xx_pka_reg_id_t r1, cc3xx_pka_reg_id_t res)
@@ -1282,6 +1841,12 @@ void cc3xx_pka_mod_exp(cc3xx_pka_reg_id_t r0, cc3xx_pka_reg_id_t r1, cc3xx_pka_r
      */
     while(!P_CC3XX->pka.pka_pipe_rdy) {}
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("PKA executed %s: ", __func__);
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
+
     /* This operation uses PKA_OP_SIZE_N, instead of _REGISTER. This is not
      * because it performs reduction, since mod_add uses _REGISTER, but because
      * it does not use the ALU, but the special-purpose modular multiplier.
@@ -1289,6 +1854,13 @@ void cc3xx_pka_mod_exp(cc3xx_pka_reg_id_t r0, cc3xx_pka_reg_id_t r1, cc3xx_pka_r
     P_CC3XX->pka.opcode = opcode_construct(CC3XX_PKA_OPCODE_MODEXP,
                                            PKA_OP_SIZE_N,
                                            false, r0, false, r1, false, res);
+
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    pka_debug_print(res);
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 }
 
 void cc3xx_pka_mod_exp_si(cc3xx_pka_reg_id_t r0, int32_t imm, cc3xx_pka_reg_id_t res)
@@ -1323,6 +1895,15 @@ void cc3xx_pka_mod_inv(cc3xx_pka_reg_id_t r0, cc3xx_pka_reg_id_t res)
     cc3xx_pka_sub_si(CC3XX_PKA_REG_N, 2, n_minus_2);
     cc3xx_pka_mod_exp(r0, n_minus_2, res);
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    pka_mem_dump();
+    printf("PKA executed %s: ", __func__);
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    pka_debug_print(res);
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
+
     cc3xx_pka_free_reg(n_minus_2);
 }
 #else
@@ -1336,6 +1917,11 @@ void cc3xx_pka_mod_inv(cc3xx_pka_reg_id_t r0, cc3xx_pka_reg_id_t res)
      */
     while(!P_CC3XX->pka.pka_pipe_rdy) {}
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    pka_mem_dump();
+    printf("PKA executed %s: ", __func__);
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
+
     /* This operation uses PKA_OP_SIZE_N, instead of _REGISTER. This is not
      * because it performs reduction, since mod_add uses _REGISTER, but because
      * it does not use the ALU, but the special-purpose modular multiplier.
@@ -1343,6 +1929,13 @@ void cc3xx_pka_mod_inv(cc3xx_pka_reg_id_t r0, cc3xx_pka_reg_id_t res)
     P_CC3XX->pka.opcode = opcode_construct(CC3XX_PKA_OPCODE_MODINV,
                                            PKA_OP_SIZE_N,
                                            true, 1, false, r0, false, res);
+
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    pka_debug_print(res);
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 }
 #endif /* CC3XX_CONFIG_DPA_MITIGATIONS_ENABLE */
 
@@ -1356,6 +1949,12 @@ void cc3xx_pka_reduce(cc3xx_pka_reg_id_t r0, cc3xx_pka_reg_id_t res)
      */
     while(!P_CC3XX->pka.pka_pipe_rdy) {}
 
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    printf("PKA executed %s: ", __func__);
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
+
     /* This operation uses PKA_OP_SIZE_N, instead of _REGISTER. This is not
      * because it performs reduction, since mod_add uses _REGISTER, but because
      * it does not use the ALU, but the special-purpose modular multiplier.
@@ -1363,4 +1962,12 @@ void cc3xx_pka_reduce(cc3xx_pka_reg_id_t r0, cc3xx_pka_reg_id_t res)
     P_CC3XX->pka.opcode = opcode_construct(CC3XX_PKA_OPCODE_REDUCTION,
                                            PKA_OP_SIZE_N,
                                            false, r0, false, 0, false, res);
+
+#ifdef CC3XX_PKA_DEBUG_ENABLE
+    /* Conveniently, this also waits for a pipeline finish */
+    pka_mem_dump();
+    pka_debug_print(res);
+    printf("\r\n");
+#endif /* CC3XX_PKA_DEBUG_ENABLE */
 }
+
