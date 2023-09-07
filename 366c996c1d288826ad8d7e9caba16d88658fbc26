@@ -364,6 +364,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d968fc3b_c5de789e",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-09-07T13:13:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33d2afe3_e7440314",
+      "revId": "366c996c1d288826ad8d7e9caba16d88658fbc26",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d5879be_8c377062",
@@ -707,6 +725,30 @@
       "side": 1,
       "message": "No changes to the header in PS2, I guess you forgot to commit it?",
       "parentUuid": "fa89b8e9_e2020e8e",
+      "range": {
+        "startLine": 40,
+        "startChar": 39,
+        "endLine": 40,
+        "endChar": 41
+      },
+      "revId": "366c996c1d288826ad8d7e9caba16d88658fbc26",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc141b43_710539b0",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-09-07T13:13:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1764e9db_b5d2967c",
       "range": {
         "startLine": 40,
         "startChar": 39,
