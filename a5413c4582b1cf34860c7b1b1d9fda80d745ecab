@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d50293a_18204eb6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-09-08T02:55:00Z",
+      "side": 1,
+      "message": "enables",
+      "range": {
+        "startLine": 10,
+        "startChar": 11,
+        "endLine": 10,
+        "endChar": 20
+      },
+      "revId": "a5413c4582b1cf34860c7b1b1d9fda80d745ecab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "86c7cc6d_f98b8655",
@@ -18,6 +41,92 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f1fc4ac_ee529327",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-09-08T02:55:00Z",
+      "side": 1,
+      "message": "IIUC, those IPC/SFN directives in NS mailbox agent code suggest that, NS mailbox agent can support SFN only when all the Secure Partitions are running in SFN model.\nI guess it could be your purpose to convert measurement boot and delegated attest partitions to SFN model. A lot of effort should be made to fully enable SFN model on all the dual-core platforms.\nPerhaps you can focus on one or two typical dual-core platform right now. If other dual-core platforms request to support SFN model, you can assist them.",
+      "revId": "a5413c4582b1cf34860c7b1b1d9fda80d745ecab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a16e058_3b2c4e8f",
+        "filename": "platform/ext/target/arm/rss/common/rss_comms/rss_comms.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-09-08T02:55:00Z",
+      "side": 1,
+      "message": "It is a bit difficult to understand.\n\nIf SFN is used on RSS, it looks like line 120 will always run. It will throw out an error message no matter whether status is PSA_SUCCESS or not.\nIs it intended?",
+      "range": {
+        "startLine": 117,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 34
+      },
+      "revId": "a5413c4582b1cf34860c7b1b1d9fda80d745ecab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26a5903b_204f516a",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.yaml",
+        "patchSetId": 13
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-09-08T02:55:00Z",
+      "side": 1,
+      "message": "Is it necessary to switch NS mailbox agent to SFN model to support SFN?",
+      "range": {
+        "startLine": 16,
+        "startChar": 12,
+        "endLine": 16,
+        "endChar": 15
+      },
+      "revId": "a5413c4582b1cf34860c7b1b1d9fda80d745ecab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f075da11_ddd95fe2",
+        "filename": "secure_fw/spm/core/psa_interface_sfn.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-09-08T02:55:00Z",
+      "side": 1,
+      "message": "I\u0027d like to still suggest to put agent_psa_call and agent_psa_connect() together under the same directive.\n\nFrom the perspective of developers/users, while they are using ns mailbox agent, it is very helpful to see implementations of agent_psa_call() and agent_psa_connect() together.\nIt is inconvenient to search they one after another.",
+      "range": {
+        "startLine": 65,
+        "startChar": 7,
+        "endLine": 65,
+        "endChar": 37
+      },
+      "revId": "a5413c4582b1cf34860c7b1b1d9fda80d745ecab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49c77b5d_7d6f9439",
@@ -31,6 +140,24 @@
       "writtenOn": "2023-09-07T09:38:38Z",
       "side": 1,
       "message": "It might be clearer to just set sync to true initially in the SFN case, and remove the conditional here.",
+      "revId": "a5413c4582b1cf34860c7b1b1d9fda80d745ecab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8741ff0d_06109eff",
+        "filename": "secure_fw/spm/core/tfm_spe_mailbox.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-09-08T02:55:00Z",
+      "side": 1,
+      "message": "Then it also requires another directive to set sync\u003dtrue by default.\nIt is set to false now in line 182.\n\nDoes it make sense to use a C macro to indicate whether SFN or IPC is selected in current execution in runtime?\nTherefore, sync can be set to true always for SFN and get rid of some directives.\n\n    /* In SFN model, reply results immediately */\n    if (IS_SFN_BACKEND (or SFN_MODEL ?))\n        sync \u003d true;\n    endif",
+      "parentUuid": "49c77b5d_7d6f9439",
       "revId": "a5413c4582b1cf34860c7b1b1d9fda80d745ecab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
