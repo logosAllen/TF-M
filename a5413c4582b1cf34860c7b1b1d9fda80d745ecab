@@ -292,6 +292,24 @@
       "parentUuid": "8741ff0d_06109eff",
       "revId": "a5413c4582b1cf34860c7b1b1d9fda80d745ecab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "248ce3f3_db3ed443",
+        "filename": "secure_fw/spm/core/tfm_spe_mailbox.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-09-08T08:43:49Z",
+      "side": 1,
+      "message": "Yes, it would mean moving the conditional, but it would make it clear that the \"assume asynchronous\" comment (and associated code) at line 182 is only true in the IPC case:\n\n  /* assume asynchronous */\n  bool sync \u003d false;\n\nPlus this test here seems reasonable to apply in both the IPC and SFN cases (\"if we\u0027re replying synchronously, we need to do these things\"), although only the IPC case can ever reply asynchronously. The logic is simply that SFN is always synchronous.",
+      "parentUuid": "089922d3_88c350a8",
+      "revId": "a5413c4582b1cf34860c7b1b1d9fda80d745ecab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
