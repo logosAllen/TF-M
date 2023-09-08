@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "bee1c1d6_180fb9d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-09-08T06:51:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d50293a_18204eb6",
+      "range": {
+        "startLine": 10,
+        "startChar": 11,
+        "endLine": 10,
+        "endChar": 20
+      },
+      "revId": "a5413c4582b1cf34860c7b1b1d9fda80d745ecab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "86c7cc6d_f98b8655",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 13
@@ -58,6 +82,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c634ffab_14309a17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-09-08T06:51:56Z",
+      "side": 1,
+      "message": "\"IIUC, those IPC/SFN directives in NS mailbox agent code suggest that, NS mailbox agent can support SFN only when all the Secure Partitions are running in SFN model.\"\nYes. IPC partitions cannot run in SFN backend. So I converted the extra partitions into SFN model.\nCurrently, there are three dual-core implementations: the default one(psoc64 uses that), rss, and corestone1000. The default and rss cases are covered in this patch. Corstone1000 configures the isolation to level 2 by default in its platform configuration. So it might do not need to support SFN model. So corstone1000 case is not covered in this patch.\nWill add some explanation in the commit message.",
+      "parentUuid": "0f1fc4ac_ee529327",
+      "revId": "a5413c4582b1cf34860c7b1b1d9fda80d745ecab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a16e058_3b2c4e8f",
@@ -71,6 +113,30 @@
       "writtenOn": "2023-09-08T02:55:00Z",
       "side": 1,
       "message": "It is a bit difficult to understand.\n\nIf SFN is used on RSS, it looks like line 120 will always run. It will throw out an error message no matter whether status is PSA_SUCCESS or not.\nIs it intended?",
+      "range": {
+        "startLine": 117,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 34
+      },
+      "revId": "a5413c4582b1cf34860c7b1b1d9fda80d745ecab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aad4686_0a015c3f",
+        "filename": "platform/ext/target/arm/rss/common/rss_comms/rss_comms.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-09-08T06:51:56Z",
+      "side": 1,
+      "message": "Thanks for pointing it out. The error message is should not be reported in SFN model.",
+      "parentUuid": "1a16e058_3b2c4e8f",
       "range": {
         "startLine": 117,
         "startChar": 8,
@@ -106,6 +172,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed4613ff_9ba7ce5c",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.yaml",
+        "patchSetId": 13
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-09-08T06:51:56Z",
+      "side": 1,
+      "message": "This partition is not a user partition. The common thread for SFN partition in IPC backend is not suitable for this partition. Unlike the case of single core, a thread should keep running on the secure core in dual-core case. So this partition is set as an IPC partition even in SFN backend.",
+      "parentUuid": "26a5903b_204f516a",
+      "range": {
+        "startLine": 16,
+        "startChar": 12,
+        "endLine": 16,
+        "endChar": 15
+      },
+      "revId": "a5413c4582b1cf34860c7b1b1d9fda80d745ecab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f075da11_ddd95fe2",
         "filename": "secure_fw/spm/core/psa_interface_sfn.c",
         "patchSetId": 13
@@ -117,6 +207,30 @@
       "writtenOn": "2023-09-08T02:55:00Z",
       "side": 1,
       "message": "I\u0027d like to still suggest to put agent_psa_call and agent_psa_connect() together under the same directive.\n\nFrom the perspective of developers/users, while they are using ns mailbox agent, it is very helpful to see implementations of agent_psa_call() and agent_psa_connect() together.\nIt is inconvenient to search they one after another.",
+      "range": {
+        "startLine": 65,
+        "startChar": 7,
+        "endLine": 65,
+        "endChar": 37
+      },
+      "revId": "a5413c4582b1cf34860c7b1b1d9fda80d745ecab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "252b485a_143a716f",
+        "filename": "secure_fw/spm/core/psa_interface_sfn.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-09-08T06:51:56Z",
+      "side": 1,
+      "message": "Make sense.",
+      "parentUuid": "f075da11_ddd95fe2",
       "range": {
         "startLine": 65,
         "startChar": 7,
@@ -158,6 +272,24 @@
       "side": 1,
       "message": "Then it also requires another directive to set sync\u003dtrue by default.\nIt is set to false now in line 182.\n\nDoes it make sense to use a C macro to indicate whether SFN or IPC is selected in current execution in runtime?\nTherefore, sync can be set to true always for SFN and get rid of some directives.\n\n    /* In SFN model, reply results immediately */\n    if (IS_SFN_BACKEND (or SFN_MODEL ?))\n        sync \u003d true;\n    endif",
       "parentUuid": "49c77b5d_7d6f9439",
+      "revId": "a5413c4582b1cf34860c7b1b1d9fda80d745ecab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "089922d3_88c350a8",
+        "filename": "secure_fw/spm/core/tfm_spe_mailbox.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-09-08T06:51:56Z",
+      "side": 1,
+      "message": "There is no such runtime check support currently. The #if condition is always used where distinguishing IPC/SFN backend is needed in the C source code currently. How about adds some annotations here like:\n/* In SFN model, reply results immediately *\nto make it clearer?",
+      "parentUuid": "8741ff0d_06109eff",
       "revId": "a5413c4582b1cf34860c7b1b1d9fda80d745ecab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
