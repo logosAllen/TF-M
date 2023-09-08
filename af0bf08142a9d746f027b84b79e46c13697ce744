@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d4aec4d_ac77b1fe",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-09-08T05:05:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "824a3522_7aa08eab",
+      "revId": "af0bf08142a9d746f027b84b79e46c13697ce744",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51f21adc_55e6f99a",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-09-08T03:31:26Z",
       "side": 1,
       "message": "Please add /* CONFIG_TFM_SPM_BACKEND_IPC \u003d\u003d 1 */\n\nThis directive block becomes larger so #if and #endif are separated very far away.",
+      "revId": "af0bf08142a9d746f027b84b79e46c13697ce744",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8527412_6784fdd8",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-09-08T05:05:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51f21adc_55e6f99a",
       "revId": "af0bf08142a9d746f027b84b79e46c13697ce744",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -75,6 +111,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f70b731_a021c714",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-09-08T05:05:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34490075_86e09c4f",
+      "range": {
+        "startLine": 104,
+        "startChar": 8,
+        "endLine": 104,
+        "endChar": 15
+      },
+      "revId": "af0bf08142a9d746f027b84b79e46c13697ce744",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a492ec65_4cc2b7d0",
@@ -88,6 +148,24 @@
       "writtenOn": "2023-09-08T03:31:26Z",
       "side": 1,
       "message": "Suggest to creat 2 tiny macros to wrap those 2 operations.\nSP and SP_limit settings are critical. It also requires to exploit the detailed encoding of spm_stack_info, which is unnecessary here.",
+      "revId": "af0bf08142a9d746f027b84b79e46c13697ce744",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de5372fd_255bb82d",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-09-08T05:05:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a492ec65_4cc2b7d0",
       "revId": "af0bf08142a9d746f027b84b79e46c13697ce744",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
