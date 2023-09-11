@@ -310,6 +310,24 @@
       "parentUuid": "089922d3_88c350a8",
       "revId": "a5413c4582b1cf34860c7b1b1d9fda80d745ecab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13e15a6b_885b5032",
+        "filename": "secure_fw/spm/core/tfm_spe_mailbox.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-09-11T06:38:03Z",
+      "side": 1,
+      "message": "That would introduces additional conditions like:\n#if CONFIG_TFM_SPM_BACKEND_IPC \u003d\u003d 1\n    /* assume synchronous */\n    bool sync \u003d true;\n#else\n    bool sync \u003d false;\n#endif\n    SPM_ASSERT(params !\u003d NULL);\n    SPM_ASSERT(psa_ret !\u003d NULL);\n\n    switch (msg_ptr-\u003ecall_type) {\n    case MAILBOX_PSA_FRAMEWORK_VERSION:\n        psa_ret \u003d tfm_rpc_psa_framework_version();\n        break;\n\n    case MAILBOX_PSA_VERSION:\n        spm_params.sid \u003d params-\u003epsa_version_params.sid;\n        psa_ret \u003d tfm_rpc_psa_version(\u0026spm_params);\n        break;\n\n    case MAILBOX_PSA_CALL:\n        /* TODO check vector validity before use */\n        /* Make local copy of invecs and outvecs */\n        vectors[idx].in_use \u003d true;\n        vectors[idx].out_len \u003d params-\u003epsa_call_params.out_len;\n        vectors[idx].original_out_vec \u003d params-\u003epsa_call_params.out_vec;\n        for (int i \u003d 0; i \u003c PSA_MAX_IOVEC; i++) {\n            if (i \u003c params-\u003epsa_call_params.in_len) {\n                vectors[idx].in_vec[i] \u003d params-\u003epsa_call_params.in_vec[i];\n            } else {\n                vectors[idx].in_vec[i].base \u003d 0;\n                vectors[idx].in_vec[i].len \u003d 0;\n            }\n        }\n        for (int i \u003d 0; i \u003c PSA_MAX_IOVEC; i++) {\n            if (i \u003c params-\u003epsa_call_params.out_len) {\n                vectors[idx].out_vec[i] \u003d params-\u003epsa_call_params.out_vec[i];\n            } else {\n                vectors[idx].out_vec[i].base \u003d 0;\n                vectors[idx].out_vec[i].len \u003d 0;\n            }\n        }\n        spm_params.handle \u003d params-\u003epsa_call_params.handle;\n        spm_params.type \u003d params-\u003epsa_call_params.type;\n        spm_params.in_vec \u003d vectors[idx].in_vec;\n        spm_params.in_len \u003d params-\u003epsa_call_params.in_len;\n        spm_params.out_vec \u003d vectors[idx].out_vec;\n        spm_params.out_len \u003d params-\u003epsa_call_params.out_len;\n        spm_params.ns_client_id \u003d msg_ptr-\u003eclient_id;\n        spm_params.client_data \u003d NULL;\n        psa_ret \u003d tfm_rpc_psa_call(\u0026spm_params);\n#if CONFIG_TFM_SPM_BACKEND_IPC \u003d\u003d 1\n        if (psa_ret \u003d\u003d PSA_SUCCESS) {\n            sync \u003d false;\n        }\n#endif\n        break;\n\n/* Following cases are only needed by connection-based services */\n#if CONFIG_TFM_CONNECTION_BASED_SERVICE_API \u003d\u003d 1\n    case MAILBOX_PSA_CONNECT:\n        spm_params.sid \u003d params-\u003epsa_connect_params.sid;\n        spm_params.version \u003d params-\u003epsa_connect_params.version;\n        spm_params.ns_client_id \u003d msg_ptr-\u003eclient_id;\n        spm_params.client_data \u003d NULL;\n        psa_ret \u003d tfm_rpc_psa_connect(\u0026spm_params);\n#if CONFIG_TFM_SPM_BACKEND_IPC \u003d\u003d 1\n        if (psa_ret \u003d\u003d PSA_SUCCESS) {\n            sync \u003d false;\n        }\n#endif\n        break;\n\n    case MAILBOX_PSA_CLOSE:\n        spm_params.handle \u003d params-\u003epsa_close_params.handle;\n        tfm_rpc_psa_close(\u0026spm_params);\n#if CONFIG_TFM_SPM_BACKEND_IPC \u003d\u003d 1\n        sync \u003d false;\n#endif\n        break;\n#endif /* CONFIG_TFM_CONNECTION_BASED_SERVICE_API */\n\n    default:\n        return MAILBOX_INVAL_PARAMS;\n    }\n\n    /* Any synchronous result should be returned immediately */\n    if (sync)\n    {\n        *reply_slots |\u003d (1 \u003c\u003c idx);\n        mailbox_direct_reply(idx, (uint32_t)psa_ret);\n    }",
+      "parentUuid": "248ce3f3_db3ed443",
+      "revId": "a5413c4582b1cf34860c7b1b1d9fda80d745ecab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
