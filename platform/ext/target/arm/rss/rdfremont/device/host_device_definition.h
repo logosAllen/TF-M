@@ -40,6 +40,15 @@ extern struct mhu_v3_x_dev_t MHU_AP_MONITOR_TO_RSS_DEV;
 extern struct mhu_v3_x_dev_t MHU_RSS_TO_AP_MONITOR_DEV;
 #endif
 
+/* GPC SMMU related definitions */
+#define PLAT_ARM_SMMUV3_ROOT_REG_OFFSET (0xA0000)
+#define SMMU_ROOT_PAGE_OFFSET           (PLAT_ARM_SMMUV3_ROOT_REG_OFFSET)
+#define SMMU_ROOT_CR0                   (SMMU_ROOT_PAGE_OFFSET + 0x0020)
+
+/* SMMU_ROOT_CR0 register fields */
+#define SMMU_ROOT_CR0_GPCEN             (1UL << 1)
+#define SMMU_ROOT_CR0_ACCESSEN          (1UL << 0)
+
 #ifdef MHU_V3_SCP_TO_RSS
 #include "mhu_v3_x.h"
 extern struct mhu_v3_x_dev_t MHU_V3_SCP_TO_RSS_DEV;

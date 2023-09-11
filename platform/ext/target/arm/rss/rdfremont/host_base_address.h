@@ -64,6 +64,8 @@ enum rss_atu_ids {
 
     /* ATU region ID for programming NI-Tower */
     RSS_ATU_NI_TOWER_ID,
+    /* ATU region ID for GPC SMMU */
+    RSS_ATU_GPC_SMMU_ID,
 };
 
 /* The ATU has a minimum size and all regions are restricted to align with it */
@@ -266,6 +268,13 @@ enum rss_atu_ids {
 #define HOST_SYSCTRL_NI_TOWER_PHYS_BASE 0x000020000000ULL
 #define HOST_SYSCTRL_NI_TOWER_SIZE      ALIGN_UP(0x1000000U, RSS_ATU_PAGE_SIZE)
 #define HOST_SYSCTRL_NI_TOWER_ATU_ID    RSS_ATU_NI_TOWER_ID
+
+/* ATU region mapping to access GPC SMMU */
+#define HOST_GPC_SMMU_BASE         \
+    (HOST_SYSCTRL_NI_TOWER_BASE + HOST_SYSCTRL_NI_TOWER_SIZE)
+#define HOST_GPC_SMMU_PHYS_BASE    0x300000000ULL
+#define HOST_GPC_SMMU_SIZE         0x100000
+#define HOST_GPC_SMMU_ATU_ID       RSS_ATU_NI_TOWER_ID
 
 /* ATU region mapping to access System Control NI-Tower */
 #define HOST_PERIPH_NI_TOWER_BASE         HOST_ACCESS_BASE_NS

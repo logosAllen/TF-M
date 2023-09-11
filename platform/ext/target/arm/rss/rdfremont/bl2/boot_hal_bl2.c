@@ -564,6 +564,42 @@ static int boot_platform_post_load_mcp(void)
  * =================================== LCP ====================================
  */
 
+static int gpc_smmu_init()
+{
+    enum atu_roba_t roba_value;
+    enum atu_error_t atu_err;
+
+    atu_err = atu_initialize_region(&ATU_DEV_S,
+                                    HOST_GPC_SMMU_ATU_ID,
+                                    HOST_GPC_SMMU_BASE,
+                                    HOST_GPC_SMMU_PHYS_BASE,
+                                    HOST_GPC_SMMU_SIZE);
+    if (atu_err != ATU_ERR_NONE) {
+        return atu_err;
+    }
+
+    roba_value = ATU_ROBA_SET_1;
+    atu_err = set_axnsc(&ATU_DEV_S, roba_value, HOST_GPC_SMMU_ATU_ID);
+    if (atu_err != ATU_ERR_NONE) {
+        BOOT_LOG_INF("BL2: Unable to modify AxNSE");
+        return atu_err;
+    }
+
+    roba_value = ATU_ROBA_SET_0;
+    atu_err = set_axprot1(&ATU_DEV_S, roba_value, HOST_GPC_SMMU_ATU_ID);
+    if (atu_err != ATU_ERR_NONE) {
+        BOOT_LOG_INF("BL2: Unable to modify AxPROT1");
+        return atu_err;
+    }
+
+    /* Disable GPC */
+    *(uint32_t *)(HOST_GPC_SMMU_BASE + SMMU_ROOT_CR0) &= ~SMMU_ROOT_CR0_GPCEN;
+    /* Allow Access via GPC SMMU */
+    *(uint32_t *)(HOST_GPC_SMMU_BASE + SMMU_ROOT_CR0) |= SMMU_ROOT_CR0_ACCESSEN;
+
+    return 0;
+}
+
 /* Fuction called before lcp firmware is loaded. */
 static int boot_platform_pre_load_lcp(void)
 {
@@ -584,6 +620,9 @@ static int boot_platform_pre_load_lcp(void)
     }
 
     BOOT_LOG_INF("BL2: Doorbell received from SCP!");
+
+    /* Initialize the GPC SMMU for boot time */
+    gpc_smmu_init();
 
     /* Perform Periph NI-Tower programming */
     err = ni_tower_periph_init();
