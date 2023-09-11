@@ -270,5 +270,32 @@ install(EXPORT tfm-config
 configure_file(${CMAKE_SOURCE_DIR}/config/spe_config.cmake.in
                ${INSTALL_CMAKE_DIR}/spe_config.cmake @ONLY)
 
+##################### TFM Reg test installation ###########################
+if(TFM_REG_TEST_PATH)
+        set(INSTALL_TEST_DIR    ${TFM_INSTALL_PATH}/test)
+
+        install(DIRECTORY   ${CMAKE_SOURCE_DIR}/secure_fw/partitions/initial_attestation
+                DESTINATION ${INSTALL_TEST_DIR}
+                FILES_MATCHING PATTERN "*.h")
+
+        install(FILES       ${CMAKE_SOURCE_DIR}/secure_fw/spm/include/boot/tfm_boot_status.h
+                DESTINATION ${INSTALL_TEST_DIR}/initial_attestation)
+
+        install(DIRECTORY   ${QCBOR_PATH}/inc
+                DESTINATION ${INSTALL_TEST_DIR}/qcbor)
+
+        install(FILES       ${CMAKE_SOURCE_DIR}/lib/ext/qcbor/q_useful_buf.h
+                DESTINATION ${INSTALL_TEST_DIR}/qcbor/inc)
+
+        install(DIRECTORY   ${CMAKE_SOURCE_DIR}/lib/ext/t_cose
+                DESTINATION ${INSTALL_TEST_DIR})
+
+        target_include_directories(tfm_config
+            INTERFACE
+                $<INSTALL_INTERFACE:${INSTALL_TEST_DIR}/initial_attestation>
+                $<INSTALL_INTERFACE:${INSTALL_TEST_DIR}/qcbor/inc>
+                $<INSTALL_INTERFACE:${INSTALL_TEST_DIR}/t_cose/inc>)
+endif()
+
 ##################### Platform-specific installation ###########################
 include(${TARGET_PLATFORM_PATH}/install.cmake OPTIONAL)
