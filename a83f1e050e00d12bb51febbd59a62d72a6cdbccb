@@ -104,6 +104,24 @@
       "message": "Please attach some results of manual tests of deprivileged FLIH.",
       "revId": "a83f1e050e00d12bb51febbd59a62d72a6cdbccb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b186b3be_4c8f6c55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-09-11T07:34:20Z",
+      "side": 1,
+      "message": "It has been verified on AN521 (armv8-m.main), AN519 (armv8-m.base) and psoc64 (armv6-m)",
+      "parentUuid": "f93551a1_f0305fc4",
+      "revId": "a83f1e050e00d12bb51febbd59a62d72a6cdbccb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
