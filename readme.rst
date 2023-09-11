@@ -47,4 +47,4 @@ Feedback can be submitted via email to
 .. _trustedfirmware.org: http://www.trustedfirmware.org
 .. _Release notes: https://tf-m-user-guide.trustedfirmware.org/releases/index.html
 
-*Copyright (c) 2017-2021, Arm Limited. All rights reserved.*
+*Copyright (c) 2017-2023, Arm Limited. All rights reserved.*
