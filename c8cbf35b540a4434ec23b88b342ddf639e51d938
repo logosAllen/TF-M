@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecd36ae3_c2e108e5",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_ctr.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-09-12T22:01:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52c72bef_1ca1a7cd",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 2
+      },
+      "revId": "c8cbf35b540a4434ec23b88b342ddf639e51d938",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f637217_5139dfea",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-09-12T12:02:52Z",
       "side": 1,
       "message": "Nit: tab",
+      "range": {
+        "startLine": 314,
+        "startChar": 0,
+        "endLine": 314,
+        "endChar": 4
+      },
+      "revId": "c8cbf35b540a4434ec23b88b342ddf639e51d938",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa913ca7_0430e353",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_ctr.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-09-12T22:01:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f637217_5139dfea",
       "range": {
         "startLine": 314,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dbe1e68_25f93aaa",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_hmac.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-09-12T22:01:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "537986eb_6ee8306e",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 1
+      },
+      "revId": "c8cbf35b540a4434ec23b88b342ddf639e51d938",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9bf68b0_686de6ac",
@@ -93,6 +165,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "042ef2a4_207d75fb",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_hmac.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-09-12T22:01:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9bf68b0_686de6ac",
+      "range": {
+        "startLine": 33,
+        "startChar": 44,
+        "endLine": 33,
+        "endChar": 45
+      },
+      "revId": "c8cbf35b540a4434ec23b88b342ddf639e51d938",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a4b0498_675104c9",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-09-12T12:02:52Z",
       "side": 1,
       "message": "sizeof(uint32_t)",
+      "range": {
+        "startLine": 31,
+        "startChar": 39,
+        "endLine": 31,
+        "endChar": 40
+      },
+      "revId": "c8cbf35b540a4434ec23b88b342ddf639e51d938",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92e0ba51_7ac2b6cc",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_hmac.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-09-12T22:01:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a4b0498_675104c9",
       "range": {
         "startLine": 31,
         "startChar": 39,
@@ -141,6 +261,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f99f1ee_25b38b57",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_hmac.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-09-12T22:01:10Z",
+      "side": 1,
+      "message": "Let me remind why I did it. I think I might have seen the rationale for this from some other open source implementation. Let\u0027s check offline.",
+      "parentUuid": "ef16e6e3_736b7a0b",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 7
+      },
+      "revId": "c8cbf35b540a4434ec23b88b342ddf639e51d938",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1d7bb95_db3fe82e",
         "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_hmac.c",
         "patchSetId": 36
@@ -152,6 +296,30 @@
       "writtenOn": "2023-09-12T12:02:52Z",
       "side": 1,
       "message": "This should probably execute unconditionally",
+      "range": {
+        "startLine": 72,
+        "startChar": 8,
+        "endLine": 72,
+        "endChar": 25
+      },
+      "revId": "c8cbf35b540a4434ec23b88b342ddf639e51d938",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "435e4998_6c0aa629",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_hmac.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-09-12T22:01:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1d7bb95_db3fe82e",
       "range": {
         "startLine": 72,
         "startChar": 8,
@@ -185,6 +353,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae15c8eb_a05b03c4",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_hmac.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-09-12T22:01:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "955795f5_556bcc6f",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 1
+      },
+      "revId": "c8cbf35b540a4434ec23b88b342ddf639e51d938",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "534d5740_c24d5835",
@@ -198,6 +390,30 @@
       "writtenOn": "2023-09-12T12:02:52Z",
       "side": 1,
       "message": "sizeof(uin32_t)",
+      "range": {
+        "startLine": 101,
+        "startChar": 40,
+        "endLine": 101,
+        "endChar": 41
+      },
+      "revId": "c8cbf35b540a4434ec23b88b342ddf639e51d938",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2e41d2f_00cea7dc",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_hmac.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-09-12T22:01:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "534d5740_c24d5835",
       "range": {
         "startLine": 101,
         "startChar": 40,
@@ -231,6 +447,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93862943_8edbc7d8",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_hmac.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-09-12T22:01:10Z",
+      "side": 1,
+      "message": "Ah, I missed this completely somehow.",
+      "parentUuid": "91164a55_7eaf0b6f",
+      "range": {
+        "startLine": 117,
+        "startChar": 57,
+        "endLine": 117,
+        "endChar": 58
+      },
+      "revId": "c8cbf35b540a4434ec23b88b342ddf639e51d938",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f993e8f3_ac53e8f0",
@@ -244,6 +484,30 @@
       "writtenOn": "2023-09-12T12:02:52Z",
       "side": 1,
       "message": "as above",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 1
+      },
+      "revId": "c8cbf35b540a4434ec23b88b342ddf639e51d938",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af83155c_615a9471",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_hmac.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-09-12T22:01:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f993e8f3_ac53e8f0",
       "range": {
         "startLine": 131,
         "startChar": 0,
