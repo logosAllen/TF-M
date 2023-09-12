@@ -370,6 +370,24 @@
       "parentUuid": "13e15a6b_885b5032",
       "revId": "a5413c4582b1cf34860c7b1b1d9fda80d745ecab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79c85799_442b67be",
+        "filename": "secure_fw/spm/core/tfm_spe_mailbox.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-09-12T09:44:39Z",
+      "side": 1,
+      "message": "tfm_rpc_psa_version can return a value equal to PSA_SUCCUESS. So checking psa_ret !\u003d PSA_SUCCESS is not safe enough.\n\nYes, the macro CONFIG_TFM_SPM_BACKEND_IPC is defined in config_impl.h. Using the macro runtimely seems weird. It is used in precompile time in all  the c source code currently.",
+      "parentUuid": "3582d57e_d20e5111",
+      "revId": "a5413c4582b1cf34860c7b1b1d9fda80d745ecab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
