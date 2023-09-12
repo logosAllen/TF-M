@@ -54,6 +54,24 @@
 
 /* The lowest secure interrupt priority */
 #ifdef CONFIG_TFM_USE_TRUSTZONE
+#if CONFIG_TFM_SECURE_THREAD_MASK_NS_INTERRUPT == 1 && \
+    (defined(__ARM_ARCH_8_1M_MAIN__) || defined(__ARM_ARCH_8M_MAIN__))
+/* IMPORTANT NOTE:
+ *
+ * Mask Non-Secure interrupts when executing in secure state.
+ * When AIRCR.PRIS is set, the Non-Secure execution can act on FAULTMASK_NS,
+ * PRIMASK_NS or BASEPRI_NS register to boost its priority number up to the
+ * value 0x80.
+ * For this reason, set the priority of thread model execution to the next
+ * priority level configuration on the platform, just below 0x80.
+ * Set the priority of the PendSV interrupt to the next priority level of
+ * thread mode.
+ */
+#define SECURE_THREAD_MODE_PRIORITY ((1 << (__NVIC_PRIO_BITS - 1)) - 1)
+#define PENDSV_PRIO_FOR_SCHED (SECURE_THREAD_MODE_PRIORITY - 1)
+#else /* CONFIG_TFM_SECURE_THREAD_MASK_NS_INTERRUPT == 1 && \
+       * (defined(__ARM_ARCH_8_1M_MAIN__) || defined(__ARM_ARCH_8M_MAIN__))
+       */
 /* IMPORTANT NOTE:
  *
  * Although the priority of the secure PendSV must be the lowest possible
@@ -67,7 +85,11 @@
  * priority level configurable on the platform, just below 0x80.
  */
 #define PENDSV_PRIO_FOR_SCHED ((1 << (__NVIC_PRIO_BITS - 1)) - 1)
-#else
+#endif /* CONFIG_TFM_SECURE_THREAD_MASK_NS_INTERRUPT == 1 && \
+        * (defined(__ARM_ARCH_8_1M_MAIN__) || defined(__ARM_ARCH_8M_MAIN__))
+        */
+
+#else /* CONFIG_TFM_USE_TRUSTZONE */
 /* If TZ is not in use, we have the full priority range available */
 #define PENDSV_PRIO_FOR_SCHED ((1 << __NVIC_PRIO_BITS) - 1)
 #endif

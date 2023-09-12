@@ -214,6 +214,12 @@ void tfm_arch_set_secure_exception_priorities(void)
     scb->AIRCR = SCB_AIRCR_PRIS_Msk |
                  VECTKEY |
                  (AIRCR & ~SCB_AIRCR_VECTKEY_Msk);
+
+    /* Configure thread mode priority to the lowest in SECURE state. */
+#if defined CONFIG_TFM_USE_TRUSTZONE && (CONFIG_TFM_SECURE_THREAD_MASK_NS_INTERRUPT == 1)
+    __set_BASEPRI(SECURE_THREAD_MODE_PRIORITY);
+#endif
+
     /* Set fault priority to less than 0x80 (with AIRCR.PRIS set) to prevent
      * Non-secure from pre-empting faults that may indicate corruption of Secure
      * state.
@@ -223,8 +229,9 @@ void tfm_arch_set_secure_exception_priorities(void)
     NVIC_SetPriority(SecureFault_IRQn, SecureFault_IRQnLVL);
 
     NVIC_SetPriority(SVCall_IRQn, SVCall_IRQnLVL);
+
     /*
-     * Set secure PendSV priority to the lowest in SECURE state.
+     * Set secure PendSV priority either to secure lowest or next to secure lowest.
      */
     NVIC_SetPriority(PendSV_IRQn, PENDSV_PRIO_FOR_SCHED);
 }
