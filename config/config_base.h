@@ -258,6 +258,11 @@
 #define CONFIG_TFM_SCHEDULE_WHEN_NS_INTERRUPTED 0
 #endif
 
+/* Mask Non-Secure interrupts when executing in secure state. */
+#ifndef CONFIG_TFM_SECURE_THREAD_MASK_NS_INTERRUPT
+#define CONFIG_TFM_SECURE_THREAD_MASK_NS_INTERRUPT 0
+#endif
+
 /* Enable OTP/NV_COUNTERS emulation in RAM */
 #ifndef OTP_NV_COUNTERS_RAM_EMULATION
 #define OTP_NV_COUNTERS_RAM_EMULATION           0
