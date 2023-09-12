@@ -81,6 +81,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "047c2339_7591df88",
+        "filename": "interface/include/tfm_psa_call_pack.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-12T02:53:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c87218d9_2d96a2b1",
+      "range": {
+        "startLine": 35,
+        "startChar": 26,
+        "endLine": 35,
+        "endChar": 29
+      },
+      "revId": "f625dfb11a20189bd503124107b3b191afffbefa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afd17377_a91fb0b3",
@@ -117,6 +141,30 @@
       "writtenOn": "2023-08-30T08:39:01Z",
       "side": 1,
       "message": "Is this already done?",
+      "range": {
+        "startLine": 46,
+        "startChar": 29,
+        "endLine": 46,
+        "endChar": 62
+      },
+      "revId": "f625dfb11a20189bd503124107b3b191afffbefa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e2d987c_70a8fd35",
+        "filename": "secure_fw/spm/core/psa_call_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-12T02:53:31Z",
+      "side": 1,
+      "message": "Should be in this patch.",
+      "parentUuid": "c8df73d4_1b072b77",
       "range": {
         "startLine": 46,
         "startChar": 29,
@@ -175,6 +223,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fefdd773_1ffe4c9c",
+        "filename": "secure_fw/spm/core/tfm_rpc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-12T02:53:31Z",
+      "side": 1,
+      "message": "It should be wrong here and changed in the latest one.",
+      "parentUuid": "61d8c324_409a69c5",
+      "range": {
+        "startLine": 68,
+        "startChar": 26,
+        "endLine": 68,
+        "endChar": 69
+      },
+      "revId": "f625dfb11a20189bd503124107b3b191afffbefa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb06323b_c35393ac",
         "filename": "secure_fw/spm/include/ffm/agent_api.h",
         "patchSetId": 5
@@ -186,6 +258,30 @@
       "writtenOn": "2023-08-30T08:39:01Z",
       "side": 1,
       "message": "I guess this should be `in_vecs[PSA_MAX_IOVEC]`",
+      "range": {
+        "startLine": 19,
+        "startChar": 26,
+        "endLine": 19,
+        "endChar": 27
+      },
+      "revId": "f625dfb11a20189bd503124107b3b191afffbefa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27b8e5b7_27d7f736",
+        "filename": "secure_fw/spm/include/ffm/agent_api.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-12T02:53:31Z",
+      "side": 1,
+      "message": "A\n  in_vecs in_vecs in_vecs in_vecs out_vecs out_vecs out_vecs out_vecs\n\nVS\n  *(in_vecs/out_vecs)",
+      "parentUuid": "bb06323b_c35393ac",
       "range": {
         "startLine": 19,
         "startChar": 26,
