@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a4278bfc_4e91fffb",
+        "filename": "interface/include/tfm_psa_call_pack.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-09-12T03:44:18Z",
+      "side": 1,
+      "message": "From my personal view, it is useful here. Because the format here is different from previous ones, which makes it confuse for developers who do not know the details of the inline assembly. Actually, at my first glance, I wanted to align the format to the shifting operation before I read the annotation.",
+      "parentUuid": "a017842d_83d798eb",
+      "range": {
+        "startLine": 35,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 62
+      },
+      "revId": "289a1934e3f05a1c32017260e8b349c3ed2b5bdf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1220671c_17f9489e",
         "filename": "interface/include/tfm_psa_call_pack.h",
         "patchSetId": 9
