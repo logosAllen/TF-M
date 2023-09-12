@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afad8275_a3187a10",
+        "filename": "interface/include/tfm_psa_call_pack.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-12T02:43:37Z",
+      "side": 1,
+      "message": "TO:\n\n  \u0027NS_VEC_DESC_BIT\u0027 is referenced by inline assembly, defining\n  a number instead of composited bit operations.",
+      "range": {
+        "startLine": 35,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 62
+      },
+      "revId": "289a1934e3f05a1c32017260e8b349c3ed2b5bdf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
