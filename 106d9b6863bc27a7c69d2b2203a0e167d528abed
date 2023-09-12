@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "981dfea1_de5c2454",
+        "filename": "interface/include/tfm_psa_call_pack.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-12T03:32:02Z",
+      "side": 1,
+      "message": "This macro was to assemble the below format only:\n\n  ....out_len...in_len...type...\n\nWith your change, if a very large type (\u003e16bit) is given, the type might contain extra bits.",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 18
+      },
+      "revId": "106d9b6863bc27a7c69d2b2203a0e167d528abed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "088bca1b_9bed62f4",
+        "filename": "secure_fw/partitions/lib/runtime/psa_api_ipc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-12T03:32:02Z",
+      "side": 1,
+      "message": "kevin commented \u0027params_stateless\u0027 for easier reading or I remembered wrong?",
+      "range": {
+        "startLine": 156,
+        "startChar": 58,
+        "endLine": 156,
+        "endChar": 74
+      },
+      "revId": "106d9b6863bc27a7c69d2b2203a0e167d528abed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "076dec49_2cdae658",
+        "filename": "secure_fw/spm/core/tfm_spe_mailbox.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-12T03:32:02Z",
+      "side": 1,
+      "message": "We need to change the name for this - not every time we need a helper. We can define this for a basic usage:\n\nBASE_CONTROL(type, in_num, out_num); // need to distinguish the difference between number and length. Here should be the number.\n\nOr you can just skip referencing PARAM_PACK here, just use variable name.",
+      "range": {
+        "startLine": 220,
+        "startChar": 29,
+        "endLine": 220,
+        "endChar": 39
+      },
+      "revId": "106d9b6863bc27a7c69d2b2203a0e167d528abed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c933d019_85567afc",
+        "filename": "secure_fw/spm/include/ffm/agent_api.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-12T03:32:02Z",
+      "side": 1,
+      "message": "client_vector  (not \u0027...s\u0027, as this type represents only one item).",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 19,
+        "endChar": 21
+      },
+      "revId": "106d9b6863bc27a7c69d2b2203a0e167d528abed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06b3dc27_03ce0d3e",
+        "filename": "secure_fw/spm/include/ffm/agent_api.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-12T03:32:02Z",
+      "side": 1,
+      "message": "no \u0027s\u0027.",
+      "range": {
+        "startLine": 20,
+        "startChar": 19,
+        "endLine": 20,
+        "endChar": 26
+      },
+      "revId": "106d9b6863bc27a7c69d2b2203a0e167d528abed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b22767ef_9469de62",
+        "filename": "secure_fw/spm/include/ffm/agent_api.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-12T03:32:02Z",
+      "side": 1,
+      "message": "Hmmm, is this correct?\n\nSounds like it should be:\n\nSpecific \u0027psa_call\u0027 variants for agents\u0027 usage.",
+      "range": {
+        "startLine": 31,
+        "startChar": 10,
+        "endLine": 31,
+        "endChar": 44
+      },
+      "revId": "106d9b6863bc27a7c69d2b2203a0e167d528abed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ba43972_77b2a1a9",
+        "filename": "secure_fw/spm/include/ffm/agent_api.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-12T03:32:02Z",
+      "side": 1,
+      "message": "Just say:\n\nA composited uint32_t value for controlling purposes. It contains call types, numbers of vectors, and attributes of vectors.",
+      "range": {
+        "startLine": 35,
+        "startChar": 32,
+        "endLine": 36,
+        "endChar": 74
+      },
+      "revId": "106d9b6863bc27a7c69d2b2203a0e167d528abed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5c4d535_4034cdc2",
+        "filename": "secure_fw/spm/include/ffm/agent_api.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-12T03:32:02Z",
+      "side": 1,
+      "message": "Extra parameter containing non-secure client\u0027s ID and specific user data when accessing stateless services. This argument is unnecessary when \u0027handle\u0027 is not a stateless service handle, as the non secure client\u0027s information is given by the prior agent_psa_connect.",
+      "range": {
+        "startLine": 39,
+        "startChar": 32,
+        "endLine": 39,
+        "endChar": 60
+      },
+      "revId": "106d9b6863bc27a7c69d2b2203a0e167d528abed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f673b582_e9b3584e",
+        "filename": "secure_fw/spm/include/ffm/agent_api.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-12T03:32:02Z",
+      "side": 1,
+      "message": "Here should be the same.",
+      "range": {
+        "startLine": 63,
+        "startChar": 10,
+        "endLine": 63,
+        "endChar": 47
+      },
+      "revId": "106d9b6863bc27a7c69d2b2203a0e167d528abed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
