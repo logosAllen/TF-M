@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d095034_71639d19",
+        "filename": "interface/include/tfm_psa_call_pack.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-09-12T03:53:46Z",
+      "side": 1,
+      "message": "So the point is that inline assembly does not support complex bit operations, right?\nI didn\u0027t notice this.\nPerhaps you should add it and reword a little bit.",
+      "parentUuid": "a4278bfc_4e91fffb",
+      "range": {
+        "startLine": 35,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 62
+      },
+      "revId": "289a1934e3f05a1c32017260e8b349c3ed2b5bdf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1220671c_17f9489e",
         "filename": "interface/include/tfm_psa_call_pack.h",
         "patchSetId": 9
