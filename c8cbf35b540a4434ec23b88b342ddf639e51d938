@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52c72bef_1ca1a7cd",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_ctr.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-12T12:02:52Z",
+      "side": 1,
+      "message": "I think this comment might be out of date",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 2
+      },
+      "revId": "c8cbf35b540a4434ec23b88b342ddf639e51d938",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f637217_5139dfea",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_ctr.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-12T12:02:52Z",
+      "side": 1,
+      "message": "Nit: tab",
+      "range": {
+        "startLine": 314,
+        "startChar": 0,
+        "endLine": 314,
+        "endChar": 4
+      },
+      "revId": "c8cbf35b540a4434ec23b88b342ddf639e51d938",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "537986eb_6ee8306e",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_hmac.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-12T12:02:52Z",
+      "side": 1,
+      "message": "Same as the other function, I think this would be better if it had the amount of data items as an argument",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 1
+      },
+      "revId": "c8cbf35b540a4434ec23b88b342ddf639e51d938",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9bf68b0_686de6ac",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_drbg_hmac.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-12T12:02:52Z",
+      "side": 1,
+      "message": "sizeof(uint32_t)",
+      "range": {
+        "startLine": 33,
+        "startChar": 44,
+        "endLine": 33,
+        "endChar": 45
+      },
+      "revId": "c8cbf35b540a4434ec23b88b342ddf639e51d938",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a4b0498_675104c9",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_hmac.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-12T12:02:52Z",
+      "side": 1,
+      "message": "sizeof(uint32_t)",
+      "range": {
+        "startLine": 31,
+        "startChar": 39,
+        "endLine": 31,
+        "endChar": 40
+      },
+      "revId": "c8cbf35b540a4434ec23b88b342ddf639e51d938",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef16e6e3_736b7a0b",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_hmac.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-12T12:02:52Z",
+      "side": 1,
+      "message": "I don\u0027t think the key size is secret enough information to justify doing this.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 7
+      },
+      "revId": "c8cbf35b540a4434ec23b88b342ddf639e51d938",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1d7bb95_db3fe82e",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_hmac.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-12T12:02:52Z",
+      "side": 1,
+      "message": "This should probably execute unconditionally",
+      "range": {
+        "startLine": 72,
+        "startChar": 8,
+        "endLine": 72,
+        "endChar": 25
+      },
+      "revId": "c8cbf35b540a4434ec23b88b342ddf639e51d938",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "955795f5_556bcc6f",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_hmac.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-12T12:02:52Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 1
+      },
+      "revId": "c8cbf35b540a4434ec23b88b342ddf639e51d938",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "534d5740_c24d5835",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_hmac.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-12T12:02:52Z",
+      "side": 1,
+      "message": "sizeof(uin32_t)",
+      "range": {
+        "startLine": 101,
+        "startChar": 40,
+        "endLine": 101,
+        "endChar": 41
+      },
+      "revId": "c8cbf35b540a4434ec23b88b342ddf639e51d938",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91164a55_7eaf0b6f",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_hmac.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-12T12:02:52Z",
+      "side": 1,
+      "message": "Style again, but I\u0027d much prefer these with curly brackets (plus the other occurrences)",
+      "range": {
+        "startLine": 117,
+        "startChar": 57,
+        "endLine": 117,
+        "endChar": 58
+      },
+      "revId": "c8cbf35b540a4434ec23b88b342ddf639e51d938",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f993e8f3_ac53e8f0",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_hmac.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-12T12:02:52Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 1
+      },
+      "revId": "c8cbf35b540a4434ec23b88b342ddf639e51d938",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
