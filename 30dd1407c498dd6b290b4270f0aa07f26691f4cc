@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aac9d2cc_8f84b4b6",
+        "filename": "config/config_base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-12T08:40:07Z",
+      "side": 1,
+      "message": "Guess you can just combine this and SECURE_THREAD_MODE_PRIORITY:\n\nCONFIG_TFM_SECURE_THREAD_PRIORITY\n\nWhich could save one setting.\n\n#ifndef CONFIG_TFM_SECURE_THREAD_PRIORITY\n#define CONFIG_TFM_SECURE_THREAD_PRIORITY   0\n#endif\n\nAnd remember to AND this value with 0xFF in case someone give a 256 while BASEPRI needs 0x0 to disable the boost. But need a way to convert this value into NVIC_PRIO_BITS based value.",
+      "range": {
+        "startLine": 262,
+        "startChar": 8,
+        "endLine": 262,
+        "endChar": 50
+      },
+      "revId": "30dd1407c498dd6b290b4270f0aa07f26691f4cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
