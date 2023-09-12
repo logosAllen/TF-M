@@ -22,6 +22,30 @@
       },
       "revId": "30dd1407c498dd6b290b4270f0aa07f26691f4cc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11ba976e_b48d8450",
+        "filename": "config/config_base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-09-12T09:53:47Z",
+      "side": 1,
+      "message": "SECURE_THREAD_MODE_PRIORITY is not a user setting. It is just an internally defined macro. What the user expects is masking NS interrupt in secure thread mode. Setting the secure thread priority to achieve that expectation is TF-M\u0027s duty.",
+      "parentUuid": "aac9d2cc_8f84b4b6",
+      "range": {
+        "startLine": 262,
+        "startChar": 8,
+        "endLine": 262,
+        "endChar": 50
+      },
+      "revId": "30dd1407c498dd6b290b4270f0aa07f26691f4cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
