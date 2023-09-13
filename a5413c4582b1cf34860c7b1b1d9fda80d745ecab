@@ -424,6 +424,24 @@
       "parentUuid": "fbd70b56_2f9a90fa",
       "revId": "a5413c4582b1cf34860c7b1b1d9fda80d745ecab",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9671332e_62a86307",
+        "filename": "secure_fw/spm/core/tfm_spe_mailbox.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-09-13T03:32:16Z",
+      "side": 1,
+      "message": "A thorough way is to implement SFN specific tfm_mailbox_dispatch() and IPC specific one. Then you can select one of them via build file :)",
+      "parentUuid": "3414e11d_2fae9871",
+      "revId": "a5413c4582b1cf34860c7b1b1d9fda80d745ecab",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
