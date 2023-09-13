@@ -24,6 +24,8 @@
 
 #define ASSERT_HIGH(X)  assert(X == ARM_DRIVER_OK)
 
+typedef int unused_type;
+
 /* Imports USART driver */
 #if DOMAIN_NS == 1U
 extern ARM_DRIVER_USART NS_DRIVER_STDIO;
