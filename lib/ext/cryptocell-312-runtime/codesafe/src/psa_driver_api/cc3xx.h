@@ -23,6 +23,7 @@
  *  - Random key generation and key handling: cc3xx_psa_key_generation.h
  *  - Asymmetric signature schemes:           cc3xx_psa_asymmetric_signature.h
  *  - Asymmetric encryption schemes:          cc3xx_psa_asymmetric_encryption.h
+ *  - Random generation:                      cc3xx_psa_random.h
  *
  * \note This file must be included by psa_crypto_driver_wrappers.c. The
  * definition of the context types used in the implementation is provided
@@ -69,6 +70,27 @@
  *  default as it requires around 0.5 KB of flash.
  */
 #define CC3XX_CONFIG_ENABLE_AEAD_AES_CACHED_MODE
+
+/*!
+ * Enables the Random module to use the HASH_DRBG PRNG construction as
+ * described in SP800-90ar1. Note that the Random module can't support
+ * more than one DRBG construction at build time
+ */
+#define CC3XX_CONFIG_ENABLE_RANDOM_HASH_DRBG
+
+/*!
+ * Enables the Random module to use the HMAC_DRBG PRNG construction as
+ * described in SP800-90ar1. Note that the Random module can't support
+ * more than one DRBG construction at build time
+ */
+#define CC3XX_CONFIG_ENABLE_RANDOM_HMAC_DRBG
+
+/*!
+ * Enables the Random module to use the CTR_DRBG PRNG construction as
+ * described in SP800-90ar1. Note that the Random module can't support
+ * more than one DRBG construction at build time
+ */
+#define CC3XX_CONFIG_ENABLE_RANDOM_CTR_DRBG
 #endif /* __DOXYGEN_ONLY__ */
 
 #include "cc3xx_psa_init.h"
