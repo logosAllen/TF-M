@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7076481e_fb96d848",
+        "filename": "cmake/install.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-09-13T13:53:42Z",
+      "side": 1,
+      "message": "Suggest moving all this code to the regression S tests CmakeLists.txt and keep TF-M main clean from it.",
+      "range": {
+        "startLine": 277,
+        "startChar": 2,
+        "endLine": 292,
+        "endChar": 0
+      },
+      "revId": "5e4ca39f58a7d2d678efcdec00e8fc432340b07c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
