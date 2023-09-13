@@ -73,6 +73,33 @@ cc3xx_err_t cc3xx_hmac_finish(
     uint32_t *tag,
     size_t tag_size);
 
+/**
+ * @brief Perform the computation of HMAC as an integrated operation. When
+ *        this function is normally called by the PSA MAC API layer, the
+ *        cc3xx_psa_api_config.h must have the configuration option named
+ *        \ref CC3XX_CONFIG_ENABLE_MAC_INTEGRATED_API must be set, otherwise
+ *        the MAC layer resorts to using multipart APIs to implement single part
+ *
+ * @param[in]  key         Buffer containing the key material
+ * @param[in]  key_size    Size in bytes of the key to be used
+ * @param[in]  alg         Hash algorithm to be used in HMAC, as a \ref cc3xx_hash_alg_t type
+ * @param[in]  data        Data to be authenticated
+ * @param[in]  data_length Size in bytes of the data to be authenticated
+ * @param[out] tag         Buffer that contains the MAC produced if the operation succeeds
+ * @param[in]  tag_size    Size in byte of the \ref tag buffer
+ * @param[out] tag_length  Size in bytes of the produced tag (i.e. depends on the underlying hash)
+ * @return cc3xx_err_t
+ */
+cc3xx_err_t cc3xx_hmac_compute(
+    const uint8_t *key,
+    size_t key_size,
+    cc3xx_hash_alg_t alg,
+    const uint8_t *data,
+    size_t data_length,
+    uint32_t *tag,
+    size_t tag_size,
+    size_t *tag_length);
+
 #ifdef __cplusplus
 }
 #endif
