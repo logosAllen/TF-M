@@ -16,6 +16,23 @@
       "message": "Triggered a nightly build: https://ci.trustedfirmware.org/job/tf-m-nightly-for-test/352/",
       "revId": "d551ea74be8161e79f10928310aa3fd6cc17de89",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bca32956_2e456a19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-09-13T06:29:35Z",
+      "side": 1,
+      "message": "Hi Bence,\n\nThanks for the fix patch!\nFP related configs on CS300 have been disable in Open CI because of this issue. So I have this patch verified on Staging CI. But seems there are still build issues. Could you please take a further look? Thanks~\nhttps://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-build-and-test/1678\n\nBTW, here is the CI patch to have related configs re-enabled in Open CI. We can have these two patches merged together when the issue got completely fixed. ",
+      "revId": "d551ea74be8161e79f10928310aa3fd6cc17de89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
