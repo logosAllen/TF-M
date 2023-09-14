@@ -306,6 +306,30 @@
       },
       "revId": "289a1934e3f05a1c32017260e8b349c3ed2b5bdf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75b9f70c_670acb0f",
+        "filename": "secure_fw/partitions/ns_agent_tz/psa_api_veneers.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-09-14T16:27:23Z",
+      "side": 1,
+      "message": "I like the idea of a patch to rename that file",
+      "parentUuid": "774a1007_45ed53ea",
+      "range": {
+        "startLine": 44,
+        "startChar": 29,
+        "endLine": 44,
+        "endChar": 46
+      },
+      "revId": "289a1934e3f05a1c32017260e8b349c3ed2b5bdf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
