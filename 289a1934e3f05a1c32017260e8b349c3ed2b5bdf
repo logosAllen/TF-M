@@ -96,6 +96,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f48e3aaa_4cfdf052",
+        "filename": "interface/include/tfm_psa_call_pack.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-09-14T08:12:31Z",
+      "side": 1,
+      "message": "Well, with setting this bit directly in psa_ns_api, this MACRA is no more referenced by inline assembly. So let\u0027s keep the same shifting format as previous MACROs.",
+      "parentUuid": "6d095034_71639d19",
+      "range": {
+        "startLine": 35,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 62
+      },
+      "revId": "289a1934e3f05a1c32017260e8b349c3ed2b5bdf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1220671c_17f9489e",
@@ -119,6 +143,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec977f84_c6f7120b",
+        "filename": "interface/include/tfm_psa_call_pack.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-09-14T08:12:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1220671c_17f9489e",
+      "range": {
+        "startLine": 54,
+        "startChar": 8,
+        "endLine": 54,
+        "endChar": 25
+      },
+      "revId": "289a1934e3f05a1c32017260e8b349c3ed2b5bdf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b78d473d_3fcb0c85",
@@ -132,6 +180,30 @@
       "writtenOn": "2023-09-12T03:21:55Z",
       "side": 1,
       "message": "\"PARAM_IS_NS_VEC\"?",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 28
+      },
+      "revId": "289a1934e3f05a1c32017260e8b349c3ed2b5bdf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0b4f6b9_ec3c8aee",
+        "filename": "interface/include/tfm_psa_call_pack.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-09-14T08:12:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b78d473d_3fcb0c85",
       "range": {
         "startLine": 55,
         "startChar": 8,
@@ -167,6 +239,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49c039cf_819b22a5",
+        "filename": "interface/include/tfm_psa_call_pack.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-09-14T08:12:31Z",
+      "side": 1,
+      "message": "How about \"PARAM_HAS_IOVEC\"?",
+      "parentUuid": "8c5bc988_19059b80",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 24
+      },
+      "revId": "289a1934e3f05a1c32017260e8b349c3ed2b5bdf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a535f3ff_9760c294",
         "filename": "secure_fw/partitions/ns_agent_tz/psa_api_veneers.c",
         "patchSetId": 9
@@ -178,6 +274,30 @@
       "writtenOn": "2023-09-12T03:21:55Z",
       "side": 1,
       "message": "Can this be done in tfm_psa_ns_api.c, which is a unified entry for TrustZone architectures.",
+      "range": {
+        "startLine": 44,
+        "startChar": 29,
+        "endLine": 44,
+        "endChar": 46
+      },
+      "revId": "289a1934e3f05a1c32017260e8b349c3ed2b5bdf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "774a1007_45ed53ea",
+        "filename": "secure_fw/partitions/ns_agent_tz/psa_api_veneers.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-09-14T08:12:31Z",
+      "side": 1,
+      "message": "Does make sense. Updated. \n\nBTW, compared with the entry for MailBox (tfm_multi_core_psa_ns_api.c), it seems to be a little confusing for the TZ one being names as \"tfm_psa_ns_api.c\", which sounds like a common file. Shall we use another patch to rename it as \"tfm_tz_psa_ns_api.c\" or something else?\nSuggestions are welcome. 😊",
+      "parentUuid": "a535f3ff_9760c294",
       "range": {
         "startLine": 44,
         "startChar": 29,
