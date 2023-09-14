@@ -16,6 +16,24 @@
       "message": "Is it good enough to set it as INTERFACE?",
       "revId": "933c55f7c99a21eea628c0c776ad4972108dadd6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c78b7e8d_009470e1",
+        "filename": "platform/ext/target/arm/mps3/corstone300/common/common.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-09-14T04:17:39Z",
+      "side": 1,
+      "message": "If cp_flags is set under INTERFACE scope, in theory, it is not used inside platform_s.\nNot sure if it is the intended behavior.",
+      "parentUuid": "0ed4031e_d1c654ec",
+      "revId": "933c55f7c99a21eea628c0c776ad4972108dadd6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
