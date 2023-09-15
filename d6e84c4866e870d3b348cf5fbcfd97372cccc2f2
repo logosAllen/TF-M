@@ -34,6 +34,24 @@
       "parentUuid": "067df375_5a87ac91",
       "revId": "d6e84c4866e870d3b348cf5fbcfd97372cccc2f2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdf4d187_4ac9f230",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-09-15T08:32:17Z",
+      "side": 1,
+      "message": "I think the version should be updated at least to one that can support MCUBOOT_USE_PSA_CRYPTO. A commit hash is acceptable in TF-M versions that are not tagged.",
+      "parentUuid": "9064f702_cd8764e4",
+      "revId": "d6e84c4866e870d3b348cf5fbcfd97372cccc2f2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
