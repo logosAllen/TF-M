@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "70925e40_f5782789",
+        "filename": "bl2/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-09-15T08:34:43Z",
+      "side": 1,
+      "message": "Adding this configuration seems not related to the purpose of this patch described in the commit message. I propose adding a dedicated patch for adding this build option in TF-M. And there is already one patch for that https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/23300. So I suggest removing this line in this patch.",
+      "range": {
+        "startLine": 83,
+        "startChar": 8,
+        "endLine": 83,
+        "endChar": 67
+      },
+      "revId": "09216d9b19c1536b7bdd24f209bf4986123a9050",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a600b857_54948b7b",
         "filename": "bl2/ext/mcuboot/Kconfig",
         "patchSetId": 1
