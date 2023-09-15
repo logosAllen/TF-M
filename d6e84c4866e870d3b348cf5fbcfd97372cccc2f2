@@ -16,6 +16,24 @@
       "message": "Does the MCUboot version used in tf-m needs to be upgraded to one that supports PSA Crypto backend?",
       "revId": "d6e84c4866e870d3b348cf5fbcfd97372cccc2f2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9064f702_cd8764e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-09-15T08:18:24Z",
+      "side": 1,
+      "message": "Yes. We could update the tag right not to the most recent SHA of MCUboot main, or we could wait for MCUboot to tag a new release  (we asked them to provide a new tag in time for TF-Mv1.9 release)",
+      "parentUuid": "067df375_5a87ac91",
+      "revId": "d6e84c4866e870d3b348cf5fbcfd97372cccc2f2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
