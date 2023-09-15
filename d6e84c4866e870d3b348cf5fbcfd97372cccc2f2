@@ -70,6 +70,24 @@
       "parentUuid": "cdf4d187_4ac9f230",
       "revId": "d6e84c4866e870d3b348cf5fbcfd97372cccc2f2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18645890_6b9de4eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-09-15T09:29:50Z",
+      "side": 1,
+      "message": "OK. I think it makes sense as long as it is supported in the current version. Then it is not necessary to upgrade the  MCUboot version in this patch.",
+      "parentUuid": "a66ab684_3388c766",
+      "revId": "d6e84c4866e870d3b348cf5fbcfd97372cccc2f2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
