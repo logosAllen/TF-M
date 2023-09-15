@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a691af4_c432eb96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-09-15T06:17:11Z",
+      "side": 1,
+      "message": "The update to image signing in bl2/ext/mcuboot/CMakeLists.txt is missing.\nDocumentation shall be updated as well.",
+      "revId": "09216d9b19c1536b7bdd24f209bf4986123a9050",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5fe1d7a_9a7b4288",
+        "filename": "bl2/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-09-15T06:17:11Z",
+      "side": 1,
+      "message": "Hardcoding doesn\u0027t look nice and the list grows when more lengths are required\n\nPerhaps you can use cmake string regex to extract the length.",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 83
+      },
+      "revId": "09216d9b19c1536b7bdd24f209bf4986123a9050",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a600b857_54948b7b",
+        "filename": "bl2/ext/mcuboot/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-09-15T06:17:11Z",
+      "side": 1,
+      "message": "Please list other supported values.\n\nI\u0027m not an expert of crypto while rsa-3072/rsa-4096 don\u0027t sound as common as sha-256.\nI\u0027d take it as MCUboot/TF-M specific config name.",
+      "revId": "09216d9b19c1536b7bdd24f209bf4986123a9050",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
