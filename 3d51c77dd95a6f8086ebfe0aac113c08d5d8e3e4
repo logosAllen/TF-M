@@ -16,6 +16,29 @@
       "message": "Tend to merge this one as it has been here for a couple of days. Please provide your votes.",
       "revId": "3d51c77dd95a6f8086ebfe0aac113c08d5d8e3e4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "467525ae_ea4ad199",
+        "filename": "interface/src/tfm_psa_ns_api.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-09-15T03:24:15Z",
+      "side": 1,
+      "message": "I\u0027m wondering if PARAM_SET_NS_VEC should be combined into PARAM_PACK, which makes PARAM_PACK\n\n```\nPARAM_PACK(type, in_len, out_len, ns_vec) \n```",
+      "range": {
+        "startLine": 50,
+        "startChar": 32,
+        "endLine": 51,
+        "endChar": 47
+      },
+      "revId": "3d51c77dd95a6f8086ebfe0aac113c08d5d8e3e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
