@@ -354,6 +354,30 @@
       },
       "revId": "289a1934e3f05a1c32017260e8b349c3ed2b5bdf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93708e34_cda79551",
+        "filename": "secure_fw/partitions/ns_agent_tz/psa_api_veneers.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-09-15T07:09:43Z",
+      "side": 1,
+      "message": "After double thinking on the design, it is not that reasonable to let NS interface set this bit. It should be agent who sets this bit. So change back to the previous version.",
+      "parentUuid": "02238bda_1d7da239",
+      "range": {
+        "startLine": 44,
+        "startChar": 29,
+        "endLine": 44,
+        "endChar": 46
+      },
+      "revId": "289a1934e3f05a1c32017260e8b349c3ed2b5bdf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

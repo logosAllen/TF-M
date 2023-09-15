@@ -88,6 +88,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cf46729_61c4ee20",
+        "filename": "secure_fw/spm/core/psa_call_api.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-09-15T07:09:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0cc937f_320929aa",
+      "range": {
+        "startLine": 36,
+        "startChar": 31,
+        "endLine": 36,
+        "endChar": 32
+      },
+      "revId": "3d51c77dd95a6f8086ebfe0aac113c08d5d8e3e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "590f0727_85cbee68",
@@ -111,6 +135,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ed1cd74_31e2b70c",
+        "filename": "secure_fw/spm/core/psa_call_api.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-09-15T07:09:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "590f0727_85cbee68",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 14
+      },
+      "revId": "3d51c77dd95a6f8086ebfe0aac113c08d5d8e3e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7925ea8a_4d5390c2",
@@ -124,6 +172,30 @@
       "writtenOn": "2023-09-15T05:38:35Z",
       "side": 1,
       "message": "If I understand correctly, the NS_VEC_DESC_BIT is used to indicate the memory attribute of the vectors itself other than the memory attribute of vector[*].base. It might be not safe to assume the vectors[*].base always has the same security attribute of the vectors memory.",
+      "range": {
+        "startLine": 103,
+        "startChar": 67,
+        "endLine": 103,
+        "endChar": 76
+      },
+      "revId": "3d51c77dd95a6f8086ebfe0aac113c08d5d8e3e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fea59ca_626b7a1e",
+        "filename": "secure_fw/spm/core/psa_call_api.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-09-15T07:09:43Z",
+      "side": 1,
+      "message": "This change is better to go with next patch. So remove it from this patch. Thanks!",
+      "parentUuid": "7925ea8a_4d5390c2",
       "range": {
         "startLine": 103,
         "startChar": 67,
