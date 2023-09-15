@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b491d35e_ee4f0ab2",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-09-15T07:43:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83c47d4d_19728ea3",
+      "range": {
+        "startLine": 330,
+        "startChar": 27,
+        "endLine": 330,
+        "endChar": 47
+      },
+      "revId": "24e08bc4ee5c9e6ca4796108b4dc20f19602ca53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f76db2ee_9a281593",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-09-15T06:25:53Z",
       "side": 1,
       "message": "I guess this can be omitted as the function name containing \"arch\" already indicates this information.",
+      "range": {
+        "startLine": 331,
+        "startChar": 29,
+        "endLine": 332,
+        "endChar": 17
+      },
+      "revId": "24e08bc4ee5c9e6ca4796108b4dc20f19602ca53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62fbdb24_b61009b1",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-09-15T07:43:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f76db2ee_9a281593",
       "range": {
         "startLine": 331,
         "startChar": 29,
@@ -87,6 +135,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5346f944_0f32c5e3",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-09-15T07:43:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac042f40_d189b387",
+      "range": {
+        "startLine": 334,
+        "startChar": 3,
+        "endLine": 334,
+        "endChar": 14
+      },
+      "revId": "24e08bc4ee5c9e6ca4796108b4dc20f19602ca53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ac70097_0849a322",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-09-15T06:25:53Z",
       "side": 1,
       "message": "This part (due to ...), it requires more descriptions to explain it clear.\nSo I\u0027d suggest removing it.\n\nActually, the intention of the patch should be only renaming.\nI don\u0027t understand why you need to change the descriptions.\nAre there any functional changes?",
+      "range": {
+        "startLine": 334,
+        "startChar": 71,
+        "endLine": 335,
+        "endChar": 42
+      },
+      "revId": "24e08bc4ee5c9e6ca4796108b4dc20f19602ca53",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dd9907b_c1daea10",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-09-15T07:43:52Z",
+      "side": 1,
+      "message": "I want to keep it. This is the background.\n\nThe additional comment is to clearify the description of this function. Add more details.",
+      "parentUuid": "4ac70097_0849a322",
       "range": {
         "startLine": 334,
         "startChar": 71,
