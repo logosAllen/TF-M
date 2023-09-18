@@ -78,6 +78,7 @@ target_include_directories(platform_s
         partition
         services/include
         Libraries
+        driver
         ${PLATFORM_DIR}/ext/target/arm/drivers/usart/pl011
     INTERFACE
         cc312
@@ -116,33 +117,6 @@ target_compile_definitions(platform_s
     PUBLIC
         $<$<BOOL:${TEST_NS_FPU}>:TEST_NS_FPU>
         $<$<BOOL:${TEST_S_FPU}>:TEST_S_FPU>
-)
-
-#========================= Platform Non-Secure ================================#
-
-target_sources(platform_ns
-    PRIVATE
-        Native_Driver/timer_cmsdk_drv.c
-        CMSIS_Driver/Driver_USART.c
-        Device/Source/system_core_init.c
-        Device/Source/device_definition.c
-        ${PLATFORM_DIR}/ext/target/arm/drivers/usart/pl011/uart_pl011_drv.c
-        $<$<BOOL:${PLATFORM_GPLED_ENABLED}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_ioctl_ns_api.c>
-        $<$<BOOL:${PLATFORM_GPLED_ENABLED}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_gpled_api.c>
-)
-
-target_include_directories(platform_ns
-    PUBLIC
-        .
-        CMSIS_Driver/Config
-        Device/Config
-        Device/Include
-        Native_Driver
-        services/include
-        Libraries
-        ${PLATFORM_DIR}/ext/cmsis
-    PRIVATE
-        ${PLATFORM_DIR}/ext/target/arm/drivers/usart/pl011
 )
 
 #========================= Platform BL2 =======================================#
@@ -191,5 +165,45 @@ target_sources(tfm_spm
         tfm_hal_isolation.c
         tfm_hal_platform.c
         faults.c
-        ${CMAKE_CURRENT_SOURCE_DIR}/tfm_interrupts.c
+        tfm_interrupts.c
 )
+
+#========================= Files for building NS side platform ================#
+# INSTALL_PLATFORM_NS_DIR is a platform destination folder in NS source tree
+# TODO: prepare the variable in the general build code.
+set(INSTALL_PLATFORM_NS_DIR ${CMAKE_INSTALL_PREFIX}/platform)
+
+install(FILES ${PLATFORM_DIR}/ext/common/uart_stdout.c
+              ${PLATFORM_DIR}/ext/target/arm/drivers/usart/pl011/uart_pl011_drv.c
+              Native_Driver/timer_cmsdk_drv.c
+              Libraries/mt25ql_flash_lib.c
+        DESTINATION ${INSTALL_PLATFORM_NS_DIR}
+)
+
+install(DIRECTORY Native_Driver
+                  CMSIS_Driver
+                  services
+                  Device/Source/
+        DESTINATION ${INSTALL_PLATFORM_NS_DIR}
+)
+
+install(FILES target_cfg.h
+              Libraries/mt25ql_flash_lib.h
+              tfm_peripherals_def.h
+              Device/Config/device_cfg.h
+              ${PLATFORM_DIR}/ext/target/arm/drivers/usart/pl011/uart_pl011_drv.h
+              ${PLATFORM_DIR}/ext/accelerator/cc312/crypto_accelerator_config.h
+              ${PLATFORM_DIR}/ext/common/uart_stdout.h
+              ${PLATFORM_DIR}/include/tfm_plat_defs.h
+        DESTINATION ${INSTALL_PLATFORM_NS_DIR}/include
+)
+
+install(DIRECTORY Device/Include/
+                  partition/
+        DESTINATION ${INSTALL_PLATFORM_NS_DIR}/include
+)
+
+install(FILES ${PLATFORM_DIR}/ext/driver/Driver_Common.h
+              ${PLATFORM_DIR}/ext/driver/Driver_Flash.h
+              ${PLATFORM_DIR}/ext/driver/Driver_USART.h
+        DESTINATION ${INSTALL_PLATFORM_NS_DIR}/CMSIS_Driver/include)
