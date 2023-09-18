@@ -18,7 +18,7 @@
 #include "cc_pal_mem.h"
 #include "cc_pal_types.h"
 
-#include "cc3xx_config.h"
+#include "cc3xx_psa_api_config.h"
 
 #include "cc3xx_psa_aead.h"
 #include "cc3xx_internal_ccm.h"
