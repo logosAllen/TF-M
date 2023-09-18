@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87e269ae_0a119b62",
+        "filename": "bl2/ext/mcuboot/include/mcuboot_config/mcuboot_config.h.in",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2023-09-18T14:44:41Z",
+      "side": 1,
+      "message": "- There are many MCUBOOT_USE_PSA_CRYPTO redefinition warnings at build, please\n  remove line 67. MCUBOOT_SIGN_xyz macros are also passed from Cmake, let\u0027s follow this \n  pattern: platform/CMakeLists.txt:350\n  (the ifndef part is fine)\n- Please remove extra new lines.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 0
+      },
+      "revId": "bfa7b1e6073ef5af3af85eca725206bf5f2b79a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
