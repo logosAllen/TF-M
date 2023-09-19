@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2a30504_7193fcb2",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2023-09-19T07:43:02Z",
+      "side": 1,
+      "message": "Please remove MCUBOOT_USE_PSA_CRYPTO, as I saw it\u0027s unnecessary here.",
+      "revId": "3fcd80bd9c86a6175ea00ab1a264aec20b104d58",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
