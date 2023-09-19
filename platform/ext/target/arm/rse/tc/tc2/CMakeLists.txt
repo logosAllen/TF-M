@@ -120,6 +120,7 @@ install(DIRECTORY   ${TC_COMMON_SOURCE_DIR}/device
 install(FILES       rse_memory_sizes.h
                     flash_layout.h
                     host_base_address.h
+                    rse_platform_defs.h
         DESTINATION ${INSTALL_PLATFORM_NS_DIR}/partition)
 
 install(DIRECTORY   ${TC_COMMON_SOURCE_DIR}/ns/
