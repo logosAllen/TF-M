@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "300e8988_51016352",
+        "filename": "bl2/ext/mcuboot/include/mcuboot_config/mcuboot_config.h.in",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001112
+      },
+      "writtenOn": "2023-09-19T14:04:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "87e269ae_0a119b62",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 0
+      },
+      "revId": "bfa7b1e6073ef5af3af85eca725206bf5f2b79a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b5e5c32_829d4c15",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-09-19T07:15:07Z",
       "side": 1,
       "message": "Please keep it defined, unconditionally.\nPlease add this comment:\n/* MCUboot and TF-M also supports the usage of PSA Crypto API along with\n * Mbed TLS as the source of cryptographic primitives. However, the support for\n * MCUBOOT_USE_PSA_CRYPTO is still limited and it doesn\u0027t cover all the\n * crypto abstractions of MCUboot. For this reason it\u0027s allowed to have both\n * of them defined, in which case MCUBOOT_USE_PSA_CRYPTO will take precedence.\n */",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 6
+      },
+      "revId": "bfa7b1e6073ef5af3af85eca725206bf5f2b79a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55275dba_a172c85a",
+        "filename": "bl2/ext/mcuboot/include/mcuboot_config/mcuboot_config.h.in",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001112
+      },
+      "writtenOn": "2023-09-19T14:04:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b5e5c32_829d4c15",
       "range": {
         "startLine": 69,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f11b93e1_738b05e3",
+        "filename": "bl2/src/provisioning.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001112
+      },
+      "writtenOn": "2023-09-19T14:04:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "624095ae_c8dd929d",
+      "range": {
+        "startLine": 21,
+        "startChar": 26,
+        "endLine": 21,
+        "endChar": 28
+      },
+      "revId": "bfa7b1e6073ef5af3af85eca725206bf5f2b79a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fccc222_9851a4de",
@@ -93,6 +165,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c233b1f0_d756df70",
+        "filename": "bl2/src/provisioning.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001112
+      },
+      "writtenOn": "2023-09-19T14:04:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fccc222_9851a4de",
+      "range": {
+        "startLine": 23,
+        "startChar": 26,
+        "endLine": 23,
+        "endChar": 28
+      },
+      "revId": "bfa7b1e6073ef5af3af85eca725206bf5f2b79a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e886c437_549955bb",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-09-19T07:40:26Z",
       "side": 1,
       "message": "Please surround these constant values with parentheses and align their indentation for better readability.",
+      "range": {
+        "startLine": 33,
+        "startChar": 24,
+        "endLine": 33,
+        "endChar": 27
+      },
+      "revId": "bfa7b1e6073ef5af3af85eca725206bf5f2b79a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4395957e_c92200d7",
+        "filename": "bl2/src/shared_data.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001112
+      },
+      "writtenOn": "2023-09-19T14:04:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e886c437_549955bb",
       "range": {
         "startLine": 33,
         "startChar": 24,
