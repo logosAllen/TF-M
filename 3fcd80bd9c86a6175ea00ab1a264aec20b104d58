@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acead7dc_98512050",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2023-09-20T09:12:47Z",
+      "side": 1,
+      "message": "It\u0027s still present. Is it needed?",
+      "parentUuid": "f5a82638_a30ff878",
+      "revId": "3fcd80bd9c86a6175ea00ab1a264aec20b104d58",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f897ea3_f74c8870",
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "Actually the bl2 provisioning one is the incorrect one.",
       "parentUuid": "7f897ea3_f74c8870",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 58
+      },
+      "revId": "3fcd80bd9c86a6175ea00ab1a264aec20b104d58",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27db0719_23c07e0a",
+        "filename": "platform/ext/target/arm/rss/common/provisioning/bundle_dm/dm_dummy_provisioning_data.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2023-09-20T09:12:47Z",
+      "side": 1,
+      "message": "ACK.",
+      "parentUuid": "d481829e_09e34017",
       "range": {
         "startLine": 52,
         "startChar": 0,
