@@ -16,6 +16,23 @@
       "message": "It\u0027s probably better to move it just before \"Move signature key len into signature type\" for consistency.",
       "revId": "6b9e9b8b20f4c6a143977f9335a388d24df5b946",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aa22505_8282c5ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-09-20T08:26:49Z",
+      "side": 1,
+      "message": "No idea why it is failing:\n\n23:27:50  CMake Error at platform/CMakeLists.txt:336 (string):\n23:27:50    string sub-command REGEX, mode MATCH needs at least 5 arguments total to\n23:27:50    command.\n23:27:50  \n23:27:50  \n23:27:50  CMake Error at platform/CMakeLists.txt:337 (string):\n23:27:50    string sub-command REGEX, mode MATCH needs at least 5 arguments total to\n23:27:50    command.\n\nI\u0027d expect this not to be related to the present patch though.",
+      "revId": "6b9e9b8b20f4c6a143977f9335a388d24df5b946",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
