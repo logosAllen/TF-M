@@ -51,6 +51,23 @@
       "parentUuid": "0aa22505_8282c5ed",
       "revId": "6b9e9b8b20f4c6a143977f9335a388d24df5b946",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93ec0aed_df8e64a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-09-21T03:49:45Z",
+      "side": 1,
+      "message": "Better trigger a nightly CI job to cover more tests following https://confluence.arm.com/display/BSGSoftware/Manually+trigger+tests+on+Open+CI",
+      "revId": "6b9e9b8b20f4c6a143977f9335a388d24df5b946",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
