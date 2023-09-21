@@ -16,6 +16,24 @@
       "message": "I suggest \"ifndef NRF91_SERIES\" instead.\n\nBetter to exclude for nrf91 instead of including for nrf53 if 91 is the one with the special rule.\n\nI think that would be better for potentially future devices.",
       "revId": "b41db7310344ee8398ef7024161041ab4bd0dfec",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a817387_db60f8d2",
+        "filename": "platform/ext/target/nordic_nrf/common/core/target_cfg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2023-09-21T09:58:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "752c0b45_8bd7883a",
+      "revId": "b41db7310344ee8398ef7024161041ab4bd0dfec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
