@@ -191,6 +191,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e081eb1b_c161e590",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-09-21T06:35:16Z",
+      "side": 1,
+      "message": "It is called \"operation mode\".\n\nPE mode is only mentioned in NSPE and SPE.",
+      "parentUuid": "d1c6a163_b1b29cc3",
+      "range": {
+        "startLine": 17,
+        "startChar": 24,
+        "endLine": 17,
+        "endChar": 27
+      },
+      "revId": "225156b2a88ab02727a3ed5592e0648fb8f6cdb0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f3c0767_32f95427",
         "filename": "/COMMIT_MSG",
         "patchSetId": 6
