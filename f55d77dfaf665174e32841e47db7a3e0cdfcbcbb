@@ -22,6 +22,30 @@
       },
       "revId": "f55d77dfaf665174e32841e47db7a3e0cdfcbcbb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e1d5175_04bcbb3c",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_hmac.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-09-21T13:22:49Z",
+      "side": 1,
+      "message": "I\u0027d go for macro-function in the header only (I believe PSA uses the same approach in the reference headers but that would work on PSA-defines). Will change.",
+      "parentUuid": "519ef96a_a4df40c8",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 1
+      },
+      "revId": "f55d77dfaf665174e32841e47db7a3e0cdfcbcbb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
