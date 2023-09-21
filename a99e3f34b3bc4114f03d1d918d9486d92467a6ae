@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "285fe2c2_a6c20d7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-21T14:40:06Z",
+      "side": 1,
+      "message": "Just a overall go through. Will take another round.",
+      "revId": "a99e3f34b3bc4114f03d1d918d9486d92467a6ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea01f423_fcabd9f1",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-21T14:40:06Z",
+      "side": 1,
+      "message": "vectors?",
+      "range": {
+        "startLine": 296,
+        "startChar": 58,
+        "endLine": 296,
+        "endChar": 62
+      },
+      "revId": "a99e3f34b3bc4114f03d1d918d9486d92467a6ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b05bbda3_c90eb0f9",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-21T14:40:06Z",
+      "side": 1,
+      "message": "union?",
+      "range": {
+        "startLine": 296,
+        "startChar": 36,
+        "endLine": 296,
+        "endChar": 43
+      },
+      "revId": "a99e3f34b3bc4114f03d1d918d9486d92467a6ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c927ef4a_75dff422",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-21T14:40:06Z",
+      "side": 1,
+      "message": "params_stateless?",
+      "range": {
+        "startLine": 297,
+        "startChar": 58,
+        "endLine": 297,
+        "endChar": 64
+      },
+      "revId": "a99e3f34b3bc4114f03d1d918d9486d92467a6ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4652be66_360f2509",
+        "filename": "interface/include/tfm_psa_call_pack.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-21T14:40:06Z",
+      "side": 1,
+      "message": "Shall we rename this into:\n\nPARAM_BASE_PACK to showcase these members are a basic value?",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 18
+      },
+      "revId": "a99e3f34b3bc4114f03d1d918d9486d92467a6ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "407fd9e4_858c3d7c",
+        "filename": "platform/ext/target/arm/corstone1000/openamp/tfm_spe_dual_core_psa_client_secure_lib.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-21T14:40:06Z",
+      "side": 1,
+      "message": "If it processes one message once it should be fine to use a global variable, if no please try to move it into local variable as the vectors are copied into partition\u0027s internal connection so it is saved. It is okay to free client_vector instance in the client space after a successful agent_psa_call.",
+      "range": {
+        "startLine": 21,
+        "startChar": 27,
+        "endLine": 21,
+        "endChar": 33
+      },
+      "revId": "a99e3f34b3bc4114f03d1d918d9486d92467a6ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40388eea_c5be7a6f",
+        "filename": "secure_fw/spm/include/ffm/psa_api.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-21T14:40:06Z",
+      "side": 1,
+      "message": "\"Handle to the service being accessed\". Should be good enough.\n\nThe comment for ``psa_call`` needs to be updated in another patch as it is also outdated.",
+      "range": {
+        "startLine": 80,
+        "startChar": 32,
+        "endLine": 80,
+        "endChar": 76
+      },
+      "revId": "a99e3f34b3bc4114f03d1d918d9486d92467a6ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
