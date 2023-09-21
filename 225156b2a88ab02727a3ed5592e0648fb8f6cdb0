@@ -239,6 +239,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14a5f183_5b7f6071",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-09-21T06:46:07Z",
+      "side": 1,
+      "message": "I found:\n\nhttps://developer.arm.com/documentation/102404/0201/Common-architecture-terms\n\n\u003e Processing Element (PE) is a generic term for an implementation of the Arm architecture.\n\nIn Armv8m arm\n\u003e Processing element (PE)\n\u003e The abstract machine that is defined in the Arm architecture, as documented in an Arm Architecture Reference Manual. A PE implementation compliant with the Arm architecture must conform with the behaviors described in the corresponding Arm Architecture Reference Manual.\n\n\u003e There are two PE modes:\n\u003e • Thread mode.\n\u003e • Handler mode.",
+      "parentUuid": "788c19c7_55b95cce",
+      "range": {
+        "startLine": 17,
+        "startChar": 24,
+        "endLine": 17,
+        "endChar": 27
+      },
+      "revId": "225156b2a88ab02727a3ed5592e0648fb8f6cdb0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f3c0767_32f95427",
         "filename": "/COMMIT_MSG",
         "patchSetId": 6
