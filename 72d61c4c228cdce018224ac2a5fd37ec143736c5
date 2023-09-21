@@ -16,6 +16,23 @@
       "message": "IPC nightly test passed: https://ci.trustedfirmware.org/view/TF-M/job/tf-m-nightly-for-test/354/consoleFull\n",
       "revId": "72d61c4c228cdce018224ac2a5fd37ec143736c5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57d926ef_3af88126",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-21T09:29:56Z",
+      "side": 1,
+      "message": "As the manual IPC test passed, and per patch CI failed because of resource issue, let\u0027s merge it first and fix issues if there are.",
+      "revId": "72d61c4c228cdce018224ac2a5fd37ec143736c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
