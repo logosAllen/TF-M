@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbe3acbd_8dbdc3cf",
+        "filename": "platform/ext/target/arm/rss/common/provisioning/bundle_dm/dm_dummy_provisioning_data.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001112
+      },
+      "writtenOn": "2023-09-22T13:48:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8ed4de5_91aaa927",
+      "range": {
+        "startLine": 40,
+        "startChar": 36,
+        "endLine": 40,
+        "endChar": 38
+      },
+      "revId": "1808e4fd466704c67062f0af707e0bd1d613d5e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6932077f_16f18234",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-09-22T05:39:59Z",
       "side": 1,
       "message": "mixed use of lower and uppercase letters, please use lowercase:\n- for consistency,\n- easier to compare with the data in bl2/src/provisioning.c",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 58
+      },
+      "revId": "1808e4fd466704c67062f0af707e0bd1d613d5e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2723a73_1613f527",
+        "filename": "platform/ext/target/arm/rss/common/provisioning/bundle_dm/dm_dummy_provisioning_data.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001112
+      },
+      "writtenOn": "2023-09-22T13:48:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6932077f_16f18234",
       "range": {
         "startLine": 39,
         "startChar": 0,
@@ -87,6 +135,48 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f167df0a_48d46208",
+        "filename": "platform/ext/target/arm/rss/common/provisioning/bundle_dm/dm_dummy_provisioning_data.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001112
+      },
+      "writtenOn": "2023-09-22T13:48:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5014212f_0c1cf88b",
+      "range": {
+        "startLine": 52,
+        "startChar": 18,
+        "endLine": 52,
+        "endChar": 20
+      },
+      "revId": "1808e4fd466704c67062f0af707e0bd1d613d5e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33597680_ad6293ec",
+        "filename": "platform/ext/target/arm/rss/common/provisioning/bundle_dm/dm_dummy_provisioning_data.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001112
+      },
+      "writtenOn": "2023-09-22T13:48:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cf61e5e_301e71df",
+      "revId": "1808e4fd466704c67062f0af707e0bd1d613d5e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f75b624_be832bf0",
@@ -100,6 +190,30 @@
       "writtenOn": "2023-09-22T05:39:59Z",
       "side": 1,
       "message": "nit",
+      "range": {
+        "startLine": 60,
+        "startChar": 48,
+        "endLine": 60,
+        "endChar": 50
+      },
+      "revId": "1808e4fd466704c67062f0af707e0bd1d613d5e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c98c11e5_69bca2ca",
+        "filename": "platform/ext/target/arm/rss/common/provisioning/bundle_dm/dm_dummy_provisioning_data.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001112
+      },
+      "writtenOn": "2023-09-22T13:48:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f75b624_be832bf0",
       "range": {
         "startLine": 60,
         "startChar": 48,
