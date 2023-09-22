@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01f17b0a_d83c9b4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2023-09-22T07:41:14Z",
+      "side": 1,
+      "message": "Run the nightly_fp test job manually to make sure it still passes with this patch:\nhttps://ci.staging.trustedfirmware.org/view/TF-M/job/tf-m-build-and-test/1696/artifact/",
+      "revId": "9d31d57f8006b64c2fd63b42ce0e6f5811176f58",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
