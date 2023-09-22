@@ -22,6 +22,30 @@
       },
       "revId": "067e74d1dde24ccf1bc37cf079da739be78479e3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32f65b47_596271df",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-09-22T01:48:21Z",
+      "side": 1,
+      "message": "\"ffm/xxx.h\" is common in this project.\n\nWe could discuss this style in another thread.",
+      "parentUuid": "3c504436_d4fd4adf",
+      "range": {
+        "startLine": 24,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "revId": "067e74d1dde24ccf1bc37cf079da739be78479e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
