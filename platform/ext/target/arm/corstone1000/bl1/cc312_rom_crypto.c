@@ -34,7 +34,7 @@ fih_int bl1_sha256_finish(uint8_t *hash)
 {
     uint32_t tmp_buf[32 / sizeof(uint32_t)];
 
-    cc3xx_hash_finish(tmp_buf, 32);
+    cc3xx_hash_finalize(tmp_buf, 32);
 
     memcpy(hash, tmp_buf, sizeof(tmp_buf));
 
@@ -45,8 +45,8 @@ fih_int bl1_sha256_update(uint8_t *data, size_t data_length)
 {
     fih_int fih_rc = FIH_FAILURE;
 
-    fih_rc = fih_int_encode_zero_equality(cc3xx_hash_update(data,
-                                                            data_length));
+    fih_rc = fih_int_encode_zero_equality(cc3xx_hash_update_input(data,
+                                                                  data_length));
     if(fih_not_eq(fih_rc, FIH_SUCCESS)) {
         FIH_RET(FIH_FAILURE);
     }
@@ -70,12 +70,12 @@ fih_int bl1_sha256_compute(const uint8_t *data,
         FIH_RET(FIH_FAILURE);
     }
 
-    fih_rc = fih_int_encode_zero_equality(cc3xx_hash_update(data,
-                                                            data_length));
+    fih_rc = fih_int_encode_zero_equality(cc3xx_hash_update_input(data,
+                                                                  data_length));
     if(fih_not_eq(fih_rc, FIH_SUCCESS)) {
         FIH_RET(FIH_FAILURE);
     }
-    cc3xx_hash_finish(tmp_buf, 32);
+    cc3xx_hash_finalize(tmp_buf, 32);
 
     memcpy(hash, tmp_buf, sizeof(tmp_buf));
 
