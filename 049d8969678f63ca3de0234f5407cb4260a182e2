@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e341f4ad_8b7ad048",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-09-25T07:46:17Z",
+      "side": 1,
+      "message": "Add more details to \u0027Adding Secure Partition\u0027",
+      "revId": "049d8969678f63ca3de0234f5407cb4260a182e2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "54f07624_d912ab38",
@@ -14,6 +31,23 @@
       "writtenOn": "2023-09-25T07:04:44Z",
       "side": 1,
       "message": "Original patch was:\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/22824/3\n",
+      "revId": "049d8969678f63ca3de0234f5407cb4260a182e2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd84e5fd_d6ebe0ce",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-09-25T07:46:17Z",
+      "side": 1,
+      "message": "Could be put after line \u0027The CMake file should include the following contents\u0027\n\nI think here the note is \u0027far away\u0027 from the section above.",
       "revId": "049d8969678f63ca3de0234f5407cb4260a182e2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
