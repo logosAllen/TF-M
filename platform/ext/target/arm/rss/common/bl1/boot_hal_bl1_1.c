@@ -107,7 +107,7 @@ int32_t boot_platform_init(void)
         {DTCM_BASE_NS, DTCM_SIZE, DTCM_CPU0_BASE_NS, 0x01000000},
     };
 
-    result = cc3xx_init();
+    result = cc3xx_initialize();
     if (result != CC3XX_ERR_SUCCESS) {
         return 1;
     }

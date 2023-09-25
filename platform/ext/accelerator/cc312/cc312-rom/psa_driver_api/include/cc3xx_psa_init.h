@@ -27,7 +27,7 @@ extern "C" {
  * @retval  PSA_SUCCESS on success. Error code from \ref psa_status_t on
  *          failure
  */
-psa_status_t __cc3xx_init(void);
+psa_status_t cc3xx_init(void);
 
 /*!
  * @brief De-Initialises the CC3XX driver

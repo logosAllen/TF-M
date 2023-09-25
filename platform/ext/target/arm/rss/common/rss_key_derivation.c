@@ -68,20 +68,20 @@ static int rss_get_boot_state(uint8_t *state, size_t state_buf_len,
         return -1;
     }
 
-    err = cc3xx_hash_update((uint8_t *)&lcs, sizeof(lcs));
+    err = cc3xx_hash_update_input((uint8_t *)&lcs, sizeof(lcs));
     if (err != CC3XX_ERR_SUCCESS) {
         return -1;
     }
-    err = cc3xx_hash_update((uint8_t *)&reprovisioning_bits, sizeof(reprovisioning_bits));
+    err = cc3xx_hash_update_input((uint8_t *)&reprovisioning_bits, sizeof(reprovisioning_bits));
     if (err != CC3XX_ERR_SUCCESS) {
         return -1;
     }
-    err = cc3xx_hash_update(computed_bl1_2_hash, 32);
+    err = cc3xx_hash_update_input(computed_bl1_2_hash, 32);
     if (err != CC3XX_ERR_SUCCESS) {
         return -1;
     }
 
-    cc3xx_hash_finish((uint32_t *)state, SHA256_OUTPUT_SIZE);
+    cc3xx_hash_finalize((uint32_t *)state, SHA256_OUTPUT_SIZE);
     *state_size = SHA256_OUTPUT_SIZE;
 
     return 0;

@@ -14,7 +14,7 @@
 
 int crypto_hw_accelerator_init(void)
 {
-    return cc3xx_init();
+    return cc3xx_initialize();
 }
 
 int crypto_hw_accelerator_finish(void)

@@ -108,7 +108,7 @@ static cc3xx_err_t setup_dpa_countermeasures(void)
     return CC3XX_ERR_SUCCESS;
 }
 
-cc3xx_err_t cc3xx_init(void)
+cc3xx_err_t cc3xx_initialize(void)
 {
     cc3xx_err_t err;
     /* If on a debug build, check that the CC3XX has all the features that have

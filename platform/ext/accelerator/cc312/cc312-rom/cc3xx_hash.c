@@ -138,7 +138,7 @@ void cc3xx_hash_uninit(void)
     P_CC3XX->misc.hash_clk_enable = 0x0U;
 }
 
-cc3xx_err_t cc3xx_hash_update(const uint8_t *buf, size_t length)
+cc3xx_err_t cc3xx_hash_update_input(const uint8_t *buf, size_t length)
 {
     return cc3xx_dma_buffered_input_data(buf, length, false);
 }
@@ -166,7 +166,7 @@ void cc3xx_hash_set_state(const struct cc3xx_hash_state_t *state)
     memcpy(&dma_state, &state->dma_state, sizeof(dma_state));
 }
 
-void cc3xx_hash_finish(uint32_t *res, size_t length)
+void cc3xx_hash_finalize(uint32_t *res, size_t length)
 {
     /* Check alignment */
     assert(((uintptr_t)res & 0b11) == 0);
