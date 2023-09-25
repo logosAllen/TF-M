@@ -16,6 +16,23 @@
       "message": "Addressed most of the comments.\n\nIn this patch, we change the type for client parameters and move non_secure_client_id into the parameters to save one extra memory checking towards the client data.\n\nRemoved the API implementation reference as this design is from the API users\u0027 perspective instead of the implementation\u0027s side.\n\nWill wait for Xinyu\u0027s feedback about if the new structure easies life or not.\nOther reviewers please go ahead with the phrases and description logic.\n\nRemember we are aiming for a staging update on this doc so do not focus on a fancy point for quite a long time. We still have chances to update it.\n\nThanks.",
       "revId": "bb5197706df6cfbcd6fe30034b7e77e26dbfdf1f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fa9e9ef_f7efaf2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-25T06:31:53Z",
+      "side": 1,
+      "message": "Moved to:\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/23523\n",
+      "revId": "bb5197706df6cfbcd6fe30034b7e77e26dbfdf1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
