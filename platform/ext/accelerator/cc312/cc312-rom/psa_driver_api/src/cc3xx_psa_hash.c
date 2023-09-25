@@ -85,7 +85,7 @@ psa_status_t cc3xx_hash_clone(const cc3xx_hash_operation_t *source_operation,
     return PSA_SUCCESS;
 }
 
-psa_status_t __cc3xx_hash_update(cc3xx_hash_operation_t *operation,
+psa_status_t cc3xx_hash_update(cc3xx_hash_operation_t *operation,
                                const uint8_t *input, size_t input_length)
 {
     psa_status_t status;
@@ -105,7 +105,7 @@ psa_status_t __cc3xx_hash_update(cc3xx_hash_operation_t *operation,
 
     cc3xx_hash_set_state(&operation->ctx);
 
-    err = cc3xx_hash_update(input, input_length);
+    err = cc3xx_hash_update_input(input, input_length);
 
     if (err == CC3XX_ERR_SUCCESS) {
         cc3xx_hash_get_state(&operation->ctx);
@@ -117,7 +117,7 @@ psa_status_t __cc3xx_hash_update(cc3xx_hash_operation_t *operation,
     return status;
 }
 
-psa_status_t __cc3xx_hash_finish(cc3xx_hash_operation_t *operation,
+psa_status_t cc3xx_hash_finish(cc3xx_hash_operation_t *operation,
                                uint8_t *hash,
                                size_t hash_size, size_t *hash_length)
 {
@@ -141,7 +141,7 @@ psa_status_t __cc3xx_hash_finish(cc3xx_hash_operation_t *operation,
         return PSA_ERROR_CORRUPTION_DETECTED;
     }
 
-    cc3xx_hash_finish((uint32_t *)hash, hash_size);
+    cc3xx_hash_finalize((uint32_t *)hash, hash_size);
 
     cc3xx_hash_get_state(&operation->ctx);
 
@@ -169,11 +169,11 @@ psa_status_t cc3xx_hash_compute(psa_algorithm_t alg, const uint8_t *input,
     if (status != PSA_SUCCESS) {
         return status;
     }
-    status = __cc3xx_hash_update(&operation, input, input_length);
+    status = cc3xx_hash_update(&operation, input, input_length);
     if (status != PSA_SUCCESS) {
         goto out;
     }
-    status = __cc3xx_hash_finish(&operation, hash, hash_size, hash_length);
+    status = cc3xx_hash_finish(&operation, hash, hash_size, hash_length);
     if (status != PSA_SUCCESS) {
         goto out;
     }
