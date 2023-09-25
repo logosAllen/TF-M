@@ -252,7 +252,8 @@ psa_status_t agent_psa_call_cross(psa_handle_t handle,
 __naked
 __section(".psa_interface_cross_call")
 psa_handle_t agent_psa_connect_cross(uint32_t sid, uint32_t version,
-                                     const struct client_params *params)
+                                     int32_t ns_client_id,
+                                     const void *client_data)
 {
     __asm volatile(
         SYNTAX_UNIFIED
