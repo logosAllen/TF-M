@@ -97,19 +97,19 @@ static cc3xx_err_t hash_df(
             return err;
         }
 
-        err = cc3xx_hash_update(counter_out_len_bits, sizeof(counter_out_len_bits));
+        err = cc3xx_hash_update_input(counter_out_len_bits, sizeof(counter_out_len_bits));
         if (err != CC3XX_ERR_SUCCESS) {
             return err;
         }
 
         for (hash_input_idx = 0; hash_input_idx < hash_inputs_num && hash_inputs_len[hash_input_idx] != 0; hash_input_idx++) {
-            err = cc3xx_hash_update(hash_inputs[hash_input_idx], hash_inputs_len[hash_input_idx]);
+            err = cc3xx_hash_update_input(hash_inputs[hash_input_idx], hash_inputs_len[hash_input_idx]);
             if (err != CC3XX_ERR_SUCCESS) {
                 return err;
             }
         }
 
-        cc3xx_hash_finish((idx != num_hash - 1) ? (uint32_t *)out : temp, SHA256_OUTPUT_SIZE);
+        cc3xx_hash_finalize((idx != num_hash - 1) ? (uint32_t *)out : temp, SHA256_OUTPUT_SIZE);
 
         if (idx != num_hash - 1) {
             out += SHA256_OUTPUT_SIZE;
@@ -184,7 +184,7 @@ static cc3xx_err_t hash_gen_process(uint8_t *block_v, size_t out_len_bits, uint8
             return err;
         }
 
-        err = cc3xx_hash_update((uint8_t *)data, CC3XX_DRBG_HASH_SEEDLEN);
+        err = cc3xx_hash_update_input((uint8_t *)data, CC3XX_DRBG_HASH_SEEDLEN);
         if (err!= CC3XX_ERR_SUCCESS) {
             return err;
         }
@@ -202,7 +202,7 @@ static cc3xx_err_t hash_gen_process(uint8_t *block_v, size_t out_len_bits, uint8
             }
         }
 
-        cc3xx_hash_finish(p_output_buf, SHA256_OUTPUT_SIZE);
+        cc3xx_hash_finalize(p_output_buf, SHA256_OUTPUT_SIZE);
 
         long_acc((uint8_t *)data, &byte1, CC3XX_DRBG_HASH_SEEDLEN, sizeof(byte1));
 
@@ -250,20 +250,20 @@ cc3xx_err_t cc3xx_drbg_hash_generate(
         if (err != CC3XX_ERR_SUCCESS) {
             return err;
         }
-        err = cc3xx_hash_update(&byte2, sizeof(byte2));
+        err = cc3xx_hash_update_input(&byte2, sizeof(byte2));
         if (err != CC3XX_ERR_SUCCESS) {
             return err;
         }
-        err = cc3xx_hash_update(state->value_v, sizeof(state->value_v) - 1);
+        err = cc3xx_hash_update_input(state->value_v, sizeof(state->value_v) - 1);
         if (err != CC3XX_ERR_SUCCESS) {
             return err;
         }
-        err = cc3xx_hash_update(additional_input, additional_input_len);
+        err = cc3xx_hash_update_input(additional_input, additional_input_len);
         if (err != CC3XX_ERR_SUCCESS) {
             return err;
         }
 
-        cc3xx_hash_finish(hash_output_buffer, SHA256_OUTPUT_SIZE);
+        cc3xx_hash_finalize(hash_output_buffer, SHA256_OUTPUT_SIZE);
         long_acc(state->value_v, (uint8_t *)hash_output_buffer,
                  sizeof(state->value_v) - 1, sizeof(hash_output_buffer));
     }
@@ -277,16 +277,16 @@ cc3xx_err_t cc3xx_drbg_hash_generate(
     if (err != CC3XX_ERR_SUCCESS) {
         return err;
     }
-    err = cc3xx_hash_update(&byte3, sizeof(byte3));
+    err = cc3xx_hash_update_input(&byte3, sizeof(byte3));
     if (err != CC3XX_ERR_SUCCESS) {
         return err;
     }
-    err = cc3xx_hash_update(state->value_v, sizeof(state->value_v) - 1);
+    err = cc3xx_hash_update_input(state->value_v, sizeof(state->value_v) - 1);
     if (err != CC3XX_ERR_SUCCESS) {
         return err;
     }
 
-    cc3xx_hash_finish(hash_output_buffer, SHA256_OUTPUT_SIZE);
+    cc3xx_hash_finalize(hash_output_buffer, SHA256_OUTPUT_SIZE);
 
     /* V = V + H + C + reseed_counter */
     long_acc(state->value_v, (uint8_t *)hash_output_buffer,

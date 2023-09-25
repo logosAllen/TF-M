@@ -25,11 +25,11 @@
  *
  *  @{
  */
-psa_status_t __cc3xx_init(void)
+psa_status_t cc3xx_init(void)
 {
     cc3xx_err_t err;
 
-    err = cc3xx_init();
+    err = cc3xx_initialize();
     if (err != CC3XX_ERR_SUCCESS) {
         return PSA_ERROR_HARDWARE_FAILURE; /* ToDo: Map from CC3XX to PSA */
     }
