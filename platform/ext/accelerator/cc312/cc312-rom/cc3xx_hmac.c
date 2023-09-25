@@ -135,7 +135,7 @@ cc3xx_err_t cc3xx_hmac_set_key(
 
     if (key_size > CC3XX_HMAC_BLOCK_SIZE) {
         /* hash the key to L bytes */
-        err = cc3xx_hash_update(key, key_size);
+        err = cc3xx_hash_update_input(key, key_size);
         if (err != CC3XX_ERR_SUCCESS) {
             goto out;
         }
@@ -143,7 +143,7 @@ cc3xx_err_t cc3xx_hmac_set_key(
         key_length = CC3XX_HASH_LENGTH(alg);
     }
 
-    cc3xx_hash_finish(hash_key_output, sizeof(hash_key_output));
+    cc3xx_hash_finalize(hash_key_output, sizeof(hash_key_output));
 
     /* K ^ ipad */
     for (idx = 0; idx < key_length; idx++) {
@@ -158,7 +158,7 @@ cc3xx_err_t cc3xx_hmac_set_key(
         goto out;
     }
 
-    err = cc3xx_hash_update(state->key, CC3XX_HMAC_BLOCK_SIZE);
+    err = cc3xx_hash_update_input(state->key, CC3XX_HMAC_BLOCK_SIZE);
 
 out:
     if (err == CC3XX_ERR_SUCCESS) {
@@ -187,7 +187,7 @@ cc3xx_err_t cc3xx_hmac_update(
     cc3xx_hash_set_state(&state->hash);
 
     /* H(K ^ ipad | data)*/
-    err = cc3xx_hash_update(data, data_length);
+    err = cc3xx_hash_update_input(data, data_length);
 
     if (err == CC3XX_ERR_SUCCESS) {
         cc3xx_hash_get_state(&state->hash);
@@ -212,7 +212,7 @@ cc3xx_err_t cc3xx_hmac_finish(
     cc3xx_hash_set_state(&state->hash);
 
     /* Produce H(K ^ ipad | data) */
-    cc3xx_hash_finish(scratch, sizeof(scratch));
+    cc3xx_hash_finalize(scratch, sizeof(scratch));
 
     /* K ^ opad */
     for (idx = 0; idx < CC3XX_HMAC_BLOCK_SIZE; idx++) {
@@ -225,17 +225,17 @@ cc3xx_err_t cc3xx_hmac_finish(
         goto out;
     }
 
-    err = cc3xx_hash_update(state->key, CC3XX_HMAC_BLOCK_SIZE);
+    err = cc3xx_hash_update_input(state->key, CC3XX_HMAC_BLOCK_SIZE);
     if (err != CC3XX_ERR_SUCCESS) {
         goto out;
     }
 
-    err = cc3xx_hash_update((const uint8_t *)scratch, sizeof(scratch));
+    err = cc3xx_hash_update_input((const uint8_t *)scratch, sizeof(scratch));
     if (err != CC3XX_ERR_SUCCESS) {
         goto out;
     }
 
-    cc3xx_hash_finish(scratch, sizeof(scratch));
+    cc3xx_hash_finalize(scratch, sizeof(scratch));
 
     if (tag_len != NULL) {
         *tag_len = state->tag_len;

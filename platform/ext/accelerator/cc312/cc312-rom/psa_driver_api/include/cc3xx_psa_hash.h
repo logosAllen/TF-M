@@ -55,7 +55,7 @@ psa_status_t cc3xx_hash_clone(const cc3xx_hash_operation_t *source_operation,
  * @retval  PSA_SUCCESS on success. Error code from \ref psa_status_t on
  *          failure
  */
-psa_status_t __cc3xx_hash_update(cc3xx_hash_operation_t *operation,
+psa_status_t cc3xx_hash_update(cc3xx_hash_operation_t *operation,
                                const uint8_t *input, size_t input_length);
 /*!
  * @brief Finish an hash operation and produce the hash output
@@ -68,7 +68,7 @@ psa_status_t __cc3xx_hash_update(cc3xx_hash_operation_t *operation,
  * @retval  PSA_SUCCESS on success. Error code from \ref psa_status_t on
  *          failure
  */
-psa_status_t __cc3xx_hash_finish(cc3xx_hash_operation_t *operation, uint8_t *hash,
+psa_status_t cc3xx_hash_finish(cc3xx_hash_operation_t *operation, uint8_t *hash,
                                size_t hash_size, size_t *hash_length);
 /*!
  * @brief Abort an hash operation
