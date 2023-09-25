@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f35e26a_3123a399",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-25T06:53:58Z",
+      "side": 1,
+      "message": "Collect other\u0027s comment and update it together.",
+      "revId": "a5162ce4467324beb93a6cd72e191056b7060098",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84699cd3_3c5d1b68",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-25T06:53:58Z",
+      "side": 1,
+      "message": "SPM_ASSERT should be enough. CURRENT_COMPONENT \u003d NULL is unlikely to happen in most of the cases so use assert.\n\n  SPM_ASSERT(partition !\u003d NULL);",
+      "range": {
+        "startLine": 151,
+        "startChar": 9,
+        "endLine": 151,
+        "endChar": 18
+      },
+      "revId": "a5162ce4467324beb93a6cd72e191056b7060098",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "806c8289_3a839c31",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-25T06:53:58Z",
+      "side": 1,
+      "message": "Just\n\n  if (!IS_NS_AGENT_TZ(pldi)) {\n      tfm_core_panic();\n  }\n\nThen rest part just go through:\n\n  plid  \u003d IS_NS_AGENT_TZ(pldi);\n  param \u003d (void *)tfm_hal_get_ns_entry_point();\n\nBecause it might be errors that pldi is not the last one, so do not use SPM_ASSERT, but use runtime check.",
+      "range": {
+        "startLine": 158,
+        "startChar": 8,
+        "endLine": 158,
+        "endChar": 22
+      },
+      "revId": "a5162ce4467324beb93a6cd72e191056b7060098",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "605e8568_b31ac072",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-25T06:53:58Z",
+      "side": 1,
+      "message": "Hmmm, noticed there is a preprocessor: ARCH_CTXCTRL_INIT, so might you can:\n\n  struct context_ctrl_t  ctx;\n\n  ARCH_CTXCTRL_INIT(\u0026ctx,\n                    LOAD_ALLOCED_STACK_ADDR(pldi),\n                    (pldi)-\u003estack_size);\n\n  ARCH_CTXCTRL_ALLOCATE_STACK(\u0026ctx, sizeof(XXXXX)); // decide to use an array or struct. The struct can be local.\n\n  ptr \u003d  ARCH_CTXCTRL_ALLOCATED_PTR(\u0026x);\n  ptr[0] \u003d xxx;  // Use -\u003e to access members if you are using a structure\n  ...\n\n  arch_update_process_sp(ctx.sp, ctx.sp_limit);\n\n  arch_clean_stack_and_launch(ptr, SPM_BOOT_STACK_BOTTOM);",
+      "range": {
+        "startLine": 164,
+        "startChar": 4,
+        "endLine": 168,
+        "endChar": 34
+      },
+      "revId": "a5162ce4467324beb93a6cd72e191056b7060098",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
