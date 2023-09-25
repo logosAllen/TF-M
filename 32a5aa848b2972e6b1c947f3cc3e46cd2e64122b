@@ -16,6 +16,23 @@
       "message": "Addressed most of the comments; and it is okay to treat this one as a new patch as it changed much compared to the base.\n\n- Will wait for Xinyu\u0027s comments to see if the new structure is friendly.\n- Others please go ahead with descriptions and rationales.\n\nThis patch is not required to be merged before the implementation patches, so please focus on the implementation patches instead of this one.",
       "revId": "32a5aa848b2972e6b1c947f3cc3e46cd2e64122b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec7c53ac_b01dadce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-25T06:31:18Z",
+      "side": 1,
+      "message": "The original patch is kept during this week:\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/23523\n\nWill abadon it when there are comments in this patch.",
+      "revId": "32a5aa848b2972e6b1c947f3cc3e46cd2e64122b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
