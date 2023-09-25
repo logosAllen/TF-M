@@ -171,7 +171,8 @@ __naked psa_status_t agent_psa_call_svc(psa_handle_t handle,
 
 #if CONFIG_TFM_CONNECTION_BASED_SERVICE_API == 1
 __naked psa_handle_t agent_psa_connect_svc(uint32_t sid, uint32_t version,
-                                           const struct client_params *params)
+                                           int32_t ns_client_id,
+                                           const void *client_data)
 {
     __asm volatile("svc     "M2S(TFM_SVC_AGENT_PSA_CONNECT)"   \n"
                    "bx      lr                                 \n");

@@ -82,7 +82,7 @@ psa_status_t agent_psa_call(psa_handle_t handle, uint32_t ctrl_param,
  *                                      permitted to access the service.
  */
 psa_handle_t agent_psa_connect(uint32_t sid, uint32_t version,
-                               const struct client_params *params);
+                               int32_t ns_client_id, const void *client_data);
 
 #else /* CONFIG_TFM_CONNECTION_BASED_SERVICE_API == 1 */
 #define agent_psa_connect    NULL
