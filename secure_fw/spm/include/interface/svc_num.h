@@ -111,4 +111,15 @@
 #define TFM_SVC_IS_SPM(svc_num)             (((svc_num) & (TFM_SVC_NUM_PLATFORM_MSK | \
                                                            TFM_SVC_NUM_PSA_API_MSK)) == 0)
 
+/*
+ * Secure components running in Thread mode call this SVC number to trigger
+ * tfm_core_panic().
+ *
+ * SPM SVC handler checks the mode of caller whether matches the mode of the
+ * target SVC. This specific SVC number can be only called from handler mode,
+ * but if the caller calls it from thread mode, the check in SPM fails and SPM
+ * panics then.
+ */
+#define TFM_SVC_THREAD_MODE_PANIC           (TFM_SVC_PSA_PANIC | TFM_SVC_NUM_HANDLER_MODE_MSK)
+
 #endif /* __SVC_NUM_H__ */
