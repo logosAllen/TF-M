@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fd29c371_361318d5",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-09-26T06:54:44Z",
+      "side": 1,
+      "message": "To indicate that \"second-level\" attributes are one of the \"top-level\" attributes.\nSo probably it\u0027s unnecessary to mention these and they might even cause confusions?",
+      "parentUuid": "627ce3c5_2774227d",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 11
+      },
+      "revId": "3ca57d440b18afc2dad0d7cc9fb5ab1f1ac6ba8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cefb60d5_3769178e",
         "filename": "tools/tfm_parse_manifest_list.py",
         "patchSetId": 2
