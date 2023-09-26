@@ -204,6 +204,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1256f571_8dd138fd",
+        "filename": "secure_fw/spm/include/interface/svc_num.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-09-26T08:21:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "681a9b98_cb5ffa16",
+      "range": {
+        "startLine": 115,
+        "startChar": 37,
+        "endLine": 115,
+        "endChar": 55
+      },
+      "revId": "72e3a6109650235f28a24a2a660a9ac27f797628",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b2f9f70_f88f72cf",
+        "filename": "secure_fw/spm/include/interface/svc_num.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-09-26T08:21:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a72e756_721ada10",
+      "range": {
+        "startLine": 115,
+        "startChar": 22,
+        "endLine": 115,
+        "endChar": 30
+      },
+      "revId": "72e3a6109650235f28a24a2a660a9ac27f797628",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ccab524_bce04a0e",
@@ -217,6 +265,30 @@
       "writtenOn": "2023-09-26T06:45:05Z",
       "side": 1,
       "message": "whether the caller run in Thread mode",
+      "range": {
+        "startLine": 116,
+        "startChar": 52,
+        "endLine": 116,
+        "endChar": 78
+      },
+      "revId": "72e3a6109650235f28a24a2a660a9ac27f797628",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "917ef985_371e59d7",
+        "filename": "secure_fw/spm/include/interface/svc_num.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-09-26T08:21:13Z",
+      "side": 1,
+      "message": "Refer to https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/secure_fw/spm/core/tfm_svcalls.c#n240\n\nNot only check the thread mode. The caller could also run in handler mode, for example, de-privilege FLIH.",
+      "parentUuid": "8ccab524_bce04a0e",
       "range": {
         "startLine": 116,
         "startChar": 52,
@@ -252,6 +324,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fda09672_793fba05",
+        "filename": "secure_fw/spm/include/interface/svc_num.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-09-26T08:21:13Z",
+      "side": 1,
+      "message": "psa_panic() will call partition panic which resets the hardware. While here https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/secure_fw/spm/core/tfm_svcalls.c#n240 it directly call tfm_core_panic(). So here SPM panics.",
+      "parentUuid": "e604b211_c705e62c",
+      "range": {
+        "startLine": 117,
+        "startChar": 39,
+        "endLine": 118,
+        "endChar": 64
+      },
+      "revId": "72e3a6109650235f28a24a2a660a9ac27f797628",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "280b5768_4f9757b6",
         "filename": "secure_fw/spm/include/interface/svc_num.h",
         "patchSetId": 2
@@ -263,6 +359,24 @@
       "writtenOn": "2023-09-26T06:45:05Z",
       "side": 1,
       "message": "According to the description of TFM_SVC_NUM_HANDLER_MODE_MSK, it indicates that this SVC can be called from Handler mode if this flag is set.\nHowever, IIUC, this SVC shall be only called from thread. Otherwise, why do you named it as *Thread*?",
+      "revId": "72e3a6109650235f28a24a2a660a9ac27f797628",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2490ec3_656bb8fc",
+        "filename": "secure_fw/spm/include/interface/svc_num.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-09-26T08:21:13Z",
+      "side": 1,
+      "message": "The caller can come from handler mode, so \u0027thread\u0027 is required.",
+      "parentUuid": "280b5768_4f9757b6",
       "revId": "72e3a6109650235f28a24a2a660a9ac27f797628",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
