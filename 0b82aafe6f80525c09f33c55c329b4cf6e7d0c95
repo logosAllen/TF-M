@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4c4fee2_8d2a8a15",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2023-09-26T08:14:25Z",
+      "side": 1,
+      "message": "The generated_private_key target (https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/23545/2/bl2/ext/mcuboot/CMakeLists.txt#90) uses the output of the custom_command which generates the generated_private_key_s/ns.pem. (line 90-100)\n\nThe same custom command copies the generated_private_key_s/ns.pem to ${MCUBOOT_KEY_S/NS}.\n\nI think there should be no case where the generated_private_key target is done and the generated keys are not created or copied to ${MCUBOOT_KEY_S/NS}.",
+      "parentUuid": "a6a0b8a3_d335f9c3",
+      "range": {
+        "startLine": 9,
+        "startChar": 54,
+        "endLine": 9,
+        "endChar": 60
+      },
+      "revId": "0b82aafe6f80525c09f33c55c329b4cf6e7d0c95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "772b9654_6397dbd4",
@@ -54,6 +78,24 @@
       "writtenOn": "2023-09-26T08:04:52Z",
       "side": 1,
       "message": "Can I just check that this has been tested with `make -j`? There are occasionally dependency issues with parallel builds which don\u0027t occur otherwise",
+      "revId": "0b82aafe6f80525c09f33c55c329b4cf6e7d0c95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5a71927_e8cd9097",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2023-09-26T08:14:25Z",
+      "side": 1,
+      "message": "I checked it with `-j` and with both Ninja/make generators.\nI replied to David Hu on the dependency chain. Do you think there can be an issue with it?",
+      "parentUuid": "4324fb8b_5ac4e920",
       "revId": "0b82aafe6f80525c09f33c55c329b4cf6e7d0c95",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
