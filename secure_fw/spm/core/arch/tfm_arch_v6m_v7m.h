@@ -34,9 +34,6 @@ extern uint32_t psp_limit;
 #define EXC_NUM_SVCALL                          (11)
 #define EXC_NUM_PENDSV                          (14)
 
-#define SCB_ICSR_ADDR                           (0xE000ED04)
-#define SCB_ICSR_PENDSVSET_BIT                  (0x10000000)
-
 /**
  * \brief Check whether Secure or Non-secure stack is used to restore stack
  *        frame on exception return.
