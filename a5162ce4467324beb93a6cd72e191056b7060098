@@ -85,6 +85,115 @@
       },
       "revId": "a5162ce4467324beb93a6cd72e191056b7060098",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c7dbd16_648b2cf7",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-09-26T06:32:15Z",
+      "side": 1,
+      "message": "It is legitimate to use negative index while I\u0027d strongly suggest to avoiding using negative indexes. The addresses referred to by negative indexes can be invalid.\n\nPlease move the PSP instead and fill in the stack with positive index.\nTherefore you can check if the PSP is valid after push operations.",
+      "range": {
+        "startLine": 175,
+        "startChar": 8,
+        "endLine": 175,
+        "endChar": 10
+      },
+      "revId": "a5162ce4467324beb93a6cd72e191056b7060098",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "534a2110_df004cc3",
+        "filename": "secure_fw/spm/include/ffm/backend_ipc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-09-26T06:32:15Z",
+      "side": 1,
+      "message": "Please implement this macro in multi-line form. Otherwise it is difficult to read.",
+      "range": {
+        "startLine": 17,
+        "startChar": 33,
+        "endLine": 17,
+        "endChar": 41
+      },
+      "revId": "a5162ce4467324beb93a6cd72e191056b7060098",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f134cec_3a8b8ca4",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-09-26T06:32:15Z",
+      "side": 1,
+      "message": ".\n\nDivide the 2 sentenses.",
+      "range": {
+        "startLine": 270,
+        "startChar": 17,
+        "endLine": 270,
+        "endChar": 18
+      },
+      "revId": "a5162ce4467324beb93a6cd72e191056b7060098",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea986eaa_d2b75eeb",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-09-26T06:32:15Z",
+      "side": 1,
+      "message": "What\u0027s function A and function B. It is confusing.",
+      "range": {
+        "startLine": 271,
+        "startChar": 43,
+        "endLine": 271,
+        "endChar": 69
+      },
+      "revId": "a5162ce4467324beb93a6cd72e191056b7060098",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4949399c_dbaaad19",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-09-26T06:32:15Z",
+      "side": 1,
+      "message": "ORR with immediate number is only supported in Mainline.",
+      "revId": "a5162ce4467324beb93a6cd72e191056b7060098",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
