@@ -208,7 +208,7 @@ install(DIRECTORY ${PLATFORM_DIR}/ext/cmsis
         DESTINATION ${INSTALL_PLATFORM_NS_DIR})
 
 install(FILES ${CMAKE_SOURCE_DIR}/cmake/spe-CMakeLists.cmake
-        DESTINATION ${CMAKE_INSTALL_PREFIX}
+        DESTINATION .
         RENAME CMakeLists.txt)
 
 install(FILES ${PLATFORM_DIR}/ns/toolchain_ns_GNUARM.cmake
@@ -229,12 +229,12 @@ if (TARGET psa_crypto_config)
 # "psa_crypto_config" target exists not in all configurations.
 # Functionally "psa_crypto_config" provides only include path for Crypto accelerator.
 install(TARGETS tfm_config psa_crypto_config psa_interface
-        DESTINATION ${CMAKE_INSTALL_PREFIX}
+        DESTINATION .
         EXPORT tfm-config
         )
 else()
         install(TARGETS tfm_config psa_interface
-        DESTINATION ${CMAKE_INSTALL_PREFIX}
+        DESTINATION .
         EXPORT tfm-config
         )
 endif()
