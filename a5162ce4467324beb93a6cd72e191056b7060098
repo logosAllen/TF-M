@@ -89,6 +89,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ca9d2181_6a5908de",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-09-26T09:00:53Z",
+      "side": 1,
+      "message": "Why is psp_limit is set here while psp is set in arch_clean_stack_and_launch?\nAny particular reasons to seperate them?",
+      "range": {
+        "startLine": 168,
+        "startChar": 4,
+        "endLine": 168,
+        "endChar": 23
+      },
+      "revId": "a5162ce4467324beb93a6cd72e191056b7060098",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c7dbd16_648b2cf7",
         "filename": "secure_fw/spm/core/backend_sfn.c",
         "patchSetId": 1
@@ -181,6 +204,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7a7460d4_5dd33132",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-09-26T09:00:53Z",
+      "side": 1,
+      "message": "I guess this is to \"Reset\" MSP, corresponding to \"clean\" in the function name.",
+      "range": {
+        "startLine": 284,
+        "startChar": 41,
+        "endLine": 284,
+        "endChar": 48
+      },
+      "revId": "a5162ce4467324beb93a6cd72e191056b7060098",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4949399c_dbaaad19",
         "filename": "secure_fw/spm/include/tfm_arch.h",
         "patchSetId": 1
@@ -192,6 +238,29 @@
       "writtenOn": "2023-09-26T06:32:15Z",
       "side": 1,
       "message": "ORR with immediate number is only supported in Mainline.",
+      "revId": "a5162ce4467324beb93a6cd72e191056b7060098",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c8cc1d7_ce6f1535",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-09-26T09:00:53Z",
+      "side": 1,
+      "message": "Is this possible to call the two functions in c code, which means, this function only switch the stack and return.\nThe backend_system_run continue the initialization.",
+      "range": {
+        "startLine": 299,
+        "startChar": 9,
+        "endLine": 299,
+        "endChar": 19
+      },
       "revId": "a5162ce4467324beb93a6cd72e191056b7060098",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
