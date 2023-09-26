@@ -50,6 +50,24 @@
       "message": "Could be put after line \u0027The CMake file should include the following contents\u0027\n\nI think here the note is \u0027far away\u0027 from the section above.",
       "revId": "049d8969678f63ca3de0234f5407cb4260a182e2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03a5e99c_c43db69b",
+        "filename": "docs/integration_guide/services/tfm_secure_partition_addition.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-09-26T02:32:05Z",
+      "side": 1,
+      "message": "I\u0027ve also thought about your suggestion.\nLater, I figured out that because it\u0027s optional, so could be better to put these at the end.\nAnd it\u0027s adding some extra codes, rather than changing some codes that are already described above. So it wouldn\u0027t causing any trouble either.",
+      "parentUuid": "fd84e5fd_d6ebe0ce",
+      "revId": "049d8969678f63ca3de0234f5407cb4260a182e2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
