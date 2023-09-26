@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e6a5d73_f635323a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-26T07:06:27Z",
+      "side": 1,
+      "message": "Hotfix",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "72e3a6109650235f28a24a2a660a9ac27f797628",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43517432_3e890efb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-26T07:06:27Z",
+      "side": 1,
+      "message": "Fix SVC number missed issue when agent panic",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 54
+      },
+      "revId": "72e3a6109650235f28a24a2a660a9ac27f797628",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1c5ac00_c821709d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -43,6 +89,29 @@
         "startChar": 0,
         "endLine": 9,
         "endChar": 46
+      },
+      "revId": "72e3a6109650235f28a24a2a660a9ac27f797628",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "425001a6_0cafa06f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-26T07:06:27Z",
+      "side": 1,
+      "message": "\u0027psa_panic()\u0027 was implemented via SVC but later via the function call when isolation level 1. But the Trustzone NS Agent keeps using an SVC call to this function as it is convenient for calling in assembly. Then the SVC number missed error is reported instead of an expected panic when a reentrant is detected, which is not a proper behavior.\n\nIt is not easy to call into interfaces in assembly, hence define a new SVC number which leads the caller into a panic. This works as expected and does not introduce significant changes.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 5
       },
       "revId": "72e3a6109650235f28a24a2a660a9ac27f797628",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
