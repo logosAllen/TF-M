@@ -39,6 +39,23 @@
       "message": "Not sure why merge conflict occurs after merging the previous patches.\nPlease rebase it.",
       "revId": "0b82aafe6f80525c09f33c55c329b4cf6e7d0c95",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4324fb8b_5ac4e920",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-09-26T08:04:52Z",
+      "side": 1,
+      "message": "Can I just check that this has been tested with `make -j`? There are occasionally dependency issues with parallel builds which don\u0027t occur otherwise",
+      "revId": "0b82aafe6f80525c09f33c55c329b4cf6e7d0c95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
