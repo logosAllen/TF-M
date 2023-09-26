@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3ff1f13_17bb1773",
+        "filename": "bl2/ext/mcuboot/config/mcuboot-mbedtls-cfg.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2023-09-26T09:39:26Z",
+      "side": 1,
+      "message": "EC-P384 is only supported with the PSA Crypto API backend in MCUboot; in theory EC-P256 is also supported with the Mbed TLS.\nHowever, in practice it\u0027s doesn\u0027t work currently. As soon as it\u0027s fixed in MCUboot, it\u0027ll be enough to remove that one line from check_config. But I have to see exactly what the situation is now.",
+      "parentUuid": "7a2d3b80_706397b8",
+      "range": {
+        "startLine": 68,
+        "startChar": 12,
+        "endLine": 68,
+        "endChar": 34
+      },
+      "revId": "3a0cd89f490f5260a028a20a57038447c509492b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4dc2174f_2bbb3395",
         "filename": "bl2/ext/mcuboot/config/mcuboot-mbedtls-cfg.h",
         "patchSetId": 4
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6afe62c1_a4e81f1d",
+        "filename": "bl2/ext/mcuboot/config/mcuboot-mbedtls-cfg.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2023-09-26T09:39:26Z",
+      "side": 1,
+      "message": "Hi David,\nSHA256 is replaced with SHA384 only when EC-P384 signature is selected. SHA256 is used for all other available algorithms in MCUboot currently.",
+      "parentUuid": "4dc2174f_2bbb3395",
+      "range": {
+        "startLine": 73,
+        "startChar": 8,
+        "endLine": 73,
+        "endChar": 24
+      },
+      "revId": "3a0cd89f490f5260a028a20a57038447c509492b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "10235d76_1ca5aca5",
         "filename": "bl2/ext/mcuboot/config/mcuboot-mbedtls-cfg.h",
         "patchSetId": 4
@@ -60,6 +108,24 @@
       "writtenOn": "2023-09-26T03:31:44Z",
       "side": 1,
       "message": "It would be helpful to also clarify the dependency on SHA alg here.\n\nSHA256 shall be selected by EC256, instead of !EC384.",
+      "revId": "3a0cd89f490f5260a028a20a57038447c509492b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dcf8e00_ded62440",
+        "filename": "bl2/ext/mcuboot/config/mcuboot-mbedtls-cfg.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2023-09-26T09:39:26Z",
+      "side": 1,
+      "message": "To add to my answer above, SHA384 is connected with EC-P384 (in terms of configuration), but SHA256 is used for everything else.",
+      "parentUuid": "10235d76_1ca5aca5",
       "revId": "3a0cd89f490f5260a028a20a57038447c509492b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
