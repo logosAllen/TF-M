@@ -301,6 +301,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7a9c606e_691e0368",
+        "filename": "secure_fw/spm/include/interface/svc_num.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-09-26T08:30:37Z",
+      "side": 1,
+      "message": "First of all, \"whether\" should be put before \"the mode of caller\". The whole \"whether\" phrase is the object of checks.\n\nSecondly, \"whether the mode of caller matches the mode of the target SVC\" is still confusing.\nWhat\u0027s meaning of the mode of a SVC? Does Arm arm mention this concept?",
+      "parentUuid": "917ef985_371e59d7",
+      "range": {
+        "startLine": 116,
+        "startChar": 52,
+        "endLine": 116,
+        "endChar": 78
+      },
+      "revId": "72e3a6109650235f28a24a2a660a9ac27f797628",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e604b211_c705e62c",
         "filename": "secure_fw/spm/include/interface/svc_num.h",
         "patchSetId": 2
@@ -348,6 +372,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f143f73_710a4403",
+        "filename": "secure_fw/spm/include/interface/svc_num.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-09-26T08:30:37Z",
+      "side": 1,
+      "message": "Sorry I still cannot get the point.\nDoes this sentence really matter here? It sound like the details inside panic operation.",
+      "parentUuid": "fda09672_793fba05",
+      "range": {
+        "startLine": 117,
+        "startChar": 39,
+        "endLine": 118,
+        "endChar": 64
+      },
+      "revId": "72e3a6109650235f28a24a2a660a9ac27f797628",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "280b5768_4f9757b6",
         "filename": "secure_fw/spm/include/interface/svc_num.h",
         "patchSetId": 2
@@ -377,6 +425,24 @@
       "side": 1,
       "message": "The caller can come from handler mode, so \u0027thread\u0027 is required.",
       "parentUuid": "280b5768_4f9757b6",
+      "revId": "72e3a6109650235f28a24a2a660a9ac27f797628",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33744135_cf95db5f",
+        "filename": "secure_fw/spm/include/interface/svc_num.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-09-26T08:30:37Z",
+      "side": 1,
+      "message": "Then why you named it with \"THREAD_MODE\" highlighed?\nIt doesn\u0027t make sense.\n\nBesides, where is this SVC number handler?",
+      "parentUuid": "e2490ec3_656bb8fc",
       "revId": "72e3a6109650235f28a24a2a660a9ac27f797628",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
