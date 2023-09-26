@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36e7f8be_910bcb90",
+        "filename": "bl2/src/provisioning.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-09-26T21:49:42Z",
+      "side": 1,
+      "message": "could we add a comment on each bundle specifying the format and the type the following data is? i.e. for a RSA public keys, what is following and which encoding it has, etc.",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 42
+      },
+      "revId": "820e996882c0c58d716459de77e54833e06f8e08",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
