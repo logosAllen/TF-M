@@ -111,4 +111,12 @@
 #define TFM_SVC_IS_SPM(svc_num)             (((svc_num) & (TFM_SVC_NUM_PLATFORM_MSK | \
                                                            TFM_SVC_NUM_PSA_API_MSK)) == 0)
 
+/*
+ * This SVC number is used for those secure partitions working in thread mode to
+ * trigger tfm_core_panic(). SPM SVC handler checks the mode of caller whether
+ * matches the mode of the target SVC. If the thread mode caller tries to
+ * supervisor-call a target in handler mode, the SPM then panics.
+ */
+#define TFM_SVC_THREAD_MODE_PANIC           (TFM_SVC_PSA_PANIC | TFM_SVC_NUM_HANDLER_MODE_MSK)
+
 #endif /* __SVC_NUM_H__ */
