@@ -511,6 +511,24 @@
       "parentUuid": "33744135_cf95db5f",
       "revId": "72e3a6109650235f28a24a2a660a9ac27f797628",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d562043_ebc8668a",
+        "filename": "secure_fw/spm/include/interface/svc_num.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-09-26T09:15:06Z",
+      "side": 1,
+      "message": "In your code, it is called in a thread mode component.\nIt is natural to interpret that it is used in to Thread mode to report panic.",
+      "parentUuid": "7337af9f_ae031224",
+      "revId": "72e3a6109650235f28a24a2a660a9ac27f797628",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
