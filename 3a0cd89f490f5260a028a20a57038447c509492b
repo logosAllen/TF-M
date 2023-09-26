@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de39cff8_a6344010",
+        "filename": "bl2/ext/mcuboot/config/mcuboot-mbedtls-cfg.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-09-26T09:47:42Z",
+      "side": 1,
+      "message": "Thanks. Do you mind aligning the checks?\nEither removing all the checks against PSA Crypto in this header file as the config has been validated in CMake.\nOr adding all the checks here.",
+      "parentUuid": "c3ff1f13_17bb1773",
+      "range": {
+        "startLine": 68,
+        "startChar": 12,
+        "endLine": 68,
+        "endChar": 34
+      },
+      "revId": "3a0cd89f490f5260a028a20a57038447c509492b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4dc2174f_2bbb3395",
         "filename": "bl2/ext/mcuboot/config/mcuboot-mbedtls-cfg.h",
         "patchSetId": 4
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Hi David,\nSHA256 is replaced with SHA384 only when EC-P384 signature is selected. SHA256 is used for all other available algorithms in MCUboot currently.",
       "parentUuid": "4dc2174f_2bbb3395",
+      "range": {
+        "startLine": 73,
+        "startChar": 8,
+        "endLine": 73,
+        "endChar": 24
+      },
+      "revId": "3a0cd89f490f5260a028a20a57038447c509492b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02fb1859_cc9948bd",
+        "filename": "bl2/ext/mcuboot/config/mcuboot-mbedtls-cfg.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-09-26T09:47:42Z",
+      "side": 1,
+      "message": "Thanks David. Do you mind adding some comments here? Since signature alg is exclusive in MCUboot usage, this selection might be incorrectly update in future patches if developers are unaware of this detail",
+      "parentUuid": "6afe62c1_a4e81f1d",
       "range": {
         "startLine": 73,
         "startChar": 8,
