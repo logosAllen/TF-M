@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a72e756_721ada10",
+        "filename": "secure_fw/spm/include/interface/svc_num.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-09-26T06:45:05Z",
+      "side": 1,
+      "message": "used *by*\n\nOr you can simplify this by\n\n    \"Secure componentes running in Thread mode call this SVC number to trigger tfm_core_panic()\"",
+      "range": {
+        "startLine": 115,
+        "startChar": 22,
+        "endLine": 115,
+        "endChar": 30
+      },
+      "revId": "72e3a6109650235f28a24a2a660a9ac27f797628",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "681a9b98_cb5ffa16",
+        "filename": "secure_fw/spm/include/interface/svc_num.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-09-26T06:45:05Z",
+      "side": 1,
+      "message": "secure components",
+      "range": {
+        "startLine": 115,
+        "startChar": 37,
+        "endLine": 115,
+        "endChar": 55
+      },
+      "revId": "72e3a6109650235f28a24a2a660a9ac27f797628",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ccab524_bce04a0e",
+        "filename": "secure_fw/spm/include/interface/svc_num.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-09-26T06:45:05Z",
+      "side": 1,
+      "message": "whether the caller run in Thread mode",
+      "range": {
+        "startLine": 116,
+        "startChar": 52,
+        "endLine": 116,
+        "endChar": 78
+      },
+      "revId": "72e3a6109650235f28a24a2a660a9ac27f797628",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e604b211_c705e62c",
+        "filename": "secure_fw/spm/include/interface/svc_num.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-09-26T06:45:05Z",
+      "side": 1,
+      "message": "It is difficult to understand.\nSVC is called by Thread mode to request Handler mode to handle privileged tasks. Why will SPM panic?",
+      "range": {
+        "startLine": 117,
+        "startChar": 39,
+        "endLine": 118,
+        "endChar": 64
+      },
+      "revId": "72e3a6109650235f28a24a2a660a9ac27f797628",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "280b5768_4f9757b6",
+        "filename": "secure_fw/spm/include/interface/svc_num.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-09-26T06:45:05Z",
+      "side": 1,
+      "message": "According to the description of TFM_SVC_NUM_HANDLER_MODE_MSK, it indicates that this SVC can be called from Handler mode if this flag is set.\nHowever, IIUC, this SVC shall be only called from thread. Otherwise, why do you named it as *Thread*?",
+      "revId": "72e3a6109650235f28a24a2a660a9ac27f797628",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
