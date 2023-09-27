@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3067648d_69bb5d79",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-09-27T04:19:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d820fd2_1a0dd778",
+      "range": {
+        "startLine": 11,
+        "startChar": 57,
+        "endLine": 15,
+        "endChar": 46
+      },
+      "revId": "e01f532cfcb7a2422412f747cacde5d937addf04",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0f78c999_8101e57f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -64,6 +88,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9f57d44_fb62768a",
+        "filename": "docs/design_docs/dual-cpu/communication_prototype_between_nspe_and_spe_in_dual_core_systems.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-09-27T04:19:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b449b341_81fa2fad",
+      "range": {
+        "startLine": 586,
+        "startChar": 21,
+        "endLine": 586,
+        "endChar": 50
+      },
+      "revId": "e01f532cfcb7a2422412f747cacde5d937addf04",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e24e018_d18b0dc6",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-09-27T02:04:05Z",
       "side": 1,
       "message": "Apply one memory check towards params here.",
+      "range": {
+        "startLine": 26,
+        "startChar": 35,
+        "endLine": 26,
+        "endChar": 41
+      },
+      "revId": "e01f532cfcb7a2422412f747cacde5d937addf04",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4292e5c9_8d7ae558",
+        "filename": "secure_fw/spm/core/agent_api.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-09-27T04:19:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e24e018_d18b0dc6",
       "range": {
         "startLine": 26,
         "startChar": 35,
