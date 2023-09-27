@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af0816a6_81562f57",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-09-27T09:16:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84699cd3_3c5d1b68",
+      "range": {
+        "startLine": 151,
+        "startChar": 9,
+        "endLine": 151,
+        "endChar": 18
+      },
+      "revId": "a5162ce4467324beb93a6cd72e191056b7060098",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "806c8289_3a839c31",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-09-25T06:53:58Z",
       "side": 1,
       "message": "Just\n\n  if (!IS_NS_AGENT_TZ(pldi)) {\n      tfm_core_panic();\n  }\n\nThen rest part just go through:\n\n  plid  \u003d IS_NS_AGENT_TZ(pldi);\n  param \u003d (void *)tfm_hal_get_ns_entry_point();\n\nBecause it might be errors that pldi is not the last one, so do not use SPM_ASSERT, but use runtime check.",
+      "range": {
+        "startLine": 158,
+        "startChar": 8,
+        "endLine": 158,
+        "endChar": 22
+      },
+      "revId": "a5162ce4467324beb93a6cd72e191056b7060098",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf80a402_1a6b9935",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-09-27T09:16:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "806c8289_3a839c31",
       "range": {
         "startLine": 158,
         "startChar": 8,
@@ -110,6 +158,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95ec1d32_989a80d4",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-09-27T09:16:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "605e8568_b31ac072",
+      "range": {
+        "startLine": 164,
+        "startChar": 4,
+        "endLine": 168,
+        "endChar": 34
+      },
+      "revId": "a5162ce4467324beb93a6cd72e191056b7060098",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e988a59f_bf5d7b09",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-09-27T09:16:32Z",
+      "side": 1,
+      "message": "Modify both to be set in \"arch_update_process_sp\".",
+      "parentUuid": "ca9d2181_6a5908de",
+      "range": {
+        "startLine": 168,
+        "startChar": 4,
+        "endLine": 168,
+        "endChar": 23
+      },
+      "revId": "a5162ce4467324beb93a6cd72e191056b7060098",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c7dbd16_648b2cf7",
@@ -123,6 +219,30 @@
       "writtenOn": "2023-09-26T06:32:15Z",
       "side": 1,
       "message": "It is legitimate to use negative index while I\u0027d strongly suggest to avoiding using negative indexes. The addresses referred to by negative indexes can be invalid.\n\nPlease move the PSP instead and fill in the stack with positive index.\nTherefore you can check if the PSP is valid after push operations.",
+      "range": {
+        "startLine": 175,
+        "startChar": 8,
+        "endLine": 175,
+        "endChar": 10
+      },
+      "revId": "a5162ce4467324beb93a6cd72e191056b7060098",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93c4a7b7_ada92c7a",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-09-27T09:16:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c7dbd16_648b2cf7",
       "range": {
         "startLine": 175,
         "startChar": 8,
@@ -156,6 +276,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2f7baeb_459bb2a8",
+        "filename": "secure_fw/spm/include/ffm/backend_ipc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-09-27T09:16:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "534a2110_df004cc3",
+      "range": {
+        "startLine": 17,
+        "startChar": 33,
+        "endLine": 17,
+        "endChar": 41
+      },
+      "revId": "a5162ce4467324beb93a6cd72e191056b7060098",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f134cec_3a8b8ca4",
@@ -169,6 +313,30 @@
       "writtenOn": "2023-09-26T06:32:15Z",
       "side": 1,
       "message": ".\n\nDivide the 2 sentenses.",
+      "range": {
+        "startLine": 270,
+        "startChar": 17,
+        "endLine": 270,
+        "endChar": 18
+      },
+      "revId": "a5162ce4467324beb93a6cd72e191056b7060098",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d62a557_69b3b754",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-09-27T09:16:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f134cec_3a8b8ca4",
       "range": {
         "startLine": 270,
         "startChar": 17,
@@ -202,6 +370,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86fdc413_131ee22f",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-09-27T09:16:32Z",
+      "side": 1,
+      "message": "Rename first init function and second init function.",
+      "parentUuid": "ea986eaa_d2b75eeb",
+      "range": {
+        "startLine": 271,
+        "startChar": 43,
+        "endLine": 271,
+        "endChar": 69
+      },
+      "revId": "a5162ce4467324beb93a6cd72e191056b7060098",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a7460d4_5dd33132",
@@ -215,6 +407,30 @@
       "writtenOn": "2023-09-26T09:00:53Z",
       "side": 1,
       "message": "I guess this is to \"Reset\" MSP, corresponding to \"clean\" in the function name.",
+      "range": {
+        "startLine": 284,
+        "startChar": 41,
+        "endLine": 284,
+        "endChar": 48
+      },
+      "revId": "a5162ce4467324beb93a6cd72e191056b7060098",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b2a000b_ae1a2f8b",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-09-27T09:16:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a7460d4_5dd33132",
       "range": {
         "startLine": 284,
         "startChar": 41,
@@ -242,6 +458,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d40887a3_0a487dd9",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-09-27T09:16:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4949399c_dbaaad19",
+      "revId": "a5162ce4467324beb93a6cd72e191056b7060098",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c8cc1d7_ce6f1535",
@@ -255,6 +489,30 @@
       "writtenOn": "2023-09-26T09:00:53Z",
       "side": 1,
       "message": "Is this possible to call the two functions in c code, which means, this function only switch the stack and return.\nThe backend_system_run continue the initialization.",
+      "range": {
+        "startLine": 299,
+        "startChar": 9,
+        "endLine": 299,
+        "endChar": 19
+      },
+      "revId": "a5162ce4467324beb93a6cd72e191056b7060098",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "516d067c_28a8a372",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-09-27T09:16:32Z",
+      "side": 1,
+      "message": "Function B (r2) will not return.",
+      "parentUuid": "8c8cc1d7_ce6f1535",
       "range": {
         "startLine": 299,
         "startChar": 9,
