@@ -51,6 +51,23 @@
       "message": "Frankly speaking, this fix is unqualified and very confusing.\n\nIt is extremely confusing to trigger an irrelevant error to report a re-entry incident. How can SPM distinguish whether it does be that error or it is actually re-entry error?\n\nPlease propose different fixes. ",
       "revId": "0daa29e8469d6cca0f335899c180334d5d61fe01",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8796cf7_5e37cc03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-09-27T07:54:49Z",
+      "side": 1,
+      "message": "As offline discussed, I would like to abandon this fix.",
+      "revId": "0daa29e8469d6cca0f335899c180334d5d61fe01",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
