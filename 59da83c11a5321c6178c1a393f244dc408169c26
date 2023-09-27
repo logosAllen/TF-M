@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f6b9d3e_574e240e",
+        "filename": "secure_fw/spm/core/agent_api.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-09-27T15:41:31Z",
+      "side": 1,
+      "message": "I think this change means that tfm_hal_get_mem_security_attr(), tfm_hal_get_secure_access_attr() and tfm_hal_get_ns_access_attr() could be deleted from platform/ext/target/arm/rss/common/tfm_hal_multi_core.c. Please check.",
+      "revId": "59da83c11a5321c6178c1a393f244dc408169c26",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
