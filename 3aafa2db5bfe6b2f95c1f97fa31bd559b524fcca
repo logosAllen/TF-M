@@ -88,6 +88,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc29a801_ae4a30b5",
+        "filename": "interface/include/tfm_psa_call_pack.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-09-27T09:24:15Z",
+      "side": 1,
+      "message": "Let\u0027s keep it align with previous format.",
+      "parentUuid": "36b9b618_2b2f0cbc",
+      "revId": "3aafa2db5bfe6b2f95c1f97fa31bd559b524fcca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e5a1ce7_67eb91ae",
         "filename": "secure_fw/spm/core/psa_call_api.c",
         "patchSetId": 5
@@ -99,6 +117,24 @@
       "writtenOn": "2023-09-27T08:51:20Z",
       "side": 1,
       "message": "The ns_access is re-used.\n\nWhat if PARAM_IS_NS_VEC(ctrl_param) is ture and PARAM_IS_NS_INVEC(ctrl_param) is false?",
+      "revId": "3aafa2db5bfe6b2f95c1f97fa31bd559b524fcca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d997478_d1ec9359",
+        "filename": "secure_fw/spm/core/psa_call_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-09-27T09:24:15Z",
+      "side": 1,
+      "message": "It is invalid if the wrap vectors come from NS but client vectors come from S. So this kind of scenario should lead to failure in memory check.",
+      "parentUuid": "5e5a1ce7_67eb91ae",
       "revId": "3aafa2db5bfe6b2f95c1f97fa31bd559b524fcca",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -150,6 +186,24 @@
       "writtenOn": "2023-09-27T08:51:20Z",
       "side": 1,
       "message": "Could it be:\n```\n * \\param[in] client_data_stateless  \n *                              Client data, treated as opaque by SPM.\n```\n\nThis can decrease the change lines. However, it may need build function guide html page to verify.",
+      "revId": "3aafa2db5bfe6b2f95c1f97fa31bd559b524fcca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1eb827b_18c3221c",
+        "filename": "secure_fw/spm/core/tfm_rpc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-09-27T09:24:15Z",
+      "side": 1,
+      "message": "Not a big deal ;)",
+      "parentUuid": "c943d377_c47e0d6a",
       "revId": "3aafa2db5bfe6b2f95c1f97fa31bd559b524fcca",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
