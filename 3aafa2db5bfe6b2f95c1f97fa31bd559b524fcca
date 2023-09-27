@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51a53391_790863f7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-09-27T09:34:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e220a6ea_1424f4ad",
+      "revId": "3aafa2db5bfe6b2f95c1f97fa31bd559b524fcca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f25d04a5_72cbbd21",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-09-27T06:20:23Z",
       "side": 1,
       "message": "Additional blank line.",
+      "revId": "3aafa2db5bfe6b2f95c1f97fa31bd559b524fcca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ed58f5f_734b7294",
+        "filename": "interface/include/tfm_psa_call_pack.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-09-27T09:34:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f25d04a5_72cbbd21",
       "revId": "3aafa2db5bfe6b2f95c1f97fa31bd559b524fcca",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -52,6 +88,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d28c7cc_1f52da17",
+        "filename": "interface/include/tfm_psa_call_pack.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-09-27T09:34:44Z",
+      "side": 1,
+      "message": "Update in commit msg.",
+      "parentUuid": "17142322_81914cdd",
+      "revId": "3aafa2db5bfe6b2f95c1f97fa31bd559b524fcca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21d5c08d_aa5bd93f",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-09-27T08:51:20Z",
       "side": 1,
       "message": "Nit, align with #62",
+      "revId": "3aafa2db5bfe6b2f95c1f97fa31bd559b524fcca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5e0252c_9e8d21d2",
+        "filename": "interface/include/tfm_psa_call_pack.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-09-27T09:34:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21d5c08d_aa5bd93f",
       "revId": "3aafa2db5bfe6b2f95c1f97fa31bd559b524fcca",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -156,6 +228,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd4524b4_fb9c5795",
+        "filename": "secure_fw/spm/core/psa_call_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-09-27T09:34:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b874ffe_eb56006b",
+      "revId": "3aafa2db5bfe6b2f95c1f97fa31bd559b524fcca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e90e58f7_22c262e2",
@@ -169,6 +259,24 @@
       "writtenOn": "2023-09-27T08:51:20Z",
       "side": 1,
       "message": "indent.",
+      "revId": "3aafa2db5bfe6b2f95c1f97fa31bd559b524fcca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe70c84c_6d4b3e99",
+        "filename": "secure_fw/spm/core/psa_call_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-09-27T09:34:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e90e58f7_22c262e2",
       "revId": "3aafa2db5bfe6b2f95c1f97fa31bd559b524fcca",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
