@@ -1,0 +1,266 @@
+/*
+ * Copyright (c) 2023, Arm Limited. All rights reserved.
+ *
+ * SPDX-License-Identifier: BSD-3-Clause
+ *
+ */
+
+/** \file cc3xx_internal_cipher.c
+ *
+ * This file contains the implementation of internal functions
+ * required by the PSA driver modules to request functionalities
+ * from the low level driver ciphers that are common to multiple
+ * PSA API modules, i.e. they can be shared.
+ */
+
+#include <string.h>
+#include "psa/crypto.h"
+#include "cc3xx_crypto_primitives_private.h"
+#include "cc3xx_stdlib.h"
+#include "cc3xx_assert.h"
+#include "cc3xx_internal_cipher.h"
+#include "cc3xx_aes.h"
+#include "cc3xx_chacha.h"
+
+/**
+ * @brief Setup AES internally. This can be called either from Cipher or AEAD
+ *        modules
+ *
+ * @param[out] state            Low level driver state object for AES
+ * @param[in]  attributes       Key attributes structure
+ * @param[in]  key_buffer       Buffer containing the key material
+ * @param[in]  key_buffer_size  Size in bytes containing the key material
+ * @param[in]  alg              Algorithm to be used with AES
+ * @param[in]  dir              Encrypt or decrypt direction
+ * @return psa_status_t
+ */
+static psa_status_t cc3xx_internal_aes_setup(
+    struct cc3xx_aes_state_t *state,
+    const psa_key_attributes_t *attributes,
+    const uint8_t *key_buffer,
+    size_t key_buffer_size,
+    psa_algorithm_t alg,
+    psa_encrypt_or_decrypt_t dir)
+{
+    psa_algorithm_t default_alg = PSA_ALG_AEAD_WITH_DEFAULT_LENGTH_TAG(alg);
+    cc3xx_aes_keysize_t key_size;
+    cc3xx_aes_mode_t mode;
+
+    key_size = (key_buffer_size == 16) ? CC3XX_AES_KEYSIZE_128 :
+               (key_buffer_size == 24) ? CC3XX_AES_KEYSIZE_192 :
+               (key_buffer_size == 32) ? CC3XX_AES_KEYSIZE_256 : -1;
+
+    if (key_size == -1) {
+        return PSA_ERROR_INVALID_ARGUMENT;
+    }
+
+    switch (alg) {
+    case PSA_ALG_CBC_NO_PADDING:
+    case PSA_ALG_CBC_PKCS7:
+        mode = CC3XX_AES_MODE_CBC;
+        break;
+    case PSA_ALG_ECB_NO_PADDING:
+        mode = CC3XX_AES_MODE_ECB;
+        break;
+    case PSA_ALG_CTR:
+        mode = CC3XX_AES_MODE_CTR;
+        break;
+    default:
+        /* Check if this is an AEAD mode if it does not match any Cipher */
+        switch (default_alg) {
+        case PSA_ALG_GCM:
+            mode = CC3XX_AES_MODE_GCM;
+            break;
+        case PSA_ALG_CCM:
+            mode = CC3XX_AES_MODE_CCM;
+            break;
+        default:
+            return PSA_ERROR_INVALID_ARGUMENT;
+        }
+    }
+
+    /* Just use the state object as a cache */
+    state->mode = mode;
+    state->direction = (dir == PSA_CRYPTO_DRIVER_ENCRYPT) ?
+                CC3XX_AES_DIRECTION_ENCRYPT : CC3XX_AES_DIRECTION_DECRYPT;
+    state->key_size = key_size;
+    if (mode == CC3XX_AES_MODE_GCM || mode == CC3XX_AES_MODE_CCM) {
+        state->aes_tag_len = PSA_AEAD_TAG_LENGTH(psa_get_key_type(attributes), psa_get_key_bits(attributes), alg);
+    } else {
+        state->aes_tag_len = 0;
+    }
+#ifdef CC3XX_CONFIG_DPA_MITIGATIONS_ENABLE
+    cc3xx_dpa_hardened_word_copy(state->key_buf, (uint32_t *)key_buffer,
+                                 key_buffer_size / sizeof(uint32_t));
+#else
+    memcpy(state->key_buf, key_buffer, key_buffer_size);
+#endif /* CC3XX_CONFIG_DPA_MITIGATIONS_ENABLE */
+
+    return PSA_SUCCESS;
+}
+
+/**
+ * @brief Setup CHACHA internally. This can be called either from Cipher or AEAD
+ *        modules
+ *
+ * @param[out] state           Low level driver state object for CHACHA
+ * @param[in]  attributes      Key attributes structure
+ * @param[in]  key_buffer      Buffer containing the key material
+ * @param[in]  key_buffer_size Size in bytes containing the key material
+ * @param[in]  alg             Algorithm to be used with CHACHA
+ * @param[in]  dir             Encrypt or decrypt direction
+ * @return psa_status_t
+ */
+static psa_status_t cc3xx_internal_chacha_setup(
+    struct cc3xx_chacha_state_t *state,
+    const psa_key_attributes_t *attributes,
+    const uint8_t *key_buffer,
+    size_t key_buffer_size,
+    psa_algorithm_t alg,
+    psa_encrypt_or_decrypt_t dir)
+{
+    psa_algorithm_t default_alg = PSA_ALG_AEAD_WITH_DEFAULT_LENGTH_TAG(alg);
+    cc3xx_chacha_mode_t mode;
+
+    if (key_buffer_size != CC3XX_CHACHA_KEY_SIZE) {
+        return PSA_ERROR_INVALID_ARGUMENT;
+    }
+
+    switch (alg) {
+    case PSA_ALG_STREAM_CIPHER:
+        mode = CC3XX_CHACHA_MODE_CHACHA;
+        break;
+    default:
+        /* Check if this is an AEAD mode if it does not match any Cipher */
+        switch (default_alg) {
+        case PSA_ALG_CHACHA20_POLY1305:
+            mode = CC3XX_CHACHA_MODE_CHACHA_POLY1305;
+            break;
+        default:
+            return PSA_ERROR_INVALID_ARGUMENT;
+        }
+    }
+
+    /* Just use the state object as a cache */
+    state->mode = mode;
+    state->direction = (dir == PSA_CRYPTO_DRIVER_ENCRYPT) ?
+                CC3XX_CHACHA_DIRECTION_ENCRYPT : CC3XX_CHACHA_DIRECTION_DECRYPT;
+#ifdef CC3XX_CONFIG_DPA_MITIGATIONS_ENABLE
+    cc3xx_dpa_hardened_word_copy(state->key, (uint32_t *)key_buffer,
+                                 key_buffer_size / sizeof(uint32_t));
+#else
+    memcpy(state->key, key_buffer, key_buffer_size);
+#endif /* CC3XX_CONFIG_DPA_MITIGATIONS_ENABLE */
+
+    return PSA_SUCCESS;
+}
+
+/** \defgroup psa_internal_cipher Internal modules requires from PSA to work with AES/Chacha
+ *
+ *  Functions required by PSA driver API modules to request AES functionalities
+ *  from the low level driver
+ *
+ *  @{
+ */
+psa_status_t cc3xx_internal_cipher_setup_init(
+        cc3xx_cipher_operation_t *operation,
+        const psa_key_attributes_t *attributes,
+        const uint8_t *key, size_t key_length,
+        psa_algorithm_t alg,
+        psa_encrypt_or_decrypt_t dir)
+{
+    psa_key_type_t key_type = PSA_KEY_TYPE_NONE;
+    size_t key_bits = 0;
+
+    CC3XX_ASSERT(operation != NULL);
+    CC3XX_ASSERT(attributes != NULL);
+    CC3XX_ASSERT(key != NULL);
+
+    key_type = psa_get_key_type(attributes);
+    key_bits = psa_get_key_bits(attributes);
+
+    operation->key_type = key_type;
+    operation->alg = alg;
+    operation->key_bits = key_bits;
+
+    switch (operation->key_type) {
+#if defined(PSA_WANT_KEY_TYPE_CHACHA20)
+    case PSA_KEY_TYPE_CHACHA20:
+        return cc3xx_internal_chacha_setup(&(operation->chacha),
+                            attributes, key, key_length, alg, dir);
+#endif /* PSA_WANT_KEY_TYPE_CHACHA20 */
+#if defined(PSA_WANT_KEY_TYPE_AES)
+    case PSA_KEY_TYPE_AES:
+        return cc3xx_internal_aes_setup(&(operation->aes),
+                            attributes, key, key_length, alg, dir);
+#endif /* PSA_WANT_KEY_TYPE_AES */
+
+    default:
+        return PSA_ERROR_NOT_SUPPORTED;
+    }
+
+    return PSA_ERROR_CORRUPTION_DETECTED;
+}
+
+psa_status_t cc3xx_internal_cipher_setup_complete(
+        cc3xx_cipher_operation_t *operation,
+        const uint8_t *iv, size_t iv_length)
+{
+    cc3xx_err_t err;
+
+    CC3XX_ASSERT(operation != NULL);
+    CC3XX_ASSERT(!iv_length ^ (iv != NULL));
+
+    switch (operation->key_type) {
+#if defined(PSA_WANT_KEY_TYPE_CHACHA20)
+    case PSA_KEY_TYPE_CHACHA20:
+    {
+        uint32_t initial_counter = 0;
+        if (iv_length == 16) {
+            /* Read the counter value in little endian */
+            initial_counter = (iv[3] << 24) | (iv[2] << 16) | (iv[1] << 8) | iv[0];
+            /* Move iv and adjust iv_length */
+            iv += sizeof(uint32_t);
+            iv_length -= sizeof(uint32_t);
+        }
+
+        err = cc3xx_chacha20_init(operation->chacha.direction,
+                                operation->chacha.mode, operation->chacha.key,
+                                initial_counter, (uint32_t *)iv, iv_length);
+
+        if (err != CC3XX_ERR_SUCCESS) {
+            return PSA_ERROR_HARDWARE_FAILURE; /* ToDo: Map from CC3XX to PSA */
+        }
+
+        cc3xx_chacha20_get_state(&(operation->chacha));
+
+        cc3xx_chacha20_uninit();
+        return PSA_SUCCESS;
+    }
+#endif /* PSA_WANT_KEY_TYPE_CHACHA20 */
+#if defined(PSA_WANT_KEY_TYPE_AES)
+    case PSA_KEY_TYPE_AES:
+
+        err = cc3xx_aes_init(operation->aes.direction,
+                           operation->aes.mode, CC3XX_AES_KEY_ID_USER_KEY,
+                           operation->aes.key_buf, operation->aes.key_size,
+                           (uint32_t *)iv, iv_length);
+
+        if (err != CC3XX_ERR_SUCCESS) {
+            return PSA_ERROR_HARDWARE_FAILURE; /* ToDo: Map from CC3XX to PSA */
+        }
+
+        cc3xx_aes_get_state(&(operation->aes));
+
+        cc3xx_aes_uninit();
+        return PSA_SUCCESS;
+#endif /* PSA_WANT_KEY_TYPE_AES */
+
+    default:
+        (void)err;
+        return PSA_ERROR_NOT_SUPPORTED;
+    }
+
+    return PSA_ERROR_CORRUPTION_DETECTED;
+}
+/** @} */ // end of psa_internal_cipher
