@@ -135,6 +135,30 @@
       },
       "revId": "067e74d1dde24ccf1bc37cf079da739be78479e3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a5b080d_23a7ff65",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-27T01:49:10Z",
+      "side": 1,
+      "message": "It was intentional but since we removed subfolder \u0027ffm\u0027 now it has less significance. Need to merge headers in ffm with others in a dedicated patch.",
+      "parentUuid": "21960cbb_22f47ac2",
+      "range": {
+        "startLine": 24,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "revId": "067e74d1dde24ccf1bc37cf079da739be78479e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
