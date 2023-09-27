@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e220a6ea_1424f4ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-09-27T08:51:20Z",
+      "side": 1,
+      "message": "relying",
+      "revId": "3aafa2db5bfe6b2f95c1f97fa31bd559b524fcca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f25d04a5_72cbbd21",
         "filename": "interface/include/tfm_psa_call_pack.h",
         "patchSetId": 5
@@ -14,6 +31,125 @@
       "writtenOn": "2023-09-27T06:20:23Z",
       "side": 1,
       "message": "Additional blank line.",
+      "revId": "3aafa2db5bfe6b2f95c1f97fa31bd559b524fcca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17142322_81914cdd",
+        "filename": "interface/include/tfm_psa_call_pack.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-09-27T08:51:20Z",
+      "side": 1,
+      "message": "\u003e 1. Rename \"ctrl_param\" to \"control\" and assign more bits for NS source.\n\nIf these ctrl_parms are not renamed, in commit message, it\u0027s better to specify the renaming scope.",
+      "revId": "3aafa2db5bfe6b2f95c1f97fa31bd559b524fcca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21d5c08d_aa5bd93f",
+        "filename": "interface/include/tfm_psa_call_pack.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-09-27T08:51:20Z",
+      "side": 1,
+      "message": "Nit, align with #62",
+      "revId": "3aafa2db5bfe6b2f95c1f97fa31bd559b524fcca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36b9b618_2b2f0cbc",
+        "filename": "interface/include/tfm_psa_call_pack.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-09-27T08:51:20Z",
+      "side": 1,
+      "message": "How about\n\n#define PARAM_SET_NS_OUTVEC(ctrl_param)  ((ctrl_param) |\u003d NS_OUTVEC_BIT)\n\nand the usage is:\n\nPARAM_SET_NS_OUTVEC(control)",
+      "revId": "3aafa2db5bfe6b2f95c1f97fa31bd559b524fcca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e5a1ce7_67eb91ae",
+        "filename": "secure_fw/spm/core/psa_call_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-09-27T08:51:20Z",
+      "side": 1,
+      "message": "The ns_access is re-used.\n\nWhat if PARAM_IS_NS_VEC(ctrl_param) is ture and PARAM_IS_NS_INVEC(ctrl_param) is false?",
+      "revId": "3aafa2db5bfe6b2f95c1f97fa31bd559b524fcca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b874ffe_eb56006b",
+        "filename": "secure_fw/spm/core/psa_call_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-09-27T08:51:20Z",
+      "side": 1,
+      "message": "blank",
+      "revId": "3aafa2db5bfe6b2f95c1f97fa31bd559b524fcca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e90e58f7_22c262e2",
+        "filename": "secure_fw/spm/core/psa_call_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-09-27T08:51:20Z",
+      "side": 1,
+      "message": "indent.",
+      "revId": "3aafa2db5bfe6b2f95c1f97fa31bd559b524fcca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c943d377_c47e0d6a",
+        "filename": "secure_fw/spm/core/tfm_rpc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-09-27T08:51:20Z",
+      "side": 1,
+      "message": "Could it be:\n```\n * \\param[in] client_data_stateless  \n *                              Client data, treated as opaque by SPM.\n```\n\nThis can decrease the change lines. However, it may need build function guide html page to verify.",
       "revId": "3aafa2db5bfe6b2f95c1f97fa31bd559b524fcca",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
