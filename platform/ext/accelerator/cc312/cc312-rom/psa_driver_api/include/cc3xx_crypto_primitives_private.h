@@ -26,6 +26,8 @@
 #include "cc3xx_hash.h"
 #include "cc3xx_drbg.h"
 #include "cc3xx_hmac.h"
+#include "cc3xx_chacha.h"
+#include "cc3xx_aes.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -60,6 +62,21 @@ struct cc3xx_mac_operation_s {
         struct cc3xx_aes_state_t cmac;  /*!< Underlying state of AES configured in CMAC mode */
     };
     psa_algorithm_t alg; /*!< MAC algorithm used in this context */
+};
+
+/*!
+ * \struct cc3xx_cipher_operation_s
+ *
+ * \brief A structure holding state information for a Cipher operation
+ */
+struct cc3xx_cipher_operation_s {
+    union {
+        struct cc3xx_aes_state_t aes; /*!< Underlying state of AES related cipher modes */
+        struct cc3xx_chacha_state_t chacha; /*!< Underlying state of CHACHA related cipher modes */
+    };
+    psa_algorithm_t alg; /*!< Cipher algorithm used in this context */
+    psa_key_type_t key_type; /*!< The key type identifies if it's Chacha or AES */
+    size_t key_bits; /*!< Size in bits of the key used on this context */
 };
 
 #ifdef __cplusplus
