@@ -1,0 +1,584 @@
+/*
+ * Copyright (c) 2021-2023, Arm Limited. All rights reserved.
+ *
+ * SPDX-License-Identifier: BSD-3-Clause
+ *
+ */
+
+/** \file cc3xx_psa_aead.c
+ *
+ * This file contains the implementation of the entry points associated to the
+ * AEAD capability (single-part and multipart) as described by the PSA
+ * Cryptoprocessor Driver interface specification
+ *
+ */
+
+#include "cc3xx_psa_aead.h"
+#include "cc3xx_crypto_primitives_private.h"
+#include "cc3xx_assert.h"
+#include "cc3xx_stdlib.h"
+#include "cc3xx_internal_cipher.h"
+#include "cc3xx_aes.h"
+#include "cc3xx_chacha.h"
+
+/* ToDo: This needs to be sorted out at TF-M level
+ * To be able to include the PSA style configuration
+ */
+#include "mbedtls/build_info.h"
+
+/**
+ * @brief Integrated authenticated ciphering with associated data (single-part)
+ *
+ * @param[in] attributes              Pointer to a key attributes structure
+ * @param[in] key_buffer              Buffer containing the key material
+ * @param[in] key_buffer_size         Size in bytes of the \ref key_buffer buffer
+ * @param[in] alg                     Algorithm to be used, PSA_ALG_IS_AEAD() is true
+ * @param[in] nonce                   Buffer containing the nonce to be used
+ * @param[in] nonce_length            Size in bytes of the \ref nonce buffer
+ * @param[in] additional_data         Buffer containing the data to be auhenticated (AAD)
+ * @param[in] additional_data_length  Size in bytes of the \ref additional_data buffer
+ * @param[in] input                   Buffer containing the input data to encrypt/decrypt
+ * @param[in] input_length            Size in bytes of the \ref input buffer
+ * @param[out] output                 Buffer to hold the output data (encrypted or decrypted)
+ * @param[in] output_size             Size in bytes of the \ref output buffer
+ * @param[out] output_length          Actual size of the encrypted or decrypted data produced
+ * @param[in] dir                     Ciphering direction (encryption or decryption)
+ * @return psa_status_t
+ */
+static psa_status_t aead_crypt(
+        const psa_key_attributes_t *attributes,
+        const uint8_t *key_buffer, size_t key_buffer_size,
+        psa_algorithm_t alg, const uint8_t *nonce,
+        size_t nonce_length, const uint8_t *additional_data,
+        size_t additional_data_length, const uint8_t *input,
+        size_t input_length, uint8_t *output,
+        size_t output_size, size_t *output_length,
+        psa_encrypt_or_decrypt_t dir)
+{
+    psa_status_t status = PSA_ERROR_CORRUPTION_DETECTED;
+    cc3xx_err_t err;
+    psa_key_type_t key_type;
+    size_t key_bits;
+    psa_algorithm_t default_alg = PSA_ALG_AEAD_WITH_DEFAULT_LENGTH_TAG(alg);
+    size_t tag_len;
+    size_t bytes_produced_on_finish = 0;
+    uint32_t local_tag[16 / sizeof(uint32_t)];
+    uint8_t idx, diff;
+
+    CC3XX_ASSERT(attributes != NULL);
+    CC3XX_ASSERT(key_buffer != NULL);
+    CC3XX_ASSERT(nonce != NULL);
+    CC3XX_ASSERT(additional_data != NULL);
+    CC3XX_ASSERT(input != NULL);
+    CC3XX_ASSERT(output != NULL);
+    CC3XX_ASSERT(output_length != NULL);
+
+    key_type = psa_get_key_type(attributes);
+    key_bits = psa_get_key_bits(attributes);
+    tag_len = PSA_AEAD_TAG_LENGTH(key_type, key_bits, alg);
+
+    /* The tag follows the input or the output based on direction */
+    if (dir == PSA_CRYPTO_DRIVER_ENCRYPT) {
+        if (output_size < input_length + tag_len) {
+            return PSA_ERROR_BUFFER_TOO_SMALL;
+        }
+    } else {
+        if (output_size < input_length - tag_len) {
+            return PSA_ERROR_BUFFER_TOO_SMALL;
+        }
+        /* The input length takes into account at least the expected tag length */
+        if (input_length < tag_len) {
+            return PSA_ERROR_INVALID_ARGUMENT;
+        }
+    }
+
+    switch (key_type) {
+#if defined(PSA_WANT_KEY_TYPE_CHACHA20)
+    case PSA_KEY_TYPE_CHACHA20:
+    {
+        uint32_t initial_counter = 0;
+
+        if (default_alg != PSA_ALG_CHACHA20_POLY1305 ||
+            key_buffer_size != CC3XX_CHACHA_KEY_SIZE) {
+            return PSA_ERROR_INVALID_ARGUMENT;
+        }
+
+        if (nonce_length == 16) {
+            /* Read the counter value in little endian */
+            initial_counter = (nonce[3] << 24) | (nonce[2] << 16) | (nonce[1] << 8) | nonce[0];
+            /* Move iv and adjust iv_length */
+            nonce += sizeof(uint32_t);
+            nonce_length -= sizeof(uint32_t);
+        }
+
+        err = cc3xx_chacha20_init((dir == PSA_CRYPTO_DRIVER_ENCRYPT) ?
+                CC3XX_CHACHA_DIRECTION_ENCRYPT : CC3XX_CHACHA_DIRECTION_DECRYPT,
+                CC3XX_CHACHA_MODE_CHACHA_POLY1305, (uint32_t *)key_buffer,
+                initial_counter, (uint32_t *)nonce, nonce_length);
+
+        if (err != CC3XX_ERR_SUCCESS) {
+            return PSA_ERROR_HARDWARE_FAILURE; /* ToDo: Map from CC3XX to PSA */
+        }
+
+        /* Update AAD */
+        cc3xx_chacha20_update_authed_data(additional_data, additional_data_length);
+
+        /* Prepare to update inputs and produce outputs */
+        cc3xx_chacha20_set_output_buffer(output, output_size);
+
+        err = cc3xx_chacha20_update(input, (dir == PSA_CRYPTO_DRIVER_DECRYPT) ? input_length - tag_len : input_length);
+        if (err != CC3XX_ERR_SUCCESS) {
+            status = PSA_ERROR_HARDWARE_FAILURE; /* ToDo: Map from CC3XX to PSA */
+            goto out;
+        }
+
+        *output_length = cc3xx_chacha20_get_current_output_size();
+
+        /* Finalize the output and produce the tag*/
+        err = cc3xx_chacha20_finish(local_tag, &bytes_produced_on_finish);
+        if (err != CC3XX_ERR_SUCCESS) {
+            status = PSA_ERROR_HARDWARE_FAILURE; /* ToDo: Map from CC3XX to PSA */
+            goto out;
+        }
+    }
+    break;
+#endif /* PSA_WANT_KEY_TYPE_CHACHA20 */
+#if defined(PSA_WANT_KEY_TYPE_AES)
+    case PSA_KEY_TYPE_AES:
+    {
+        cc3xx_aes_keysize_t key_size;
+        cc3xx_aes_mode_t mode;
+
+        key_size = (key_buffer_size == 16) ? CC3XX_AES_KEYSIZE_128 :
+                   (key_buffer_size == 24) ? CC3XX_AES_KEYSIZE_192 :
+                   (key_buffer_size == 32) ? CC3XX_AES_KEYSIZE_256 : -1;
+
+        if (key_size == -1) {
+            return PSA_ERROR_INVALID_ARGUMENT;
+        }
+
+        switch (default_alg) {
+        case PSA_ALG_GCM:
+            mode = CC3XX_AES_MODE_GCM;
+            break;
+        case PSA_ALG_CCM:
+            mode = CC3XX_AES_MODE_CCM;
+            break;
+        default:
+            return PSA_ERROR_INVALID_ARGUMENT;
+        }
+
+        err = cc3xx_aes_init((dir == PSA_CRYPTO_DRIVER_ENCRYPT) ?
+                CC3XX_AES_DIRECTION_ENCRYPT : CC3XX_AES_DIRECTION_DECRYPT,
+                mode, CC3XX_AES_KEY_ID_USER_KEY,
+                (uint32_t *)key_buffer, key_size,
+                (uint32_t *)nonce, nonce_length);
+
+        if (err != CC3XX_ERR_SUCCESS) {
+            return PSA_ERROR_HARDWARE_FAILURE; /* ToDo: Map from CC3XX to PSA */
+        }
+
+        /* AES modes need to have lengths set first */
+        cc3xx_aes_set_tag_len(tag_len);
+
+        cc3xx_aes_set_data_len(input_length, additional_data_length);
+
+        /* Update AAD */
+        cc3xx_aes_update_authed_data(additional_data, additional_data_length);
+
+        /* Prepare to update inputs and produce outputs */
+        cc3xx_aes_set_output_buffer(output, output_size);
+
+        err = cc3xx_aes_update(input, (dir == PSA_CRYPTO_DRIVER_DECRYPT) ? input_length - tag_len : input_length);
+        if (err != CC3XX_ERR_SUCCESS) {
+            status = PSA_ERROR_HARDWARE_FAILURE; /* ToDo: Map from CC3XX to PSA */
+            goto out;
+        }
+
+        *output_length = cc3xx_aes_get_current_output_size();
+
+        /* Finalize the output and produce the tag*/
+        err = cc3xx_aes_finish(local_tag, &bytes_produced_on_finish);
+        if (err != CC3XX_ERR_SUCCESS) {
+            status = PSA_ERROR_HARDWARE_FAILURE; /* ToDo: Map from CC3XX to PSA */
+            goto out;
+        }
+    }
+    break;
+#endif /* PSA_WANT_KEY_TYPE_AES */
+
+    default:
+        return PSA_ERROR_NOT_SUPPORTED;
+    }
+
+    /* Add any eventual byte produced on call to finish */
+    *output_length += bytes_produced_on_finish;
+
+    if (dir == PSA_CRYPTO_DRIVER_ENCRYPT) {
+        /* Put the tag in the correct place in output */
+        memcpy(output + input_length, local_tag, tag_len);
+        status = PSA_SUCCESS;
+    } else {
+        /* We need to verify in this case */
+        const uint8_t *tag_to_verify = input + (input_length - tag_len);
+        /* Check tag in "constant-time" */
+        for (diff = 0, idx = 0; idx < tag_len; idx++) {
+            diff |= tag_to_verify[idx] ^ local_tag[idx];
+        }
+
+        if (diff != 0) {
+            status = PSA_ERROR_INVALID_SIGNATURE;
+        } else {
+            status = PSA_SUCCESS;
+        }
+    }
+
+out:
+    memset(local_tag, 0, sizeof(local_tag));
+    return status;
+}
+
+/** \defgroup psa_aead PSA driver entry points for AEAD encryption/decryption
+ *
+ *  Entry points for AEAD encryption and decryption as described
+ *  by the PSA Cryptoprocessor Driver interface specification
+ *
+ *  @{
+ */
+psa_status_t cc3xx_aead_encrypt_setup(
+        cc3xx_aead_operation_t *operation,
+        const psa_key_attributes_t *attributes,
+        const uint8_t *key_buffer, size_t key_buffer_size,
+        psa_algorithm_t alg)
+{
+    return cc3xx_internal_cipher_setup_init(operation,
+                      attributes,
+                      key_buffer, key_buffer_size,
+                      alg, PSA_CRYPTO_DRIVER_ENCRYPT);
+}
+
+psa_status_t cc3xx_aead_decrypt_setup(
+        cc3xx_aead_operation_t *operation,
+        const psa_key_attributes_t *attributes,
+        const uint8_t *key_buffer, size_t key_buffer_size,
+        psa_algorithm_t alg)
+{
+    return cc3xx_internal_cipher_setup_init(operation,
+                        attributes,
+                        key_buffer, key_buffer_size,
+                        alg, PSA_CRYPTO_DRIVER_DECRYPT);
+}
+
+psa_status_t cc3xx_aead_set_nonce(
+        cc3xx_aead_operation_t *operation,
+        const uint8_t *nonce,
+        size_t nonce_length)
+{
+    return cc3xx_internal_cipher_setup_complete(
+                                operation, nonce, nonce_length);
+}
+
+psa_status_t cc3xx_aead_set_lengths(
+        cc3xx_aead_operation_t *operation,
+        size_t ad_length,
+        size_t plaintext_length)
+{
+    CC3XX_ASSERT(operation != NULL);
+
+    /* cc3xx_aead_operation_t is just an alias to cc3xx_cipher_operation_t */
+    switch (operation->key_type) {
+#if defined(PSA_WANT_KEY_TYPE_CHACHA20)
+    case PSA_KEY_TYPE_CHACHA20:
+        /* Chacha20-Poly1305 does not require to set the lengths
+         * in advance nor setting the tag length which is fixed
+         */
+        return PSA_SUCCESS;
+#endif /* PSA_WANT_KEY_TYPE_CHACHA20 */
+#if defined(PSA_WANT_KEY_TYPE_AES)
+    case PSA_KEY_TYPE_AES:
+
+        cc3xx_aes_set_state(&operation->aes);
+
+        cc3xx_aes_set_tag_len(
+            PSA_AEAD_TAG_LENGTH(PSA_KEY_TYPE_AES, operation->key_bits, operation->alg));
+
+        cc3xx_aes_set_data_len(plaintext_length, ad_length);
+
+        cc3xx_aes_get_state(&operation->aes);
+
+        cc3xx_aes_uninit();
+        return PSA_SUCCESS;
+#endif /* PSA_WANT_KEY_TYPE_AES */
+
+    default:
+        return PSA_ERROR_NOT_SUPPORTED;
+    }
+
+    return PSA_ERROR_CORRUPTION_DETECTED;
+}
+
+psa_status_t cc3xx_aead_update_ad(
+        cc3xx_aead_operation_t *operation,
+        const uint8_t *input,
+        size_t input_size)
+{
+    CC3XX_ASSERT(operation != NULL);
+
+    /* cc3xx_aead_operation_t is just an alias to cc3xx_cipher_operation_t */
+    switch (operation->key_type) {
+#if defined(PSA_WANT_KEY_TYPE_CHACHA20)
+    case PSA_KEY_TYPE_CHACHA20:
+
+        cc3xx_chacha20_set_state(&operation->chacha);
+
+        cc3xx_chacha20_update_authed_data(input, input_size);
+
+        cc3xx_chacha20_get_state(&operation->chacha);
+
+        cc3xx_chacha20_uninit();
+        return PSA_SUCCESS;
+#endif /* PSA_WANT_KEY_TYPE_CHACHA20 */
+#if defined(PSA_WANT_KEY_TYPE_AES)
+    case PSA_KEY_TYPE_AES:
+
+        cc3xx_aes_set_state(&operation->aes);
+
+        cc3xx_aes_update_authed_data(input, input_size);
+
+        cc3xx_aes_get_state(&operation->aes);
+
+        cc3xx_aes_uninit();
+        return PSA_SUCCESS;
+#endif /* PSA_WANT_KEY_TYPE_AES */
+
+    default:
+        return PSA_ERROR_NOT_SUPPORTED;
+    }
+
+    return PSA_ERROR_CORRUPTION_DETECTED;
+}
+
+psa_status_t cc3xx_aead_update(
+        cc3xx_aead_operation_t *operation,
+        const uint8_t *input,
+        size_t input_length,
+        uint8_t *output,
+        size_t output_size,
+        size_t *output_length)
+{
+    cc3xx_err_t err;
+    psa_status_t status = PSA_ERROR_CORRUPTION_DETECTED;
+
+    CC3XX_ASSERT(operation != NULL);
+    CC3XX_ASSERT(input != NULL);
+    CC3XX_ASSERT(output != NULL);
+    CC3XX_ASSERT(output_length != NULL);
+
+    /* cc3xx_aead_operation_t is just an alias to cc3xx_cipher_operation_t */
+    switch (operation->key_type) {
+#if defined(PSA_WANT_KEY_TYPE_CHACHA20)
+    case PSA_KEY_TYPE_CHACHA20:
+
+        cc3xx_chacha20_set_state(&operation->chacha);
+
+        cc3xx_chacha20_set_output_buffer(output, output_size);
+
+        err = cc3xx_chacha20_update(input, input_length);
+        if (err != CC3XX_ERR_SUCCESS) {
+            status = PSA_ERROR_HARDWARE_FAILURE; /* ToDo: Map from CC3XX to PSA */
+            goto out_chacha20;
+        }
+
+        *output_length = cc3xx_chacha20_get_current_output_size();
+
+        cc3xx_chacha20_get_state(&operation->chacha);
+
+        status = PSA_SUCCESS;
+out_chacha20:
+        cc3xx_chacha20_uninit();
+        return status;
+#endif /* PSA_WANT_KEY_TYPE_CHACHA20 */
+#if defined(PSA_WANT_KEY_TYPE_AES)
+    case PSA_KEY_TYPE_AES:
+
+        cc3xx_aes_set_state(&operation->aes);
+
+        cc3xx_aes_set_output_buffer(output, output_size);
+
+        err = cc3xx_aes_update(input, input_length);
+        if (err != CC3XX_ERR_SUCCESS) {
+            status = PSA_ERROR_HARDWARE_FAILURE; /* ToDo: Map from CC3XX to PSA */
+            goto out_aes;
+        }
+
+        *output_length = cc3xx_aes_get_current_output_size();
+
+        cc3xx_aes_get_state(&operation->aes);
+
+        status = PSA_SUCCESS;
+out_aes:
+        cc3xx_aes_uninit();
+        return status;
+#endif /* PSA_WANT_KEY_TYPE_AES */
+
+    default:
+        return PSA_ERROR_NOT_SUPPORTED;
+    }
+
+    return PSA_ERROR_CORRUPTION_DETECTED;
+}
+
+psa_status_t cc3xx_aead_finish(
+        cc3xx_aead_operation_t *operation,
+        uint8_t *ciphertext,
+        size_t ciphertext_size,
+        size_t *ciphertext_length,
+        uint8_t *tag,
+        size_t tag_size,
+        size_t *tag_length)
+{
+    cc3xx_err_t err;
+    psa_status_t status = PSA_ERROR_CORRUPTION_DETECTED;
+    uint32_t local_tag[16 / sizeof(uint32_t)];
+
+    CC3XX_ASSERT(operation != NULL);
+    CC3XX_ASSERT(ciphertext != NULL);
+    CC3XX_ASSERT(ciphertext_length != NULL);
+    CC3XX_ASSERT(tag != NULL);
+    CC3XX_ASSERT(tag_length != NULL);
+
+    /* cc3xx_aead_operation_t is just an alias to cc3xx_cipher_operation_t */
+    switch (operation->key_type) {
+#if defined(PSA_WANT_KEY_TYPE_CHACHA20)
+    case PSA_KEY_TYPE_CHACHA20:
+
+        cc3xx_chacha20_set_state(&(operation->chacha));
+
+        cc3xx_chacha20_set_output_buffer(ciphertext, ciphertext_size);
+
+        err = cc3xx_chacha20_finish(local_tag, ciphertext_length);
+        if (err != CC3XX_ERR_SUCCESS) {
+            status = PSA_ERROR_HARDWARE_FAILURE; /* ToDo: Map from CC3XX to PSA */
+            goto out_chacha20;
+        }
+
+        *tag_length = 16;
+        memcpy(tag, local_tag, *tag_length);
+        status = PSA_SUCCESS;
+
+out_chacha20:
+        cc3xx_chacha20_uninit();
+        return status;
+#endif /* PSA_WANT_KEY_TYPE_CHACHA20 */
+#if defined(PSA_WANT_KEY_TYPE_AES)
+    case PSA_KEY_TYPE_AES:
+
+        cc3xx_aes_set_state(&(operation->aes));
+
+        cc3xx_aes_set_output_buffer(ciphertext, ciphertext_size);
+
+        err = cc3xx_aes_finish(local_tag, ciphertext_length);
+        if (err != CC3XX_ERR_SUCCESS) {
+            status = PSA_ERROR_HARDWARE_FAILURE; /* ToDo: Map from CC3XX to PSA */
+            goto out_aes;
+        }
+
+        *tag_length = operation->aes.aes_tag_len;
+        memcpy(tag, local_tag, *tag_length);
+        status = PSA_SUCCESS;
+
+out_aes:
+        cc3xx_aes_uninit();
+        return status;
+#endif /* PSA_WANT_KEY_TYPE_AES */
+
+    default:
+        return PSA_ERROR_NOT_SUPPORTED;
+    }
+
+    return PSA_ERROR_CORRUPTION_DETECTED;
+}
+
+psa_status_t cc3xx_aead_verify(
+        cc3xx_aead_operation_t *operation,
+        uint8_t *plaintext,
+        size_t plaintext_size,
+        size_t *plaintext_length,
+        const uint8_t *tag,
+        size_t tag_size)
+{
+    psa_status_t status;
+    uint8_t local_tag[16];
+    uint8_t idx, diff;
+    size_t produced_tag_length;
+
+    if (tag_size > sizeof(local_tag)) {
+        return PSA_ERROR_INVALID_SIGNATURE;
+    }
+
+    status = cc3xx_aead_finish(operation,
+                            plaintext, plaintext_size, plaintext_length,
+                            local_tag, sizeof(local_tag), &produced_tag_length);
+    if (status != PSA_SUCCESS) {
+        return status;
+    }
+
+    if (produced_tag_length != tag_size) {
+       status = PSA_ERROR_INVALID_SIGNATURE;
+       goto out;
+    }
+
+    /* Check tag in "constant-time" */
+    for (diff = 0, idx = 0; idx < tag_size; idx++) {
+        diff |= tag[idx] ^ local_tag[idx];
+    }
+
+    if (diff != 0) {
+        status = PSA_ERROR_INVALID_SIGNATURE;
+    } else {
+        status = PSA_SUCCESS;
+    }
+
+out:
+    memset(local_tag, 0, sizeof(local_tag));
+    return status;
+}
+
+psa_status_t cc3xx_aead_abort(cc3xx_aead_operation_t *operation)
+{
+    cc3xx_secure_erase_buffer((uint32_t *)operation, sizeof(cc3xx_aead_operation_t) / sizeof(uint32_t));
+    return PSA_SUCCESS;
+}
+
+psa_status_t cc3xx_aead_encrypt(
+        const psa_key_attributes_t *attributes,
+        const uint8_t *key_buffer, size_t key_buffer_size,
+        psa_algorithm_t alg, const uint8_t *nonce,
+        size_t nonce_length, const uint8_t *additional_data,
+        size_t additional_data_length, const uint8_t *plaintext,
+        size_t plaintext_length, uint8_t *ciphertext,
+        size_t ciphertext_size, size_t *ciphertext_length)
+{
+    return aead_crypt(
+        attributes, key_buffer, key_buffer_size, alg,
+        nonce, nonce_length, additional_data, additional_data_length,
+        plaintext, plaintext_length, ciphertext, ciphertext_size, ciphertext_length,
+        PSA_CRYPTO_DRIVER_ENCRYPT);
+}
+
+psa_status_t cc3xx_aead_decrypt(
+        const psa_key_attributes_t *attributes,
+        const uint8_t *key_buffer, size_t key_buffer_size,
+        psa_algorithm_t alg, const uint8_t *nonce,
+        size_t nonce_length, const uint8_t *additional_data,
+        size_t additional_data_length, const uint8_t *ciphertext,
+        size_t ciphertext_length, uint8_t *plaintext,
+        size_t plaintext_size, size_t *plaintext_length)
+{
+    return aead_crypt(
+        attributes, key_buffer, key_buffer_size, alg,
+        nonce, nonce_length, additional_data, additional_data_length,
+        ciphertext, ciphertext_length, plaintext, plaintext_size, plaintext_length,
+        PSA_CRYPTO_DRIVER_DECRYPT);
+}
+/** @} */ // end of psa_aead
