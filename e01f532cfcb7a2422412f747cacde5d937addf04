@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d820fd2_1a0dd778",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-27T01:46:55Z",
+      "side": 1,
+      "message": "This example is not proper, SPM could identify the address after mapping in most of the cases. We can skip this example and update it:\n\n  The memory check HAL can decide whether to use the indicated source information or not when it has the capability to identify memory sources.",
+      "range": {
+        "startLine": 11,
+        "startChar": 57,
+        "endLine": 15,
+        "endChar": 46
+      },
+      "revId": "e01f532cfcb7a2422412f747cacde5d937addf04",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0f78c999_8101e57f",
@@ -14,6 +37,29 @@
       "writtenOn": "2023-09-26T14:58:58Z",
       "side": 1,
       "message": "Well, you use the previous change id...",
+      "revId": "e01f532cfcb7a2422412f747cacde5d937addf04",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b449b341_81fa2fad",
+        "filename": "docs/design_docs/dual-cpu/communication_prototype_between_nspe_and_spe_in_dual_core_systems.rst",
+        "patchSetId": 3
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-09-27T01:46:55Z",
+      "side": 1,
+      "message": "Agent representing NS client\u0027s identifier.",
+      "range": {
+        "startLine": 586,
+        "startChar": 21,
+        "endLine": 586,
+        "endChar": 50
+      },
       "revId": "e01f532cfcb7a2422412f747cacde5d937addf04",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
