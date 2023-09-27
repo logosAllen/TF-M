@@ -51,10 +51,11 @@ typedef struct cc3xx_mac_operation_s cc3xx_mac_operation_t;
 
 /*! @typedef cc3xx_aead_operation_t
  *
- * @brief A concise way to refer to \ref cc3xx_aead_operation_s
+ * @brief A AEAD operation is completely described by the underlying
+ *        cipher operation object, i.e. it acts as an alias
  *
  */
-typedef struct cc3xx_aead_operation_s cc3xx_aead_operation_t;
+typedef struct cc3xx_cipher_operation_s cc3xx_aead_operation_t;
 
 /*! @typedef cc3xx_random_context_t
  *
