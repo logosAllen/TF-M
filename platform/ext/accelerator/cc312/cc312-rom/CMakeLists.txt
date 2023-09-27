@@ -38,3 +38,5 @@ target_link_libraries(cc312_rom
     PRIVATE
         platform_bl1_1_interface
 )
+
+add_subdirectory(psa_driver_api)
