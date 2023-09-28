@@ -16,6 +16,24 @@
       "message": "I think this change means that tfm_hal_get_mem_security_attr(), tfm_hal_get_secure_access_attr() and tfm_hal_get_ns_access_attr() could be deleted from platform/ext/target/arm/rss/common/tfm_hal_multi_core.c. Please check.",
       "revId": "59da83c11a5321c6178c1a393f244dc408169c26",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59a1e503_7dfc6a19",
+        "filename": "secure_fw/spm/core/agent_api.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-09-28T02:17:01Z",
+      "side": 1,
+      "message": "Yes, you are right. Plan use another patch to update the specific changes for RSS. This patch aims to update the common implementation.",
+      "parentUuid": "4f6b9d3e_574e240e",
+      "revId": "59da83c11a5321c6178c1a393f244dc408169c26",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
