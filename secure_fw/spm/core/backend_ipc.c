@@ -21,6 +21,7 @@
 #include "tfm_hal_isolation.h"
 #include "tfm_hal_platform.h"
 #include "tfm_rpc.h"
+#include "tfm_scheduler_lock.h"
 #include "ffm/backend.h"
 #include "utilities.h"
 #include "memory_symbols.h"

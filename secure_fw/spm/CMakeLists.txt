@@ -47,6 +47,8 @@ target_sources(tfm_spm
         core/utilities.c
         $<$<NOT:$<STREQUAL:${TFM_SPM_LOG_LEVEL},TFM_SPM_LOG_LEVEL_SILENCE>>:core/spm_log.c>
         core/arch/tfm_arch.c
+        $<$<AND:$<BOOL:${CONFIG_TFM_SPM_BACKEND_IPC}>,$<STREQUAL:${CMAKE_C_COMPILER_ID},GNU>>:core/arch/tfm_arch_ipc_asm.S>
+        $<$<AND:$<BOOL:${CONFIG_TFM_SPM_BACKEND_IPC}>,$<NOT:$<STREQUAL:${CMAKE_C_COMPILER_ID},GNU>>>:core/arch/tfm_arch_ipc_asm.c>
         core/main.c
         core/spm_ipc.c
         core/rom_loader.c

@@ -12,6 +12,7 @@
 #include "spm.h"
 #include "tfm_arch.h"
 #include "tfm_hal_device_header.h"
+#include "tfm_scheduler_lock.h"
 #include "tfm_svcalls.h"
 #include "svc_num.h"
 
