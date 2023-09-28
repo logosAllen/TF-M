@@ -29,10 +29,6 @@
 #error "Unsupported ARM Architecture."
 #endif
 
-#define SCHEDULER_ATTEMPTED 2 /* Schedule attempt when scheduler is locked. */
-#define SCHEDULER_LOCKED    1
-#define SCHEDULER_UNLOCKED  0
-
 #define XPSR_T32            0x01000000
 
 /* Define IRQ level */
