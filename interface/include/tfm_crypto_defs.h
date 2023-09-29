@@ -199,7 +199,7 @@ enum tfm_crypto_random_func_id {
  * \brief This macro is used to encode a function ID in a 16-bit value as the
  *        top 8 bits towards the MSB
  */
-#define FUNC_ID(func_id)    (((func_id) & 0xFF) << 8)
+#define FUNC_ID(func_id)    ((uint16_t)((func_id) & 0xFF) << 8)
 
 /**
  * \brief This macro is used to extract the group_id from an encoded function_id
@@ -224,48 +224,48 @@ enum tfm_crypto_random_func_id {
 enum tfm_crypto_func_sid {
 
 #define X(func_id)      func_id ## _SID = (uint16_t)((FUNC_ID(func_id)) | \
-                                   (TFM_CRYPTO_GROUP_ID_KEY_MANAGEMENT & 0xFF)),
+                                                     (TFM_CRYPTO_GROUP_ID_KEY_MANAGEMENT & 0xFF)),
 
     KEY_MANAGEMENT_FUNCS
 
 #undef X
 #define X(func_id)      func_id ## _SID = (uint16_t)((FUNC_ID(func_id)) | \
-                                            (TFM_CRYPTO_GROUP_ID_HASH & 0xFF)),
+                                                     (TFM_CRYPTO_GROUP_ID_HASH & 0xFF)),
     HASH_FUNCS
 
 #undef X
 #define X(func_id)      func_id ## _SID = (uint16_t)((FUNC_ID(func_id)) | \
-                                            (TFM_CRYPTO_GROUP_ID_MAC & 0xFF)),
+                                                     (TFM_CRYPTO_GROUP_ID_MAC & 0xFF)),
     MAC_FUNCS
 
 #undef X
 #define X(func_id)      func_id ## _SID = (uint16_t)((FUNC_ID(func_id)) | \
-                                           (TFM_CRYPTO_GROUP_ID_CIPHER & 0xFF)),
+                                                     (TFM_CRYPTO_GROUP_ID_CIPHER & 0xFF)),
     CIPHER_FUNCS
 
 #undef X
 #define X(func_id)      func_id ## _SID = (uint16_t)((FUNC_ID(func_id)) | \
-                                             (TFM_CRYPTO_GROUP_ID_AEAD & 0xFF)),
+                                             ((uint16_t)TFM_CRYPTO_GROUP_ID_AEAD & 0xFF)),
     AEAD_FUNCS
 
 #undef X
 #define X(func_id)      func_id ## _SID = (uint16_t)((FUNC_ID(func_id)) | \
-                                        (TFM_CRYPTO_GROUP_ID_ASYM_SIGN & 0xFF)),
+                                                     (TFM_CRYPTO_GROUP_ID_ASYM_SIGN & 0xFF)),
     ASYMMETRIC_SIGN_FUNCS
 
 #undef X
 #define X(func_id)      func_id ## _SID = (uint16_t)((FUNC_ID(func_id)) | \
-                                     (TFM_CRYPTO_GROUP_ID_ASYM_ENCRYPT & 0xFF)),
+                                                     (TFM_CRYPTO_GROUP_ID_ASYM_ENCRYPT & 0xFF)),
     AYSMMETRIC_ENCRYPT_FUNCS
 
 #undef X
 #define X(func_id)      func_id ## _SID = (uint16_t)((FUNC_ID(func_id)) | \
-                                   (TFM_CRYPTO_GROUP_ID_KEY_DERIVATION & 0xFF)),
+                                                     (TFM_CRYPTO_GROUP_ID_KEY_DERIVATION & 0xFF)),
     KEY_DERIVATION_FUNCS
 
 #undef X
 #define X(func_id)      func_id ## _SID = (uint16_t)((FUNC_ID(func_id)) | \
-                                           (TFM_CRYPTO_GROUP_ID_RANDOM & 0xFF)),
+                                                     (TFM_CRYPTO_GROUP_ID_RANDOM & 0xFF)),
     RANDOM_FUNCS
 
 };
