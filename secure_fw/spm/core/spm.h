@@ -33,8 +33,8 @@
  * Set a number limit for stateless handle.
  * Valid handle must be positive, set client handle minimum value to 1.
  */
-#define STATIC_HANDLE_NUM_LIMIT         32
-#define CLIENT_HANDLE_VALUE_MIN         1
+#define STATIC_HANDLE_NUM_LIMIT         32U
+#define CLIENT_HANDLE_VALUE_MIN         1U
 
 /*
  * Bit width can be increased to match STATIC_HANDLE_NUM_LIMIT,
@@ -42,14 +42,14 @@
  */
 #define STATIC_HANDLE_IDX_BIT_WIDTH     5
 #define STATIC_HANDLE_IDX_MASK \
-    (uint32_t)((1UL << STATIC_HANDLE_IDX_BIT_WIDTH) - 1)
+    (uint32_t)((1UL << STATIC_HANDLE_IDX_BIT_WIDTH) - 1U)
 #define GET_INDEX_FROM_STATIC_HANDLE(handle) \
     (uint32_t)((handle) & STATIC_HANDLE_IDX_MASK)
 
 #define STATIC_HANDLE_VER_BIT_WIDTH     8
 #define STATIC_HANDLE_VER_OFFSET        8
 #define STATIC_HANDLE_VER_MASK \
-    (uint32_t)((1UL << STATIC_HANDLE_VER_BIT_WIDTH) - 1)
+    (uint32_t)((1UL << STATIC_HANDLE_VER_BIT_WIDTH) - 1U)
 #define GET_VERSION_FROM_STATIC_HANDLE(handle) \
     (uint32_t)(((handle) >> STATIC_HANDLE_VER_OFFSET) & STATIC_HANDLE_VER_MASK)
 

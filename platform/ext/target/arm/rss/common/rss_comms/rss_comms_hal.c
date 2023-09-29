@@ -23,7 +23,7 @@ static __ALIGNED(4) struct serialized_psa_msg_t msg;
 static __ALIGNED(4) struct serialized_psa_reply_t reply;
 
 TFM_POOL_DECLARE(req_pool, sizeof(struct client_request_t),
-                 RSS_COMMS_MAX_CONCURRENT_REQ);
+                 (uint8_t)RSS_COMMS_MAX_CONCURRENT_REQ);
 
 static enum tfm_plat_err_t initialize_mhu(void)
 {
@@ -147,7 +147,7 @@ enum tfm_plat_err_t tfm_multi_core_hal_init(void)
 
     spm_err = tfm_pool_init(req_pool, POOL_BUFFER_SIZE(req_pool),
                             sizeof(struct client_request_t),
-                            RSS_COMMS_MAX_CONCURRENT_REQ);
+                            (size_t)RSS_COMMS_MAX_CONCURRENT_REQ);
     if (spm_err) {
         return TFM_PLAT_ERR_SYSTEM_ERR;
     }
