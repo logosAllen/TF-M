@@ -124,7 +124,7 @@ struct partition_t *tfm_spm_get_partition_by_id(int32_t partition_id)
 int32_t tfm_spm_check_client_version(struct service_t *service,
                                      uint32_t version)
 {
-    SPM_ASSERT(service);
+    SPM_ASSERT(service != NULL);
 
     switch (SERVICE_GET_VERSION_POLICY(service->p_ldinf->flags)) {
     case SERVICE_VERSION_POLICY_RELAXED:
@@ -151,7 +151,7 @@ int32_t tfm_spm_check_authorization(uint32_t sid,
     const uint32_t *dep;
     int32_t i;
 
-    SPM_ASSERT(service);
+    SPM_ASSERT(service != NULL);
 
     if (ns_caller) {
         if (!SERVICE_IS_NS_ACCESSIBLE(service->p_ldinf->flags)) {
@@ -159,7 +159,7 @@ int32_t tfm_spm_check_authorization(uint32_t sid,
         }
     } else {
         partition = GET_CURRENT_COMPONENT();
-        if (!partition) {
+        if (partition == NULL) {
             tfm_core_panic();
         }
 
@@ -228,8 +228,8 @@ void spm_init_connection(struct connection_t *p_connection,
                          struct service_t *service,
                          int32_t client_id)
 {
-    SPM_ASSERT(p_connection);
-    SPM_ASSERT(service);
+    SPM_ASSERT(p_connection != NULL);
+    SPM_ASSERT(service != NULL);
 
     /* Clear message buffer before using it */
     spm_memset(&p_connection->msg, 0, sizeof(psa_msg_t));
@@ -261,7 +261,7 @@ int32_t tfm_spm_partition_get_running_partition_id(void)
     struct partition_t *partition;
 
     partition = GET_CURRENT_COMPONENT();
-    if (partition && partition->p_ldinf) {
+    if ((partition != NULL) && (partition->p_ldinf != NULL)) {
         return partition->p_ldinf->pid;
     } else {
         return INVALID_PARTITION_ID;
@@ -272,7 +272,7 @@ bool tfm_spm_is_ns_caller(void)
 {
     struct partition_t *partition = GET_CURRENT_COMPONENT();
 
-    if (!partition) {
+    if (partition == NULL) {
         tfm_core_panic();
     }
 

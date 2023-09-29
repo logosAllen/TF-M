@@ -123,9 +123,9 @@ const struct partition_{{manifest.name|lower}}_load_info_t {{manifest.name|lower
 {% if config_impl['CONFIG_TFM_SPM_BACKEND_IPC'] == '1' or manifest.model == "IPC" %}
         .stack_size                 = {{manifest.stack_size}},
 {% else %}
-        .stack_size                 = 0,
+        .stack_size                 = 0UL,
 {% endif %}
-        .heap_size                  = 0,
+        .heap_size                  = 0UL,
         .ndeps                      = {{(manifest.name|upper + "_NDEPS")}},
         .nservices                  = {{(manifest.name|upper + "_NSERVS")}},
         .nassets                    = {{(manifest.name|upper + "_NASSETS")}},
