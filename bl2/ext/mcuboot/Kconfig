@@ -180,12 +180,12 @@ config MCUBOOT_GENERATE_SIGNING_KEYPAIR
     default n
 
 config MCUBOOT_KEY_S
-    string "Path to key with which to sign secure binary"
-    default "$(TFM_SOURCE_DIR)/bl2/ext/mcuboot/root-${MCUBOOT_SIGNATURE_TYPE}.pem"
+    string "Path to key with which to sign secure binary if TFM_DUMMY_PROVISIONING is OFF"
+    default ""
 
 config MCUBOOT_KEY_NS
-    string "Path to key with which to sign non-secure binary"
-    default "$(TFM_SOURCE_DIR)/bl2/ext/mcuboot/root-${MCUBOOT_SIGNATURE_TYPE}_1.pem"
+    string "Path to key with which to sign non-secure binary if TFM_DUMMY_PROVISIONING is OFF"
+    default ""
 
 config MCUBOOT_IMAGE_VERSION_S
     string "Version number of S image"

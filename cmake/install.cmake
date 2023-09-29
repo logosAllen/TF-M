@@ -201,7 +201,7 @@ if(BL2 AND PLATFORM_DEFAULT_IMAGE_SIGNING)
 
     install(FILES $<TARGET_OBJECTS:signing_layout_s>
             DESTINATION ${INSTALL_IMAGE_SIGNING_DIR}/layout_files)
-    install(FILES ${MCUBOOT_KEY_S}
+    install(FILES $<IF:$<BOOL:${TFM_DUMMY_PROVISIONING}>,${MCUBOOT_DUMMY_KEY_S},${MCUBOOT_KEY_S}>
             RENAME image_s_signing_private_key.pem
             DESTINATION ${INSTALL_IMAGE_SIGNING_DIR}/keys)
     # Specify the MCUBOOT_KEY_S path for NS build
@@ -213,7 +213,7 @@ if(BL2 AND PLATFORM_DEFAULT_IMAGE_SIGNING)
     if(MCUBOOT_IMAGE_NUMBER GREATER 1)
         install(FILES $<TARGET_OBJECTS:signing_layout_ns>
                 DESTINATION ${INSTALL_IMAGE_SIGNING_DIR}/layout_files)
-        install(FILES ${MCUBOOT_KEY_NS}
+        install(FILES $<IF:$<BOOL:${TFM_DUMMY_PROVISIONING}>,${MCUBOOT_DUMMY_KEY_NS},${MCUBOOT_KEY_NS}>
                 RENAME image_ns_signing_private_key.pem
                 DESTINATION ${INSTALL_IMAGE_SIGNING_DIR}/keys)
         # Specify the MCUBOOT_KEY_NS path for NS build

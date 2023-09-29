@@ -43,10 +43,11 @@ Provisioning production hardware
 ================================
 
 For provisioning of real hardware, firstly ``TFM_DUMMY_PROVISIONING`` must be
-disabled. Then it is required to inject the keys into RAM so they populate the
-``assembly_and_test_prov_data`` and ``psa_rot_prov_data`` structs, at the
-beginning of the TF-M boot. These structs each require a magic value to be set
-to be accepted by the provisioning code, which is detailed in
+disabled. The signing keys' paths have to be set to the ``MCUBOOT_KEY_S`` and
+``MCUBOOT_KEY_NS`` variables. Then it is required to inject the keys into RAM so
+they populate the ``assembly_and_test_prov_data`` and ``psa_rot_prov_data`` structs,
+at the beginning of the TF-M boot. These structs each require a magic value
+to be set to be accepted by the provisioning code, which is detailed in
 ``platform/ext/common/provisioning.c``. Two suggestions for how to do this are:
 
 - Attach a debugger, and inject the values into RAM.
@@ -86,4 +87,4 @@ described in ``tfm_plat_otp.h``.
 
 --------------
 
-*Copyright (c) 2020-2022, Arm Limited. All rights reserved.*
+*Copyright (c) 2020-2023, Arm Limited. All rights reserved.*
