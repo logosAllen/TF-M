@@ -52,7 +52,7 @@ static psa_status_t tfm_fwu_start(const psa_msg_t *msg)
     if (msg->in_size[0] != sizeof(component)) {
         return PSA_ERROR_PROGRAMMER_ERROR;
     }
-    if (msg->in_size[1] > TFM_CONFIG_FWU_MAX_MANIFEST_SIZE) {
+    if (msg->in_size[1] > (size_t)TFM_CONFIG_FWU_MAX_MANIFEST_SIZE) {
         return PSA_ERROR_NOT_SUPPORTED;
     }
     psa_read(msg->handle, 0, &component, sizeof(component));

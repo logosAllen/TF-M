@@ -48,7 +48,7 @@ static struct service_t *tfm_allocate_service_assuredly(uint32_t service_count)
 {
     struct service_t *p_serv_allocated = (struct service_t *)serv_pool_sa;
 
-    if (service_count == 0) {
+    if (service_count == 0UL) {
         return NULL;
     }
 
@@ -144,7 +144,7 @@ uint32_t load_services_assuredly(struct partition_t *p_partition,
         serv_ldflags = p_servldinf[i].flags;
         if (SERVICE_IS_STATELESS(serv_ldflags)) {
             if ((stateless_services_ref_tbl == NULL) ||
-                (ref_tbl_size == 0) ||
+                (ref_tbl_size == 0UL) ||
                 (ref_tbl_size !=
                  STATIC_HANDLE_NUM_LIMIT * sizeof(struct service_t *))) {
                 tfm_core_panic();

@@ -34,7 +34,7 @@ extern uint8_t its_block_data[];
 #include "its_flash_nand.h"
 extern struct its_flash_nand_dev_t its_flash_nand_dev;
 #define ITS_FLASH_DEV its_flash_nand_dev
-#define ITS_FLASH_ALIGNMENT 1
+#define ITS_FLASH_ALIGNMENT 1U
 #define ITS_FLASH_OPS its_flash_fs_ops_nand
 
 #else
@@ -77,7 +77,7 @@ extern struct its_flash_nand_dev_t ps_flash_nand_dev;
 #define PS_FLASH_OPS its_flash_fs_ops_nor
 #endif
 #else /* TFM_PARTITION_PROTECTED_STORAGE */
-#define PS_FLASH_ALIGNMENT 1
+#define PS_FLASH_ALIGNMENT 1U
 #endif /* TFM_PARTITION_PROTECTED_STORAGE */
 
 /**
