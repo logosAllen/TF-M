@@ -250,7 +250,7 @@ uint32_t spm_svc_handler(uint32_t *msp, uint32_t exc_return, uint32_t *psp)
 
 #if TFM_ISOLATION_LEVEL > 1
     if (TFM_SVC_IS_PSA_API(svc_number)) {
-        if (((uint32_t)&REGION_NAME(Image$$, ARM_LIB_STACK, $$ZI$$Limit) - (uint32_t)msp) > 0) {
+        if (((uint32_t)&REGION_NAME(Image$$, ARM_LIB_STACK, $$ZI$$Limit) - (uint32_t)msp) > 0UL) {
             /* The Main Stack has contents, not calling from Partition thread */
             tfm_core_panic();
         }
