@@ -70,7 +70,7 @@ extern struct thread_t *p_curr_thrd;
                         (p_thrd)->priority       = (uint8_t)(prio);      \
                         (p_thrd)->state          = THRD_STATE_CREATING;  \
                         (p_thrd)->flags          = 0;                    \
-                        (p_thrd)->p_context_ctrl = p_ctx_ctrl;           \
+                        (p_thrd)->p_context_ctrl = (p_ctx_ctrl);           \
                     } while (0)
 
 /*
