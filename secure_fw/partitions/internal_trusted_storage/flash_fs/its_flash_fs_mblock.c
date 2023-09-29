@@ -12,7 +12,7 @@
 #include "psa/storage_common.h"
 
 #ifndef ITS_MAX_BLOCK_DATA_COPY
-#define ITS_MAX_BLOCK_DATA_COPY 256
+#define ITS_MAX_BLOCK_DATA_COPY 256U
 #endif
 
 /* Physical ID of the two metadata blocks */

@@ -20,8 +20,7 @@
  * interpret U/UL. Specify `multiple` to data type uint32_t instead.
  */
 #define ROUND_UP_TO_MULTIPLE(number, multiple) \
-                ((((uint32_t)(number) + (uint32_t)(multiple) - 1UL) / (uint32_t)(multiple)) * \
-                 (uint32_t)(multiple))
+    (((size_t)((number) + (size_t)(multiple) - 1UL) / (size_t)(multiple)) * (size_t)(multiple))
 
 /* Default alignment for linker file sections is set to 32 because ARM TrustZone
  * protection units (SAU and MPU) require regions to be 32 bytes aligned. */

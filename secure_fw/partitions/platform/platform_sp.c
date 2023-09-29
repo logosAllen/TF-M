@@ -89,17 +89,17 @@ static psa_status_t platform_sp_nv_read_psa_api(const psa_msg_t *msg)
     uint8_t counter_val[NV_COUNTER_SIZE] = {0};
 
     /* Check the number of in_vec filled */
-    while ((in_len > 0) && (msg->in_size[in_len - 1] == 0)) {
+    while ((in_len > 0UL) && (msg->in_size[in_len - 1UL] == 0UL)) {
         in_len--;
     }
 
     /* Check the number of out_vec filled */
-    while ((out_len > 0) && (msg->out_size[out_len - 1] == 0)) {
+    while ((out_len > 0UL) && (msg->out_size[out_len - 1UL] == 0UL)) {
         out_len--;
     }
 
     if (msg->in_size[0] != NV_COUNTER_ID_SIZE ||
-        in_len != 1 || out_len != 1) {
+        in_len != 1UL || out_len != 1UL) {
         return TFM_PLATFORM_ERR_SYSTEM_ERROR;
     }
 
@@ -137,12 +137,12 @@ static psa_status_t platform_sp_nv_increment_psa_api(const psa_msg_t *msg)
     enum tfm_nv_counter_t counter_id;
 
     /* Check the number of in_vec filled */
-    while ((in_len > 0) && (msg->in_size[in_len - 1] == 0)) {
+    while ((in_len > 0UL) && (msg->in_size[in_len - 1UL] == 0UL)) {
         in_len--;
     }
 
     /* Check the number of out_vec filled */
-    while ((out_len > 0) && (msg->out_size[out_len - 1] == 0)) {
+    while ((out_len > 0UL) && (msg->out_size[out_len - 1UL] == 0UL)) {
         out_len--;
     }
 
@@ -190,16 +190,16 @@ static psa_status_t platform_sp_ioctl_psa_api(const psa_msg_t *msg)
     uint32_t out_len = PSA_MAX_IOVEC;
     size_t input_size;
 
-    while ((in_len > 0) && (msg->in_size[in_len - 1] == 0)) {
+    while ((in_len > 0UL) && (msg->in_size[in_len - 1UL] == 0UL)) {
         in_len--;
     }
 
-    while ((out_len > 0) && (msg->out_size[out_len - 1] == 0)) {
+    while ((out_len > 0UL) && (msg->out_size[out_len - 1UL] == 0UL)) {
         out_len--;
     }
 
-    if ((in_len < 1) || (in_len > 2) ||
-        (out_len > 1)) {
+    if ((in_len < 1UL) || (in_len > 2UL) ||
+        (out_len > 1UL)) {
         return TFM_PLATFORM_ERR_SYSTEM_ERROR;
     }
 
@@ -208,7 +208,7 @@ static psa_status_t platform_sp_ioctl_psa_api(const psa_msg_t *msg)
         return (enum tfm_platform_err_t) PSA_ERROR_PROGRAMMER_ERROR;
     }
 
-    if (in_len > 1) {
+    if (in_len > 1UL) {
         input_size = msg->in_size[1];
         if (input_size > PLATFORM_SERVICE_INPUT_BUFFER_SIZE) {
             return (enum tfm_platform_err_t) PSA_ERROR_BUFFER_TOO_SMALL;
