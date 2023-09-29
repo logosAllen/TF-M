@@ -42,7 +42,7 @@ static enum tfm_plat_err_t tfm_plat_get_huk(uint8_t *buf, size_t buf_len,
         return err;
     }
 
-    *key_bits = *key_len * 8;
+    *key_bits = *key_len * 8U;
     *algorithm = PSA_ALG_HKDF(PSA_ALG_SHA_256);
     *type = PSA_KEY_TYPE_DERIVE;
 
@@ -66,7 +66,7 @@ static enum tfm_plat_err_t tfm_plat_get_iak(uint8_t *buf, size_t buf_len,
     if(err != TFM_PLAT_ERR_SUCCESS) {
         return err;
     }
-    *key_bits = *key_len * 8;
+    *key_bits = *key_len * 8U;
 
     if (buf_len < *key_len) {
         return TFM_PLAT_ERR_SYSTEM_ERR;

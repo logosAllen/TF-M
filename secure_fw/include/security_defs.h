@@ -14,7 +14,7 @@
  * Stack SEAL is involved since Security Extension exists, it becomes
  * a generic security defs used by both SPM and Partitions.
  */
-#define STACK_SEAL_PATTERN    0xFEF5EDA5
+#define STACK_SEAL_PATTERN    0xFEF5EDA5UL
 
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3))
 
