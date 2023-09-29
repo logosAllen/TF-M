@@ -159,7 +159,7 @@ int32_t tfm_spm_check_authorization(uint32_t sid,
         }
     } else {
         partition = GET_CURRENT_COMPONENT();
-        if (!partition) {
+        if (partition == NULL) {
             tfm_core_panic();
         }
 

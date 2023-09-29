@@ -20,7 +20,7 @@
  * bit 10: 1 - strict version policy, 0 - relaxed version policy
  * bit 11: 1 - MM-IOVEC enabled, 0 - MM-IOVEC disabled
  */
-#define SERVICE_FLAG_STATELESS_HINDEX_MASK      (0xFF)
+#define SERVICE_FLAG_STATELESS_HINDEX_MASK      (0xFFUL)
 #define SERVICE_FLAG_NS_ACCESSIBLE              (1U << 8)
 #define SERVICE_FLAG_STATELESS                  (1U << 9)
 
@@ -29,16 +29,12 @@
 #define SERVICE_VERSION_POLICY_STRICT           (1U << 10)
 #define SERVICE_FLAG_MM_IOVEC                   (1U << 11)
 
-#define SERVICE_GET_STATELESS_HINDEX(flag)      \
-    ((flag) & SERVICE_FLAG_STATELESS_HINDEX_MASK)
-#define SERVICE_IS_NS_ACCESSIBLE(flag)          \
-    ((flag) & SERVICE_FLAG_NS_ACCESSIBLE)
-#define SERVICE_IS_STATELESS(flag)              \
-    ((flag) & SERVICE_FLAG_STATELESS)
-#define SERVICE_GET_VERSION_POLICY(flag)        \
-    ((flag) & SERVICE_FLAG_VERSION_POLICY_BIT)
-#define SERVICE_ENABLED_MM_IOVEC(flag)          \
-    ((flag) & SERVICE_FLAG_MM_IOVEC)
+#define SERVICE_IS_NS_ACCESSIBLE(flag)          (((flag) & SERVICE_FLAG_NS_ACCESSIBLE) != 0UL)
+#define SERVICE_IS_STATELESS(flag)              (((flag) & SERVICE_FLAG_STATELESS) != 0UL)
+#define SERVICE_IS_MM_IOVEC_ENABLED(flag)       (((flag) & SERVICE_FLAG_MM_IOVEC) != 0UL)
+
+#define SERVICE_GET_STATELESS_HINDEX(flag)      ((flag) & SERVICE_FLAG_STATELESS_HINDEX_MASK)
+#define SERVICE_GET_VERSION_POLICY(flag)        ((flag) & SERVICE_FLAG_VERSION_POLICY_BIT)
 
 #define STRID_TO_STRING_PTR(strid)              (const char *)(strid)
 #define STRING_PTR_TO_STRID(str)                (uintptr_t)(str)
