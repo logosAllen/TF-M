@@ -30,7 +30,7 @@ extern "C" {
 /* Space reserved for user-defined flags. These are stored in the file metadata
  * and can be retrieved by getting the file info.
  */
-#define ITS_FLASH_FS_USER_FLAGS_MASK   ((1UL << 16) - 1)
+#define ITS_FLASH_FS_USER_FLAGS_MASK   ((1UL << 16) - 1UL)
 
 /* Filesystem flags that can be provided when calling the write function */
 #define ITS_FLASH_FS_WRITE_FLAGS_MASK  ((1UL << 24) - (1UL << 16))
