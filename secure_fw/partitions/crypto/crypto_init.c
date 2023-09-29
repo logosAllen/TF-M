@@ -68,7 +68,7 @@ static psa_status_t tfm_crypto_init_iovecs(const psa_msg_t *msg,
     /* Map from the second element as the first is read when parsing */
     for (i = 1; i < in_len; i++) {
         in_vec[i].len = msg->in_size[i];
-        if (in_vec[i].len != 0) {
+        if (in_vec[i].len != 0UL) {
             in_vec[i].base = psa_map_invec(msg->handle, i);
         } else {
             in_vec[i].base = NULL;
@@ -77,7 +77,7 @@ static psa_status_t tfm_crypto_init_iovecs(const psa_msg_t *msg,
 
     for (i = 0; i < out_len; i++) {
         out_vec[i].len = msg->out_size[i];
-        if (out_vec[i].len != 0) {
+        if (out_vec[i].len != 0UL) {
             out_vec[i].base = psa_map_outvec(msg->handle, i);
         } else {
             out_vec[i].base = NULL;
@@ -196,17 +196,17 @@ static psa_status_t tfm_crypto_call_srv(const psa_msg_t *msg)
     struct tfm_crypto_pack_iovec iov = {0};
 
     /* Check the number of in_vec filled */
-    while ((in_len > 0) && (msg->in_size[in_len - 1] == 0)) {
+    while ((in_len > 0UL) && (msg->in_size[in_len - 1UL] == 0UL)) {
         in_len--;
     }
 
     /* Check the number of out_vec filled */
-    while ((out_len > 0) && (msg->out_size[out_len - 1] == 0)) {
+    while ((out_len > 0UL) && (msg->out_size[out_len - 1UL] == 0UL)) {
         out_len--;
     }
 
     /* There will always be a tfm_crypto_pack_iovec in the first iovec */
-    if (in_len < 1) {
+    if (in_len < 1UL) {
         return PSA_ERROR_GENERIC_ERROR;
     }
 

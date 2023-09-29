@@ -72,7 +72,7 @@ struct connection_t *spm_get_handle_by_signal(struct partition_t *p_ptn,
         p_handle_iter = *last_found_handle_holder;
         UNI_LIST_REMOVE_NODE_BY_PNODE(last_found_handle_holder, p_handles);
 
-        if (nr_found_msgs == 1) {
+        if (nr_found_msgs == 1UL) {
             p_ptn->signals_asserted &= ~signal;
         }
     }
@@ -149,7 +149,7 @@ int32_t tfm_spm_check_authorization(uint32_t sid,
 {
     struct partition_t *partition = NULL;
     const uint32_t *dep;
-    int32_t i;
+    uint32_t i;
 
     SPM_ASSERT(service != NULL);
 
@@ -343,7 +343,7 @@ void update_caller_outvec_len(struct connection_t *handle)
     uint32_t i;
 
     for (i = 0; i < PSA_MAX_IOVEC; i++) {
-        if (handle->msg.out_size[i] == 0) {
+        if (handle->msg.out_size[i] == 0UL) {
             continue;
         }
 

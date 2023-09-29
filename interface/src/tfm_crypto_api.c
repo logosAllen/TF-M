@@ -501,7 +501,7 @@ TFM_CRYPTO_API(psa_status_t, psa_hash_clone)(const psa_hash_operation_t *source_
         .op_handle = source_operation->handle,
     };
 
-    if ((target_operation != NULL) && (target_operation->handle != 0)) {
+    if ((target_operation != NULL) && (target_operation->handle != 0UL)) {
         return PSA_ERROR_BAD_STATE;
     }
 
@@ -710,7 +710,7 @@ TFM_CRYPTO_API(psa_status_t, psa_aead_encrypt)(psa_key_id_t key,
     };
 
     /* Sanitize the optional input */
-    if ((additional_data == NULL) && (additional_data_length != 0)) {
+    if ((additional_data == NULL) && (additional_data_length != 0UL)) {
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
@@ -771,7 +771,7 @@ TFM_CRYPTO_API(psa_status_t, psa_aead_decrypt)(psa_key_id_t key,
     };
 
     /* Sanitize the optional input */
-    if ((additional_data == NULL) && (additional_data_length != 0)) {
+    if ((additional_data == NULL) && (additional_data_length != 0UL)) {
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
@@ -931,7 +931,7 @@ TFM_CRYPTO_API(psa_status_t, psa_aead_update_ad)(psa_aead_operation_t *operation
     };
 
     /* Sanitize the optional input */
-    if ((input == NULL) && (input_length != 0)) {
+    if ((input == NULL) && (input_length != 0UL)) {
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
@@ -964,7 +964,7 @@ TFM_CRYPTO_API(psa_status_t, psa_aead_update)(psa_aead_operation_t *operation,
     };
 
     /* Sanitize the optional input */
-    if ((input == NULL) && (input_length != 0)) {
+    if ((input == NULL) && (input_length != 0UL)) {
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
@@ -1003,7 +1003,7 @@ TFM_CRYPTO_API(psa_status_t, psa_aead_finish)(psa_aead_operation_t *operation,
     };
 
     /* Sanitize the optional output */
-    if ((ciphertext == NULL) && (ciphertext_size != 0)) {
+    if ((ciphertext == NULL) && (ciphertext_size != 0UL)) {
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
@@ -1018,10 +1018,10 @@ TFM_CRYPTO_API(psa_status_t, psa_aead_finish)(psa_aead_operation_t *operation,
 
     size_t out_len = IOVEC_LEN(out_vec);
 
-    if (ciphertext == NULL || ciphertext_size == 0) {
+    if (ciphertext == NULL || ciphertext_size == 0UL) {
         out_len--;
     }
-    if ((out_len == 3) && (ciphertext_length == NULL)) {
+    if ((out_len == 3UL) && (ciphertext_length == NULL)) {
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
@@ -1029,7 +1029,7 @@ TFM_CRYPTO_API(psa_status_t, psa_aead_finish)(psa_aead_operation_t *operation,
                       in_vec, IOVEC_LEN(in_vec),
                       out_vec, out_len);
 
-    if (out_len == 3) {
+    if (out_len == 3UL) {
         *ciphertext_length = out_vec[2].len;
     } else {
         *ciphertext_length = 0;
@@ -1054,7 +1054,7 @@ TFM_CRYPTO_API(psa_status_t, psa_aead_verify)(psa_aead_operation_t *operation,
     };
 
     /* Sanitize the optional output */
-    if ((plaintext == NULL) && (plaintext_size != 0)) {
+    if ((plaintext == NULL) && (plaintext_size != 0UL)) {
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
@@ -1069,10 +1069,10 @@ TFM_CRYPTO_API(psa_status_t, psa_aead_verify)(psa_aead_operation_t *operation,
 
     size_t out_len = IOVEC_LEN(out_vec);
 
-    if (plaintext == NULL || plaintext_size == 0) {
+    if (plaintext == NULL || plaintext_size == 0UL) {
         out_len--;
     }
-    if ((out_len == 2) && (plaintext_length == NULL)) {
+    if ((out_len == 2UL) && (plaintext_length == NULL)) {
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
@@ -1080,7 +1080,7 @@ TFM_CRYPTO_API(psa_status_t, psa_aead_verify)(psa_aead_operation_t *operation,
                       in_vec, IOVEC_LEN(in_vec),
                       out_vec, out_len);
 
-    if (out_len == 2) {
+    if (out_len == 2UL) {
         *plaintext_length = out_vec[1].len;
     } else {
         *plaintext_length = 0;
@@ -1226,7 +1226,7 @@ TFM_CRYPTO_API(psa_status_t, psa_asymmetric_encrypt)(psa_key_id_t key,
     };
 
     /* Sanitize the optional input */
-    if ((salt == NULL) && (salt_length != 0)) {
+    if ((salt == NULL) && (salt_length != 0UL)) {
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
@@ -1271,7 +1271,7 @@ TFM_CRYPTO_API(psa_status_t, psa_asymmetric_decrypt)(psa_key_id_t key,
     };
 
     /* Sanitize the optional input */
-    if ((salt == NULL) && (salt_length != 0)) {
+    if ((salt == NULL) && (salt_length != 0UL)) {
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
@@ -1413,7 +1413,7 @@ TFM_CRYPTO_API(psa_status_t, psa_generate_random)(uint8_t *output,
         {.base = output, .len = output_size},
     };
 
-    if (output_size == 0) {
+    if (output_size == 0UL) {
         return PSA_SUCCESS;
     }
 
