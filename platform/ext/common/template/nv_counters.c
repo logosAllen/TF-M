@@ -25,7 +25,9 @@
 #include <string.h>
 
 #define OTP_COUNTER_MAX_SIZE    128u
-#define NV_COUNTER_SIZE         4
+#define NV_COUNTER_SIZE         4U
+
+#define NR_BITS_IN_BYTE         8U
 
 #ifdef TFM_PARTITION_PROTECTED_STORAGE
 enum flash_nv_counter_id_t {
@@ -74,7 +76,7 @@ static enum tfm_plat_err_t read_nv_counter_otp(enum tfm_otp_element_id_t id,
 
     count = 0;
     for (byte_idx = 0; byte_idx < counter_size; byte_idx++) {
-        for (bit_idx = 0; bit_idx < 8; bit_idx++) {
+        for (bit_idx = 0; bit_idx < NR_BITS_IN_BYTE; bit_idx++) {
             count += (counter_value[byte_idx] >> bit_idx) & 1;
         }
     }
@@ -174,15 +176,15 @@ static enum tfm_plat_err_t set_nv_counter_otp(enum tfm_otp_element_id_t id,
 
     counter_size = counter_size > OTP_COUNTER_MAX_SIZE ? OTP_COUNTER_MAX_SIZE : counter_size;
 
-    if (value > (8 * counter_size)) {
+    if (value > (NR_BITS_IN_BYTE * counter_size)) {
         return TFM_PLAT_ERR_MAX_VALUE;
     }
 
     memset(counter_value, 0, OTP_COUNTER_MAX_SIZE);
-    for (byte_idx = 0; byte_idx < (value / 8); byte_idx++) {
+    for (byte_idx = 0; byte_idx < (value / NR_BITS_IN_BYTE); byte_idx++) {
         counter_value[byte_idx] = UINT8_MAX;
     }
-    counter_value[byte_idx] = (1 << (value % 8)) - 1;
+    counter_value[byte_idx] = (1U << (value % NR_BITS_IN_BYTE)) - 1U;
 
     err = tfm_plat_otp_write(id, counter_size, counter_value);
     if (err != TFM_PLAT_ERR_SUCCESS) {

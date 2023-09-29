@@ -22,9 +22,9 @@
 #include "load/partition_defs.h"
 #include "load/interrupt_defs.h"
 
-#define TFM_HANDLE_STATUS_IDLE          0 /* Handle created             */
-#define TFM_HANDLE_STATUS_ACTIVE        1 /* Handle in use              */
-#define TFM_HANDLE_STATUS_TO_FREE       2 /* Free the handle            */
+#define TFM_HANDLE_STATUS_IDLE          0U /* Handle created             */
+#define TFM_HANDLE_STATUS_ACTIVE        1U /* Handle in use              */
+#define TFM_HANDLE_STATUS_TO_FREE       2U /* Free the handle            */
 
 /* The mask used for timeout values */
 #define PSA_TIMEOUT_MASK        PSA_BLOCK
@@ -33,8 +33,8 @@
  * Set a number limit for stateless handle.
  * Valid handle must be positive, set client handle minimum value to 1.
  */
-#define STATIC_HANDLE_NUM_LIMIT         32
-#define CLIENT_HANDLE_VALUE_MIN         1
+#define STATIC_HANDLE_NUM_LIMIT         32U
+#define CLIENT_HANDLE_VALUE_MIN         1U
 
 /*
  * Bit width can be increased to match STATIC_HANDLE_NUM_LIMIT,
@@ -42,21 +42,21 @@
  */
 #define STATIC_HANDLE_IDX_BIT_WIDTH     5U
 #define STATIC_HANDLE_IDX_MASK \
-    (uint32_t)((1UL << STATIC_HANDLE_IDX_BIT_WIDTH) - 1)
+    (uint32_t)((1UL << STATIC_HANDLE_IDX_BIT_WIDTH) - 1U)
 #define GET_INDEX_FROM_STATIC_HANDLE(handle) \
-    (uint32_t)((handle) & STATIC_HANDLE_IDX_MASK)
+    (uint32_t)((uint32_t)(handle) & STATIC_HANDLE_IDX_MASK)
 
 #define STATIC_HANDLE_VER_BIT_WIDTH     8U
 #define STATIC_HANDLE_VER_OFFSET        8U
 #define STATIC_HANDLE_VER_MASK \
-    (uint32_t)((1UL << STATIC_HANDLE_VER_BIT_WIDTH) - 1)
+    (uint32_t)((1UL << STATIC_HANDLE_VER_BIT_WIDTH) - 1U)
 #define GET_VERSION_FROM_STATIC_HANDLE(handle) \
     (uint32_t)(((uint32_t)(handle) >> STATIC_HANDLE_VER_OFFSET) & STATIC_HANDLE_VER_MASK)
 
 /* Validate the static handle indicator bit */
 #define STATIC_HANDLE_INDICATOR_OFFSET  30
 #define IS_STATIC_HANDLE(handle) \
-    ((uint32_t)(handle) & (1UL << STATIC_HANDLE_INDICATOR_OFFSET))
+                ((uint32_t)((uint32_t)(handle) & (1UL << STATIC_HANDLE_INDICATOR_OFFSET)) != 0UL)
 
 /* Get partition by thread or context data */
 #define GET_THRD_OWNER(x)        TO_CONTAINER(x, struct partition_t, thrd)

@@ -198,7 +198,7 @@ psa_status_t psa_fwu_start(psa_fwu_component_t component,
 /**
  * @brief The maximum permitted size for block in psa_fwu_write(), in bytes.
  */
-#define PSA_FWU_MAX_WRITE_SIZE TFM_CONFIG_FWU_MAX_WRITE_SIZE
+#define PSA_FWU_MAX_WRITE_SIZE     (size_t)TFM_CONFIG_FWU_MAX_WRITE_SIZE
 
 /**
  * @brief Write a firmware image, or part of a firmware image, to its staging
