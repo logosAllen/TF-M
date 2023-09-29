@@ -13,10 +13,15 @@
 #ifndef __TFM_S_LINKER_ALIGNMENTS__
 #define __TFM_S_LINKER_ALIGNMENTS__
 
-/* Helper macro that can be used to round up to multiple to satisfy required
- * alignment. */
+/*
+ * Helper macro that can be used to round up to multiple to satisfy required
+ * alignment.
+ * `multiple` is also used in linker. It shall not consist of U/UL suffix as linker cannot
+ * interpret U/UL. Specify `multiple` to data type uint32_t instead.
+ */
 #define ROUND_UP_TO_MULTIPLE(number, multiple) \
-    ((((number) + (multiple) - 1) / (multiple)) * (multiple))
+                ((((uint32_t)(number) + (uint32_t)(multiple) - 1UL) / (uint32_t)(multiple)) * \
+                 (uint32_t)(multiple))
 
 /* Default alignment for linker file sections is set to 32 because ARM TrustZone
  * protection units (SAU and MPU) require regions to be 32 bytes aligned. */

@@ -29,7 +29,7 @@
 #error "Unsupported ARM Architecture."
 #endif
 
-#define XPSR_T32            0x01000000
+#define XPSR_T32            0x01000000UL
 
 /* Define IRQ level */
 #if defined(__ARM_ARCH_8_1M_MAIN__) || defined(__ARM_ARCH_8M_MAIN__)
@@ -62,10 +62,10 @@
  * For this reason, set the priority of the PendSV interrupt to the next
  * priority level configurable on the platform, just below 0x80.
  */
-#define PENDSV_PRIO_FOR_SCHED ((1 << (__NVIC_PRIO_BITS - 1)) - 1)
+#define PENDSV_PRIO_FOR_SCHED ((1UL << (__NVIC_PRIO_BITS - 1UL)) - 1UL)
 #else
 /* If TZ is not in use, we have the full priority range available */
-#define PENDSV_PRIO_FOR_SCHED ((1 << __NVIC_PRIO_BITS) - 1)
+#define PENDSV_PRIO_FOR_SCHED ((1UL << __NVIC_PRIO_BITS) - 1UL)
 #endif
 
 /* State context defined by architecture */
@@ -100,8 +100,8 @@ struct full_context_t {
  * force updated by interrupts, then SPM return code can be discarded as it
  * is out of date.
  */
-#define CROSS_RETCODE_EMPTY         0xEEEEEEED
-#define CROSS_RETCODE_UPDATED       0xEEEEEEEE
+#define CROSS_RETCODE_EMPTY         0xEEEEEEEDUL
+#define CROSS_RETCODE_UPDATED       0xEEEEEEEEUL
 
 /* Context control.
  * CAUTION: Assembly references this structure. DO CHECK the below functions
@@ -145,7 +145,7 @@ struct context_flih_ret_t {
 
 /* Allocate 'size' bytes in stack. */
 #define ARCH_CTXCTRL_ALLOCATE_STACK(x, size)                                 \
-            ((x)->sp             -= ((size) + 7) & ~0x7)
+            ((x)->sp             -= ((size) + 7UL) & ~0x7UL)
 
 /* The last allocated pointer. */
 #define ARCH_CTXCTRL_ALLOCATED_PTR(x)         ((x)->sp)
@@ -255,7 +255,7 @@ __STATIC_INLINE bool tfm_arch_is_priv(void)
 
     /* If in privileged Thread mode */
     ctrl.w = __get_CONTROL();
-    if (!ctrl.b.nPRIV) {
+    if (ctrl.b.nPRIV == 0UL) {
         return true;
     }
 
