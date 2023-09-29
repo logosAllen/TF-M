@@ -23,9 +23,9 @@
 #if CONFIG_TFM_SPM_BACKEND_IPC == 1
 /* Trustzone NS agent working stack size. */
 #if defined(TFM_FIH_PROFILE_ON) && TFM_ISOLATION_LEVEL == 1
-#define {{"%-56s"|format("CONFIG_TFM_NS_AGENT_TZ_STACK_SIZE")}} 1256
+#define {{"%-56s"|format("CONFIG_TFM_NS_AGENT_TZ_STACK_SIZE")}} 1256UL
 #else
-#define {{"%-56s"|format("CONFIG_TFM_NS_AGENT_TZ_STACK_SIZE")}} 1024
+#define {{"%-56s"|format("CONFIG_TFM_NS_AGENT_TZ_STACK_SIZE")}} 1024UL
 #endif
 
 /* SPM re-uses Trustzone NS agent stack. */
@@ -33,7 +33,7 @@
             {{"%-56s"|format("CONFIG_TFM_NS_AGENT_TZ_STACK_SIZE")}}
 
 #elif CONFIG_TFM_SPM_BACKEND_SFN == 1
-    {% set total_stk = namespace(size="0") %}
+    {% set total_stk = namespace(size="0UL") %}
     {% for partition in partitions %}
         {% set total_stk.size = total_stk.size + " + " + partition.manifest.stack_size %}
     {% endfor %}
@@ -47,15 +47,20 @@
  * The minimum value is 0x400 to satisfy the SPM functional requirement.
  * Manifest tool will assure this.
  */
+<<<<<<< HEAD
+#define {{"%-56s"|format("CONFIG_TFM_TOTAL_STACK_SIZE")}} (size_t)({{total_stk.size}})
+=======
 #define {{"%-56s"|format("CONFIG_TFM_TOTAL_STACK_SIZE")}} ({{total_stk.size}})
+>>>>>>> 07f20012f (Fix inapp)
 #if (CONFIG_TFM_TOTAL_STACK_SIZE < 2048)
 #undef {{"%-56s"|format("CONFIG_TFM_TOTAL_STACK_SIZE")}}
-#define {{"%-56s"|format("CONFIG_TFM_TOTAL_STACK_SIZE")}} 2048
+#define {{"%-56s"|format("CONFIG_TFM_TOTAL_STACK_SIZE")}} 2048UL
 #endif
 
-#define CONFIG_TFM_NS_AGENT_TZ_STK_SIZE_SHIFT_FACTOR             1
+#define CONFIG_TFM_NS_AGENT_TZ_STK_SIZE_SHIFT_FACTOR             1U
 #define {{"%-56s"|format("CONFIG_TFM_NS_AGENT_TZ_STACK_SIZE")}}  \
-    (((CONFIG_TFM_TOTAL_STACK_SIZE >> CONFIG_TFM_NS_AGENT_TZ_STK_SIZE_SHIFT_FACTOR) + 0x7) & (~0x7))
+    (((CONFIG_TFM_TOTAL_STACK_SIZE >> CONFIG_TFM_NS_AGENT_TZ_STK_SIZE_SHIFT_FACTOR) + 0x7UL) & \
+     (~0x7UL))
 
 #endif /* CONFIG_TFM_SPM_BACKEND_IPC == 1 */
 

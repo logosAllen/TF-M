@@ -22,7 +22,7 @@ size_t tfm_spm_partition_psa_read(psa_handle_t msg_handle, uint32_t invec_idx,
 
     /* It is a fatal error if message handle is invalid */
     handle = spm_msg_handle_to_connection(msg_handle);
-    if (!handle) {
+    if (handle == NULL) {
         tfm_core_panic();
     }
 
@@ -90,7 +90,7 @@ size_t tfm_spm_partition_psa_skip(psa_handle_t msg_handle, uint32_t invec_idx,
 
     /* It is a fatal error if message handle is invalid */
     handle = spm_msg_handle_to_connection(msg_handle);
-    if (!handle) {
+    if (handle == NULL) {
         tfm_core_panic();
     }
 
@@ -151,7 +151,7 @@ psa_status_t tfm_spm_partition_psa_write(psa_handle_t msg_handle, uint32_t outve
 
     /* It is a fatal error if message handle is invalid */
     handle = spm_msg_handle_to_connection(msg_handle);
-    if (!handle) {
+    if (handle == NULL) {
         tfm_core_panic();
     }
 
