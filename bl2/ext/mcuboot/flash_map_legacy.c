@@ -49,13 +49,13 @@ int flash_area_get_sectors(int idx, uint32_t *cnt, struct flash_sector *ret)
     BOOT_LOG_DBG("area %d: offset=0x%x, length=0x%x", idx, fa->fa_off,
                  fa->fa_size);
 
-    if (*cnt < 1) {
+    if (*cnt < 1UL) {
         goto fa_close_out;
     }
 
     rem_len = fa->fa_size;
     *cnt = 0;
-    while (rem_len > 0 && *cnt < max_cnt) {
+    while (rem_len > 0UL && *cnt < max_cnt) {
         if (rem_len < FLASH_AREA_IMAGE_SECTOR_SIZE) {
             BOOT_LOG_ERR("area %d size 0x%x not divisible by sector size 0x%x",
                          idx, fa->fa_size, FLASH_AREA_IMAGE_SECTOR_SIZE);

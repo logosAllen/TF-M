@@ -40,7 +40,7 @@ int32_t spm_log_msgval(const char *msg, size_t len, uint32_t value)
 
     if ((msg != NULL) && (len != 0UL)) {
         result_msg = tfm_hal_output_spm_log(msg, len);
-        if (result_msg < TFM_HAL_SUCCESS) {
+        if (result_msg < (int32_t)TFM_HAL_SUCCESS) {
             return result_msg;
         }
     }
@@ -49,7 +49,7 @@ int32_t spm_log_msgval(const char *msg, size_t len, uint32_t value)
 
     result_val = tfm_hal_output_spm_log(value_str,
                                         MAX_DIGIT_BITS);
-    if (result_val < TFM_HAL_SUCCESS) {
+    if (result_val < (int32_t)TFM_HAL_SUCCESS) {
         return result_val;
     }
     return (result_msg + result_val);

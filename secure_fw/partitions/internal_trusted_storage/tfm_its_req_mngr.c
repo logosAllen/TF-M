@@ -96,7 +96,7 @@ static psa_status_t tfm_its_get_req(const psa_msg_t *msg)
 #endif
     status = tfm_its_get(msg->client_id, uid, data_offset, data_size, &data_length);
 #if PSA_FRAMEWORK_HAS_MM_IOVEC == 1
-    if ((status == PSA_SUCCESS) && (data_size != 0)) {
+    if ((status == PSA_SUCCESS) && (data_size != 0UL)) {
         psa_unmap_outvec(msg->handle, 0, data_length);
     }
 #endif

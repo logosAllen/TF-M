@@ -18,7 +18,7 @@
  * of it. The Armv8-M Architecture Reference Manual recommends to use seal value
  * 0xFEF5EDA5.
  */
-#define TFM_STACK_SEALED_SIZE           8
+#define TFM_STACK_SEALED_SIZE           8U
 #define TFM_STACK_SEAL_VALUE            STACK_SEAL_PATTERN
 
 /*
