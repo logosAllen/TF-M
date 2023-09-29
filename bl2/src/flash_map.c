@@ -22,13 +22,13 @@
  * Return the greatest value not greater than `value` that is aligned to
  * `alignment`.
  */
-#define FLOOR_ALIGN(value, alignment) ((value) & ~((alignment) - 1))
+#define FLOOR_ALIGN(value, alignment)       ((size_t)(value) & ~((size_t)(alignment) - 1UL))
 
 /**
  * Return the least value not less than `value` that is aligned to `alignment`.
  */
-#define CEILING_ALIGN(value, alignment) \
-                         (((value) + ((alignment) - 1)) & ~((alignment) - 1))
+#define CEILING_ALIGN(value, alignment)     (((size_t)(value) + ((size_t)(alignment) - 1UL)) & \
+                                             ~((size_t)(alignment) - 1UL))
 
 extern const struct flash_area flash_map[];
 extern const int flash_map_entry_num;
@@ -52,7 +52,7 @@ static bool is_range_valid(const struct flash_area *area,
 {
     uint32_t size;
 
-    if (!area) {
+    if (area == NULL) {
         return false;
     }
 
@@ -331,7 +331,7 @@ int flash_area_write(const struct flash_area *area, uint32_t off,
         /* Program from the first aligned bytes(src_written_idx) to the last
          * aligned bytes in src.
          */
-        write_size = FLOOR_ALIGN(len - src_written_idx, FLASH_PROGRAM_UNIT);
+        write_size = FLOOR_ALIGN(len - src_written_idx, (size_t)FLASH_PROGRAM_UNIT);
         if (write_size > 0) {
             if (DRV_FLASH_AREA(area)->ProgramData(
                                            area->fa_off + off + src_written_idx,

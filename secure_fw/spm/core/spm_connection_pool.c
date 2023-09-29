@@ -22,9 +22,9 @@ TFM_POOL_DECLARE(connection_pool, sizeof(struct connection_t),
 /*********************** Connection handle conversion APIs *******************/
 
 #define CONVERSION_FACTOR_BITOFFSET    3
-#define CONVERSION_FACTOR_VALUE        (1 << CONVERSION_FACTOR_BITOFFSET)
+#define CONVERSION_FACTOR_VALUE        (1U << CONVERSION_FACTOR_BITOFFSET)
 /* Set 32 as the maximum */
-#define CONVERSION_FACTOR_VALUE_MAX    0x20
+#define CONVERSION_FACTOR_VALUE_MAX    0x20U
 
 #if CONVERSION_FACTOR_VALUE > CONVERSION_FACTOR_VALUE_MAX
 #error "CONVERSION FACTOR OUT OF RANGE"
