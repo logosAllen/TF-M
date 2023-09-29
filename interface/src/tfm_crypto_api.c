@@ -12,11 +12,11 @@
 
 #define API_DISPATCH(in_vec, out_vec)          \
     psa_call(TFM_CRYPTO_HANDLE, PSA_IPC_CALL,  \
-             in_vec, IOVEC_LEN(in_vec),        \
-             out_vec, IOVEC_LEN(out_vec))
+             (in_vec), IOVEC_LEN(in_vec),      \
+             (out_vec), IOVEC_LEN(out_vec))
 #define API_DISPATCH_NO_OUTVEC(in_vec)         \
     psa_call(TFM_CRYPTO_HANDLE, PSA_IPC_CALL,  \
-             in_vec, IOVEC_LEN(in_vec),        \
+             (in_vec), IOVEC_LEN(in_vec),      \
              (psa_outvec *)NULL, 0)
 
 /*!
