@@ -116,7 +116,7 @@ attest_add_all_sw_components(struct attest_token_encode_ctx *token_ctx)
         return err;
     }
 
-    if (component_cnt == 0) {
+    if (component_cnt == 0UL) {
 #if ATTEST_TOKEN_PROFILE_PSA_IOT_1
         /* Allowed to not have SW components claim, but it must be indicated
          * that this state is intentional. In this case, include the

@@ -39,7 +39,7 @@
 
 /* The max number of concurrent operations that can be active (allocated) at any time in Crypto */
 #ifndef CRYPTO_CONC_OPER_NUM
-#define CRYPTO_CONC_OPER_NUM                   4
+#define CRYPTO_CONC_OPER_NUM                   4U
 #endif
 
 /* Enable PSA Crypto random number generator module */

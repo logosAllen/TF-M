@@ -168,7 +168,7 @@ int boot_save_shared_data(const struct image_header *hdr,
 {
     const struct flash_area *temp_fap;
     uint8_t mcuboot_image_id = 0;
-    uint8_t i;
+    int8_t i;
     int32_t rc;
 #ifdef TFM_PARTITION_FIRMWARE_UPDATE
     struct image_version image_ver;

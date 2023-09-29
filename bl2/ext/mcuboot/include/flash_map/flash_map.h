@@ -58,7 +58,7 @@ extern "C" {
  * Pick a random device ID for it that's unlikely to collide with
  * anything "real".
  */
-#define FLASH_DEVICE_ID                 100
+#define FLASH_DEVICE_ID                 100U
 #define FLASH_DEVICE_BASE               FLASH_BASE_ADDRESS
 
 /*
