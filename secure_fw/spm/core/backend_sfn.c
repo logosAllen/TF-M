@@ -23,8 +23,8 @@
 #include "spm.h"
 
 /* SFN Partition state */
-#define SFN_PARTITION_STATE_NOT_INITED        0
-#define SFN_PARTITION_STATE_INITED            1
+#define SFN_PARTITION_STATE_NOT_INITED        0UL
+#define SFN_PARTITION_STATE_INITED            1UL
 
 /* Declare the global component list */
 struct partition_head_t partition_listhead;
