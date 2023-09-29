@@ -68,7 +68,7 @@ static void do_boot(struct boot_rsp *rsp)
     rc = flash_device_base(rsp->br_flash_dev_id, &flash_base);
     assert(rc == 0);
 
-    if (rsp->br_hdr->ih_flags & IMAGE_F_RAM_LOAD) {
+    if ((rsp->br_hdr->ih_flags & (uint32_t)IMAGE_F_RAM_LOAD) != 0UL) {
        /* The image has been copied to SRAM, find the vector table
         * at the load address instead of image's address in flash
         */

@@ -688,7 +688,7 @@ attest_create_token(struct q_useful_buf_c *challenge,
         goto error;
     }
 
-    if (!(option_flags & TOKEN_OPT_OMIT_CLAIMS)) {
+    if ((option_flags & TOKEN_OPT_OMIT_CLAIMS) == 0UL) {
         for (i = 0; i < ARRAY_LENGTH(claim_query_funcs); ++i) {
             /* Calling the attest_add_XXX_claim functions */
             attest_err = claim_query_funcs[i](&attest_token_ctx);

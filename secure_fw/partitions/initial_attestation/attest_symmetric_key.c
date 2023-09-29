@@ -56,7 +56,7 @@ static psa_status_t symmetric_iak_hash(const uint8_t *iak_buf,
     psa_hash_operation_t hash_op = psa_hash_operation_init();
     psa_status_t status;
 
-    if (!iak_buf || !hash_buf || !hash_len) {
+    if ((iak_buf == NULL) || (hash_buf == NULL) || (hash_len == NULL)) {
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
@@ -130,7 +130,7 @@ attest_get_instance_id(struct q_useful_buf_c *id_buf)
 {
     enum psa_attest_err_t err;
 
-    if (!id_buf) {
+    if (id_buf == NULL) {
         return PSA_ATTEST_ERR_GENERAL;
     }
 

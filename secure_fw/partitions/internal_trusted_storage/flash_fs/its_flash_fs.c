@@ -144,7 +144,7 @@ psa_status_t its_flash_fs_init_ctx(struct its_flash_fs_ctx_t *fs_ctx,
 {
     psa_status_t err;
 
-    if (!fs_ctx || !fs_cfg || !fs_ops) {
+    if ((fs_ctx == NULL) || (fs_cfg == NULL) || (fs_ops == NULL)) {
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
@@ -281,7 +281,7 @@ psa_status_t its_flash_fs_file_write(struct its_flash_fs_ctx_t *fs_ctx,
         }
     } else if (err == PSA_ERROR_DOES_NOT_EXIST) {
         /* The create flag must be supplied to create a new file */
-        if (!(finfo->flags & ITS_FLASH_FS_FLAG_CREATE)) {
+        if ((finfo->flags & ITS_FLASH_FS_FLAG_CREATE) == 0UL) {
             return PSA_ERROR_DOES_NOT_EXIST;
         }
     } else {
