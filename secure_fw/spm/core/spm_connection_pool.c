@@ -61,7 +61,7 @@ psa_handle_t connection_to_handle(struct connection_t *p_connection)
 {
     psa_handle_t handle;
 
-    loop_index = (loop_index + 1) % CONVERSION_FACTOR_VALUE;
+    loop_index = (loop_index + 1U) % CONVERSION_FACTOR_VALUE;
     handle = (psa_handle_t)((((uintptr_t)p_connection -
                   (uintptr_t)connection_pool) << CONVERSION_FACTOR_BITOFFSET) +
                   CLIENT_HANDLE_VALUE_MIN + loop_index);

@@ -96,8 +96,8 @@ static enum psa_attest_err_t attest_calc_instance_id(void)
     }
 
     /* The hash starts from the second byte, leaving the first free. */
-    crypto_res = psa_hash_finish(&hash, instance_id_buf + 1,
-                                 INSTANCE_ID_MAX_SIZE - 1,
+    crypto_res = psa_hash_finish(&hash, instance_id_buf + 1U,
+                                 INSTANCE_ID_MAX_SIZE - 1U,
                                  &instance_id_len);
     if (crypto_res != PSA_SUCCESS) {
         return PSA_ATTEST_ERR_CLAIM_UNAVAILABLE;
@@ -105,7 +105,7 @@ static enum psa_attest_err_t attest_calc_instance_id(void)
 
     /* Add UEID type byte 0x01 */
     instance_id_buf[0] = 0x01;
-    instance_id_len = instance_id_len + 1;
+    instance_id_len = instance_id_len + 1UL;
 
     return PSA_ATTEST_ERR_SUCCESS;
 }

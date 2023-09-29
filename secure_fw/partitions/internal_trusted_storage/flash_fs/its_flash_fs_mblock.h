@@ -26,28 +26,28 @@ extern "C" {
  *
  * \brief Defines the supported version.
  */
-#define ITS_SUPPORTED_VERSION  0x02
+#define ITS_SUPPORTED_VERSION           0x02U
 
 /*!
  * \def ITS_BACKWARD_SUPPORTED_VERSION
  *
  * \brief Defines the backward supported version.
  */
-#define ITS_BACKWARD_SUPPORTED_VERSION  0x01
+#define ITS_BACKWARD_SUPPORTED_VERSION  0x01U
 
 /*!
  * \def ITS_METADATA_INVALID_INDEX
  *
  * \brief Defines the invalid index value when the metadata table is full
  */
-#define ITS_METADATA_INVALID_INDEX 0xFFFF
+#define ITS_METADATA_INVALID_INDEX      0xFFFFUL
 
 /*!
  * \def ITS_LOGICAL_DBLOCK0
  *
  * \brief Defines logical data block 0 ID
  */
-#define ITS_LOGICAL_DBLOCK0  0
+#define ITS_LOGICAL_DBLOCK0             0U
 
 /*!
  * \struct its_metadata_block_header_t

@@ -100,7 +100,7 @@ static uint32_t query_state(struct thread_t *p_thrd, uint32_t *p_retval)
         /* Clear 'signals_waiting' to indicate the component is not waiting. */
         p_pt->signals_waiting = 0;
         state = THRD_STATE_RET_VAL_AVAIL;
-    } else if (p_pt->signals_waiting != 0) {
+    } else if (p_pt->signals_waiting != 0UL) {
         /*
          * If the thread is waiting some signals but none of them is asserted,
          * block the thread.
@@ -156,7 +156,7 @@ static void prv_process_metadata(struct partition_t *p_pt)
 
     if (!IS_IPC_MODEL(p_pt_ldi)) {
         /* SFN table. The signal bit of the service is the same index of SFN. */
-        for (int i = 0; i < p_pt_ldi->nservices; i++) {
+        for (uint32_t i = 0; i < p_pt_ldi->nservices; i++) {
             p_sfn_table[i] = (service_fn_t)p_srv_ldi[i].sfn;
         }
 
@@ -427,7 +427,7 @@ uint32_t backend_abi_leaving_spm(uint32_t result)
     sched_attempted = arch_release_sched_lock();
 
     /* Interrupt is masked, PendSV will not happen immediately. */
-    if (result == STATUS_NEED_SCHEDULE ||
+    if (result == (uint32_t)STATUS_NEED_SCHEDULE ||
         sched_attempted == SCHEDULER_ATTEMPTED) {
         tfm_arch_trigger_pendsv();
     }
