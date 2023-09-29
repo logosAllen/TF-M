@@ -177,8 +177,8 @@ void tfm_core_get_boot_data_handler(uint32_t args[])
 #ifdef BOOT_DATA_AVAILABLE
     /* Get the boundaries of TLV section */
     boot_data = (struct tfm_boot_data *)BOOT_TFM_SHARED_DATA_BASE;
-    tlv_end = BOOT_TFM_SHARED_DATA_BASE + boot_data->header.tlv_tot_len;
-    offset  = BOOT_TFM_SHARED_DATA_BASE + SHARED_DATA_HEADER_SIZE;
+    tlv_end = (uintptr_t)BOOT_TFM_SHARED_DATA_BASE + boot_data->header.tlv_tot_len;
+    offset  = (uintptr_t)BOOT_TFM_SHARED_DATA_BASE + SHARED_DATA_HEADER_SIZE;
 #endif /* BOOT_DATA_AVAILABLE */
 
     /* Add header to output buffer as well */
@@ -205,7 +205,7 @@ void tfm_core_get_boot_data_handler(uint32_t args[])
 
         if (GET_MAJOR(tlv_entry.tlv_type) == tlv_major) {
             /* Check buffer overflow */
-            if (((ptr - buf_start) + next_tlv_offset) > buf_size) {
+            if (((uint16_t)(ptr - buf_start) + next_tlv_offset) > buf_size) {
                 args[0] = (uint32_t)PSA_ERROR_INVALID_ARGUMENT;
                 return;
             }

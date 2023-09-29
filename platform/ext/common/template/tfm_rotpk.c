@@ -38,7 +38,7 @@ tfm_plat_get_rotpk_hash(uint8_t image_id,
                         uint32_t *rotpk_hash_size)
 {
     /* Assumes BL2 ROTPK are contiguous */
-    if (image_id < MCUBOOT_IMAGE_NUMBER) {
+    if (image_id < (uint8_t)MCUBOOT_IMAGE_NUMBER) {
         return get_rotpk_hash(PLAT_OTP_ID_BL2_ROTPK_0 + image_id, rotpk_hash,
                               rotpk_hash_size);
     }

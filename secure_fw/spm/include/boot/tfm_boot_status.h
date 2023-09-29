@@ -71,14 +71,14 @@ extern "C" {
  * components than currently available in TF-M project. It serves as an example,
  * what kind of SW components might be available.
  */
-#define SW_GENERAL     0x00
-#define SW_BL2         0x01
-#define SW_PROT        0x02
-#define SW_AROT        0x03
-#define SW_SPE         0x04
-#define SW_NSPE        0x05
-#define SW_S_NS        0x06
-#define SW_MAX         0x07
+#define SW_GENERAL     0x00U
+#define SW_BL2         0x01U
+#define SW_PROT        0x02U
+#define SW_AROT        0x03U
+#define SW_SPE         0x04U
+#define SW_NSPE        0x05U
+#define SW_S_NS        0x06U
+#define SW_MAX         0x07U
 
 /* Initial attestation and Measured boot service: claim per SW components. */
 /* Bits: 0-2 */
@@ -151,7 +151,7 @@ extern "C" {
                      MASK_LEFT_SHIFT(claim, CLAIM_MASK, CLAIM_POS))
 
 /* Magic value which marks the beginning of shared data area in memory */
-#define SHARED_DATA_TLV_INFO_MAGIC    0x2016
+#define SHARED_DATA_TLV_INFO_MAGIC    0x2016U
 
 /**
  * Shared data TLV header.  All fields in little endian.
