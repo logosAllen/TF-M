@@ -103,9 +103,9 @@ const struct partition_{{manifest.name|lower}}_load_info_t {{manifest.name|lower
     __attribute__((used, section(".part_load_priority_{{manifest.priority|lower}}"))) = {
     .load_info = {
 {% if manifest.psa_framework_version == 1.0 %}
-        .psa_ff_ver                 = 0x0100 | PARTITION_INFO_MAGIC,
+        .psa_ff_ver                 = 0x0100UL | PARTITION_INFO_MAGIC,
 {% elif manifest.psa_framework_version == 1.1 %}
-        .psa_ff_ver                 = 0x0101 | PARTITION_INFO_MAGIC,
+        .psa_ff_ver                 = 0x0101UL | PARTITION_INFO_MAGIC,
 {% endif %}
         .pid                        = {{manifest.name}},
         .flags                      = 0
@@ -168,12 +168,12 @@ const struct partition_{{manifest.name|lower}}_load_info_t {{manifest.name|lower
 {% endif %}
 
             .sid                    = {{service.sid}},
-            .flags                  = 0
+            .flags                  = 0UL
         {% if service.non_secure_clients is sameas true %}
                                     | SERVICE_FLAG_NS_ACCESSIBLE
         {% endif %}
         {% if service.connection_based is sameas false %}
-                                    | SERVICE_FLAG_STATELESS | 0x{{"%x"|format(service.stateless_handle_index)}}
+                                    | SERVICE_FLAG_STATELESS | 0x{{"%x"|format(service.stateless_handle_index)}}UL
         {% endif %}
         {% if service.mm_iovec == "enable" %}
                                     | SERVICE_FLAG_MM_IOVEC

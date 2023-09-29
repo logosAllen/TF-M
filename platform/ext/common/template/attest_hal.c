@@ -178,13 +178,13 @@ enum tfm_plat_err_t tfm_attest_hal_get_platform_hash_algo(uint32_t *size,
     const char hash_algo[] = "not-hash-extended";
 #endif
 
-    if (*size < sizeof(hash_algo) - 1) {
+    if (*size < sizeof(hash_algo) - 1UL) {
         return TFM_PLAT_ERR_SYSTEM_ERR;
     }
 
     /* Not including the null-terminator. */
-     memcpy(buf, hash_algo, sizeof(hash_algo) - 1);
-    *size = sizeof(hash_algo) - 1;
+     memcpy(buf, hash_algo, sizeof(hash_algo) - 1UL);
+    *size = sizeof(hash_algo) - 1UL;
 
     return TFM_PLAT_ERR_SUCCESS;
 }

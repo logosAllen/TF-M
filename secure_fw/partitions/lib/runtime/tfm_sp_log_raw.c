@@ -11,8 +11,8 @@
 #include "tfm_hal_defs.h"
 #include "tfm_hal_sp_logdev.h"
 
-#define PRINT_BUFF_SIZE 32
-#define NUM_BUFF_SIZE 12
+#define PRINT_BUFF_SIZE    (size_t)32
+#define NUM_BUFF_SIZE      (size_t)12
 
 struct formatted_buffer_t {
     size_t pos;
@@ -63,8 +63,8 @@ static int _tfm_dec_num_output(struct formatted_buffer_t *pb,
     }
 
     do {
-        num_buff[k++] = '0' + number % 10;
-        number /= 10;
+        num_buff[k++] = '0' + number % 10UL;
+        number /= 10UL;
     } while (number);
 
     while (k) {
