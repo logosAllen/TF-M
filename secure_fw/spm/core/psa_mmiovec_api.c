@@ -53,7 +53,7 @@ const void *tfm_spm_partition_psa_map_invec(psa_handle_t msg_handle,
     }
 
     /* It is a fatal error if the input vector has length zero. */
-    if (handle->msg.in_size[invec_idx] == 0) {
+    if (handle->msg.in_size[invec_idx] == 0UL) {
         tfm_core_panic();
     }
 
@@ -183,7 +183,7 @@ void *tfm_spm_partition_psa_map_outvec(psa_handle_t msg_handle,
     }
 
     /* It is a fatal error if the output vector has length zero. */
-    if (handle->msg.out_size[outvec_idx] == 0) {
+    if (handle->msg.out_size[outvec_idx] == 0UL) {
         tfm_core_panic();
     }
 
