@@ -12,6 +12,11 @@ add_library(mcuboot_config INTERFACE)
 
 set(MCUBOOT_KEY_ENC "${MCUBOOT_PATH}/enc-rsa2048-pub.pem" CACHE FILEPATH "Path to key with which to encrypt binary")
 
+if(TFM_DUMMY_PROVISIONING)
+    set(MCUBOOT_DUMMY_KEY_S  "${CMAKE_SOURCE_DIR}/bl2/ext/mcuboot/root-${MCUBOOT_SIGNATURE_TYPE}.pem")
+    set(MCUBOOT_DUMMY_KEY_NS "${CMAKE_SOURCE_DIR}/bl2/ext/mcuboot/root-${MCUBOOT_SIGNATURE_TYPE}_1.pem")
+endif()
+
 # Add/process CBOR encoded measured boot data (MCUBOOT_MEASURED_BOOT) only if
 # the store encoded measurements config is enabled. Otherwise, unencoded
 # measurements are stored in the shared data area and must be processed at
@@ -122,7 +127,7 @@ if (PLATFORM_DEFAULT_IMAGE_SIGNING)
         DEPENDS $<IF:$<BOOL:${MCUBOOT_GENERATE_SIGNING_KEYPAIR}>,generated_private_key,>
         COMMAND ${Python3_EXECUTABLE} ${MCUBOOT_PATH}/scripts/imgtool.py
             getpub
-            -k ${MCUBOOT_KEY_S}
+            -k $<IF:$<BOOL:${TFM_DUMMY_PROVISIONING}>,${MCUBOOT_DUMMY_KEY_S},${MCUBOOT_KEY_S}>
             -e pem
             -o image_s_signing_public_key.pem
         COMMAND ${CMAKE_COMMAND} -E copy image_s_signing_public_key.pem $<TARGET_FILE_DIR:bl2>
@@ -133,7 +138,7 @@ if (PLATFORM_DEFAULT_IMAGE_SIGNING)
         DEPENDS $<IF:$<BOOL:${MCUBOOT_GENERATE_SIGNING_KEYPAIR}>,generated_private_key,>
         COMMAND ${Python3_EXECUTABLE} ${MCUBOOT_PATH}/scripts/imgtool.py
             getpub
-            -k ${MCUBOOT_KEY_NS}
+            -k $<IF:$<BOOL:${TFM_DUMMY_PROVISIONING}>,${MCUBOOT_DUMMY_KEY_NS},${MCUBOOT_KEY_NS}>
             -e pem
             -o image_ns_signing_public_key.pem
         COMMAND ${CMAKE_COMMAND} -E copy image_ns_signing_public_key.pem $<TARGET_FILE_DIR:bl2>
@@ -200,7 +205,7 @@ if (PLATFORM_DEFAULT_IMAGE_SIGNING)
         COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/scripts/wrapper/wrapper.py
             -v ${MCUBOOT_IMAGE_VERSION_S}
             --layout $<TARGET_OBJECTS:signing_layout_s>
-            -k ${MCUBOOT_KEY_S}
+            -k $<IF:$<BOOL:${TFM_DUMMY_PROVISIONING}>,${MCUBOOT_DUMMY_KEY_S},${MCUBOOT_KEY_S}>
             --public-key-format $<IF:$<BOOL:${MCUBOOT_HW_KEY}>,full,hash>
             --align ${MCUBOOT_ALIGN_VAL}
             --pad
@@ -254,7 +259,7 @@ if (PLATFORM_DEFAULT_IMAGE_SIGNING)
             COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/scripts/wrapper/wrapper.py
                 -v ${MCUBOOT_IMAGE_VERSION_NS}
                 --layout $<TARGET_OBJECTS:signing_layout_ns>
-                -k ${MCUBOOT_KEY_NS}
+                -k $<IF:$<BOOL:${TFM_DUMMY_PROVISIONING}>,${MCUBOOT_DUMMY_KEY_NS},${MCUBOOT_KEY_NS}>
                 --public-key-format $<IF:$<BOOL:${MCUBOOT_HW_KEY}>,full,hash>
                 --align ${MCUBOOT_ALIGN_VAL}
                 --pad
@@ -304,7 +309,7 @@ if (PLATFORM_DEFAULT_IMAGE_SIGNING)
             COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/scripts/wrapper/wrapper.py
                 -v ${MCUBOOT_IMAGE_VERSION_S}
                 --layout $<TARGET_OBJECTS:signing_layout_s>
-                -k ${MCUBOOT_KEY_S}
+                -k $<IF:$<BOOL:${TFM_DUMMY_PROVISIONING}>,${MCUBOOT_DUMMY_KEY_S},${MCUBOOT_KEY_S}>
                 --public-key-format $<IF:$<BOOL:${MCUBOOT_HW_KEY}>,full,hash>
                 --align ${MCUBOOT_ALIGN_VAL}
                 --pad
