@@ -47,7 +47,7 @@
 #define TFM_SVC_NUM_PSA_API_POS         5U
 #define TFM_SVC_NUM_PSA_API_MSK         (1UL << TFM_SVC_NUM_PSA_API_POS)
 
-#define TFM_SVC_NUM_INDEX_MSK           (0x1F)
+#define TFM_SVC_NUM_INDEX_MSK           (0x1FU)
 
 /* SVC number constructors */
 
@@ -55,13 +55,13 @@
 #define TFM_SVC_NUM_SPM_THREAD(index)       ((index) & TFM_SVC_NUM_INDEX_MSK)
 /* SPM SVC from Handler mode */
 #define TFM_SVC_NUM_SPM_HANDLER(index)      (TFM_SVC_NUM_HANDLER_MODE_MSK | \
-                                             ((index) & TFM_SVC_NUM_INDEX_MSK))
+                                                ((index) & TFM_SVC_NUM_INDEX_MSK))
 /* PSA API SVC from Thread mode (from Handler mode is not supported) */
 #define TFM_SVC_NUM_PSA_API_THREAD(index)   (TFM_SVC_NUM_PSA_API_MSK | \
-                                             ((index) & TFM_SVC_NUM_INDEX_MSK))
+                                                    ((index) & TFM_SVC_NUM_INDEX_MSK))
 /* Platform SVC from Thread mode */
 #define TFM_SVC_NUM_PLATFORM_THREAD(index)  (TFM_SVC_NUM_PLATFORM_MSK | \
-                                             ((index) & TFM_SVC_NUM_INDEX_MSK))
+                                                    ((index) & TFM_SVC_NUM_INDEX_MSK))
 /* Platform SVC from Handler mode */
 #define TFM_SVC_NUM_PLATFORM_HANDLER(index) (TFM_SVC_NUM_PLATFORM_MSK | \
                                              TFM_SVC_NUM_HANDLER_MODE_MSK |\
@@ -103,8 +103,8 @@
 #define TFM_SVC_AGENT_PSA_CALL          TFM_SVC_NUM_PSA_API_THREAD(20)
 #define TFM_SVC_AGENT_PSA_CONNECT       TFM_SVC_NUM_PSA_API_THREAD(21)
 
-#define TFM_SVC_IS_PLATFORM(svc_num)        (!!((svc_num) & TFM_SVC_NUM_PLATFORM_MSK))
-#define TFM_SVC_IS_HANDLER_MODE(svc_num)    (!!((svc_num) & TFM_SVC_NUM_HANDLER_MODE_MSK))
+#define TFM_SVC_IS_PLATFORM(svc_num)        (((svc_num) & TFM_SVC_NUM_PLATFORM_MSK) != 0U)
+#define TFM_SVC_IS_HANDLER_MODE(svc_num)    (((svc_num) & TFM_SVC_NUM_HANDLER_MODE_MSK) != 0U)
 #define TFM_SVC_IS_PSA_API(svc_num)         (((svc_num) & (TFM_SVC_NUM_PLATFORM_MSK | \
                                                            TFM_SVC_NUM_PSA_API_MSK)) \
                                                                          == TFM_SVC_NUM_PSA_API_MSK)

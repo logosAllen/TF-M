@@ -19,9 +19,9 @@
 #define INVALID_PARTITION_ID                    (~0U)
 
 /* Encode a magic number into version for validating partition info */
-#define PARTITION_INFO_VERSION_MASK             (0x0000FFFF)
-#define PARTITION_INFO_MAGIC_MASK               (0xFFFF0000)
-#define PARTITION_INFO_MAGIC                    (0x5F5F0000)
+#define PARTITION_INFO_VERSION_MASK             (0x0000FFFFUL)
+#define PARTITION_INFO_MAGIC_MASK               (0xFFFF0000UL)
+#define PARTITION_INFO_MAGIC                    (0x5F5F0000UL)
 
 /*
  * Partition flag start

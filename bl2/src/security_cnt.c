@@ -11,9 +11,9 @@
 #include "bootutil/fault_injection_hardening.h"
 #include <stdint.h>
 
-#define TFM_BOOT_NV_COUNTER_FIRST    PLAT_NV_COUNTER_BL2_0
+#define TFM_BOOT_NV_COUNTER_FIRST    ((uint32_t)PLAT_NV_COUNTER_BL2_0)
 #define TFM_BOOT_NV_COUNTER_MAX      (TFM_BOOT_NV_COUNTER_FIRST + \
-                                        MCUBOOT_IMAGE_NUMBER)
+                                      (uint32_t)MCUBOOT_IMAGE_NUMBER)
 
 static enum tfm_nv_counter_t get_nv_counter_from_image_id(uint32_t image_id)
 {
