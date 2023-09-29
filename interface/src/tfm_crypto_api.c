@@ -501,7 +501,7 @@ TFM_CRYPTO_API(psa_status_t, psa_hash_clone)(const psa_hash_operation_t *source_
         .op_handle = source_operation->handle,
     };
 
-    if (target_operation && (target_operation->handle != 0)) {
+    if ((target_operation != NULL) && (target_operation->handle != 0)) {
         return PSA_ERROR_BAD_STATE;
     }
 

@@ -177,7 +177,9 @@ psa_status_t backend_messaging(struct service_t *service,
     psa_signal_t signal = 0;
     psa_status_t ret = PSA_SUCCESS;
 
-    if (!handle || !service || !service->p_ldinf || !service->partition) {
+    if ((handle == NULL) || (service == NULL) || \
+        (service->p_ldinf == NULL) ||            \
+        (service->partition == NULL)) {
         return PSA_ERROR_PROGRAMMER_ERROR;
     }
 
@@ -234,7 +236,7 @@ static thrd_fn_t partition_init(struct partition_t *p_pt,
     thrd_fn_t thrd_entry;
 
     (void)param;
-    SPM_ASSERT(p_pt);
+    SPM_ASSERT(p_pt != NULL);
 
 #if CONFIG_TFM_DOORBELL_API == 1
     p_pt->signals_allowed |= PSA_DOORBELL;
@@ -268,8 +270,8 @@ static thrd_fn_t ns_agent_tz_init(struct partition_t *p_pt,
     thrd_fn_t thrd_entry;
 
     (void)service_setting;
-    SPM_ASSERT(p_pt);
-    SPM_ASSERT(param);
+    SPM_ASSERT(p_pt != NULL);
+    SPM_ASSERT(param != NULL);
 
     /* Get the context from ns_agent_tz */
     SPM_THREAD_CONTEXT = &p_pt->ctx_ctrl;
@@ -321,7 +323,7 @@ uint32_t backend_system_run(void)
     struct partition_t *p_cur_pt;
     fih_int fih_rc = FIH_FAILURE;
 
-    SPM_ASSERT(SPM_THREAD_CONTEXT);
+    SPM_ASSERT(SPM_THREAD_CONTEXT != 0);
 
     /* Init thread callback function. */
     thrd_set_query_callback(query_state);
@@ -345,7 +347,7 @@ psa_status_t backend_wait_signals(struct partition_t *p_pt, psa_signal_t signals
     struct critical_section_t cs_signal = CRITICAL_SECTION_STATIC_INIT;
     psa_status_t ret = PSA_SUCCESS;
 
-    if (!p_pt) {
+    if (p_pt == NULL) {
         tfm_core_panic();
     }
 
@@ -367,7 +369,7 @@ psa_status_t backend_assert_signal(struct partition_t *p_pt, psa_signal_t signal
     struct critical_section_t cs_signal = CRITICAL_SECTION_STATIC_INIT;
     psa_status_t ret = PSA_SUCCESS;
 
-    if (!p_pt) {
+    if (p_pt == NULL) {
         tfm_core_panic();
     }
 
@@ -478,7 +480,7 @@ uint64_t ipc_schedule(void)
     }
 
     /* Update meta indicator */
-    if (partition_meta_indicator_pos && (p_part_next->p_metadata)) {
+    if ((partition_meta_indicator_pos != NULL) && (p_part_next->p_metadata != NULL)) {
         *partition_meta_indicator_pos = (uintptr_t)(p_part_next->p_metadata);
     }
     CRITICAL_SECTION_LEAVE(cs);

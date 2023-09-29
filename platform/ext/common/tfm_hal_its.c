@@ -32,7 +32,7 @@
 __WEAK enum tfm_hal_status_t
 tfm_hal_its_fs_info(struct tfm_hal_its_fs_info_t *fs_info)
 {
-    if (!fs_info) {
+    if (fs_info == NULL) {
         return TFM_HAL_ERROR_INVALID_INPUT;
     }
 

@@ -2311,7 +2311,7 @@
 #define PSA_KEY_PERSISTENCE_READ_ONLY           ((psa_key_persistence_t) 0xff)
 
 #define PSA_KEY_LIFETIME_GET_PERSISTENCE(lifetime)      \
-    ((psa_key_persistence_t) ((lifetime) & 0x000000ff))
+    ((psa_key_persistence_t) ((lifetime) & 0x000000ffU))
 
 #define PSA_KEY_LIFETIME_GET_LOCATION(lifetime)      \
     ((psa_key_location_t) ((lifetime) >> 8))
