@@ -102,7 +102,7 @@ static void init_spm_func_context(struct context_ctrl_t *p_ctx_ctrl,
     sp_info.u64_val = backend_abi_entering_spm();
 
     /* SPM SP is saved in R0 */
-    if (sp_info.u32_regs.r0 != 0) {
+    if (sp_info.u32_regs.r0 != 0UL) {
         sp       = sp_info.u32_regs.r0;
         sp_limit = sp_info.u32_regs.r1;
     }
@@ -250,7 +250,7 @@ uint32_t spm_svc_handler(uint32_t *msp, uint32_t exc_return, uint32_t *psp)
 
 #if TFM_ISOLATION_LEVEL > 1
     if (TFM_SVC_IS_PSA_API(svc_number)) {
-        if (((uint32_t)&REGION_NAME(Image$$, ARM_LIB_STACK, $$ZI$$Limit) - (uint32_t)msp) > 0) {
+        if (((uint32_t)&REGION_NAME(Image$$, ARM_LIB_STACK, $$ZI$$Limit) - (uint32_t)msp) > 0UL) {
             /* The Main Stack has contents, not calling from Partition thread */
             tfm_core_panic();
         }

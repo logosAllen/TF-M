@@ -17,7 +17,7 @@
 
 /* Pools */
 TFM_POOL_DECLARE(connection_pool, sizeof(struct connection_t),
-                 CONFIG_TFM_CONN_HANDLE_MAX_NUM);
+                 (uint8_t)CONFIG_TFM_CONN_HANDLE_MAX_NUM);
 
 /*********************** Connection handle conversion APIs *******************/
 

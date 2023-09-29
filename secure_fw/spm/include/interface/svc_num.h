@@ -68,6 +68,7 @@
                                              ((index) & TFM_SVC_NUM_INDEX_MSK))
 
 /* TF-M SPM and for Thread mode */
+<<<<<<< HEAD
 #define TFM_SVC_SPM_INIT                TFM_SVC_NUM_SPM_THREAD(0x0U)
 #define TFM_SVC_FLIH_FUNC_RETURN        TFM_SVC_NUM_SPM_THREAD(0x1U)
 #define TFM_SVC_OUTPUT_UNPRIV_STRING    TFM_SVC_NUM_SPM_THREAD(0x2U)
@@ -109,6 +110,6 @@
                                                            TFM_SVC_NUM_PSA_API_MSK)) \
                                                                          == TFM_SVC_NUM_PSA_API_MSK)
 #define TFM_SVC_IS_SPM(svc_num)             (((svc_num) & (TFM_SVC_NUM_PLATFORM_MSK | \
-                                                           TFM_SVC_NUM_PSA_API_MSK)) == 0)
+                                                           TFM_SVC_NUM_PSA_API_MSK)) == 0U)
 
 #endif /* __SVC_NUM_H__ */
