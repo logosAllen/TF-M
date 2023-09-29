@@ -109,7 +109,7 @@ psa_status_t fwu_bootloader_staging_area_init(psa_fwu_component_t component,
     const struct flash_area *fap;
 
     /* MCUboot uses bundled manifest. */
-    if ((manifest_size != 0) || (component >= FWU_COMPONENT_NUMBER)) {
+    if ((manifest_size != 0UL) || (component >= FWU_COMPONENT_NUMBER)) {
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 

@@ -12,7 +12,7 @@
 #include "psa/storage_common.h"
 
 #ifndef ITS_MAX_BLOCK_DATA_COPY
-#define ITS_MAX_BLOCK_DATA_COPY 256
+#define ITS_MAX_BLOCK_DATA_COPY 256U
 #endif
 
 /* Physical ID of the two metadata blocks */
@@ -52,7 +52,7 @@ static inline uint32_t its_init_scratch_dblock(
      * is the scratch metadata block. Otherwise, the initial position of scratch
      * data block is immediately after the metadata blocks.
      */
-    return fs_ctx->cfg->num_blocks == 2 ? 1 : 2;
+    return fs_ctx->cfg->num_blocks == 2U ? 1UL : 2UL;
 }
 
 /**
@@ -70,7 +70,7 @@ static inline uint32_t its_init_dblock_start(struct its_flash_fs_ctx_t *fs_ctx)
      * Otherwise, one metadata block and two scratch blocks are reserved. One
      * scratch block for metadata operations and the other for data operations.
      */
-    return fs_ctx->cfg->num_blocks == 2 ? 0 : 3;
+    return fs_ctx->cfg->num_blocks == 2U ? 0UL : 3UL;
 }
 
 /**
@@ -87,7 +87,7 @@ static uint32_t its_num_dedicated_dblocks(struct its_flash_fs_ctx_t *fs_ctx)
      * Otherwise, the number of blocks dedicated just for data is the number of
      * blocks available beyond the initial datablock start index.
      */
-     return fs_ctx->cfg->num_blocks == 2 ? 0 :
+     return fs_ctx->cfg->num_blocks == 2U ? 0UL :
             fs_ctx->cfg->num_blocks - its_init_dblock_start(fs_ctx);
 }
 
@@ -104,7 +104,7 @@ static inline uint32_t its_num_active_dblocks(struct its_flash_fs_ctx_t *fs_ctx)
     /* Total number of data blocks is the number of dedicated data blocks plus
      * logical data block 0 stored in the metadata block.
      */
-    return its_num_dedicated_dblocks(fs_ctx) + 1;
+    return its_num_dedicated_dblocks(fs_ctx) + 1UL;
 }
 
 /**
@@ -184,14 +184,14 @@ static uint8_t its_mblock_latest_meta_block(
      * count is the latest one.
      */
     if ((meta1_swap_count == rollover_val) &&
-        (meta0_swap_count != (rollover_val + 1))) {
+        (meta0_swap_count != (rollover_val + 1U))) {
         /* Metadata block 1 swap count has rolled over and metadata block 0
          * swap count has not, so block 1 is the latest.
          */
         cur_meta = ITS_METADATA_BLOCK1;
 
     } else if ((meta0_swap_count == rollover_val) &&
-               (meta1_swap_count != (rollover_val + 1))) {
+               (meta1_swap_count != (rollover_val + 1U))) {
         /* Metadata block 0 swap count has rolled over and metadata block 1
          * swap count has not, so block 0 is the latest.
          */
@@ -532,10 +532,10 @@ static psa_status_t its_mblock_erase_scratch_blocks(
      * only data. Otherwise, if the number of blocks is equal to 2, it means
      * that all data is stored in the metadata block.
      */
-    if (fs_ctx->cfg->num_blocks > 2) {
+    if (fs_ctx->cfg->num_blocks > 2U) {
         scratch_datablock =
             its_flash_fs_mblock_cur_data_scratch_id(fs_ctx,
-                                                    (ITS_LOGICAL_DBLOCK0 + 1));
+                                                    (ITS_LOGICAL_DBLOCK0 + 1U));
         err = fs_ctx->ops->erase(fs_ctx->cfg, scratch_datablock);
     }
 
@@ -617,8 +617,8 @@ static psa_status_t its_mblock_copy_remaining_block_meta(
         /* Copy the rest of metadata blocks between logical block 0 and
          * the logical block provided in the function.
          */
-        if (lblock > 1) {
-            pos = its_mblock_block_meta_offset(ITS_LOGICAL_DBLOCK0 + 1);
+        if (lblock > 1UL) {
+            pos = its_mblock_block_meta_offset(ITS_LOGICAL_DBLOCK0 + 1U);
 
             size = its_mblock_block_meta_offset(lblock) - pos;
 
@@ -633,7 +633,7 @@ static psa_status_t its_mblock_copy_remaining_block_meta(
     }
 
     /* Move meta blocks data after updated content */
-    pos = its_mblock_block_meta_offset(lblock+1);
+    pos = its_mblock_block_meta_offset(lblock + 1UL);
 
     size = its_mblock_file_meta_offset(fs_ctx, 0) - pos;
 
@@ -953,10 +953,10 @@ static psa_status_t its_init_get_active_metablock(
      * update operation was interrupted by power failure. In which case,
      * need to find out which one is potentially latest metablock.
      */
-    if (num_valid_meta_blocks > 1) {
+    if (num_valid_meta_blocks > 1U) {
         cur_meta_block = its_mblock_latest_meta_block(fs_ctx, &h_meta0,
                                                       &h_meta1);
-    } else if (num_valid_meta_blocks == 0) {
+    } else if (num_valid_meta_blocks == 0U) {
         return PSA_ERROR_GENERIC_ERROR;
     }
 
@@ -1296,7 +1296,7 @@ psa_status_t its_flash_fs_mblock_reset_metablock(
 
     for (i = 0; i < its_num_dedicated_dblocks(fs_ctx); i++) {
         block_meta.phy_id = i + its_init_dblock_start(fs_ctx);
-        err = its_mblock_update_scratch_block_meta(fs_ctx, i + 1, &block_meta);
+        err = its_mblock_update_scratch_block_meta(fs_ctx, i + 1UL, &block_meta);
         if (err != PSA_SUCCESS) {
             return PSA_ERROR_GENERIC_ERROR;
         }
@@ -1388,7 +1388,7 @@ psa_status_t its_flash_fs_block_to_block_move(struct its_flash_fs_ctx_t *fs_ctx,
     size_t bytes_to_move;
     uint8_t dst_block_data_copy[ITS_MAX_BLOCK_DATA_COPY];
 
-    while (size > 0) {
+    while (size > 0UL) {
         /* Calculates the number of bytes to move */
         bytes_to_move = ITS_UTILS_MIN(size, ITS_MAX_BLOCK_DATA_COPY);
 

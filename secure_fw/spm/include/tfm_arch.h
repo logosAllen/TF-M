@@ -136,11 +136,11 @@ struct context_flih_ret_t {
 };
 
 /* Assign stack and stack limit to the context control instance. */
-#define ARCH_CTXCTRL_INIT(x, buf, sz) do {                                   \
-            (x)->sp             = ((uint32_t)(buf) + (uint32_t)(sz)) & ~0x7; \
-            (x)->sp_limit       = ((uint32_t)(buf) + 7) & ~0x7;              \
-            (x)->sp_base        = (x)->sp;                                   \
-            (x)->exc_ret        = 0;                                         \
+#define ARCH_CTXCTRL_INIT(x, buf, sz) do {                                     \
+            (x)->sp             = ((uint32_t)(buf) + (uint32_t)(sz)) & ~0x7UL; \
+            (x)->sp_limit       = ((uint32_t)(buf) + 7UL) & ~0x7UL;            \
+            (x)->sp_base        = (x)->sp;                                     \
+            (x)->exc_ret        = 0;                                           \
         } while (0)
 
 /* Allocate 'size' bytes in stack. */

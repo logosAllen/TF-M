@@ -15,12 +15,12 @@
 #include <stdint.h>
 
 /* State codes */
-#define THRD_STATE_CREATING       0
-#define THRD_STATE_RUNNABLE       1
-#define THRD_STATE_BLOCK          2
-#define THRD_STATE_DETACH         3
-#define THRD_STATE_INVALID        4
-#define THRD_STATE_RET_VAL_AVAIL  5
+#define THRD_STATE_CREATING       (uint8_t)0
+#define THRD_STATE_RUNNABLE       (uint8_t)1
+#define THRD_STATE_BLOCK          (uint8_t)2
+#define THRD_STATE_DETACH         (uint8_t)3
+#define THRD_STATE_INVALID        (uint8_t)4
+#define THRD_STATE_RET_VAL_AVAIL  (uint8_t)5
 
 /* Priorities. Lower value has higher priority */
 #define THRD_PRIOR_HIGHEST        0x0

@@ -23,8 +23,8 @@
 #include "spm.h"
 
 /* SFN Partition state */
-#define SFN_PARTITION_STATE_NOT_INITED        0
-#define SFN_PARTITION_STATE_INITED            1
+#define SFN_PARTITION_STATE_NOT_INITED        0UL
+#define SFN_PARTITION_STATE_INITED            1UL
 
 /* Declare the global component list */
 struct partition_head_t partition_listhead;
@@ -54,7 +54,7 @@ psa_status_t backend_messaging(struct service_t *service,
     SET_CURRENT_COMPONENT(p_target);
 
     if (p_target->state == SFN_PARTITION_STATE_NOT_INITED) {
-        if (p_target->p_ldinf->entry != 0) {
+        if (p_target->p_ldinf->entry != 0UL) {
             status = ((sfn_init_fn_t)p_target->p_ldinf->entry)(NULL);
             /* Negative value indicates errors. */
             if (status < PSA_SUCCESS) {
@@ -106,7 +106,7 @@ static uint32_t spm_thread_fn(uint32_t param)
 
         SET_CURRENT_COMPONENT(p_part);
 
-        if (p_part->p_ldinf->entry != 0) {
+        if (p_part->p_ldinf->entry != 0UL) {
             status = ((sfn_init_fn_t)p_part->p_ldinf->entry)(NULL);
             if (status < PSA_SUCCESS) {
                 tfm_core_panic();
