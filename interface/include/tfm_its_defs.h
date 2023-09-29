@@ -13,13 +13,13 @@ extern "C" {
 #endif
 
 /* Invalid UID */
-#define TFM_ITS_INVALID_UID 0
+#define TFM_ITS_INVALID_UID        0U
 
 /* ITS message types that distinguish ITS services. */
-#define TFM_ITS_SET                1001
-#define TFM_ITS_GET                1002
-#define TFM_ITS_GET_INFO           1003
-#define TFM_ITS_REMOVE             1004
+#define TFM_ITS_SET                1001U
+#define TFM_ITS_GET                1002U
+#define TFM_ITS_GET_INFO           1003U
+#define TFM_ITS_REMOVE             1004U
 
 #ifdef __cplusplus
 }

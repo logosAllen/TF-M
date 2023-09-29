@@ -57,7 +57,7 @@ psa_status_t its_flash_fs_dblock_compact_block(
     scratch_id = its_flash_fs_mblock_cur_data_scratch_id(fs_ctx, lblock);
 
     /* Check if there are bytes to be compacted */
-    if (size > 0) {
+    if (size > 0UL) {
         /* Move data from source offset in current data block to scratch block
          * destination offset.
          */
@@ -107,7 +107,7 @@ psa_status_t its_flash_fs_dblock_compact_block(
      * data block 0, in which case it will be flushed at the end of the metadata
      * block update.
      */
-    if ((lblock != ITS_LOGICAL_DBLOCK0) && (flush_data != 0)) {
+    if ((lblock != ITS_LOGICAL_DBLOCK0) && (flush_data != 0U)) {
         err = fs_ctx->ops->flush(fs_ctx->cfg, scratch_id);
     }
 
