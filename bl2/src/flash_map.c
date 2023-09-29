@@ -22,13 +22,13 @@
  * Return the greatest value not greater than `value` that is aligned to
  * `alignment`.
  */
-#define FLOOR_ALIGN(value, alignment) ((value) & ~((alignment) - 1))
+#define FLOOR_ALIGN(value, alignment) ((value) & ~((unsigned)(alignment) - 1U))
 
 /**
  * Return the least value not less than `value` that is aligned to `alignment`.
  */
 #define CEILING_ALIGN(value, alignment) \
-                         (((value) + ((alignment) - 1)) & ~((alignment) - 1))
+                         (((value) + ((unsigned)(alignment) - 1U)) & ~((unsigned)(alignment) - 1U))
 
 extern const struct flash_area flash_map[];
 extern const int flash_map_entry_num;
@@ -52,7 +52,7 @@ static bool is_range_valid(const struct flash_area *area,
 {
     uint32_t size;
 
-    if (!area) {
+    if (area == NULL) {
         return false;
     }
 
