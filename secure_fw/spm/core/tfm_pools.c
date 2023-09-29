@@ -6,6 +6,7 @@
  */
 #include <inttypes.h>
 #include <stdbool.h>
+#include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
 #include "thread.h"
@@ -23,7 +24,7 @@ psa_status_t tfm_pool_init(struct tfm_pool_instance_t *pool, size_t poolsz,
     struct tfm_pool_chunk_t *pchunk;
     size_t i;
 
-    if (!pool || num == 0) {
+    if ((pool == NULL) || (num == 0UL)) {
         return SPM_ERROR_BAD_PARAMETERS;
     }
 

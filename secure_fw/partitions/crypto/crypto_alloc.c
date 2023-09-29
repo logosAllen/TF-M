@@ -19,8 +19,8 @@
  * \brief Define miscellaneous literal constants that are used in the service
  */
 enum {
-    TFM_CRYPTO_NOT_IN_USE = 0,
-    TFM_CRYPTO_IN_USE = 1
+    TFM_CRYPTO_NOT_IN_USE = 0U,
+    TFM_CRYPTO_IN_USE = 1U
 };
 
 /**

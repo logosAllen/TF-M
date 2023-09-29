@@ -62,10 +62,10 @@
  * For this reason, set the priority of the PendSV interrupt to the next
  * priority level configurable on the platform, just below 0x80.
  */
-#define PENDSV_PRIO_FOR_SCHED ((1UL << (__NVIC_PRIO_BITS - 1U)) - 1)
+#define PENDSV_PRIO_FOR_SCHED ((1UL << (__NVIC_PRIO_BITS - 1U)) - 1U)
 #else
 /* If TZ is not in use, we have the full priority range available */
-#define PENDSV_PRIO_FOR_SCHED ((1UL << __NVIC_PRIO_BITS) - 1)
+#define PENDSV_PRIO_FOR_SCHED ((1UL << __NVIC_PRIO_BITS) - 1U)
 #endif
 
 /* State context defined by architecture */
@@ -136,11 +136,11 @@ struct context_flih_ret_t {
 };
 
 /* Assign stack and stack limit to the context control instance. */
-#define ARCH_CTXCTRL_INIT(x, buf, sz) do {                                   \
-            (x)->sp             = ((uint32_t)(buf) + (uint32_t)(sz)) & ~0x7; \
-            (x)->sp_limit       = ((uint32_t)(buf) + 7) & ~0x7;              \
-            (x)->sp_base        = (x)->sp;                                   \
-            (x)->exc_ret        = 0;                                         \
+#define ARCH_CTXCTRL_INIT(x, buf, sz) do {                                     \
+            (x)->sp             = ((uint32_t)(buf) + (uint32_t)(sz)) & ~0x7UL; \
+            (x)->sp_limit       = ((uint32_t)(buf) + 7) & ~0x7UL;              \
+            (x)->sp_base        = (x)->sp;                                     \
+            (x)->exc_ret        = 0;                                           \
         } while (0)
 
 /* Allocate 'size' bytes in stack. */

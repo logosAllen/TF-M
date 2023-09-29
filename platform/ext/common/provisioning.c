@@ -223,19 +223,19 @@ enum tfm_plat_err_t provision_psa_rot(void)
     }
     err = tfm_plat_otp_write(PLAT_OTP_ID_CERT_REF,
                              sizeof(psa_rot_prov_data.cert_ref),
-                             psa_rot_prov_data.cert_ref);
+                             (const uint8_t *)psa_rot_prov_data.cert_ref);
     if (err != TFM_PLAT_ERR_SUCCESS) {
         return err;
     }
     err = tfm_plat_otp_write(PLAT_OTP_ID_VERIFICATION_SERVICE_URL,
                              sizeof(psa_rot_prov_data.verification_service_url),
-                             psa_rot_prov_data.verification_service_url);
+                             (const uint8_t *)psa_rot_prov_data.verification_service_url);
     if (err != TFM_PLAT_ERR_SUCCESS) {
         return err;
     }
     err = tfm_plat_otp_write(PLAT_OTP_ID_PROFILE_DEFINITION,
                              sizeof(psa_rot_prov_data.profile_definition),
-                             psa_rot_prov_data.profile_definition);
+                             (const uint8_t *)psa_rot_prov_data.profile_definition);
     if (err != TFM_PLAT_ERR_SUCCESS) {
         return err;
     }
