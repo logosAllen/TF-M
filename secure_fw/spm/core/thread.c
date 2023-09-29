@@ -72,7 +72,7 @@ static void insert_by_prior(struct thread_t **head, struct thread_t *node)
     } else {
         struct thread_t *iter = *head;
 
-        while (iter->next && (node->priority > iter->next->priority)) {
+        while ((iter->next != NULL) && (node->priority > iter->next->priority)) {
             iter = iter->next;
         }
 
