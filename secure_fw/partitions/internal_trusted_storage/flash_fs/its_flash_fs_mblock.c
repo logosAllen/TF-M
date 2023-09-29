@@ -1010,7 +1010,7 @@ psa_status_t its_flash_fs_mblock_get_file_idx_meta(struct its_flash_fs_ctx_t *fs
         }
 
         /* ID with value 0x00 means end of file meta section */
-        if (!memcmp(tmp_metadata.id, fid, ITS_FILE_ID_SIZE)) {
+        if (memcmp(tmp_metadata.id, fid, ITS_FILE_ID_SIZE) == 0) {
             /* Found */
             *idx = i;
             if (file_meta != NULL) {
@@ -1223,7 +1223,7 @@ psa_status_t its_flash_fs_mblock_reset_metablock(
                                               struct its_flash_fs_ctx_t *fs_ctx)
 {
     struct its_block_meta_t block_meta;
-    psa_status_t err;
+    psa_status_t err, iter_err = PSA_SUCCESS;
     uint32_t i;
     uint32_t metablock_to_erase_first = ITS_METADATA_BLOCK0;
     struct its_file_meta_t file_metadata;
@@ -1281,14 +1281,16 @@ psa_status_t its_flash_fs_mblock_reset_metablock(
         /* If a flash error is detected, the code erases the rest
          * of the blocks anyway to remove all data stored in them.
          */
-        err |= fs_ctx->ops->erase(fs_ctx->cfg,
-                                  i + its_init_dblock_start(fs_ctx));
+        err = fs_ctx->ops->erase(fs_ctx->cfg, i + its_init_dblock_start(fs_ctx));
+        if (err != PSA_SUCCESS) {
+            iter_err = err;
+        }
     }
 
     /* If an error is detected while erasing the flash, then return a
      * system error to abort core wipe process.
      */
-    if (err != PSA_SUCCESS) {
+    if (iter_err != PSA_SUCCESS) {
         return PSA_ERROR_STORAGE_FAILURE;
     }
 

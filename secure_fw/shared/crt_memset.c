@@ -16,7 +16,7 @@ void *memset(void *s, int c, size_t n)
     pattern_word = (((uint32_t)c) << 24) | (((uint32_t)c) << 16) |
                    (((uint32_t)c) << 8) | ((uint32_t)c);
 
-    while (n && ADDR_WORD_UNALIGNED(p_mem.uint_addr)) {
+    while ((n > 0UL) && (ADDR_WORD_UNALIGNED(p_mem.uint_addr) != 0UL)) {
         *p_mem.p_byte++ = (uint8_t)c;
         n--;
     }

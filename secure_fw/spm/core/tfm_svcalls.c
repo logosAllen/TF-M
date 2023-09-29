@@ -146,7 +146,7 @@ static int32_t prepare_to_thread_mode_spm(uint8_t svc_number, uint32_t *ctx, uin
     }
 
     svc_func = psa_api_svc_func_table[svc_idx];
-    if (!svc_func) {
+    if (svc_func == NULL) {
         SPMLOG_ERRMSGVAL("Corresponding SVC function is not included for number ", svc_number);
         ctx[0] = PSA_ERROR_GENERIC_ERROR;
         return exc_return;
@@ -212,7 +212,8 @@ uint32_t spm_svc_handler(uint32_t *msp, uint32_t exc_return, uint32_t *psp)
     uint8_t svc_number = TFM_SVC_PSA_FRAMEWORK_VERSION;
     uint32_t *svc_args = msp;
 
-    if ((exc_return & EXC_RETURN_MODE) && (exc_return & EXC_RETURN_SPSEL)) {
+    if (((exc_return & EXC_RETURN_MODE) != 0U) &&
+        ((exc_return & EXC_RETURN_SPSEL) != 0U)) {
         /* Use PSP when both EXC_RETURN.MODE and EXC_RETURN.SPSEL are set */
         svc_args = psp;
     }
@@ -237,7 +238,7 @@ uint32_t spm_svc_handler(uint32_t *msp, uint32_t exc_return, uint32_t *psp)
         tfm_core_panic();
     }
 
-    if (!!(exc_return & EXC_RETURN_MODE) == TFM_SVC_IS_HANDLER_MODE(svc_number)) {
+    if (((exc_return & EXC_RETURN_MODE) != 0UL) == TFM_SVC_IS_HANDLER_MODE(svc_number)) {
         /* Mode of caller does match mode of the target SVC */
         tfm_core_panic();
     }
