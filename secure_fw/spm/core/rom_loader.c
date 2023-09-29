@@ -65,7 +65,7 @@ struct partition_t *load_a_partition_assuredly(struct partition_head_t *head)
     struct partition_load_info_t *p_ptldinf;
     struct partition_t           *partition;
 
-    if (!head) {
+    if (head == NULL) {
         tfm_core_panic();
     }
 
@@ -117,19 +117,23 @@ uint32_t load_services_assuredly(struct partition_t *p_partition,
     const struct partition_load_info_t *p_ptldinf;
     const struct service_load_info_t *p_servldinf;
 
-    if (!p_partition || !services_listhead) {
+    if ((p_partition == NULL) || (services_listhead == NULL)) {
         tfm_core_panic();
     }
 
     p_ptldinf = p_partition->p_ldinf;
     p_servldinf = LOAD_INFO_SERVICE(p_ptldinf);
 
+    services = tfm_allocate_service_assuredly(p_ptldinf->nservices);
     /*
      * 'services' CAN be NULL when no services, which is a rational result.
      * The loop won't go in the NULL case.
      */
-    services = tfm_allocate_service_assuredly(p_ptldinf->nservices);
-    for (i = 0; i < p_ptldinf->nservices && services; i++) {
+    if (services == NULL) {
+        return service_setting;
+    }
+
+    for (i = 0; i < p_ptldinf->nservices; i++) {
         services[i].p_ldinf = &p_servldinf[i];
         services[i].partition = p_partition;
         services[i].next = NULL;
@@ -149,7 +153,7 @@ uint32_t load_services_assuredly(struct partition_t *p_partition,
             hidx = SERVICE_GET_STATELESS_HINDEX(serv_ldflags);
 
             if ((hidx >= STATIC_HANDLE_NUM_LIMIT) ||
-                stateless_services_ref_tbl[hidx]) {
+                (stateless_services_ref_tbl[hidx] != NULL)) {
                 tfm_core_panic();
             }
             stateless_services_ref_tbl[hidx] = &services[i];

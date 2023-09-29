@@ -52,15 +52,16 @@
 #define IOVEC_UNMAPPED_BIT             (1U << 1)
 #define IOVEC_ACCESSED_BIT             (1U << 2)
 
+#define GET_IOVEC_STATUS(handle, iovec_idx)     (uint32_t)(((handle)->iovec_status) >> \
+                                                           ((iovec_idx) * IOVEC_STATUS_BITS))
+
 #define IOVEC_IS_MAPPED(handle, iovec_idx)      \
-    ((((handle)->iovec_status) >> ((iovec_idx) * IOVEC_STATUS_BITS)) &  \
-                               IOVEC_MAPPED_BIT)
+        ((GET_IOVEC_STATUS(handle, iovec_idx) & IOVEC_MAPPED_BIT) != 0UL)
 #define IOVEC_IS_UNMAPPED(handle, iovec_idx)    \
-    ((((handle)->iovec_status) >> ((iovec_idx) * IOVEC_STATUS_BITS)) &  \
-                               IOVEC_UNMAPPED_BIT)
+        ((GET_IOVEC_STATUS(handle, iovec_idx) & IOVEC_UNMAPPED_BIT) != 0UL)
 #define IOVEC_IS_ACCESSED(handle, iovec_idx)    \
-    ((((handle)->iovec_status) >> ((iovec_idx) * IOVEC_STATUS_BITS)) &  \
-                               IOVEC_ACCESSED_BIT)
+        ((GET_IOVEC_STATUS(handle, iovec_idx) & IOVEC_ACCESSED_BIT) != 0UL)
+
 #define SET_IOVEC_MAPPED(handle, iovec_idx)     \
     (((handle)->iovec_status) |= (IOVEC_MAPPED_BIT <<   \
                               ((iovec_idx) * IOVEC_STATUS_BITS)))
