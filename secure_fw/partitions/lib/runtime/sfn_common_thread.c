@@ -36,7 +36,7 @@ void common_sfn_thread(void *param)
     while (1) {
         sig_asserted = psa_wait(signal_mask, PSA_BLOCK);
         /* Handle signals */
-        for (uint32_t i = 0; sig_asserted != 0 && i < meta->n_sfn; i++) {
+        for (uint32_t i = 0; sig_asserted != 0UL && i < meta->n_sfn; i++) {
             sig = 1UL << i;
             if (sig_asserted & sig) {
                 /* The i bit signal asserted, index of SFN is i as well */
@@ -51,7 +51,7 @@ void common_sfn_thread(void *param)
             }
         }
 
-        if (sig_asserted != 0) {
+        if (sig_asserted != 0UL) {
             /* Wrong signal asserted */
             psa_panic();
         }

@@ -30,9 +30,9 @@ extern uint32_t psp_limit;
 #define EXC_RETURN_MODE                         (1UL << 3)
 
 /* Exception numbers */
-#define EXC_NUM_THREAD_MODE                     (0)
-#define EXC_NUM_SVCALL                          (11)
-#define EXC_NUM_PENDSV                          (14)
+#define EXC_NUM_THREAD_MODE                     (0U)
+#define EXC_NUM_SVCALL                          (11U)
+#define EXC_NUM_PENDSV                          (14U)
 
 /**
  * \brief Check whether Secure or Non-secure stack is used to restore stack

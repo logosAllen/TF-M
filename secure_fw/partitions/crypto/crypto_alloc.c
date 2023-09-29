@@ -19,8 +19,8 @@
  * \brief Define miscellaneous literal constants that are used in the service
  */
 enum {
-    TFM_CRYPTO_NOT_IN_USE = 0,
-    TFM_CRYPTO_IN_USE = 1
+    TFM_CRYPTO_NOT_IN_USE = 0U,
+    TFM_CRYPTO_IN_USE = 1U
 };
 
 /**
@@ -107,7 +107,7 @@ psa_status_t tfm_crypto_operation_alloc(enum tfm_crypto_operation_type type,
             operations[i].in_use = TFM_CRYPTO_IN_USE;
             operations[i].owner = partition_id;
             operations[i].type = type;
-            *handle = i + 1;
+            *handle = i + 1UL;
             *ctx = (void *) &(operations[i].operation);
             return PSA_SUCCESS;
         }
@@ -135,13 +135,13 @@ psa_status_t tfm_crypto_operation_release(uint32_t *handle)
         return status;
     }
 
-    if ((operations[h_val - 1].in_use == TFM_CRYPTO_IN_USE) &&
-        (operations[h_val - 1].owner == partition_id)) {
+    if ((operations[h_val - 1UL].in_use == TFM_CRYPTO_IN_USE) &&
+        (operations[h_val - 1UL].owner == partition_id)) {
 
-        memset_operation_context(h_val - 1);
-        operations[h_val - 1].in_use = TFM_CRYPTO_NOT_IN_USE;
-        operations[h_val - 1].type = TFM_CRYPTO_OPERATION_NONE;
-        operations[h_val - 1].owner = 0;
+        memset_operation_context(h_val - 1UL);
+        operations[h_val - 1UL].in_use = TFM_CRYPTO_NOT_IN_USE;
+        operations[h_val - 1UL].type = TFM_CRYPTO_OPERATION_NONE;
+        operations[h_val - 1UL].owner = 0;
 
         return PSA_SUCCESS;
     }
@@ -170,10 +170,10 @@ psa_status_t tfm_crypto_operation_lookup(enum tfm_crypto_operation_type type,
         return status;
     }
 
-    if ((operations[handle - 1].in_use == TFM_CRYPTO_IN_USE) &&
-        (operations[handle - 1].type == type) &&
-        (operations[handle - 1].owner == partition_id)) {
-        *ctx = (void *) &(operations[handle - 1].operation);
+    if ((operations[handle - 1UL].in_use == TFM_CRYPTO_IN_USE) &&
+        (operations[handle - 1UL].type == type) &&
+        (operations[handle - 1UL].owner == partition_id)) {
+        *ctx = (void *) &(operations[handle - 1UL].operation);
         return PSA_SUCCESS;
     }
 
