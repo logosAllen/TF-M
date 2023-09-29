@@ -32,7 +32,7 @@ const void *tfm_spm_partition_psa_map_invec(psa_handle_t msg_handle,
      * It is a fatal error if MM-IOVEC has not been enabled for the RoT
      * Service that received the message.
      */
-    if (!SERVICE_ENABLED_MM_IOVEC(handle->service->p_ldinf->flags)) {
+    if (!SERVICE_IS_MM_IOVEC_ENABLED(handle->service->p_ldinf->flags)) {
         tfm_core_panic();
     }
 
@@ -96,7 +96,7 @@ void tfm_spm_partition_psa_unmap_invec(psa_handle_t msg_handle,
 
     /* It is a fatal error if message handle is invalid */
     handle = spm_msg_handle_to_connection(msg_handle);
-    if (!handle) {
+    if (handle == NULL) {
         tfm_core_panic();
     }
 
@@ -104,7 +104,7 @@ void tfm_spm_partition_psa_unmap_invec(psa_handle_t msg_handle,
      * It is a fatal error if MM-IOVEC has not been enabled for the RoT
      * Service that received the message.
      */
-    if (!SERVICE_ENABLED_MM_IOVEC(handle->service->p_ldinf->flags)) {
+    if (!SERVICE_IS_MM_IOVEC_ENABLED(handle->service->p_ldinf->flags)) {
         tfm_core_panic();
     }
 
@@ -152,7 +152,7 @@ void *tfm_spm_partition_psa_map_outvec(psa_handle_t msg_handle,
 
     /* It is a fatal error if message handle is invalid */
     handle = spm_msg_handle_to_connection(msg_handle);
-    if (!handle) {
+    if (handle == NULL) {
         tfm_core_panic();
     }
 
@@ -162,7 +162,7 @@ void *tfm_spm_partition_psa_map_outvec(psa_handle_t msg_handle,
      * It is a fatal error if MM-IOVEC has not been enabled for the RoT
      * Service that received the message.
      */
-    if (!SERVICE_ENABLED_MM_IOVEC(handle->service->p_ldinf->flags)) {
+    if (!SERVICE_IS_MM_IOVEC_ENABLED(handle->service->p_ldinf->flags)) {
         tfm_core_panic();
     }
 
@@ -232,7 +232,7 @@ void tfm_spm_partition_psa_unmap_outvec(psa_handle_t msg_handle,
      * It is a fatal error if MM-IOVEC has not been enabled for the RoT
      * Service that received the message.
      */
-    if (!SERVICE_ENABLED_MM_IOVEC(handle->service->p_ldinf->flags)) {
+    if (!SERVICE_IS_MM_IOVEC_ENABLED(handle->service->p_ldinf->flags)) {
         tfm_core_panic();
     }
 

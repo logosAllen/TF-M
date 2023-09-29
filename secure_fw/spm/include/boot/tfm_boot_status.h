@@ -82,21 +82,21 @@ extern "C" {
 
 /* Initial attestation and Measured boot service: claim per SW components. */
 /* Bits: 0-2 */
-#define SW_VERSION       0x00
-#define SW_SIGNER_ID     0x01
+#define SW_VERSION       0x00U
+#define SW_SIGNER_ID     0x01U
 /* Reserved              0x02 */
-#define SW_TYPE          0x03
+#define SW_TYPE          0x03U
 /* Bits: 3-5 */
-#define SW_MEASURE_VALUE                0x08
-#define SW_MEASURE_TYPE                 0x09
-#define SW_MEASURE_METADATA             0x0A
-#define SW_MEASURE_VALUE_NON_EXTENDABLE 0x0B
-#define SW_BOOT_RECORD                  0x3F
+#define SW_MEASURE_VALUE                0x08U
+#define SW_MEASURE_TYPE                 0x09U
+#define SW_MEASURE_METADATA             0x0AU
+#define SW_MEASURE_VALUE_NON_EXTENDABLE 0x0BU
+#define SW_BOOT_RECORD                  0x3FU
 
 /* General macros to handle TLV type */
-#define MAJOR_MASK 0xF     /* 4  bit */
-#define MAJOR_POS  12      /* 12 bit */
-#define MINOR_MASK 0xFFF   /* 12 bit */
+#define MAJOR_MASK 0xFU     /* 4  bit */
+#define MAJOR_POS  12       /* 12 bit */
+#define MINOR_MASK 0xFFFU   /* 12 bit */
 #define MINOR_POS  0
 
 #define MASK_LEFT_SHIFT(data, mask, position)  \
@@ -111,10 +111,10 @@ extern "C" {
 #define GET_MINOR(tlv_type) ((tlv_type) &  MINOR_MASK)
 
 /* Initial attestation, Measured boot and Firmware Update common macros */
-#define MODULE_POS  6       /* 6 bit */
-#define MODULE_MASK 0x3F    /* 6 bit */
+#define MODULE_POS  6        /* 6 bit */
+#define MODULE_MASK 0x3FU    /* 6 bit */
 #define CLAIM_POS   0
-#define CLAIM_MASK  0x3F    /* 6 bit */
+#define CLAIM_MASK  0x3FU    /* 6 bit */
 
 /* Initial attestation specific macros */
 #define MEASUREMENT_CLAIM_POS 3    /* 3 bit */
