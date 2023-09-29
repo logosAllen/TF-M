@@ -441,7 +441,7 @@ void fih_cfi_decrement(void);
  * Label for interacting with FIH testing tool. Can be parsed from the elf file
  * after compilation. Does not require debug symbols.
  */
-#define FIH_LABEL(str) __asm volatile ("FIH_LABEL_" str "_0_%=:" ::)
+#define FIH_LABEL(str) __asm volatile ("FIH_LABEL_" (str) "_0_%=:" ::)
 #define FIH_LABEL_CRITICAL_POINT() FIH_LABEL("FIH_CRITICAL_POINT")
 
 /*
@@ -466,7 +466,7 @@ void fih_cfi_decrement(void);
         FIH_CFI_PRECALL_BLOCK; \
         ret = FIH_FAILURE; \
         fih_delay(); \
-        ret = f(__VA_ARGS__); \
+        ret = (f)(__VA_ARGS__); \
         FIH_CFI_POSTCALL_BLOCK; \
         fih_int_validate(ret); \
         FIH_LABEL("FIH_CALL_END"); \
@@ -515,7 +515,7 @@ typedef int32_t fih_int;
 
 #define FIH_CALL(f, ret, ...) \
     do { \
-        ret = f(__VA_ARGS__); \
+        ret = (f)(__VA_ARGS__); \
     } while (0)
 
 #define FIH_RET(ret) \
