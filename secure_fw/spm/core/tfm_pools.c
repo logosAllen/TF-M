@@ -56,7 +56,7 @@ void *tfm_pool_alloc(struct tfm_pool_instance_t *pool)
 {
     struct tfm_pool_chunk_t *node;
 
-    if (!pool) {
+    if (pool == NULL) {
         return NULL;
     }
 

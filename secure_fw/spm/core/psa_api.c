@@ -76,7 +76,7 @@ psa_signal_t tfm_spm_partition_psa_wait(psa_signal_t signal_mask,
      * It is a PROGRAMMER ERROR if the signal_mask does not include any assigned
      * signals.
      */
-    if ((partition->signals_allowed) &&
+    if ((partition->signals_allowed != 0UL) &&
         (partition->signals_allowed & signal_mask) == 0) {
         tfm_core_panic();
     }
@@ -149,7 +149,7 @@ psa_status_t tfm_spm_partition_psa_get(psa_signal_t signal, psa_msg_t *msg)
 
         /* Remove tail of the list, which is the first item added */
         CRITICAL_SECTION_ENTER(cs_assert);
-        if (!partition->p_handles) {
+        if (partition->p_handles == NULL) {
             tfm_core_panic();
         }
         UNI_LIST_FOREACH_NODE_PNODE(pr_handle_iter, handle,
@@ -160,7 +160,7 @@ psa_status_t tfm_spm_partition_psa_get(psa_signal_t signal, psa_msg_t *msg)
         UNI_LIST_REMOVE_NODE_BY_PNODE(prev, p_handles);
         ret = handle->reply_value;
         /* Clear the signal if there are no more asynchronous responses waiting */
-        if (!partition->p_handles) {
+        if (partition->p_handles == NULL) {
             partition->signals_asserted &= ~ASYNC_MSG_REPLY;
         }
         CRITICAL_SECTION_LEAVE(cs_assert);
@@ -193,7 +193,7 @@ psa_status_t tfm_spm_partition_psa_reply(psa_handle_t msg_handle,
 
     /* It is a fatal error if message handle is invalid */
     handle = spm_msg_handle_to_connection(msg_handle);
-    if (!handle) {
+    if (handle == NULL) {
         tfm_core_panic();
     }
 
@@ -203,7 +203,7 @@ psa_status_t tfm_spm_partition_psa_reply(psa_handle_t msg_handle,
      * and status, so it is useful and simply to do like this.
      */
     service = handle->service;
-    if (!service) {
+    if (service == NULL) {
         tfm_core_panic();
     }
 

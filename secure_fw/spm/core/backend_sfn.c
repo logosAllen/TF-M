@@ -42,7 +42,9 @@ psa_status_t backend_messaging(struct service_t *service,
     struct partition_t *p_target;
     psa_status_t status;
 
-    if (!handle || !service || !service->p_ldinf || !service->partition) {
+    if ((handle == NULL) || (service == NULL) ||
+        (service->p_ldinf == NULL) ||
+        (service->partition == NULL)) {
         return PSA_ERROR_PROGRAMMER_ERROR;
     }
 
@@ -160,7 +162,7 @@ uint32_t backend_system_run(void)
 
 psa_signal_t backend_wait_signals(struct partition_t *p_pt, psa_signal_t signals)
 {
-    while (!(p_pt->signals_asserted & signals)) {
+    while ((p_pt->signals_asserted & signals) == 0UL) {
         __WFI();
     }
 

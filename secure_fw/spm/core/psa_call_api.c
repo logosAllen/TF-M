@@ -167,7 +167,7 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle,
         index = GET_INDEX_FROM_STATIC_HANDLE(handle);
 
         service = stateless_services_ref_tbl[index];
-        if (!service) {
+        if (service == NULL) {
             return PSA_ERROR_PROGRAMMER_ERROR;
         }
 
@@ -192,7 +192,7 @@ psa_status_t tfm_spm_client_psa_call(psa_handle_t handle,
         p_connection = spm_allocate_connection();
         CRITICAL_SECTION_LEAVE(cs_assert);
 
-        if (!p_connection) {
+        if (p_connection == NULL) {
             return PSA_ERROR_CONNECTION_BUSY;
         }
 

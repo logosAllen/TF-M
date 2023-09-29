@@ -27,7 +27,7 @@ uint32_t tfm_spm_client_psa_version(uint32_t sid)
      * implemented.
      */
     service = tfm_spm_get_service_by_sid(sid);
-    if (!service) {
+    if (service == NULL) {
         return PSA_VERSION_NONE;
     }
 
