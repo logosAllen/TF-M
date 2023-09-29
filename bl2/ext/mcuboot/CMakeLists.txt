@@ -115,6 +115,35 @@ if (PLATFORM_DEFAULT_IMAGE_SIGNING)
         set(MCUBOOT_KEY_S $<TARGET_FILE_DIR:bl2>/generated_private_key_s.pem CACHE FILEPATH "" FORCE)
         set(MCUBOOT_KEY_NS $<TARGET_FILE_DIR:bl2>/generated_private_key_ns.pem CACHE FILEPATH "" FORCE)
     endif()
+
+    add_custom_target(public_key ALL
+        SOURCES
+            bl2_public_key_s.pem
+            bl2_public_key_ns.pem
+    )
+    add_custom_command(OUTPUT bl2_public_key_s.pem
+        # If MCUBOOT_GENERATE_SIGNING_KEYPAIR=ON then the command should depend on that
+        # to make sure that the key is generated and copied to the MCUBOOT_KEY_S path.
+        DEPENDS $<IF:$<BOOL:${MCUBOOT_GENERATE_SIGNING_KEYPAIR}>,generated_private_key,>
+        COMMAND ${Python3_EXECUTABLE} ${MCUBOOT_PATH}/scripts/imgtool.py
+            getpub
+            -k $<IF:$<BOOL:${TFM_DUMMY_PROVISIONING}>,${MCUBOOT_DUMMY_KEY_S},${MCUBOOT_KEY_S}>
+            -e pem
+            -o bl2_public_key_s.pem
+        COMMAND ${CMAKE_COMMAND} -E copy bl2_public_key_s.pem $<TARGET_FILE_DIR:bl2>
+    )
+    add_custom_command(OUTPUT bl2_public_key_ns.pem
+        # If MCUBOOT_GENERATE_SIGNING_KEYPAIR=ON then the command should depend on that
+        # to make sure that the key is generated and copied to the MCUBOOT_KEY_NS path.
+        DEPENDS $<IF:$<BOOL:${MCUBOOT_GENERATE_SIGNING_KEYPAIR}>,generated_private_key,>
+        COMMAND ${Python3_EXECUTABLE} ${MCUBOOT_PATH}/scripts/imgtool.py
+            getpub
+            -k $<IF:$<BOOL:${TFM_DUMMY_PROVISIONING}>,${MCUBOOT_DUMMY_KEY_NS},${MCUBOOT_KEY_NS}>
+            -e pem
+            -o bl2_public_key_ns.pem
+        COMMAND ${CMAKE_COMMAND} -E copy bl2_public_key_ns.pem $<TARGET_FILE_DIR:bl2>
+    )
+
     set(IMAGE_TYPE "S_IMAGE")
     set(FLASH_AREA_NUM ${MCUBOOT_S_IMAGE_FLASH_AREA_NUM})
     if (MCUBOOT_IMAGE_NUMBER GREATER 1)
