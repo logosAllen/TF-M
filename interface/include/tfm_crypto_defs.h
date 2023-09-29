@@ -65,17 +65,15 @@ struct tfm_crypto_pack_iovec {
  *        nine groups (Random, Key management, Hash, MAC, Cipher, AEAD,
  *        Asym sign, Asym encrypt, Key derivation).
  */
-enum tfm_crypto_group_id {
-    TFM_CRYPTO_GROUP_ID_RANDOM = 0x0,
-    TFM_CRYPTO_GROUP_ID_KEY_MANAGEMENT,
-    TFM_CRYPTO_GROUP_ID_HASH,
-    TFM_CRYPTO_GROUP_ID_MAC,
-    TFM_CRYPTO_GROUP_ID_CIPHER,
-    TFM_CRYPTO_GROUP_ID_AEAD,
-    TFM_CRYPTO_GROUP_ID_ASYM_SIGN,
-    TFM_CRYPTO_GROUP_ID_ASYM_ENCRYPT,
-    TFM_CRYPTO_GROUP_ID_KEY_DERIVATION,
-};
+#define TFM_CRYPTO_GROUP_ID_RANDOM            0x0U
+#define TFM_CRYPTO_GROUP_ID_KEY_MANAGEMENT    0x1U
+#define TFM_CRYPTO_GROUP_ID_HASH              0x2U
+#define TFM_CRYPTO_GROUP_ID_MAC               0x3U
+#define TFM_CRYPTO_GROUP_ID_CIPHER            0x4U
+#define TFM_CRYPTO_GROUP_ID_AEAD              0x5U
+#define TFM_CRYPTO_GROUP_ID_ASYM_SIGN         0x6U
+#define TFM_CRYPTO_GROUP_ID_ASYM_ENCRYPT      0x7U
+#define TFM_CRYPTO_GROUP_ID_KEY_DERIVATION    0x8U
 
 /* Set of X macros describing each of the available PSA Crypto APIs */
 #define KEY_MANAGEMENT_FUNCS                       \
@@ -161,9 +159,11 @@ enum tfm_crypto_group_id {
 #define RANDOM_FUNCS                               \
     X(TFM_CRYPTO_GENERATE_RANDOM)
 
-/**
- * \brief Define function IDs in each group. The function ID will be encoded into
- *        tfm_crypto_func_sid below. Each group is defined as a dedicated enum
+/*
+ * Define function IDs in each group. The function ID will be encoded into
+ * tfm_crypto_func_sid below. Each group is defined as a dedicated enum.
+ * Avoid using the following enums belong to each specific group. Those enums are defined to
+ * automatically generate the func IDs. Use tfm_crypto_func_sid instead.
  */
 #define X(func_id)    func_id,
 enum tfm_crypto_key_management_func_id {
@@ -195,18 +195,22 @@ enum tfm_crypto_random_func_id {
 };
 #undef X
 
+/* Masks of function ID and Group ID of Crypto APIs */
+#define FUNC_ID_MASK         (0xFFU)
+#define GROUP_ID_MASK        (0xFFU)
+
 /**
  * \brief This macro is used to encode a function ID in a 16-bit value as the
  *        top 8 bits towards the MSB
  */
-#define FUNC_ID(func_id)    (((func_id) & 0xFF) << 8)
+#define FUNC_ID(func_id)                       ((uint16_t)((uint16_t)(func_id) & FUNC_ID_MASK) << 8)
 
 /**
  * \brief This macro is used to extract the group_id from an encoded function_id
  *        by accessing the low 8 bits towards the LSB
  */
-#define TFM_CRYPTO_GET_GROUP_ID(_function_id)    \
-                        ((enum tfm_crypto_group_id)((_function_id) & 0xFF))
+#define TFM_CRYPTO_GET_GROUP_ID(_function_id)  ((uint16_t)((uint16_t)(_function_id) & FUNC_ID_MASK))
+
 /**
  * \brief This type defines numerical progressive values identifying a function API
  *        exposed through the interfaces (S or NS). It's used to dispatch the requests
@@ -223,49 +227,53 @@ enum tfm_crypto_random_func_id {
  */
 enum tfm_crypto_func_sid {
 
-#define X(func_id)      func_id ## _SID = (uint16_t)((FUNC_ID(func_id)) | \
-                                   (TFM_CRYPTO_GROUP_ID_KEY_MANAGEMENT & 0xFF)),
+#define X(func_id)      func_id ## _SID = \
+                                   (uint16_t)((FUNC_ID(func_id)) | \
+                                              (TFM_CRYPTO_GROUP_ID_KEY_MANAGEMENT & GROUP_ID_MASK)),
 
     KEY_MANAGEMENT_FUNCS
 
 #undef X
 #define X(func_id)      func_id ## _SID = (uint16_t)((FUNC_ID(func_id)) | \
-                                            (TFM_CRYPTO_GROUP_ID_HASH & 0xFF)),
+                                                     (TFM_CRYPTO_GROUP_ID_HASH & GROUP_ID_MASK)),
     HASH_FUNCS
 
 #undef X
 #define X(func_id)      func_id ## _SID = (uint16_t)((FUNC_ID(func_id)) | \
-                                            (TFM_CRYPTO_GROUP_ID_MAC & 0xFF)),
+                                                     (TFM_CRYPTO_GROUP_ID_MAC & GROUP_ID_MASK)),
     MAC_FUNCS
 
 #undef X
 #define X(func_id)      func_id ## _SID = (uint16_t)((FUNC_ID(func_id)) | \
-                                           (TFM_CRYPTO_GROUP_ID_CIPHER & 0xFF)),
+                                                     (TFM_CRYPTO_GROUP_ID_CIPHER & GROUP_ID_MASK)),
     CIPHER_FUNCS
 
 #undef X
 #define X(func_id)      func_id ## _SID = (uint16_t)((FUNC_ID(func_id)) | \
-                                             (TFM_CRYPTO_GROUP_ID_AEAD & 0xFF)),
+                                                     (TFM_CRYPTO_GROUP_ID_AEAD & GROUP_ID_MASK)),
     AEAD_FUNCS
 
 #undef X
-#define X(func_id)      func_id ## _SID = (uint16_t)((FUNC_ID(func_id)) | \
-                                        (TFM_CRYPTO_GROUP_ID_ASYM_SIGN & 0xFF)),
+#define X(func_id)      func_id ## _SID = \
+                                    (uint16_t)((FUNC_ID(func_id)) | \
+                                               (TFM_CRYPTO_GROUP_ID_ASYM_SIGN & GROUP_ID_MASK)),
     ASYMMETRIC_SIGN_FUNCS
 
 #undef X
-#define X(func_id)      func_id ## _SID = (uint16_t)((FUNC_ID(func_id)) | \
-                                     (TFM_CRYPTO_GROUP_ID_ASYM_ENCRYPT & 0xFF)),
+#define X(func_id)      func_id ## _SID = \
+                                    (uint16_t)((FUNC_ID(func_id)) | \
+                                               (TFM_CRYPTO_GROUP_ID_ASYM_ENCRYPT & GROUP_ID_MASK)),
     AYSMMETRIC_ENCRYPT_FUNCS
 
 #undef X
-#define X(func_id)      func_id ## _SID = (uint16_t)((FUNC_ID(func_id)) | \
-                                   (TFM_CRYPTO_GROUP_ID_KEY_DERIVATION & 0xFF)),
+#define X(func_id)      func_id ## _SID = \
+                                (uint16_t)((FUNC_ID(func_id)) | \
+                                             (TFM_CRYPTO_GROUP_ID_KEY_DERIVATION & GROUP_ID_MASK)),
     KEY_DERIVATION_FUNCS
 
 #undef X
 #define X(func_id)      func_id ## _SID = (uint16_t)((FUNC_ID(func_id)) | \
-                                           (TFM_CRYPTO_GROUP_ID_RANDOM & 0xFF)),
+                                                     (TFM_CRYPTO_GROUP_ID_RANDOM & GROUP_ID_MASK)),
     RANDOM_FUNCS
 
 };
