@@ -18,21 +18,21 @@
 
 /* Initial EXC_RETURN value in LR when a thread is loaded at the first time */
 #define EXC_RETURN_THREAD_PSP                                   \
-        EXC_RETURN_PREFIX | EXC_RETURN_RES1 |                   \
-        EXC_RETURN_S | EXC_RETURN_DCRS |                        \
-        EXC_RETURN_FTYPE | EXC_RETURN_MODE |                    \
-        EXC_RETURN_SPSEL | EXC_RETURN_ES
+        (EXC_RETURN_PREFIX | EXC_RETURN_RES1 |                  \
+         EXC_RETURN_S | EXC_RETURN_DCRS |                       \
+         EXC_RETURN_FTYPE | EXC_RETURN_MODE |                   \
+         EXC_RETURN_SPSEL | EXC_RETURN_ES)
 
 #define EXC_RETURN_THREAD_MSP                                   \
-        EXC_RETURN_PREFIX | EXC_RETURN_RES1 |                   \
-        EXC_RETURN_S | EXC_RETURN_DCRS |                        \
-        EXC_RETURN_FTYPE | EXC_RETURN_MODE |                    \
-        EXC_RETURN_ES
+        (EXC_RETURN_PREFIX | EXC_RETURN_RES1 |                  \
+         EXC_RETURN_S | EXC_RETURN_DCRS |                       \
+         EXC_RETURN_FTYPE | EXC_RETURN_MODE |                   \
+         EXC_RETURN_ES)
 
 #define EXC_RETURN_HANDLER                                      \
-        EXC_RETURN_PREFIX | EXC_RETURN_RES1 |                   \
-        EXC_RETURN_S | EXC_RETURN_DCRS |                        \
-        EXC_RETURN_FTYPE | EXC_RETURN_ES
+        (EXC_RETURN_PREFIX | EXC_RETURN_RES1 |                  \
+         EXC_RETURN_S | EXC_RETURN_DCRS |                       \
+         EXC_RETURN_FTYPE | EXC_RETURN_ES)
 
 /* Exception numbers */
 #define EXC_NUM_THREAD_MODE                     (0)
@@ -59,7 +59,7 @@ extern uint64_t __STACK_SEAL;
  */
 __STATIC_INLINE bool is_return_secure_stack(uint32_t lr)
 {
-    return (lr & EXC_RETURN_S) ? true : false;
+    return ((lr & EXC_RETURN_S) != 0x0UL) ? true : false;
 }
 
 /**
@@ -83,7 +83,7 @@ __STATIC_INLINE bool is_return_secure_stack(uint32_t lr)
  */
 __STATIC_INLINE bool is_default_stacking_rules_apply(uint32_t lr)
 {
-    return (lr & EXC_RETURN_DCRS) ? true : false;
+    return ((lr & EXC_RETURN_DCRS) != 0x0UL) ? true : false;
 }
 
 /**
@@ -97,7 +97,7 @@ __STATIC_INLINE bool is_default_stacking_rules_apply(uint32_t lr)
  */
 __STATIC_INLINE bool is_stack_alloc_fp_space(uint32_t lr)
 {
-    return (lr & EXC_RETURN_FTYPE) ? false : true;
+    return ((lr & EXC_RETURN_FTYPE) != 0x0UL) ? false : true;
 }
 
 /**
@@ -141,7 +141,7 @@ __STATIC_INLINE void tfm_arch_set_msplim(uint32_t msplim)
  */
 __STATIC_INLINE uintptr_t arch_seal_thread_stack(uintptr_t stk)
 {
-    SPM_ASSERT((stk & 0x7) == 0);
+    SPM_ASSERT((stk & 0x7UL) == 0UL);
     stk -= TFM_STACK_SEALED_SIZE;
 
     *((uint32_t *)stk)       = TFM_STACK_SEAL_VALUE;
