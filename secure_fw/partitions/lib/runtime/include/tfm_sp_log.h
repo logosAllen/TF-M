@@ -33,19 +33,19 @@ extern "C" {
 #endif
 
 #if (TFM_PARTITION_LOG_LEVEL == TFM_PARTITION_LOG_LEVEL_DEBUG)
-#define LOG_DBGFMT(...) printf(__VA_ARGS__)
+#define LOG_DBGFMT(...) (void)printf(__VA_ARGS__)
 #else
 #define LOG_DBGFMT(...)
 #endif
 
 #if (TFM_PARTITION_LOG_LEVEL >= TFM_PARTITION_LOG_LEVEL_INFO)
-#define LOG_INFFMT(...) printf(__VA_ARGS__)
+#define LOG_INFFMT(...) (void)printf(__VA_ARGS__)
 #else
 #define LOG_INFFMT(...)
 #endif
 
 #if (TFM_PARTITION_LOG_LEVEL >= TFM_PARTITION_LOG_LEVEL_ERROR)
-#define LOG_ERRFMT(...) printf(__VA_ARGS__)
+#define LOG_ERRFMT(...) (void)printf(__VA_ARGS__)
 #else
 #define LOG_ERRFMT(...)
 #endif
