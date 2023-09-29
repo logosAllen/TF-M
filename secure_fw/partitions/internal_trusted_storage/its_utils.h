@@ -55,7 +55,7 @@ typedef char err_msg[(data_size <= data_buf_size)*2 - 1]
  *
  * \return The least value not less than \p x that is aligned to \p a.
  */
-#define ITS_UTILS_ALIGN(x, a) (((x) + ((a) - 1)) & ~((a) - 1))
+#define ITS_UTILS_ALIGN(x, a) ((size_t)((x) + ((size_t)(a) - 1UL)) & (size_t)(~((size_t)(a) - 1UL)))
 
 /**
  * \brief Checks that a value is aligned to the provided alignment.

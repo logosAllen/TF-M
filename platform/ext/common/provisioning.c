@@ -35,9 +35,9 @@ __PACKED_STRUCT tfm_psa_rot_provisioning_data_t {
 
     uint8_t boot_seed[32];
     uint8_t implementation_id[32];
-    uint8_t cert_ref[32];
-    uint8_t verification_service_url[32];
-    uint8_t profile_definition[32];
+    char cert_ref[32];
+    char verification_service_url[32];
+    char profile_definition[32];
 
     uint8_t entropy_seed[64];
 };
