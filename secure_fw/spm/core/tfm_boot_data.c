@@ -202,7 +202,7 @@ void tfm_core_get_boot_data_handler(uint32_t args[])
 
         if (GET_MAJOR(tlv_entry.tlv_type) == tlv_major) {
             /* Check buffer overflow */
-            if (((ptr - buf_start) + next_tlv_offset) > buf_size) {
+            if (((uint16_t)(ptr - buf_start) + next_tlv_offset) > buf_size) {
                 args[0] = (uint32_t)PSA_ERROR_INVALID_ARGUMENT;
                 return;
             }

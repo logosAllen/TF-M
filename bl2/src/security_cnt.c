@@ -5,11 +5,13 @@
  *
  */
 
+#include <stddef.h>
+#include <stdint.h>
+
 #include "bootutil/security_cnt.h"
 #include "../../platform/include/tfm_plat_nv_counters.h"
 #include "../../platform/include/tfm_plat_defs.h"
 #include "bootutil/fault_injection_hardening.h"
-#include <stdint.h>
 
 #define TFM_BOOT_NV_COUNTER_FIRST    ((uint32_t)PLAT_NV_COUNTER_BL2_0)
 #define TFM_BOOT_NV_COUNTER_MAX      (TFM_BOOT_NV_COUNTER_FIRST + \
@@ -28,7 +30,7 @@ static enum tfm_nv_counter_t get_nv_counter_from_image_id(uint32_t image_id)
     nv_counter = TFM_BOOT_NV_COUNTER_FIRST + image_id;
 
     /* Check the existence of the enumerated counter value */
-    if (nv_counter >= TFM_BOOT_NV_COUNTER_MAX) {
+    if ((uint32_t)nv_counter >= TFM_BOOT_NV_COUNTER_MAX) {
         return TFM_BOOT_NV_COUNTER_MAX;
     }
 
@@ -51,12 +53,12 @@ fih_ret boot_nv_security_counter_get(uint32_t image_id, fih_int *security_cnt)
     uint32_t security_cnt_soft;
 
     /* Check if it's a null-pointer. */
-    if (!security_cnt) {
+    if (security_cnt == NULL) {
         FIH_RET(FIH_FAILURE);
     }
 
     nv_counter = get_nv_counter_from_image_id(image_id);
-    if (nv_counter >= TFM_BOOT_NV_COUNTER_MAX) {
+    if ((uint32_t)nv_counter >= TFM_BOOT_NV_COUNTER_MAX) {
         FIH_RET(FIH_FAILURE);
     }
 
@@ -76,7 +78,7 @@ int32_t boot_nv_security_counter_update(uint32_t image_id,
     enum tfm_plat_err_t err;
 
     nv_counter = get_nv_counter_from_image_id(image_id);
-    if (nv_counter >= TFM_BOOT_NV_COUNTER_MAX) {
+    if ((uint32_t)nv_counter >= TFM_BOOT_NV_COUNTER_MAX) {
         return -1;
     }
 
