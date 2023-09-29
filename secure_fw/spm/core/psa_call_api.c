@@ -26,7 +26,7 @@ static psa_status_t spm_process_io_vectors(struct connection_t *p_connection,
 {
     psa_invec  ivecs_local[PSA_MAX_IOVEC];
     psa_outvec ovecs_local[PSA_MAX_IOVEC];
-    int        i, j;
+    uint8_t    i, j;
     fih_int    fih_rc      = FIH_FAILURE;
     uint32_t   ns_access   = 0;
     size_t     ivec_num    = PARAM_UNPACK_IN_LEN(ctrl_param);
