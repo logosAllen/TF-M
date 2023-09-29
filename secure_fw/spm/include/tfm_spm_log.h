@@ -35,24 +35,24 @@
 #endif
 
 #if (TFM_SPM_LOG_LEVEL == TFM_SPM_LOG_LEVEL_DEBUG)
-#define SPMLOG_DBGMSGVAL(msg, val) spm_log_msgval(msg, sizeof(msg), val)
-#define SPMLOG_DBGMSG(msg) tfm_hal_output_spm_log(msg, sizeof(msg))
+#define SPMLOG_DBGMSGVAL(msg, val) spm_log_msgval((msg), sizeof(msg), (val))
+#define SPMLOG_DBGMSG(msg) tfm_hal_output_spm_log((msg), sizeof(msg))
 #else
 #define SPMLOG_DBGMSGVAL(msg, val)
 #define SPMLOG_DBGMSG(msg)
 #endif
 
 #if (TFM_SPM_LOG_LEVEL >= TFM_SPM_LOG_LEVEL_INFO)
-#define SPMLOG_INFMSGVAL(msg, val) spm_log_msgval(msg, sizeof(msg), val)
-#define SPMLOG_INFMSG(msg) tfm_hal_output_spm_log(msg, sizeof(msg))
+#define SPMLOG_INFMSGVAL(msg, val) spm_log_msgval((msg), sizeof(msg), (val))
+#define SPMLOG_INFMSG(msg) tfm_hal_output_spm_log((msg), sizeof(msg))
 #else
 #define SPMLOG_INFMSGVAL(msg, val)
 #define SPMLOG_INFMSG(msg)
 #endif
 
 #if (TFM_SPM_LOG_LEVEL >= TFM_SPM_LOG_LEVEL_ERROR)
-#define SPMLOG_ERRMSGVAL(msg, val) spm_log_msgval(msg, sizeof(msg), val)
-#define SPMLOG_ERRMSG(msg) tfm_hal_output_spm_log(msg, sizeof(msg))
+#define SPMLOG_ERRMSGVAL(msg, val) spm_log_msgval((msg), sizeof(msg), (val))
+#define SPMLOG_ERRMSG(msg) tfm_hal_output_spm_log((msg), sizeof(msg))
 #else
 #define SPMLOG_ERRMSGVAL(msg, val)
 #define SPMLOG_ERRMSG(msg)
