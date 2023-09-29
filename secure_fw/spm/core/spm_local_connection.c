@@ -18,7 +18,7 @@
  * Bits [2:0] of PSPLIM are reserved in v8m,
  * so PSPLIM has to be 8 bytes aligned when allocating space for connection.
  */
-#define CONNECTION_SIZE        ((sizeof(struct connection_t) + 7) & ~0x7)
+#define CONNECTION_SIZE        ((sizeof(struct connection_t) + 7UL) & (size_t)(~0x7UL))
 #define FIXED_STATIC_HANDLE    ((psa_handle_t)0x1000)
 
 static inline struct connection_t *alloc_conn_from_stack_top(void)
