@@ -82,16 +82,16 @@ extern "C" {
 
 /* Initial attestation and Measured boot service: claim per SW components. */
 /* Bits: 0-2 */
-#define SW_VERSION       0x00
-#define SW_SIGNER_ID     0x01
+#define SW_VERSION       0x00U
+#define SW_SIGNER_ID     0x01U
 /* Reserved              0x02 */
-#define SW_TYPE          0x03
+#define SW_TYPE          0x03U
 /* Bits: 3-5 */
-#define SW_MEASURE_VALUE                0x08
-#define SW_MEASURE_TYPE                 0x09
-#define SW_MEASURE_METADATA             0x0A
-#define SW_MEASURE_VALUE_NON_EXTENDABLE 0x0B
-#define SW_BOOT_RECORD                  0x3F
+#define SW_MEASURE_VALUE                0x08U
+#define SW_MEASURE_TYPE                 0x09U
+#define SW_MEASURE_METADATA             0x0AU
+#define SW_MEASURE_VALUE_NON_EXTENDABLE 0x0BU
+#define SW_BOOT_RECORD                  0x3FU
 
 /* General macros to handle TLV type */
 #define MAJOR_MASK 0xF     /* 4  bit */
