@@ -11,7 +11,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#define ADDR_WORD_UNALIGNED(x)        ((x) & 0x3)
+#define ADDR_WORD_UNALIGNED(x)        ((uint32_t)(x) & 0x3UL)
 
 union composite_addr_t {
     uintptr_t uint_addr;        /* Address as integer value  */

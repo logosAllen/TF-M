@@ -40,25 +40,23 @@
  * Bit width can be increased to match STATIC_HANDLE_NUM_LIMIT,
  * current allowed maximum bit width is 8 for 256 handles.
  */
-#define STATIC_HANDLE_IDX_BIT_WIDTH     5
+#define STATIC_HANDLE_IDX_BIT_WIDTH     5U
 #define STATIC_HANDLE_IDX_MASK \
     (uint32_t)((1UL << STATIC_HANDLE_IDX_BIT_WIDTH) - 1)
 #define GET_INDEX_FROM_STATIC_HANDLE(handle) \
     (uint32_t)((handle) & STATIC_HANDLE_IDX_MASK)
 
-#define STATIC_HANDLE_VER_BIT_WIDTH     8
-#define STATIC_HANDLE_VER_OFFSET        8
+#define STATIC_HANDLE_VER_BIT_WIDTH     8U
+#define STATIC_HANDLE_VER_OFFSET        8U
 #define STATIC_HANDLE_VER_MASK \
     (uint32_t)((1UL << STATIC_HANDLE_VER_BIT_WIDTH) - 1)
 #define GET_VERSION_FROM_STATIC_HANDLE(handle) \
-    (uint32_t)(((handle) >> STATIC_HANDLE_VER_OFFSET) & STATIC_HANDLE_VER_MASK)
+    (uint32_t)(((uint32_t)(handle) >> STATIC_HANDLE_VER_OFFSET) & STATIC_HANDLE_VER_MASK)
 
 /* Validate the static handle indicator bit */
 #define STATIC_HANDLE_INDICATOR_OFFSET  30
 #define IS_STATIC_HANDLE(handle) \
-    ((handle) & (1UL << STATIC_HANDLE_INDICATOR_OFFSET))
-
-#define SPM_INVALID_PARTITION_IDX       (~0U)
+    ((uint32_t)(handle) & (1UL << STATIC_HANDLE_INDICATOR_OFFSET))
 
 /* Get partition by thread or context data */
 #define GET_THRD_OWNER(x)        TO_CONTAINER(x, struct partition_t, thrd)

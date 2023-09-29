@@ -42,13 +42,13 @@
 #endif /* TFM_MEASURED_BOOT_API */
 
 /* Firmware Update specific macros */
-#define TLV_MAJOR_FWU   0x2
-#define MODULE_MASK     0x3F           /* 6 bit */
-#define CLAIM_MASK      0x3F           /* 6 bit */
+#define TLV_MAJOR_FWU   0x2U
+#define MODULE_MASK     0x3FU           /* 6 bit */
+#define CLAIM_MASK      0x3FU           /* 6 bit */
 
 #define SET_FWU_MINOR(sw_module, claim)  \
-                     ((uint16_t)((sw_module & MODULE_MASK) << 6) | \
-                      (uint16_t)(claim & CLAIM_MASK))
+                     ((uint16_t)(((sw_module) & MODULE_MASK) << 6) | \
+                      (uint16_t)((claim) & CLAIM_MASK))
 
 #ifdef TFM_PARTITION_FIRMWARE_UPDATE
 extern int boot_add_data_to_shared_area(uint8_t        major_type,

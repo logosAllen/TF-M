@@ -100,7 +100,7 @@ enum attest_token_err_t {
  * never changes. Only the nonce is included. The nonce is under
  * the callers control unlike the other claims.
  */
-#define TOKEN_OPT_OMIT_CLAIMS        0x40000000
+#define TOKEN_OPT_OMIT_CLAIMS        0x40000000UL
 
 /**
  * A special test mode where a proper signature is not produced. In
@@ -109,7 +109,7 @@ enum attest_token_err_t {
  * verify all of the SW stack except the public signature part. The
  * token has no security value in this mode because anyone can
  * replicate it. */
-#define TOKEN_OPT_SHORT_CIRCUIT_SIGN 0x80000000
+#define TOKEN_OPT_SHORT_CIRCUIT_SIGN 0x80000000UL
 
 /**
  * The context for creating an attestation token.  The caller of
