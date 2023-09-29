@@ -182,10 +182,14 @@ if(BL2)
             DESTINATION ${INSTALL_IMAGE_SIGNING_DIR}/layout_files)
         install(FILES $<IF:$<BOOL:${TFM_DUMMY_PROVISIONING}>,${MCUBOOT_DUMMY_KEY_S},${MCUBOOT_KEY_S}>
             DESTINATION ${INSTALL_IMAGE_SIGNING_DIR}/keys)
+        install(FILES $<TARGET_FILE_DIR:bl2>/bl2_public_key_s.pem
+            DESTINATION ${INSTALL_IMAGE_SIGNING_DIR}/keys)
         if(MCUBOOT_IMAGE_NUMBER GREATER 1)
             install(FILES $<TARGET_OBJECTS:signing_layout_ns>
                     DESTINATION ${INSTALL_IMAGE_SIGNING_DIR}/layout_files)
             install(FILES $<IF:$<BOOL:${TFM_DUMMY_PROVISIONING}>,${MCUBOOT_DUMMY_KEY_NS},${MCUBOOT_KEY_NS}>
+                    DESTINATION ${INSTALL_IMAGE_SIGNING_DIR}/keys)
+            install(FILES $<TARGET_FILE_DIR:bl2>/bl2_public_key_ns.pem
                     DESTINATION ${INSTALL_IMAGE_SIGNING_DIR}/keys)
         endif()
     endif()
