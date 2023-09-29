@@ -44,28 +44,28 @@ extern "C" {
 
 #if MCUBOOT_LOG_LEVEL >= MCUBOOT_LOG_LEVEL_ERROR
 #define MCUBOOT_LOG_ERR(_fmt, ...)                  \
-    printf("[ERR] " _fmt "\r\n", ##__VA_ARGS__)
+    (void)printf("[ERR] " _fmt "\r\n", ##__VA_ARGS__)
 #else
 #define MCUBOOT_LOG_ERR(...) IGNORE(__VA_ARGS__)
 #endif
 
 #if MCUBOOT_LOG_LEVEL >= MCUBOOT_LOG_LEVEL_WARNING
 #define MCUBOOT_LOG_WRN(_fmt, ...)                  \
-    printf("[WRN] " _fmt "\r\n", ##__VA_ARGS__)
+    (void)printf("[WRN] " _fmt "\r\n", ##__VA_ARGS__)
 #else
 #define MCUBOOT_LOG_WRN(...) IGNORE(__VA_ARGS__)
 #endif
 
 #if MCUBOOT_LOG_LEVEL >= MCUBOOT_LOG_LEVEL_INFO
 #define MCUBOOT_LOG_INF(_fmt, ...)                  \
-    printf("[INF] " _fmt "\r\n", ##__VA_ARGS__)
+    (void)printf("[INF] " _fmt "\r\n", ##__VA_ARGS__)
 #else
 #define MCUBOOT_LOG_INF(...) IGNORE(__VA_ARGS__)
 #endif
 
 #if MCUBOOT_LOG_LEVEL >= MCUBOOT_LOG_LEVEL_DEBUG
 #define MCUBOOT_LOG_DBG(_fmt, ...)                  \
-    printf("[DBG] " _fmt "\r\n", ##__VA_ARGS__)
+    (void)printf("[DBG] " _fmt "\r\n", ##__VA_ARGS__)
 #else
 #define MCUBOOT_LOG_DBG(...) IGNORE(__VA_ARGS__)
 #endif
