@@ -35,9 +35,9 @@ __PACKED_STRUCT tfm_psa_rot_provisioning_data_t {
 
     uint8_t boot_seed[32];
     uint8_t implementation_id[32];
-    uint8_t cert_ref[32];
-    uint8_t verification_service_url[32];
-    uint8_t profile_definition[32];
+    char cert_ref[32];
+    char verification_service_url[32];
+    char profile_definition[32];
 
     uint8_t entropy_seed[64];
 };
@@ -223,19 +223,19 @@ enum tfm_plat_err_t provision_psa_rot(void)
     }
     err = tfm_plat_otp_write(PLAT_OTP_ID_CERT_REF,
                              sizeof(psa_rot_prov_data.cert_ref),
-                             psa_rot_prov_data.cert_ref);
+                             (const uint8_t *)psa_rot_prov_data.cert_ref);
     if (err != TFM_PLAT_ERR_SUCCESS) {
         return err;
     }
     err = tfm_plat_otp_write(PLAT_OTP_ID_VERIFICATION_SERVICE_URL,
                              sizeof(psa_rot_prov_data.verification_service_url),
-                             psa_rot_prov_data.verification_service_url);
+                             (const uint8_t *)psa_rot_prov_data.verification_service_url);
     if (err != TFM_PLAT_ERR_SUCCESS) {
         return err;
     }
     err = tfm_plat_otp_write(PLAT_OTP_ID_PROFILE_DEFINITION,
                              sizeof(psa_rot_prov_data.profile_definition),
-                             psa_rot_prov_data.profile_definition);
+                             (const uint8_t *)psa_rot_prov_data.profile_definition);
     if (err != TFM_PLAT_ERR_SUCCESS) {
         return err;
     }

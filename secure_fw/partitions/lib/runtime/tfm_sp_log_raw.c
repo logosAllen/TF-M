@@ -83,7 +83,7 @@ static int _tfm_hex_num_output(struct formatted_buffer_t *pb, uint32_t num,
     uint32_t k = 0;
 
     do {
-        num_buff[k++] = hex_digits[num & 0x0f];
+        num_buff[k++] = hex_digits[num & 0x0FU];
         num >>= 4;
     } while (num);
 

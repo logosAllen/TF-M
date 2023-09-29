@@ -27,7 +27,7 @@ static void to_hex(uint32_t value, char msg[])
     msg[i--] = '\n';
     msg[i--] = '\r';
     for (; i > 1; i--, value >>= 4) {
-        msg[i] = HEX_TABLE[value & 0xF];
+        msg[i] = HEX_TABLE[value & 0xFU];
     }
     msg[i--] = 'x';
     msg[i--] = '0';
@@ -38,7 +38,7 @@ int32_t spm_log_msgval(const char *msg, size_t len, uint32_t value)
     int32_t result_msg = 0, result_val;
     char value_str[MAX_DIGIT_BITS];
 
-    if (msg && len) {
+    if ((msg != NULL) && (len != 0UL)) {
         result_msg = tfm_hal_output_spm_log(msg, len);
         if (result_msg < TFM_HAL_SUCCESS) {
             return result_msg;
