@@ -40,13 +40,13 @@
  * bit 3:  reserved for invec[0].
  */
 
-#define IOVEC_STATUS_BITS              4   /* Each vector occupies 4 bits. */
-#define OUTVEC_IDX_BASE                4   /*
-                                            * Base index of outvec.
-                                            * There are four invecs in front of
-                                            * outvec.
-                                            */
-#define INVEC_IDX_BASE                 0   /* Base index of invec. */
+#define IOVEC_STATUS_BITS              4U   /* Each vector occupies 4 bits. */
+#define OUTVEC_IDX_BASE                4U   /*
+                                             * Base index of outvec.
+                                             * There are four invecs in front of
+                                             * outvec.
+                                             */
+#define INVEC_IDX_BASE                 0U   /* Base index of invec. */
 
 #define IOVEC_MAPPED_BIT               (1U << 0)
 #define IOVEC_UNMAPPED_BIT             (1U << 1)
