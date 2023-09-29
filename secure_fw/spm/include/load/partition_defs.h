@@ -19,9 +19,9 @@
 #define INVALID_PARTITION_ID                    (~0U)
 
 /* Encode a magic number into version for validating partition info */
-#define PARTITION_INFO_VERSION_MASK             (0x0000FFFF)
-#define PARTITION_INFO_MAGIC_MASK               (0xFFFF0000)
-#define PARTITION_INFO_MAGIC                    (0x5F5F0000)
+#define PARTITION_INFO_VERSION_MASK             (0x0000FFFFUL)
+#define PARTITION_INFO_MAGIC_MASK               (0xFFFF0000UL)
+#define PARTITION_INFO_MAGIC                    (0x5F5F0000UL)
 
 /*
  * Partition flag start
@@ -39,18 +39,19 @@
  * TZ,  bit[11]:         NS Agent TZ or not          1: NS Agent TZ       0: Not
  * RES, bits[31:12]:     20 bits reserved            0
  */
-#define PARTITION_PRI_HIGHEST                   (0x0)
-#define PARTITION_PRI_HIGH                      (0xF)
-#define PARTITION_PRI_NORMAL                    (0x1F)
-#define PARTITION_PRI_LOW                       (0x7F)
-#define PARTITION_PRI_LOWEST                    (0xFF)
-#define PARTITION_PRI_MASK                      (0xFF)
+#define PARTITION_PRI_HIGHEST                   (0x0U)
+#define PARTITION_PRI_HIGH                      (0xFU)
+#define PARTITION_PRI_NORMAL                    (0x1FU)
+#define PARTITION_PRI_LOW                       (0x7FU)
+#define PARTITION_PRI_LOWEST                    (0xFFU)
+#define PARTITION_PRI_MASK                      (0xFFU)
 
 #define PARTITION_MODEL_PSA_ROT                 (1UL << 8)
 #define PARTITION_MODEL_IPC                     (1UL << 9)
 
 #define PARTITION_NS_AGENT_MB                   (1UL << 10)
 #define PARTITION_NS_AGENT_TZ                   (1UL << 11)
+#define PARTITION_NS_AGENT                      (PARTITION_NS_AGENT_MB | PARTITION_NS_AGENT_TZ)
 
 #define PARTITION_PRIORITY(flag)                ((flag) & PARTITION_PRI_MASK)
 #define TO_THREAD_PRIORITY(x)                   (x)
@@ -61,24 +62,20 @@
 #define PTR_TO_REFERENCE(x)                     (uintptr_t)(x)
 #define REFERENCE_TO_PTR(x, t)                  (t)(x)
 
-#define IS_PSA_ROT(pldi)                        (!!((pldi)->flags \
-                                                     & PARTITION_MODEL_PSA_ROT))
-#define IS_IPC_MODEL(pldi)                      (!!((pldi)->flags \
-                                                     & PARTITION_MODEL_IPC))
-#define IS_NS_AGENT(pldi)                       (!!((pldi)->flags \
-                                                     & (PARTITION_NS_AGENT_MB | PARTITION_NS_AGENT_TZ)))
+#define IS_PSA_ROT(pldi)                        (((pldi)->flags & PARTITION_MODEL_PSA_ROT) != 0UL)
+#define IS_IPC_MODEL(pldi)                      (((pldi)->flags & PARTITION_MODEL_IPC) != 0UL)
+#define IS_NS_AGENT_TZ(pldi)                    (((pldi)->flags & PARTITION_NS_AGENT_TZ) != 0UL)
+#define IS_NS_AGENT(pldi)                       (((pldi)->flags & PARTITION_NS_AGENT) != 0UL)
 #ifdef CONFIG_TFM_USE_TRUSTZONE
-#define IS_NS_AGENT_TZ(pldi)                    (!!((pldi)->flags & PARTITION_NS_AGENT_TZ))
+#define IS_NS_AGENT_TZ(pldi)                    (((pldi)->flags & PARTITION_NS_AGENT_TZ) != 0UL)
 #else
 #define IS_NS_AGENT_TZ(pldi)                    false
 #endif
 #ifdef TFM_PARTITION_NS_AGENT_MAILBOX
-#define IS_NS_AGENT_MAILBOX(pldi)               (!!((pldi)->flags & PARTITION_NS_AGENT_MB))
+#define IS_NS_AGENT_MAILBOX(pldi)               (((pldi)->flags & PARTITION_NS_AGENT_MB) != 0UL)
 #else
 #define IS_NS_AGENT_MAILBOX(pldi)               false
 #endif
-
-#define PARTITION_TYPE_TO_INDEX(type)           (!!((type) & PARTITION_NS_AGENT_TZ))
 
 /* Partition flag end */
 
