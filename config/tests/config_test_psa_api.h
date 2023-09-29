@@ -12,12 +12,12 @@
 
 /* Size of input buffer in platform service */
 #ifndef PLATFORM_SERVICE_INPUT_BUFFER_SIZE
-#define PLATFORM_SERVICE_INPUT_BUFFER_SIZE     64
+#define PLATFORM_SERVICE_INPUT_BUFFER_SIZE     64U
 #endif
 
 /* Size of output buffer in platform service */
 #ifndef PLATFORM_SERVICE_OUTPUT_BUFFER_SIZE
-#define PLATFORM_SERVICE_OUTPUT_BUFFER_SIZE    64
+#define PLATFORM_SERVICE_OUTPUT_BUFFER_SIZE    64U
 #endif
 
 /* The stack size of the Platform Secure Partition */

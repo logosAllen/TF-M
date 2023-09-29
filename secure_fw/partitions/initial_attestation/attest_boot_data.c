@@ -259,7 +259,7 @@ attest_encode_sw_components_array(QCBOREncodeContext *encode_ctx,
         }
 
         (*cnt)++;
-        if (*cnt == 1) {
+        if (*cnt == 1UL) {
             /* Open array which stores SW components claims. */
             if (map_label != NULL) {
                 QCBOREncode_OpenArrayInMapN(encode_ctx, *map_label);
@@ -297,7 +297,7 @@ attest_encode_sw_components_array(QCBOREncodeContext *encode_ctx,
         return PSA_ATTEST_ERR_INVALID_INPUT;
     }
 
-    *cnt = 0;
+    *cnt = 0UL;
 
     /* Extract all boot records (measurements) from the boot status information
      * that was received from the secure bootloader.
@@ -316,7 +316,7 @@ attest_encode_sw_components_array(QCBOREncodeContext *encode_ctx,
             return PSA_ATTEST_ERR_CLAIM_UNAVAILABLE;
         } else if ((found == 1) && (tlv_id == SW_BOOT_RECORD)) {
             (*cnt)++;
-            if (*cnt == 1) {
+            if (*cnt == 1UL) {
                 /* Open array which stores SW components claims. */
                 if (map_label != NULL) {
                     QCBOREncode_OpenArrayInMapN(encode_ctx, *map_label);
@@ -332,7 +332,7 @@ attest_encode_sw_components_array(QCBOREncodeContext *encode_ctx,
     }
 #endif /* TFM_PARTITION_MEASURED_BOOT */
 
-    if (*cnt != 0) {
+    if (*cnt != 0UL) {
         /* Close array which stores SW components claims. */
         QCBOREncode_CloseArray(encode_ctx);
     }

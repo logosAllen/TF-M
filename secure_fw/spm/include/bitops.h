@@ -11,5 +11,5 @@
 
 /* Check if there is only one bit available in a 32bit number */
 #define IS_ONLY_ONE_BIT_IN_UINT32(n)                          \
-                  (((uint32_t)(n) != 0UL) && (((uint32_t)(n) & ((uint32_t)(n)-1)) == 0UL))
+                  (((uint32_t)(n) != 0UL) && (((uint32_t)(n) & ((uint32_t)(n)-1U)) == 0UL))
 #endif /* __BITOPS_H__ */
