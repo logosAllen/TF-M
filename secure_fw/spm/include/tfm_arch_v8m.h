@@ -35,9 +35,9 @@
          EXC_RETURN_FTYPE | EXC_RETURN_ES)
 
 /* Exception numbers */
-#define EXC_NUM_THREAD_MODE                     (0)
-#define EXC_NUM_SVCALL                          (11)
-#define EXC_NUM_PENDSV                          (14)
+#define EXC_NUM_THREAD_MODE                     (0U)
+#define EXC_NUM_SVCALL                          (11U)
+#define EXC_NUM_PENDSV                          (14U)
 
 /* Disable NS exceptions by setting NS PRIMASK to 1 */
 #define TFM_NS_EXC_DISABLE()    __TZ_set_PRIMASK_NS(1)
@@ -145,7 +145,7 @@ __STATIC_INLINE uintptr_t arch_seal_thread_stack(uintptr_t stk)
     stk -= TFM_STACK_SEALED_SIZE;
 
     *((uint32_t *)stk)       = TFM_STACK_SEAL_VALUE;
-    *((uint32_t *)(stk + 4)) = TFM_STACK_SEAL_VALUE;
+    *((uint32_t *)(stk + 4UL)) = TFM_STACK_SEAL_VALUE;
 
     return stk;
 }

@@ -24,7 +24,7 @@
 #define TFM_PS_NV_COUNTER_2        PLAT_NV_COUNTER_PS_1
 #define TFM_PS_NV_COUNTER_3        PLAT_NV_COUNTER_PS_2
 
-#define PS_NV_COUNTER_SIZE         4 /* In bytes */
+#define PS_NV_COUNTER_SIZE         4U /* In bytes */
 
 #ifdef __cplusplus
 extern "C" {

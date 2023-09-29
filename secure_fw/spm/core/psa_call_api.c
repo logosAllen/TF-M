@@ -27,7 +27,7 @@ static psa_status_t spm_process_io_vectors(struct connection_t *p_connection,
 {
     psa_invec  ivecs_local[PSA_MAX_IOVEC];
     psa_outvec ovecs_local[PSA_MAX_IOVEC];
-    int        i, j;
+    uint8_t    i, j;
     fih_int    fih_rc      = FIH_FAILURE;
     uint32_t   ns_access   = 0;
     size_t     ivec_num    = PARAM_UNPACK_IN_LEN(ctrl_param);
@@ -79,8 +79,8 @@ static psa_status_t spm_process_io_vectors(struct connection_t *p_connection,
      * double-fetch inconsistency.
      * Overflow is checked in tfm_hal_memory_check functions.
      */
-    for (i = 0; i + 1 < ivec_num; i++) {
-        for (j = i + 1; j < ivec_num; j++) {
+    for (i = 0; (i + 1U) < ivec_num; i++) {
+        for (j = i + 1U; j < ivec_num; j++) {
             if (!((char *) ivecs_local[j].base + ivecs_local[j].len <=
                   (char *) ivecs_local[i].base ||
                   (char *) ivecs_local[j].base >=

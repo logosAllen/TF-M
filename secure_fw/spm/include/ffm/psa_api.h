@@ -40,13 +40,13 @@
  * bit 3:  reserved for invec[0].
  */
 
-#define IOVEC_STATUS_BITS              4   /* Each vector occupies 4 bits. */
-#define OUTVEC_IDX_BASE                4   /*
-                                            * Base index of outvec.
-                                            * There are four invecs in front of
-                                            * outvec.
-                                            */
-#define INVEC_IDX_BASE                 0   /* Base index of invec. */
+#define IOVEC_STATUS_BITS              4U   /* Each vector occupies 4 bits. */
+#define OUTVEC_IDX_BASE                4U   /*
+                                             * Base index of outvec.
+                                             * There are four invecs in front of
+                                             * outvec.
+                                             */
+#define INVEC_IDX_BASE                 0U   /* Base index of invec. */
 
 #define IOVEC_MAPPED_BIT               (1UL << 0)
 #define IOVEC_UNMAPPED_BIT             (1UL << 1)
@@ -64,13 +64,13 @@
 
 #define SET_IOVEC_MAPPED(handle, iovec_idx)     \
     (((handle)->iovec_status) |= (IOVEC_MAPPED_BIT <<   \
-                              ((iovec_idx) * IOVEC_STATUS_BITS)))
+                              ((uint8_t)(iovec_idx) * IOVEC_STATUS_BITS)))
 #define SET_IOVEC_UNMAPPED(handle, iovec_idx)   \
     (((handle)->iovec_status) |= (IOVEC_UNMAPPED_BIT << \
-                              ((iovec_idx) * IOVEC_STATUS_BITS)))
+                              ((uint8_t)(iovec_idx) * IOVEC_STATUS_BITS)))
 #define SET_IOVEC_ACCESSED(handle, iovec_idx)   \
     (((handle)->iovec_status) |= (IOVEC_ACCESSED_BIT << \
-                              ((iovec_idx) * IOVEC_STATUS_BITS)))
+                              ((uint8_t)(iovec_idx) * IOVEC_STATUS_BITS)))
 
 #endif /* PSA_FRAMEWORK_HAS_MM_IOVEC */
 
