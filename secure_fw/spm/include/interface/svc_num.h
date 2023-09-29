@@ -47,7 +47,7 @@
 #define TFM_SVC_NUM_PSA_API_POS         5U
 #define TFM_SVC_NUM_PSA_API_MSK         (1UL << TFM_SVC_NUM_PSA_API_POS)
 
-#define TFM_SVC_NUM_INDEX_MSK           (0x1F)
+#define TFM_SVC_NUM_INDEX_MSK           (0x1FU)
 
 /* SVC number constructors */
 
@@ -103,8 +103,8 @@
 #define TFM_SVC_AGENT_PSA_CALL          TFM_SVC_NUM_PSA_API_THREAD(20)
 #define TFM_SVC_AGENT_PSA_CONNECT       TFM_SVC_NUM_PSA_API_THREAD(21)
 
-#define TFM_SVC_IS_PLATFORM(svc_num)        (!!((svc_num) & TFM_SVC_NUM_PLATFORM_MSK))
-#define TFM_SVC_IS_HANDLER_MODE(svc_num)    (!!((svc_num) & TFM_SVC_NUM_HANDLER_MODE_MSK))
+#define TFM_SVC_IS_PLATFORM(svc_num)        (((svc_num) & TFM_SVC_NUM_PLATFORM_MSK) != 0U)
+#define TFM_SVC_IS_HANDLER_MODE(svc_num)    (((svc_num) & TFM_SVC_NUM_HANDLER_MODE_MSK) != 0U)
 #define TFM_SVC_IS_PSA_API(svc_num)         (((svc_num) & (TFM_SVC_NUM_PLATFORM_MSK | \
                                                            TFM_SVC_NUM_PSA_API_MSK)) \
                                                                          == TFM_SVC_NUM_PSA_API_MSK)
