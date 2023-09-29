@@ -60,7 +60,7 @@ __root
 const struct partition_tfm_sp_ns_agent_tz_load_info_t
     tfm_sp_ns_agent_tz_load __attribute__((used, section(".part_load_priority_lowest"))) = {
     .load_info = {
-        .psa_ff_ver                 = 0x0100 | PARTITION_INFO_MAGIC,
+        .psa_ff_ver                 = 0x0100UL | PARTITION_INFO_MAGIC,
         .pid                        = 0,
         .flags                      = (PARTITION_PRI_LOWEST - 1)
                                     | PARTITION_MODEL_IPC

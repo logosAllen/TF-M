@@ -77,7 +77,7 @@ psa_signal_t tfm_spm_partition_psa_wait(psa_signal_t signal_mask,
      * signals.
      */
     if ((partition->signals_allowed != 0UL) &&
-        (partition->signals_allowed & signal_mask) == 0) {
+        (partition->signals_allowed & signal_mask) == 0UL) {
         tfm_core_panic();
     }
 
@@ -132,14 +132,14 @@ psa_status_t tfm_spm_partition_psa_get(psa_signal_t signal, psa_msg_t *msg)
      * been set. The caller must call this function after an RoT Service signal
      * is returned by psa_wait().
      */
-    if (partition->signals_asserted == 0) {
+    if (partition->signals_asserted == 0UL) {
         tfm_core_panic();
     }
 
     /*
      * It is a fatal error if the RoT Service signal is not currently asserted.
      */
-    if ((partition->signals_asserted & signal) == 0) {
+    if ((partition->signals_asserted & signal) == 0UL) {
         tfm_core_panic();
     }
 
@@ -244,7 +244,7 @@ psa_status_t tfm_spm_partition_psa_reply(psa_handle_t msg_handle,
              * Any output vectors that are still mapped will report that
              * zero bytes have been written.
              */
-            for (int i = OUTVEC_IDX_BASE; i < PSA_MAX_IOVEC * 2; i++) {
+            for (uint8_t i = OUTVEC_IDX_BASE; i < PSA_MAX_IOVEC * 2U; i++) {
                 if (IOVEC_IS_MAPPED(handle, i) && (!IOVEC_IS_UNMAPPED(handle, i))) {
                     handle->outvec_written[i - OUTVEC_IDX_BASE] = 0;
                 }
@@ -320,7 +320,7 @@ psa_status_t tfm_spm_partition_psa_clear(void)
      * It is a fatal error if the Secure Partition's doorbell signal is not
      * currently asserted.
      */
-    if ((partition->signals_asserted & PSA_DOORBELL) == 0) {
+    if ((partition->signals_asserted & PSA_DOORBELL) == 0UL) {
         tfm_core_panic();
     }
 

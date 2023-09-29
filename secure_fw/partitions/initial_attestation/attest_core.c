@@ -116,7 +116,7 @@ attest_add_all_sw_components(struct attest_token_encode_ctx *token_ctx)
         return err;
     }
 
-    if (component_cnt == 0) {
+    if (component_cnt == 0UL) {
 #if ATTEST_TOKEN_PROFILE_PSA_IOT_1
         /* Allowed to not have SW components claim, but it must be indicated
          * that this state is intentional. In this case, include the
@@ -644,7 +644,7 @@ attest_create_token(struct q_useful_buf_c *challenge,
     struct attest_token_encode_ctx attest_token_ctx;
     int32_t key_select = 0;
     uint32_t option_flags = 0;
-    int i;
+    uint32_t i;
     int32_t cose_algorithm_id;
 
     attest_err = attest_get_t_cose_algorithm(&cose_algorithm_id);
@@ -728,7 +728,7 @@ initial_attest_get_token(const void *challenge_buf, size_t challenge_size,
         goto error;
     }
 
-    if (token.len == 0) {
+    if (token.len == 0UL) {
         attest_err = PSA_ATTEST_ERR_INVALID_INPUT;
         goto error;
     }

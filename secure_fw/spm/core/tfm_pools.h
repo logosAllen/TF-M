@@ -35,12 +35,12 @@ struct tfm_pool_instance_t {
  *  chunksz     -   chunk size in bytes
  *  num         -   Number of chunks
  */
-#define TFM_POOL_DECLARE(name, chunksz, num)                                \
-    static uint8_t name##_pool_buf[((chunksz) +                             \
-                                   sizeof(struct tfm_pool_chunk_t)) * (num) \
-                                   + sizeof(struct tfm_pool_instance_t)]    \
-                                   __aligned(4);                            \
-    static struct tfm_pool_instance_t *name =                               \
+#define TFM_POOL_DECLARE(name, chunksz, num)                                        \
+    static uint8_t name##_pool_buf[((chunksz) +                                     \
+                                   sizeof(struct tfm_pool_chunk_t)) * (size_t)(num) \
+                                   + sizeof(struct tfm_pool_instance_t)]            \
+                                   __aligned(4);                                    \
+    static struct tfm_pool_instance_t *name =                                       \
                             (struct tfm_pool_instance_t *)name##_pool_buf
 
 /* Get the head size of memory pool */

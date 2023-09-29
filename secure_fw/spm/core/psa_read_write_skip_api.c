@@ -56,7 +56,7 @@ size_t tfm_spm_partition_psa_read(psa_handle_t msg_handle, uint32_t invec_idx,
 
     remaining = handle->msg.in_size[invec_idx] - handle->invec_accessed[invec_idx];
     /* There was no remaining data in this input vector */
-    if (remaining == 0) {
+    if (remaining == 0UL) {
         return 0;
     }
 
@@ -124,7 +124,7 @@ size_t tfm_spm_partition_psa_skip(psa_handle_t msg_handle, uint32_t invec_idx,
 
     remaining = handle->msg.in_size[invec_idx] - handle->invec_accessed[invec_idx];
     /* There was no remaining data in this input vector */
-    if (remaining == 0) {
+    if (remaining == 0UL) {
         return 0;
     }
 
