@@ -12,12 +12,12 @@
 
 /* Size of input buffer in platform service */
 #ifndef PLATFORM_SERVICE_INPUT_BUFFER_SIZE
-#define PLATFORM_SERVICE_INPUT_BUFFER_SIZE     64
+#define PLATFORM_SERVICE_INPUT_BUFFER_SIZE     64U
 #endif
 
 /* Size of output buffer in platform service */
 #ifndef PLATFORM_SERVICE_OUTPUT_BUFFER_SIZE
-#define PLATFORM_SERVICE_OUTPUT_BUFFER_SIZE    64
+#define PLATFORM_SERVICE_OUTPUT_BUFFER_SIZE    64U
 #endif
 
 /* The stack size of the Platform Secure Partition */
@@ -42,7 +42,7 @@
 
 /* The max number of concurrent operations that can be active (allocated) at any time in Crypto */
 #ifndef CRYPTO_CONC_OPER_NUM
-#define CRYPTO_CONC_OPER_NUM                   8
+#define CRYPTO_CONC_OPER_NUM                   8U
 #endif
 
 /* Enable PSA Crypto random number generator module */

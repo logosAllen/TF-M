@@ -57,7 +57,7 @@ psa_status_t its_flash_fs_dblock_compact_block(
     scratch_id = its_flash_fs_mblock_cur_data_scratch_id(fs_ctx, lblock);
 
     /* Check if there are bytes to be compacted */
-    if (size > 0) {
+    if (size > 0UL) {
         /* Move data from source offset in current data block to scratch block
          * destination offset.
          */

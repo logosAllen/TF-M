@@ -55,7 +55,7 @@ static struct its_flash_fs_config_t fs_cfg_its = {
     .flash_dev = &ITS_FLASH_DEV,
     .program_unit = ITS_FLASH_ALIGNMENT,
     .max_file_size = ITS_UTILS_ALIGN(ITS_MAX_ASSET_SIZE, ITS_FLASH_ALIGNMENT),
-    .max_num_files = ITS_NUM_ASSETS + 1, /* Extra file for atomic replacement */
+    .max_num_files = ITS_NUM_ASSETS + 1U, /* Extra file for atomic replacement */
 };
 #endif /* TFM_PARTITION_INTERNAL_TRUSTED_STORAGE */
 
@@ -500,7 +500,7 @@ psa_status_t tfm_its_set(int32_t client_id,
 
         offset += write_size;
         data_length -= write_size;
-    } while (data_length > 0);
+    } while (data_length > 0UL);
 #endif
 
     return status;
@@ -557,7 +557,7 @@ static psa_status_t tfm_its_get_plain(int32_t client_id,
 
         data_offset += read_size;
         data_size -= read_size;
-    } while (data_size > 0);
+    } while (data_size > 0UL);
 #endif /* TFM_PARTITION_INTERNAL_TRUSTED_STORAGE & PSA_FRAMEWORK_HAS_MM_IOVEC */
 
     return PSA_SUCCESS;

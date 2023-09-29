@@ -127,7 +127,7 @@ static psa_status_t its_flash_nor_read(const struct its_flash_fs_config_t *cfg,
 {
     uint32_t addr;
 
-    if (size == 0) {
+    if (size == 0UL) {
         return PSA_SUCCESS;
     }
     addr = get_phys_address(cfg, block_id, offset);
