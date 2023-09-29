@@ -48,10 +48,14 @@
  * Manifest tool will assure this.
  */
 <<<<<<< HEAD
+<<<<<<< HEAD
 #define {{"%-56s"|format("CONFIG_TFM_TOTAL_STACK_SIZE")}} (size_t)({{total_stk.size}})
 =======
 #define {{"%-56s"|format("CONFIG_TFM_TOTAL_STACK_SIZE")}} ({{total_stk.size}})
 >>>>>>> 07f20012f (Fix inapp)
+=======
+#define {{"%-56s"|format("CONFIG_TFM_TOTAL_STACK_SIZE")}} (({{total_stk.size}})UL)
+>>>>>>> bd88fc60d (Enhance data type of operands in arithmetic ops)
 #if (CONFIG_TFM_TOTAL_STACK_SIZE < 2048)
 #undef {{"%-56s"|format("CONFIG_TFM_TOTAL_STACK_SIZE")}}
 #define {{"%-56s"|format("CONFIG_TFM_TOTAL_STACK_SIZE")}} 2048UL

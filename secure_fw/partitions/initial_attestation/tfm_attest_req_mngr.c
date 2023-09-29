@@ -39,7 +39,7 @@ static psa_status_t psa_attest_get_token(const psa_msg_t *msg)
     challenge_size = msg->in_size[0];
 
     if (challenge_size > PSA_INITIAL_ATTEST_CHALLENGE_SIZE_64
-        || challenge_size == 0 || token_buff_size == 0) {
+        || challenge_size == 0UL || token_buff_size == 0UL) {
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
@@ -75,7 +75,7 @@ static psa_status_t psa_attest_get_token(const psa_msg_t *msg)
                                           msg->out_size[0] : sizeof(token_buff);
 
     if (challenge_size > PSA_INITIAL_ATTEST_CHALLENGE_SIZE_64
-        || challenge_size == 0 || token_buff_size == 0) {
+        || challenge_size == 0UL || token_buff_size == 0UL) {
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 

@@ -16,7 +16,7 @@
 #include "its_utils.h"
 
 /* Filesystem-internal flags, which cannot be passed by the caller */
-#define ITS_FLASH_FS_INTERNAL_FLAGS_MASK  (UINT32_MAX - ((1U << 24) - 1))
+#define ITS_FLASH_FS_INTERNAL_FLAGS_MASK  (UINT32_MAX - ((1U << 24) - 1UL))
 /* Flag that indicates the file is to be deleted in the next block update */
 #define ITS_FLASH_FS_FLAG_DELETE          (1U << 24)
 
@@ -63,7 +63,7 @@ static uint32_t its_flash_fs_num_active_dblocks(
     /* Total number of datablocks is the number of dedicated datablocks plus
      * logical datablock 0 stored in the metadata block.
      */
-    if (cfg->num_blocks == 2) {
+    if (cfg->num_blocks == 2U) {
         /* Metadata and data are stored in the same physical block, and the
          * other block is required for power failure safe operation.
          */
@@ -74,7 +74,7 @@ static uint32_t its_flash_fs_num_active_dblocks(
         /* One metadata block and two scratch blocks are reserved. One scratch
          * block for metadata operations and the other for file data operations.
          */
-        return cfg->num_blocks - 2;
+        return cfg->num_blocks - 2U;
     }
 }
 
@@ -109,11 +109,11 @@ static psa_status_t its_flash_fs_validate_config(
      * for power failure safe operation. So, in this case, the minimum number of
      * blocks is 4 (2 metadata block + 2 data blocks).
      */
-    if ((cfg->num_blocks < 2) || (cfg->num_blocks == 3)) {
+    if ((cfg->num_blocks < 2U) || (cfg->num_blocks == 3U)) {
         ret = PSA_ERROR_INVALID_ARGUMENT;
     }
 
-    if (cfg->num_blocks == 2) {
+    if (cfg->num_blocks == 2U) {
         /* Metadata and data are stored in the same physical block */
         if (cfg->max_file_size >
                         cfg->block_size - its_flash_fs_all_metadata_size(cfg)) {
@@ -314,7 +314,7 @@ psa_status_t its_flash_fs_file_write(struct its_flash_fs_ctx_t *fs_ctx,
         }
     }
 
-    if (data_size != 0) {
+    if (data_size != 0UL) {
         /* Write the content into scratch data block */
         err = its_flash_fs_file_write_aligned_data(fs_ctx, &block_meta,
                                                    &file_meta, offset,
@@ -371,7 +371,7 @@ psa_status_t its_flash_fs_file_write(struct its_flash_fs_ctx_t *fs_ctx,
 
     /* Copy the file metadata entries between the two indexes, if necessary */
     if (old_idx != ITS_METADATA_INVALID_INDEX && old_idx != new_idx) {
-        err = its_flash_fs_mblock_cp_file_meta(fs_ctx, idx + 1,
+        err = its_flash_fs_mblock_cp_file_meta(fs_ctx, idx + 1UL,
                                                ITS_UTILS_MAX(new_idx, old_idx));
         if (err != PSA_SUCCESS) {
             return PSA_ERROR_GENERIC_ERROR;
@@ -381,7 +381,7 @@ psa_status_t its_flash_fs_file_write(struct its_flash_fs_ctx_t *fs_ctx,
     }
 
     /* Copy rest of the file metadata entries */
-    err = its_flash_fs_mblock_cp_file_meta(fs_ctx, idx + 1,
+    err = its_flash_fs_mblock_cp_file_meta(fs_ctx, idx + 1UL,
                                            fs_ctx->cfg->max_num_files);
     if (err != PSA_SUCCESS) {
         return PSA_ERROR_GENERIC_ERROR;
@@ -395,7 +395,7 @@ psa_status_t its_flash_fs_file_write(struct its_flash_fs_ctx_t *fs_ctx,
      * located in the logical block 0, that copy has been done while processing
      * the file data.
      */
-    if ((file_meta.lblock != ITS_LOGICAL_DBLOCK0) || (data_size == 0)) {
+    if ((file_meta.lblock != ITS_LOGICAL_DBLOCK0) || (data_size == 0UL)) {
         err = its_flash_fs_mblock_migrate_lb0_data_to_scratch(fs_ctx);
         if (err != PSA_SUCCESS) {
             return PSA_ERROR_GENERIC_ERROR;
@@ -503,7 +503,7 @@ static psa_status_t its_flash_fs_delete_idx(struct its_flash_fs_ctx_t *fs_ctx,
         }
     }
 
-    if (del_file_max_size == 0) {
+    if (del_file_max_size == 0UL) {
         /* If the asset max size is 0, there is no need to compact the data block.
          * Copy the block metadata and the block data to scratch metadata block.
          */
@@ -537,8 +537,8 @@ static psa_status_t its_flash_fs_delete_idx(struct its_flash_fs_ctx_t *fs_ctx,
      * The file metadata and block metadata has been updated into the scratch
      * metadata block, copy the file data to the scratch block.
      */
-    if ((del_file_max_size != 0 && del_file_lblock != ITS_LOGICAL_DBLOCK0) ||
-        (del_file_max_size == 0)) {
+    if ((del_file_max_size != 0UL && del_file_lblock != ITS_LOGICAL_DBLOCK0) ||
+        (del_file_max_size == 0UL)) {
         err = its_flash_fs_mblock_migrate_lb0_data_to_scratch(fs_ctx);
         if (err != PSA_SUCCESS) {
             return PSA_ERROR_GENERIC_ERROR;
