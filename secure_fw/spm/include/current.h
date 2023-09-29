@@ -20,7 +20,7 @@ extern struct partition_t *p_current_partition;
 /* Get current component */
 #define GET_CURRENT_COMPONENT()  p_current_partition
 /* Set current component */
-#define SET_CURRENT_COMPONENT(p) p_current_partition = p
+#define SET_CURRENT_COMPONENT(p) p_current_partition = (p)
 #endif
 
 #endif /* __CURRENT_H__ */
