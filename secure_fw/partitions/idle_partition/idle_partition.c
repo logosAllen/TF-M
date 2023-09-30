@@ -5,13 +5,15 @@
  *
  */
 
+#include <stdbool.h>
+
 #include "cmsis.h"
 #include "fih.h"
 #include "psa/service.h"
 
 void tfm_idle_thread(void)
 {
-    while (1) {
+    while (true) {
         /*
          * There could be other Partitions becoming RUNABLE after wake up.
          * This is a dummy psa_wait to let SPM check possible scheduling.
@@ -26,7 +28,7 @@ void tfm_idle_thread(void)
 #ifdef TFM_FIH_PROFILE_ON
     fih_delay();
 
-    while (1) {
+    while (true) {
         /*
          * There could be other Partitions becoming RUNABLE after wake up.
          * This is a dummy psa_wait to let SPM check possible scheduling.
