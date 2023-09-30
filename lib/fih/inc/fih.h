@@ -8,6 +8,7 @@
 #ifndef __TFM_FIH_H__
 #define __TFM_FIH_H__
 
+#include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
 
@@ -25,7 +26,7 @@
  * together. This also means that comparisons between fih_ints can be verified
  * by doing x == y && x_msk == y_msk.
  *
- * FIH_ENABLE_GLOBAL_FAIL makes all while(1) failure loops redirect to a global
+ * FIH_ENABLE_GLOBAL_FAIL makes all while(true) failure loops redirect to a global
  * failure loop. This loop has mitigations against loop escapes / unlooping.
  * This also means that any unlooping won't immediately continue executing the
  * function that was executing before the failure.
@@ -141,8 +142,8 @@ __attribute__((noinline)) __attribute__((used)) void fih_panic_loop(void);
 #define FIH_PANIC  \
         do { \
             FIH_LABEL("FAILURE_LOOP"); \
-            while (1) {} \
-        } while (0)
+            while (true) {} \
+        } while (false)
 #endif  /* FIH_ENABLE_GLOBAL_FAIL */
 
 /*
@@ -425,7 +426,7 @@ void fih_cfi_decrement(void);
         do { \
             _fih_cfi_ctr = _fih_cfi_step_saved_value; \
             fih_int_validate(_fih_cfi_ctr); \
-        } while(0)
+        } while(false)
 
 #else /* FIH_ENABLE_CFI */
 #define FIH_CFI_PRECALL_BLOCK
@@ -470,7 +471,7 @@ void fih_cfi_decrement(void);
         FIH_CFI_POSTCALL_BLOCK; \
         fih_int_validate(ret); \
         FIH_LABEL("FIH_CALL_END"); \
-    } while (0)
+    } while (false)
 
 /*
  * FIH return changes the state of the internal state machine. If you do a
@@ -481,7 +482,7 @@ void fih_cfi_decrement(void);
     do { \
         FIH_CFI_PRERET; \
         return ret; \
-    } while (0)
+    } while (false)
 
 /*
  * FIH return type macro changes the function return types to fih_int.
@@ -506,9 +507,9 @@ typedef int32_t fih_int;
 
 #define fih_int_encode_zero_equality(x) ((x) == 0 ? 0 : 1)
 
-#define fih_eq(x, y)          ((x) == (y))
+#define fih_eq(x, y)          ((fih_int)(x) == (fih_int)(y))
 
-#define fih_not_eq(x, y)      ((x) != (y))
+#define fih_not_eq(x, y)      ((fih_int)(x) != (fih_int)(y))
 
 #define fih_delay_init()      (0)
 #define fih_delay()
@@ -516,18 +517,18 @@ typedef int32_t fih_int;
 #define FIH_CALL(f, ret, ...) \
     do { \
         (ret) = (f)(__VA_ARGS__); \
-    } while (0)
+    } while (false)
 
 #define FIH_RET(ret) \
     do { \
         return ret; \
-    } while (0)
+    } while (false)
 
 #define FIH_RET_TYPE(type)    type
 
 #define FIH_PANIC do { \
-        while(1) {}; \
-    } while (0)
+        while(true) {}; \
+    } while (false)
 
 #define FIH_CFI_STEP_INIT(x)
 #define FIH_CFI_STEP_DECREMENT()
