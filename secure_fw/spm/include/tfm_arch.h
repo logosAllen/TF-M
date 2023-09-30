@@ -217,7 +217,7 @@ __STATIC_INLINE uint32_t __get_active_exc_num(void)
 }
 
 __attribute__ ((always_inline))
-__STATIC_INLINE void __set_CONTROL_SPSEL(uint32_t SPSEL)
+__STATIC_INLINE void __set_CONTROL_SPSEL(uint8_t SPSEL)
 {
     CONTROL_Type ctrl;
 
@@ -228,7 +228,7 @@ __STATIC_INLINE void __set_CONTROL_SPSEL(uint32_t SPSEL)
 }
 
 __attribute__ ((always_inline))
-__STATIC_INLINE void __set_CONTROL_nPRIV(uint32_t nPRIV)
+__STATIC_INLINE void __set_CONTROL_nPRIV(uint8_t nPRIV)
 {
     CONTROL_Type ctrl;
 

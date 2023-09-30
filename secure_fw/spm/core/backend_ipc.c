@@ -57,11 +57,11 @@ uintptr_t *partition_meta_indicator_pos;
 /*
  * Query the state of current thread.
  */
-static uint32_t query_state(struct thread_t *p_thrd, uint32_t *p_retval)
+static uint8_t query_state(struct thread_t *p_thrd, uint32_t *p_retval)
 {
     struct critical_section_t cs_signal = CRITICAL_SECTION_STATIC_INIT;
     struct partition_t *p_pt = NULL;
-    uint32_t state = p_thrd->state;
+    uint8_t state = p_thrd->state;
     psa_signal_t retval_signals = 0;
 
     /* Get current partition of thread. */
