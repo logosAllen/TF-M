@@ -25,7 +25,7 @@ static const char hex_digits_up[] = {'0', '1', '2', '3', '4', '5', '6', '7',
                                      '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'};
 
 static void _tfm_flush_formatted_buffer(struct formatted_buffer_t *pb,
-                                        uint8_t data)
+                                        char data)
 {
     pb->buf[pb->pos++] = data;
     if (pb->pos >= PRINT_BUFF_SIZE) {
@@ -49,7 +49,7 @@ static int _tfm_string_output(struct formatted_buffer_t *pb,
 }
 
 static int _tfm_dec_num_output(struct formatted_buffer_t *pb,
-                               int32_t num, uint8_t sign)
+                               int32_t num, char sign)
 {
     int count = 0;
     uint8_t num_buff[NUM_BUFF_SIZE] = {0};
@@ -135,8 +135,7 @@ int vprintf(const char *fmt, va_list ap)
                 count += _tfm_string_output(&outputbuf, va_arg(ap, char*));
                 break;
             case 'c':
-                _tfm_flush_formatted_buffer(&outputbuf,
-                                            (uint8_t)va_arg(ap, int32_t));
+                _tfm_flush_formatted_buffer(&outputbuf, va_arg(ap, int32_t));
                 count++;
                 break;
             case '%':
