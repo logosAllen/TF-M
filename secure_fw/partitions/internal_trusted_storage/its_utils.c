@@ -32,10 +32,13 @@ psa_status_t its_utils_validate_fid(const uint8_t *fid)
     uint32_t fid_size = ITS_FILE_ID_SIZE;
 
     /* A file ID is valid if it is non-zero */
-    while (fid_size--) {
-        if (*fid++) {
+    while (fid_size > 0UL) {
+        if (*fid != 0U) {
             return PSA_SUCCESS;
         }
+
+        fid_size--;
+        fid++;
     }
 
     return PSA_ERROR_DOES_NOT_EXIST;

@@ -7,6 +7,7 @@
 #ifndef __TFM_AAPCS_LOCAL_H__
 #define __TFM_AAPCS_LOCAL_H__
 
+#include <stdbool.h>
 #include <stdint.h>
 
 /*
@@ -49,7 +50,7 @@ union u64_in_u32_regs_t {
                         do {                                    \
                             (v).u32_regs.r0 = (uint32_t)(a0);   \
                             (v).u32_regs.r1 = (uint32_t)(a1);   \
-                        } while (0)
+                        } while (false)
 
 #define AAPCS_DUAL_U32_SET_A0(v, a0)                            \
                             (v).u32_regs.r0 = (uint32_t)(a0)

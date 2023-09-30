@@ -485,7 +485,7 @@ then processes them, following the Secure Partition initialization.
          * interrupt signals to be asserted and then handle the asserted
          * signal(s).
          */
-        while (1) {
+        while (true) {
             signals = psa_wait(PSA_WAIT_ANY, PSA_BLOCK);
             if (signals & ROT_A_SIGNAL) {
                 rot_A();
