@@ -5,6 +5,7 @@
  *
  */
 
+#include <stdbool.h>
 #include <string.h>
 
 #include "tfm_ns_mailbox.h"
@@ -67,7 +68,7 @@ static uint8_t acquire_empty_slot(struct ns_mailbox_queue_t *queue)
     uint8_t idx;
     mailbox_queue_status_t status;
 
-    while (1) {
+    while (true) {
         tfm_ns_mailbox_os_spin_lock();
         status = queue->empty_slots;
         tfm_ns_mailbox_os_spin_unlock();
@@ -156,7 +157,7 @@ static inline void ns_mailbox_set_reply_isr(uint8_t idx)
 
 static int32_t mailbox_wait_reply(const struct ns_mailbox_req_t *req)
 {
-    while (1) {
+    while (true) {
         /*
          * Check the completed flag to make sure that the current thread is
          * woken up by reply event, rather than other events.
@@ -215,7 +216,7 @@ void tfm_ns_mailbox_thread_runner(void *args)
 
     ns_mailbox_thread_handle = tfm_ns_mailbox_os_get_task_handle();
 
-    while (1) {
+    while (true) {
         ret = tfm_ns_mailbox_os_mq_receive(msgq_handle, &req);
         if (ret != MAILBOX_SUCCESS) {
             continue;
