@@ -8,6 +8,7 @@
  *
  */
 
+#include <stdbool.h>
 #include <stdint.h>
 
 #include "runtime_defs.h"
@@ -33,7 +34,7 @@ void common_sfn_thread(void *param)
         psa_panic();
     }
 
-    while (1) {
+    while (true) {
         sig_asserted = psa_wait(signal_mask, PSA_BLOCK);
         /* Handle signals */
         for (int i = 0; sig_asserted != 0 && i < meta->n_sfn; i++) {
