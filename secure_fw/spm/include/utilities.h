@@ -7,6 +7,7 @@
 #ifndef __TFM_UTILS_H__
 #define __TFM_UTILS_H__
 
+#include <stdbool.h>
 #include <string.h>
 #include "tfm_spm_log.h"
 
@@ -24,10 +25,10 @@ void tfm_core_panic(void);
                     SPMLOG_INFMSG("Assert:");                               \
                     SPMLOG_INFMSG(__func__);                                \
                     SPMLOG_INFMSGVAL(",", __LINE__);                        \
-                    while (1)                                               \
+                    while (true)                                            \
                         ;                                                   \
                 }                                                           \
-            } while (0)
+            } while (false)
 #else
 #define SPM_ASSERT(cond)
 #endif
