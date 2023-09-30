@@ -21,7 +21,7 @@ extern "C" {
 #define {{"%-58s"|format(service.name + "_SID")}} ({{"%10s"|format(service.sid)}}U)
 #define {{"%-58s"|format(service.name + "_VERSION")}} ({{"%d"|format(service.version)}}U)
             {% if service.connection_based == false %}
-#define {{"%-58s"|format(service.name + "_HANDLE")}} ({{"%s"|format(service.stateless_handle_value)}}U)
+#define {{"%-58s"|format(service.name + "_HANDLE")}} ({{"%s"|format(service.stateless_handle_value)}})
             {% endif %}
         {% endfor %}
 
