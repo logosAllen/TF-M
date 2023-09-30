@@ -79,7 +79,7 @@ static uint32_t thread_mode_spm_return(psa_status_t result)
 {
     struct tfm_state_context_t *p_tctx = (struct tfm_state_context_t *)saved_psp;
 
-    backend_abi_leaving_spm(result);
+    backend_abi_leaving_spm((uint32_t)result);
 
     ARCH_STATE_CTX_SET_R0(p_tctx, result);
 
@@ -132,7 +132,7 @@ static void init_spm_func_context(struct context_ctrl_t *p_ctx_ctrl,
     p_ctx_ctrl->exc_ret        = (uint32_t)(EXC_RETURN_THREAD_PSP);
 }
 
-static int32_t prepare_to_thread_mode_spm(uint8_t svc_number, uint32_t *ctx, uint32_t exc_return)
+static uint32_t prepare_to_thread_mode_spm(uint8_t svc_number, uint32_t *ctx, uint32_t exc_return)
 {
     psa_api_svc_func_t svc_func = NULL;
     struct context_ctrl_t spm_func_ctx_ctrl;
@@ -145,14 +145,14 @@ static int32_t prepare_to_thread_mode_spm(uint8_t svc_number, uint32_t *ctx, uin
 
     if (svc_idx >= sizeof(psa_api_svc_func_table)/sizeof(psa_api_svc_func_t)) {
         SPMLOG_ERRMSGVAL("Invalid PSA API SVC requested: ", svc_number);
-        ctx[0] = PSA_ERROR_GENERIC_ERROR;
+        ctx[0] = (uint32_t)PSA_ERROR_GENERIC_ERROR;
         return exc_return;
     }
 
     svc_func = psa_api_svc_func_table[svc_idx];
     if (svc_func == NULL) {
         SPMLOG_ERRMSGVAL("Corresponding SVC function is not included for number ", svc_number);
-        ctx[0] = PSA_ERROR_GENERIC_ERROR;
+        ctx[0] = (uint32_t)PSA_ERROR_GENERIC_ERROR;
         return exc_return;
     }
 
@@ -168,7 +168,7 @@ static int32_t prepare_to_thread_mode_spm(uint8_t svc_number, uint32_t *ctx, uin
     saved_control = __get_CONTROL();
     __set_CONTROL_nPRIV(0);
 
-    ctx[0] = PSA_SUCCESS;
+    ctx[0] = (uint32_t)PSA_SUCCESS;
 
     return EXC_RETURN_THREAD_PSP;
 }
@@ -198,17 +198,17 @@ static uint32_t handle_spm_svc_requests(uint32_t svc_number, uint32_t exc_return
 #endif
 #if TFM_SP_LOG_RAW_ENABLED
     case TFM_SVC_OUTPUT_UNPRIV_STRING:
-        svc_args[0] = tfm_hal_output_spm_log((const char *)svc_args[0], svc_args[1]);
+        svc_args[0] = (uint32_t)tfm_hal_output_spm_log((const char *)svc_args[0], svc_args[1]);
         break;
 #endif
 #if TFM_ISOLATION_LEVEL > 1
     case TFM_SVC_THREAD_MODE_SPM_RETURN:
-        exc_return = thread_mode_spm_return(svc_args[0]);
+        exc_return = thread_mode_spm_return((psa_status_t)svc_args[0]);
         break;
 #endif
     default:
         SPMLOG_ERRMSGVAL("Unknown SPM SVC requested: ", svc_number);
-        svc_args[0] = PSA_ERROR_GENERIC_ERROR;
+        svc_args[0] = (uint32_t)PSA_ERROR_GENERIC_ERROR;
     }
 
     return exc_return;
@@ -274,7 +274,7 @@ uint32_t spm_svc_handler(uint32_t *msp, uint32_t exc_return, uint32_t *psp)
 #endif
 
     SPMLOG_ERRMSGVAL("Unknown SVC number requested: ", svc_number);
-    svc_args[0] = PSA_ERROR_GENERIC_ERROR;
+    svc_args[0] = (uint32_t)PSA_ERROR_GENERIC_ERROR;
 
     return exc_return;
 }

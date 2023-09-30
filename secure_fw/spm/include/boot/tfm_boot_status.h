@@ -102,7 +102,7 @@ extern "C" {
 #define MASK_LEFT_SHIFT(data, mask, position)  \
                     (((data) & (mask)) << (position))
 #define MASK_RIGHT_SHIFT(data, mask, position) \
-                    ((uint16_t)((data) & (mask)) >> (position))
+                    (((data) & (mask)) >> (position))
 
 #define SET_TLV_TYPE(major, minor) \
                     (MASK_LEFT_SHIFT(major, MAJOR_MASK, MAJOR_POS) | \
@@ -165,7 +165,7 @@ struct shared_data_tlv_header {
     uint16_t tlv_tot_len; /* size of whole TLV area (including this header) */
 };
 
-#define SHARED_DATA_HEADER_SIZE sizeof(struct shared_data_tlv_header)
+#define SHARED_DATA_HEADER_SIZE ((uint16_t)(sizeof(struct shared_data_tlv_header)))
 
 /**
  * Shared data TLV entry header format. All fields in little endian.
@@ -191,7 +191,7 @@ struct tfm_boot_data {
     uint8_t data[];
 };
 
-#define SHARED_DATA_ENTRY_HEADER_SIZE sizeof(struct shared_data_tlv_entry)
+#define SHARED_DATA_ENTRY_HEADER_SIZE ((uint16_t)(sizeof(struct shared_data_tlv_entry)))
 #define SHARED_DATA_ENTRY_SIZE(size) (size + SHARED_DATA_ENTRY_HEADER_SIZE)
 
 #ifdef __cplusplus

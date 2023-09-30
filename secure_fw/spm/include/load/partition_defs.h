@@ -16,7 +16,7 @@
 
 /* TF-M internal partition ID */
 #define TFM_SP_IDLE_ID                          (1)
-#define INVALID_PARTITION_ID                    (~0)
+#define INVALID_PARTITION_ID                    (int32_t)(~0)
 
 /* Encode a magic number into version for validating partition info */
 #define PARTITION_INFO_VERSION_MASK             (0x0000FFFFUL)

@@ -57,7 +57,7 @@ static psa_status_t its_flash_fs_file_write_aligned_data(
 }
 
 /* TODO This is very similar to (static) its_num_active_dblocks() */
-static uint32_t its_flash_fs_num_active_dblocks(
+static uint16_t its_flash_fs_num_active_dblocks(
                                         const struct its_flash_fs_config_t *cfg)
 {
     /* Total number of datablocks is the number of dedicated datablocks plus

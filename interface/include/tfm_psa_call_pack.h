@@ -58,7 +58,7 @@ extern "C" {
           ((size_t)(((ctrl_param) & OUT_LEN_MASK) >> OUT_LEN_OFFSET))
 
 #define PARAM_SET_NS_VEC(ctrl_param)    ((ctrl_param) | NS_VEC_DESC_BIT)
-#define PARAM_IS_NS_VEC(ctrl_param)     ((ctrl_param) & NS_VEC_DESC_BIT)
+#define PARAM_IS_NS_VEC(ctrl_param)     (((ctrl_param) & NS_VEC_DESC_BIT) != 0UL)
 
 #define PARAM_SET_NS_INVEC(ctrl_param)  ((ctrl_param) | NS_INVEC_BIT)
 #define PARAM_IS_NS_INVEC(ctrl_param)   ((ctrl_param) & NS_INVEC_BIT)
