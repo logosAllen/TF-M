@@ -5,6 +5,7 @@
  *
  */
 
+#include <stdbool.h>
 #include <string.h>
 #include "target_cfg.h"
 #include "region.h"
@@ -195,25 +196,25 @@ __WEAK void boot_platform_quit(struct boot_arm_vector_table *vt)
 #ifdef FLASH_DEV_NAME
     result = FLASH_DEV_NAME.Uninitialize();
     if (result != ARM_DRIVER_OK) {
-        while(1) {}
+        while(true) {}
     }
 #endif /* FLASH_DEV_NAME */
 #ifdef FLASH_DEV_NAME_2
     result = FLASH_DEV_NAME_2.Uninitialize();
     if (result != ARM_DRIVER_OK) {
-        while(1) {}
+        while(true) {}
     }
 #endif /* FLASH_DEV_NAME_2 */
 #ifdef FLASH_DEV_NAME_3
     result = FLASH_DEV_NAME_3.Uninitialize();
     if (result != ARM_DRIVER_OK) {
-        while(1) {}
+        while(true) {}
     }
 #endif /* FLASH_DEV_NAME_3 */
 #ifdef FLASH_DEV_NAME_SCRATCH
     result = FLASH_DEV_NAME_SCRATCH.Uninitialize();
     if (result != ARM_DRIVER_OK) {
-        while(1) {}
+        while(true) {}
     }
 #endif /* FLASH_DEV_NAME_SCRATCH */
 

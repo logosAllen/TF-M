@@ -141,7 +141,7 @@ struct context_flih_ret_t {
             (x)->sp_limit       = ((uint32_t)(buf) + 7UL) & ~0x7UL;            \
             (x)->sp_base        = (x)->sp;                                     \
             (x)->exc_ret        = 0;                                           \
-        } while (0)
+        } while (false)
 
 /* Allocate 'size' bytes in stack. */
 #define ARCH_CTXCTRL_ALLOCATE_STACK(x, size)                                 \
@@ -159,7 +159,7 @@ struct context_flih_ret_t {
             (x)->ra = (uint32_t)(pfn);                                    \
             (x)->lr = (uint32_t)(pfnlr);                                  \
             (x)->xpsr = XPSR_T32;                                         \
-        } while (0)
+        } while (false)
 
 /* Set state context parameter r0. */
 #define ARCH_STATE_CTX_SET_R0(x, r0_val)                                  \
@@ -249,7 +249,7 @@ __STATIC_INLINE bool tfm_arch_is_priv(void)
     CONTROL_Type ctrl;
 
     /* If in Handler mode */
-    if (__get_IPSR()) {
+    if (__get_IPSR() != 0UL) {
         return true;
     }
 
