@@ -11,6 +11,7 @@
 #ifndef __M_THREAD_H__ /* Add an extra M as thread.h is common. */
 #define __M_THREAD_H__
 
+#include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
 
@@ -71,7 +72,7 @@ extern struct thread_t *p_curr_thrd;
                         (p_thrd)->state          = THRD_STATE_CREATING;  \
                         (p_thrd)->flags          = 0;                    \
                         (p_thrd)->p_context_ctrl = (p_ctx_ctrl);           \
-                    } while (0)
+                    } while (false)
 
 /*
  * Set thread priority.

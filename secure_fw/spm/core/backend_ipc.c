@@ -72,7 +72,7 @@ static uint32_t query_state(struct thread_t *p_thrd, uint32_t *p_retval)
 
     retval_signals = p_pt->signals_waiting & p_pt->signals_asserted;
 
-    if (retval_signals) {
+    if (retval_signals != (psa_signal_t)0x0) {
         /*
          * Signal "ASYNC_MSG_REPLY" can only be waited in one of cases below:
          *
@@ -376,7 +376,7 @@ psa_status_t backend_assert_signal(struct partition_t *p_pt, psa_signal_t signal
     CRITICAL_SECTION_ENTER(cs_signal);
     p_pt->signals_asserted |= signal;
 
-    if (p_pt->signals_asserted & p_pt->signals_waiting) {
+    if ((p_pt->signals_asserted & p_pt->signals_waiting) != 0UL) {
         ret = STATUS_NEED_SCHEDULE;
     }
     CRITICAL_SECTION_LEAVE(cs_signal);
