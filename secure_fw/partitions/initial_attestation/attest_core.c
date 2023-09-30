@@ -759,7 +759,7 @@ initial_attest_get_token_size(const size_t challenge_size,
 
     /* Special value to get the size of the token, but token is not created */
     token.ptr = NULL;
-    token.len = INT32_MAX;
+    token.len = UINT32_MAX;
 
     attest_err = attest_verify_challenge_size(challenge_size);
     if (attest_err != PSA_ATTEST_ERR_SUCCESS) {
