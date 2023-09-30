@@ -429,9 +429,9 @@ psa_status_t tfm_its_set(int32_t client_id,
     }
 
     /* Check that the create_flags does not contain any unsupported flags */
-    if (create_flags & ~(PSA_STORAGE_FLAG_WRITE_ONCE |
-                         PSA_STORAGE_FLAG_NO_CONFIDENTIALITY |
-                         PSA_STORAGE_FLAG_NO_REPLAY_PROTECTION)) {
+    if ((create_flags & ~(PSA_STORAGE_FLAG_WRITE_ONCE |
+                          PSA_STORAGE_FLAG_NO_CONFIDENTIALITY |
+                          PSA_STORAGE_FLAG_NO_REPLAY_PROTECTION)) != 0UL) {
         return PSA_ERROR_NOT_SUPPORTED;
     }
 
@@ -448,7 +448,7 @@ psa_status_t tfm_its_set(int32_t client_id,
         /* If the object exists and has the write once flag set, then it
          * cannot be modified.
          */
-        if (g_file_info.flags & PSA_STORAGE_FLAG_WRITE_ONCE) {
+        if ((g_file_info.flags & PSA_STORAGE_FLAG_WRITE_ONCE) != 0UL) {
             return PSA_ERROR_NOT_PERMITTED;
         }
     } else if (status != PSA_ERROR_DOES_NOT_EXIST) {
@@ -668,7 +668,7 @@ psa_status_t tfm_its_remove(int32_t client_id, psa_storage_uid_t uid)
     /* If the object exists and has the write once flag set, then it
      * cannot be deleted.
      */
-    if (g_file_info.flags & PSA_STORAGE_FLAG_WRITE_ONCE) {
+    if ((g_file_info.flags & PSA_STORAGE_FLAG_WRITE_ONCE) != 0UL) {
         return PSA_ERROR_NOT_PERMITTED;
     }
 

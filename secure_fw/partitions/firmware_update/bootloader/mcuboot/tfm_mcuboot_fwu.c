@@ -237,7 +237,7 @@ psa_status_t fwu_bootloader_install_image(const psa_fwu_component_t *candidates,
         }
 
         /* Initialize the iterator. */
-        if (bootutil_tlv_iter_begin(&it, &hdr, fap, IMAGE_TLV_DEPENDENCY, true)) {
+        if (bootutil_tlv_iter_begin(&it, &hdr, fap, IMAGE_TLV_DEPENDENCY, true) != 0) {
             return PSA_ERROR_STORAGE_FAILURE;
         }
         /* Check dependencies. */
@@ -443,7 +443,7 @@ static psa_status_t erase_boot_magic(const struct flash_area *fap)
     memset(&magic[0], erased_val, sizeof(magic));
 
     /* Clear the boot magic trailer. */
-    if (flash_area_write(fap, pad_off, &magic[0], BOOT_MAGIC_ALIGN_SIZE)) {
+    if (flash_area_write(fap, pad_off, &magic[0], BOOT_MAGIC_ALIGN_SIZE) != 0) {
         return PSA_ERROR_STORAGE_FAILURE;
     }
     return PSA_SUCCESS;
@@ -524,7 +524,7 @@ static psa_status_t util_img_hash(const struct flash_area *fap,
             blk_sz = tmp_buf_sz;
         }
 
-        if (flash_area_read(fap, off, tmpbuf, blk_sz)) {
+        if (flash_area_read(fap, off, tmpbuf, blk_sz) != 0) {
             return PSA_ERROR_STORAGE_FAILURE;
         }
         status = psa_hash_update(&handle, tmpbuf, blk_sz);
