@@ -15,7 +15,7 @@ void *memcpy(void *dest, const void *src, size_t n)
     p_src.uint_addr = (uintptr_t)src;
 
     /* Byte copy for unaligned address. check the last bit of address. */
-    while ((n > 0) && ((ADDR_WORD_UNALIGNED(p_dst.uint_addr) != 0UL) ||
+    while ((n > 0UL) && ((ADDR_WORD_UNALIGNED(p_dst.uint_addr) != 0UL) ||
                  (ADDR_WORD_UNALIGNED(p_src.uint_addr) != 0UL))) {
         *p_dst.p_byte++ = *p_src.p_byte++;
         n--;
@@ -28,8 +28,9 @@ void *memcpy(void *dest, const void *src, size_t n)
     }
 
     /* Byte copy for the remaining bytes. */
-    while (n--) {
+    while (n > 0UL) {
         *p_dst.p_byte++ = *p_src.p_byte++;
+        n--;
     }
 
     return dest;

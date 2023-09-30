@@ -1038,7 +1038,7 @@ psa_status_t its_flash_fs_mblock_get_file_idx_flag(
             return PSA_ERROR_GENERIC_ERROR;
         }
 
-        if (tmp_metadata.flags & flags) {
+        if ((tmp_metadata.flags & flags) != 0UL) {
             /* Found */
             *idx = i;
             return PSA_SUCCESS;

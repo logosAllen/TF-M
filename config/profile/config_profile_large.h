@@ -22,7 +22,7 @@
 
 /* The stack size of the Platform Secure Partition */
 #ifndef PLATFORM_SP_STACK_SIZE
-#define PLATFORM_SP_STACK_SIZE                 0x500
+#define PLATFORM_SP_STACK_SIZE                 0x500UL
 #endif
 
 /* Disable Non-volatile counter module */
@@ -37,7 +37,7 @@
  * CRYPTO_ENGINE_BUF_SIZE needs to be >8KB for EC signing by attest module.
  */
 #ifndef CRYPTO_ENGINE_BUF_SIZE
-#define CRYPTO_ENGINE_BUF_SIZE                 0x2380
+#define CRYPTO_ENGINE_BUF_SIZE                 0x2380UL
 #endif
 
 /* The max number of concurrent operations that can be active (allocated) at any time in Crypto */
@@ -92,7 +92,7 @@
 
 /* Default size of the internal scratch buffer used for PSA FF IOVec allocations */
 #ifndef CRYPTO_IOVEC_BUFFER_SIZE
-#define CRYPTO_IOVEC_BUFFER_SIZE               5120
+#define CRYPTO_IOVEC_BUFFER_SIZE               5120UL
 #endif
 
 /* Use stored NV seed to provide entropy */
@@ -110,7 +110,7 @@
 
 /* The stack size of the Crypto Secure Partition */
 #ifndef CRYPTO_STACK_SIZE
-#define CRYPTO_STACK_SIZE                      0x1B00
+#define CRYPTO_STACK_SIZE                      0x1B00UL
 #endif
 
 /* FWU Partition Configs */
@@ -122,7 +122,7 @@
 
 /* The stack size of the Firmware Update Secure Partition */
 #ifndef FWU_STACK_SIZE
-#define FWU_STACK_SIZE                         0x600
+#define FWU_STACK_SIZE                         0x600UL
 #endif
 
 /* Attest Partition Configs */
@@ -139,7 +139,7 @@
 
 /* The stack size of the Initial Attestation Secure Partition */
 #ifndef ATTEST_STACK_SIZE
-#define ATTEST_STACK_SIZE                      0x700
+#define ATTEST_STACK_SIZE                      0x700UL
 #endif
 
 /* Set the initial attestation token profile */
@@ -166,7 +166,7 @@
 
 /* The maximum asset size to be stored in the Internal Trusted Storage */
 #ifndef ITS_MAX_ASSET_SIZE
-#define ITS_MAX_ASSET_SIZE                     512
+#define ITS_MAX_ASSET_SIZE                     512UL
 #endif
 /*
  * Size of the ITS internal data transfer buffer
@@ -183,7 +183,7 @@
 
 /* The stack size of the Internal Trusted Storage Secure Partition */
 #ifndef ITS_STACK_SIZE
-#define ITS_STACK_SIZE                         0x720
+#define ITS_STACK_SIZE                         0x720UL
 #endif
 
 /* PS Partition Configs */
@@ -210,7 +210,7 @@
 
 /* The maximum asset size to be stored in the Protected Storage */
 #ifndef PS_MAX_ASSET_SIZE
-#define PS_MAX_ASSET_SIZE                      2048
+#define PS_MAX_ASSET_SIZE                      2048UL
 #endif
 
 /* The maximum number of assets to be stored in the Protected Storage */
@@ -220,7 +220,7 @@
 
 /* The stack size of the Protected Storage Secure Partition */
 #ifndef PS_STACK_SIZE
-#define PS_STACK_SIZE                          0x700
+#define PS_STACK_SIZE                          0x700UL
 #endif
 
 /* SPM Partition Configs */

@@ -62,7 +62,7 @@ const struct partition_tfm_sp_ns_agent_tz_load_info_t
     .load_info = {
         .psa_ff_ver                 = 0x0100UL | PARTITION_INFO_MAGIC,
         .pid                        = 0,
-        .flags                      = (PARTITION_PRI_LOWEST - 1)
+        .flags                      = (PARTITION_PRI_LOWEST - 1U)
                                     | PARTITION_MODEL_IPC
                                     | PARTITION_MODEL_PSA_ROT
                                     | PARTITION_NS_AGENT_TZ,

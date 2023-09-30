@@ -68,7 +68,7 @@ struct connection_t *spm_get_handle_by_signal(struct partition_t *p_ptn,
         }
     }
 
-    if (last_found_handle_holder) {
+    if (last_found_handle_holder != NULL) {
         p_handle_iter = *last_found_handle_holder;
         UNI_LIST_REMOVE_NODE_BY_PNODE(last_found_handle_holder, p_handles);
 
@@ -311,7 +311,7 @@ uint32_t tfm_spm_init(void)
     /* Init the nonsecure context. */
     tfm_nspm_ctx_init();
 
-    while (1) {
+    while (true) {
         partition = load_a_partition_assuredly(PARTITION_LIST_ADDR);
         if (partition == NO_MORE_PARTITION) {
             break;

@@ -112,7 +112,7 @@ attest_token_encode_start(struct attest_token_encode_ctx *me,
     me->opt_flags  = opt_flags;
     me->key_select = key_select;
 
-    if (opt_flags & TOKEN_OPT_SHORT_CIRCUIT_SIGN) {
+    if ((opt_flags & TOKEN_OPT_SHORT_CIRCUIT_SIGN) != 0UL) {
         t_cose_options |= (uint32_t)T_COSE_OPT_SHORT_CIRCUIT_TAG;
     }
 
@@ -168,7 +168,7 @@ attest_token_encode_finish(struct attest_token_encode_ctx *me,
     /* -- Finish up the COSE_Mac0. This is where the MAC happens -- */
     cose_return_value = t_cose_mac0_encode_tag(&(me->mac_ctx),
                                                &(me->cbor_enc_ctx));
-    if (cose_return_value) {
+    if (cose_return_value != T_COSE_SUCCESS) {
         /* Main errors are invoking the tagging */
         return_value = t_cose_err_to_attest_err(cose_return_value);
         goto Done;
@@ -242,7 +242,7 @@ attest_token_encode_start(struct attest_token_encode_ctx *me,
     me->key_select = key_select;
 
 
-    if (opt_flags & TOKEN_OPT_SHORT_CIRCUIT_SIGN) {
+    if ((opt_flags & TOKEN_OPT_SHORT_CIRCUIT_SIGN) != 0UL) {
         t_cose_options |= (uint32_t)T_COSE_OPT_SHORT_CIRCUIT_SIG;
     } else {
         attest_ret = attest_get_initial_attestation_key_id(&attest_key_id);
@@ -268,7 +268,7 @@ attest_token_encode_start(struct attest_token_encode_ctx *me,
      */
     cose_ret = t_cose_sign1_encode_parameters(&(me->signer_ctx),
                                               &(me->cbor_enc_ctx));
-    if (cose_ret) {
+    if (cose_ret != T_COSE_SUCCESS) {
         return t_cose_err_to_attest_err(cose_ret);
     }
 
@@ -295,7 +295,7 @@ attest_token_encode_finish(struct attest_token_encode_ctx *me,
     /* -- Finish up the COSE_Sign1. This is where the signing happens -- */
     cose_return_value = t_cose_sign1_encode_signature(&(me->signer_ctx),
                                                       &(me->cbor_enc_ctx));
-    if (cose_return_value) {
+    if (cose_return_value != T_COSE_SUCCESS) {
         /* Main errors are invoking the hash or signature */
         return_value = t_cose_err_to_attest_err(cose_return_value);
         goto Done;
