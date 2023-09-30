@@ -38,7 +38,7 @@ void common_sfn_thread(void *param)
         sig_asserted = psa_wait(signal_mask, PSA_BLOCK);
         /* Handle signals */
         for (int i = 0; sig_asserted != 0 && i < meta->n_sfn; i++) {
-            sig = 1 << i;
+            sig = (psa_signal_t)(1UL << i);
             if (sig_asserted & sig) {
                 /* The i bit signal asserted, index of SFN is i as well */
                 if (!p_sfn_table[i]) {
