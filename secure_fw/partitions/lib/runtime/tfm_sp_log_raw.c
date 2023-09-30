@@ -40,7 +40,7 @@ static int _tfm_string_output(struct formatted_buffer_t *pb,
 {
     int count = 0;
 
-    while (*str) {
+    while (*str != '\0') {
         _tfm_flush_formatted_buffer(pb, *str++);
         count++;
     }
@@ -65,9 +65,9 @@ static int _tfm_dec_num_output(struct formatted_buffer_t *pb,
     do {
         num_buff[k++] = '0' + number % 10;
         number /= 10;
-    } while (number);
+    } while (number > 0UL);
 
-    while (k) {
+    while (k > 0UL) {
         _tfm_flush_formatted_buffer(pb, num_buff[--k]);
         count++;
     }
@@ -85,9 +85,9 @@ static int _tfm_hex_num_output(struct formatted_buffer_t *pb, uint32_t num,
     do {
         num_buff[k++] = hex_digits[num & 0x0FU];
         num >>= 4;
-    } while (num);
+    } while (num > 0U);
 
-    while (k) {
+    while (k > 0UL) {
         _tfm_flush_formatted_buffer(pb, num_buff[--k]);
         count++;
     }
@@ -106,7 +106,7 @@ int vprintf(const char *fmt, va_list ap)
         return TFM_HAL_ERROR_INVALID_INPUT;
     }
 
-    while (*fmt) {
+    while (*fmt != '\0') {
         if (*fmt == '%') {
             switch (*(++fmt)) {
             case 'd':
@@ -155,7 +155,7 @@ int vprintf(const char *fmt, va_list ap)
     }
 
     /* End of printf, flush buf */
-    if (outputbuf.pos) {
+    if (outputbuf.pos != 0UL) {
         count += tfm_hal_output_sp_log(outputbuf.buf, outputbuf.pos);
     }
 

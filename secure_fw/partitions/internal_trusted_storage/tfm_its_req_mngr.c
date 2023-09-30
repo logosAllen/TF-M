@@ -49,7 +49,7 @@ static psa_status_t tfm_its_set_req(const psa_msg_t *msg)
     }
     data_length = msg->in_size[1];
 #if PSA_FRAMEWORK_HAS_MM_IOVEC == 1
-    if (data_length) {
+    if (data_length > (size_t)0) {
         p_data = (uint8_t *)psa_map_invec(msg->handle, 1);
     } else {
         p_data = NULL;
@@ -86,7 +86,7 @@ static psa_status_t tfm_its_get_req(const psa_msg_t *msg)
     }
     data_size = msg->out_size[0];
 #if PSA_FRAMEWORK_HAS_MM_IOVEC == 1
-    if (data_size) {
+    if (data_size > (size_t)0) {
         p_data = (uint8_t *)psa_map_outvec(msg->handle, 0);
     } else {
         p_data = NULL;

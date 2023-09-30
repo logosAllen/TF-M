@@ -92,9 +92,9 @@ static psa_status_t flash_read_unaligned(
      * The `cnt` parameter in CMSIS ARM_FLASH_ReadData indicates number of
      * data items to read.
      */
-    if (remaining_len) {
+    if (remaining_len > 0UL) {
         item_number = remaining_len / data_width;
-        if (item_number) {
+        if (item_number > 0UL) {
             ret = ((ARM_DRIVER_FLASH *)cfg->flash_dev)->ReadData(
                                                 addr + read_length,
                                                 (uint8_t *)buff + read_length,
@@ -108,7 +108,7 @@ static psa_status_t flash_read_unaligned(
     }
 
     /* Read the last data item if there is still remaing data. */
-    if (remaining_len) {
+    if (remaining_len > 0UL) {
         ret = ((ARM_DRIVER_FLASH *)cfg->flash_dev)->ReadData(
                                                             addr + read_length,
                                                             temp_buffer, 1);

@@ -8,6 +8,7 @@
  *
  */
 
+#include <stdbool.h>
 #include <stdint.h>
 
 #include "runtime_defs.h"
@@ -33,12 +34,12 @@ void common_sfn_thread(void *param)
         psa_panic();
     }
 
-    while (1) {
+    while (true) {
         sig_asserted = psa_wait(signal_mask, PSA_BLOCK);
         /* Handle signals */
         for (uint32_t i = 0; sig_asserted != 0 && i < meta->n_sfn; i++) {
             sig = 1UL << i;
-            if (sig_asserted & sig) {
+            if ((sig_asserted & sig) != 0UL) {
                 /* The i bit signal asserted, index of SFN is i as well */
                 if (p_sfn_table[i] == NULL) {
                     /* No corresponding SFN */
