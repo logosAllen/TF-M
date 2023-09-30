@@ -311,7 +311,7 @@ uint32_t tfm_spm_init(void)
     /* Init the nonsecure context. */
     tfm_nspm_ctx_init();
 
-    while (1) {
+    while (true) {
         partition = load_a_partition_assuredly(PARTITION_LIST_ADDR);
         if (partition == NO_MORE_PARTITION) {
             break;
