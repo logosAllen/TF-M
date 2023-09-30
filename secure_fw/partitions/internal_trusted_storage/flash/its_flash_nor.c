@@ -12,7 +12,7 @@
 #include "driver/Driver_Flash.h"
 
 /* Valid entries for data item width */
-static const uint32_t data_width_byte[] = {
+static const uint8_t data_width_byte[] = {
     sizeof(uint8_t),
     sizeof(uint16_t),
     sizeof(uint32_t),
