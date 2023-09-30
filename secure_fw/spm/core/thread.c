@@ -95,7 +95,7 @@ void thrd_start(struct thread_t *p_thrd, thrd_fn_t fn, thrd_fn_t exit_fn, void *
     thrd_set_state(p_thrd, THRD_STATE_RUNNABLE);
 }
 
-void thrd_set_state(struct thread_t *p_thrd, uint32_t new_state)
+void thrd_set_state(struct thread_t *p_thrd, uint8_t new_state)
 {
     SPM_ASSERT(p_thrd != NULL);
 
