@@ -104,7 +104,7 @@ attest_token_encode_start(struct attest_token_encode_ctx *me,
     struct t_cose_key attest_key;
     enum psa_attest_err_t attest_ret;
     enum t_cose_err_t cose_ret;
-    uint32_t t_cose_options = 0;
+    int32_t t_cose_options = 0;
     enum attest_token_err_t return_value = ATTEST_TOKEN_ERR_SUCCESS;
     struct q_useful_buf_c attest_key_id;
 
@@ -232,7 +232,7 @@ attest_token_encode_start(struct attest_token_encode_ctx *me,
 {
     enum psa_attest_err_t attest_ret;
     enum t_cose_err_t cose_ret;
-    uint32_t t_cose_options = 0;
+    int32_t t_cose_options = 0;
     struct t_cose_key attest_key;
     psa_key_handle_t private_key = TFM_BUILTIN_KEY_ID_IAK;
     struct q_useful_buf_c attest_key_id = NULL_Q_USEFUL_BUF_C;

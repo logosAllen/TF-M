@@ -37,7 +37,7 @@ extern const ARM_DRIVER_FLASH  *flash_driver[];
 extern const int flash_driver_entry_num;
 
 /* Valid entries for data item width */
-static const uint32_t data_width_byte[] = {
+static const uint8_t data_width_byte[] = {
     sizeof(uint8_t),
     sizeof(uint16_t),
     sizeof(uint32_t),
