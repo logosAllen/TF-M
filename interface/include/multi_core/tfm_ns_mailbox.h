@@ -64,7 +64,7 @@ int32_t tfm_ns_mailbox_client_call(uint32_t call_type,
  */
 void tfm_ns_mailbox_thread_runner(void *args);
 #else /* TFM_MULTI_CORE_NS_OS_MAILBOX_THREAD */
-#define tfm_ns_mailbox_thread_runner(args)        do {} while (0)
+#define tfm_ns_mailbox_thread_runner(args)        do {} while (false)
 #endif /* TFM_MULTI_CORE_NS_OS_MAILBOX_THREAD */
 
 /**
@@ -248,9 +248,9 @@ void tfm_ns_mailbox_os_spin_lock(void);
  */
 void tfm_ns_mailbox_os_spin_unlock(void);
 #else /* TFM_MULTI_CORE_NS_OS */
-#define tfm_ns_mailbox_os_wait_reply()         do {} while (0)
+#define tfm_ns_mailbox_os_wait_reply()         do {} while (false)
 
-#define tfm_ns_mailbox_os_wake_task_isr(task)  do {} while (0)
+#define tfm_ns_mailbox_os_wake_task_isr(task)  do {} while (false)
 
 static inline int32_t tfm_ns_mailbox_os_lock_init(void)
 {
@@ -281,9 +281,9 @@ static inline int32_t tfm_ns_mailbox_wake_reply_owner_isr(void)
  * Local spinlock is implemented as a dummy one when integrating with NS bare
  * metal environment since interrupt is not required in NS mailbox.
  */
-#define tfm_ns_mailbox_os_spin_lock()   do {} while (0)
+#define tfm_ns_mailbox_os_spin_lock()   do {} while (false)
 
-#define tfm_ns_mailbox_os_spin_unlock() do {} while (0)
+#define tfm_ns_mailbox_os_spin_unlock() do {} while (false)
 #endif /* TFM_MULTI_CORE_NS_OS */
 
 /* The following inline functions configure non-secure mailbox queue status */
