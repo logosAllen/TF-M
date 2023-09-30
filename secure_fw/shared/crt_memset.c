@@ -26,8 +26,9 @@ void *memset(void *s, int c, size_t n)
         n -= sizeof(uint32_t);
     }
 
-    while (n--) {
+    while (n > 0) {
         *p_mem.p_byte++ = (uint8_t)c;
+        n--;
     }
 
     return s;

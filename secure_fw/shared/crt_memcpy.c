@@ -28,8 +28,9 @@ void *memcpy(void *dest, const void *src, size_t n)
     }
 
     /* Byte copy for the remaining bytes. */
-    while (n--) {
+    while (n > 0) {
         *p_dst.p_byte++ = *p_src.p_byte++;
+        n--;
     }
 
     return dest;
