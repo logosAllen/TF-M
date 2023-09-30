@@ -50,8 +50,8 @@ struct thread_t {
 };
 
 /* Query thread state function type */
-typedef uint32_t (*thrd_query_state_t)(struct thread_t *p_thrd,
-                                       uint32_t *p_retval);
+typedef uint8_t (*thrd_query_state_t)(struct thread_t *p_thrd,
+                                      uint32_t *p_retval);
 /*
  * Definition for the current thread and its access helper preprocessor.
  * The definition needs to be declared in one of the sources.

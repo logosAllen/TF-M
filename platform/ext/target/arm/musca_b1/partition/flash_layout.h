@@ -63,8 +63,8 @@
  */
 
 /* Size of a Secure and of a Non-secure image */
-#define FLASH_S_PARTITION_SIZE          (0x60000) /* S partition: 384 KB */
-#define FLASH_NS_PARTITION_SIZE         (0x80000) /* NS partition: 512 KB */
+#define FLASH_S_PARTITION_SIZE          (0x60000U) /* S partition: 384 KB */
+#define FLASH_NS_PARTITION_SIZE         (0x80000U) /* NS partition: 512 KB */
 
 #if (FLASH_S_PARTITION_SIZE > FLASH_NS_PARTITION_SIZE)
 #define FLASH_MAX_PARTITION_SIZE FLASH_S_PARTITION_SIZE
@@ -72,23 +72,23 @@
 #define FLASH_MAX_PARTITION_SIZE FLASH_NS_PARTITION_SIZE
 #endif
 /* Sector size of the embedded flash hardware */
-#define FLASH_AREA_IMAGE_SECTOR_SIZE    (0x4000)   /* 16 KB */
-#define FLASH_TOTAL_SIZE                (0x200000) /* 2 MB */
+#define FLASH_AREA_IMAGE_SECTOR_SIZE    (0x4000U)   /* 16 KB */
+#define FLASH_TOTAL_SIZE                (0x200000U) /* 2 MB */
 
 /* Sector size of the QSPI flash hardware */
-#define QSPI_FLASH_AREA_IMAGE_SECTOR_SIZE (0x1000)   /* 4 KB */
-#define QSPI_FLASH_TOTAL_SIZE             (0x800000) /* 8 MB */
+#define QSPI_FLASH_AREA_IMAGE_SECTOR_SIZE (0x1000)U   /* 4 KB */
+#define QSPI_FLASH_TOTAL_SIZE             (0x800000U) /* 8 MB */
 
 /* Flash layout info for BL2 bootloader */
-#define FLASH_BASE_ADDRESS              (0x1A000000)
+#define FLASH_BASE_ADDRESS              (0x1A000000UL)
 
 /* Offset and size definitions of the flash partitions that are handled by the
  * bootloader. The image swapping is done between IMAGE_PRIMARY and
  * IMAGE_SECONDARY, SCRATCH is used as a temporary storage during image
  * swapping.
  */
-#define FLASH_AREA_BL2_OFFSET      (0x0)
-#define FLASH_AREA_BL2_SIZE        (0x20000) /* 128 KB */
+#define FLASH_AREA_BL2_OFFSET      (0x0U)
+#define FLASH_AREA_BL2_SIZE        (0x20000U) /* 128 KB */
 
 #if !defined(MCUBOOT_IMAGE_NUMBER) || (MCUBOOT_IMAGE_NUMBER == 1)
 /* Secure + Non-secure image primary slot */
@@ -165,8 +165,8 @@
 
 /* Protected Storage (PS) Service definitions size is 20 KB. */
 /* Same as MUSCA_B1_QSPI_FLASH_S_BASE */
-#define QSPI_FLASH_BASE_ADDRESS         (0x10000000)
-#define FLASH_PS_AREA_OFFSET            (0x0)
+#define QSPI_FLASH_BASE_ADDRESS         (0x10000000UL)
+#define FLASH_PS_AREA_OFFSET            (0x0U)
 #define FLASH_PS_AREA_SIZE              (5 * QSPI_FLASH_AREA_IMAGE_SECTOR_SIZE)
 
 /* Flash device name used by BL2
@@ -174,7 +174,7 @@
  */
 #define FLASH_DEV_NAME Driver_EFLASH0
 /* Smallest flash programmable unit in bytes */
-#define TFM_HAL_FLASH_PROGRAM_UNIT       (0x4)
+#define TFM_HAL_FLASH_PROGRAM_UNIT       (0x4U)
 
 /* Protected Storage (PS) Service definitions
  * Note: Further documentation of these definitions can be found in the
@@ -193,7 +193,7 @@
 /* Number of physical erase sectors per logical FS block */
 #define TFM_HAL_PS_SECTORS_PER_BLOCK  (1)
 /* Smallest flash programmable unit in bytes */
-#define TFM_HAL_PS_PROGRAM_UNIT       (0x1)
+#define TFM_HAL_PS_PROGRAM_UNIT       (0x1U)
 
 /* Internal Trusted Storage (ITS) Service definitions
  * Note: Further documentation of these definitions can be found in the
@@ -212,7 +212,7 @@
 /* Number of physical erase sectors per logical FS block */
 #define TFM_HAL_ITS_SECTORS_PER_BLOCK  (1)
 /* Smallest flash programmable unit in bytes */
-#define TFM_HAL_ITS_PROGRAM_UNIT       (0x4)
+#define TFM_HAL_ITS_PROGRAM_UNIT       (0x4U)
 
 /* OTP / NV counter definitions */
 #define TFM_OTP_NV_COUNTERS_AREA_SIZE   (FLASH_OTP_NV_COUNTERS_AREA_SIZE / 2)
@@ -222,14 +222,14 @@
                                               TFM_OTP_NV_COUNTERS_AREA_SIZE)
 
 /* Use eFlash 0 memory to store Code data */
-#define S_ROM_ALIAS_BASE  (0x1A000000)
-#define NS_ROM_ALIAS_BASE (0x0A000000)
+#define S_ROM_ALIAS_BASE  (0x1A000000UL)
+#define NS_ROM_ALIAS_BASE (0x0A000000UL)
 
 /* FIXME: Use SRAM2 memory to store RW data */
-#define S_RAM_ALIAS_BASE  (0x30000000)
-#define NS_RAM_ALIAS_BASE (0x20000000)
+#define S_RAM_ALIAS_BASE  (0x30000000UL)
+#define NS_RAM_ALIAS_BASE (0x20000000UL)
 
 #define TOTAL_ROM_SIZE FLASH_TOTAL_SIZE
-#define TOTAL_RAM_SIZE (0x80000)     /* 512 KB */
+#define TOTAL_RAM_SIZE    (0x80000U)     /* 512 KB */
 
 #endif /* __FLASH_LAYOUT_H__ */
