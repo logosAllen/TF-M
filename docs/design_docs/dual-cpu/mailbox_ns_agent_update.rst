@@ -224,7 +224,7 @@ Code Example
       struct client_params client_param;
       struct __customized_t ns_msg;
 
-      while (1) {
+      while (true) {
           signals = psa_wait(ALL, BLOCK);
 
           if (signals & MAILBOX_INTERRUPT_SIGNAL) {
