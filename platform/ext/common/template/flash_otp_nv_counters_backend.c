@@ -64,10 +64,10 @@ enum tfm_plat_err_t write_otp_nv_counters_flash(uint32_t offset, const void *dat
 
 #else /* OTP_NV_COUNTERS_RAM_EMULATION */
 /* Valid entries for data item width */
-static const uint32_t data_width_byte[] = {
-    sizeof(uint8_t),
-    sizeof(uint16_t),
-    sizeof(uint32_t),
+static const uint8_t data_width_byte[] = {
+    (uint8_t)sizeof(uint8_t),
+    (uint8_t)sizeof(uint16_t),
+    (uint8_t)sizeof(uint32_t),
 };
 
 #if defined(OTP_WRITEABLE)
