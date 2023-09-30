@@ -6,6 +6,7 @@
  *
  */
 
+#include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
 #include <string.h>
@@ -171,7 +172,7 @@ attest_get_initial_attestation_key_id(struct q_useful_buf_c *attest_key_id)
              * TODO: Should be replaced by a call to psa_panic() when it
              * becomes available.
              */
-            while (1) {
+            while (true) {
                 ;
             }
         }
