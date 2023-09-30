@@ -57,11 +57,11 @@ uintptr_t *partition_meta_indicator_pos;
 /*
  * Query the state of current thread.
  */
-static uint32_t query_state(struct thread_t *p_thrd, uint32_t *p_retval)
+static uint8_t query_state(struct thread_t *p_thrd, uint32_t *p_retval)
 {
     struct critical_section_t cs_signal = CRITICAL_SECTION_STATIC_INIT;
     struct partition_t *p_pt = NULL;
-    uint32_t state = p_thrd->state;
+    uint8_t state = p_thrd->state;
     psa_signal_t retval_signals = 0;
 
     /* Get current partition of thread. */
@@ -300,7 +300,7 @@ void backend_init_comp_assuredly(struct partition_t *p_pt, uint32_t service_sett
     const struct partition_load_info_t *p_pldi = p_pt->p_ldinf;
     thrd_fn_t thrd_entry;
     uint32_t param;
-    int32_t index = PARTITION_TYPE_TO_INDEX(p_pldi->flags);
+    uint32_t index = PARTITION_TYPE_TO_INDEX(p_pldi->flags);
 
     ARCH_CTXCTRL_INIT(&p_pt->ctx_ctrl,
                       LOAD_ALLOCED_STACK_ADDR(p_pldi),
@@ -356,8 +356,7 @@ psa_status_t backend_wait_signals(struct partition_t *p_pt, psa_signal_t signals
 
     CRITICAL_SECTION_ENTER(cs_signal);
 
-    ret = p_pt->signals_asserted & signals;
-    if (ret == 0) {
+    if ((p_pt->signals_asserted & signals) == (psa_signal_t)0) {
         p_pt->signals_waiting = signals;
         ret = STATUS_NEED_SCHEDULE;
     }
@@ -422,7 +421,7 @@ uint32_t backend_abi_leaving_spm(uint32_t result)
 {
     uint32_t sched_attempted;
 
-    spm_handle_programmer_errors(result);
+    spm_handle_programmer_errors((psa_status_t)result);
 
     /* Release scheduler lock and check the record of schedule attempt. */
     sched_attempted = arch_release_sched_lock();
