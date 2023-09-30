@@ -19,23 +19,23 @@
 
 #include "flash_layout.h"
 
-#define BL2_HEAP_SIZE           (0x0001000)
+#define BL2_HEAP_SIZE           (0x0001000U)
 
 #ifdef PLATFORM_PSA_ADAC_SECURE_DEBUG
-#define BL2_MSP_STACK_SIZE      (0x0002800)
+#define BL2_MSP_STACK_SIZE      (0x0002800U)
 #else
-#define BL2_MSP_STACK_SIZE      (0x0001800)
+#define BL2_MSP_STACK_SIZE      (0x0001800U)
 #endif /* PLATFORM_PSA_ADAC_SECURE_DEBUG */
 
 #ifdef ENABLE_HEAP
-#define S_HEAP_SIZE             (0x0000200)
+#define S_HEAP_SIZE             (0x0000200U)
 #endif
 
-#define S_MSP_STACK_SIZE        (0x0000800)
-#define S_PSP_STACK_SIZE        (0x0000800)
+#define S_MSP_STACK_SIZE        (0x0000800U)
+#define S_PSP_STACK_SIZE        (0x0000800U)
 
-#define NS_HEAP_SIZE            (0x0001000)
-#define NS_STACK_SIZE           (0x00001E0)
+#define NS_HEAP_SIZE            (0x0001000U)
+#define NS_STACK_SIZE           (0x00001E0U)
 
 /* eFlash MPC granularity is 4 KB on Musca_B1. Alignment
  * of partitions is defined in accordance with this constraint.
@@ -49,7 +49,7 @@
 #define S_IMAGE_SECONDARY_PARTITION_OFFSET (FLASH_AREA_0_OFFSET)
 #endif /* !LINK_TO_SECONDARY_PARTITION */
 #else
-#define S_IMAGE_PRIMARY_PARTITION_OFFSET (0x0)
+#define S_IMAGE_PRIMARY_PARTITION_OFFSET (0x0U)
 #endif /* BL2 */
 
 #ifndef LINK_TO_SECONDARY_PARTITION
@@ -131,9 +131,9 @@
                                   FLASH_NS_PARTITION_SIZE)
 
 /* Code SRAM area */
-#define S_RAM_CODE_SIZE          (0x00080000) /* 512 KB */
-#define S_RAM_CODE_START         (0x1A400000)
-#define NS_RAM_CODE_START        (0x0A400000)
+#define S_RAM_CODE_SIZE          (0x00080000U) /* 512 KB */
+#define S_RAM_CODE_START         (0x1A400000UL)
+#define NS_RAM_CODE_START        (0x0A400000UL)
 
 #ifdef BL2
 /* Bootloader regions */
