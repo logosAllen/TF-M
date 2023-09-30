@@ -55,7 +55,7 @@ static fih_int tfm_core_init(void)
     }
 
     /* Perform provisioning. */
-    if (tfm_plat_provisioning_is_required()) {
+    if (tfm_plat_provisioning_is_required() != 0) {
         plat_err = tfm_plat_provisioning_perform();
         if (plat_err != TFM_PLAT_ERR_SUCCESS) {
             FIH_RET(fih_int_encode(SPM_ERROR_GENERIC));
