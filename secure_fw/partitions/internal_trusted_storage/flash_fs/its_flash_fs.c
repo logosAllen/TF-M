@@ -241,7 +241,7 @@ psa_status_t its_flash_fs_file_write(struct its_flash_fs_ctx_t *fs_ctx,
     }
 
     /* Do not permit the user to pass filesystem-internal flags */
-    if (finfo->flags & ITS_FLASH_FS_INTERNAL_FLAGS_MASK) {
+    if ((finfo->flags & ITS_FLASH_FS_INTERNAL_FLAGS_MASK) != 0UL) {
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
@@ -253,7 +253,7 @@ psa_status_t its_flash_fs_file_write(struct its_flash_fs_ctx_t *fs_ctx,
     /* Check if the file already exists */
     err = its_flash_fs_mblock_get_file_idx_meta(fs_ctx, fid, &old_idx, &file_meta);
     if (err == PSA_SUCCESS) {
-        if (finfo->flags & ITS_FLASH_FS_FLAG_TRUNCATE) {
+        if ((finfo->flags & ITS_FLASH_FS_FLAG_TRUNCATE) != 0UL) {
             if (file_meta.max_size == finfo->size_max) {
                 /* Truncate and reuse the existing file, which is already the
                  * correct size.

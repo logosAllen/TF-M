@@ -7,6 +7,8 @@
  *
  */
 
+#include <stdbool.h>
+
 #include "async.h"
 #include "psa/service.h"
 #include "psa_manifest/ns_agent_mailbox.h"
@@ -38,7 +40,7 @@ void ns_agent_mailbox_entry(void)
 
     psa_irq_enable(MAILBOX_SIGNAL);
 
-    while (1) {
+    while (true) {
         signals = psa_wait(PSA_WAIT_ANY, PSA_BLOCK);
         if (signals & MAILBOX_SIGNAL) {
             psa_eoi(MAILBOX_SIGNAL);

@@ -163,7 +163,7 @@ psa_status_t tfm_spm_partition_psa_get(psa_signal_t signal, psa_msg_t *msg)
          * failed, which means the input signal does not correspond to an RoT service.
          */
         handle = spm_get_handle_by_signal(partition, signal);
-        if (handle) {
+        if (handle != NULL) {
             ret = PSA_SUCCESS;
         } else {
             return PSA_ERROR_DOES_NOT_EXIST;
