@@ -137,7 +137,7 @@ attest_get_instance_id(struct q_useful_buf_c *id_buf)
 
     if (instance_id_len == 0U) {
         err = attest_calc_instance_id();
-        if (err != PSA_ATTEST_ERR_SUCCESS) {
+        if (err != PSA_SUCCESS) {
             return PSA_ATTEST_ERR_CLAIM_UNAVAILABLE;
         }
     }
