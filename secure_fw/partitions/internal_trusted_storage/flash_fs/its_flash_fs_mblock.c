@@ -19,8 +19,8 @@
 /* NOTE: the earmarked area may not always start at block number 0.
  *       However, the flash interface can always add the required offset.
  */
-#define ITS_METADATA_BLOCK0  0
-#define ITS_METADATA_BLOCK1  1
+#define ITS_METADATA_BLOCK0  0U
+#define ITS_METADATA_BLOCK1  1U
 
 /*!
  * \def ITS_OTHER_META_BLOCK
