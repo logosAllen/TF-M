@@ -108,9 +108,9 @@ static psa_status_t its_flash_nand_read(const struct its_flash_fs_config_t *cfg,
          * The `cnt` parameter in CMSIS ARM_FLASH_ReadData indicates number of
          * data items to read.
          */
-        if (remaining_len) {
+        if (remaining_len > 0UL) {
             item_number = remaining_len / data_width;
-            if (item_number) {
+            if (item_number > 0UL) {
                 ret = flash_dev->driver->ReadData(addr + read_length,
                                                   (uint8_t *)buff + read_length,
                                                   item_number);
@@ -123,7 +123,7 @@ static psa_status_t its_flash_nand_read(const struct its_flash_fs_config_t *cfg,
         }
 
         /* Read the last data item if there is still remaing data. */
-        if (remaining_len) {
+        if (remaining_len > 0UL) {
             ret = flash_dev->driver->ReadData(addr + read_length,
                                               temp_buffer, 1);
             if (ret < 0) {
