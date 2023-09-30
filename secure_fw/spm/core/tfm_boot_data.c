@@ -166,7 +166,7 @@ void tfm_core_get_boot_data_handler(uint32_t args[])
     }
 
     /* Check whether caller has access right to given tlv_major_type */
-    if (tfm_core_check_boot_data_access_policy(tlv_major)) {
+    if (tfm_core_check_boot_data_access_policy(tlv_major) != 0) {
         args[0] = (uint32_t)PSA_ERROR_INVALID_ARGUMENT;
         return;
     }

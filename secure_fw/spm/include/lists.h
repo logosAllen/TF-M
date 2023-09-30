@@ -7,6 +7,8 @@
 #ifndef __LISTS_H__
 #define __LISTS_H__
 
+#include <stdbool.h>
+
 /********* Bi-directional list operations ********/
 /* Bi-directional list structure */
 struct bi_list_node_t {
@@ -18,7 +20,7 @@ struct bi_list_node_t {
 #define BI_LIST_INIT_NODE(node) do {              \
     (node)->bnext = (node);                       \
     (node)->bprev = (node);                       \
-} while (0)
+} while (false)
 
 /* Insert a new node after current node: (bnext) of current. */
 #define BI_LIST_INSERT_AFTER(curr, node) do {     \
@@ -26,7 +28,7 @@ struct bi_list_node_t {
     (node)->bprev = (curr);                       \
     (curr)->bnext->bprev = (node);                \
     (curr)->bnext = (node);                       \
-} while (0)
+} while (false)
 
 /* Add one node into list as the tail: (bprev) of head. */
 #define BI_LIST_INSERT_BEFORE(curr, node) do {    \
@@ -34,13 +36,13 @@ struct bi_list_node_t {
     (node)->bprev = (curr)->bprev;                \
     (curr)->bprev = (node);                       \
     (node)->bnext = (curr);                       \
-} while (0)
+} while (false)
 
 /* Remove one node from the list. */
 #define BI_LIST_REMOVE_NODE(node) do {            \
     (node)->bprev->bnext = (node)->bnext;         \
     (node)->bnext->bprev = (node)->bprev;         \
-} while (0)
+} while (false)
 
 /* Is the head empty? */
 #define BI_LIST_IS_EMPTY(head)      ((head)->bnext == (head))
@@ -58,13 +60,13 @@ struct bi_list_node_t {
     if ((head) != NULL) {                               \
         (head)->link = NULL;                            \
     }                                                   \
-} while (0)
+} while (false)
 
 /* Insert a new node after given position node. */
 #define UNI_LIST_INSERT_AFTER(posi, node, link) do {    \
     (node)->link = (posi)->link;                        \
     (posi)->link = (node);                                \
-} while (0)
+} while (false)
 
 /* Is list empty? */
 #define UNI_LIST_IS_EMPTY(node, link)                   \
@@ -77,7 +79,7 @@ struct bi_list_node_t {
 #define UNI_LIST_REMOVE_NODE(prev, node, link) do {     \
     (prev)->link = (node)->link;                        \
     (node)->link = NULL;                                \
-} while (0)
+} while (false)
 
 /* Remove node by its pointer ('pointer = &prev_of_node->link'). */
 #define UNI_LIST_REMOVE_NODE_BY_PNODE(pnode, link)      \
@@ -90,7 +92,7 @@ struct bi_list_node_t {
         (node)->link = (posi)->link;                    \
         (posi)->link = (node);                          \
     }                                                   \
-} while (0)
+} while (false)
 
 /* Go through each node of a list. */
 #define UNI_LIST_FOREACH(node, head, link)              \
