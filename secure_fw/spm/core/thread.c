@@ -44,7 +44,7 @@ struct thread_t *thrd_next(void)
      * First runnable thread has highest priority since threads are
      * sorted by priority.
      */
-    while (p_thrd) {
+    while (p_thrd != NULL) {
         /* Change thread state if any signal changed */
         p_thrd->state = query_state_cb(p_thrd, &retval);
 
@@ -119,7 +119,7 @@ uint32_t thrd_start_scheduler(struct thread_t **ppth)
 
     tfm_arch_trigger_pendsv();
 
-    if (ppth) {
+    if (ppth != NULL) {
         *ppth = pth;
     }
 
