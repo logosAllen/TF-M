@@ -159,7 +159,7 @@ static uint32_t prepare_to_thread_mode_spm(uint8_t svc_number, uint32_t *ctx, ui
     (void)tfm_arch_refresh_hardware_context(&spm_func_ctx_ctrl);
 
     /* svc_func can be executed in privileged Thread mode */
-    __set_CONTROL_nPRIV(0);
+    set_CONTROL_nPRIV(0);
 
     ctx[0] = (uint32_t)PSA_SUCCESS;
 
