@@ -391,7 +391,7 @@ uint64_t backend_abi_entering_spm(void)
 
 #if TFM_ISOLATION_LEVEL == 1
     /* PSA APIs must be called from Thread mode */
-    if (__get_active_exc_num() != EXC_NUM_THREAD_MODE) {
+    if (get_active_exc_num() != EXC_NUM_THREAD_MODE) {
         tfm_core_panic();
     }
 #endif
