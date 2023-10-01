@@ -203,13 +203,13 @@ enum tfm_crypto_random_func_id {
  * \brief This macro is used to encode a function ID in a 16-bit value as the
  *        top 8 bits towards the MSB
  */
-#define FUNC_ID(func_id)                             ((uint16_t)((func_id) & FUNC_ID_MASK) << 8)
+#define FUNC_ID(func_id)                       ((uint16_t)((uint16_t)(func_id) & FUNC_ID_MASK) << 8)
 
 /**
  * \brief This macro is used to extract the group_id from an encoded function_id
  *        by accessing the low 8 bits towards the LSB
  */
-#define TFM_CRYPTO_GET_GROUP_ID(_function_id)        ((uint16_t)(_function_id) & FUNC_ID_MASK)
+#define TFM_CRYPTO_GET_GROUP_ID(_function_id)  ((uint16_t)((uint16_t)(_function_id) & FUNC_ID_MASK))
 
 /**
  * \brief This type defines numerical progressive values identifying a function API
