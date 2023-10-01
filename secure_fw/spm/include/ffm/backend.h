@@ -37,7 +37,7 @@ void backend_init_comp_assuredly(struct partition_t *p_pt,
 uint32_t backend_system_run(void);
 
 /* Runtime model-specific message handling mechanism. */
-psa_status_t backend_messaging(struct service_t *p_serv,
+psa_status_t backend_messaging(struct service_t *service,
                                struct connection_t *handle);
 
 /*
