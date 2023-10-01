@@ -17,7 +17,7 @@ struct critical_section_t {
 
 #define CRITICAL_SECTION_STATIC_INIT   {.state = 0,}
 #define CRITICAL_SECTION_INIT(cs)      (cs).state = (0)
-#define CRITICAL_SECTION_ENTER(cs)     (cs).state = __save_disable_irq()
-#define CRITICAL_SECTION_LEAVE(cs)     __restore_irq((cs).state)
+#define CRITICAL_SECTION_ENTER(cs)     (cs).state = save_disable_irq()
+#define CRITICAL_SECTION_LEAVE(cs)     restore_irq((cs).state)
 
 #endif /* __TFM_CRITICAL_SECTION_H__ */
