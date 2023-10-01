@@ -29,7 +29,7 @@
 __tfm_nspm_secure_gateway_attributes__
 uint32_t tfm_nsce_init(uint32_t ctx_requested)
 {
-    if (__get_active_exc_num() == EXC_NUM_THREAD_MODE) {
+    if (get_active_exc_num() == EXC_NUM_THREAD_MODE) {
         /* This veneer should only be called by NS RTOS in handler mode */
         return 0; /* Return 0 if the caller is from thread mode */
     }
@@ -49,7 +49,7 @@ uint32_t tfm_nsce_acquire_ctx(uint8_t group_id, uint8_t thread_id)
 {
     uint8_t ns_ctx_idx;
 
-    if (__get_active_exc_num() == EXC_NUM_THREAD_MODE) {
+    if (get_active_exc_num() == EXC_NUM_THREAD_MODE) {
         /* This veneer should only be called by NS RTOS in handler mode */
         return TFM_NS_CLIENT_ERR_INVALID_ACCESS;
     }
@@ -71,7 +71,7 @@ uint32_t tfm_nsce_release_ctx(uint32_t token)
     uint8_t gid;
     uint8_t tid;
 
-    if (__get_active_exc_num() == EXC_NUM_THREAD_MODE) {
+    if (get_active_exc_num() == EXC_NUM_THREAD_MODE) {
         /* This veneer should only be called by NS RTOS in handler mode */
         return TFM_NS_CLIENT_ERR_INVALID_ACCESS;
     }
@@ -99,7 +99,7 @@ uint32_t tfm_nsce_load_ctx(uint32_t token, int32_t nsid)
     uint8_t gid;
     uint8_t tid;
 
-    if (__get_active_exc_num() == EXC_NUM_THREAD_MODE) {
+    if (get_active_exc_num() == EXC_NUM_THREAD_MODE) {
         /* This veneer should only be called by NS RTOS in handler mode */
         return TFM_NS_CLIENT_ERR_INVALID_ACCESS;
     }
@@ -132,7 +132,7 @@ uint32_t tfm_nsce_save_ctx(uint32_t token)
     uint8_t gid;
     uint8_t tid;
 
-    if (__get_active_exc_num() == EXC_NUM_THREAD_MODE) {
+    if (get_active_exc_num() == EXC_NUM_THREAD_MODE) {
         /* This veneer should only be called by NS RTOS in handler mode */
         return TFM_NS_CLIENT_ERR_INVALID_ACCESS;
     }
