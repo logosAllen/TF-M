@@ -20,7 +20,6 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#include "its_flash_fs_mblock.h"
 #include "psa/error.h"
 
 #ifdef __cplusplus
@@ -155,16 +154,63 @@ struct its_flash_fs_ops_t {
                           uint32_t block_id);
 };
 
+/*!
+ * \struct its_metadata_block_header_t
+ *
+ * \brief Structure to store the metadata block header.
+ *
+ * \note The active_swap_count must be the last member to allow it to be
+ *       programmed last.
+ *       The fs_version must be at the same position as it is in
+ *       its_metadata_block_header_comp_t.
+ *
+ * \note This structure is programmed to flash, so its size must be padded
+ *       to a multiple of the maximum required flash program unit.
+ */
+#define _T1 \
+    uint32_t scratch_dblock;    /*!< Physical block ID of the data \
+                                 *   section's scratch block \
+                                 */ \
+    uint8_t fs_version;         /*!< Filesystem version */ \
+    uint8_t metadata_xor;       /*!< XOR value based on the whole metadata(not \
+                                 *   including the metadata block header) \
+                                 */ \
+    uint8_t active_swap_count;  /*!< Number of times the metadata blocks have \
+                                 *   been swapped \
+                                 */
+
+struct its_metadata_block_header_t {
+    _T1
+#if ((ITS_FLASH_MAX_ALIGNMENT) > 4)
+    uint8_t roundup[sizeof(struct __attribute__((__aligned__(ITS_FLASH_MAX_ALIGNMENT))) { _T1 }) -
+                    sizeof(struct { _T1 })]; /*!< _T1 has aligned to the maximum
+                                              *   field scratch_dblock which is
+                                              *   4 bytes.
+                                              */
+#endif
+};
+#undef _T1
+
 /**
- * \brief ITS flash filesystem context type, used to maintain state across FS
- *        operations.
+ * \struct its_flash_fs_ctx_t
+ *
+ * \brief Structure to store the ITS flash file system context, used to
+ *        maintain state across FS operations.
  *
  * \details The user should allocate a variable of this type, initialised to
  *          zero, before calling its_flash_fs_prepare, and then pass it to each
  *          subsequent FS operation. The contents are internal to the
  *          filesystem.
  */
-typedef struct its_flash_fs_ctx_t its_flash_fs_ctx_t;
+struct its_flash_fs_ctx_t {
+    const struct its_flash_fs_config_t *cfg; /**< Filesystem configuration */
+    const struct its_flash_fs_ops_t *ops;    /**< Filesystem flash operations */
+    struct its_metadata_block_header_t meta_block_header; /**< Metadata block
+                                                           *   header
+                                                           */
+    uint32_t active_metablock;  /**< Active metadata block */
+    uint32_t scratch_metablock; /**< Scratch metadata block */
+};
 
 /*!
  * \struct its_flash_fs_file_info_t
@@ -200,7 +246,7 @@ struct its_flash_fs_file_info_t {
  *
  * \return Returns error code as specified in \ref psa_status_t
  */
-psa_status_t its_flash_fs_init_ctx(its_flash_fs_ctx_t *fs_ctx,
+psa_status_t its_flash_fs_init_ctx(struct its_flash_fs_ctx_t *fs_ctx,
                                    const struct its_flash_fs_config_t *fs_cfg,
                                    const struct its_flash_fs_ops_t *fs_ops);
 
@@ -212,7 +258,7 @@ psa_status_t its_flash_fs_init_ctx(its_flash_fs_ctx_t *fs_ctx,
  *
  * \return Returns error code as specified in \ref psa_status_t
  */
-psa_status_t its_flash_fs_prepare(its_flash_fs_ctx_t *fs_ctx);
+psa_status_t its_flash_fs_prepare(struct its_flash_fs_ctx_t *fs_ctx);
 
 /**
  * \brief Wipes all files from the filesystem.
@@ -222,7 +268,7 @@ psa_status_t its_flash_fs_prepare(its_flash_fs_ctx_t *fs_ctx);
  *
  * \return Returns error code as specified in \ref psa_status_t
  */
-psa_status_t its_flash_fs_wipe_all(its_flash_fs_ctx_t *fs_ctx);
+psa_status_t its_flash_fs_wipe_all(struct its_flash_fs_ctx_t *fs_ctx);
 
 /**
  * \brief Gets the file information referenced by the file ID.
@@ -234,7 +280,7 @@ psa_status_t its_flash_fs_wipe_all(its_flash_fs_ctx_t *fs_ctx);
  *
  * \return Returns error code specified in \ref psa_status_t
  */
-psa_status_t its_flash_fs_file_get_info(its_flash_fs_ctx_t *fs_ctx,
+psa_status_t its_flash_fs_file_get_info(struct its_flash_fs_ctx_t *fs_ctx,
                                         const uint8_t *fid,
                                         struct its_flash_fs_file_info_t *info);
 
@@ -251,7 +297,7 @@ psa_status_t its_flash_fs_file_get_info(its_flash_fs_ctx_t *fs_ctx,
  *
  * \return Returns error code as specified in \ref psa_status_t
  */
-psa_status_t its_flash_fs_file_write(its_flash_fs_ctx_t *fs_ctx,
+psa_status_t its_flash_fs_file_write(struct its_flash_fs_ctx_t *fs_ctx,
                                      const uint8_t *fid,
                                      struct its_flash_fs_file_info_t *finfo,
                                      size_t data_size,
@@ -269,7 +315,7 @@ psa_status_t its_flash_fs_file_write(its_flash_fs_ctx_t *fs_ctx,
  *
  * \return Returns error code as specified in \ref psa_status_t
  */
-psa_status_t its_flash_fs_file_read(its_flash_fs_ctx_t *fs_ctx,
+psa_status_t its_flash_fs_file_read(struct its_flash_fs_ctx_t *fs_ctx,
                                     const uint8_t *fid,
                                     size_t size,
                                     size_t offset,
@@ -283,7 +329,7 @@ psa_status_t its_flash_fs_file_read(its_flash_fs_ctx_t *fs_ctx,
  *
  * \return Returns error code as specified in \ref psa_status_t
  */
-psa_status_t its_flash_fs_file_delete(its_flash_fs_ctx_t *fs_ctx,
+psa_status_t its_flash_fs_file_delete(struct its_flash_fs_ctx_t *fs_ctx,
                                       const uint8_t *fid);
 
 #ifdef __cplusplus

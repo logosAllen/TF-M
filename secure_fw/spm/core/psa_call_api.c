@@ -12,11 +12,12 @@
 #include "critical_section.h"
 #include "ffm/backend.h"
 #include "ffm/psa_api.h"
+#include "spm.h"
 #include "tfm_hal_isolation.h"
 #include "tfm_psa_call_pack.h"
 #include "utilities.h"
 
-extern struct service_t *stateless_services_ref_tbl[];
+extern struct service_t *stateless_services_ref_tbl[STATIC_HANDLE_NUM_LIMIT];
 
 
 static psa_status_t spm_process_io_vectors(struct connection_t *p_connection,
