@@ -184,7 +184,7 @@ struct context_flih_ret_t {
  * \return LR value
  */
 #if !defined ( __ICCARM__ )
-__attribute__ ((always_inline)) __STATIC_INLINE uint32_t __get_LR(void)
+__attribute__ ((always_inline)) __STATIC_INLINE uint32_t get_LR(void)
 {
     register uint32_t result;
 
@@ -193,7 +193,7 @@ __attribute__ ((always_inline)) __STATIC_INLINE uint32_t __get_LR(void)
 }
 #endif
 
-__STATIC_INLINE uint32_t __save_disable_irq(void)
+__STATIC_INLINE uint32_t save_disable_irq(void)
 {
     uint32_t result;
 
@@ -201,13 +201,13 @@ __STATIC_INLINE uint32_t __save_disable_irq(void)
     return result;
 }
 
-__STATIC_INLINE void __restore_irq(uint32_t status)
+__STATIC_INLINE void restore_irq(uint32_t status)
 {
     __ASM volatile ("msr primask, %0" :: "r" (status) : "memory");
 }
 
 __attribute__ ((always_inline))
-__STATIC_INLINE uint32_t __get_active_exc_num(void)
+__STATIC_INLINE uint32_t get_active_exc_num(void)
 {
     IPSR_Type IPSR;
 
@@ -217,7 +217,7 @@ __STATIC_INLINE uint32_t __get_active_exc_num(void)
 }
 
 __attribute__ ((always_inline))
-__STATIC_INLINE void __set_CONTROL_SPSEL(uint8_t SPSEL)
+__STATIC_INLINE void set_CONTROL_SPSEL(uint8_t SPSEL)
 {
     CONTROL_Type ctrl;
 
@@ -228,7 +228,7 @@ __STATIC_INLINE void __set_CONTROL_SPSEL(uint8_t SPSEL)
 }
 
 __attribute__ ((always_inline))
-__STATIC_INLINE void __set_CONTROL_nPRIV(uint8_t nPRIV)
+__STATIC_INLINE void set_CONTROL_nPRIV(uint8_t nPRIV)
 {
     CONTROL_Type ctrl;
 
