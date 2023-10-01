@@ -16,7 +16,7 @@
 
 uint32_t psa_framework_version(void)
 {
-    if (__get_active_exc_num() != EXC_NUM_THREAD_MODE) {
+    if (get_active_exc_num() != EXC_NUM_THREAD_MODE) {
         /* PSA APIs must be called from Thread mode */
         tfm_core_panic();
     }
@@ -26,7 +26,7 @@ uint32_t psa_framework_version(void)
 
 uint32_t psa_version(uint32_t sid)
 {
-    if (__get_active_exc_num() != EXC_NUM_THREAD_MODE) {
+    if (get_active_exc_num() != EXC_NUM_THREAD_MODE) {
         /* PSA APIs must be called from Thread mode */
         tfm_core_panic();
     }
@@ -40,7 +40,7 @@ psa_status_t tfm_psa_call_pack(psa_handle_t handle, uint32_t ctrl_param,
     struct partition_t *p_client, *p_target;
     psa_status_t stat;
 
-    if (__get_active_exc_num() != EXC_NUM_THREAD_MODE) {
+    if (get_active_exc_num() != EXC_NUM_THREAD_MODE) {
         /* PSA APIs must be called from Thread mode */
         tfm_core_panic();
     }
@@ -65,7 +65,7 @@ psa_status_t tfm_psa_call_pack(psa_handle_t handle, uint32_t ctrl_param,
 size_t psa_read(psa_handle_t msg_handle, uint32_t invec_idx,
                 void *buffer, size_t num_bytes)
 {
-    if (__get_active_exc_num() != EXC_NUM_THREAD_MODE) {
+    if (get_active_exc_num() != EXC_NUM_THREAD_MODE) {
         /* PSA APIs must be called from Thread mode */
         tfm_core_panic();
     }
@@ -77,7 +77,7 @@ size_t psa_read(psa_handle_t msg_handle, uint32_t invec_idx,
 size_t psa_skip(psa_handle_t msg_handle, uint32_t invec_idx,
                 size_t num_bytes)
 {
-    if (__get_active_exc_num() != EXC_NUM_THREAD_MODE) {
+    if (get_active_exc_num() != EXC_NUM_THREAD_MODE) {
         /* PSA APIs must be called from Thread mode */
         tfm_core_panic();
     }
@@ -88,7 +88,7 @@ size_t psa_skip(psa_handle_t msg_handle, uint32_t invec_idx,
 void psa_write(psa_handle_t msg_handle, uint32_t outvec_idx,
                const void *buffer, size_t num_bytes)
 {
-    if (__get_active_exc_num() != EXC_NUM_THREAD_MODE) {
+    if (get_active_exc_num() != EXC_NUM_THREAD_MODE) {
         /* PSA APIs must be called from Thread mode */
         tfm_core_panic();
     }
@@ -98,7 +98,7 @@ void psa_write(psa_handle_t msg_handle, uint32_t outvec_idx,
 
 void psa_panic(void)
 {
-    if (__get_active_exc_num() != EXC_NUM_THREAD_MODE) {
+    if (get_active_exc_num() != EXC_NUM_THREAD_MODE) {
         /* PSA APIs must be called from Thread mode */
         tfm_core_panic();
     }
@@ -114,7 +114,7 @@ psa_handle_t psa_connect(uint32_t sid, uint32_t version)
     struct partition_t *p_client, *p_target;
     psa_status_t stat;
 
-    if (__get_active_exc_num() != EXC_NUM_THREAD_MODE) {
+    if (get_active_exc_num() != EXC_NUM_THREAD_MODE) {
         /* PSA APIs must be called from Thread mode */
         tfm_core_panic();
     }
@@ -141,7 +141,7 @@ void psa_close(psa_handle_t handle)
     struct partition_t *p_client, *p_target;
     psa_status_t stat;
 
-    if (__get_active_exc_num() != EXC_NUM_THREAD_MODE) {
+    if (get_active_exc_num() != EXC_NUM_THREAD_MODE) {
         /* PSA APIs must be called from Thread mode */
         tfm_core_panic();
     }
@@ -166,7 +166,7 @@ void psa_close(psa_handle_t handle)
 #if CONFIG_TFM_FLIH_API == 1 || CONFIG_TFM_SLIH_API == 1
 psa_signal_t psa_wait(psa_signal_t signal_mask, uint32_t timeout)
 {
-    if (__get_active_exc_num() != EXC_NUM_THREAD_MODE) {
+    if (get_active_exc_num() != EXC_NUM_THREAD_MODE) {
         /* PSA APIs must be called from Thread mode */
         tfm_core_panic();
     }
@@ -176,7 +176,7 @@ psa_signal_t psa_wait(psa_signal_t signal_mask, uint32_t timeout)
 
 void psa_irq_enable(psa_signal_t irq_signal)
 {
-    if (__get_active_exc_num() != EXC_NUM_THREAD_MODE) {
+    if (get_active_exc_num() != EXC_NUM_THREAD_MODE) {
         /* PSA APIs must be called from Thread mode */
         tfm_core_panic();
     }
@@ -186,7 +186,7 @@ void psa_irq_enable(psa_signal_t irq_signal)
 
 psa_irq_status_t psa_irq_disable(psa_signal_t irq_signal)
 {
-    if (__get_active_exc_num() != EXC_NUM_THREAD_MODE) {
+    if (get_active_exc_num() != EXC_NUM_THREAD_MODE) {
         /* PSA APIs must be called from Thread mode */
         tfm_core_panic();
     }
@@ -198,7 +198,7 @@ psa_irq_status_t psa_irq_disable(psa_signal_t irq_signal)
 #if CONFIG_TFM_SLIH_API == 1
 void psa_eoi(psa_signal_t irq_signal)
 {
-    if (__get_active_exc_num() != EXC_NUM_THREAD_MODE) {
+    if (get_active_exc_num() != EXC_NUM_THREAD_MODE) {
         /* PSA APIs must be called from Thread mode */
         tfm_core_panic();
     }
@@ -210,7 +210,7 @@ void psa_eoi(psa_signal_t irq_signal)
 #if CONFIG_TFM_FLIH_API == 1
 void psa_reset_signal(psa_signal_t irq_signal)
 {
-    if (__get_active_exc_num() != EXC_NUM_THREAD_MODE) {
+    if (get_active_exc_num() != EXC_NUM_THREAD_MODE) {
         /* PSA APIs must be called from Thread mode */
         tfm_core_panic();
     }
@@ -223,7 +223,7 @@ void psa_reset_signal(psa_signal_t irq_signal)
 
 const void *psa_map_invec(psa_handle_t msg_handle, uint32_t invec_idx)
 {
-    if (__get_active_exc_num() != EXC_NUM_THREAD_MODE) {
+    if (get_active_exc_num() != EXC_NUM_THREAD_MODE) {
         /* PSA APIs must be called from Thread mode */
         tfm_core_panic();
     }
@@ -233,7 +233,7 @@ const void *psa_map_invec(psa_handle_t msg_handle, uint32_t invec_idx)
 
 void psa_unmap_invec(psa_handle_t msg_handle, uint32_t invec_idx)
 {
-    if (__get_active_exc_num() != EXC_NUM_THREAD_MODE) {
+    if (get_active_exc_num() != EXC_NUM_THREAD_MODE) {
         /* PSA APIs must be called from Thread mode */
         tfm_core_panic();
     }
@@ -243,7 +243,7 @@ void psa_unmap_invec(psa_handle_t msg_handle, uint32_t invec_idx)
 
 void *psa_map_outvec(psa_handle_t msg_handle, uint32_t outvec_idx)
 {
-    if (__get_active_exc_num() != EXC_NUM_THREAD_MODE) {
+    if (get_active_exc_num() != EXC_NUM_THREAD_MODE) {
         /* PSA APIs must be called from Thread mode */
         tfm_core_panic();
     }
@@ -253,7 +253,7 @@ void *psa_map_outvec(psa_handle_t msg_handle, uint32_t outvec_idx)
 
 void psa_unmap_outvec(psa_handle_t msg_handle, uint32_t outvec_idx, size_t len)
 {
-    if (__get_active_exc_num() != EXC_NUM_THREAD_MODE) {
+    if (get_active_exc_num() != EXC_NUM_THREAD_MODE) {
         /* PSA APIs must be called from Thread mode */
         tfm_core_panic();
     }
