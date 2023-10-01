@@ -24,7 +24,7 @@ static const char hex_digits_lo[] = {'0', '1', '2', '3', '4', '5', '6', '7',
 static const char hex_digits_up[] = {'0', '1', '2', '3', '4', '5', '6', '7',
                                      '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'};
 
-static void _tfm_flush_formatted_buffer(struct formatted_buffer_t *pb,
+static void tfm_flush_formatted_buffer(struct formatted_buffer_t *pb,
                                         char data)
 {
     pb->buf[pb->pos++] = data;
@@ -35,20 +35,20 @@ static void _tfm_flush_formatted_buffer(struct formatted_buffer_t *pb,
     }
 }
 
-static int _tfm_string_output(struct formatted_buffer_t *pb,
+static int tfm_string_output(struct formatted_buffer_t *pb,
                               const char *str)
 {
     int count = 0;
 
     while (*str != '\0') {
-        _tfm_flush_formatted_buffer(pb, *str++);
+        tfm_flush_formatted_buffer(pb, *str++);
         count++;
     }
 
     return count;
 }
 
-static int _tfm_dec_num_output(struct formatted_buffer_t *pb,
+static int tfm_dec_num_output(struct formatted_buffer_t *pb,
                                int32_t num, char sign)
 {
     int count = 0;
@@ -57,7 +57,7 @@ static int _tfm_dec_num_output(struct formatted_buffer_t *pb,
     uint32_t k = 0;
 
     if (sign == 'd' && num < 0) {
-        _tfm_flush_formatted_buffer(pb, '-');
+        tfm_flush_formatted_buffer(pb, '-');
         count++;
         number = -num;
     }
@@ -69,14 +69,14 @@ static int _tfm_dec_num_output(struct formatted_buffer_t *pb,
 >>>>>>> b316779a6 (Enhance condition statements in if()/while())
 
     while (k > 0UL) {
-        _tfm_flush_formatted_buffer(pb, num_buff[--k]);
+        tfm_flush_formatted_buffer(pb, num_buff[--k]);
         count++;
     }
 
     return count;
 }
 
-static int _tfm_hex_num_output(struct formatted_buffer_t *pb, uint32_t num,
+static int tfm_hex_num_output(struct formatted_buffer_t *pb, uint32_t num,
                                const char *hex_digits)
 {
     int count = 0;
@@ -89,7 +89,7 @@ static int _tfm_hex_num_output(struct formatted_buffer_t *pb, uint32_t num,
     } while (num > 0U);
 
     while (k > 0UL) {
-        _tfm_flush_formatted_buffer(pb, num_buff[--k]);
+        tfm_flush_formatted_buffer(pb, num_buff[--k]);
         count++;
     }
 
@@ -112,44 +112,44 @@ int vprintf(const char *fmt, va_list ap)
             switch (*(++fmt)) {
             case 'd':
             case 'i':
-                count += _tfm_dec_num_output(&outputbuf,
+                count += tfm_dec_num_output(&outputbuf,
                                              va_arg(ap, int32_t), 'd');
                 break;
             case 'u':
-                count += _tfm_dec_num_output(&outputbuf,
+                count += tfm_dec_num_output(&outputbuf,
                                              va_arg(ap, int32_t), 'u');
                 break;
             case 'x':
-                count += _tfm_hex_num_output(&outputbuf, va_arg(ap, uint32_t),
+                count += tfm_hex_num_output(&outputbuf, va_arg(ap, uint32_t),
                                              hex_digits_lo);
                 break;
             case 'X':
-                count += _tfm_hex_num_output(&outputbuf, va_arg(ap, uint32_t),
+                count += tfm_hex_num_output(&outputbuf, va_arg(ap, uint32_t),
                                              hex_digits_up);
                 break;
             case 'p':
-                count += _tfm_string_output(&outputbuf, "0x");
-                count += _tfm_hex_num_output(&outputbuf, va_arg(ap, uint32_t),
+                count += tfm_string_output(&outputbuf, "0x");
+                count += tfm_hex_num_output(&outputbuf, va_arg(ap, uint32_t),
                                              hex_digits_lo);
                 break;
             case 's':
-                count += _tfm_string_output(&outputbuf, va_arg(ap, char*));
+                count += tfm_string_output(&outputbuf, va_arg(ap, char*));
                 break;
             case 'c':
-                _tfm_flush_formatted_buffer(&outputbuf, va_arg(ap, int32_t));
+                tfm_flush_formatted_buffer(&outputbuf, va_arg(ap, int32_t));
                 count++;
                 break;
             case '%':
-                _tfm_flush_formatted_buffer(&outputbuf, '%');
+                tfm_flush_formatted_buffer(&outputbuf, '%');
                 count++;
                 break;
             default:
-                count += _tfm_string_output(&outputbuf, "[Unsupported Tag]");
+                count += tfm_string_output(&outputbuf, "[Unsupported Tag]");
                 continue;
             }
             fmt++;
         } else {
-            _tfm_flush_formatted_buffer(&outputbuf, *fmt++);
+            tfm_flush_formatted_buffer(&outputbuf, *fmt++);
             count++;
         }
     }
