@@ -166,7 +166,7 @@ static uint32_t prepare_to_thread_mode_spm(uint8_t svc_number, uint32_t *ctx, ui
      * CONTROL register value so that it can be restored afterwards.
      */
     saved_control = __get_CONTROL();
-    __set_CONTROL_nPRIV(0);
+    set_CONTROL_nPRIV(0);
 
     ctx[0] = (uint32_t)PSA_SUCCESS;
 
