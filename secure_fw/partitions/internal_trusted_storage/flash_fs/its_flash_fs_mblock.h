@@ -50,43 +50,6 @@ extern "C" {
 #define ITS_LOGICAL_DBLOCK0             0U
 
 /*!
- * \struct its_metadata_block_header_t
- *
- * \brief Structure to store the metadata block header.
- *
- * \note The active_swap_count must be the last member to allow it to be
- *       programmed last.
- *       The fs_version must be at the same position as it is in
- *       its_metadata_block_header_comp_t.
- *
- * \note This structure is programmed to flash, so its size must be padded
- *       to a multiple of the maximum required flash program unit.
- */
-#define _T1 \
-    uint32_t scratch_dblock;    /*!< Physical block ID of the data \
-                                 *   section's scratch block \
-                                 */ \
-    uint8_t fs_version;         /*!< Filesystem version */ \
-    uint8_t metadata_xor;       /*!< XOR value based on the whole metadata(not \
-                                 *   including the metadata block header) \
-                                 */ \
-    uint8_t active_swap_count;  /*!< Number of times the metadata blocks have \
-                                 *   been swapped \
-                                 */
-
-struct its_metadata_block_header_t {
-    _T1
-#if ((ITS_FLASH_MAX_ALIGNMENT) > 4)
-    uint8_t roundup[sizeof(struct __attribute__((__aligned__(ITS_FLASH_MAX_ALIGNMENT))) { _T1 }) -
-                    sizeof(struct { _T1 })]; /*!< _T1 has aligned to the maximum
-                                              *   field scratch_dblock which is
-                                              *   4 bytes.
-                                              */
-#endif
-};
-#undef _T1
-
-/*!
  * \struct its_metadata_block_header_comp_t
  *
  * \brief The struture of metadata block header in
@@ -178,21 +141,6 @@ struct its_file_meta_t {
 #endif
 };
 #undef _T3
-
-/**
- * \struct its_flash_fs_ctx_t
- *
- * \brief Structure to store the ITS flash file system context.
- */
-struct its_flash_fs_ctx_t {
-    const struct its_flash_fs_config_t *cfg; /**< Filesystem configuration */
-    const struct its_flash_fs_ops_t *ops;    /**< Filesystem flash operations */
-    struct its_metadata_block_header_t meta_block_header; /**< Metadata block
-                                                           *   header
-                                                           */
-    uint32_t active_metablock;  /**< Active metadata block */
-    uint32_t scratch_metablock; /**< Scratch metadata block */
-};
 
 /**
  * \brief Initializes metadata block with the valid/active metablock.
