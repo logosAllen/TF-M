@@ -157,7 +157,6 @@ psa_status_t tfm_crypto_key_derivation_interface(psa_invec in_vec[],
                                                 peer_key,
                                                 peer_key_length);
     }
-    break;
     default:
         return PSA_ERROR_NOT_SUPPORTED;
     }
