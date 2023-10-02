@@ -82,10 +82,8 @@ error_mapping_to_psa_attest_err_t(enum attest_token_err_t token_err)
     switch (token_err) {
     case ATTEST_TOKEN_ERR_SUCCESS:
         return PSA_ATTEST_ERR_SUCCESS;
-        break;
     case ATTEST_TOKEN_ERR_TOO_SMALL:
         return PSA_ATTEST_ERR_BUFFER_OVERFLOW;
-        break;
     default:
         return PSA_ATTEST_ERR_GENERAL;
     }
