@@ -38,22 +38,16 @@ error_mapping_to_psa_status_t(enum psa_attest_err_t attest_err)
     switch (attest_err) {
     case PSA_ATTEST_ERR_SUCCESS:
         return PSA_SUCCESS;
-        break;
     case PSA_ATTEST_ERR_INIT_FAILED:
         return PSA_ERROR_SERVICE_FAILURE;
-        break;
     case PSA_ATTEST_ERR_BUFFER_OVERFLOW:
         return PSA_ERROR_BUFFER_TOO_SMALL;
-        break;
     case PSA_ATTEST_ERR_CLAIM_UNAVAILABLE:
         return PSA_ERROR_GENERIC_ERROR;
-        break;
     case PSA_ATTEST_ERR_INVALID_INPUT:
         return PSA_ERROR_INVALID_ARGUMENT;
-        break;
     case PSA_ATTEST_ERR_GENERAL:
         return PSA_ERROR_GENERIC_ERROR;
-        break;
     default:
         return PSA_ERROR_GENERIC_ERROR;
     }
@@ -82,10 +76,8 @@ error_mapping_to_psa_attest_err_t(enum attest_token_err_t token_err)
     switch (token_err) {
     case ATTEST_TOKEN_ERR_SUCCESS:
         return PSA_ATTEST_ERR_SUCCESS;
-        break;
     case ATTEST_TOKEN_ERR_TOO_SMALL:
         return PSA_ATTEST_ERR_BUFFER_OVERFLOW;
-        break;
     default:
         return PSA_ATTEST_ERR_GENERAL;
     }
