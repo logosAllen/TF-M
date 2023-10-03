@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6b6ad41d_674ed0f1",
+        "filename": "platform/ext/target/arm/rss/common/bl1/bl1_1_shared_symbols.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-10-03T16:57:07Z",
+      "side": 1,
+      "message": "This file is for sharing BL1_1-\u003eBL1_2. It\u0027s because derivation functions are in ROM (for code size reasons) but are called from BL1_2 main.",
+      "parentUuid": "f249dc17_cf81d744",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 18
+      },
+      "revId": "790d6f5e6448287d2f0de8e41c6eb4d9f0a0ee57",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ae2da41_a9a90204",
         "filename": "platform/ext/target/arm/rss/common/rss_key_derivation.h",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-02T14:42:29Z",
       "side": 1,
       "message": "nit: misalignment between comment and code in the entire file.",
+      "range": {
+        "startLine": 52,
+        "startChar": 15,
+        "endLine": 52,
+        "endChar": 31
+      },
+      "revId": "790d6f5e6448287d2f0de8e41c6eb4d9f0a0ee57",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4103a60b_a2237ebd",
+        "filename": "platform/ext/target/arm/rss/common/rss_key_derivation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-10-03T16:57:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ae2da41_a9a90204",
       "range": {
         "startLine": 52,
         "startChar": 15,
