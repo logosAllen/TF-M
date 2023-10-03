@@ -27,7 +27,7 @@ static enum tfm_plat_err_t write_to_output(enum tfm_otp_element_id_t id,
                                         uint32_t offset, size_t out_len,
                                         uint8_t *out)
 {
-    enum tfm_plat_err_t err = TFM_PLAT_ERR_SUCCESS;
+    enum tfm_plat_err_t err;
     size_t value_size;
     size_t copy_size;
 
@@ -132,7 +132,7 @@ static enum tfm_plat_err_t read_from_input(enum tfm_otp_element_id_t id,
                                       uint32_t offset, size_t in_len,
                                       const uint8_t *in)
 {
-    enum tfm_plat_err_t err = TFM_PLAT_ERR_SUCCESS;
+    enum tfm_plat_err_t err;
     size_t value_size;
     uint8_t buffer[64];
     size_t idx;
