@@ -41,7 +41,7 @@ psa_status_t its_flash_fs_dblock_compact_block(
 {
     struct its_block_meta_t block_meta;
     psa_status_t err;
-    uint32_t scratch_id = 0;
+    uint32_t scratch_id;
     int8_t flush_data = 0;
 
     /* Read current block meta */

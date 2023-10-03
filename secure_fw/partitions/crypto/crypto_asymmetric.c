@@ -29,7 +29,7 @@ psa_status_t tfm_crypto_asymmetric_sign_interface(psa_invec in_vec[],
                                                   struct tfm_crypto_key_id_s *encoded_key)
 {
     const struct tfm_crypto_pack_iovec *iov = in_vec[0].base;
-    psa_status_t status = PSA_ERROR_NOT_SUPPORTED;
+    psa_status_t status;
 
     tfm_crypto_library_key_id_t library_key = tfm_crypto_library_key_id_init(
                                                   encoded_key->owner, encoded_key->key_id);
@@ -105,7 +105,7 @@ psa_status_t tfm_crypto_asymmetric_encrypt_interface(psa_invec in_vec[],
                                                      struct tfm_crypto_key_id_s *encoded_key)
 {
     const struct tfm_crypto_pack_iovec *iov = in_vec[0].base;
-    psa_status_t status = PSA_ERROR_NOT_SUPPORTED;
+    psa_status_t status;
 
     tfm_crypto_library_key_id_t library_key = tfm_crypto_library_key_id_init(
                                                   encoded_key->owner, encoded_key->key_id);
