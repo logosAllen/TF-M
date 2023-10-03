@@ -97,7 +97,7 @@ static void init_spm_func_context(struct context_ctrl_t *p_ctx_ctrl,
 {
     uint32_t sp = __get_PSP();
     uint32_t sp_limit = tfm_arch_get_psplim();
-    struct full_context_t *p_tctx = NULL;
+    struct full_context_t *p_tctx;
     AAPCS_DUAL_U32_T sp_info;
 
     saved_psp       = sp;

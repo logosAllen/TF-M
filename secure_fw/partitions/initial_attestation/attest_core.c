@@ -94,7 +94,7 @@ error_mapping_to_psa_attest_err_t(enum attest_token_err_t token_err)
 static enum psa_attest_err_t
 attest_add_all_sw_components(struct attest_token_encode_ctx *token_ctx)
 {
-    QCBOREncodeContext *cbor_encode_ctx = NULL;
+    QCBOREncodeContext *cbor_encode_ctx;
     uint32_t component_cnt;
     int32_t map_label = IAT_SW_COMPONENTS;
     enum psa_attest_err_t err;
@@ -631,7 +631,7 @@ attest_create_token(struct q_useful_buf_c *challenge,
                     struct q_useful_buf   *token,
                     struct q_useful_buf_c *completed_token)
 {
-    enum psa_attest_err_t attest_err = PSA_ATTEST_ERR_SUCCESS;
+    enum psa_attest_err_t attest_err;
     enum attest_token_err_t token_err;
     struct attest_token_encode_ctx attest_token_ctx;
     int32_t key_select = 0;
@@ -705,7 +705,7 @@ initial_attest_get_token(const void *challenge_buf, size_t challenge_size,
                          void *token_buf, size_t token_buf_size,
                          size_t *token_size)
 {
-    enum psa_attest_err_t attest_err = PSA_ATTEST_ERR_SUCCESS;
+    enum psa_attest_err_t attest_err;
     struct q_useful_buf_c challenge;
     struct q_useful_buf token;
     struct q_useful_buf_c completed_token;
@@ -739,7 +739,7 @@ error:
 psa_status_t
 initial_attest_get_token_size(size_t challenge_size, size_t *token_size)
 {
-    enum psa_attest_err_t attest_err = PSA_ATTEST_ERR_SUCCESS;
+    enum psa_attest_err_t attest_err;
     struct q_useful_buf_c challenge;
     struct q_useful_buf token;
     struct q_useful_buf_c completed_token;

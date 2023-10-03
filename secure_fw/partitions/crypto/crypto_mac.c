@@ -29,7 +29,7 @@ psa_status_t tfm_crypto_mac_interface(psa_invec in_vec[],
                                       struct tfm_crypto_key_id_s *encoded_key)
 {
     const struct tfm_crypto_pack_iovec *iov = in_vec[0].base;
-    psa_status_t status = PSA_ERROR_NOT_SUPPORTED;
+    psa_status_t status;
     psa_mac_operation_t *operation = NULL;
     uint32_t *p_handle = NULL;
     enum tfm_crypto_func_sid sid = (enum tfm_crypto_func_sid)iov->function_id;
