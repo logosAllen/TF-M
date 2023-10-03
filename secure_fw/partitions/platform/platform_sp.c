@@ -82,8 +82,9 @@ static enum tfm_platform_err_t nv_counter_permissions_check(
 
 static enum tfm_platform_err_t platform_sp_nv_read_psa_api(const psa_msg_t *msg)
 {
-    enum tfm_plat_err_t err = TFM_PLAT_ERR_SYSTEM_ERR;
-    size_t in_len = PSA_MAX_IOVEC, out_len = PSA_MAX_IOVEC, num = 0;
+    enum tfm_plat_err_t err;
+    size_t in_len = PSA_MAX_IOVEC, out_len = PSA_MAX_IOVEC;
+    size_t num;
 
     enum tfm_nv_counter_t counter_id;
     uint8_t counter_val[NV_COUNTER_SIZE] = {0};
@@ -131,8 +132,9 @@ static enum tfm_platform_err_t platform_sp_nv_read_psa_api(const psa_msg_t *msg)
 
 static enum tfm_platform_err_t platform_sp_nv_increment_psa_api(const psa_msg_t *msg)
 {
-    enum tfm_plat_err_t err = TFM_PLAT_ERR_SYSTEM_ERR;
-    size_t in_len = PSA_MAX_IOVEC, out_len = PSA_MAX_IOVEC, num = 0;
+    enum tfm_plat_err_t err;
+    size_t in_len = PSA_MAX_IOVEC, out_len = PSA_MAX_IOVEC;
+    size_t num;
 
     enum tfm_nv_counter_t counter_id;
 
@@ -184,8 +186,8 @@ static psa_status_t platform_sp_ioctl_psa_api(const psa_msg_t *msg)
     uint8_t input_buffer[PLATFORM_SERVICE_INPUT_BUFFER_SIZE] = {0};
     uint8_t output_buffer[PLATFORM_SERVICE_OUTPUT_BUFFER_SIZE] = {0};
     tfm_platform_ioctl_req_t request = 0;
-    enum tfm_platform_err_t ret = TFM_PLATFORM_ERR_SYSTEM_ERROR;
-    size_t num = 0;
+    enum tfm_platform_err_t ret;
+    size_t num;
     uint32_t in_len = PSA_MAX_IOVEC;
     uint32_t out_len = PSA_MAX_IOVEC;
     size_t input_size;

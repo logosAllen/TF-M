@@ -189,7 +189,7 @@ static psa_status_t tfm_crypto_init_iovecs(const psa_msg_t *msg,
 
 static psa_status_t tfm_crypto_call_srv(const psa_msg_t *msg)
 {
-    psa_status_t status = PSA_SUCCESS;
+    psa_status_t status;
     size_t in_len = PSA_MAX_IOVEC, out_len = PSA_MAX_IOVEC, i;
     psa_invec in_vec[PSA_MAX_IOVEC] = { {NULL, 0} };
     psa_outvec out_vec[PSA_MAX_IOVEC] = { {NULL, 0} };
@@ -249,8 +249,8 @@ static psa_status_t tfm_crypto_call_srv(const psa_msg_t *msg)
 
 static psa_status_t tfm_crypto_engine_init(void)
 {
-    psa_status_t status = PSA_ERROR_GENERIC_ERROR;
-    char *library_info = NULL;
+    psa_status_t status;
+    char *library_info;
 
 #if CRYPTO_NV_SEED
     LOG_INFFMT("[INF][Crypto] ");
@@ -334,7 +334,7 @@ psa_status_t tfm_crypto_api_dispatcher(psa_invec in_vec[],
                                        psa_outvec out_vec[],
                                        size_t out_len)
 {
-    psa_status_t status = PSA_ERROR_CORRUPTION_DETECTED;
+    psa_status_t status;
     const struct tfm_crypto_pack_iovec *iov = in_vec[0].base;
     int32_t caller_id = 0;
     struct tfm_crypto_key_id_s encoded_key = TFM_CRYPTO_KEY_ID_S_INIT;

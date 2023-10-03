@@ -191,7 +191,7 @@ static psa_status_t tfm_fwu_finish(const psa_msg_t *msg)
 
 static psa_status_t tfm_fwu_install(void)
 {
-    psa_fwu_component_t component = 0;
+    psa_fwu_component_t component;
     psa_status_t status;
     uint8_t candidate_number = 0, index;
     psa_fwu_component_info_t info;
@@ -354,10 +354,10 @@ static psa_status_t tfm_fwu_accept(void)
 
 psa_status_t tfm_fwu_reject(const psa_msg_t *msg)
 {
-    psa_fwu_component_t component = 0;
+    psa_fwu_component_t component;
     psa_status_t status = PSA_SUCCESS, error;
     psa_fwu_component_info_t info;
-    bool staged_trial_component_found = false, in_trial_state = false;
+    bool staged_trial_component_found = false, in_trial_state;
     size_t num;
 
     /* Check input parameters. */

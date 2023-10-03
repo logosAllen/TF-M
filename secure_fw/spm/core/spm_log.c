@@ -30,7 +30,7 @@ static void to_hex(uint32_t value, char msg[])
         msg[i] = HEX_TABLE[value & 0xFU];
     }
     msg[i--] = 'x';
-    msg[i--] = '0';
+    msg[i] = '0';
 }
 
 int32_t spm_log_msgval(const char *msg, size_t len, uint32_t value)
