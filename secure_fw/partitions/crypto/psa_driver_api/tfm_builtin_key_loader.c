@@ -247,7 +247,7 @@ static psa_status_t builtin_key_copy_to_buffer(
 /*!@{*/
 psa_status_t tfm_builtin_key_loader_init(void)
 {
-    psa_status_t err = PSA_ERROR_CORRUPTION_DETECTED;
+    psa_status_t err;
     const tfm_plat_builtin_key_descriptor_t *desc_table = NULL;
     size_t number_of_keys = tfm_plat_builtin_key_get_desc_table_ptr(&desc_table);
 

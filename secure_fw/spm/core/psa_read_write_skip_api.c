@@ -16,7 +16,7 @@ size_t tfm_spm_partition_psa_read(psa_handle_t msg_handle, uint32_t invec_idx,
                                   void *buffer, size_t num_bytes)
 {
     size_t bytes, remaining;
-    struct connection_t *handle = NULL;
+    struct connection_t *handle;
     struct partition_t *curr_partition = GET_CURRENT_COMPONENT();
     fih_int fih_rc = FIH_FAILURE;
 
@@ -85,7 +85,7 @@ size_t tfm_spm_partition_psa_read(psa_handle_t msg_handle, uint32_t invec_idx,
 size_t tfm_spm_partition_psa_skip(psa_handle_t msg_handle, uint32_t invec_idx,
                                   size_t num_bytes)
 {
-    struct connection_t *handle = NULL;
+    struct connection_t *handle;
     size_t remaining;
 
     /* It is a fatal error if message handle is invalid */
@@ -145,7 +145,7 @@ size_t tfm_spm_partition_psa_skip(psa_handle_t msg_handle, uint32_t invec_idx,
 psa_status_t tfm_spm_partition_psa_write(psa_handle_t msg_handle, uint32_t outvec_idx,
                                          const void *buffer, size_t num_bytes)
 {
-    struct connection_t *handle = NULL;
+    struct connection_t *handle;
     struct partition_t *curr_partition = GET_CURRENT_COMPONENT();
     fih_int fih_rc = FIH_FAILURE;
 

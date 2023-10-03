@@ -60,9 +60,9 @@ uintptr_t *partition_meta_indicator_pos;
 static uint8_t query_state(struct thread_t *p_thrd, uint32_t *p_retval)
 {
     struct critical_section_t cs_signal = CRITICAL_SECTION_STATIC_INIT;
-    struct partition_t *p_pt = NULL;
+    struct partition_t *p_pt;
     uint8_t state = p_thrd->state;
-    psa_signal_t retval_signals = 0;
+    psa_signal_t retval_signals;
 
     /* Get current partition of thread. */
     p_pt = TO_CONTAINER(p_thrd->p_context_ctrl,
@@ -173,9 +173,9 @@ static void prv_process_metadata(struct partition_t *p_pt)
 psa_status_t backend_messaging(struct service_t *service,
                                struct connection_t *handle)
 {
-    struct partition_t *p_owner = NULL;
-    psa_signal_t signal = 0;
-    psa_status_t ret = PSA_SUCCESS;
+    struct partition_t *p_owner;
+    psa_signal_t signal;
+    psa_status_t ret;
 
     if ((handle == NULL) || (service == NULL) ||
         (service->p_ldinf == NULL) ||
@@ -189,7 +189,7 @@ psa_status_t backend_messaging(struct service_t *service,
     UNI_LIST_INSERT_AFTER(p_owner, handle, p_handles);
 
     /* Messages put. Update signals */
-    ret = backend_assert_signal(p_owner, signal);
+    backend_assert_signal(p_owner, signal);
 
     /*
      * If it is a NS request via RPC, it is unnecessary to block current

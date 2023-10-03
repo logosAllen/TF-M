@@ -163,7 +163,7 @@ int vprintf(const char *fmt, va_list ap)
 
 int printf(const char *fmt, ...)
 {
-    int count = 0;
+    int count;
     va_list ap;
 
     va_start(ap, fmt);
