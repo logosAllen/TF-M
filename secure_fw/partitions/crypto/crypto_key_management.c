@@ -28,7 +28,7 @@ psa_status_t tfm_crypto_key_management_interface(psa_invec in_vec[],
                                                  struct tfm_crypto_key_id_s *encoded_key)
 {
     const struct tfm_crypto_pack_iovec *iov = in_vec[0].base;
-    psa_status_t status = PSA_ERROR_CORRUPTION_DETECTED;
+    psa_status_t status;
     int32_t partition_id = encoded_key->owner;
 
     tfm_crypto_library_key_id_t library_key = tfm_crypto_library_key_id_init(

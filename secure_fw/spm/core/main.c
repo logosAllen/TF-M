@@ -26,7 +26,7 @@ uintptr_t spm_boundary = (uintptr_t)NULL;
 
 static fih_int tfm_core_init(void)
 {
-    enum tfm_plat_err_t plat_err = TFM_PLAT_ERR_SYSTEM_ERR;
+    enum tfm_plat_err_t plat_err;
     fih_int fih_rc = FIH_FAILURE;
 
     /*
