@@ -290,7 +290,7 @@ attest_encode_sw_components_array(QCBOREncodeContext *encode_ctx,
     uint16_t tlv_len;
     uint8_t *tlv_ptr;
     uint8_t  tlv_id;
-    uint8_t module = 0;
+    uint8_t module;
     int32_t found;
 
     if ((encode_ctx == NULL) || (cnt == NULL)) {
