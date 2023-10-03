@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8203653a_0a99c12c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-10-03T16:59:18Z",
+      "side": 1,
+      "message": "Idea is just to put a bit of separation between the DPE partition and TF-M implementation details. Plus, different platform could potentially have a different key to IAK for DPE if more than one attestation scheme is used.",
+      "parentUuid": "86be5e54_9bd284ce",
+      "revId": "9a2cadfbdde52408c76ff9a5aadc81228c1ab947",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "997ca558_92913d78",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-10-02T14:49:14Z",
       "side": 1,
       "message": "suggest to rename to root to avoid confusion with attest key in RoT layer.",
+      "range": {
+        "startLine": 35,
+        "startChar": 26,
+        "endLine": 35,
+        "endChar": 29
+      },
+      "revId": "9a2cadfbdde52408c76ff9a5aadc81228c1ab947",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6be95c1b_51b515e2",
+        "filename": "platform/ext/target/arm/rss/common/dpe/dpe_plat.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-10-03T16:59:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "997ca558_92913d78",
       "range": {
         "startLine": 35,
         "startChar": 26,
