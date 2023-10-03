@@ -63,9 +63,9 @@ static uint8_t token_buff[PSA_INITIAL_ATTEST_MAX_TOKEN_SIZE];
 
 static psa_status_t psa_attest_get_token(const psa_msg_t *msg)
 {
-    psa_status_t status = PSA_SUCCESS;
+    psa_status_t status;
     uint8_t challenge_buff[PSA_INITIAL_ATTEST_CHALLENGE_SIZE_64];
-    uint32_t bytes_read = 0;
+    uint32_t bytes_read;
     size_t challenge_size;
     size_t token_buff_size;
     size_t token_size;
@@ -99,10 +99,10 @@ static psa_status_t psa_attest_get_token(const psa_msg_t *msg)
 
 static psa_status_t psa_attest_get_token_size(const psa_msg_t *msg)
 {
-    psa_status_t status = PSA_SUCCESS;
+    psa_status_t status;
     size_t challenge_size;
     size_t token_size;
-    size_t bytes_read = 0;
+    size_t bytes_read;
 
     if (msg->in_size[0] != sizeof(challenge_size)
         || msg->out_size[0] != sizeof(token_size)) {

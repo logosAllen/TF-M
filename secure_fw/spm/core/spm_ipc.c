@@ -147,7 +147,7 @@ int32_t tfm_spm_check_authorization(uint32_t sid,
                                     struct service_t *service,
                                     bool ns_caller)
 {
-    struct partition_t *partition = NULL;
+    struct partition_t *partition;
     const uint32_t *dep;
     uint32_t i;
 
