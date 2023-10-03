@@ -82,7 +82,7 @@ psa_status_t tfm_crypto_operation_alloc(enum tfm_crypto_operation_type type,
                                         uint32_t *handle,
                                         void **ctx)
 {
-    uint32_t i = 0;
+    uint32_t i;
     int32_t partition_id = 0;
     psa_status_t status;
 
