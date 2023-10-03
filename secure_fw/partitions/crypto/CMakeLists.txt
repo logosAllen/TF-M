@@ -9,6 +9,8 @@ if (NOT TFM_PARTITION_CRYPTO)
     return()
 endif()
 
+find_package(Python3)
+
 cmake_minimum_required(VERSION 3.15)
 cmake_policy(SET CMP0079 NEW)
 
@@ -131,6 +133,16 @@ set(GEN_FILES OFF)
 
 # Set the prefix to be used by mbedTLS targets
 set(MBEDTLS_TARGET_PREFIX crypto_service_)
+# CMake should be aware of the config files being used
+set(MBEDTLS_PSA_CRYPTO_CONFIG_FILE "${TFM_MBEDCRYPTO_PSA_CRYPTO_CONFIG_PATH}")
+set(MBEDTLS_CONFIG_FILE "${TFM_MBEDCRYPTO_CONFIG_PATH}")
+
+# Check if the p256m driver is enabled in the config file, as that will require a
+# dedicated target to be linked in. Note that 0 means SUCCESS here, 1 means FAILURE
+execute_process(COMMAND
+    ${Python3_EXECUTABLE}
+    ${MBEDCRYPTO_PATH}/scripts/config.py -f ${MBEDTLS_PSA_CRYPTO_CONFIG_FILE} get MBEDTLS_PSA_P256M_DRIVER_ENABLED
+    RESULT_VARIABLE MBEDTLS_P256M_ENABLED)
 
 # Mbedcrypto is quite a large lib, and it uses too much memory for it to be
 # reasonable to build it in debug info. As a compromise, if `debug` build type
@@ -173,10 +185,25 @@ target_compile_definitions(${MBEDTLS_TARGET_PREFIX}mbedcrypto
         MBEDTLS_PSA_CRYPTO_KEY_ID_ENCODES_OWNER
 )
 
+# FixMe: The p256m CmakeLists.txt in version 3.5.0 has an issue with target
+# names and for this reason we need to force those defines at this stage
+target_compile_definitions(${MBEDTLS_TARGET_PREFIX}p256m
+    PRIVATE
+        MBEDTLS_PSA_P256M_DRIVER_ENABLED
+        MBEDTLS_PSA_CRYPTO_SPM
+)
+
+# The crypto_spe.h to be passed to p256m is here
+target_include_directories(${MBEDTLS_TARGET_PREFIX}p256m
+    PRIVATE
+        .
+)
+
 target_link_libraries(${MBEDTLS_TARGET_PREFIX}mbedcrypto
     PRIVATE
         psa_interface
         platform_s
+        $<$<NOT:$<BOOL:${MBEDTLS_P256M_ENABLED}>>:${MBEDTLS_TARGET_PREFIX}p256m>
     PUBLIC
         crypto_service_mbedcrypto_config
     INTERFACE

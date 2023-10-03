@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2023, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -111,6 +111,12 @@
 #define PSA_WANT_KEY_TYPE_RAW_DATA              1
 //#define PSA_WANT_KEY_TYPE_RSA_KEY_PAIR          1 /* Deprecated */
 //#define PSA_WANT_KEY_TYPE_RSA_PUBLIC_KEY        1
+/*
+ * Enable the P256M software driver that allows
+ * smaller footprints when the P256 is the only
+ * required curve
+ */
+#define MBEDTLS_PSA_P256M_DRIVER_ENABLED
 
 /*
  * The following symbols extend and deprecate the legacy
