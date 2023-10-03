@@ -167,9 +167,11 @@ int boot_save_shared_data(const struct image_header *hdr,
                           const int max_app_size)
 {
     const struct flash_area *temp_fap;
-    uint8_t mcuboot_image_id = 0;
     int8_t i;
     int32_t rc;
+#if defined(TFM_PARTITION_FIRMWARE_UPDATE) || defined(TFM_MEASURED_BOOT_API)
+    uint8_t mcuboot_image_id;
+#endif
 #ifdef TFM_PARTITION_FIRMWARE_UPDATE
     struct image_version image_ver;
     uint16_t fwu_minor;
@@ -197,21 +199,25 @@ int boot_save_shared_data(const struct image_header *hdr,
     for (i = 0; i < MCUBOOT_IMAGE_NUMBER; i++) {
         if (flash_area_open(FLASH_AREA_IMAGE_PRIMARY(i), &temp_fap) == 0 &&
             fap == temp_fap) {
+#if defined(TFM_PARTITION_FIRMWARE_UPDATE) || defined(TFM_MEASURED_BOOT_API)
             mcuboot_image_id = i;
+#endif
             break;
         }
 #if defined(MCUBOOT_DIRECT_XIP) || defined(MCUBOOT_RAM_LOAD)
         else if (flash_area_open(FLASH_AREA_IMAGE_SECONDARY(i), &temp_fap) == 0 &&
                  fap == temp_fap) {
+#if defined(TFM_PARTITION_FIRMWARE_UPDATE) || defined(TFM_MEASURED_BOOT_API)
             mcuboot_image_id = i;
+#endif
             break;
         }
-#endif
     }
 
     if (i == MCUBOOT_IMAGE_NUMBER) {
         return -1;
     }
+#endif /* TFM_PARTITION_FIRMWARE_UPDATE || TFM_MEASURED_BOOT_API */
 
 #ifdef TFM_PARTITION_FIRMWARE_UPDATE
     image_ver = hdr->ih_ver;
