@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35d394f5_6769a672",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-10-03T16:03:54Z",
+      "side": 1,
+      "message": "Looks like it would better to solve this one by changing the type of result to psa_status_t, particularly as this patchset also includes a typecast from psa_staus_t to uint32_t where this function is called.",
+      "revId": "d06d523b5be4b0b2119ae3a0da8d2457abab6298",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
