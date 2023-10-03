@@ -247,7 +247,6 @@ psa_status_t fwu_bootloader_install_image(const psa_fwu_component_t *candidates,
                 return PSA_ERROR_STORAGE_FAILURE;
             } else if (rc > 0) {
                 /* No more dependency found. */
-                rc = 0;
                 break;
             }
 
@@ -650,7 +649,7 @@ close_return:
 
 psa_status_t fwu_bootloader_clean_component(psa_fwu_component_t component)
 {
-    const struct flash_area *fap = NULL;
+    const struct flash_area *fap;
 
     if (component >= FWU_COMPONENT_NUMBER) {
         return PSA_ERROR_INVALID_ARGUMENT;

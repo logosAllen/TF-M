@@ -58,7 +58,7 @@ uint32_t tfm_spm_get_lifecycle_state(void)
 psa_signal_t tfm_spm_partition_psa_wait(psa_signal_t signal_mask,
                                         uint32_t timeout)
 {
-    struct partition_t *partition = NULL;
+    struct partition_t *partition;
     psa_signal_t signal;
 
     /*
@@ -101,9 +101,9 @@ psa_signal_t tfm_spm_partition_psa_wait(psa_signal_t signal_mask,
 #if CONFIG_TFM_SPM_BACKEND_IPC == 1
 psa_status_t tfm_spm_partition_psa_get(psa_signal_t signal, psa_msg_t *msg)
 {
-    psa_status_t ret = PSA_ERROR_GENERIC_ERROR;
-    struct connection_t *handle = NULL;
-    struct partition_t *partition = NULL;
+    psa_status_t ret;
+    struct connection_t *handle;
+    struct partition_t *partition;
     fih_int fih_rc = FIH_FAILURE;
 
     /*
@@ -312,7 +312,7 @@ psa_status_t tfm_spm_partition_psa_notify(int32_t partition_id)
 psa_status_t tfm_spm_partition_psa_clear(void)
 {
     struct critical_section_t cs_assert = CRITICAL_SECTION_STATIC_INIT;
-    struct partition_t *partition = NULL;
+    struct partition_t *partition;
 
     partition = GET_CURRENT_COMPONENT();
 
