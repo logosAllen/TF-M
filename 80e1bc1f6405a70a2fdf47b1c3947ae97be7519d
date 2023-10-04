@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0321816f_cd9e74bd",
+        "filename": "platform/ext/common/provisioning.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-04T00:32:45Z",
+      "side": 1,
+      "message": "The tool also suggests \"signed char\". While so far I just want to quickly remove this error item from the report. Therefore more critical issues will remain in the list and I can figure out any blocking issues.\n\nNot intended to implement any comprehensive fix so far, as it depends on whether the community agree to update coding style.",
+      "parentUuid": "ce7be55e_4a15f65c",
+      "revId": "80e1bc1f6405a70a2fdf47b1c3947ae97be7519d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "57516b1e_c786a3fb",
         "filename": "secure_fw/spm/core/tfm_svcalls.c",
         "patchSetId": 5
@@ -31,6 +49,24 @@
       "writtenOn": "2023-09-29T17:26:12Z",
       "side": 1,
       "message": "Should the second \"\u0026\" be \"\u0026\u0026\"?",
+      "revId": "80e1bc1f6405a70a2fdf47b1c3947ae97be7519d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "253e0df4_159d9f04",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-04T00:32:45Z",
+      "side": 1,
+      "message": "It actually shall be \u0027\u003d\u003d\u0027. The left hand and right hand conditions shall have the same result, either both true or both false.\n\nI missed the \"both false\" case.",
+      "parentUuid": "57516b1e_c786a3fb",
       "revId": "80e1bc1f6405a70a2fdf47b1c3947ae97be7519d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
