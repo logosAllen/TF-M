@@ -5,6 +5,12 @@
 #
 #-------------------------------------------------------------------------------
 
+add_definitions(
+    -DCORSTONE310_FVP
+)
+
+set(CORSTONE310_COMMON_DIR "${CMAKE_CURRENT_LIST_DIR}/../common")
+
 include(${CORSTONE310_COMMON_DIR}/config.cmake)
 
 set(PLATFORM_SVC_HANDLERS             ON    CACHE BOOL    "Platform specific SVC handlers")
