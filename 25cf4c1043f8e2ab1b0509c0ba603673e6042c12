@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d86da05_7b50a60d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-10-05T16:31:07Z",
+      "side": 1,
+      "message": "It\u0027s a bit odd that this patch removes some, but not all, of the platform preload.cmake files. It would be nice if all the platform-specific changes were in platform-specific patches, where they can be good examples for migrating other platforms (otherwise I can see \"removal of preload.cmake\" being an easy thing to miss when migrating a platform)",
+      "revId": "25cf4c1043f8e2ab1b0509c0ba603673e6042c12",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
