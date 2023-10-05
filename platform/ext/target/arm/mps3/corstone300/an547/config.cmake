@@ -7,6 +7,12 @@
 #
 #-------------------------------------------------------------------------------
 
+add_definitions(
+    -DCORSTONE300_AN547
+)
+
+set(CORSTONE300_COMMON_DIR "${CMAKE_CURRENT_LIST_DIR}/../common")
+
 include(${CORSTONE300_COMMON_DIR}/config.cmake)
 
 set(PLATFORM_DEFAULT_SYSTEM_RESET_HALT OFF   CACHE BOOL    "Use default system reset/halt implementation")

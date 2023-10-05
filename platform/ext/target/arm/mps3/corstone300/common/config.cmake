@@ -7,9 +7,16 @@
 #
 #-------------------------------------------------------------------------------
 
+# Set architecture and CPU
+set(TFM_SYSTEM_PROCESSOR cortex-m55)
+set(TFM_SYSTEM_ARCHITECTURE armv8.1-m.main)
+#set(CONFIG_TFM_FP_ARCH "fpv5-d16")
+#set(CONFIG_TFM_FP_ARCH_ASM "FPv5_D16")
+
 # Make FLIH IRQ test as the default IRQ test on Corstone-310
 set(DEFAULT_NS_SCATTER                ON    CACHE BOOL    "Use default NS scatter files for target")
 set(PSA_API_TEST_TARGET           "cs3x0"   CACHE STRING  "PSA_API_TARGET name")
+set(PSA_API_TEST_CPU_ARCH         armv81m_ml CACHE STRING  "NSPE CPU_ARCH for PSA tests")
 set(PROVISIONING_KEYS_CONFIG      "${CMAKE_SOURCE_DIR}/platform/ext/target/arm/mps3/common/provisioning/provisioning_config.cmake"   CACHE FILEPATH  "The config file which has the keys and seeds for provisioning")
 
 set(FLASH_S_PARTITION_SIZE   "0x80000"    CACHE STRING    "Secure code size")
