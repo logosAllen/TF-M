@@ -7,6 +7,12 @@
 #
 #-------------------------------------------------------------------------------
 
+add_definitions(
+    -DCORSTONE300_FVP
+)
+
+set(CORSTONE300_COMMON_DIR "${CMAKE_CURRENT_LIST_DIR}/../common")
+
 include(${CORSTONE300_COMMON_DIR}/config.cmake)
 
 set(PROVISIONING_CODE_PADDED_SIZE       "0x2000"  CACHE STRING    "")
