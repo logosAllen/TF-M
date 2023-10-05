@@ -104,11 +104,6 @@ target_link_libraries(platform_s
         flash_drivers
 )
 
-target_link_libraries(platform_ns
-    PRIVATE
-        flash_drivers
-)
-
 target_sources(platform_s
     PRIVATE
         $<$<BOOL:${PLATFORM_SVC_HANDLERS}>:${CMAKE_CURRENT_SOURCE_DIR}/platform_svc_handler.c>
