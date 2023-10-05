@@ -44,7 +44,3 @@ target_link_libraries(platform_s
         flash_drivers
 )
 
-target_link_libraries(platform_ns
-    PRIVATE
-        flash_drivers
-)
