@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cbf44470_9c134502",
+        "filename": "platform/ext/target/arm/rss/common/bl1/bl1_1_shared_symbols.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-10-05T12:57:51Z",
+      "side": 1,
+      "message": "I think it can be, it\u0027s immutable after RSS is provisioned.",
+      "parentUuid": "00d34b69_1ed20dd5",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 18
+      },
+      "revId": "790d6f5e6448287d2f0de8e41c6eb4d9f0a0ee57",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ae2da41_a9a90204",
         "filename": "platform/ext/target/arm/rss/common/rss_key_derivation.h",
         "patchSetId": 1
