@@ -7,6 +7,10 @@
 #
 #-------------------------------------------------------------------------------
 
+# Set architecture and CPU
+set(TFM_SYSTEM_PROCESSOR cortex-m23)
+set(TFM_SYSTEM_ARCHITECTURE armv8-m.base)
+
 if(BL2)
     set(BL2_TRAILER_SIZE 0x10000 CACHE STRING "Trailer size")
 else()
