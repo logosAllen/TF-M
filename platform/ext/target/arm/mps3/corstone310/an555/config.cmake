@@ -5,6 +5,12 @@
 #
 #-------------------------------------------------------------------------------
 
+add_definitions(
+    -DCORSTONE310_AN555
+)
+
+set(CORSTONE310_COMMON_DIR "${CMAKE_CURRENT_LIST_DIR}/../common")
+
 include(${CORSTONE310_COMMON_DIR}/config.cmake)
 
 set(TEST_NS_FLIH_IRQ        OFF        CACHE BOOL      "Whether to build NS regression First-Level Interrupt Handling tests")
