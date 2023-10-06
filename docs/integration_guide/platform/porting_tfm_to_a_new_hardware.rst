@@ -7,10 +7,6 @@ with another hardware platform. This document will give general guidance on
 how to port a platform on the TF-M build system and which interfaces must
 exist on the platform for TF-M (S and NS) to run on this new platform.
 
-******************
-TF-M in a nutshell
-******************
-For an overview please refer to :doc:`Introduction </introduction/readme>`.
 
 *************
 Prerequisites
@@ -72,11 +68,9 @@ File architecture
 *****************
 The platform selection when building TF-M is set via the CMake
 variable TFM_PLATFORM. This variable holds part of the path to the platform.
-
 When using ``-DTFM_PLATFORM=arm/mps2/an521`` or ``-DTFM_PLATFORM=an521``
 TF-M build system will look for the platform in
 <TF-M ROOT>/platform/ext/target/arm/mps2/an521.
-
 Therefore all hardware dependent code for your platform should go to
 <TF-M ROOT>/platform/ext/target/.
 
@@ -130,6 +124,12 @@ Description
 Depending on the level of integration you want with TF-M some files or
 information will be mandatory for the build system to build working firmware.
 
+Please note that platform folder provides source for building both :term:`SPE`
+and :term:`NSPE` parts. The SPE builts directly from the source tree while files
+necessary for NSPE platform support are installed to ``<Artifact folder>``
+for building TF-M application as decribed in the
+:doc:`Build instructions </building/tfm_build_instruction>`.
+
 Questions to be answered:
     - Will the platform use MCUboot as the second stage bootloader?
 
@@ -139,26 +139,26 @@ Questions to be answered:
       This optional second stage bootloader is set-up via the bl2 target in
       the CMakelists.txt file (see below).
 
-
-    - Will the platform support the Non-Secure world?
+    - Will the platform support the Non-Secure world application?
 
       A platform can be designed to only support the secure world, in which
       case we would refer to it as a secure enclave. TF-M build system allows
       the developer to strip all Non-Secure world related code out of the
       final image. Most platforms, and especially the ones intended to be
       generic or to have a Non-Secure application will require Non-Secure world
-      support.
-
-      This optional Non-Secure world is set-up via the tfm_ns target in the
-      CMakelists.txt file (see below).
+      support. In that case a platform shall instruct build system on the file
+      set for exporting to Non-Secure world.
 
     - How does the non-secure world communicate with the secure world?
 
       TF-M supports running the non-secure world on the same CPU as the secure
       world, communicating via TrustZone or running the non-secure world on
-      a separate CPU, communicating via a mailbox.
+      a separate CPU, communicating via a mailbox. It's platfrom's responsibility
+      to configure toolchains with correct CPU and architecture related features
+      for secure and non-secure wrlds.
 
-      The architecture is configured in the config.cmake file (see below).
+      The architecture for secure world is configured in the config.cmake
+      file (see below).
 
     - How does the FLASH need to be split between worlds?
 
@@ -194,7 +194,8 @@ CMakeLists.txt :
 
     (MANDATORY)
 
-    This is the entry point for the build system to build your platform.
+    This is the entry point for the build system to build your platform on the secure side and instruct
+    on how to build Non-Secure side.
 
     it must:
 
@@ -202,37 +203,35 @@ CMakeLists.txt :
 
             This folder will contain two files flash_layout.h_ and region_defs.h_
 
-        - Add scatter files to the bl2, tfm_s, and/or tfm_ns target. [SCATTER_]
+        - Add scatter files to the bl2 and tfm_s targets. [SCATTER_]
 
-            Please note that TF-M provides a common scatter file, for the bl2, tfm_s, tfm_ns targets, which can be used in most cases. [SCATTER_COMMON_]
+            Please note that TF-M provides a common scatter file for the bl2, tfm_s and tfm_ns targets,
+            which can be used in most cases.
 
-        - Add startup files to the bl2, tfm_s, and/or tfm_ns target. [STARTUP_]
-        - Add required sources and includes for the bl2, tfm_s and tfm_ns target (if supported) [SOURCES_INCLUDES_]
-        - Link to the correct version of the CMSIS RTX libraries (from ``lib/ext/CMSIS_5/CMakeLists.txt``) [CMSIS_RTX_]
+        - Add startup files to the bl2 and tfm_s targets. [STARTUP_]
+        - Add required sources and includes for the bl2 and tfm_s targets [SOURCES_INCLUDES_]
+        - Install all files required for building the platform in the Non-secure application [INSTALL_]
 
-preload.cmake :
----------------
+    The installation section expands the common installation script with the platform specific files.
+    The following predefined variables are availble to address the respective subfolders
+    of the target ``<Artifact folder>``. Please note that the common script will install all content
+    from ``/ns/`` subfolder to ``INSTALL_PLATFORM_NS_DIR`` automatically.
 
-    (MANDATORY)
-
-    This file tells the build system the main hardware information such as the
-    main processor (e.g. m0plus) and architecture (e.g. armv6-m).
-
-    This file should not contain any other CMake configuration variables.
-    [preload_cmake_]
-
-preload_ns.cmake:
------------------
-
-    If platform is a dual core then it may provide a preload_ns.cmake, which is
-    the equivalent of preload.cmake but for the second core.
-
-    If the platform is single core, this file should not be present.
-
-    If the platform is dual core but both cores have the same architecture,
-    this file is optional.
-
-    [preload_cmake_]
+    +-------------------------------------+------------------------------------------------------------+
+    |    name                             |        description                                         |
+    +=====================================+============================================================+
+    |INSTALL_INTERFACE_INC_DIR            | /interface/include - interface header files                |
+    +-------------------------------------+------------------------------------------------------------+
+    |INSTALL_INTERFACE_SRC_DIR            | /interface/src - interface source files                    |
+    +-------------------------------------+------------------------------------------------------------+
+    |INSTALL_INTERFACE_LIB_DIR            | /interface/lib - interface libraries                       |
+    +-------------------------------------+------------------------------------------------------------+
+    |INSTALL_IMAGE_SIGNING_DIR            | /image_signing - as FLIH test support                      |
+    +-------------------------------------+------------------------------------------------------------+
+    |INSTALL_CMAKE_DIR                    | The target platform name of PSA API test                   |
+    +-------------------------------------+------------------------------------------------------------+
+    |INSTALL_PLATFORM_NS_DIR              | Whether the platform has specific SVC handling             |
+    +-------------------------------------+------------------------------------------------------------+
 
 config.cmake:
 -------------
@@ -242,6 +241,9 @@ config.cmake:
     This file is used to setup default build configurations for TF-M and platform configurations
     which have fixed values depending on hardware and software supportness.
     These configurations should be set as normal CMake variables while others are cache variables.
+
+    This file also tells the build system the main hardware information such as the
+    main processor (e.g. m0plus) and architecture (e.g. armv6-m).
 
     The platform configurations in the below table are required.
 
@@ -278,13 +280,6 @@ config.cmake:
     For build configurations, please refer to ``config_base.cmake``.
 
     [config_cmake_]
-
-install.cmake:
---------------
-
-    If there are platform-specific files that need to be installed, this file
-    can be provided to do that.
-
 
 startup files:
 ---------------
@@ -544,6 +539,31 @@ platform_svc_numbers.h
     - implement the `platform_svc_handlers`_ function which handles SVC.
     - enable ``PLATFORM_SVC_HANDLERS`` config option.
 
+/ns/CMakeLists.txt
+------------------
+
+    (MANDATORY)
+
+    This is CMake script for building the platform support on NSPE side. It's
+    copied to ``<Artifact folder>`` in the installation phase and instructs on
+    how to build **platform_ns** target.
+
+    The standard NSPE build script expects this target definition and extends
+    it with files, common for all TF-M platforms.
+
+    [NSCMakeLists.txt_]
+
+/ns/cpuarch.cmake
+----------------------
+
+    (MANDATORY)
+
+    This CMake script is also installed in ``<Artifact folder>`` and included in
+    the NSPE toolchain. It adds the platform-specific compilation options.
+    At a minimum, it shall define the CPU used on the NSPE side.
+
+    [cpuarch.cmake_]
+
 .. _Functions:
 
 Functions
@@ -648,23 +668,25 @@ platform_svc_handlers
 Annex
 =====
 
+CMake build system snippers examples
+
 .. _PLATFORM_REGION_DEFS:
+
+CMkakLists.txt: Defining regions for Secure world platform and all linked to ir.
 
 ::
 
-    [PLATFORM_REGION_DEFS]
     target_include_directories(platform_region_defs
         INTERFACE
         <folder name under the platform folder - usually named platform>
     )
 
-------------
-
 .. _SCATTER:
+
+CMkakLists.txt: Scatter files for SPE platform and bootloader
 
 ::
 
-    [SCATTER]
     target_add_scatter_file(bl2
         $<$<C_COMPILER_ID:ARMClang>:${PLATFORM_DIR}/ext/common/armclang/tfm_common_bl2.sct>
         $<$<C_COMPILER_ID:GNU>:${PLATFORM_DIR}/ext/common/gcc/tfm_common_bl2.ld>
@@ -675,27 +697,13 @@ Annex
         $<$<C_COMPILER_ID:GNU>:${PLATFORM_DIR}/ext/common/gcc/tfm_common_s.ld>
         $<$<C_COMPILER_ID:IAR>:${PLATFORM_DIR}/ext/common/iar/tfm_common_s.icf>
     )
-    target_add_scatter_file(tfm_ns
-        $<$<C_COMPILER_ID:ARMClang>:${PLATFORM_DIR}/ext/common/armclang/tfm_common_ns.sct>
-        $<$<C_COMPILER_ID:GNU>:${PLATFORM_DIR}/ext/common/gcc/tfm_common_ns.ld>
-        $<$<C_COMPILER_ID:IAR>:${PLATFORM_DIR}/ext/common/iar/tfm_common_ns.icf>
-    )
-
-------------
-
-.. _SCATTER_COMMON:
-
-::
-
-   <TF-M ROOT>/platform/ext/common/<TOOLCHAIN>/
-
-------------
 
 .. _STARTUP:
 
+CMkakLists.txt: Startup files for SPE platform and bootloader
+
 ::
 
-    [STARTUP]
     target_sources(bl2
         PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/platform/ext/target/<folder to platform>/device/source/startup_<platform name>.c
@@ -704,25 +712,17 @@ Annex
         PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}/platform/ext/target/<folder to platform>/device/source/startup_<platform name>.c
     )
-    target_sources(tfm_ns
-        PRIVATE
-        ${CMAKE_CURRENT_SOURCE_DIR}/platform/ext/target/<folder to platform>/device/source/startup_<platform name>.c
-    )
-
-------------
 
 .. _SOURCES_INCLUDES:
 
+CMkakLists.txt: The Secure world platform surces
+
 ::
 
-    [SOURCES_INCLUDES]
     target_include_directories(platform_bl2
         PUBLIC
     )
     target_include_directories(platform_s
-        PUBLIC
-    )
-    target_include_directories(platform_ns
         PUBLIC
     )
 
@@ -732,9 +732,6 @@ Annex
     target_sources(platform_s
         PRIVATE
     )
-    target_sources(platform_ns
-        PRIVATE
-    )
     target_sources(tfm_spm
         PRIVATE
             target_cfg.c
@@ -742,45 +739,44 @@ Annex
             tfm_hal_platform.c
     )
 
-------------
+.. _INSTALL:
 
-.. _CMSIS_RTX:
-
-::
-
-    [CMSIS_RTX]
-    target_link_libraries(CMSIS_5_tfm_ns
-        INTERFACE
-            <CMSIS_5_RTX_CM0 | CMSIS_5_RTX_CM3 | CMSIS_5_RTX_V8MBN | CMSIS_5_RTX_V8MMN>
-    )
-
-------------
-
-.. _preload_cmake:
+CMkakLists.txt: installation for the Non-Secure world platform build
 
 ::
 
-    [preload_cmake]
-    set(TFM_SYSTEM_PROCESSOR <value>)    # The format is that same as the format used in the -mcpu= argument of GNUARM or ARMCLANG. The special +modifier syntax must not be used.
-    set(TFM_SYSTEM_ARCHITECTURE <value>) # The format is that same as the format used in the -march= argument of GNUARM or ARMCLANG. The special +modifier syntax must not be used.
-    set(TFM_SYSTEM_DSP <value>)
-    set(CRYPTO_HW_ACCELERATOR_TYPE <value>)
+    install(FILES ${PLATFORM_DIR}/ext/common/uart_stdout.c
+                native_drivers/arm_uart_drv.c
+                native_drivers/timer_cmsdk/timer_cmsdk.c
+                cmsis_drivers/Driver_USART.c
+                retarget/platform_retarget_dev.c
+                cmsis_core/an521_ns_init.c
+                DESTINATION ${INSTALL_PLATFORM_NS_DIR})
 
-------------
+    install(DIRECTORY ${PLATFORM_DIR}/ext/common
+                    ${PLATFORM_DIR}/ext/driver
+                DESTINATION ${INSTALL_PLATFORM_NS_DIR}/include)
 
 .. _config_cmake:
 
+config.cmake
+
 ::
 
-    [config_cmake]
+    set(TFM_SYSTEM_PROCESSOR cortex-m33)
+    set(TFM_SYSTEM_ARCHITECTURE armv8-m.main)
+    set(TFM_SYSTEM_DSP OFF)
+    set(CONFIG_TFM_FP_ARCH "fpv5-d16")
+    set(CONFIG_TFM_FP_ARCH_ASM "FPv5_D16")
+
     set(CONFIG_TFM_USE_TRUSTZONE            ON)
     set(TFM_MULTI_CORE_TOPOLOGY             OFF)
     set(BL2                                 OFF         CACHE BOOL      "Whether to build BL2")
     set(NS                                  FALSE       CACHE BOOL      "Whether to build NS app" FORCE)
 
-------------
-
 .. _check_config.cmake:
+
+check_config.cmake
 
 ::
 
@@ -800,6 +796,50 @@ Annex
 
     # Requires armclang >= 6.10.1
     tfm_invalid_config((CMAKE_C_COMPILER_ID STREQUAL "ARMClang") AND (CMAKE_C_COMPILER_VERSION VERSION_LESS "6.10.1"))
+
+.. _NSCMakeLists.txt:
+
+/ns/CMakeLists.txt:
+
+::
+
+    add_library(platform_ns)
+
+    target_sources(platform_ns
+        PRIVATE
+            arm_uart_drv.c
+            timer_cmsdk.c
+            uart_stdout.c
+            Driver_USART.c
+            cmsis_core/startup_an521.c
+    )
+
+    target_include_directories(platform_ns
+        PUBLIC
+            include
+            cmsis
+            cmsis_core
+    )
+
+    target_compile_definitions(platform_ns
+        PUBLIC
+            $<$<BOOL:${PLATFORM_DEFAULT_CRYPTO_KEYS}>:PLATFORM_DEFAULT_CRYPTO_KEYS>
+    )
+
+.. _cpuarch.cmake:
+
+/ns/cpuarch.cmake
+
+::
+
+    set(CMAKE_SYSTEM_PROCESSOR cortex-m33)
+
+    add_compile_options(-mcpu=cortex-m33+nodsp)
+    add_link_options(-mcpu=cortex-m33+nodsp)
+
+    set(CONFIG_TFM_FP_ARCH "fpv5-d16")
+    set(CONFIG_TFM_FP_ARCH_ASM "FPv5_D16")
+
 
 *Copyright (c) 2021-2023, Arm Limited. All rights reserved.*
 *Copyright (c) 2022 Cypress Semiconductor Corporation (an Infineon company)
