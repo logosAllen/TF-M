@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51f6f087_cedcda99",
+        "filename": "bl2/ext/mcuboot/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-07T07:04:52Z",
+      "side": 1,
+      "message": "\"FORCE\" actually prevents users from importing their own dummy key.",
+      "range": {
+        "startLine": 17,
+        "startChar": 116,
+        "endLine": 17,
+        "endChar": 121
+      },
+      "revId": "583a53b2c41c609b2621deada2d434e7d6a245fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6075e82_7e1a6273",
+        "filename": "bl2/ext/mcuboot/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-07T07:04:52Z",
+      "side": 1,
+      "message": "Please insert a blank line before line 19.",
+      "revId": "583a53b2c41c609b2621deada2d434e7d6a245fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80857eb7_83b56354",
+        "filename": "bl2/ext/mcuboot/mcuboot_default_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-07T07:04:52Z",
+      "side": 1,
+      "message": "Technically speaking, the default value of TFM_DUMMY_PROVISIONING is ON and therefore MCUBOOT_KEY_S/NS shall be set to dummy key paths.\n\nIf users provide keys via command line, these default dummy paths will be overridden, no matter whether dummy provisioning is enabled or not.\nPlatforms can also set their own key paths via platform specific config.cmake. Default dummy paths will be overridden automatically as well.\n\nBesides, since https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/23674 also appends FORCE while setting MCUBOOT_KEY_S/NS, it could be unnecessary to modify default value here.",
+      "range": {
+        "startLine": 51,
+        "startChar": 41,
+        "endLine": 51,
+        "endChar": 42
+      },
+      "revId": "583a53b2c41c609b2621deada2d434e7d6a245fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a7396c5_c0a38467",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-07T07:04:52Z",
+      "side": 1,
+      "message": "\"NS AND\"\n\nPerhaps it shall be checked only when NS is built together.",
+      "revId": "583a53b2c41c609b2621deada2d434e7d6a245fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
