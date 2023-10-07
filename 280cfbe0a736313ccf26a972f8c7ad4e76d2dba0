@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afd3675f_e294c1d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-07T09:12:50Z",
+      "side": 1,
+      "message": "Checkpatch failed. It was caused by a know issue: define a multi-line macro in https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/23684/22/secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs.h#171",
+      "revId": "280cfbe0a736313ccf26a972f8c7ad4e76d2dba0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
