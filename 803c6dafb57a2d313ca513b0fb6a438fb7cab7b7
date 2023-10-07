@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6254ef89_d1ff954b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-07T04:05:05Z",
+      "side": 1,
+      "message": "It shall be. However, TF-M specific stuff are also included in this header file.\nFor example, CRYPTO_NV_SEED and CRYPTO_HW_ACCELERATOR are defined in TF-M config.\n\nIIUC, strictly speaking, the corresponding header file shall be included, at least for \"CRYPTO_NV_SEED\", even if its value does be 0x0 in some cases.",
+      "range": {
+        "startLine": 10,
+        "startChar": 58,
+        "endLine": 11,
+        "endChar": 33
+      },
+      "revId": "803c6dafb57a2d313ca513b0fb6a438fb7cab7b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
