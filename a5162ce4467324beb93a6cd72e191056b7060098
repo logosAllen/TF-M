@@ -521,6 +521,30 @@
       },
       "revId": "a5162ce4467324beb93a6cd72e191056b7060098",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "470bc31b_63079309",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-08T09:58:23Z",
+      "side": 1,
+      "message": "Try not to use assembly code unless no other alternatives can implement your design.\n\nNo return call is not rare. You can check refer to main() functions.",
+      "parentUuid": "516d067c_28a8a372",
+      "range": {
+        "startLine": 299,
+        "startChar": 9,
+        "endLine": 299,
+        "endChar": 19
+      },
+      "revId": "a5162ce4467324beb93a6cd72e191056b7060098",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

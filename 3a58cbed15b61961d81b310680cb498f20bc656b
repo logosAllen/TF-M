@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "790b3f61_c6dccd83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-08T09:58:23Z",
+      "side": 1,
+      "message": "Lots of changes for debugging/development are left in the patch.\nNot sure if this patch was uploaded for testing.\nIf so, please set the patch state to Working In Progress (WIP) and vote Code-Review to -1.",
+      "revId": "3a58cbed15b61961d81b310680cb498f20bc656b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "024242cf_c6acc7dc",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-08T09:58:23Z",
+      "side": 1,
+      "message": "Unnecessary to output error message if it is not added to assert errors.\n\nIf the logs here is significant, you can put a debug/info level message.\nIf it is not so necessary, please remove this log.",
+      "range": {
+        "startLine": 167,
+        "startChar": 11,
+        "endLine": 167,
+        "endChar": 14
+      },
+      "revId": "3a58cbed15b61961d81b310680cb498f20bc656b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e1648ca_8dadc55b",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-08T09:58:23Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 0
+      },
+      "revId": "3a58cbed15b61961d81b310680cb498f20bc656b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "735551b5_ea6242b6",
+        "filename": "secure_fw/spm/core/utilities.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-08T09:58:23Z",
+      "side": 1,
+      "message": "Any particular reason to dump those logs here?\n\nIIUC, those changes in this file look unnecessary at all.",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 24
+      },
+      "revId": "3a58cbed15b61961d81b310680cb498f20bc656b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f9cab95_37d20c44",
+        "filename": "secure_fw/spm/include/ffm/backend_ipc.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-08T09:58:23Z",
+      "side": 1,
+      "message": "Wrap multi-line macro with\n\n    do {\n        ...\n    } while (false)",
+      "range": {
+        "startLine": 17,
+        "startChar": 28,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "3a58cbed15b61961d81b310680cb498f20bc656b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b4b2c02_aa009f41",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-08T09:58:23Z",
+      "side": 1,
+      "message": "Is \"naked\" required here?",
+      "revId": "3a58cbed15b61961d81b310680cb498f20bc656b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4881c8c_50af9c3a",
+        "filename": "secure_fw/spm/include/tfm_spm_log.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-08T09:58:23Z",
+      "side": 1,
+      "message": "Guess it is an unintentional change. Right?",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 3
+      },
+      "revId": "3a58cbed15b61961d81b310680cb498f20bc656b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
