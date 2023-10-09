@@ -16,6 +16,24 @@
       "message": "Hi, this change was pushed to the wrong branch. It needs to be re-pushed to main instead of master, as master is not being used any longer.",
       "revId": "cea3a2329c855ffcf6b4860ed77ab1e11f5ac5cc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3a0c4f8_5c761909",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2023-10-09T13:41:39Z",
+      "side": 1,
+      "message": "Thanks for letting me know, I just posted it here: \n\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/23951",
+      "parentUuid": "c57642c2_83846e6d",
+      "revId": "cea3a2329c855ffcf6b4860ed77ab1e11f5ac5cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
