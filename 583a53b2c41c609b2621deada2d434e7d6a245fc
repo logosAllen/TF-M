@@ -90,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f989cf8_c88f73f6",
+        "filename": "bl2/ext/mcuboot/mcuboot_default_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-09T08:50:53Z",
+      "side": 1,
+      "message": "Imo, it is also confusing to set default empty value for MCUBOO_KEY_S/NS, since TFM_DUMMY_PROVISIONING and PLATFORM_DEFAULT_IMAGE_SIGNING are both enabled by default. \n\nIIUC, MCUBOOT_KEY_S/NS will be eventually overridden as long as PLATFORM_DEFAULT_IMAGE_SIGNING is enabled.\n\n- They can be overridden by either key paths passed via command line, or key paths specified in platform specific config file, no matter whether TFM_DUMMY_PROVISIONING is selected.\n- They can also be overridden eventually if generated key pair is in use (https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/bl2/ext/mcuboot/CMakeLists.txt#n110)\n\nThe minor issue is, all the FORCE overwrites in CMake files under bl2/ext/mcuboot won\u0027t take effect during TF-M configuration.\nWhile, eventually, there is no confusion about MCUBOOT_KEY_S/NS values, unless PLATFORM_DEFAULT_IMAGE_SIGNING is disabled.",
+      "parentUuid": "7d50cbec_4e6f84c6",
+      "range": {
+        "startLine": 51,
+        "startChar": 41,
+        "endLine": 51,
+        "endChar": 42
+      },
+      "revId": "583a53b2c41c609b2621deada2d434e7d6a245fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2a7396c5_c0a38467",
         "filename": "config/check_config.cmake",
         "patchSetId": 1
