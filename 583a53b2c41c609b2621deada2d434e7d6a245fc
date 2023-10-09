@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7d50cbec_4e6f84c6",
+        "filename": "bl2/ext/mcuboot/mcuboot_default_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2023-10-09T06:37:15Z",
+      "side": 1,
+      "message": "The problem with the original idea is that if the users can set TFM_DUMMY_PROVISIONING\u003dOFF but the MCUBOOT_KEY_S/NS will still be set to the dummy values by default. This can be misleading because the TFM_DUMMY_PROVISIONING\u003dOFF did not turn off the dummy key provisioning, only some parts of it and there\u0027s no warning/error during build-time that the signing keys are still the dummy ones.\n\nThis is also why I wanted to use the FORCE when the TFM_DUMMY_PROVISIONING is ON because then we don\u0027t want users to override the dummy keys. (https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/23673/1/bl2/ext/mcuboot/CMakeLists.txt#15)\n\nWhat do you think about it?",
+      "parentUuid": "80857eb7_83b56354",
+      "range": {
+        "startLine": 51,
+        "startChar": 41,
+        "endLine": 51,
+        "endChar": 42
+      },
+      "revId": "583a53b2c41c609b2621deada2d434e7d6a245fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2a7396c5_c0a38467",
         "filename": "config/check_config.cmake",
         "patchSetId": 1
