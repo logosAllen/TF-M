@@ -199,10 +199,15 @@ endif()
 
 install(CODE "MESSAGE(\"----- Installing platform NS -----\")")
 
+if(CONFIG_GNU_SYSCALL_STUB_ENABLED)
+    install(FILES       ${PLATFORM_DIR}/ext/common/syscalls_stub.c
+            DESTINATION ${INSTALL_PLATFORM_NS_DIR})
+endif()
+
 install(FILES ${PLATFORM_DIR}/ext/common/gcc/tfm_common_ns.ld
               ${PLATFORM_DIR}/ext/common/armclang/tfm_common_ns.sct
               ${PLATFORM_DIR}/ext/common/iar/tfm_common_ns.icf
-              DESTINATION ${INSTALL_PLATFORM_NS_DIR})
+        DESTINATION ${INSTALL_PLATFORM_NS_DIR})
 
 install(DIRECTORY ${PLATFORM_DIR}/ext/cmsis
         DESTINATION ${INSTALL_PLATFORM_NS_DIR})
