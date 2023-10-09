@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4a33118e_55ff92b7",
+        "filename": "bl2/ext/mcuboot/mcuboot_default_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2023-10-09T18:21:28Z",
+      "side": 1,
+      "message": "Do you think it would be better if I leave the default value for the MCUBOOT_KEY_S/NS as it was before, and then do something like this somewhere?\n\nif((NOT TFM_DUMMY_PROVISIONING) AND ((\"${MCUBOOT_KEY_S}\" STREQUAL \"\u003cdefault value\u003e\")))\n   message(FATAL_ERROR \"The signing key must be changed if TFM_DUMMY_PROVISIONING \n                        is off.\")\nendif()\n\nThis way the user will notice that the used signing key is still coming from the default dummy key(even when they set TFM_DUMMY_PROVISIONING\u003dOFF). My goal is just to prevent this scenario.",
+      "parentUuid": "0f989cf8_c88f73f6",
+      "range": {
+        "startLine": 51,
+        "startChar": 41,
+        "endLine": 51,
+        "endChar": 42
+      },
+      "revId": "583a53b2c41c609b2621deada2d434e7d6a245fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2a7396c5_c0a38467",
         "filename": "config/check_config.cmake",
         "patchSetId": 1
