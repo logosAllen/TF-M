@@ -22,6 +22,30 @@
       },
       "revId": "6de61cb8255fb544abe435d3d12a9bc0aa69fa58",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b367b9f0_794c1016",
+        "filename": ".readthedocs.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001109
+      },
+      "writtenOn": "2023-10-09T13:40:38Z",
+      "side": 1,
+      "message": "The build is run inside a Docker container, using the image defined here. As far as I know there are only two options for build.os, see https://docs.readthedocs.io/en/stable/config-file/v2.html",
+      "parentUuid": "a4ce2b1c_9271a790",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 18
+      },
+      "revId": "6de61cb8255fb544abe435d3d12a9bc0aa69fa58",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
