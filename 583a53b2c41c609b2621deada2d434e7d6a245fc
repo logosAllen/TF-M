@@ -138,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aebe61a2_18631c90",
+        "filename": "bl2/ext/mcuboot/mcuboot_default_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-10T06:44:05Z",
+      "side": 1,
+      "message": "It is a good point.\nI\u0027m wondering if this issue happened (TFM_DUMMY_PROVISIONING \u003d OFF but MCUBOOT_KEY_S/NS sitll point to dummy ones).\n\nSince if vendors disable TFM_DUMMY_PROVISIONING, the MCUBOOT_KEY_S/NS shall be overridden by vendor platform specific config. Even if the default values of MCUBOOT_KEY_NS/S are set to dummy ones, errors will still occur if vendor platform don\u0027t specify their own keys.\n\nFurthermore, where shall this additional check be put? The overwrite under bl2 takes effect after config check. The overwrite for generated key pair is executed even just before signing. This check, therefore, has to be performed after signing completes. It is fine to capture this config error eventually while it is more helpful to assert it before build step starts.\n\nAnother minor issue: it requires another variable to store \u003cdefault value\u003e.\n\nI\u0027d suggest to add a pair of MCUBOOT_DUMMY_KEY_S/NS. This pair is transparent to end users and non-cacheable.\nVendor platform shall fill in MCUBOOT_KEY_S/NS if it disables TFM_DUMMY_PROVISIONING.\n\nThe process might look like\n\n  - Vendor shall override MCUBOOT_KEY_S/NS with TFM_DUMMY_PROVISIONING\u003dOFF in platform config.\n  - If the default configs are not overridden by platform, MCUBOOT_KEY_S/NS are empty and TFM_DUMMY_PROVISIONING \u003d ON. \n  - Check config. If TFM_DUMMY_PROVISIONING \u003d ON, MCUBOOT_KEY_S/NS shall not be empty. Throw a warning if MCUBOOT_KEY_S/NS is set while TFM_DUMMY_PROVISIONING is not disabled.\n  - Set MCUBOOT_DUMMY_KEY_S/NS under bl2/mcuboot if TFM_DUMMY_PROVISIONING is still ON. They are non-cacheable and therefore they are transparent to vendors.\n  - Select MCUBOOT_DUMMY_KEY_S/NS or MCUBOOT_KEY_S/NS before signing images, or use the generated key pair. The final key selected will be installed and exposed.\n \nSo you will always read an invalid dummy key if TFM_DUMMY_PROVISIONING is OFF and empty MCUBOOT_KEY_NS/S if TFM_DUMMY_PROVISIONING is ON.",
+      "parentUuid": "4a33118e_55ff92b7",
+      "range": {
+        "startLine": 51,
+        "startChar": 41,
+        "endLine": 51,
+        "endChar": 42
+      },
+      "revId": "583a53b2c41c609b2621deada2d434e7d6a245fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2a7396c5_c0a38467",
         "filename": "config/check_config.cmake",
         "patchSetId": 1
