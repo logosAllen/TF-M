@@ -32,7 +32,7 @@ endif()
 include(config/pre_config.cmake)
 
 if(USE_KCONFIG_TOOL)
-    include(${CMAKE_SOURCE_DIR}/config/kconfig.cmake)
+    message(FATAL_ERROR "Kconfig is NOT supported for split build yet.")
 else()
     include(${CMAKE_SOURCE_DIR}/config/set_config.cmake)
 endif()
