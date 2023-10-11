@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62d069f4_e634152d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-11T12:12:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "73efc001_04d6f99d",
+      "revId": "24375f7eab15f8218dc43ad008907008c2257665",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa90c0b4_31d3f537",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-10-08T09:16:38Z",
       "side": 1,
       "message": "I don\u0027t this this is necessary.\nBecause the documents are also in version control.\nSo when people download an old version of TF-M, they would get the old documentation as well.",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 54
+      },
+      "revId": "24375f7eab15f8218dc43ad008907008c2257665",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "143b8cbf_a18ce548",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-11T12:12:38Z",
+      "side": 1,
+      "message": "Agree but the difference between old and new approaches is very big and can confuse users who switch to the new one without monitoring TF-M progress in 2024.\nThis warning is intended for transition time to avoid such confusion and to be removed in the next version. I prefer keeping it for one release cadence.",
+      "parentUuid": "fa90c0b4_31d3f537",
       "range": {
         "startLine": 4,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5be922c_74e97e9d",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-11T12:12:38Z",
+      "side": 1,
+      "message": "Again, this explanation is for users who used to build in the traditional way and are moveing to the new one. We couuld simplify it in the next release.",
+      "parentUuid": "b888c394_36542f6e",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 7
+      },
+      "revId": "24375f7eab15f8218dc43ad008907008c2257665",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37fd660d_e07e845a",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-10-08T09:16:38Z",
       "side": 1,
       "message": "I think we should avoid saying this.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 72
+      },
+      "revId": "24375f7eab15f8218dc43ad008907008c2257665",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ba55c93_a9eaea84",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-11T12:12:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "37fd660d_e07e845a",
       "range": {
         "startLine": 19,
         "startChar": 0,
@@ -110,6 +200,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e349122_46550e03",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-11T12:12:38Z",
+      "side": 1,
+      "message": "Thanks Kevin, I thought about it. Labels are a bit more preferred to me being more stable, allowing a section name change with no need for updating all links referred to it.",
+      "parentUuid": "1c29db7e_93094383",
+      "range": {
+        "startLine": 42,
+        "startChar": 61,
+        "endLine": 42,
+        "endChar": 81
+      },
+      "revId": "24375f7eab15f8218dc43ad008907008c2257665",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43ffb4cc_4c2e39cc",
@@ -123,6 +237,30 @@
       "writtenOn": "2023-10-08T09:16:38Z",
       "side": 1,
       "message": "A little bit casual to me.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 17
+      },
+      "revId": "24375f7eab15f8218dc43ad008907008c2257665",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0de6d192_bb8ac79e",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-11T12:12:38Z",
+      "side": 1,
+      "message": "Let\u0027s have a bit more fun and inclusivity :). Doubt that in OS projects with many contributors we can keep consistent official language so why not allow different flavours as long as it is correct?\nI am ok to remove it as unimportant to me.",
+      "parentUuid": "43ffb4cc_4c2e39cc",
       "range": {
         "startLine": 43,
         "startChar": 0,
@@ -156,6 +294,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd6e16cc_1ab1fa4c",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-11T12:12:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "63ff49b5_b32b4599",
+      "range": {
+        "startLine": 157,
+        "startChar": 3,
+        "endLine": 157,
+        "endChar": 18
+      },
+      "revId": "24375f7eab15f8218dc43ad008907008c2257665",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d63e54f0_ffe50a90",
@@ -169,6 +331,30 @@
       "writtenOn": "2023-10-08T09:16:38Z",
       "side": 1,
       "message": "Better to mention here again how to change it.",
+      "range": {
+        "startLine": 188,
+        "startChar": 25,
+        "endLine": 188,
+        "endChar": 36
+      },
+      "revId": "24375f7eab15f8218dc43ad008907008c2257665",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0daa925_26687eaf",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-11T12:12:38Z",
+      "side": 1,
+      "message": "It\u0027s explained in the next paragraph but can add it here too.",
+      "parentUuid": "d63e54f0_ffe50a90",
       "range": {
         "startLine": 188,
         "startChar": 25,
@@ -202,6 +388,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "776cd0d6_8cd80e5b",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-11T12:12:38Z",
+      "side": 1,
+      "message": "added alternatives",
+      "parentUuid": "7ce3ee85_bf2629e4",
+      "range": {
+        "startLine": 189,
+        "startChar": 53,
+        "endLine": 189,
+        "endChar": 63
+      },
+      "revId": "24375f7eab15f8218dc43ad008907008c2257665",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99fced7f_730d903f",
@@ -215,6 +425,30 @@
       "writtenOn": "2023-10-08T09:16:38Z",
       "side": 1,
       "message": "What does this mean? I can\u0027t understand it.",
+      "range": {
+        "startLine": 213,
+        "startChar": 37,
+        "endLine": 214,
+        "endChar": 23
+      },
+      "revId": "24375f7eab15f8218dc43ad008907008c2257665",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68f83cc1_e9048f1f",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-11T12:12:38Z",
+      "side": 1,
+      "message": "Strange, shall not be here.",
+      "parentUuid": "99fced7f_730d903f",
       "range": {
         "startLine": 213,
         "startChar": 37,
@@ -248,6 +482,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ca9b839_64ef15b0",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-11T12:12:38Z",
+      "side": 1,
+      "message": "Yes, this is an alternative for local builds. The traditional way stays the same and is available to CI.",
+      "parentUuid": "df2cee29_c802aed3",
+      "range": {
+        "startLine": 221,
+        "startChar": 27,
+        "endLine": 222,
+        "endChar": 48
+      },
+      "revId": "24375f7eab15f8218dc43ad008907008c2257665",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6497c9a0_5101b40f",
@@ -261,6 +519,30 @@
       "writtenOn": "2023-10-08T09:16:38Z",
       "side": 1,
       "message": "Missing \"patching\"?",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 2
+      },
+      "revId": "24375f7eab15f8218dc43ad008907008c2257665",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c44058e_54b8d6a5",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-11T12:12:38Z",
+      "side": 1,
+      "message": "`This` as preparation :)\nThanks for noting.",
+      "parentUuid": "6497c9a0_5101b40f",
       "range": {
         "startLine": 251,
         "startChar": 0,
@@ -294,6 +576,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63a79200_248ffb8c",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-11T12:12:38Z",
+      "side": 1,
+      "message": "Added to the note below",
+      "parentUuid": "c32616d7_7ec2acdd",
+      "range": {
+        "startLine": 253,
+        "startChar": 52,
+        "endLine": 253,
+        "endChar": 53
+      },
+      "revId": "24375f7eab15f8218dc43ad008907008c2257665",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ae1bb02_e0ef8bdb",
@@ -307,6 +613,30 @@
       "writtenOn": "2023-10-08T09:16:38Z",
       "side": 1,
       "message": "I think this is too detailed.\nThis doc is a build instruction.\nImplementation details should be skipped.",
+      "range": {
+        "startLine": 367,
+        "startChar": 0,
+        "endLine": 375,
+        "endChar": 0
+      },
+      "revId": "24375f7eab15f8218dc43ad008907008c2257665",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcd8b276_6f660f22",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-11T12:12:38Z",
+      "side": 1,
+      "message": "Tend to agree but have mixed feeling because there is no place in the documentation explaining the mechanism of test code injection into SPE side.\nMore thoughts?",
+      "parentUuid": "3ae1bb02_e0ef8bdb",
       "range": {
         "startLine": 367,
         "startChar": 0,
@@ -340,6 +670,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10a13206_66686e19",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-11T12:12:38Z",
+      "side": 1,
+      "message": "CONFIG_TFM_SOURCE_PATH option became optional in the latest version. TF-M repo will be fetched if this option is missed. That\u0027s why it\u0027s missed to give a minimum set of arguments.",
+      "parentUuid": "c4d2501c_35eaa36f",
+      "range": {
+        "startLine": 397,
+        "startChar": 31,
+        "endLine": 397,
+        "endChar": 59
+      },
+      "revId": "24375f7eab15f8218dc43ad008907008c2257665",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4d7284c_3827837f",
@@ -353,6 +707,30 @@
       "writtenOn": "2023-10-11T08:19:27Z",
       "side": 1,
       "message": "I found an issue here when I followed the guide:\n\n```\nCMake Error at test/secure_fw/suites/t_cose/CMakeLists.txt:11 (include):\n  include could not find requested file:\n\n    ./build_spe/api_ns/t_cose/tfm_t_cose.cmake\n```\n\nIt seems using the relative path has some problems. After I used the absolute path, it worked.\n\nI found in tests_reg/test/secure_fw/suites/t_cose/CMakeLists.txt, the config is:\n\n```\nif(TEST_NS_ATTESTATION AND TFM_NS_REG_TEST) # Need TFM_NS_REG_TEST to exclude when building SPE\n    include(${CONFIG_SPE_PATH}/t_cose/tfm_t_cose.cmake)\n```\n\nWe may need get_filename_component() to ensure the path is right.",
+      "range": {
+        "startLine": 400,
+        "startChar": 47,
+        "endLine": 400,
+        "endChar": 65
+      },
+      "revId": "24375f7eab15f8218dc43ad008907008c2257665",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8be11c24_8229233e",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-11T12:12:38Z",
+      "side": 1,
+      "message": "Yeah, that is the side effect of heavy use of \u0027include()\u0027 in CMake configuration. Let\u0027s resolve it later but stay with absolute paths meanwhile to avoid mixing two jobs.",
+      "parentUuid": "f4d7284c_3827837f",
       "range": {
         "startLine": 400,
         "startChar": 47,
