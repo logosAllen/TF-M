@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d42205f_51ea7aee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-11T05:38:30Z",
+      "side": 1,
+      "message": "Do you mind giving more details about the changes to TF-M?",
+      "revId": "ca969419b56d08888199089574f503807838e897",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab6b2239_446d4389",
+        "filename": "lib/ext/mbedcrypto/0005-Hardcode-CC3XX-entry-points.patch",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-11T05:38:30Z",
+      "side": 1,
+      "message": "Can you please keep and update the commit message?",
+      "revId": "ca969419b56d08888199089574f503807838e897",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffd10a0f_59d2d674",
+        "filename": "lib/ext/mbedcrypto/0005-Hardcode-CC3XX-entry-points.patch",
+        "patchSetId": 5
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-11T05:38:30Z",
+      "side": 1,
+      "message": "This break is unnecessary as line 157 already returns.",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 19
+      },
+      "revId": "ca969419b56d08888199089574f503807838e897",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0cebf03_8da0e751",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto_api.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-11T05:38:30Z",
+      "side": 1,
+      "message": "An alternative is to remove INT_MAX and let enum decide the limit of operation types automatically.\nThen you can avoid including another c library header files.",
+      "range": {
+        "startLine": 36,
+        "startChar": 34,
+        "endLine": 36,
+        "endChar": 43
+      },
+      "revId": "ca969419b56d08888199089574f503807838e897",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
