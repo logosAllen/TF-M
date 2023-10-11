@@ -228,6 +228,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e9cb78a6_d7507331",
+        "filename": "bl2/ext/mcuboot/mcuboot_default_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-11T12:20:04Z",
+      "side": 1,
+      "message": "\u003e Is there a common place for triggering warnings (like check_config.cmake but with warnings instead of errors)?\n\u003e If there\u0027s not, then shall I place it into the bl2/ext/mcuboot as well?\n\nThe checks could be put in check_config.cmake as other MCUBoot check items do.\nBut I don\u0027t feel fully confident whether it can work as expected. Can you take a try?",
+      "parentUuid": "a5dec577_dae839c3",
+      "range": {
+        "startLine": 51,
+        "startChar": 41,
+        "endLine": 51,
+        "endChar": 42
+      },
+      "revId": "583a53b2c41c609b2621deada2d434e7d6a245fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2a7396c5_c0a38467",
         "filename": "config/check_config.cmake",
         "patchSetId": 1
