@@ -187,6 +187,30 @@
       },
       "revId": "ca969419b56d08888199089574f503807838e897",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aba637a_abc5df36",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto_api.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-11T09:01:28Z",
+      "side": 1,
+      "message": "\u003e it makes the size of the type deterministic in any case (compiler/toolchain/environment etc)\n\nImo, it doesn\u0027t have to. According to ISO C, each enumeration constant has int type and the value set shall has int type as well. It shall be the same in any compiler/toolchain following ISO C.\nTherefore, those types will be interpreted as int if necessary, no matter INT_MAX is specified or not.\n\nIf those enum constants should have more specific types, each of them shall be specified with that type. INT_MAX doesn\u0027t help either.\n\nTFM_CRYPTO_OPERATION_TYPE_MAX can indicate the size of enum list if it is declared without explicit value setting.",
+      "parentUuid": "e9f9f5f6_30d77e3b",
+      "range": {
+        "startLine": 36,
+        "startChar": 34,
+        "endLine": 36,
+        "endChar": 43
+      },
+      "revId": "ca969419b56d08888199089574f503807838e897",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
