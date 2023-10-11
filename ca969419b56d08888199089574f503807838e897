@@ -163,6 +163,30 @@
       },
       "revId": "ca969419b56d08888199089574f503807838e897",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9f9f5f6_30d77e3b",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto_api.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-10-11T08:17:23Z",
+      "side": 1,
+      "message": "I\u0027d keep the INT_MAX here if possible, as it makes the size of the type deterministic in any case (compiler/toolchain/environment etc). It\u0027s not that bad to add limits.h as it\u0027s just a collection of defines. This used to work in the past as well because limits.h gets indirectly included in this file, I just decided to make it explicitly here.",
+      "parentUuid": "4aa13249_35f6b5b4",
+      "range": {
+        "startLine": 36,
+        "startChar": 34,
+        "endLine": 36,
+        "endChar": 43
+      },
+      "revId": "ca969419b56d08888199089574f503807838e897",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
