@@ -16,6 +16,24 @@
       "message": "Please also update CI config as this patch did: https://review.trustedfirmware.org/c/ci/tf-m-job-configs/+/19750.\n\nPlease feel free to ask help from Xinyu if you have any question. Thanks.",
       "revId": "aae7807c8d7271660a2c9adf1253bdead3f51f61",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6af44054_92f892c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-10-11T02:56:09Z",
+      "side": 1,
+      "message": "Thanks David~\n\nIt is not needed to update this config now, because now CI is able to parse the dependency version from TF-M CMake settings.\n\nSo it is okay to directly have this patch merged. 😊",
+      "parentUuid": "a2f68d25_ed28b908",
+      "revId": "aae7807c8d7271660a2c9adf1253bdead3f51f61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
