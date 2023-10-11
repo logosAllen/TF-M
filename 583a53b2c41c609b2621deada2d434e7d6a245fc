@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf0d47be_2723107b",
+        "filename": "bl2/ext/mcuboot/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2023-10-11T09:56:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51f6f087_cedcda99",
+      "range": {
+        "startLine": 17,
+        "startChar": 116,
+        "endLine": 17,
+        "endChar": 121
+      },
+      "revId": "583a53b2c41c609b2621deada2d434e7d6a245fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6075e82_7e1a6273",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-10-07T07:04:52Z",
       "side": 1,
       "message": "Please insert a blank line before line 19.",
+      "revId": "583a53b2c41c609b2621deada2d434e7d6a245fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06ff3cad_cbf7f786",
+        "filename": "bl2/ext/mcuboot/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2023-10-11T09:56:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6075e82_7e1a6273",
       "revId": "583a53b2c41c609b2621deada2d434e7d6a245fc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -162,6 +204,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5dec577_dae839c3",
+        "filename": "bl2/ext/mcuboot/mcuboot_default_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2023-10-11T09:56:47Z",
+      "side": 1,
+      "message": "I like the idea. I updated the change.\n\n\u003e Throw a warning if MCUBOOT_KEY_S/NS is set while TFM_DUMMY_PROVISIONING is not disabled. \n\nIs there a common place for triggering warnings (like check_config.cmake but with warnings instead of errors)?\nIf there\u0027s not, then shall I place it into the bl2/ext/mcuboot as well?",
+      "parentUuid": "aebe61a2_18631c90",
+      "range": {
+        "startLine": 51,
+        "startChar": 41,
+        "endLine": 51,
+        "endChar": 42
+      },
+      "revId": "583a53b2c41c609b2621deada2d434e7d6a245fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2a7396c5_c0a38467",
         "filename": "config/check_config.cmake",
         "patchSetId": 1
@@ -173,6 +239,24 @@
       "writtenOn": "2023-10-07T07:04:52Z",
       "side": 1,
       "message": "\"NS AND\"\n\nPerhaps it shall be checked only when NS is built together.",
+      "revId": "583a53b2c41c609b2621deada2d434e7d6a245fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "825f442c_6df17f9a",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2023-10-11T09:56:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a7396c5_c0a38467",
       "revId": "583a53b2c41c609b2621deada2d434e7d6a245fc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
