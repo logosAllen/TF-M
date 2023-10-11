@@ -315,6 +315,52 @@
       },
       "revId": "24375f7eab15f8218dc43ad008907008c2257665",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4d2501c_35eaa36f",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-10-11T08:19:27Z",
+      "side": 1,
+      "message": "Personally, I\u0027d prefer to add \u0027-DCONFIG_TFM_SOURCE_PATH\u0027 here. Although in the last section, it has already been mentioned and the build system will throw an error to remind users to add TF-M source PATH, I think users hope the command is as correct as it can be on the first try.",
+      "range": {
+        "startLine": 397,
+        "startChar": 31,
+        "endLine": 397,
+        "endChar": 59
+      },
+      "revId": "24375f7eab15f8218dc43ad008907008c2257665",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4d7284c_3827837f",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-10-11T08:19:27Z",
+      "side": 1,
+      "message": "I found an issue here when I followed the guide:\n\n```\nCMake Error at test/secure_fw/suites/t_cose/CMakeLists.txt:11 (include):\n  include could not find requested file:\n\n    ./build_spe/api_ns/t_cose/tfm_t_cose.cmake\n```\n\nIt seems using the relative path has some problems. After I used the absolute path, it worked.\n\nI found in tests_reg/test/secure_fw/suites/t_cose/CMakeLists.txt, the config is:\n\n```\nif(TEST_NS_ATTESTATION AND TFM_NS_REG_TEST) # Need TFM_NS_REG_TEST to exclude when building SPE\n    include(${CONFIG_SPE_PATH}/t_cose/tfm_t_cose.cmake)\n```\n\nWe may need get_filename_component() to ensure the path is right.",
+      "range": {
+        "startLine": 400,
+        "startChar": 47,
+        "endLine": 400,
+        "endChar": 65
+      },
+      "revId": "24375f7eab15f8218dc43ad008907008c2257665",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
