@@ -235,6 +235,30 @@
       },
       "revId": "ca969419b56d08888199089574f503807838e897",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34ae78a2_ce7518f1",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto_api.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-11T12:44:50Z",
+      "side": 1,
+      "message": "Thanks for the reply. Please go ahead as it is not a functionality issue. Not intended to block this patch. I\u0027d like to just share some insights got from eclair tool results.\n\nI wonder what will occur if INT_MAX is not set. Compilers can still decide the width of enum constants, with int type. In this case, it is likely those constants will be taken as 8-bit signed int in GCC, by default. Another toolchain, if incompatible with GCC, might treat them as 16-bit int. It doesn\u0027t depend on whether INT_MAX is specified.\n\nFurthermore, the data type/width won\u0027t bring in any side effect unless those constants are used in arithmetic operators. However, it requires more specific data type, such as unsigned/signed or 32bit/8bit, for each constant.\n\nThis enum is not used in any arithmetic operators. INT_MAX should take some effect while might not be essential.\n\nBTW, I guess the standards quoted mainly indicate that those constants can be set to different types, but shall be compatible to int type.\nISO C also requires that \"An identifier declared as an enumeration constant has type int\".",
+      "parentUuid": "9875cded_8e7a5122",
+      "range": {
+        "startLine": 36,
+        "startChar": 34,
+        "endLine": 36,
+        "endChar": 43
+      },
+      "revId": "ca969419b56d08888199089574f503807838e897",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
