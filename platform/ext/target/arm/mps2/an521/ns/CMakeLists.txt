@@ -36,11 +36,9 @@ target_compile_definitions(platform_ns
         $<$<BOOL:${PLATFORM_DEFAULT_CRYPTO_KEYS}>:PLATFORM_DEFAULT_CRYPTO_KEYS>
 )
 
-if(${BL2})
-    target_compile_definitions(platform_ns
-        PUBLIC
-            BL2=${BL2}
-            BL2_HEADER_SIZE=${BL2_HEADER_SIZE}
-            BL2_TRAILER_SIZE=${BL2_TRAILER_SIZE}
-    )
-endif()
+target_compile_definitions(platform_ns
+    PUBLIC
+        BL2=${BL2}
+        BL2_HEADER_SIZE=${BL2_HEADER_SIZE}
+        BL2_TRAILER_SIZE=${BL2_TRAILER_SIZE}
+)
