@@ -66,3 +66,7 @@ set(TFM_MBEDCRYPTO_PSA_CRYPTO_CONFIG_PATH @TFM_MBEDCRYPTO_PSA_CRYPTO_CONFIG_PATH
 
 set(TFM_VERSION                            @TFM_VERSION@)
 set(TFM_NS_MANAGE_NSID                     @TFM_NS_MANAGE_NSID@)
+
+set(COMPILER_CP_FLAG     @COMPILER_CP_FLAG@    CACHE STRING "Secure toolchain compiler co-processor flag")
+set(LINKER_CP_OPTION     @LINKER_CP_OPTION@    CACHE STRING "Secure toolchain linker co-processor flag")
+
