@@ -16,6 +16,24 @@
       "message": "Please move this patch to branch main",
       "revId": "fbd1a08f615ab543d38655dda35d5c71eec8386c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b131360_8ce5ce9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2023-10-12T10:30:21Z",
+      "side": 1,
+      "message": "This change is no longer needed after rebase because this part of the code has been removed if I see it correctly.",
+      "parentUuid": "c989baf2_c1ba366a",
+      "revId": "fbd1a08f615ab543d38655dda35d5c71eec8386c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
