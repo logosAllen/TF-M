@@ -82,7 +82,9 @@ static void process_data(const void* buf, size_t length)
         P_CC3XX->dout.dst_lli_word1 = length;
 
         dma_state.output_addr += length;
+        dma_state.current_bytes_output += length;
     }
+    dma_state.current_bytes_input += length;
 
     /* Set the data source */
     P_CC3XX->din.src_lli_word0 = remapped_buf;
