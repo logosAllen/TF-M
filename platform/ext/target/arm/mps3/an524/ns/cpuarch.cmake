@@ -10,6 +10,7 @@
 # A platform owner is free to configure toolchain here for building NS side.
 
 set(CMAKE_SYSTEM_PROCESSOR cortex-m33)
+set(TFM_SYSTEM_ARCHITECTURE armv8-m.main)
 
 if (${CMAKE_C_COMPILER_ID} STREQUAL GNU)
 
