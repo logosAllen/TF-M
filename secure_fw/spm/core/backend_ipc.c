@@ -50,6 +50,7 @@ ARCH_CLAIM_CTXCTRL_INSTANCE(spm_thread_context,
 struct context_ctrl_t *p_spm_thread_context = &spm_thread_context;
 #endif
 
+
 /* Indicator point to the partition meta */
 uintptr_t *partition_meta_indicator_pos;
 
