@@ -93,6 +93,30 @@
       },
       "revId": "55e672788e00dd6c2d1f8401c46218b95a9b648c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "263a229e_d48435d1",
+        "filename": "secure_fw/partitions/crypto/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-12T02:30:38Z",
+      "side": 1,
+      "message": "Thanks. I find out where the output is checked.\nSorry I didn\u0027t notice it.",
+      "parentUuid": "af61e541_576221d3",
+      "range": {
+        "startLine": 141,
+        "startChar": 36,
+        "endLine": 141,
+        "endChar": 83
+      },
+      "revId": "55e672788e00dd6c2d1f8401c46218b95a9b648c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
