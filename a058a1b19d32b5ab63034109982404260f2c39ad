@@ -70,6 +70,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30cb727d_295f98c9",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_aes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-10-12T12:02:21Z",
+      "side": 1,
+      "message": "discussed offline: finish() uninits so it must have this here. update() does not need to have it there, so as a more flexible approach don\u0027t add it (as many callers won\u0027t require to know them anyway, and if they do, they will just call the API).",
+      "parentUuid": "96a4c966_370f8619",
+      "range": {
+        "startLine": 241,
+        "startChar": 44,
+        "endLine": 241,
+        "endChar": 58
+      },
+      "revId": "a058a1b19d32b5ab63034109982404260f2c39ad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d02319f_b9b90a6e",
