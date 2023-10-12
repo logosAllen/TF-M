@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b8a9220_0c36e280",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-12T07:26:50Z",
+      "side": 1,
+      "message": "If I understand correctly this is unrelated to out-of-tree build. Both ways allow building out-of-tre. Generally, I would remove this \"helper\" and leave the relative path only because it\u0027s created more problems than solves.",
+      "parentUuid": "267ee692_3a7d7e56",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 57
+      },
+      "revId": "6a4363a52974a4d19320f12c87d973d1657ae682",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f300605e_bb9db2d4",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-10-11T12:54:59Z",
       "side": 1,
       "message": "Nit: can be set by the user to the full path",
+      "range": {
+        "startLine": 152,
+        "startChar": 46,
+        "endLine": 152,
+        "endChar": 59
+      },
+      "revId": "6a4363a52974a4d19320f12c87d973d1657ae682",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0129d996_22201be0",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-12T07:26:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f300605e_bb9db2d4",
       "range": {
         "startLine": 152,
         "startChar": 46,
@@ -87,6 +135,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b0f2c14_a3c1656b",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-12T07:26:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b471f1ef_730e93de",
+      "range": {
+        "startLine": 220,
+        "startChar": 27,
+        "endLine": 220,
+        "endChar": 64
+      },
+      "revId": "6a4363a52974a4d19320f12c87d973d1657ae682",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e236f54_5c2d30f2",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-10-11T12:54:59Z",
       "side": 1,
       "message": "nit: if it exists",
+      "range": {
+        "startLine": 221,
+        "startChar": 39,
+        "endLine": 221,
+        "endChar": 48
+      },
+      "revId": "6a4363a52974a4d19320f12c87d973d1657ae682",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b239ebe8_f3abf92b",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-12T07:26:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e236f54_5c2d30f2",
       "range": {
         "startLine": 221,
         "startChar": 39,
@@ -133,6 +229,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29896190_aab306cd",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-12T07:26:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1913b6d0_9ce2c0a8",
+      "range": {
+        "startLine": 310,
+        "startChar": 20,
+        "endLine": 310,
+        "endChar": 27
+      },
+      "revId": "6a4363a52974a4d19320f12c87d973d1657ae682",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb2b537d_c75b5194",
@@ -146,6 +266,30 @@
       "writtenOn": "2023-10-11T12:54:59Z",
       "side": 1,
       "message": "Maybe this should be a code block? though then it\u0027d be duplicated quite close below\n\nI think having it in the text is a bit strange, so maybe it should be removed.",
+      "range": {
+        "startLine": 316,
+        "startChar": 11,
+        "endLine": 318,
+        "endChar": 55
+      },
+      "revId": "6a4363a52974a4d19320f12c87d973d1657ae682",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0b6e7a3_f9ef1f5b",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-12T07:26:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb2b537d_c75b5194",
       "range": {
         "startLine": 316,
         "startChar": 11,
@@ -179,6 +323,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e1ecd2b_29959cf8",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-12T07:26:50Z",
+      "side": 1,
+      "message": "The snippets shall be here. :)",
+      "parentUuid": "31353ed5_f55ea1e0",
+      "range": {
+        "startLine": 671,
+        "startChar": 19,
+        "endLine": 671,
+        "endChar": 27
+      },
+      "revId": "6a4363a52974a4d19320f12c87d973d1657ae682",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87e25902_7ef8bed2",
@@ -192,6 +360,30 @@
       "writtenOn": "2023-10-11T12:54:59Z",
       "side": 1,
       "message": "sources",
+      "range": {
+        "startLine": 718,
+        "startChar": 42,
+        "endLine": 718,
+        "endChar": 48
+      },
+      "revId": "6a4363a52974a4d19320f12c87d973d1657ae682",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc795c49_1a246e1b",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-12T07:26:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87e25902_7ef8bed2",
       "range": {
         "startLine": 718,
         "startChar": 42,
