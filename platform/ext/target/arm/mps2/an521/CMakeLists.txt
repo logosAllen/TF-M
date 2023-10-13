@@ -156,7 +156,7 @@ install(DIRECTORY ${TARGET_PLATFORM_PATH}/cmsis_core
 
 install(DIRECTORY ${PLATFORM_DIR}/ext/common
                   ${PLATFORM_DIR}/ext/driver
-              DESTINATION ${INSTALL_PLATFORM_NS_DIR}/include)
+        DESTINATION ${INSTALL_PLATFORM_NS_DIR}/include)
 
 install(FILES ${TARGET_PLATFORM_PATH}/partition/region_defs.h
               ${TARGET_PLATFORM_PATH}/partition/flash_layout.h
@@ -182,3 +182,10 @@ install(FILES ${PLATFORM_DIR}/ext/common/gcc/tfm_common_ns.ld
               ${PLATFORM_DIR}/ext/common/armclang/tfm_common_ns.sct
               ${PLATFORM_DIR}/ext/common/iar/tfm_common_ns.icf
               DESTINATION ${INSTALL_PLATFORM_NS_DIR}/linker_scripts)
+
+# copy all files from active platform directory
+install(DIRECTORY ${TARGET_PLATFORM_PATH}/ns/
+        DESTINATION ${INSTALL_PLATFORM_NS_DIR})
+
+install(FILES ${TARGET_PLATFORM_PATH}/cpuarch.cmake
+              DESTINATION ${INSTALL_PLATFORM_NS_DIR})
