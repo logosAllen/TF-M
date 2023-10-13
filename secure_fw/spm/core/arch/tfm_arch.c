@@ -16,20 +16,34 @@
 #pragma required = tfm_arch_clear_fp_data
 #endif
 
-__naked void tfm_arch_free_msp_and_exc_ret(uint32_t msp_base,
-                                           uint32_t exc_return)
+__naked void arch_reset_curr_sp_then_branch(uintptr_t param,
+                                            uintptr_t target,
+                                            uintptr_t initial_sp,
+                                            uint32_t  control)
 {
     __ASM volatile(
         SYNTAX_UNIFIED
-        "mov     r4, r0                         \n"
-        "mov     r5, r1                         \n"
+        "    mov     sp, r2                     \n" /* To MSP initial start  */
+        "    cmp     r3, #0                     \n" /* Extra CONTROL?        */
+        "    beq     clean_and_branch           \n"
+        "    mrs     r3, control                \n" /* Switch to PSP         */
+        "    orrs    r3, #0x2                   \n"
+        "    msr     control, r3                \n"
+        "clean_and_branch:                      \n"
+        "    isb                                \n" /* SYNC since SP changed */
 #if (CONFIG_TFM_FLOAT_ABI > 0)
-        "bl      tfm_arch_clear_fp_data         \n"
+        "    mov     r4, r0                     \n" /* Backup unused info    */
+        "    mov     r5, r1                     \n" /*  to prevent callee    */
+        "    bl      tfm_arch_clear_fp_data     \n" /*  overriding           */
+        "    mov     r0, r4                     \n" /* Recover               */
+        "    mov     r1, r5                     \n"
 #endif
-        "mov     sp, r4                         \n"
-        "bx      r5                             \n"
+        "    movs    r2, #0                     \n" /* Clean useless info    */
+        "    movs    r3, #0                     \n"
+        "    bx      r1                         \n" /* Branch to target      */
     );
 }
+
 #if CONFIG_TFM_SPM_BACKEND_IPC == 1
 
 extern uint32_t scheduler_lock;

@@ -182,7 +182,7 @@ static uint32_t handle_spm_svc_requests(uint32_t svc_number, uint32_t exc_return
         exc_return = tfm_spm_init();
         tfm_arch_check_msp_sealing();
         /* The following call does not return */
-        tfm_arch_free_msp_and_exc_ret(SPM_BOOT_STACK_BOTTOM, exc_return);
+        arch_reset_curr_sp_then_branch(0, exc_return, SPM_BOOT_STACK_BOTTOM, 0);
         break;
     case TFM_SVC_GET_BOOT_DATA:
         tfm_core_get_boot_data_handler(svc_args);

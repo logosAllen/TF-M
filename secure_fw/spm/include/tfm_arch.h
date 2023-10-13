@@ -289,11 +289,14 @@ void tfm_arch_clear_fp_data(void);
 #endif
 
 /*
- * This function is called after SPM has initialized.
- * It frees the stack used by SPM initialization and do Exception Return.
- * It does not return.
+ * Rest the current stack to initial value and then branch to the given
+ * target, with one parameter in 'param'. A 'control' is there for required
+ * operations before the branching.
  */
-void tfm_arch_free_msp_and_exc_ret(uint32_t msp_base, uint32_t exc_return);
+void arch_reset_curr_sp_then_branch(uintptr_t param,
+                                    uintptr_t target,
+                                    uintptr_t initial_sp,
+                                    uint32_t  control);
 
 /*
  * This function sets return value on APIs that cause scheduling, for example
