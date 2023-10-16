@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1be4f564_2a475d9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-10-16T12:27:31Z",
+      "side": 1,
+      "message": "Since this adds another client, I think we might need some fleshing out of the permissions HAL - We probably want to specify what can be accessed from each MHU.",
+      "revId": "645c6b37a1f82429d93fbc1f83b3c0baa0c36796",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
