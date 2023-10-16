@@ -22,6 +22,30 @@
       },
       "revId": "d46658c53c41bd728943d4ef5f4355edfc9ce516",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f98b7564_cd7de50b",
+        "filename": "platform/ext/target/arm/rss/common/platform_svc_handler.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2023-10-16T13:21:26Z",
+      "side": 1,
+      "message": "Actually no, it is meant to be used by secure partitions to share data with AP.  DPE sharing the initial context handle with AP.\n\nTo clarify:\nWhy do you think this is meant to be used by non-secure code? Is it defined in the wrong place?",
+      "parentUuid": "5df259de_478fdddb",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 2
+      },
+      "revId": "d46658c53c41bd728943d4ef5f4355edfc9ce516",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
