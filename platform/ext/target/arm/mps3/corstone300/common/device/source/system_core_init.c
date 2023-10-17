@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2009-2022 Arm Limited. All rights reserved.
+ * Copyright (c) 2009-2023 Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -87,6 +87,8 @@ void SystemInit (void)
     __DSB();
     __ISB();
 
+    SCB_DisableICache();
+    SCB_DisableDCache();
 
     SystemCoreClock = SYSTEM_CLOCK;
     PeripheralClock = PERIPHERAL_CLOCK;
