@@ -22,6 +22,30 @@
       },
       "revId": "35583f965c53b572f74f52ce3cf6cad607d2e5ac",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c1b4564_871ff241",
+        "filename": "cmake/install.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-17T16:05:29Z",
+      "side": 1,
+      "message": "Fully agree. We shall not assume that the same toolchain is used on S and NS sides.\nTF-M(SPE) shall not dictate or suggest on how to build NS side. \nThis file can be installed unconditionally for NS build disposal.",
+      "parentUuid": "f88c9c93_e3d46e8a",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 7
+      },
+      "revId": "35583f965c53b572f74f52ce3cf6cad607d2e5ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
