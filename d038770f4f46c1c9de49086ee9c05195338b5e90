@@ -50,6 +50,24 @@
       "message": "Can you please move this patch to branch main?\nBranch master has been frozen.",
       "revId": "d038770f4f46c1c9de49086ee9c05195338b5e90",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c058765f_286f082d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-10-17T10:35:41Z",
+      "side": 1,
+      "message": "I will abandon this change.\nWe will maintain support for this board through a different strategy than adding it to the TF-M main repository.",
+      "parentUuid": "18284bda_cc28e4a0",
+      "revId": "d038770f4f46c1c9de49086ee9c05195338b5e90",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ],
   "submitRequirementResults": []
