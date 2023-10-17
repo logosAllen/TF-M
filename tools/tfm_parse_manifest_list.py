@@ -468,9 +468,18 @@ def gen_per_partition_files(context):
         context contains partition infos
     """
 
+    priority_convert = {
+        'LOWEST'              : '00',
+        'LOW'                 : '01',
+        'NORMAL'              : '02',
+        'HIGH'                : '03',
+        'HIGHEST'             : '04'
+    }
+
     partition_context = {}
     partition_context['utilities'] = context['utilities']
     partition_context['config_impl'] = context['config_impl']
+    partition_context['priority_convert'] = priority_convert
 
     manifesttemplate = ENV.get_template(os.path.join(sys.path[0], 'templates/manifestfilename.template'))
     memorytemplate = ENV.get_template(os.path.join(sys.path[0], 'templates/partition_intermedia.template'))
