@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a826e7e_4e534f63",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-17T07:05:55Z",
+      "side": 1,
+      "message": "Not sure if this description is accurate.\nFrom the code, it should be\n```\nSwitch to the new SP if it is non-zero.\n```",
+      "range": {
+        "startLine": 60,
+        "startChar": 48,
+        "endLine": 62,
+        "endChar": 51
+      },
+      "revId": "3b48dbb38f23a9e8d8d984e0b5ebbb0beb5de621",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42240bf8_36102957",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-17T07:05:55Z",
+      "side": 1,
+      "message": "Should be backend.",
+      "range": {
+        "startLine": 332,
+        "startChar": 64,
+        "endLine": 332,
+        "endChar": 70
+      },
+      "revId": "3b48dbb38f23a9e8d8d984e0b5ebbb0beb5de621",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a9039ca_1ac6bd50",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-17T07:05:55Z",
+      "side": 1,
+      "message": "I guess this should be\n```\nto avoid use up the Secure Partitions\u0027 stacks.\n```",
+      "range": {
+        "startLine": 334,
+        "startChar": 18,
+        "endLine": 334,
+        "endChar": 59
+      },
+      "revId": "3b48dbb38f23a9e8d8d984e0b5ebbb0beb5de621",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1c15f5a_f9029db9",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-17T07:05:55Z",
+      "side": 1,
+      "message": "at the \"beginning\"?",
+      "range": {
+        "startLine": 338,
+        "startChar": 68,
+        "endLine": 338,
+        "endChar": 73
+      },
+      "revId": "3b48dbb38f23a9e8d8d984e0b5ebbb0beb5de621",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
