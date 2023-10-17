@@ -34,6 +34,14 @@ target_link_libraries(flash_drivers
         cmsis_includes_s
 )
 
+# boot_hal_bl2.c is compiled as part of 'bl2' target and not inside
+# 'platform_bl2' where it suppose to be. This is due to
+# platform_init/quit* apis symbol collision in bl1.
+target_sources(bl2
+    PRIVATE
+        ${CORSTONE310_COMMON_DIR}/bl2/boot_hal_bl2.c
+)
+
 target_link_libraries(platform_bl2
     PRIVATE
         flash_drivers

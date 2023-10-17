@@ -89,6 +89,9 @@ void SystemInit (void)
     __DSB();
     __ISB();
 
+    SCB_DisableICache();
+    SCB_DisableDCache();
+
     SystemCoreClock = SYSTEM_CLOCK;
     PeripheralClock = PERIPHERAL_CLOCK;
 }
