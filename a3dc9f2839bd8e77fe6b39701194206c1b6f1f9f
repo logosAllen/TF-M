@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cab1c25f_bc359969",
+        "filename": "cmake/spe-CMakeLists.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-17T06:15:01Z",
+      "side": 1,
+      "message": "I guess CI would need corresponding changes as this changes the paths of binaries.",
+      "range": {
+        "startLine": 64,
+        "startChar": 32,
+        "endLine": 64,
+        "endChar": 35
+      },
+      "revId": "a3dc9f2839bd8e77fe6b39701194206c1b6f1f9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
