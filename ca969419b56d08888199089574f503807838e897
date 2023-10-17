@@ -259,6 +259,30 @@
       },
       "revId": "ca969419b56d08888199089574f503807838e897",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6827e21_b1fe2ebb",
+        "filename": "secure_fw/partitions/crypto/tfm_crypto_api.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-10-17T09:39:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "34ae78a2_ce7518f1",
+      "range": {
+        "startLine": 36,
+        "startChar": 34,
+        "endLine": 36,
+        "endChar": 43
+      },
+      "revId": "ca969419b56d08888199089574f503807838e897",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
