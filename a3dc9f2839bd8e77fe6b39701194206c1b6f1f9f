@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0bfb635f_66050b25",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-17T07:45:02Z",
+      "side": 1,
+      "message": "The tfm_toolchain_reload_compiler() is unnecessary for GNUARM",
+      "parentUuid": "567e65e4_6e019d1f",
+      "range": {
+        "startLine": 16,
+        "startChar": 3,
+        "endLine": 16,
+        "endChar": 41
+      },
+      "revId": "a3dc9f2839bd8e77fe6b39701194206c1b6f1f9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cab1c25f_bc359969",
         "filename": "cmake/spe-CMakeLists.cmake",
         "patchSetId": 2
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "Hmmmm, shouldn\u0027t it be the reverse that CI follows TF-M.",
       "parentUuid": "9c651688_c43d682c",
+      "range": {
+        "startLine": 64,
+        "startChar": 32,
+        "endLine": 64,
+        "endChar": 35
+      },
+      "revId": "a3dc9f2839bd8e77fe6b39701194206c1b6f1f9f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41f710b5_46db4ff0",
+        "filename": "cmake/spe-CMakeLists.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-17T07:45:02Z",
+      "side": 1,
+      "message": "Both are fine to me.\nIt eventually depends on the backward compatibility. I\u0027m trying to bring up platforms ASAP. Modifying code to fit in CI is more convenient for me.",
+      "parentUuid": "175bbd09_d832908d",
       "range": {
         "startLine": 64,
         "startChar": 32,
