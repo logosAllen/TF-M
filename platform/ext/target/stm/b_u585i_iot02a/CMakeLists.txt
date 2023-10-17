@@ -6,6 +6,7 @@
 #-------------------------------------------------------------------------------
 
 cmake_policy(SET CMP0076 NEW)
+cmake_policy(SET CMP0115 OLD)
 
 set(B_U585I_IOT02A_DIR ${CMAKE_CURRENT_LIST_DIR})
 set(STM_COMMON_DIR ${B_U585I_IOT02A_DIR}/../common)
