@@ -16,6 +16,23 @@
       "message": "LGTM. Thanks!",
       "revId": "6e35242f779dd2b66e14ada5d1c3bf95e30465fa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c6c4522_84cea04a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-10-17T04:31:55Z",
+      "side": 1,
+      "message": "Looks good as the initial patch.\nTODO items after this patch\u0027s merging:\n1, check PendSV handler in PSoC can be updated just as what other platforms is doing: Empty (while loop) when this handler is not overridden or just be overridden.\n\n2. Some partitions have to provided context for SPM reusing, such as Trustzone Agent, or ONE of the mailbox agents (When Trustzone Agent is not there), or mailbox agents in SFN model. We might need to assign a specific flag name for such special partitions. Such as: FLAG_BASE_CONTEXT, and BASE_CONTEXT_STACKSIZE and so on.",
+      "revId": "6e35242f779dd2b66e14ada5d1c3bf95e30465fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
