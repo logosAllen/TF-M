@@ -70,6 +70,52 @@
       "parentUuid": "9dd97700_5e3e659d",
       "revId": "85e017965c422a8e719eb79257f47eaf80c8071a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eed5af33_c99d834f",
+        "filename": "secure_fw/partitions/initial_attestation/attest_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-18T09:56:54Z",
+      "side": 1,
+      "message": "I guess it should be tfm_sp_log.h instead.",
+      "range": {
+        "startLine": 24,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 21
+      },
+      "revId": "85e017965c422a8e719eb79257f47eaf80c8071a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f2d2e88_f8c1fcde",
+        "filename": "secure_fw/partitions/initial_attestation/attest_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-18T09:56:54Z",
+      "side": 1,
+      "message": "LOG_ERRFMT",
+      "range": {
+        "startLine": 588,
+        "startChar": 8,
+        "endLine": 588,
+        "endChar": 21
+      },
+      "revId": "85e017965c422a8e719eb79257f47eaf80c8071a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
