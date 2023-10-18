@@ -16,6 +16,24 @@
       "message": "I think Kconfig shall support TF-M (SPE) side only.",
       "revId": "0e8416711f023000737ac3f9121041ed7a0463d0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "195ce82b_0f64ab81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-18T01:43:16Z",
+      "side": 1,
+      "message": "Sure.\nNeed some changes to make it support split build, so disable it for the time being.",
+      "parentUuid": "ff1a7dfb_e4abb4b7",
+      "revId": "0e8416711f023000737ac3f9121041ed7a0463d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
