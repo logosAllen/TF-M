@@ -34,6 +34,24 @@
       "parentUuid": "e91dd91e_5ab295de",
       "revId": "c3c89fe021c4147d29fe9009dc02ea01bf658e13",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13b0002d_06f45fb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-18T04:55:57Z",
+      "side": 1,
+      "message": "Sorry. Submit the draft by accident.\n\nImo, unfortunately, it will become more complicated after more toolchains are supported and more toolchain versions are supported.\n\nToolchains diverge widely in dealing with cpu/arch arguments.\nSome expect -mcpu while another expects --cpu. Some toolchains expect different flags for C and asm. Different ways to specify coprocessors. Some cpu/arch types require special workaround.\nWhat\u0027s more, different versions of the same toolchain can have different definitions/flags.\ncpuarch.cmake might have to handle those if toolchain file doesn\u0027t.\n\nIt is more convenient for us to push build split forward in current development stage, by re-using current preload.cmake and toolchain files in NS build.\nOtherwise, vendors and developers have to translate each cpu/arch variable into specific toolchain flags in all platforms. It will cost a lot of effort and make the port slow.\nIf issues occurs between different toolchain versions, it still has to be workarounded inside toolchain file.\n\nIn actual NS integration, vendors may prefer to their own build system and toolchains. cpuarch.cmake and NS toolchain file installed by TF-M can be ignored. Unnecessary to make them to put additional effort in cpuarch.cmake.",
+      "parentUuid": "1360b016_847c6ca1",
+      "revId": "c3c89fe021c4147d29fe9009dc02ea01bf658e13",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
