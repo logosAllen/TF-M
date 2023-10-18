@@ -22,6 +22,30 @@
       },
       "revId": "ae0a68db9b618340eda4cbfd68c7a645956a7365",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9aa61b9c_20c76000",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/psa_driver_api/include/cc3xx_assert.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-10-18T13:05:24Z",
+      "side": 1,
+      "message": "My assumption here is that the PSA Crypto core layer might be doing the checking itself - that\u0027s why I left it configurable to the level that it can be disabled as well. We could be on the safe side by setting the default to enable so that the default does not fallback to no checks at all though.",
+      "parentUuid": "410e52b6_47f91d8a",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 2
+      },
+      "revId": "ae0a68db9b618340eda4cbfd68c7a645956a7365",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
