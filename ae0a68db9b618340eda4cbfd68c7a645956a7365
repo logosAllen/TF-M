@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "410e52b6_47f91d8a",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/psa_driver_api/include/cc3xx_assert.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-10-18T12:26:16Z",
+      "side": 1,
+      "message": "I don\u0027t think we _ever_ want to have no checking in the driver layer - because there\u0027s no checking in the low level driver.\n\nI\u0027d suggest making this one define `CC3XX_CONFIG_ASSERT_ENABLE`, which changes to asserts for help with debugging, and otherwise it has the return.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 2
+      },
+      "revId": "ae0a68db9b618340eda4cbfd68c7a645956a7365",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
