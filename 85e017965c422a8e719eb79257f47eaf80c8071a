@@ -175,6 +175,24 @@
       "parentUuid": "09e33921_8dd9f4c0",
       "revId": "85e017965c422a8e719eb79257f47eaf80c8071a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "157c68c6_24edd69c",
+        "filename": "secure_fw/partitions/initial_attestation/attest_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-10-18T12:17:01Z",
+      "side": 1,
+      "message": "AFAIK, PSA attestation for IOT uses ECC P256 and HMAC, while CCA supports ECC P384, while BCC requires ECC P256/384/521 so there is no any additional requirement as of now. However, this final additional else statement seems to be implemented for catching all unexpected errors.",
+      "parentUuid": "f3e091bd_16e8fd45",
+      "revId": "85e017965c422a8e719eb79257f47eaf80c8071a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
