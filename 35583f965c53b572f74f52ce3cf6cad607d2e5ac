@@ -46,6 +46,30 @@
       },
       "revId": "35583f965c53b572f74f52ce3cf6cad607d2e5ac",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d760cc6d_f43230c5",
+        "filename": "cmake/install.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-18T01:50:31Z",
+      "side": 1,
+      "message": "Right, the installation part is not correct.\nPerhaps, maintaining a copy could be easier.",
+      "parentUuid": "2c1b4564_871ff241",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 7
+      },
+      "revId": "35583f965c53b572f74f52ce3cf6cad607d2e5ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
