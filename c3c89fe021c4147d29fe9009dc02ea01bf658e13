@@ -16,6 +16,24 @@
       "message": "IMHO, it\u0027s too complicated with the introduction of an additional layer and doing magic with CPU/ARCH setting in a universal way. For the sake of simplicity, a platform can set it explicitly in 2-3 lines while this code pushes user/platform owner to study intermediate variables and usage rules.",
       "revId": "c3c89fe021c4147d29fe9009dc02ea01bf658e13",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1360b016_847c6ca1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-18T04:17:34Z",
+      "side": 1,
+      "message": "\u003e For the sake of simplicity, a platform can set it explicitly in 2-3 lines while this code pushes user/platform owner to study intermediate variables and usage rules.\n\nUnfortunately, it will become actually more",
+      "parentUuid": "e91dd91e_5ab295de",
+      "revId": "c3c89fe021c4147d29fe9009dc02ea01bf658e13",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
