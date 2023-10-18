@@ -197,7 +197,7 @@ psa_status_t backend_messaging(struct connection_t *p_connection)
         ret = PSA_SUCCESS;
     } else {
         signal = backend_wait_signals(p_connection->p_client, ASYNC_MSG_REPLY);
-        if (signal == (psa_signal_t)0) {
+        if (signal == NO_SIGNAL) {
             ret = STATUS_NEED_SCHEDULE;
         }
     }
@@ -354,7 +354,7 @@ psa_signal_t backend_wait_signals(struct partition_t *p_pt, psa_signal_t signals
     CRITICAL_SECTION_ENTER(cs_signal);
 
     ret = p_pt->signals_asserted & signals;
-    if (ret == (psa_signal_t)0) {
+    if (ret == NO_SIGNAL) {
         p_pt->signals_waiting = signals;
     }
 
@@ -414,9 +414,15 @@ uint64_t backend_abi_entering_spm(void)
     return AAPCS_DUAL_U32_AS_U64(spm_stack_info);
 }
 
-uint32_t backend_abi_leaving_spm(uint32_t result)
+uint32_t backend_abi_leaving_spm(psa_status_t result)
 {
     uint32_t sched_attempted;
+    struct partition_t *caller = GET_CURRENT_COMPONENT();
+
+    /* Return value for psa_wait(). */
+    if (result == STATUS_RETURN_WAIT_SIGNAL) {
+        result = caller->signals_asserted & caller->signals_waiting;
+    }
 
     spm_handle_programmer_errors(result);
 
@@ -426,10 +432,10 @@ uint32_t backend_abi_leaving_spm(uint32_t result)
     /* Interrupt is masked, PendSV will not happen immediately. */
     if (result == STATUS_NEED_SCHEDULE ||
         sched_attempted == SCHEDULER_ATTEMPTED) {
-        tfm_arch_trigger_pendsv();
+        arch_attempt_schedule();
     }
 
-    return result;
+    return (uint32_t)result;
 }
 
 uint64_t ipc_schedule(void)

@@ -12,8 +12,13 @@
 #include "psa/error.h"
 
 /**
+ * The signal number for the blank asserted signal list.
+ */
+#define NO_SIGNAL          (psa_signal_t)(0x00000000u)
+
+/**
  * The signal number for the Secure Partition message acknowledgment.
  */
-#define ASYNC_MSG_REPLY    (0x00000004u)
+#define ASYNC_MSG_REPLY    (psa_signal_t)(0x00000004u)
 
 #endif /* __ASYNC_H__ */
