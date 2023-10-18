@@ -67,8 +67,15 @@ __naked uint32_t arch_release_sched_lock(void)
     );
 }
 
-/* Caution: Keep 'uint32_t' always for collecting thread return values! */
-__naked uint32_t tfm_arch_trigger_pendsv(void)
+/*
+ * Try to trigger scheduler by setting PendSV if the scheduler is not locked.
+ * Otherwise, record the attempt.
+ *
+ * Caution: Keep 'uint32_t' always for collecting thread return values!
+ * It is specificly designed for SPM IPC backend and Interrupt handler.
+ * DO NOT call it in the thread.
+ */
+__naked uint32_t arch_attempt_schedule(void)
 {
     __ASM volatile(
         SYNTAX_UNIFIED
