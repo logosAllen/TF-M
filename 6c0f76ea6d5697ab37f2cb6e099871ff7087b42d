@@ -46,6 +46,30 @@
       },
       "revId": "6c0f76ea6d5697ab37f2cb6e099871ff7087b42d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "269b7b6e_e6827d01",
+        "filename": "platform/ext/target/arm/mps2/an521/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-18T06:10:58Z",
+      "side": 1,
+      "message": "This one is missed and I also see some other occurrences in this file.\nCan you please help to fix them.",
+      "parentUuid": "17223d3d_b7ec2ee7",
+      "range": {
+        "startLine": 191,
+        "startChar": 8,
+        "endLine": 191,
+        "endChar": 14
+      },
+      "revId": "6c0f76ea6d5697ab37f2cb6e099871ff7087b42d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
