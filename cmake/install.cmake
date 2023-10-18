@@ -199,8 +199,11 @@ endif()
 
 install(CODE "MESSAGE(\"----- Installing platform NS -----\")")
 
-install(DIRECTORY ${PLATFORM_DIR}/ext/cmsis
-        DESTINATION ${INSTALL_PLATFORM_NS_DIR})
+install(DIRECTORY   ${PLATFORM_DIR}/ext/cmsis
+        DESTINATION ${INSTALL_PLATFORM_NS_DIR}/ext)
+
+install(FILES       ${PLATFORM_DIR}/ext/common/tfm_s_linker_alignments.h
+        DESTINATION ${INSTALL_PLATFORM_NS_DIR}/ext/common)
 
 install(DIRECTORY   ${PLATFORM_DIR}/include
         DESTINATION ${INSTALL_PLATFORM_NS_DIR})
