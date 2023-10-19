@@ -16,6 +16,24 @@
       "message": "It relies on NS FPU build and RTX selection",
       "revId": "36a7a7a8cc841e36f5b23787c5638ae2450fc6a1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e79187e5_31424b5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-19T05:47:53Z",
+      "side": 1,
+      "message": "Can we mark FPU as known issue and merge this basic porting first?",
+      "parentUuid": "966629ca_099bb256",
+      "revId": "36a7a7a8cc841e36f5b23787c5638ae2450fc6a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
