@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b23d85f2_78f0c92a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-10-19T03:31:18Z",
+      "side": 1,
+      "message": "Looks fine, some parts need to be careful when you are operating signals.",
+      "revId": "5b5a8ca329224027f771c29a6d2c223761bfcb49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9679ba4a_b6ef045f",
+        "filename": "secure_fw/include/async.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-10-19T03:31:18Z",
+      "side": 1,
+      "message": "Skip doxygen style comments.\n\nAs we got comments and design documents for SPM, outputting doxygen document would be redundant.",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 3
+      },
+      "revId": "5b5a8ca329224027f771c29a6d2c223761bfcb49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b53705b_8f8301e5",
+        "filename": "secure_fw/include/async.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-10-19T03:31:18Z",
+      "side": 1,
+      "message": "blank generally means nothing is written in a paper.\n\nI think the comment here can even be skipped as everybody knows it by the name. Or just:\n\n  /* Value for no signal is set */",
+      "range": {
+        "startLine": 15,
+        "startChar": 29,
+        "endLine": 15,
+        "endChar": 34
+      },
+      "revId": "5b5a8ca329224027f771c29a6d2c223761bfcb49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c737103f_12e8220b",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-10-19T03:31:18Z",
+      "side": 1,
+      "message": "Can add one more line to explain \u0027lock\u0027, if we did not explain it somewhere else:\n\nThe scheduler is locked when SPM is performing context-related operations that can\u0027t be disturbed.",
+      "range": {
+        "startLine": 72,
+        "startChar": 32,
+        "endLine": 72,
+        "endChar": 33
+      },
+      "revId": "5b5a8ca329224027f771c29a6d2c223761bfcb49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68082ef9_0d893cb0",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-10-19T03:31:18Z",
+      "side": 1,
+      "message": "Explain some details here:\n\nWhen this function is returning to the caller, a scheduling event might have performed and \u0027R0\u0027 may contain significant return values for the caller. Keep a \u0027uint32_t\u0027 always in case the caller is expecting a return value.",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 71
+      },
+      "revId": "5b5a8ca329224027f771c29a6d2c223761bfcb49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df4cb335_da1a6f49",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-10-19T03:31:18Z",
+      "side": 1,
+      "message": "Say: This is an API for core usage, do not call it out of SPM.",
+      "range": {
+        "startLine": 76,
+        "startChar": 3,
+        "endLine": 76,
+        "endChar": 32
+      },
+      "revId": "5b5a8ca329224027f771c29a6d2c223761bfcb49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c58d377_31a3b101",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-10-19T03:31:18Z",
+      "side": 1,
+      "message": "spm_handle_programmer_errors is waiting behing to postprocess the status and you covert status to signals here... Please move it to the end of this function (Line 437 is a proper place).",
+      "range": {
+        "startLine": 423,
+        "startChar": 8,
+        "endLine": 423,
+        "endChar": 14
+      },
+      "revId": "5b5a8ca329224027f771c29a6d2c223761bfcb49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce92f54d_0030c664",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-10-19T03:31:18Z",
+      "side": 1,
+      "message": "As discussed in psa_api.c, please check the possibility to use \u0027reply_value\u0027.",
+      "range": {
+        "startLine": 424,
+        "startChar": 52,
+        "endLine": 424,
+        "endChar": 67
+      },
+      "revId": "5b5a8ca329224027f771c29a6d2c223761bfcb49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13eb9a98_ab6c0fdd",
+        "filename": "secure_fw/spm/core/internal_status_code.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-10-19T03:31:18Z",
+      "side": 1,
+      "message": "Hmmmm...let\u0027s say:\n\nSTATUS_RETURNING_SIGNALS",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 35
+      },
+      "revId": "5b5a8ca329224027f771c29a6d2c223761bfcb49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72aed9d4_bf83d822",
+        "filename": "secure_fw/spm/core/psa_api.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-10-19T03:31:18Z",
+      "side": 1,
+      "message": "This will change the partition into \u0027waiting for signals\u0027 status in a short period, and a sudden scheduling event will run query_state and update signals return values, check backend_ipc.c line 74. Not a big deal but please reset signals_waiting to ZERO after signal is returned in case a running thread gets blocked even it is not calling psa_wait();\n\nOr please investigate if using \u0027reply_value\u0027 is possible. Because signals actually requires atomic operations while reply_value not (Always in a exclusive env).",
+      "range": {
+        "startLine": 95,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 30
+      },
+      "revId": "5b5a8ca329224027f771c29a6d2c223761bfcb49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
