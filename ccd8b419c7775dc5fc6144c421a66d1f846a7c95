@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "68bf76a1_e36db0a5",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/crypto_config_profile_medium.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-10-19T10:28:41Z",
+      "side": 1,
+      "message": "Agree - thanks for spotting",
+      "parentUuid": "2177ffea_9a030a46",
+      "revId": "ccd8b419c7775dc5fc6144c421a66d1f846a7c95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "113906e9_16ee5c6e",
         "filename": "secure_fw/partitions/crypto/CMakeLists.txt",
         "patchSetId": 6
@@ -31,6 +49,30 @@
       "writtenOn": "2023-10-19T02:31:44Z",
       "side": 1,
       "message": "I am a little confused ~\nIf MBEDTLS_P256M_ENABLED is OFF, then xxx_p256m library will be link with xxx_mbedcrypto, what the case that if MBEDTLS_P256M_ENABLED is ON? what\u0027s the relationship between this two library?",
+      "range": {
+        "startLine": 206,
+        "startChar": 25,
+        "endLine": 206,
+        "endChar": 46
+      },
+      "revId": "ccd8b419c7775dc5fc6144c421a66d1f846a7c95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4878c5e7_9e795bc9",
+        "filename": "secure_fw/partitions/crypto/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-10-19T10:28:41Z",
+      "side": 1,
+      "message": "Yes, this is inverted. MBEDTLS_P256M_ENABLED is 0 when SUCCESS and 1 with failure. But probably better to invert it so that things are clearer!",
+      "parentUuid": "113906e9_16ee5c6e",
       "range": {
         "startLine": 206,
         "startChar": 25,
