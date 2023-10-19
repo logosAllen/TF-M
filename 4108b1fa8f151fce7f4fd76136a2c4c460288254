@@ -87,6 +87,30 @@
       },
       "revId": "4108b1fa8f151fce7f4fd76136a2c4c460288254",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7dfb310_df68fb5d",
+        "filename": "cmake/install.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-19T06:23:16Z",
+      "side": 1,
+      "message": "Hmmm, I made a mistake.\nIt is included directly by common linker script.\nPerhaps I shall not install it by default. Will remove it and let platform install it for common linker scripts.",
+      "parentUuid": "eb52f663_3b918c3b",
+      "range": {
+        "startLine": 205,
+        "startChar": 47,
+        "endLine": 205,
+        "endChar": 72
+      },
+      "revId": "4108b1fa8f151fce7f4fd76136a2c4c460288254",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
