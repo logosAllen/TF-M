@@ -95,6 +95,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3afce7f1_121791d1",
+        "filename": "secure_fw/partitions/initial_attestation/attest_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-10-19T03:29:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "eed5af33_c99d834f",
+      "range": {
+        "startLine": 24,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 21
+      },
+      "revId": "85e017965c422a8e719eb79257f47eaf80c8071a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f2d2e88_f8c1fcde",
@@ -209,6 +233,48 @@
       "side": 1,
       "message": "Ok, so I guess this should probably read as:\n\n\"Attestation: Unexpected key_type for TFM_BUILTIN_KEY_ID_IAK. Key storage may be corrupted\"\n\nor something like this?",
       "parentUuid": "157c68c6_24edd69c",
+      "revId": "85e017965c422a8e719eb79257f47eaf80c8071a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd6a8019_d0509a31",
+        "filename": "secure_fw/partitions/initial_attestation/attest_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-10-19T03:29:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "385b9f5f_c756d66d",
+      "range": {
+        "startLine": 588,
+        "startChar": 8,
+        "endLine": 588,
+        "endChar": 21
+      },
+      "revId": "85e017965c422a8e719eb79257f47eaf80c8071a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bbed713_0a9dd913",
+        "filename": "secure_fw/partitions/initial_attestation/attest_core.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-10-19T03:29:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e46c8b9e_1419f79e",
       "revId": "85e017965c422a8e719eb79257f47eaf80c8071a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
