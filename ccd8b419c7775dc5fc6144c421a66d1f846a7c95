@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2177ffea_9a030a46",
+        "filename": "lib/ext/mbedcrypto/mbedcrypto_config/crypto_config_profile_medium.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-10-19T02:31:44Z",
+      "side": 1,
+      "message": "Suggest to move this definition to mbedtls config file. Here is crypto config file.\nI check mbedtls repo, they put MBEDTLS_PSA_P256M_DRIVER_ENABLED in mbedtls_config.h, it is better to follow that ~",
+      "revId": "ccd8b419c7775dc5fc6144c421a66d1f846a7c95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "113906e9_16ee5c6e",
+        "filename": "secure_fw/partitions/crypto/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-10-19T02:31:44Z",
+      "side": 1,
+      "message": "I am a little confused ~\nIf MBEDTLS_P256M_ENABLED is OFF, then xxx_p256m library will be link with xxx_mbedcrypto, what the case that if MBEDTLS_P256M_ENABLED is ON? what\u0027s the relationship between this two library?",
+      "range": {
+        "startLine": 206,
+        "startChar": 25,
+        "endLine": 206,
+        "endChar": 46
+      },
+      "revId": "ccd8b419c7775dc5fc6144c421a66d1f846a7c95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
