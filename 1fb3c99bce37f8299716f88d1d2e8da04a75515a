@@ -79,6 +79,24 @@
       "message": "As spm_ipc.c is going to be merged into backend_ipc.c, do you think it is possible to avoid creating new functions in this file?",
       "revId": "1fb3c99bce37f8299716f88d1d2e8da04a75515a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee424bfc_f0ed5b3b",
+        "filename": "secure_fw/spm/core/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-10-19T06:14:36Z",
+      "side": 1,
+      "message": "I also felt it a little strange to put this function in this file. But didn\u0027t find a more proper place. Do you have any suggestion?",
+      "parentUuid": "c03bd88b_0408edbe",
+      "revId": "1fb3c99bce37f8299716f88d1d2e8da04a75515a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
