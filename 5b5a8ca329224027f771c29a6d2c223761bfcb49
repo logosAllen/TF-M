@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5ce67a81_c62b8735",
+        "filename": "secure_fw/include/async.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-19T03:35:46Z",
+      "side": 1,
+      "message": "Besides, doxygen shows public API/definitions to users/developers.\nIf those API/variables are only used internally and are transparent to users/developers, unnecessary to export them. Otherwise, it just make docs complicated.",
+      "parentUuid": "9679ba4a_b6ef045f",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 3
+      },
+      "revId": "5b5a8ca329224027f771c29a6d2c223761bfcb49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b53705b_8f8301e5",
         "filename": "secure_fw/include/async.h",
         "patchSetId": 2
