@@ -70,6 +70,30 @@
       },
       "revId": "e92a57cd2ca72ba6af7eeebc3cc2b5ff41a5f963",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1804cc00_ef0ef4ef",
+        "filename": "platform/ext/target/arm/musca_b1/CMakeLists.txt",
+        "patchSetId": 16
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-19T02:43:52Z",
+      "side": 1,
+      "message": "Yeah.\nI\u0027d prefer to keep the existing implementation.\nPerhaps the following cmake code can be re-used in other projects. This line can be added or removed in different projects, to keep the expected paths.",
+      "parentUuid": "b2e2d36b_d5f0e773",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 55
+      },
+      "revId": "e92a57cd2ca72ba6af7eeebc3cc2b5ff41a5f963",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
