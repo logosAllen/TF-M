@@ -126,7 +126,7 @@ psa_status_t cc3xx_hash_finish(cc3xx_hash_operation_t *operation,
 
     cc3xx_hash_set_state(&operation->ctx);
 
-    switch(operation->ctx.alg) {
+    switch (operation->ctx.alg) {
     case CC3XX_HASH_ALG_SHA1:
         *hash_length = SHA1_OUTPUT_SIZE;
         break;
