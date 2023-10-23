@@ -87,7 +87,7 @@ cc3xx_err_t cc3xx_hash_init(cc3xx_hash_alg_t alg)
     P_CC3XX->hash.hash_cur_len[0] = 0x0U;
     P_CC3XX->hash.hash_cur_len[1] = 0x0U;
 
-    switch(alg) {
+    switch (alg) {
 #ifdef CC3XX_CONFIG_HASH_SHA224_ENABLE
         case CC3XX_HASH_ALG_SHA224:
             iv = iv_sha224;
@@ -167,7 +167,7 @@ void cc3xx_hash_finalize(uint32_t *res, size_t length)
     /* Check alignment */
     assert(((uintptr_t)res & 0b11) == 0);
     /* Check size */
-    switch(P_CC3XX->hash.hash_control & 0b1111) {
+    switch (P_CC3XX->hash.hash_control & 0b1111) {
         case CC3XX_HASH_ALG_SHA256:
             assert(length == SHA256_OUTPUT_SIZE);
             break;
