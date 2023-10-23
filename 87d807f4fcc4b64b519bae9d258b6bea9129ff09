@@ -16,6 +16,23 @@
       "message": "Hi Chris,\n\nWe used a common way to boost up secure thread\u0027s priority to prevent preemption; could you check if it needs other abstraction in case it is not common enough (HAL sounds a bit heavy for me as it creates a new integration effort).",
       "revId": "87d807f4fcc4b64b519bae9d258b6bea9129ff09",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fe126f5_e23f6981",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-10-23T10:15:05Z",
+      "side": 1,
+      "message": "This patch needs to be updated about the configuration of BASEPRI regiter.",
+      "revId": "87d807f4fcc4b64b519bae9d258b6bea9129ff09",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
