@@ -28,6 +28,6 @@ uint64_t backend_abi_entering_spm(void);
  * Executes with interrupt masked.
  * Check return value from backend and trigger scheduler in PendSV if necessary.
  */
-uint32_t backend_abi_leaving_spm(uint32_t result);
+uint32_t backend_abi_leaving_spm(psa_status_t result);
 
 #endif /* __BACKEND_IPC_H__ */
