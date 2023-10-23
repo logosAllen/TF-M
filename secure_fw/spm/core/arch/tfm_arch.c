@@ -67,8 +67,7 @@ __naked uint32_t arch_release_sched_lock(void)
     );
 }
 
-/* Caution: Keep 'uint32_t' always for collecting thread return values! */
-__naked uint32_t tfm_arch_trigger_pendsv(void)
+__naked uint32_t arch_attempt_schedule(void)
 {
     __ASM volatile(
         SYNTAX_UNIFIED

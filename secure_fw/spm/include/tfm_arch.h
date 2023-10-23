@@ -323,10 +323,18 @@ void arch_acquire_sched_lock(void);
 uint32_t arch_release_sched_lock(void);
 
 /*
- * Start scheduling if scheduler is not locked, or the attempt is recorded and
- * return without starting the scheduler.
+ * Try to trigger scheduler by setting PendSV if the scheduler is not locked.
+ * Otherwise, record the attempt. The scheduler is locked when SPM is performing
+ * context-related operations that can't be disturbed. The lock is managed by
+ * lock/unlock interfaces with a public variable.
+ *
+ * When this function is returning to the caller, a scheduling event might have
+ * performed and 'R0' may contain significant return values for the caller.
+ * Keep a 'uint32_t' always in case the caller is expecting a return value.
+ *
+ * Caution: This is an API for core usage, do not call it out of SPM.
  */
-uint32_t tfm_arch_trigger_pendsv(void);
+uint32_t arch_attempt_schedule(void);
 
 /*
  * Thread Function Call at Thread mode. It is called in the IPC model and
