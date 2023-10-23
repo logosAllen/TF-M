@@ -52,6 +52,24 @@
       "parentUuid": "e79187e5_31424b5d",
       "revId": "36a7a7a8cc841e36f5b23787c5638ae2450fc6a1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9068bd30_f3eea797",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-23T02:36:22Z",
+      "side": 1,
+      "message": "\u003e missing libc symbols\nHmmm, are you referring to the issue with the new versions of GCC toolchain?\nIf yes, then the following patch is to fix that.\nhttps://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/23933/4\nIf it\u0027s something else, then I\u0027m not aware of that.",
+      "parentUuid": "e75cd8da_1b32881e",
+      "revId": "36a7a7a8cc841e36f5b23787c5638ae2450fc6a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
