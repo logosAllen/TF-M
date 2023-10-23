@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7997887e_edc5ff07",
+        "filename": "secure_fw/spm/core/psa_call_api.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-23T09:40:15Z",
+      "side": 0,
+      "message": "I asuume there are no additional changes, except moving this check into the new function.",
+      "range": {
+        "startLine": 166,
+        "startChar": 4,
+        "endLine": 166,
+        "endChar": 38
+      },
+      "revId": "5462e91517aaeecef95fc2035df80fc5b225c8b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
