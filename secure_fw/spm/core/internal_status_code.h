@@ -19,5 +19,6 @@
 #define SPM_ERROR_GENERIC          ((psa_status_t)-253)
 
 #define STATUS_NEED_SCHEDULE       ((psa_status_t)-254)
+#define STATUS_RETURNING_SIGNALS   ((psa_status_t)-255)
 
 #endif /* __INTERNAL_STATUS_CODE_H__ */
