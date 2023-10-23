@@ -461,39 +461,39 @@ cc3xx_err_t cc3xx_aes_init(cc3xx_aes_direction_t direction,
         return err;
     }
 
-    switch(mode) {
+    switch (mode) {
 #ifdef CC3XX_CONFIG_AES_CMAC_ENABLE
-        case CC3XX_AES_MODE_CMAC:
+    case CC3XX_AES_MODE_CMAC:
         /* No IV to set up for CMAC */
 #endif /* CC3XX_CONFIG_AES_CMAC_ENABLE */
 #ifdef CC3XX_CONFIG_AES_ECB_ENABLE
-        case CC3XX_AES_MODE_ECB:
+    case CC3XX_AES_MODE_ECB:
         /* No IV to set up for ECB */
 #endif /* CC3XX_CONFIG_AES_ECB_ENABLE */
         break;
 #ifdef CC3XX_CONFIG_AES_CTR_ENABLE
-        case CC3XX_AES_MODE_CTR:
+    case CC3XX_AES_MODE_CTR:
         assert(iv_len == 16);
         set_ctr(iv);
         break;
 #endif /* CC3XX_CONFIG_AES_CTR_ENABLE */
 #ifdef CC3XX_CONFIG_AES_CBC_ENABLE
-        case CC3XX_AES_MODE_CBC:
+    case CC3XX_AES_MODE_CBC:
         assert(iv_len == 16);
         set_iv(iv);
         break;
 #endif /* CC3XX_CONFIG_AES_CBC_ENABLE */
 #ifdef CC3XX_CONFIG_AES_GCM_ENABLE
-        case CC3XX_AES_MODE_GCM:
+    case CC3XX_AES_MODE_GCM:
         gcm_init_iv(iv, iv_len);
         break;
 #endif /* CC3XX_CONFIG_AES_GCM_ENABLE */
 #ifdef CC3XX_CONFIG_AES_CCM_ENABLE
-        case CC3XX_AES_MODE_CCM:
+    case CC3XX_AES_MODE_CCM:
         ccm_init_iv(iv, iv_len);
         break;
 #endif /* CC3XX_CONFIG_AES_CCM_ENABLE */
-        default:
+    default:
         return CC3XX_ERR_NOT_IMPLEMENTED;
     }
 
@@ -592,7 +592,7 @@ void cc3xx_aes_set_tag_len(uint32_t tag_len)
 
     switch (aes_state.mode) {
 #ifdef CC3XX_CONFIG_AES_CCM_ENABLE
-        case CC3XX_AES_MODE_CCM:
+    case CC3XX_AES_MODE_CCM:
         /* NIST SP800-38C recommends 8 as a lower bound. IEEE 802.15 specifies
          * that 0, 4, 6, 8, 10, 12, 14, 16 are valid for CCM*.
          */
@@ -600,19 +600,19 @@ void cc3xx_aes_set_tag_len(uint32_t tag_len)
         break;
 #endif /* CC3XX_CONFIG_AES_CCM_ENABLE */
 #ifdef CC3XX_CONFIG_AES_GCM_ENABLE
-        case CC3XX_AES_MODE_GCM:
+    case CC3XX_AES_MODE_GCM:
         /* NIST SP800-38D recommends 12 as a lower bound. */
         assert(tag_len >= 12 && tag_len <= 16);
         break;
 #endif /* CC3XX_CONFIG_AES_GCM_ENABLE */
 #ifdef CC3XX_CONFIG_AES_CMAC_ENABLE
-        case CC3XX_AES_MODE_CMAC:
+    case CC3XX_AES_MODE_CMAC:
         /* NIST SP800-38B recommends 8 as a lower bound. */
         assert(tag_len >= 8 && tag_len <= 16);
         break;
 #endif /* CC3XX_CONFIG_AES_CMAC_ENABLE */
-        default:
-        ;
+    default:
+        break;
     }
 #endif
 }
@@ -836,12 +836,12 @@ cc3xx_err_t cc3xx_aes_update(const uint8_t* in, size_t in_len)
     /* MAC modes have no concept of encryption/decryption, so cc3xx_aes_update
      * is a no-op.
      */
-    switch(aes_state.mode) {
+    switch (aes_state.mode) {
 #ifdef CC3XX_CONFIG_AES_CMAC_ENABLE
-        case CC3XX_AES_MODE_CMAC:
+    case CC3XX_AES_MODE_CMAC:
 #endif /* CC3XX_CONFIG_AES_CMAC_ENABLE */
         return CC3XX_ERR_SUCCESS;
-        default:
+    default:
         break;
     }
 
@@ -1023,36 +1023,36 @@ cc3xx_err_t cc3xx_aes_finish(uint32_t *tag, size_t *size)
      */
     switch (aes_state.mode) {
 #ifdef CC3XX_CONFIG_AES_ECB_ENABLE
-        case CC3XX_AES_MODE_ECB:
+    case CC3XX_AES_MODE_ECB:
 #endif /* CC3XX_CONFIG_AES_ECB_ENABLE */
 #ifdef CC3XX_CONFIG_AES_CBC_ENABLE
-        case CC3XX_AES_MODE_CBC:
+    case CC3XX_AES_MODE_CBC:
 #endif /* CC3XX_CONFIG_AES_CBC_ENABLE */
         cc3xx_dma_flush_buffer(true);
         break;
-        default:
+    default:
         cc3xx_dma_flush_buffer(false);
         break;
     }
 
     switch (aes_state.mode) {
 #ifdef CC3XX_CONFIG_AES_GCM_ENABLE
-        case CC3XX_AES_MODE_GCM:
+    case CC3XX_AES_MODE_GCM:
         err = gcm_finish(tag);
         break;
 #endif /* CC3XX_CONFIG_AES_GCM_ENABLE */
 #ifdef CC3XX_CONFIG_AES_CMAC_ENABLE
-        case CC3XX_AES_MODE_CMAC:
+    case CC3XX_AES_MODE_CMAC:
         err = cmac_finish(tag);
         break;
 #endif /* CC3XX_CONFIG_AES_CMAC_ENABLE */
 #ifdef CC3XX_CONFIG_AES_CCM_ENABLE
-        case CC3XX_AES_MODE_CCM:
+    case CC3XX_AES_MODE_CCM:
 #endif /* CC3XX_CONFIG_AES_CCM_ENABLE */
         err = ccm_finish(tag);
         break;
-        default:
-        ;
+    default:
+        break;
     }
 
     if (size != NULL) {
