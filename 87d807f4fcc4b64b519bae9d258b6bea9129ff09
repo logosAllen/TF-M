@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "572ad018_eb7302d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-10-23T07:11:04Z",
+      "side": 1,
+      "message": "Hi Chris,\n\nWe used a common way to boost up secure thread\u0027s priority to prevent preemption; could you check if it needs other abstraction in case it is not common enough (HAL sounds a bit heavy for me as it creates a new integration effort).",
+      "revId": "87d807f4fcc4b64b519bae9d258b6bea9129ff09",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
