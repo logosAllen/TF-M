@@ -1,0 +1,648 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5e96a7e_31b7b272",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-23T07:58:56Z",
+      "side": 1,
+      "message": "Better to align to format as below two items.",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 55
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "817744af_2bb2bab0",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-23T07:58:56Z",
+      "side": 1,
+      "message": "Actually this can be on the previous line.",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 14
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6fa915a_c4d01a37",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-23T07:58:56Z",
+      "side": 1,
+      "message": "`build` ?",
+      "range": {
+        "startLine": 184,
+        "startChar": 4,
+        "endLine": 184,
+        "endChar": 8
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d9f710f_4aaba488",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-23T07:58:56Z",
+      "side": 1,
+      "message": "I guess this part can be removed as compiler and linker are just part of toolchains.",
+      "range": {
+        "startLine": 286,
+        "startChar": 21,
+        "endLine": 286,
+        "endChar": 43
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9665d35f_0bea2347",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-23T07:58:56Z",
+      "side": 1,
+      "message": "Maybe `NSPE build` or `NSPE usage` would be easier?",
+      "range": {
+        "startLine": 293,
+        "startChar": 42,
+        "endLine": 293,
+        "endChar": 55
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05148a82_7b750dfc",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-23T07:58:56Z",
+      "side": 1,
+      "message": "It\u0027s changed to use TFM_TOOLCHAIN_FILE as SPE build.",
+      "range": {
+        "startLine": 326,
+        "startChar": 14,
+        "endLine": 326,
+        "endChar": 34
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cbf0d76_0e978383",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-23T07:58:56Z",
+      "side": 1,
+      "message": "Is this only valid for regression test builds?\nFor Regular build should it be `build_dir/api_ns`",
+      "range": {
+        "startLine": 333,
+        "startChar": 36,
+        "endLine": 333,
+        "endChar": 44
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "560144c1_33996355",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-23T07:58:56Z",
+      "side": 1,
+      "message": "How about `\u003cbuild_dir\u003e/api_ns` or even \u003cArtifact folder\u003e\nThen line #333 can be omitted.",
+      "range": {
+        "startLine": 345,
+        "startChar": 25,
+        "endLine": 345,
+        "endChar": 56
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfc3c2f4_074ddaed",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-23T07:58:56Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 348,
+        "startChar": 8,
+        "endLine": 348,
+        "endChar": 28
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7f85583_e9b03fca",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-23T07:58:56Z",
+      "side": 1,
+      "message": "This part is talking about the implementation details suddently.\nPrevious sections are talking about \"how to build\".\nIt might be confusing to the audience.\n\nAnd an important part is missing which is that the tests build starts in the test repo.\nThis is different as regular builds.",
+      "range": {
+        "startLine": 366,
+        "startChar": 0,
+        "endLine": 373,
+        "endChar": 30
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "716f9458_79c42671",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-23T07:58:56Z",
+      "side": 1,
+      "message": "``he regression test apps`` might be more precise.",
+      "range": {
+        "startLine": 389,
+        "startChar": 0,
+        "endLine": 389,
+        "endChar": 25
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf0d87c1_b05b8854",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-23T07:58:56Z",
+      "side": 1,
+      "message": "This should be highlighted in previous sections",
+      "range": {
+        "startLine": 395,
+        "startChar": 4,
+        "endLine": 395,
+        "endChar": 37
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98aa6d09_c1e95928",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-23T07:58:56Z",
+      "side": 1,
+      "message": "Typo?",
+      "range": {
+        "startLine": 128,
+        "startChar": 32,
+        "endLine": 128,
+        "endChar": 39
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c77ecd07_1f38f0da",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-23T07:58:56Z",
+      "side": 1,
+      "message": "Typo.",
+      "range": {
+        "startLine": 158,
+        "startChar": 32,
+        "endLine": 158,
+        "endChar": 37
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6dd8b6f_cb629e7a",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-23T07:58:56Z",
+      "side": 1,
+      "message": "I believe it\u0027s now in the cpuarch.cmake.\nAnd for the NSPE part, if it\u0027s a single core platform, then the cpuarch.cmake is shared.\nOn a multi-core platform, it should be in another cpuarch.cmake and the file should be exported for NS build.",
+      "range": {
+        "startLine": 160,
+        "startChar": 61,
+        "endLine": 160,
+        "endChar": 73
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f81fa006_e18b107d",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-23T07:58:56Z",
+      "side": 1,
+      "message": "This has been removed and moved to platform\u0027s own CMakeLists.txt, to give platforms the feasibility to organise the folder structures I believe.",
+      "range": {
+        "startLine": 217,
+        "startChar": 41,
+        "endLine": 218,
+        "endChar": 73
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aff1e559_faac8fab",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-23T07:58:56Z",
+      "side": 1,
+      "message": "Would it be better to use ``\u003cArtifact folder\u003e/interface/...``?",
+      "range": {
+        "startLine": 223,
+        "startChar": 44,
+        "endLine": 223,
+        "endChar": 54
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0871d66c_b83b060b",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-23T07:58:56Z",
+      "side": 1,
+      "message": "Is this a copy-paste error?",
+      "range": {
+        "startLine": 229,
+        "startChar": 44,
+        "endLine": 229,
+        "endChar": 81
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dd9fa96_a193c73e",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-23T07:58:56Z",
+      "side": 1,
+      "message": "I believe this is a copy-paste error.",
+      "range": {
+        "startLine": 231,
+        "startChar": 44,
+        "endLine": 231,
+        "endChar": 84
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d0d355b_3e608476",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-23T07:58:56Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 233,
+        "startChar": 44,
+        "endLine": 233,
+        "endChar": 90
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "254942a2_3d10b03d",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-23T07:58:56Z",
+      "side": 1,
+      "message": "It\u0027s in cpuarch.cmake now.",
+      "range": {
+        "startLine": 245,
+        "startChar": 4,
+        "endLine": 247,
+        "endChar": 0
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e2906c2_0d934900",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-23T07:58:56Z",
+      "side": 1,
+      "message": "Use `ns/` to indicate relative path?\n`/ns` looks like absolute path.",
+      "range": {
+        "startLine": 542,
+        "startChar": 0,
+        "endLine": 542,
+        "endChar": 4
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e793a62f_5966bfb7",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-23T07:58:56Z",
+      "side": 1,
+      "message": "Would it be better to be more specific? For example, `the TF-M regression and PSA ACK tests expects this target ...`?",
+      "range": {
+        "startLine": 551,
+        "startChar": 8,
+        "endLine": 551,
+        "endChar": 16
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d3a7039_8a4865c1",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-23T07:58:56Z",
+      "side": 1,
+      "message": "I think this can be removed as there is already the `(MANDATORY)` mark.",
+      "range": {
+        "startLine": 552,
+        "startChar": 17,
+        "endLine": 552,
+        "endChar": 49
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26aee153_f75bb2ed",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-23T07:58:56Z",
+      "side": 1,
+      "message": "Is is only required on multi-core platforms now.",
+      "range": {
+        "startLine": 559,
+        "startChar": 4,
+        "endLine": 559,
+        "endChar": 15
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "466885e9_40858279",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-23T07:58:56Z",
+      "side": 1,
+      "message": "It\u0027s not included in toolchain CMake files now.\nThe test CMake scripts include it at the beginning.\nIt\u0027s because cpuarchs might affect on some other configurations.\n\nWe may simple say that ```This CMake script is also installed in ``\u003cArtifact folder\u003e`` for NSPE build.```",
+      "range": {
+        "startLine": 561,
+        "startChar": 69,
+        "endLine": 562,
+        "endChar": 22
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9623900_14eb730d",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-23T07:58:56Z",
+      "side": 1,
+      "message": "Typo.",
+      "range": {
+        "startLine": 675,
+        "startChar": 77,
+        "endLine": 675,
+        "endChar": 79
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1259b18_96a6a00b",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-23T07:58:56Z",
+      "side": 1,
+      "message": "Moved to cpuarch.cmake.",
+      "range": {
+        "startLine": 766,
+        "startChar": 0,
+        "endLine": 770,
+        "endChar": 42
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
