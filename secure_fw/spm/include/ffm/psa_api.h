@@ -260,7 +260,7 @@ psa_status_t tfm_spm_client_psa_close(psa_handle_t handle);
  * \retval 0                    No signals are asserted. This is only seen when
  *                              a polling timeout is used.
  */
-psa_signal_t tfm_spm_partition_psa_wait(psa_signal_t signal_mask,
+psa_status_t tfm_spm_partition_psa_wait(psa_signal_t signal_mask,
                                         uint32_t timeout);
 #endif
 

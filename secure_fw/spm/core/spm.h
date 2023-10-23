@@ -108,11 +108,11 @@ struct partition_t {
     uint32_t                           signals_allowed;
     uint32_t                           signals_waiting;
     volatile uint32_t                  signals_asserted;
+    uintptr_t                          reply_value;
 #if CONFIG_TFM_SPM_BACKEND_IPC == 1
     void                               *p_metadata;
     struct context_ctrl_t              ctx_ctrl;
     struct thread_t                    thrd;            /* IPC model */
-    uintptr_t                          reply_value;
 #else
     uint32_t                           state;           /* SFN model */
 #endif

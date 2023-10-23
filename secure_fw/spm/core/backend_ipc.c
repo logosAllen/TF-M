@@ -197,7 +197,7 @@ psa_status_t backend_messaging(struct connection_t *p_connection)
         ret = PSA_SUCCESS;
     } else {
         signal = backend_wait_signals(p_connection->p_client, ASYNC_MSG_REPLY);
-        if (signal == (psa_signal_t)0) {
+        if (signal == NO_SIGNAL) {
             ret = STATUS_NEED_SCHEDULE;
         }
     }
@@ -354,7 +354,7 @@ psa_signal_t backend_wait_signals(struct partition_t *p_pt, psa_signal_t signals
     CRITICAL_SECTION_ENTER(cs_signal);
 
     ret = p_pt->signals_asserted & signals;
-    if (ret == (psa_signal_t)0) {
+    if (ret == NO_SIGNAL) {
         p_pt->signals_waiting = signals;
     }
 
@@ -414,11 +414,15 @@ uint64_t backend_abi_entering_spm(void)
     return AAPCS_DUAL_U32_AS_U64(spm_stack_info);
 }
 
-uint32_t backend_abi_leaving_spm(uint32_t result)
+uint32_t backend_abi_leaving_spm(psa_status_t result)
 {
     uint32_t sched_attempted;
+    struct partition_t *caller = GET_CURRENT_COMPONENT();
 
-    spm_handle_programmer_errors(result);
+    /* Return value for psa_wait(). */
+    if (result == STATUS_RETURNING_SIGNALS) {
+        result = caller->reply_value;
+    }
 
     /* Release scheduler lock and check the record of schedule attempt. */
     sched_attempted = arch_release_sched_lock();
@@ -429,7 +433,9 @@ uint32_t backend_abi_leaving_spm(uint32_t result)
         arch_attempt_schedule();
     }
 
-    return result;
+    spm_handle_programmer_errors(result);
+
+    return (uint32_t)result;
 }
 
 uint64_t ipc_schedule(void)

@@ -55,7 +55,7 @@ uint32_t tfm_spm_get_lifecycle_state(void)
 
 #if CONFIG_TFM_SPM_BACKEND_IPC == 1 \
     || CONFIG_TFM_FLIH_API == 1 || CONFIG_TFM_SLIH_API == 1
-psa_signal_t tfm_spm_partition_psa_wait(psa_signal_t signal_mask,
+psa_status_t tfm_spm_partition_psa_wait(psa_signal_t signal_mask,
                                         uint32_t timeout)
 {
     struct partition_t *partition = NULL;
@@ -87,14 +87,14 @@ psa_signal_t tfm_spm_partition_psa_wait(psa_signal_t signal_mask,
      */
     if (timeout == PSA_BLOCK) {
         signal = backend_wait_signals(partition, signal_mask);
-        if (signal == (psa_signal_t)0) {
-            signal = (psa_signal_t)STATUS_NEED_SCHEDULE;
+        if (signal == NO_SIGNAL) {
+            return STATUS_NEED_SCHEDULE;
         }
     } else {
-        signal = partition->signals_asserted & signal_mask;
+        /* SPM returns wait signal when exiting. */
+        partition->reply_value = partition->signals_asserted & signal_mask;
+        return STATUS_RETURNING_SIGNALS;
     }
-
-    return signal;
 }
 #endif
 
