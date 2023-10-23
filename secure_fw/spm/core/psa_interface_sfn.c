@@ -171,7 +171,7 @@ psa_signal_t psa_wait(psa_signal_t signal_mask, uint32_t timeout)
         tfm_core_panic();
     }
 
-    return tfm_spm_partition_psa_wait(signal_mask, timeout);
+    return (psa_signal_t)tfm_spm_partition_psa_wait(signal_mask, timeout);
 }
 
 void psa_irq_enable(psa_signal_t irq_signal)
