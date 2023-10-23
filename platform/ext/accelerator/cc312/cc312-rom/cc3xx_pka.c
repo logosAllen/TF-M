@@ -684,7 +684,7 @@ cc3xx_err_t cc3xx_pka_set_to_random(cc3xx_pka_reg_id_t r0)
     uint32_t random_buf[pka_state.reg_size / sizeof(uint32_t)];
     cc3xx_err_t err;
 
-    err = cc3xx_rng_get_random((uint8_t*)random_buf, sizeof(random_buf));
+    err = cc3xx_rng_get_random((uint8_t *)random_buf, sizeof(random_buf));
     if (err != CC3XX_ERR_SUCCESS) {
         return err;
     }
