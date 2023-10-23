@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "53981f96_123f60c8",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-10-23T17:09:26Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 97,
+        "startChar": 5,
+        "endLine": 97,
+        "endChar": 14
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "817744af_2bb2bab0",
         "filename": "docs/building/tfm_build_instruction.rst",
         "patchSetId": 7
@@ -72,6 +95,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "86dee1aa_93e8a2d8",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-10-23T17:09:26Z",
+      "side": 1,
+      "message": "So far in this document, we\u0027ve only talked about the SPE build (I believe this section is part of the SPE Build section), but here there are \"test\" dependencies - is that intentional?",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 94
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d9f710f_4aaba488",
         "filename": "docs/building/tfm_build_instruction.rst",
         "patchSetId": 7
@@ -83,6 +129,30 @@
       "writtenOn": "2023-10-23T07:58:56Z",
       "side": 1,
       "message": "I guess this part can be removed as compiler and linker are just part of toolchains.",
+      "range": {
+        "startLine": 286,
+        "startChar": 21,
+        "endLine": 286,
+        "endChar": 43
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ad8e8d4_718e0e69",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-10-23T17:09:26Z",
+      "side": 1,
+      "message": "It is a bit odd to use \"toolchain\" and \"compiler/linker\" together like this. Maybe we want \"...different toolchains or toolchain options\"? Or maybe just \"...different toolchains or options\", but that also implies different non-toolchain options...",
+      "parentUuid": "4d9f710f_4aaba488",
       "range": {
         "startLine": 286,
         "startChar": 21,
@@ -111,6 +181,122 @@
         "startChar": 42,
         "endLine": 293,
         "endChar": 55
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "849a094f_63a68ce1",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-10-23T17:09:26Z",
+      "side": 1,
+      "message": "Agreed - \"disposal\" isn\u0027t right",
+      "parentUuid": "9665d35f_0bea2347",
+      "range": {
+        "startLine": 293,
+        "startChar": 42,
+        "endLine": 293,
+        "endChar": 55
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13137740_7a824416",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-10-23T17:09:26Z",
+      "side": 1,
+      "message": "I\u0027m not sure what this sentence is trying to say.\nPerhaps something like \"With certain configurations, additional folders may also be installed. These folders have the following content:\"",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 13
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22413f64_c2e5c8cf",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-10-23T17:09:26Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 310,
+        "startChar": 20,
+        "endLine": 310,
+        "endChar": 26
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ec5c8e8_f1ca8617",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-10-23T17:09:26Z",
+      "side": 1,
+      "message": "\"interface\" is listed above but not here - is that intentional? It looks odd.",
+      "range": {
+        "startLine": 309,
+        "startChar": 0,
+        "endLine": 313,
+        "endChar": 74
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8be09bba_f497c440",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-10-23T17:09:26Z",
+      "side": 1,
+      "message": "Perhaps \"distinct\" is better because they may be the same, but don\u0027t have to be.",
+      "range": {
+        "startLine": 325,
+        "startChar": 15,
+        "endLine": 325,
+        "endChar": 24
       },
       "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
@@ -210,6 +396,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "84fc7fab_be80557b",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-10-23T17:09:26Z",
+      "side": 1,
+      "message": "Perhaps \"There are examples of...\"",
+      "range": {
+        "startLine": 361,
+        "startChar": 0,
+        "endLine": 361,
+        "endChar": 28
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7f85583_e9b03fca",
         "filename": "docs/building/tfm_build_instruction.rst",
         "patchSetId": 7
@@ -226,6 +435,52 @@
         "startChar": 0,
         "endLine": 373,
         "endChar": 30
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d5ac57d_a332b3d8",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-10-23T17:09:26Z",
+      "side": 1,
+      "message": "I think \"correspond\" might be better. \"match\" implies equality...",
+      "range": {
+        "startLine": 380,
+        "startChar": 0,
+        "endLine": 380,
+        "endChar": 5
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "add28c3b_de294e67",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-10-23T17:09:26Z",
+      "side": 1,
+      "message": "We can\u0027t just substitute \"correspond\" here. Perhaps \"the developer must ensure that the repo versions correspond\"",
+      "range": {
+        "startLine": 383,
+        "startChar": 26,
+        "endLine": 383,
+        "endChar": 69
       },
       "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
@@ -295,6 +550,29 @@
         "startChar": 32,
         "endLine": 128,
         "endChar": 39
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34d1c72d_340b2840",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-10-23T17:09:26Z",
+      "side": 1,
+      "message": "typo\nI\u0027d be tempted to reword this sentence - \"The platform is responsible for configuring toolchains...\"",
+      "range": {
+        "startLine": 156,
+        "startChar": 56,
+        "endLine": 156,
+        "endChar": 64
       },
       "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
@@ -382,6 +660,30 @@
       "writtenOn": "2023-10-23T07:58:56Z",
       "side": 1,
       "message": "Would it be better to use ``\u003cArtifact folder\u003e/interface/...``?",
+      "range": {
+        "startLine": 223,
+        "startChar": 44,
+        "endLine": 223,
+        "endChar": 54
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bbc83e3_895746b4",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-10-23T17:09:26Z",
+      "side": 1,
+      "message": "or at least remove that leading \"/\"",
+      "parentUuid": "aff1e559_faac8fab",
       "range": {
         "startLine": 223,
         "startChar": 44,
@@ -617,6 +919,29 @@
         "startChar": 77,
         "endLine": 675,
         "endChar": 79
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9597d5c4_76525ef2",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-10-23T17:09:26Z",
+      "side": 1,
+      "message": "typo? (also repeated multiple places below)",
+      "range": {
+        "startLine": 675,
+        "startChar": 0,
+        "endLine": 675,
+        "endChar": 14
       },
       "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
