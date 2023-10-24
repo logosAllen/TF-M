@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "461cd240_1143bbc5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-24T06:24:06Z",
+      "side": 1,
+      "message": "It implies that the statement order shall be kept in flash. Otherwise it might break the design. Is it correct?\n\nI wonder why 00~04 can keep the order while lowest~high cannot. They are just all symbols.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 29
+      },
+      "revId": "80b3105e52e32bc25e579e733faa345a43663e81",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
