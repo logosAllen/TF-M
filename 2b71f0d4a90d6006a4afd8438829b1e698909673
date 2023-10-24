@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53ab116f_054a9f74",
+        "filename": "secure_fw/spm/core/spm_ipc.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-24T02:35:28Z",
+      "side": 1,
+      "message": "You don\u0027t have to this.\nYou can even save the `status` variable.\nIf you check the code pattern, you\u0027ll find that every time an error happens, the corresponding code is returned.\nYou can do this for where you set `status` to error codes as well.\nAnd then when the function reaches the end, it must has no error and you can populate the `p_connection` and return `PSA_SUCCESS` directly.",
+      "range": {
+        "startLine": 271,
+        "startChar": 8,
+        "endLine": 271,
+        "endChar": 15
+      },
+      "revId": "2b71f0d4a90d6006a4afd8438829b1e698909673",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
