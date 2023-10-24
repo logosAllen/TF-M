@@ -118,6 +118,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1bf5e8f6_db662621",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-24T02:15:33Z",
+      "side": 1,
+      "message": "Ah, nice spot.\nSPE build and NSPE now has their own dependencies respectively.\nWe need to sort out this table",
+      "parentUuid": "86dee1aa_93e8a2d8",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 94
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d9f710f_4aaba488",
         "filename": "docs/building/tfm_build_instruction.rst",
         "patchSetId": 7
@@ -153,6 +177,30 @@
       "side": 1,
       "message": "It is a bit odd to use \"toolchain\" and \"compiler/linker\" together like this. Maybe we want \"...different toolchains or toolchain options\"? Or maybe just \"...different toolchains or options\", but that also implies different non-toolchain options...",
       "parentUuid": "4d9f710f_4aaba488",
+      "range": {
+        "startLine": 286,
+        "startChar": 21,
+        "endLine": 286,
+        "endChar": 43
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "127234ff_3eb6fddd",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-24T02:15:33Z",
+      "side": 1,
+      "message": "I guess `...different toolchains and toolchain options` might be more precise.\nSo it\u0027s about both different toolchains *and* their options, especially architecture related ones.",
+      "parentUuid": "9ad8e8d4_718e0e69",
       "range": {
         "startLine": 286,
         "startChar": 21,
@@ -223,6 +271,30 @@
       "writtenOn": "2023-10-23T17:09:26Z",
       "side": 1,
       "message": "I\u0027m not sure what this sentence is trying to say.\nPerhaps something like \"With certain configurations, additional folders may also be installed. These folders have the following content:\"",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 13
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cf29cee_ef17d4b0",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-24T02:15:33Z",
+      "side": 1,
+      "message": "I guess it\u0027s something like,\nThese are the default/common ones. Platforms could install/export their own files in addition.",
+      "parentUuid": "13137740_7a824416",
       "range": {
         "startLine": 306,
         "startChar": 0,
