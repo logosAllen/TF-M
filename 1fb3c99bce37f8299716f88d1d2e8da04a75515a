@@ -113,6 +113,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdec264a_8c90feec",
+        "filename": "secure_fw/spm/core/psa_call_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-10-24T03:56:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9b53c354_7e9ba1a4",
+      "range": {
+        "startLine": 158,
+        "startChar": 16,
+        "endLine": 158,
+        "endChar": 37
+      },
+      "revId": "1fb3c99bce37f8299716f88d1d2e8da04a75515a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af6814ec_1cf2300a",
@@ -126,6 +150,30 @@
       "writtenOn": "2023-10-19T05:51:40Z",
       "side": 1,
       "message": "Let\u0027s skip doxygen comment for internal API from now on.",
+      "range": {
+        "startLine": 192,
+        "startChar": 4,
+        "endLine": 192,
+        "endChar": 28
+      },
+      "revId": "1fb3c99bce37f8299716f88d1d2e8da04a75515a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0ade7f2_69c8a9cc",
+        "filename": "secure_fw/spm/core/spm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-10-24T03:56:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "af6814ec_1cf2300a",
       "range": {
         "startLine": 192,
         "startChar": 4,
@@ -185,6 +233,24 @@
       "side": 1,
       "message": "Yeah I looked at the folder and found no better place. Need another preparation patch for this so let\u0027s keep it here.",
       "parentUuid": "ee424bfc_f0ed5b3b",
+      "revId": "1fb3c99bce37f8299716f88d1d2e8da04a75515a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24ca6abe_274a625c",
+        "filename": "secure_fw/spm/core/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-10-24T03:56:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "64b554a8_681c7fc6",
       "revId": "1fb3c99bce37f8299716f88d1d2e8da04a75515a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
