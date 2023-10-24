@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd8a872d_fad370b2",
+        "filename": "secure_fw/spm/core/agent_api.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-24T02:57:24Z",
+      "side": 1,
+      "message": "Missing the explicit inclusion of the definition header `spm.h`.",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 25,
+        "endChar": 24
+      },
+      "revId": "0789bdc3eda96944b0f461f1ce20f92f58c0bf85",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b41f1cdd_796eff90",
+        "filename": "secure_fw/spm/core/agent_api.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-24T02:57:24Z",
+      "side": 1,
+      "message": "Perhaps, saving the blank line makes the code as a \"block\" better?",
+      "revId": "0789bdc3eda96944b0f461f1ce20f92f58c0bf85",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
