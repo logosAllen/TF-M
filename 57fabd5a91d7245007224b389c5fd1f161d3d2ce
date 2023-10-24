@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c292f3b5_39d6c0bf",
+        "filename": "secure_fw/spm/core/psa_call_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-24T02:52:09Z",
+      "side": 1,
+      "message": "Can we do this\n```\nif (!if (PARAM_HAS_IOVEC(ctrl_param))) {\n    return SUCCESS\n}\n```\nThe current if code is too big.\n\nOf course, you\u0027ll need to do `p_connection-\u003emsg.type \u003d type;` first.\nAnd you need to check if it\u0027s OK.\nI think it should be OK because you don\u0027t invalidate the p_connection in case of errors anyway.",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 38
+      },
+      "revId": "57fabd5a91d7245007224b389c5fd1f161d3d2ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
