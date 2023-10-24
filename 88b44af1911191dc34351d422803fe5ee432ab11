@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2431351c_88658200",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-24T07:36:04Z",
+      "side": 1,
+      "message": "Can you please add a topic in commit title?\n\n    Platform: first commit for STM32H573I-DK",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "88b44af1911191dc34351d422803fe5ee432ab11",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64d34429_a0fb391f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-24T07:36:04Z",
+      "side": 1,
+      "message": "Can you please add a readme or specifics for this new platform?\nPlease also mention it in https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/docs/platform/platform_introduction.rst.",
+      "revId": "88b44af1911191dc34351d422803fe5ee432ab11",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
