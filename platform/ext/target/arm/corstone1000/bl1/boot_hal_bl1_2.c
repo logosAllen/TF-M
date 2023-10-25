@@ -109,3 +109,10 @@ void boot_platform_quit(struct boot_arm_vector_table *vt)
 
     boot_jump_to_next_image(vt_cpy->reset);
 }
+
+#ifdef PLATFORM_PSA_ADAC_SECURE_DEBUG
+int32_t boot_platform_init_debug(void)
+{
+    return 0;
+}
+#endif /* PLATFORM_PSA_ADAC_SECURE_DEBUG */
