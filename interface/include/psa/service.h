@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2023, Arm Limited. All rights reserved.
  * Copyright (c) 2023 Cypress Semiconductor Corporation (an Infineon company)
  * or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
  *
@@ -43,7 +43,7 @@ extern "C" {
 /**
  * The signal number for the Secure Partition doorbell.
  */
-#define PSA_DOORBELL            (0x00000008u)
+#define PSA_DOORBELL            (psa_signal_t)(0x00000008u)
 
 /* PSA message types */
 /* An IPC message type that indicates a new connection. */
