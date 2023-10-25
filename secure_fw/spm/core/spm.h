@@ -22,6 +22,8 @@
 #include "load/partition_defs.h"
 #include "load/interrupt_defs.h"
 
+#define SPM_STACK_SEAL_VALUE            (uint64_t)0xFEF5EDA5FEF5EDA5
+
 #define TFM_HANDLE_STATUS_IDLE          0 /* Handle created             */
 #define TFM_HANDLE_STATUS_ACTIVE        1 /* Handle in use              */
 #define TFM_HANDLE_STATUS_TO_FREE       2 /* Free the handle            */
