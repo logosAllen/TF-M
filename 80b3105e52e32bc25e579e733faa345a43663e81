@@ -118,6 +118,30 @@
       },
       "revId": "80b3105e52e32bc25e579e733faa345a43663e81",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d77519b_3b148132",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-25T07:52:05Z",
+      "side": 1,
+      "message": "I see. Thanks.\n\nI wonder if it can be specified in some documents, to clarify that users can use low~high in manifest and 00~04 will be interpreted auotmatically.",
+      "parentUuid": "3641c551_09eed0e6",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 29
+      },
+      "revId": "80b3105e52e32bc25e579e733faa345a43663e81",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
