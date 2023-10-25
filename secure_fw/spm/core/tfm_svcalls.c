@@ -45,6 +45,11 @@ static uint32_t saved_psp_limit;
 static uint32_t saved_exc_return;
 static uint32_t saved_control;
 
+struct svc_scratch_t {
+    uint32_t scratch1;
+    uint32_t scratch2;
+};
+
 typedef psa_status_t (*psa_api_svc_func_t)(uint32_t p0, uint32_t p1, uint32_t p2, uint32_t p3);
 
 /* The order of the functions must match the SVC number index defined in svc_num.h */
@@ -75,11 +80,18 @@ static psa_api_svc_func_t psa_api_svc_func_table[] = {
     (psa_api_svc_func_t)tfm_spm_agent_psa_connect,
 };
 
-static uint32_t thread_mode_spm_return(uint32_t result)
+static uint32_t thread_mode_spm_return(uint32_t *svc_args)
 {
     struct tfm_state_context_t *p_tctx = (struct tfm_state_context_t *)saved_psp;
+    uint32_t result = (uint32_t)svc_args[0];
 
-    backend_abi_leaving_spm(result);
+    /*
+     * backend_abi_leaving_spm() requires to check if the caller is psa_wait(),
+     * here parse the function address from svc_args.
+     */
+    uintptr_t svc_func = (uintptr_t) svc_args[10];
+
+    backend_abi_leaving_spm(result, svc_func);
 
     ARCH_STATE_CTX_SET_R0(p_tctx, result);
 
@@ -100,6 +112,7 @@ static void init_spm_func_context(psa_api_svc_func_t svc_func, uint32_t *ctx)
     struct context_ctrl_t      ctxctl;
     struct tfm_state_context_t *p_statctx = NULL;
     uint64_t                   *p_seal = NULL;
+    struct svc_scratch_t       *p_svc_scratch = NULL;
 
     saved_psp       = sp;
     saved_psp_limit = sp_limit;
@@ -112,21 +125,26 @@ static void init_spm_func_context(psa_api_svc_func_t svc_func, uint32_t *ctx)
         ctxctl.sp_limit = sp_info.u32_regs.r1;
     }
 
-    ARCH_CTXCTRL_ALLOCATE_STACK(&ctxctl, sizeof(*p_statctx) + sizeof(uint64_t));
+    ARCH_CTXCTRL_ALLOCATE_STACK(&ctxctl, sizeof(*p_statctx) + sizeof(uint64_t) + sizeof(*p_svc_scratch));
 
     /* Check if enough space on stack */
     if (ctxctl.sp < sp_limit) {
         tfm_core_panic();
     }
 
-    p_statctx = (struct tfm_state_context_t *)ARCH_CTXCTRL_ALLOCATED_PTR(&ctxctl);
+    p_statctx     = (struct tfm_state_context_t *)ARCH_CTXCTRL_ALLOCATED_PTR(&ctxctl);
 
     /* p_statctx will be released and the top is the higher address. */
-    p_seal    = (uint64_t *)(p_statctx + 1);
+    p_seal        = (uint64_t *)(p_statctx + 1);
+    p_svc_scratch = (struct svc_scratch_t *)(p_seal + 1);
+
 
     ARCH_CTXCTRL_EXCRET_PATTERN(p_statctx, ctx[0], ctx[1], ctx[2], ctx[3],
                                 svc_func, tfm_svc_thread_mode_spm_return);
     *p_seal = __TZ_STACK_SEAL_VALUE;
+
+    /* Store svc_func for the later checking when exiting SPM. */
+    p_svc_scratch->scratch1 = (uint32_t)svc_func;
 
     arch_update_process_sp(ctxctl.sp, ctxctl.sp_limit);
 }
@@ -199,7 +217,7 @@ static uint32_t handle_spm_svc_requests(uint32_t svc_number, uint32_t exc_return
 #endif
 #if TFM_ISOLATION_LEVEL > 1
     case TFM_SVC_THREAD_MODE_SPM_RETURN:
-        exc_return = thread_mode_spm_return(svc_args[0]);
+        exc_return = thread_mode_spm_return(svc_args);
         break;
 #endif
     default:
