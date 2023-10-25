@@ -72,6 +72,7 @@ void tfm_arch_thread_fn_call(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3)
         "   blx    r4                       \n"
         "   cpsid  i                        \n"
         "   isb                             \n"
+        "   mov    r1, r4                   \n"
         "   bl     backend_abi_leaving_spm  \n"
         "   mov    sp, r6                   \n" /* switch stack */
         "   cpsie  i                        \n"
