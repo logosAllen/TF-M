@@ -36,6 +36,31 @@
 #include "cmsis.h"
 #include "dpa_hardened_word_copy.h"
 
+#ifdef PLATFORM_PSA_ADAC_SECURE_DEBUG
+#include <stdbool.h>
+#include "lcm_drv.h"
+#include "target_cfg.h"
+
+#define CHECK_BIT(var,pos) ((var) & (1<<(pos)))
+
+#define NUM_OF_DCU_REG 4
+#define DCU_LOCK_REG0_VALUE 0xFFFFFFFF
+#define DCU_LOCK_REG1_VALUE 0xFFFFFFFF
+#define DCU_LOCK_REG2_VALUE 0xFFFFFFFF
+#define DCU_LOCK_REG3_VALUE 0xFFFFFFFF
+
+static const uint32_t __attribute__((__aligned__(4)))
+    dcu_reg_lock_values[NUM_OF_DCU_REG] = {
+        DCU_LOCK_REG0_VALUE,
+        DCU_LOCK_REG1_VALUE,
+        DCU_LOCK_REG2_VALUE,
+        DCU_LOCK_REG3_VALUE
+};
+
+//TODO: This debug state needs be a context parameter for IAK derivation
+uint16_t debug_state;
+#endif /* PLATFORM_PSA_ADAC_SECURE_DEBUG */
+
 struct mpu_armv8m_dev_t dev_mpu_s = { MPU_BASE };
 
 uint32_t image_offsets[2];
@@ -76,6 +101,99 @@ static int32_t init_atu_regions(void)
 
     return 0;
 }
+
+#ifdef PLATFORM_PSA_ADAC_SECURE_DEBUG
+static void read_debug_state_from_psi(void)
+{
+    struct rss_sysctrl_t *sysctrl =
+                            (struct rss_sysctrl_t *)RSS_SYSCTRL_BASE_S;
+    uint32_t reg_value = sysctrl->reset_syndrome;
+
+    /* Bits 24:31 (SWSYN) are allocated for software defined reset syndrome */
+    reg_value = (reg_value >> 24) & 0xFF;
+
+    /* Use last TFM_PLAT_LAST_CCA_ADAC_ZONE number of bits of
+     * RESET_SYNDROME.SWSYN register for conveying debug state information
+     */
+    uint16_t read_mask = (1 << TFM_PLAT_LAST_CCA_ADAC_ZONE) -1;
+    debug_state = reg_value & read_mask;
+}
+
+static int32_t tfm_plat_apply_debug_permissions(uint16_t zone)
+{
+    int32_t ret;
+    uint32_t dcu_reg_values[NUM_OF_DCU_REG];
+
+    /* TODO: Assign appropriate values based on selected zone */
+    (void)zone;
+    /* Below values provide same access as when platform is in development
+       life cycle state */
+    dcu_reg_values[0] = 0xffffe7fc;
+    dcu_reg_values[1] = 0x800703ff;
+    dcu_reg_values[2] = 0xffffffff;
+    dcu_reg_values[3] = 0xffffffff;
+
+    ret = lcm_dcu_set_enabled(&LCM_DEV_S, (uint8_t*)&dcu_reg_values[0]);
+
+    return ret;
+}
+
+static int32_t tfm_plat_select_and_apply_debug_permissions(void)
+{
+    if (CHECK_BIT(debug_state, TFM_PLAT_CCA_ADAC_ZONE1 - 1)) {
+        return tfm_plat_apply_debug_permissions(TFM_PLAT_CCA_ADAC_ZONE1);
+    }
+
+    if (CHECK_BIT(debug_state, TFM_PLAT_CCA_ADAC_ZONE2 - 1)) {
+        return tfm_plat_apply_debug_permissions(TFM_PLAT_CCA_ADAC_ZONE2);
+
+    } else {
+        return 0;
+    }
+}
+
+static int32_t debug_preconditions_check(bool *valid_debug_conditions)
+{
+    enum tfm_plat_err_t err;
+    enum plat_otp_lcs_t lcs;
+
+    /* Read LCS from OTP */
+    err = tfm_plat_otp_read(PLAT_OTP_ID_LCS, sizeof(lcs), (uint8_t*)&lcs);
+    if (err != TFM_PLAT_ERR_SUCCESS) {
+        return -1;
+    }
+
+    *valid_debug_conditions = (lcs == PLAT_OTP_LCS_SECURED) ? true : false;
+
+    return 0;
+}
+int32_t boot_platform_init_debug(void)
+{
+    int32_t rc;
+    bool valid_debug_conditions;
+
+    rc = debug_preconditions_check(&valid_debug_conditions);
+    if (rc != 0) {
+        return rc;
+    }
+
+    if (valid_debug_conditions) {
+        /* Read debug state from PSI */
+        read_debug_state_from_psi();
+        /* Apply required debug permissions */
+        rc = tfm_plat_select_and_apply_debug_permissions();
+        if (rc != 0) {
+            return rc;
+        }
+    }
+    /* Lock DCU so that debug permissions cannot be updated during current
+     * power cycle
+     */
+    rc = lcm_dcu_set_locked(&LCM_DEV_S, (uint8_t*)&dcu_reg_lock_values[0]);
+
+    return rc;
+}
+#endif /* PLATFORM_PSA_ADAC_SECURE_DEBUG */
 
 /* bootloader platform-specific hw initialization */
 int32_t boot_platform_init(void)

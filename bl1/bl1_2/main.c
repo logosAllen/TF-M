@@ -299,6 +299,14 @@ int main(void)
         FIH_PANIC;
     }
 
+#ifdef PLATFORM_PSA_ADAC_SECURE_DEBUG
+    FIH_CALL(boot_platform_init_debug, fih_rc);
+    if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
+        BL1_LOG("[ERR] Failed to initialise debug\r\n");
+        FIH_PANIC;
+    }
+#endif /* PLATFORM_PSA_ADAC_SECURE_DEBUG */
+
 #ifdef TFM_MEASURED_BOOT_API
     /* At this point there is a valid and decrypted BL2 image in the RAM at
      * address BL2_IMAGE_START.
