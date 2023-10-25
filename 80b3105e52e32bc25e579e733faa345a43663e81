@@ -94,6 +94,30 @@
       },
       "revId": "80b3105e52e32bc25e579e733faa345a43663e81",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3641c551_09eed0e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-10-25T07:49:25Z",
+      "side": 1,
+      "message": "For developers, \"low~high\" is still used for priority definition in .yaml. \"low~high\" is replaced by \"00~04\" during parsing manifest lists.",
+      "parentUuid": "13e58a75_3f91bb9b",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 29
+      },
+      "revId": "80b3105e52e32bc25e579e733faa345a43663e81",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
