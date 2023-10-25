@@ -26,8 +26,9 @@ uint64_t backend_abi_entering_spm(void);
  * Actions done after leaving SPM and before entering other components.
  *
  * Executes with interrupt masked.
- * Check return value from backend and trigger scheduler in PendSV if necessary.
+ * Check return value from backend, check if target is psa_wait() backend api,
+ * and trigger scheduler in PendSV if necessary.
  */
-uint32_t backend_abi_leaving_spm(uint32_t result);
+uint32_t backend_abi_leaving_spm(uint32_t result, uintptr_t target_fn_addr);
 
 #endif /* __BACKEND_IPC_H__ */
