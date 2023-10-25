@@ -606,6 +606,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3552f067_0716f31a",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-10-25T10:47:07Z",
+      "side": 1,
+      "message": "The TF-M source directory needs to be pointed to:\n-DCONFIG_TFM_SOURCE_PATH\u003d\u003ctrusted-firmware-m\u003e",
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "98aa6d09_c1e95928",
         "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
         "patchSetId": 7
