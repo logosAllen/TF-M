@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c7dcbc0_9d2e2d8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2023-10-25T15:52:54Z",
+      "side": 1,
+      "message": "Hello Michel, I see that you are the maintainer for ST platforms.\n\nThis change breaks the b_u585i_iot02a platform because it sets the TFM_DUMMY_PROVISIONING to OFF in its config.cmake. Do you know why is this set there, or do you have anything against the new checks in the check_config.cmake?",
+      "revId": "3d396e04e013fbcab3b50a2593e631ec7be18a92",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
