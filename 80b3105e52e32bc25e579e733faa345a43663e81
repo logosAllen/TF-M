@@ -70,6 +70,30 @@
       },
       "revId": "80b3105e52e32bc25e579e733faa345a43663e81",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13e58a75_3f91bb9b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-25T06:29:49Z",
+      "side": 1,
+      "message": "Thanks for the detailed reply.\n\nI wonder if this order can be documented better since it is a bit unclear which is higher, 00 or 04?\nAlso wonder if the linker script can be written with low~high in development and generated with 00~04 in build runtime. low~high is more readable. Do macros or similar stuff work in linker script?",
+      "parentUuid": "ba49c3d2_00640e49",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 29
+      },
+      "revId": "80b3105e52e32bc25e579e733faa345a43663e81",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
