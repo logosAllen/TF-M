@@ -197,7 +197,7 @@ psa_status_t backend_messaging(struct connection_t *p_connection)
         ret = PSA_SUCCESS;
     } else {
         signal = backend_wait_signals(p_connection->p_client, ASYNC_MSG_REPLY);
-        if (signal == (psa_signal_t)0) {
+        if (signal == NO_SIGNAL) {
             ret = STATUS_NEED_SCHEDULE;
         }
     }
@@ -354,7 +354,7 @@ psa_signal_t backend_wait_signals(struct partition_t *p_pt, psa_signal_t signals
     CRITICAL_SECTION_ENTER(cs_signal);
 
     ret = p_pt->signals_asserted & signals;
-    if (ret == (psa_signal_t)0) {
+    if (ret == NO_SIGNAL) {
         p_pt->signals_waiting = signals;
     }
 
@@ -414,22 +414,31 @@ uint64_t backend_abi_entering_spm(void)
     return AAPCS_DUAL_U32_AS_U64(spm_stack_info);
 }
 
-uint32_t backend_abi_leaving_spm(uint32_t result)
+uint32_t backend_abi_leaving_spm(uint32_t result, uintptr_t target_fn_addr)
 {
-    uint32_t sched_attempted;
+    uint32_t locker_status = arch_release_sched_lock();
 
-    spm_handle_programmer_errors(result);
+    /*
+     * All SPM internal API returns 'psa_status_t' except
+     * 'tfm_spm_partition_psa_wait()' which returns 'psa_signal_t',
+     * and expects a scheduling if no signal is asserted.
+     */
+   if (target_fn_addr == (uintptr_t)tfm_spm_partition_psa_wait) {
+        if ((psa_signal_t)result == NO_SIGNAL) {
+            locker_status = SCHEDULER_ATTEMPTED;
+        }
+   } else {
+       spm_handle_programmer_errors((psa_status_t)result);
+       if ((psa_status_t)result == STATUS_NEED_SCHEDULE) {
+           locker_status = SCHEDULER_ATTEMPTED;
+       }
+   }
 
-    /* Release scheduler lock and check the record of schedule attempt. */
-    sched_attempted = arch_release_sched_lock();
+   if (locker_status == SCHEDULER_ATTEMPTED) {
+       arch_attempt_schedule();
+   }
 
-    /* Interrupt is masked, PendSV will not happen immediately. */
-    if (result == STATUS_NEED_SCHEDULE ||
-        sched_attempted == SCHEDULER_ATTEMPTED) {
-        arch_attempt_schedule();
-    }
-
-    return result;
+   return result;
 }
 
 uint64_t ipc_schedule(void)
