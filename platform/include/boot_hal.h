@@ -60,6 +60,13 @@ void boot_jump_to_next_image(uint32_t reset_handler_addr) __NO_RETURN;
 int32_t boot_platform_init(void);
 
 /**
+ * \brief Initialises the debug and applies appropriate permissions.
+ *
+ * \return Returns 0 on success, non-zero otherwise
+ */
+int32_t boot_platform_init_debug(void);
+
+/**
  * \brief Perform later platform specific initialization. Runs at the end of the
  *        boot initialization phase, for platform-specific code that depends on
  *        other initialization code being run beforehand.
