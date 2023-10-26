@@ -72,6 +72,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0279d61_cbc8ab63",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-10-26T09:52:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69a2b342_efd5ab01",
+      "range": {
+        "startLine": 60,
+        "startChar": 48,
+        "endLine": 62,
+        "endChar": 51
+      },
+      "revId": "3b48dbb38f23a9e8d8d984e0b5ebbb0beb5de621",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42240bf8_36102957",
@@ -85,6 +109,30 @@
       "writtenOn": "2023-10-17T07:05:55Z",
       "side": 1,
       "message": "Should be backend.",
+      "range": {
+        "startLine": 332,
+        "startChar": 64,
+        "endLine": 332,
+        "endChar": 70
+      },
+      "revId": "3b48dbb38f23a9e8d8d984e0b5ebbb0beb5de621",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f5624a9_bd22274b",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-10-26T09:52:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42240bf8_36102957",
       "range": {
         "startLine": 332,
         "startChar": 64,
@@ -118,6 +166,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34b50094_37d32115",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-10-26T09:52:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a9039ca_1ac6bd50",
+      "range": {
+        "startLine": 334,
+        "startChar": 18,
+        "endLine": 334,
+        "endChar": 59
+      },
+      "revId": "3b48dbb38f23a9e8d8d984e0b5ebbb0beb5de621",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1c15f5a_f9029db9",
@@ -131,6 +203,30 @@
       "writtenOn": "2023-10-17T07:05:55Z",
       "side": 1,
       "message": "at the \"beginning\"?",
+      "range": {
+        "startLine": 338,
+        "startChar": 68,
+        "endLine": 338,
+        "endChar": 73
+      },
+      "revId": "3b48dbb38f23a9e8d8d984e0b5ebbb0beb5de621",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d88f24a8_4e747a84",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-10-26T09:52:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1c15f5a_f9029db9",
       "range": {
         "startLine": 338,
         "startChar": 68,
