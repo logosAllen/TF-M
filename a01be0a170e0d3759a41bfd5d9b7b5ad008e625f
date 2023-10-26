@@ -39,6 +39,30 @@
       },
       "revId": "a01be0a170e0d3759a41bfd5d9b7b5ad008e625f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37cd0eb1_290e1d05",
+        "filename": "cmake/spe-CMakeLists.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-26T09:33:07Z",
+      "side": 1,
+      "message": "tfm_ns_signed_bin is the CMake target\ntfm_ns_signed.bin is the binary file",
+      "parentUuid": "91b40429_4616b146",
+      "range": {
+        "startLine": 131,
+        "startChar": 20,
+        "endLine": 131,
+        "endChar": 55
+      },
+      "revId": "a01be0a170e0d3759a41bfd5d9b7b5ad008e625f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
