@@ -16,6 +16,92 @@
       "message": "Validated as work.\n\nAnd put it here for demo -- I was thinking if the veneer code can be optimized.",
       "revId": "c5d3150cd12f0d3a7c2a6c80fd6dee51c7665f34",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3811db7_b746e6bf",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-26T09:28:30Z",
+      "side": 1,
+      "message": "The following style can also work\n\n    /*\n     * NOTE\n \nNOTE will be highlighted.\nAnd I\u0027m not sure whether \"IMPORTANT\" really takes effect. Maybe just because this word is long enough.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 2
+      },
+      "revId": "c5d3150cd12f0d3a7c2a6c80fd6dee51c7665f34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34707413_8a39c6e0",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-26T09:28:30Z",
+      "side": 1,
+      "message": "write to",
+      "range": {
+        "startLine": 75,
+        "startChar": 56,
+        "endLine": 75,
+        "endChar": 62
+      },
+      "revId": "c5d3150cd12f0d3a7c2a6c80fd6dee51c7665f34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ce2e862_06dcc420",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-26T09:28:30Z",
+      "side": 1,
+      "message": "\"secure\" thread mode\n\nIt can make non-secure/secure context more clear.",
+      "revId": "c5d3150cd12f0d3a7c2a6c80fd6dee51c7665f34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d8b4aff_083887cc",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-26T09:28:30Z",
+      "side": 1,
+      "message": "to 0x80.\n\n\"highest priority that non-secure can boost\" is already detailed above.",
+      "range": {
+        "startLine": 78,
+        "startChar": 64,
+        "endLine": 79,
+        "endChar": 29
+      },
+      "revId": "c5d3150cd12f0d3a7c2a6c80fd6dee51c7665f34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
