@@ -22,6 +22,30 @@
       },
       "revId": "b27a66300dd6b640c0da47c32cf5359e19ca7201",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "937fbb7d_773cc93a",
+        "filename": "cmake/spe-CMakeLists.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-26T05:04:38Z",
+      "side": 1,
+      "message": "It is the original implementation.\n\nI switched back to this implementation since it categorizes source files better. The PSA service api are grouped. The tf-m implementation specific api are grouped.\nIf users/developers add a new file, it is more convenient to find the right group. It is also easier to maintain and update.",
+      "parentUuid": "9350042a_13178493",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 84
+      },
+      "revId": "b27a66300dd6b640c0da47c32cf5359e19ca7201",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ],
   "submitRequirementResults": []
