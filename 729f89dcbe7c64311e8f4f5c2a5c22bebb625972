@@ -339,6 +339,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "349d5b79_4e1ec538",
+        "filename": "platform/ext/target/arm/mps2/an521/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-10-26T07:29:14Z",
+      "side": 1,
+      "message": "Yes. We currently have a cmake check in test:\n```\ntfm_invalid_config(CONFIG_TFM_FLOAT_ABI STREQUAL \"soft\" AND (TEST_S_FPU OR TEST_NS_FPU))\n```\n\nIt equals:\n```\ntfm_invalid_config(NOT CONFIG_TFM_ENABLE_FP AND (TEST_S_FPU OR TEST_NS_FPU))\n```\n\nIf we force enable CONFIG_TFM_ENABLE_FP when testing FPU, it can be:\n```\ntfm_invalid_config(NOT PLATFORM_HAS_FPU_TEST_SUPPORT AND (TEST_S_FPU OR TEST_NS_FPU))\n```\nYou said:\n\u003e What if PLATFORM_HAS_FPU_TEST_SUPPORT is enabled but float abi \u003d hard?\n\nI guess your mean is \n\u003e What if PLATFORM_HAS_FPU_TEST_SUPPORT is enabled but float abi \u003d soft?\n\nWe can make CONFIG_TFM_ENABLE_FP internal and it is automatically enabled by TEST_S/NS_FPU, thus we don\u0027t need to add `-DCONFIG_TFM_ENABLE_FP\u003dON` in the command. This is what I refined before.\n\nHowever, keeping the current implementation is also fine. You can just delete it to keep the old version, otherwise, it is necessary to change some cmake setting logic.",
+      "parentUuid": "43b5cef0_7b92db39",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 41
+      },
+      "revId": "729f89dcbe7c64311e8f4f5c2a5c22bebb625972",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a01bd3fe_cadf3ae0",
         "filename": "platform/ns/toolchain_ns_GNUARM.cmake",
         "patchSetId": 1
