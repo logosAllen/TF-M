@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dae580b0_cfa7969f",
+        "filename": "platform/ext/common/exception_info.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-26T15:48:34Z",
+      "side": 1,
+      "message": "Hmmm, do you require the content of this exception_info or just this exception_info structure itself?\n\nThis exception_info is a static one and perhaps stays in privileged memory.\nIt could be a bit risky to provide the address of exception_info.\nThe caller might not have enough permission to directly access this exception_info.\nAlso, the content in exception_info can be tampered if the address is exposed.\n\nWhat about letting caller pass in an exception_info and copy the content to that input exception_info?",
+      "range": {
+        "startLine": 195,
+        "startChar": 12,
+        "endLine": 195,
+        "endChar": 26
+      },
+      "revId": "0ac5cb658d1dad739920956d36628fe3f1d311af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
