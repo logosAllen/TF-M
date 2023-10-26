@@ -98,17 +98,17 @@ static void init_spm_func_context(struct context_ctrl_t *p_ctx_ctrl,
     uint32_t sp = __get_PSP();
     uint32_t sp_limit = tfm_arch_get_psplim();
     struct full_context_t *p_tctx = NULL;
-    AAPCS_DUAL_U32_T sp_info;
+    DU32_TYPE sp_info;
 
     saved_psp       = sp;
     saved_psp_limit = sp_limit;
 
-    sp_info.u64_val = backend_abi_entering_spm();
+    DU32_TO_RETVAL(sp_info) = backend_abi_entering_spm();
 
     /* SPM SP is saved in R0 */
-    if (sp_info.u32_regs.r0 != 0) {
-        sp       = sp_info.u32_regs.r0;
-        sp_limit = sp_info.u32_regs.r1;
+    if (DU32_GET_U0(sp_info) != 0) {
+        sp       = DU32_GET_U0(sp_info);
+        sp_limit = DU32_GET_U1(sp_info);
     }
 
     p_tctx = (struct full_context_t *)(sp);
