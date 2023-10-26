@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1fd3eae_b9ecae3b",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "IMHO, this is less formal and easier to read.",
+      "parentUuid": "d5e96a7e_31b7b272",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 55
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53981f96_123f60c8",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-23T17:09:26Z",
       "side": 1,
       "message": "typo",
+      "range": {
+        "startLine": 97,
+        "startChar": 5,
+        "endLine": 97,
+        "endChar": 14
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "554d4730_1751fca3",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53981f96_123f60c8",
       "range": {
         "startLine": 97,
         "startChar": 5,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "552e97c6_a3dedb4b",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "817744af_2bb2bab0",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 14
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6fa915a_c4d01a37",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-10-23T07:58:56Z",
       "side": 1,
       "message": "`build` ?",
+      "range": {
+        "startLine": 184,
+        "startChar": 4,
+        "endLine": 184,
+        "endChar": 8
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa2169df_68125332",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "Acknowledged\nThe intention was to make the description as a sentence for whole but not a set of bullets.",
+      "parentUuid": "d6fa915a_c4d01a37",
       "range": {
         "startLine": 184,
         "startChar": 4,
@@ -130,6 +226,30 @@
       "side": 1,
       "message": "Ah, nice spot.\nSPE build and NSPE now has their own dependencies respectively.\nWe need to sort out this table",
       "parentUuid": "86dee1aa_93e8a2d8",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 94
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eebbb23_add9aa2f",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "Right! and the variable is changed to CONFIG_TFM_TEST_DIR.\nI will explain and add a reference here to the test build section below.",
+      "parentUuid": "1bf5e8f6_db662621",
       "range": {
         "startLine": 224,
         "startChar": 0,
@@ -211,6 +331,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fa8c4f1_26d5ba29",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "127234ff_3eb6fddd",
+      "range": {
+        "startLine": 286,
+        "startChar": 21,
+        "endLine": 286,
+        "endChar": 43
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9665d35f_0bea2347",
@@ -248,6 +392,30 @@
       "side": 1,
       "message": "Agreed - \"disposal\" isn\u0027t right",
       "parentUuid": "9665d35f_0bea2347",
+      "range": {
+        "startLine": 293,
+        "startChar": 42,
+        "endLine": 293,
+        "endChar": 55
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c31e2862_c7719146",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "849a094f_63a68ce1",
       "range": {
         "startLine": 293,
         "startChar": 42,
@@ -305,6 +473,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcf1d468_2a60b6a5",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cf29cee_ef17d4b0",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 13
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22413f64_c2e5c8cf",
@@ -318,6 +510,30 @@
       "writtenOn": "2023-10-23T17:09:26Z",
       "side": 1,
       "message": "typo",
+      "range": {
+        "startLine": 310,
+        "startChar": 20,
+        "endLine": 310,
+        "endChar": 26
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88c2909b_e8e65e8f",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22413f64_c2e5c8cf",
       "range": {
         "startLine": 310,
         "startChar": 20,
@@ -351,6 +567,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb018828_ca6b6f0f",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ec5c8e8_f1ca8617",
+      "range": {
+        "startLine": 309,
+        "startChar": 0,
+        "endLine": 313,
+        "endChar": 74
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8be09bba_f497c440",
@@ -364,6 +604,30 @@
       "writtenOn": "2023-10-23T17:09:26Z",
       "side": 1,
       "message": "Perhaps \"distinct\" is better because they may be the same, but don\u0027t have to be.",
+      "range": {
+        "startLine": 325,
+        "startChar": 15,
+        "endLine": 325,
+        "endChar": 24
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eadd228c_90862182",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8be09bba_f497c440",
       "range": {
         "startLine": 325,
         "startChar": 15,
@@ -397,6 +661,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24237dc6_cb503367",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "I have changed it. \nCan\u0027t we keep the standard `CMAKE_TOOLCHAIN_FILE` names if possible? Prefer to minimise new options\u0027 set.",
+      "parentUuid": "05148a82_7b750dfc",
+      "range": {
+        "startLine": 326,
+        "startChar": 14,
+        "endLine": 326,
+        "endChar": 34
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cbf0d76_0e978383",
@@ -410,6 +698,30 @@
       "writtenOn": "2023-10-23T07:58:56Z",
       "side": 1,
       "message": "Is this only valid for regression test builds?\nFor Regular build should it be `build_dir/api_ns`",
+      "range": {
+        "startLine": 333,
+        "startChar": 36,
+        "endLine": 333,
+        "endChar": 44
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62cb7587_1a33865e",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "This is just an assumption - it is valid always. :)",
+      "parentUuid": "0cbf0d76_0e978383",
       "range": {
         "startLine": 333,
         "startChar": 36,
@@ -460,6 +772,48 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae1beede_f6389d80",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9525cba6_e0c1c342",
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d4a10a5_19049b1d",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "560144c1_33996355",
+      "range": {
+        "startLine": 345,
+        "startChar": 25,
+        "endLine": 345,
+        "endChar": 56
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfc3c2f4_074ddaed",
@@ -473,6 +827,30 @@
       "writtenOn": "2023-10-23T07:58:56Z",
       "side": 1,
       "message": "Ditto.",
+      "range": {
+        "startLine": 348,
+        "startChar": 8,
+        "endLine": 348,
+        "endChar": 28
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63499d77_81421d79",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfc3c2f4_074ddaed",
       "range": {
         "startLine": 348,
         "startChar": 8,
@@ -506,6 +884,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bf233f0_6d425ecc",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84fc7fab_be80557b",
+      "range": {
+        "startLine": 361,
+        "startChar": 0,
+        "endLine": 361,
+        "endChar": 28
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7f85583_e9b03fca",
@@ -519,6 +921,30 @@
       "writtenOn": "2023-10-23T07:58:56Z",
       "side": 1,
       "message": "This part is talking about the implementation details suddently.\nPrevious sections are talking about \"how to build\".\nIt might be confusing to the audience.\n\nAnd an important part is missing which is that the tests build starts in the test repo.\nThis is different as regular builds.",
+      "range": {
+        "startLine": 366,
+        "startChar": 0,
+        "endLine": 373,
+        "endChar": 30
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9df2ced2_167c79e7",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "Hmm. I think it\u0027s more than an implementation detail, but unconditional demand to equip TF-M with extra codes for verification purposes. I think that hiding this fact may cause even more confusion for users who wondering why it\u0027s constructed that way.\n\nRegarding the starting folder - it\u0027s indirectly concerned in the 1st sentence but I can expose it more.",
+      "parentUuid": "d7f85583_e9b03fca",
       "range": {
         "startLine": 366,
         "startChar": 0,
@@ -552,6 +978,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "283a8915_7ae280b7",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d5ac57d_a332b3d8",
+      "range": {
+        "startLine": 380,
+        "startChar": 0,
+        "endLine": 380,
+        "endChar": 5
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "add28c3b_de294e67",
@@ -565,6 +1015,30 @@
       "writtenOn": "2023-10-23T17:09:26Z",
       "side": 1,
       "message": "We can\u0027t just substitute \"correspond\" here. Perhaps \"the developer must ensure that the repo versions correspond\"",
+      "range": {
+        "startLine": 383,
+        "startChar": 26,
+        "endLine": 383,
+        "endChar": 69
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eb10982_7c7774a9",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "add28c3b_de294e67",
       "range": {
         "startLine": 383,
         "startChar": 26,
@@ -598,6 +1072,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9c8ce40_a26d57cb",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "716f9458_79c42671",
+      "range": {
+        "startLine": 389,
+        "startChar": 0,
+        "endLine": 389,
+        "endChar": 25
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf0d87c1_b05b8854",
@@ -611,6 +1109,30 @@
       "writtenOn": "2023-10-23T07:58:56Z",
       "side": 1,
       "message": "This should be highlighted in previous sections",
+      "range": {
+        "startLine": 395,
+        "startChar": 4,
+        "endLine": 395,
+        "endChar": 37
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17349d8c_bc00f636",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf0d87c1_b05b8854",
       "range": {
         "startLine": 395,
         "startChar": 4,
@@ -719,6 +1241,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7294e8f_e973dc02",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98aa6d09_c1e95928",
+      "range": {
+        "startLine": 128,
+        "startChar": 32,
+        "endLine": 128,
+        "endChar": 39
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34d1c72d_340b2840",
@@ -742,6 +1288,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "925eaa07_78efe7a0",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34d1c72d_340b2840",
+      "range": {
+        "startLine": 156,
+        "startChar": 56,
+        "endLine": 156,
+        "endChar": 64
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c77ecd07_1f38f0da",
@@ -755,6 +1325,30 @@
       "writtenOn": "2023-10-23T07:58:56Z",
       "side": 1,
       "message": "Typo.",
+      "range": {
+        "startLine": 158,
+        "startChar": 32,
+        "endLine": 158,
+        "endChar": 37
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a0b5b39_98ac9f96",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c77ecd07_1f38f0da",
       "range": {
         "startLine": 158,
         "startChar": 32,
@@ -790,6 +1384,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "decba37e_bb8d4431",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "Not sure about the latest approach. Leave it for future updates.",
+      "parentUuid": "d6dd8b6f_cb629e7a",
+      "range": {
+        "startLine": 160,
+        "startChar": 61,
+        "endLine": 160,
+        "endChar": 73
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f81fa006_e18b107d",
         "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
         "patchSetId": 7
@@ -801,6 +1419,30 @@
       "writtenOn": "2023-10-23T07:58:56Z",
       "side": 1,
       "message": "This has been removed and moved to platform\u0027s own CMakeLists.txt, to give platforms the feasibility to organise the folder structures I believe.",
+      "range": {
+        "startLine": 217,
+        "startChar": 41,
+        "endLine": 218,
+        "endChar": 73
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d771487_6d9f5a4f",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f81fa006_e18b107d",
       "range": {
         "startLine": 217,
         "startChar": 41,
@@ -858,6 +1500,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5795c7bf_c89fe483",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bbc83e3_895746b4",
+      "range": {
+        "startLine": 223,
+        "startChar": 44,
+        "endLine": 223,
+        "endChar": 54
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0871d66c_b83b060b",
@@ -871,6 +1537,30 @@
       "writtenOn": "2023-10-23T07:58:56Z",
       "side": 1,
       "message": "Is this a copy-paste error?",
+      "range": {
+        "startLine": 229,
+        "startChar": 44,
+        "endLine": 229,
+        "endChar": 81
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e968964e_92926447",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0871d66c_b83b060b",
       "range": {
         "startLine": 229,
         "startChar": 44,
@@ -904,6 +1594,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1394f16_59cd606b",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2dd9fa96_a193c73e",
+      "range": {
+        "startLine": 231,
+        "startChar": 44,
+        "endLine": 231,
+        "endChar": 84
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d0d355b_3e608476",
@@ -917,6 +1631,30 @@
       "writtenOn": "2023-10-23T07:58:56Z",
       "side": 1,
       "message": "Ditto.",
+      "range": {
+        "startLine": 233,
+        "startChar": 44,
+        "endLine": 233,
+        "endChar": 90
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf04eb37_61084ed7",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d0d355b_3e608476",
       "range": {
         "startLine": 233,
         "startChar": 44,
@@ -952,6 +1690,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee346174_46389cbe",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "Leave for future updates.",
+      "parentUuid": "254942a2_3d10b03d",
+      "range": {
+        "startLine": 245,
+        "startChar": 4,
+        "endLine": 247,
+        "endChar": 0
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2e2906c2_0d934900",
         "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
         "patchSetId": 7
@@ -963,6 +1725,30 @@
       "writtenOn": "2023-10-23T07:58:56Z",
       "side": 1,
       "message": "Use `ns/` to indicate relative path?\n`/ns` looks like absolute path.",
+      "range": {
+        "startLine": 542,
+        "startChar": 0,
+        "endLine": 542,
+        "endChar": 4
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6d3c2f7_6be99efc",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e2906c2_0d934900",
       "range": {
         "startLine": 542,
         "startChar": 0,
@@ -996,6 +1782,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91161202_c4b41a22",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "Acknowledged\nActually, any NSPE application built using CMake will work the same way. \nWill change \u0027standard\u0027 to \u0027default\u0027.",
+      "parentUuid": "e793a62f_5966bfb7",
+      "range": {
+        "startLine": 551,
+        "startChar": 8,
+        "endLine": 551,
+        "endChar": 16
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d3a7039_8a4865c1",
@@ -1009,6 +1819,30 @@
       "writtenOn": "2023-10-23T07:58:56Z",
       "side": 1,
       "message": "I think this can be removed as there is already the `(MANDATORY)` mark.",
+      "range": {
+        "startLine": 552,
+        "startChar": 17,
+        "endLine": 552,
+        "endChar": 49
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8956d744_6beba95f",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "Acknowledged\nThe intention was to explain that \u0027platform_ns\u0027 target is extended with a common set of files. Now I think it might be an unnecessary complication and this dependency can be relaxed.",
+      "parentUuid": "7d3a7039_8a4865c1",
       "range": {
         "startLine": 552,
         "startChar": 17,
@@ -1042,6 +1876,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6acc853e_36153417",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26aee153_f75bb2ed",
+      "range": {
+        "startLine": 559,
+        "startChar": 4,
+        "endLine": 559,
+        "endChar": 15
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "466885e9_40858279",
@@ -1055,6 +1913,30 @@
       "writtenOn": "2023-10-23T07:58:56Z",
       "side": 1,
       "message": "It\u0027s not included in toolchain CMake files now.\nThe test CMake scripts include it at the beginning.\nIt\u0027s because cpuarchs might affect on some other configurations.\n\nWe may simple say that ```This CMake script is also installed in ``\u003cArtifact folder\u003e`` for NSPE build.```",
+      "range": {
+        "startLine": 561,
+        "startChar": 69,
+        "endLine": 562,
+        "endChar": 22
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1183b22f_eed25935",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "466885e9_40858279",
       "range": {
         "startLine": 561,
         "startChar": 69,
@@ -1111,6 +1993,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e97c1097_b176bdb9",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9597d5c4_76525ef2",
+      "range": {
+        "startLine": 675,
+        "startChar": 0,
+        "endLine": 675,
+        "endChar": 14
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1e7d241_df77172b",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9623900_14eb730d",
+      "range": {
+        "startLine": 675,
+        "startChar": 77,
+        "endLine": 675,
+        "endChar": 79
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1259b18_96a6a00b",
@@ -1124,6 +2054,30 @@
       "writtenOn": "2023-10-23T07:58:56Z",
       "side": 1,
       "message": "Moved to cpuarch.cmake.",
+      "range": {
+        "startLine": 766,
+        "startChar": 0,
+        "endLine": 770,
+        "endChar": 42
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8433d63_628e8697",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 770,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2023-10-26T14:41:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1259b18_96a6a00b",
       "range": {
         "startLine": 766,
         "startChar": 0,
