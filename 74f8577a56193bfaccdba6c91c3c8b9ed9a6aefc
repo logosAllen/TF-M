@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2b68793_c3f463fb",
+        "filename": "platform/ext/target/arm/mps3/common/provisioning/bl2_provisioning.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2023-10-26T12:26:34Z",
+      "side": 1,
+      "message": "Now this will be one line. I suggest to keep the multiple BOOT_LOG_WRN, just remove [WRN] from the first. Or log like this:\n        BOOT_LOG_WRN(\"\\033[1;31m\\r\\n\"\n                     \"This device was provisioned with dummy keys.\\r\\n\"\n                     \"This device is \\033[1;1mNOT SECURE\\r\\n\"\n                     \"\\033[0m\");",
+      "range": {
+        "startLine": 28,
+        "startChar": 9,
+        "endLine": 32,
+        "endChar": 32
+      },
+      "revId": "74f8577a56193bfaccdba6c91c3c8b9ed9a6aefc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
