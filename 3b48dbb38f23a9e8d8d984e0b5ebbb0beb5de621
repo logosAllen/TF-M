@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6965fe51_5b7630a9",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-26T10:02:28Z",
+      "side": 1,
+      "message": "Developers don\u0027t know what\u0027s the corresponding value of `if not NS agent` either.\nBesides, this is not the point.\nThe point is that the function called (backend_abi_entering_spm) does not mention anything about NS agent in the c file, neither in the header file.\nWhat I can get is only that the return returns the SPM stack `if the caller stack is within SPM`.\nThat\u0027s what I meant `from the code`.\n\nSo it\u0027s actually more confusing mentionning \"not NS agent\".",
+      "parentUuid": "69a2b342_efd5ab01",
+      "range": {
+        "startLine": 60,
+        "startChar": 48,
+        "endLine": 62,
+        "endChar": 51
+      },
+      "revId": "3b48dbb38f23a9e8d8d984e0b5ebbb0beb5de621",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42240bf8_36102957",
         "filename": "secure_fw/spm/include/tfm_arch.h",
         "patchSetId": 7
