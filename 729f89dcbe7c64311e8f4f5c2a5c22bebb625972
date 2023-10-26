@@ -291,6 +291,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "39cd20db_722138f5",
+        "filename": "platform/ext/target/arm/mps2/an521/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-10-26T07:08:58Z",
+      "side": 1,
+      "message": "Yes. It is determined by the implementation of FPU test requirements like, you know, the test interrupt.c. The an521/an552/musca-s1/corestone300 are configed. These vendors\u0027 platforms should support the FPU test as long as they have FPU, but we haven\u0027t enabled the interrupt handlers now.",
+      "parentUuid": "8f8ec074_da712da8",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 41
+      },
+      "revId": "729f89dcbe7c64311e8f4f5c2a5c22bebb625972",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a01bd3fe_cadf3ae0",
         "filename": "platform/ns/toolchain_ns_GNUARM.cmake",
         "patchSetId": 1
