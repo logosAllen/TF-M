@@ -46,6 +46,30 @@
       },
       "revId": "b27a66300dd6b640c0da47c32cf5359e19ca7201",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "995f3e36_91c13cc9",
+        "filename": "cmake/spe-CMakeLists.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-10-26T05:52:13Z",
+      "side": 1,
+      "message": "Adding some comments can help guide users/developers.\n\nAs I commented in another patch, I think we need some effort to refine the content of these new CMAKE files later. This could make build-split implementation more readable.",
+      "parentUuid": "937fbb7d_773cc93a",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 84
+      },
+      "revId": "b27a66300dd6b640c0da47c32cf5359e19ca7201",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ],
   "submitRequirementResults": []
