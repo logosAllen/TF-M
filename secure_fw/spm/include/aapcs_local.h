@@ -27,36 +27,36 @@
  * integer on a 32-bit system separates the 64-bit into two 32-bit values
  * and gets returned in argument register 0 and 1.
  *
- * The following is the implementation for a generic 32-bit system. To
- * be expanded when new systems get involved.
- *
- * Method (MACRO) uses 'a(x)', which stands for AAPCS 'argument register'.
- * Implementation uses 'r(x)', which is the implementation name for
- * 'a(x)' in the 32-bit system.
+ * The following is the implementation for a generic 32-bit system, where
+ * defined a 'dual uint32' type and related operations for returning
+ * values in two argument registers. The implementation registers' name
+ * (R0 and R1) are kept in type declaration as assembly coding hints, to
+ * reminder the write which value is stored in R0 or R1.
  */
-union u64_in_u32_regs_t {
+union u64_in_dual_u32_t {
     struct {
-        uint32_t    r0;
-        uint32_t    r1;
-    } u32_regs;
+        uint32_t            r0;
+        uint32_t            r1;
+    } u32_args;
 
-    uint64_t        u64_val;
+    uint64_t                u64_val;
 };
 
-#define AAPCS_DUAL_U32_T  union u64_in_u32_regs_t
+#define DU32_TYPE           union u64_in_dual_u32_t
+#define DU32_RET_TYPE       uint64_t
 
-#define AAPCS_DUAL_U32_SET(v, a0, a1)                           \
-                        do {                                    \
-                            (v).u32_regs.r0 = (uint32_t)(a0);   \
-                            (v).u32_regs.r1 = (uint32_t)(a1);   \
+#define DU32_SET_U0U1(du, u0, u1)                             \
+                        do {                                  \
+                            (du).u32_args.r0 = (uint32_t)(u0);\
+                            (du).u32_args.r1 = (uint32_t)(u1);\
                         } while (0)
 
-#define AAPCS_DUAL_U32_SET_A0(v, a0)                            \
-                            (v).u32_regs.r0 = (uint32_t)(a0)
+#define DU32_SET_U0(du, u0) (du).u32_args.r0 = (uint32_t)(u0)
+#define DU32_SET_U1(du, u1) (du).u32_args.r1 = (uint32_t)(u1)
 
-#define AAPCS_DUAL_U32_SET_A1(v, a1)                            \
-                            (v).u32_regs.r1 = (uint32_t)(a1)
+#define DU32_TO_RETVAL(du)  (du).u64_val
 
-#define AAPCS_DUAL_U32_AS_U64(v) (v).u64_val
+#define DU32_GET_U0(du)     (du).u32_args.r0
+#define DU32_GET_U1(du)     (du).u32_args.r1
 
 #endif /* __TFM_AAPCS_LOCAL_H__ */
