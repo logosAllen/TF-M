@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "69a2b342_efd5ab01",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-10-26T08:23:32Z",
+      "side": 1,
+      "message": "Developers may not know what does 0 mean.",
+      "parentUuid": "96876784_12e9b47f",
+      "range": {
+        "startLine": 60,
+        "startChar": 48,
+        "endLine": 62,
+        "endChar": 51
+      },
+      "revId": "3b48dbb38f23a9e8d8d984e0b5ebbb0beb5de621",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42240bf8_36102957",
         "filename": "secure_fw/spm/include/tfm_arch.h",
         "patchSetId": 7
