@@ -46,6 +46,30 @@
       },
       "revId": "35aa1a5ef03fa8bd8dbc7c210e40875e44b6c11e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52a7af31_ab4a0c70",
+        "filename": "cmake/spe-CMakeLists.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-10-26T05:43:43Z",
+      "side": 1,
+      "message": "Oh I mean, put platform_refion_defs together and put tfm_api_ns together. This can help make the code structure clear. We can keep adding \u0027#######\u0027 to add boundary. It is just a composition minor refinement.",
+      "parentUuid": "da528881_4adcb8dc",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 1
+      },
+      "revId": "35aa1a5ef03fa8bd8dbc7c210e40875e44b6c11e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ],
   "submitRequirementResults": []
