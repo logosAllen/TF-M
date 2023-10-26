@@ -194,6 +194,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "707778e1_ccc744cc",
+        "filename": "config/spe_config.cmake.in",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-26T09:10:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a2c79c1_a9b6a244",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 24
+      },
+      "revId": "729f89dcbe7c64311e8f4f5c2a5c22bebb625972",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55917d01_8d198c87",
@@ -385,6 +409,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e83872d_b4124d5d",
+        "filename": "platform/ext/target/arm/mps2/an521/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-26T09:10:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47ea25d3_0049ffab",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 41
+      },
+      "revId": "729f89dcbe7c64311e8f4f5c2a5c22bebb625972",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a01bd3fe_cadf3ae0",
@@ -422,6 +470,30 @@
       "side": 1,
       "message": "I intend to separate the space from -mfpu.\nThe space can be easily ignored.",
       "parentUuid": "a01bd3fe_cadf3ae0",
+      "range": {
+        "startLine": 152,
+        "startChar": 39,
+        "endLine": 152,
+        "endChar": 72
+      },
+      "revId": "729f89dcbe7c64311e8f4f5c2a5c22bebb625972",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c734813a_524069d1",
+        "filename": "platform/ns/toolchain_ns_GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-26T09:10:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6023ec5f_49b05592",
       "range": {
         "startLine": 152,
         "startChar": 39,
