@@ -96,7 +96,7 @@ static void init_spm_func_context(psa_api_svc_func_t svc_func, uint32_t *ctx)
 {
     uint32_t sp = __get_PSP();
     uint32_t sp_limit = tfm_arch_get_psplim();
-    AAPCS_DUAL_U32_T sp_info;
+    DU32_TYPE sp_info;
     struct context_ctrl_t      ctxctl;
     struct tfm_state_context_t *p_statctx = NULL;
     uint64_t                   *p_seal = NULL;
@@ -104,12 +104,12 @@ static void init_spm_func_context(psa_api_svc_func_t svc_func, uint32_t *ctx)
     saved_psp       = sp;
     saved_psp_limit = sp_limit;
 
-    sp_info.u64_val = backend_abi_entering_spm();
+    DU32_TO_RETVAL(sp_info) = backend_abi_entering_spm();
 
     /* SPM SP is saved in R0 */
-    if (sp_info.u32_regs.r0 != 0) {
-        ctxctl.sp       = sp_info.u32_regs.r0;
-        ctxctl.sp_limit = sp_info.u32_regs.r1;
+    if (DU32_GET_U0(sp_info) != 0) {
+        sp       = DU32_GET_U0(sp_info);
+        sp_limit = DU32_GET_U1(sp_info);
     }
 
     ARCH_CTXCTRL_ALLOCATE_STACK(&ctxctl, sizeof(*p_statctx) + sizeof(uint64_t));

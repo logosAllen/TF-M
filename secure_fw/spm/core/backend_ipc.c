@@ -383,12 +383,12 @@ psa_status_t backend_assert_signal(struct partition_t *p_pt, psa_signal_t signal
     return ret;
 }
 
-uint64_t backend_abi_entering_spm(void)
+DU32_RET_TYPE backend_abi_entering_spm(void)
 {
     struct partition_t *caller = GET_CURRENT_COMPONENT();
     uint32_t sp = 0;
     uint32_t sp_limit = 0;
-    AAPCS_DUAL_U32_T spm_stack_info;
+    DU32_TYPE spm_stack_info;
 
 #if TFM_ISOLATION_LEVEL == 1
     /* PSA APIs must be called from Thread mode */
@@ -407,11 +407,11 @@ uint64_t backend_abi_entering_spm(void)
         sp_limit = SPM_THREAD_CONTEXT->sp_limit;
     }
 
-    AAPCS_DUAL_U32_SET(spm_stack_info, sp, sp_limit);
+    DU32_SET_U0U1(spm_stack_info, sp, sp_limit);
 
     arch_acquire_sched_lock();
 
-    return AAPCS_DUAL_U32_AS_U64(spm_stack_info);
+    return DU32_TO_RETVAL(spm_stack_info);
 }
 
 uint32_t backend_abi_leaving_spm(uint32_t result)
@@ -432,10 +432,10 @@ uint32_t backend_abi_leaving_spm(uint32_t result)
     return result;
 }
 
-uint64_t ipc_schedule(void)
+DU32_RET_TYPE ipc_schedule(void)
 {
     fih_int fih_rc = FIH_FAILURE;
-    AAPCS_DUAL_U32_T ctx_ctrls;
+    DU32_TYPE ctx_ctrls;
     struct partition_t *p_part_curr, *p_part_next;
     struct context_ctrl_t *p_curr_ctx;
     struct thread_t *pth_next;
@@ -447,7 +447,7 @@ uint64_t ipc_schedule(void)
     pth_next = thrd_next();
     p_curr_ctx = (struct context_ctrl_t *)(CURRENT_THREAD->p_context_ctrl);
 
-    AAPCS_DUAL_U32_SET(ctx_ctrls, (uint32_t)p_curr_ctx, (uint32_t)p_curr_ctx);
+    DU32_SET_U0U1(ctx_ctrls, p_curr_ctx, p_curr_ctx);
 
     p_part_curr = GET_CURRENT_COMPONENT();
     p_part_next = GET_THRD_OWNER(pth_next);
@@ -473,7 +473,7 @@ uint64_t ipc_schedule(void)
         }
         ARCH_FLUSH_FP_CONTEXT();
 
-        AAPCS_DUAL_U32_SET_A1(ctx_ctrls, (uint32_t)pth_next->p_context_ctrl);
+        DU32_SET_U1(ctx_ctrls, pth_next->p_context_ctrl);
 
         CURRENT_THREAD = pth_next;
     }
@@ -484,5 +484,5 @@ uint64_t ipc_schedule(void)
     }
     CRITICAL_SECTION_LEAVE(cs);
 
-    return AAPCS_DUAL_U32_AS_U64(ctx_ctrls);
+    return DU32_TO_RETVAL(ctx_ctrls);
 }
