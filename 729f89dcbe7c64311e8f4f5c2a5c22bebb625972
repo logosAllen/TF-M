@@ -243,6 +243,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc3f9a12_2e9179e5",
+        "filename": "platform/ext/target/arm/mps2/an521/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-10-26T06:55:15Z",
+      "side": 1,
+      "message": "I added as I referred to PLATFORM_SLIH_IRQ_TEST_SUPPORT to check if FPU test is allowed in certain platform. If we keep it, we can add check config,\ninvalid(CONFIG_TFM_ENABLE_FP AND NOT PLATFORM_HAS_FPU_TEST_SUPPORT)",
+      "parentUuid": "a0a4af25_078e23f9",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 41
+      },
+      "revId": "729f89dcbe7c64311e8f4f5c2a5c22bebb625972",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a01bd3fe_cadf3ae0",
         "filename": "platform/ns/toolchain_ns_GNUARM.cmake",
         "patchSetId": 1
