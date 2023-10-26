@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdd2cd36_4821040c",
+        "filename": "platform/ext/target/nordic_nrf/common/core/ns/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-26T09:43:11Z",
+      "side": 1,
+      "message": "It is more reliable to put this into nordic platform specific config.cmake files.\n\nIt is likely that this CMakeLists.txt will be executed after NS configuration is done. Putting config here might bypass config check step.\n\nIt is a minor issue though. Since all configs have already been parsed and sorted in TF-M secure build, NS configs exported by TF-M rarely conflict with those configs set in NS build.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 91
+      },
+      "revId": "57223de0b6b6d17c839c0e6990ae4d311fe96220",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "366b35d1_c8967ba3",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf5340/ns/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-26T09:43:11Z",
+      "side": 1,
+      "message": "Can you please add copyright and license?",
+      "revId": "57223de0b6b6d17c839c0e6990ae4d311fe96220",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
