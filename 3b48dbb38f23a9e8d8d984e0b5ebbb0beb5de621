@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96876784_12e9b47f",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-10-26T07:14:59Z",
+      "side": 1,
+      "message": "From my point of view, \"switch to SPM stack if not NS agent\" is much more easy to understand. It does not help to understand the code to only explain \"switch to SP if not 0\".",
+      "parentUuid": "8a826e7e_4e534f63",
+      "range": {
+        "startLine": 60,
+        "startChar": 48,
+        "endLine": 62,
+        "endChar": 51
+      },
+      "revId": "3b48dbb38f23a9e8d8d984e0b5ebbb0beb5de621",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42240bf8_36102957",
         "filename": "secure_fw/spm/include/tfm_arch.h",
         "patchSetId": 7
