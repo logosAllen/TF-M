@@ -11,15 +11,6 @@
  * random generation capability as described by the PSA Cryptoprocessor Driver
  * interface specification.
  */
-
-/* FixMe: Until the PSA Crypto core of mbed TLS is upgraded to integrate
- *        cc3xx_random entry points into the driver wrapper, we must use
- *        the existing mechahism based on defines for external RNG. Define
- *        it here so that the type is visible for the prototype of
- *        mbedtls_psa_external_get_random()
- */
-#define MBEDTLS_PSA_CRYPTO_EXTERNAL_RNG
-
 #include "cc3xx_psa_api_config.h"
 
 #include "cc3xx_psa_random.h"
