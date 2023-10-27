@@ -46,6 +46,30 @@
       },
       "revId": "ae0a68db9b618340eda4cbfd68c7a645956a7365",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb404068_cbd43635",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/psa_driver_api/include/cc3xx_assert.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-10-27T13:25:47Z",
+      "side": 1,
+      "message": "I think my concern is that the PSA core checks might not cover specific conditions that apply only to the CC3XX driver. All of these specific conditions should be covered by asserts however, so I guess this is acceptable as long as we don\u0027t hit any of the low-level asserts.",
+      "parentUuid": "9aa61b9c_20c76000",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 2
+      },
+      "revId": "ae0a68db9b618340eda4cbfd68c7a645956a7365",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
