@@ -146,6 +146,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "59fc5afa_8c7a7a56",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-27T02:06:14Z",
+      "side": 1,
+      "message": "Hey, why not combining your brilliant ideas together?\n\n    /* Switch to the SPM stack if\n     * the caller is NOT an NS agent\n     * (new SP value in r0 !\u003d 0)\n     */",
+      "parentUuid": "111dafe8_747043f5",
+      "range": {
+        "startLine": 60,
+        "startChar": 48,
+        "endLine": 62,
+        "endChar": 51
+      },
+      "revId": "3b48dbb38f23a9e8d8d984e0b5ebbb0beb5de621",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42240bf8_36102957",
         "filename": "secure_fw/spm/include/tfm_arch.h",
         "patchSetId": 7
