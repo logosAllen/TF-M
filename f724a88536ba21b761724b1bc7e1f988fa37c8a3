@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a1ae2e2_84645730",
+        "filename": "cmake/spe-CMakeLists.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-27T03:27:54Z",
+      "side": 1,
+      "message": "Unnecessary to set it for assemble.py, according to the original mainline code.",
+      "range": {
+        "startLine": 134,
+        "startChar": 32,
+        "endLine": 134,
+        "endChar": 56
+      },
+      "revId": "f724a88536ba21b761724b1bc7e1f988fa37c8a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
