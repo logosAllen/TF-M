@@ -190,6 +190,10 @@ add_link_options(
     -T $<TARGET_OBJECTS:tfm_ns_scatter>
 )
 
+if(NOT CONFIG_TFM_MEMORY_USAGE_QUIET)
+    add_link_options(LINKER:--print-memory-usage)
+endif()
+
 # Specify the linker script used to link `target`.
 # Behaviour for handling linker scripts is so wildly divergent between compilers
 # that this macro is required.
