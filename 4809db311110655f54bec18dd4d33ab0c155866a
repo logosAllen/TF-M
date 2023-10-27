@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dce421ae_7db349ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-27T07:23:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cd6d4e76_ef9d1c71",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 1
+      },
+      "revId": "4809db311110655f54bec18dd4d33ab0c155866a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbdfa1c7_7ddfe42c",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-27T06:01:32Z",
       "side": 1,
       "message": "Better using `CONFIG_SPE_PATH` to avoid confusion.\nIt works on my local tests.",
+      "range": {
+        "startLine": 102,
+        "startChar": 32,
+        "endLine": 102,
+        "endChar": 56
+      },
+      "revId": "4809db311110655f54bec18dd4d33ab0c155866a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81983177_73efabf4",
+        "filename": "cmake/spe-CMakeLists.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-27T07:23:15Z",
+      "side": 1,
+      "message": "CONFIG_SPE_PATH is tf-m-tests specific variable. It should be transparent to TF-M.\n\nThe folder structure of exported files is defined and consumed both by TF-M. Therefore it makes more sense to locate other exported files via the \"relative\" path inside install folder, although they are executed in NSPE build.\n\nIf CONFIG_SPE_PATH is renamed or replaced, we have to update all the related scripts in TF-M accordingly. It should be decoupled.",
+      "parentUuid": "dbdfa1c7_7ddfe42c",
       "range": {
         "startLine": 102,
         "startChar": 32,
