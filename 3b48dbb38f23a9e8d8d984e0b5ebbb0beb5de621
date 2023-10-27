@@ -170,6 +170,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "499d93f3_f3b5a2e4",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-10-27T02:34:31Z",
+      "side": 1,
+      "message": "Thanks for all advices. I should stand by new developers like myself. I\u0027d like give more detailed comments:\n```\n        \"   bl      backend_abi_entering_spm\\n\" /* r0: new SP, r1: new PSPLIM */\n        \"   mrs     r5, psplim              \\n\"\n        \"   mov     r6, sp                  \\n\"\n        \"   cmp     r0, #0                  \\n\" /* Check whether the caller is \n                                                 * NS agent(new SP \u003d\u003d 0) or\n                                                 * secure partition(new SP !\u003d 0)\n                                                 */\n```",
+      "parentUuid": "59fc5afa_8c7a7a56",
+      "range": {
+        "startLine": 60,
+        "startChar": 48,
+        "endLine": 62,
+        "endChar": 51
+      },
+      "revId": "3b48dbb38f23a9e8d8d984e0b5ebbb0beb5de621",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42240bf8_36102957",
         "filename": "secure_fw/spm/include/tfm_arch.h",
         "patchSetId": 7
