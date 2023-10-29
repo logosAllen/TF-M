@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d18afce0_ac123cc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-29T06:32:10Z",
+      "side": 1,
+      "message": "NS build failed in Armclang:\n\n\"tests_reg/build_test/CMakeFiles/tfm_ns_scatter.dir/build_spe/api_ns/platform/linker_scripts/psoc6_ns.o\", line 17 (column 14): Error: L6236E: No section matches selector - no section to be FIRST/LAST.\n\"tests_reg/build_test/CMakeFiles/tfm_ns_scatter.dir/build_spe/api_ns/platform/linker_scripts/psoc6_ns.o\", line 23 (column 12): Error: L6236E: No section matches selector - no section to be FIRST/LAST.\nNot enough information to list image symbols.\nNot enough information to list the image map.",
+      "revId": "a2734c1ef8c9f5c6ab93d84973b21b25bea4c765",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
