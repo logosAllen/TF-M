@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92e7d6c5_64bd1bdf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-30T14:33:25Z",
+      "side": 1,
+      "message": "Hi Joakim, can you please rebase the patch?\n\nSome latest changes:\n- Please put tf-m-tests and psa-arch-tests specific config into separated config files. Please follow: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/24482\n- You can duplicate config.cmake files into ns folders and use ${CMAKE_CURRENT_LIST_DIR} to locate NS install files. You can install ns specific config.cmake for NS build and let NS side include those config.cmake",
+      "revId": "7832082bd83b3b57b279c7c5d7203b8e1985e8e7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
