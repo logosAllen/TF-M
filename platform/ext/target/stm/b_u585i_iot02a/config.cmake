@@ -7,6 +7,13 @@
 # SPDX-License-Identifier: BSD-3-Clause
 #
 #-------------------------------------------------------------------------------
+set(TFM_SYSTEM_PROCESSOR cortex-m33)
+set(TFM_SYSTEM_ARCHITECTURE armv8-m.main)
+set(CRYPTO_HW_ACCELERATOR_TYPE stm)
+add_compile_definitions(
+    STM32U585xx
+    USE_HAL_DRIVER
+)
 
 ########################## BL2 #################################################
 
@@ -34,3 +41,4 @@ set(TFM_MULTI_CORE_TOPOLOGY              OFF)
 set(PLATFORM_HAS_FIRMWARE_UPDATE_SUPPORT ON)
 set(STSAFEA                             ON          CACHE BOOL      "Activate ST SAFE SUPPORT")
 set(MCUBOOT_DATA_SHARING                ON)
+
