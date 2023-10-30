@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87f9b4f0_d596ce49",
+        "filename": "cmake/install.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-30T07:59:40Z",
+      "side": 1,
+      "message": "Hmmm, yeah.\nWe can sort these out in the future.",
+      "parentUuid": "7abf351e_9fd6aff3",
+      "revId": "92a0c06f957b6b5989ed243ebd1aa0eb136b81af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5497e09f_88645d1d",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-10-30T07:53:52Z",
       "side": 1,
       "message": "Perhaps we shall split it from common config cmake later.",
+      "revId": "92a0c06f957b6b5989ed243ebd1aa0eb136b81af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ba2395d_6692e2bd",
+        "filename": "config/spe_config.cmake.in",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-30T07:59:40Z",
+      "side": 1,
+      "message": "Sure, a little bit mess here.",
+      "parentUuid": "5497e09f_88645d1d",
       "revId": "92a0c06f957b6b5989ed243ebd1aa0eb136b81af",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
