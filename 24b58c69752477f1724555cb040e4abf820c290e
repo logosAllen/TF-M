@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa813392_516adeae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-10-30T08:00:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6d53ce7e_067e60f9",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "24b58c69752477f1724555cb040e4abf820c290e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8318412_73d513fd",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-30T07:49:13Z",
       "side": 1,
       "message": "There is a uint64 version seal value in platform, we can define a similar one in SPM and then you dont need these bit operations.",
+      "range": {
+        "startLine": 129,
+        "startChar": 5,
+        "endLine": 129,
+        "endChar": 12
+      },
+      "revId": "24b58c69752477f1724555cb040e4abf820c290e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e08e2b9_16eaeb5e",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-10-30T08:00:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c8318412_73d513fd",
       "range": {
         "startLine": 129,
         "startChar": 5,
