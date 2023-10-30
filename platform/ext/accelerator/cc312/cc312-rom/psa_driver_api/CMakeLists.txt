@@ -5,9 +5,11 @@
 #
 #-------------------------------------------------------------------------------
 
-add_library(cc312_rom_psa_api STATIC)
+set(CC3XX_PSA_TARGET_NAME ${CC3XX_TARGET_NAME}_psa_driver_api)
 
-target_sources(cc312_rom_psa_api
+add_library(${CC3XX_PSA_TARGET_NAME} STATIC)
+
+target_sources(${CC3XX_PSA_TARGET_NAME}
     PRIVATE
         ./src/cc3xx_psa_entropy.c
         ./src/cc3xx_psa_hash.c
@@ -23,16 +25,16 @@ target_sources(cc312_rom_psa_api
         ./src/cc3xx_internal_cipher.c
 )
 
-target_include_directories(cc312_rom_psa_api
+target_include_directories(${CC3XX_PSA_TARGET_NAME}
     PUBLIC
         .
         include
 )
 
-target_link_libraries(cc312_rom_psa_api
+target_link_libraries(${CC3XX_PSA_TARGET_NAME}
     PUBLIC
-        cc312_rom
-        platform_bl1_1_interface
+        ${CC3XX_TARGET_NAME}
+        ${CC3XX_PLATFORM_INTERFACE}
 )
 
 # FixMe: Until the PSA Crypto core of mbed TLS is upgraded to integrate
@@ -40,7 +42,7 @@ target_link_libraries(cc312_rom_psa_api
 #        the existing mechanism based on the following definition and
 #        associated mbedtls_psa_external_get_random() function
 #
-target_compile_definitions(cc312_rom_psa_api
+target_compile_definitions(${CC3XX_PSA_TARGET_NAME}
     PUBLIC
         MBEDTLS_PSA_CRYPTO_EXTERNAL_RNG
 )
