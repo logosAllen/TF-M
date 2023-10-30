@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7abf351e_9fd6aff3",
+        "filename": "cmake/install.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-30T07:53:22Z",
+      "side": 1,
+      "message": "Is it necessary to wrap it with\n\n    if(TEST_PSA_API)",
+      "revId": "92a0c06f957b6b5989ed243ebd1aa0eb136b81af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
