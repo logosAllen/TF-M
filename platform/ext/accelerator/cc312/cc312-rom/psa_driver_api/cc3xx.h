@@ -79,5 +79,11 @@
 #include "cc3xx_psa_hash.h"
 #include "cc3xx_psa_random.h"
 #include "cc3xx_psa_mac.h"
+#include "cc3xx_psa_cipher.h"
+#include "cc3xx_psa_asymmetric_encryption.h"
+#include "cc3xx_psa_asymmetric_signature.h"
+#include "cc3xx_psa_key_agreement.h"
+#include "cc3xx_psa_key_generation.h"
+#include "cc3xx_psa_aead.h"
 
 #endif /* __CC3XX_H__ */
