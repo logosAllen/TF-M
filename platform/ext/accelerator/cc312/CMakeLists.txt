@@ -189,10 +189,23 @@ if (TFM_PARTITION_CRYPTO)
             TFM_PLATFORM: ${TFM_PLATFORM}) for the PSA Cryptoprocessor driver interface due to flash memory constraints.")
     endif()
 
+    option(CC3XX_RUNTIME_ENABLED
+           "EXPERIMENTAL: This variable controls whether the cc312-rom is being used in runtime FW. \
+           Enable it only for testing purposes." OFF)
+
     if (${CC312_LEGACY_DRIVER_API_ENABLED})
         set(CC312_DRIVER_API_TARGET ${CC312_LIB_PREFIX}cc312_mbedtls_api)
     else()
-        set(CC312_DRIVER_API_TARGET ${CC312_LIB_PREFIX}cc312_psa_driver_api)
+        if (${CC3XX_RUNTIME_ENABLED})
+            set(CC312_DRIVER_API_TARGET cc312_rom)
+        else()
+            set(CC312_DRIVER_API_TARGET ${CC312_LIB_PREFIX}cc312_psa_driver_api)
+        endif()
+    endif()
+
+    if (NOT ${CC312_LEGACY_DRIVER_API_ENABLED} AND ${CC3XX_RUNTIME_ENABLED})
+        set(CC3XX_PLATFORM_INTERFACE platform_s)
+        add_subdirectory(cc312-rom)
     endif()
 
     # Adding two targets as link-time dependencies of each other seems bad, but
