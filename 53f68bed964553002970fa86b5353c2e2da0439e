@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64d06b34_5868fc41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-10-31T06:54:04Z",
+      "side": 1,
+      "message": "Let\u0027s take the solution with an extra assembly for now, as it showcases another user scenario for context management.\n\nPlanned to abstract the context management interfaces to expose less interfaces.\n\nOther reviewers please continue to review the patch.",
+      "revId": "53f68bed964553002970fa86b5353c2e2da0439e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
