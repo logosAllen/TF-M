@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "949e3517_f8b4ff3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2023-10-31T15:05:32Z",
+      "side": 1,
+      "message": "I change it",
+      "revId": "d9d25499e5dd90a41317feea0ead0395d210ab73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fec4620d_0ef2f87b",
@@ -31,6 +48,30 @@
       "writtenOn": "2023-10-31T14:55:09Z",
       "side": 1,
       "message": "This change broke build:\n\n    CMake Error at platform/ext/target/stm/b_u585i_iot02a/CMakeLists.txt:9 (cmake_policy):\n    Policy \"CMP0115\" is not known to this version of CMake.\n    \nPerhaps if() shall be added\n\n    if(POLICY CMP0115)\n        cmake_policy(SET CMP0115 OLD)\n    endif()",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 29
+      },
+      "revId": "d9d25499e5dd90a41317feea0ead0395d210ab73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58401093_565ae348",
+        "filename": "platform/ext/target/stm/b_u585i_iot02a/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2023-10-31T15:05:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fec4620d_0ef2f87b",
       "range": {
         "startLine": 9,
         "startChar": 0,
