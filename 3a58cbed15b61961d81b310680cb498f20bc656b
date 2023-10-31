@@ -223,6 +223,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eaed4c4_68c1f79c",
+        "filename": "secure_fw/spm/include/ffm/backend_ipc.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-10-31T09:21:25Z",
+      "side": 1,
+      "message": "cppcheck result:\nWARNING:SINGLE_STATEMENT_DO_WHILE_MACRO: Single statement macros should not use a do {} while (0) loop",
+      "parentUuid": "3128562c_937b4cf6",
+      "range": {
+        "startLine": 17,
+        "startChar": 28,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "3a58cbed15b61961d81b310680cb498f20bc656b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b4b2c02_aa009f41",
