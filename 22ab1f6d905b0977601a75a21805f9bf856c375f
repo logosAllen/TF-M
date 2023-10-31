@@ -1221,6 +1221,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2cd304d3_03940669",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-31T10:08:56Z",
+      "side": 1,
+      "message": "It\u0027s mentioned in `NSPE toolchains` section",
+      "parentUuid": "154f6c5a_57377eee",
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "053c75d2_d426bba1",
         "filename": "docs/building/tfm_build_instruction.rst",
         "patchSetId": 7
@@ -1232,6 +1250,30 @@
       "writtenOn": "2023-10-26T09:56:27Z",
       "side": 1,
       "message": "Unnecessary to specify the output target now.\n\n    cmake --build build_test --\n    \nWill update the document later",
+      "range": {
+        "startLine": 400,
+        "startChar": 32,
+        "endLine": 400,
+        "endChar": 48
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54da2dd6_f07fb145",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-10-31T10:08:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "053c75d2_d426bba1",
       "range": {
         "startLine": 400,
         "startChar": 32,
