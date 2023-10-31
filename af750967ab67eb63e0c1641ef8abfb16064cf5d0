@@ -50,6 +50,24 @@
       "message": "Give me some time to look at this.\n\nInitial look, the nrf9160 and nrf9161 boards should both be covered by nrf91",
       "revId": "af750967ab67eb63e0c1641ef8abfb16064cf5d0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df323566_80121f9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-31T15:52:58Z",
+      "side": 1,
+      "message": "Sorry I should mention that nrf9161 builds fail due to missing definition of RTE_USART##idx##_HWFC during building Driver_USART.c.\n\nPlease help review if anything is wrong.",
+      "parentUuid": "c60bba11_fae08e06",
+      "revId": "af750967ab67eb63e0c1641ef8abfb16064cf5d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
