@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ff39dd0_b122a54e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-31T14:28:47Z",
+      "side": 1,
+      "message": "Hi Michel,\n\nThank you for the port.",
+      "revId": "07ec1915152235355bf35107db473aa179d70a4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88811e98_c3778ba5",
+        "filename": "platform/ext/target/stm/b_u585i_iot02a/config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-31T14:28:47Z",
+      "side": 1,
+      "message": "It can be removed now.",
+      "range": {
+        "startLine": 10,
+        "startChar": 1,
+        "endLine": 17,
+        "endChar": 0
+      },
+      "revId": "07ec1915152235355bf35107db473aa179d70a4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fce149c5_523bcac4",
+        "filename": "platform/ext/target/stm/b_u585i_iot02a/cpuarch.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-10-31T14:28:47Z",
+      "side": 1,
+      "message": "Can you move this set to tests/psa_arch_tests_config.cmake and install the tests directory?\nIt can decouple PSA Arch tests from TF-M config and make configuration more flexible.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 38
+      },
+      "revId": "07ec1915152235355bf35107db473aa179d70a4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
