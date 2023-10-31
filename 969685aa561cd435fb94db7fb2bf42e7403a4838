@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c1b9317_9cd31b8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-10-31T08:56:30Z",
+      "side": 1,
+      "message": "The MHU1_Receiver interrupt should be set as targeting secure explicitly. The current mailbox init function only sets that of the MHU0. See https://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/platform/ext/target/arm/rss/common/tfm_interrupts.c#n67",
+      "revId": "969685aa561cd435fb94db7fb2bf42e7403a4838",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e26e2750_f4c36b50",
