@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "173aad36_97747614",
+        "filename": "platform/ext/target/arm/rss/common/bl1/boot_hal_bl1_2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-11-01T12:36:08Z",
+      "side": 1,
+      "message": "As below, these are sub-platform specific so should be moved out",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 2
+      },
+      "revId": "9017a056493b85fd92efd78ef29a22821bbc67b5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4df55471_08196c03",
+        "filename": "platform/ext/target/arm/rss/common/bl1/boot_hal_bl1_2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-11-01T12:36:08Z",
+      "side": 1,
+      "message": "Since we need this to be part of the derivation, it should be moved out of the ifdef and zero initialized to we can keep the config parameters consistent",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 2
+      },
+      "revId": "9017a056493b85fd92efd78ef29a22821bbc67b5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52860a9b_e66d2d2c",
+        "filename": "platform/ext/target/arm/rss/common/bl1/boot_hal_bl1_2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-11-01T12:36:08Z",
+      "side": 1,
+      "message": "I think this should maybe be `read_debug_state_from_reset_syndrome` now",
+      "range": {
+        "startLine": 106,
+        "startChar": 12,
+        "endLine": 106,
+        "endChar": 37
+      },
+      "revId": "9017a056493b85fd92efd78ef29a22821bbc67b5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f0dafe2_9914944e",
+        "filename": "platform/ext/target/arm/rss/common/bl1/boot_hal_bl1_2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-11-01T12:36:08Z",
+      "side": 1,
+      "message": "This should be moved out to a separate file (or header?) since they need to be sub-platform specific",
+      "range": {
+        "startLine": 127,
+        "startChar": 1,
+        "endLine": 134,
+        "endChar": 35
+      },
+      "revId": "9017a056493b85fd92efd78ef29a22821bbc67b5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
