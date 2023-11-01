@@ -80,6 +80,7 @@ macro(tfm_toolchain_reset_linker_flags)
         --diag_suppress=6304
         # Pattern only matches removed unused sections.
         --diag_suppress=6329
+        --entry=Reset_Handler
     )
 endmacro()
 
