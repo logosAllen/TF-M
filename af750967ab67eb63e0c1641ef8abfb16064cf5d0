@@ -104,6 +104,74 @@
       "parentUuid": "86a86c23_d994ef0c",
       "revId": "af750967ab67eb63e0c1641ef8abfb16064cf5d0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d96a126_92c801ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-11-01T13:40:34Z",
+      "side": 1,
+      "message": "Some of your changes to the PATH is probably making it harder to add the Laird support back. However I think it is time to address this problem of the Laird board and maintenance, so I think it is fine to leave it as is.\n\nI will try to contact the Laird people and come up with a better solution than what we have now, which always leads to regressions in the Laird board.",
+      "revId": "af750967ab67eb63e0c1641ef8abfb16064cf5d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9883254_81cea439",
+        "filename": "platform/ext/target/nordic_nrf/common/core/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-11-01T13:40:34Z",
+      "side": 1,
+      "message": "Remove hw_init.h\nWe don\u0027t want have this feature in the NS application.\nI\u0027ve submitted a fix to the main branch for this.",
+      "revId": "af750967ab67eb63e0c1641ef8abfb16064cf5d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7053cd5_1bd2d189",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf5340/ns/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-11-01T13:40:34Z",
+      "side": 1,
+      "message": "This license change does not make sense. This file is new.",
+      "revId": "af750967ab67eb63e0c1641ef8abfb16064cf5d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cbcbe87_6bc702bf",
+        "filename": "platform/ext/target/nordic_nrf/nrf9160dk_nrf9160/ns/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-11-01T13:40:34Z",
+      "side": 1,
+      "message": "Please fix license, this file is new.",
+      "revId": "af750967ab67eb63e0c1641ef8abfb16064cf5d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
