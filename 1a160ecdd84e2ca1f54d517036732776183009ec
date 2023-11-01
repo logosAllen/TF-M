@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "077dab9d_bc8b2da0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-11-01T03:22:40Z",
+      "side": 1,
+      "message": "It has been verified in local environment. The warnings:\n```\nWarning: L6306W: \u0027~PRES8 (The user did not require code to preserve 8-byte data objects)\u0027 section startup_psoc64_ns.o(RESET) should not use the address of \u0027REQ8 (Code was permitted to depend on the 8-byte aligment of 8-byte data items)\u0027 function Cy_SysIpcPipeIsrCm4.\nWarning: L6306W: \u0027~PRES8 (The user did not require code to preserve 8-byte data objects)\u0027 section startup_psoc64_ns.o(RESET) should not use the address of \u0027REQ8 (Code was permitted to depend on the 8-byte aligment of 8-byte data items)\u0027 function cpuss_interrupts_ipc_8_IRQHandler.\nWarning: L6306W: \u0027~PRES8 (The user did not require code to preserve 8-byte data objects)\u0027 section startup_psoc64_ns.o(RESET) should not use the address of \u0027REQ8 (Code was permitted to depend on the 8-byte aligment of 8-byte data items)\u0027 function Cy_Flash_ResumeIrqHandler.\nWarning: L6306W: \u0027~PRES8 (The user did not require code to preserve 8-byte data objects)\u0027 section startup_psoc64_ns.o(.text) should not use the address of \u0027REQ8 (Code was permitted to depend on the 8-byte aligment of 8-byte data items)\u0027 function Cy_SystemInitFpuEnable.\nWarning: L6306W: \u0027~PRES8 (The user did not require code to preserve 8-byte data objects)\u0027 section startup_psoc64_ns.o(.text) should not use the address of \u0027REQ8 (Code was permitted to depend on the 8-byte aligment of 8-byte data items)\u0027 function SystemInit.\n```\nare solved.",
+      "revId": "1a160ecdd84e2ca1f54d517036732776183009ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
