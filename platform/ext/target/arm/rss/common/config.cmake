@@ -72,12 +72,10 @@ set(TEST_NS_MULTI_CORE                  OFF        CACHE BOOL     "Whether to bu
 
 set(TFM_PXN_ENABLE                      ON         CACHE BOOL     "Use Privileged execute never (PXN)")
 
-set(TFM_PLAT_SPECIFIC_MANIFEST_FILE "${CMAKE_CURRENT_LIST_DIR}/manifest/tfm_manifest_list.yaml" CACHE PATH "Platform specific Secure Partition manifests file")
-configure_file(${TFM_PLAT_SPECIFIC_MANIFEST_FILE} ${CMAKE_BINARY_DIR}/tools/tfm_manifest_list.yaml)
-set(TFM_MANIFEST_LIST                   ${CMAKE_BINARY_DIR}/tools/tfm_manifest_list.yaml CACHE FILEPATH "TF-M native Secure Partition manifests list file")
+set(TFM_MANIFEST_LIST                   "${CMAKE_CURRENT_LIST_DIR}/manifest/tfm_manifest_list.yaml" CACHE PATH "Platform specific Secure Partition manifests file")
 
 # Platform-specific configurations
-set(CONFIG_TFM_USE_TRUSTZONE            OFF)
+set(CONFIG_TFM_USE_TRUSTZONE            ON)
 set(TFM_MULTI_CORE_TOPOLOGY             ON)
 set(MCUBOOT_DATA_SHARING                ON)
 set(TFM_PARTITION_MEASURED_BOOT         ON)
