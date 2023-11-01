@@ -22,6 +22,30 @@
       },
       "revId": "f38456c8367ec272cff3acfea4b5ea7cf25e05e3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "512fa27c_1d67e92f",
+        "filename": "config/tfm_platform.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-11-01T02:32:12Z",
+      "side": 1,
+      "message": "Let\u0027s fix it now.\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/24566",
+      "parentUuid": "9b498dcc_0d2c06af",
+      "range": {
+        "startLine": 13,
+        "startChar": 35,
+        "endLine": 13,
+        "endChar": 48
+      },
+      "revId": "f38456c8367ec272cff3acfea4b5ea7cf25e05e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
