@@ -123,6 +123,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "229a8657_8a2dac5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-01T14:12:11Z",
+      "side": 1,
+      "message": "Thanks Joakim!\nSorry if the paths bring in troubles. We can always keep improving the port, even after merging it back to main branch. The current plan is to figure out if the current implementation is general enough to fit all platforms and bring all platforms together back to main branch.\n\nThe paths do be complex as Nordic platform support package has 3 layers and some config files and path variables are shared between NS/S.\nWe can discuss about the improvement later.",
+      "parentUuid": "2d96a126_92c801ef",
+      "revId": "af750967ab67eb63e0c1641ef8abfb16064cf5d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9883254_81cea439",
@@ -136,6 +154,24 @@
       "writtenOn": "2023-11-01T13:40:34Z",
       "side": 1,
       "message": "Remove hw_init.h\nWe don\u0027t want have this feature in the NS application.\nI\u0027ve submitted a fix to the main branch for this.",
+      "revId": "af750967ab67eb63e0c1641ef8abfb16064cf5d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bf849de_dd69f91c",
+        "filename": "platform/ext/target/nordic_nrf/common/core/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-01T14:12:11Z",
+      "side": 1,
+      "message": "Hmmm, I add it since NS build requires to include it.\nShould I remove the file including it as well?",
+      "parentUuid": "f9883254_81cea439",
       "revId": "af750967ab67eb63e0c1641ef8abfb16064cf5d0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -157,6 +193,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81fa3432_ecc90bfc",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf5340/ns/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-01T14:12:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d7053cd5_1bd2d189",
+      "revId": "af750967ab67eb63e0c1641ef8abfb16064cf5d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cbcbe87_6bc702bf",
@@ -170,6 +224,24 @@
       "writtenOn": "2023-11-01T13:40:34Z",
       "side": 1,
       "message": "Please fix license, this file is new.",
+      "revId": "af750967ab67eb63e0c1641ef8abfb16064cf5d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3db03d5a_bd0ed913",
+        "filename": "platform/ext/target/nordic_nrf/nrf9160dk_nrf9160/ns/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-01T14:12:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3cbcbe87_6bc702bf",
       "revId": "af750967ab67eb63e0c1641ef8abfb16064cf5d0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
