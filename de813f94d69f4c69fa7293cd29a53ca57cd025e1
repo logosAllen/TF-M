@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2244863_306b45ef",
+        "filename": "docs/building/run_tfm_examples_on_arm_platforms.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-11-01T06:55:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f88b56e6_c9ea5b04",
+      "range": {
+        "startLine": 220,
+        "startChar": 55,
+        "endLine": 220,
+        "endChar": 67
+      },
+      "revId": "de813f94d69f4c69fa7293cd29a53ca57cd025e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6873ee52_acf84a9e",
@@ -84,6 +108,30 @@
       "writtenOn": "2023-11-01T03:00:20Z",
       "side": 1,
       "message": "Can you please remove IAR temporarily?",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 13
+      },
+      "revId": "de813f94d69f4c69fa7293cd29a53ca57cd025e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "040e8a1e_d5e6722f",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-11-01T06:55:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52868ecc_d1c5b922",
       "range": {
         "startLine": 96,
         "startChar": 0,
@@ -201,6 +249,30 @@
       "writtenOn": "2023-11-01T03:00:20Z",
       "side": 1,
       "message": "Mbed TLS",
+      "range": {
+        "startLine": 229,
+        "startChar": 2,
+        "endLine": 229,
+        "endChar": 14
+      },
+      "revId": "de813f94d69f4c69fa7293cd29a53ca57cd025e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d857e1c2_bd1324bf",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-11-01T06:55:55Z",
+      "side": 1,
+      "message": "Hmmmm, however, the CMake variable name is `MBEDCRYPTO_PATH`.\nI\u0027d suggest keeping it as is until we rename all `Mbed Crypto` to `Mbed TLS`.",
+      "parentUuid": "80a21640_a568544c",
       "range": {
         "startLine": 229,
         "startChar": 2,
@@ -369,6 +441,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5be1f34e_58b71253",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-11-01T06:55:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b761d0ea_2c76d650",
+      "revId": "de813f94d69f4c69fa7293cd29a53ca57cd025e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7de3d63e_c9232fdb",
@@ -382,6 +472,30 @@
       "writtenOn": "2023-11-01T03:00:20Z",
       "side": 1,
       "message": "It can be removed or re-phrased.\n\n    NSPE toolchain can be different from that used in SPE build.",
+      "range": {
+        "startLine": 329,
+        "startChar": 63,
+        "endLine": 330,
+        "endChar": 30
+      },
+      "revId": "de813f94d69f4c69fa7293cd29a53ca57cd025e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a7d2f19_9d4b5692",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-11-01T06:55:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7de3d63e_c9232fdb",
       "range": {
         "startLine": 329,
         "startChar": 63,
@@ -411,6 +525,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f48e8ba1_5b7e92a5",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-11-01T06:55:55Z",
+      "side": 1,
+      "message": "Can we remove the codes here and simply point the audience to the example?",
+      "parentUuid": "b6115cf9_f7567e09",
+      "revId": "de813f94d69f4c69fa7293cd29a53ca57cd025e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "177d894b_83504811",
         "filename": "docs/building/tfm_build_instruction.rst",
         "patchSetId": 9
@@ -422,6 +554,24 @@
       "writtenOn": "2023-11-01T03:00:20Z",
       "side": 1,
       "message": "Can you also mention that users can select single test suite?",
+      "revId": "de813f94d69f4c69fa7293cd29a53ca57cd025e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54f4f262_53721fed",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-11-01T06:55:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "177d894b_83504811",
       "revId": "de813f94d69f4c69fa7293cd29a53ca57cd025e1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -439,6 +589,30 @@
       "writtenOn": "2023-11-01T03:00:20Z",
       "side": 1,
       "message": "over line limit",
+      "range": {
+        "startLine": 281,
+        "startChar": 95,
+        "endLine": 281,
+        "endChar": 103
+      },
+      "revId": "de813f94d69f4c69fa7293cd29a53ca57cd025e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e50b19e6_58f30556",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-11-01T06:55:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "072af48e_96fae537",
       "range": {
         "startLine": 281,
         "startChar": 95,
@@ -472,6 +646,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b92d9ec_5bd08bc2",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-11-01T06:55:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbfcdbab_0d4cbcf9",
+      "range": {
+        "startLine": 283,
+        "startChar": 29,
+        "endLine": 283,
+        "endChar": 73
+      },
+      "revId": "de813f94d69f4c69fa7293cd29a53ca57cd025e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d00c705b_07f96408",
@@ -489,6 +687,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bbc6c66_115f49f0",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-11-01T06:55:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d00c705b_07f96408",
+      "revId": "de813f94d69f4c69fa7293cd29a53ca57cd025e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dddb139e_643bbad5",
@@ -502,6 +718,24 @@
       "writtenOn": "2023-11-01T03:00:20Z",
       "side": 1,
       "message": "platform specific",
+      "revId": "de813f94d69f4c69fa7293cd29a53ca57cd025e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a527458_c59a2d29",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-11-01T06:55:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dddb139e_643bbad5",
       "revId": "de813f94d69f4c69fa7293cd29a53ca57cd025e1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -570,6 +804,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c49a1481_bc16c6cf",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-11-01T06:55:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0725f1a2_723b24fd",
+      "revId": "de813f94d69f4c69fa7293cd29a53ca57cd025e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b10cff8b_0222a084",
@@ -593,6 +845,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e9bec85_3f404699",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-11-01T06:55:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b10cff8b_0222a084",
+      "range": {
+        "startLine": 597,
+        "startChar": 0,
+        "endLine": 597,
+        "endChar": 16
+      },
+      "revId": "de813f94d69f4c69fa7293cd29a53ca57cd025e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dae9fefd_12dbc8cb",
@@ -606,6 +882,24 @@
       "writtenOn": "2023-11-01T03:00:20Z",
       "side": 1,
       "message": "and named to ``cpuarch.cmake``",
+      "revId": "de813f94d69f4c69fa7293cd29a53ca57cd025e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e83e37dc_daa314c2",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-11-01T06:55:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dae9fefd_12dbc8cb",
       "revId": "de813f94d69f4c69fa7293cd29a53ca57cd025e1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -670,6 +964,30 @@
       "writtenOn": "2023-11-01T03:00:20Z",
       "side": 1,
       "message": "Suggest to keep original folder structure.\n\n    DESTINATION ${INSTALL_PLATFORM_NS_DIR}/ext",
+      "range": {
+        "startLine": 798,
+        "startChar": 51,
+        "endLine": 798,
+        "endChar": 58
+      },
+      "revId": "de813f94d69f4c69fa7293cd29a53ca57cd025e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed20b292_b653bf11",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-11-01T06:55:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09b0e459_ea8384d2",
       "range": {
         "startLine": 798,
         "startChar": 51,
