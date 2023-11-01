@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f88b56e6_c9ea5b04",
+        "filename": "docs/building/run_tfm_examples_on_arm_platforms.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-01T03:00:20Z",
+      "side": 1,
+      "message": "Please remove unnecessary ****",
+      "range": {
+        "startLine": 220,
+        "startChar": 55,
+        "endLine": 220,
+        "endChar": 67
+      },
+      "revId": "de813f94d69f4c69fa7293cd29a53ca57cd025e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6873ee52_acf84a9e",
         "filename": "docs/building/tfm_build_instruction.rst",
         "patchSetId": 9
@@ -19,6 +42,29 @@
         "startChar": 23,
         "endLine": 32,
         "endChar": 35
+      },
+      "revId": "de813f94d69f4c69fa7293cd29a53ca57cd025e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52868ecc_d1c5b922",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-01T03:00:20Z",
+      "side": 1,
+      "message": "Can you please remove IAR temporarily?",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 13
       },
       "revId": "de813f94d69f4c69fa7293cd29a53ca57cd025e1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
@@ -65,6 +111,29 @@
         "startChar": 58,
         "endLine": 190,
         "endChar": 65
+      },
+      "revId": "de813f94d69f4c69fa7293cd29a53ca57cd025e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80a21640_a568544c",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-01T03:00:20Z",
+      "side": 1,
+      "message": "Mbed TLS",
+      "range": {
+        "startLine": 229,
+        "startChar": 2,
+        "endLine": 229,
+        "endChar": 14
       },
       "revId": "de813f94d69f4c69fa7293cd29a53ca57cd025e1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
@@ -141,6 +210,143 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b761d0ea_2c76d650",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-01T03:00:20Z",
+      "side": 1,
+      "message": "It also a config folder now to collect config files.",
+      "revId": "de813f94d69f4c69fa7293cd29a53ca57cd025e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7de3d63e_c9232fdb",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-01T03:00:20Z",
+      "side": 1,
+      "message": "It can be removed or re-phrased.\n\n    NSPE toolchain can be different from that used in SPE build.",
+      "range": {
+        "startLine": 329,
+        "startChar": 63,
+        "endLine": 330,
+        "endChar": 30
+      },
+      "revId": "de813f94d69f4c69fa7293cd29a53ca57cd025e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6115cf9_f7567e09",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-01T03:00:20Z",
+      "side": 1,
+      "message": "Missing linking platform_ns.\n\nBesides it also requires some linker script settings. Might put some pseudo code here.",
+      "revId": "de813f94d69f4c69fa7293cd29a53ca57cd025e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "177d894b_83504811",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-01T03:00:20Z",
+      "side": 1,
+      "message": "Can you also mention that users can select single test suite?",
+      "revId": "de813f94d69f4c69fa7293cd29a53ca57cd025e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "072af48e_96fae537",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-01T03:00:20Z",
+      "side": 1,
+      "message": "over line limit",
+      "range": {
+        "startLine": 281,
+        "startChar": 95,
+        "endLine": 281,
+        "endChar": 103
+      },
+      "revId": "de813f94d69f4c69fa7293cd29a53ca57cd025e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbfcdbab_0d4cbcf9",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-01T03:00:20Z",
+      "side": 1,
+      "message": "platform shall also implement 2 CPU/Arch config files.\n    - a SPE CPU specific ``cpuarch.cmake`` used in SPE build\n    - a NSPE CPU specific config file. Install it to ``\u003cArtifact folder\u003e`` with filename ``cpuarch.cmake`` for NSPE build. See `ns/cpuarch.cmake`_",
+      "range": {
+        "startLine": 283,
+        "startChar": 29,
+        "endLine": 283,
+        "endChar": 73
+      },
+      "revId": "de813f94d69f4c69fa7293cd29a53ca57cd025e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dddb139e_643bbad5",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-01T03:00:20Z",
+      "side": 1,
+      "message": "platform specific",
+      "revId": "de813f94d69f4c69fa7293cd29a53ca57cd025e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "510f5eef_6042227e",
         "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
         "patchSetId": 9
@@ -164,6 +370,63 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0725f1a2_723b24fd",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-01T03:00:20Z",
+      "side": 1,
+      "message": "Please add a note here to reminder readers that\n\n    CMake files used in NSPE build shall define and use paths of installed directories in ``\u003cArtifact folder\u003e``, instead of paths in TF-M platform folder.",
+      "revId": "de813f94d69f4c69fa7293cd29a53ca57cd025e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b10cff8b_0222a084",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-01T03:00:20Z",
+      "side": 1,
+      "message": "Suggest to name it as cpuarch_ns.cmake",
+      "range": {
+        "startLine": 597,
+        "startChar": 0,
+        "endLine": 597,
+        "endChar": 16
+      },
+      "revId": "de813f94d69f4c69fa7293cd29a53ca57cd025e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dae9fefd_12dbc8cb",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-01T03:00:20Z",
+      "side": 1,
+      "message": "and named to ``cpuarch.cmake``",
+      "revId": "de813f94d69f4c69fa7293cd29a53ca57cd025e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cdcfbdae_77c3de04",
         "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
         "patchSetId": 9
@@ -180,6 +443,29 @@
         "startChar": 77,
         "endLine": 715,
         "endChar": 79
+      },
+      "revId": "de813f94d69f4c69fa7293cd29a53ca57cd025e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09b0e459_ea8384d2",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-01T03:00:20Z",
+      "side": 1,
+      "message": "Suggest to keep original folder structure.\n\n    DESTINATION ${INSTALL_PLATFORM_NS_DIR}/ext",
+      "range": {
+        "startLine": 798,
+        "startChar": 51,
+        "endLine": 798,
+        "endChar": 58
       },
       "revId": "de813f94d69f4c69fa7293cd29a53ca57cd025e1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"

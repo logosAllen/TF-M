@@ -1474,6 +1474,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "387095e1_8c9d80f3",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-01T03:00:20Z",
+      "side": 1,
+      "message": "I implement a cpuarch_ns.cmake for PSoC 64.\nWhile this config file is created and installed by vendor dual-core platforms. Vendors can select any name inside TF-M. Just make sure it is installed with name cpuarch.cmake to NSPE.",
+      "parentUuid": "decba37e_bb8d4431",
+      "range": {
+        "startLine": 160,
+        "startChar": 61,
+        "endLine": 160,
+        "endChar": 73
+      },
+      "revId": "22ab1f6d905b0977601a75a21805f9bf856c375f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f81fa006_e18b107d",
         "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
         "patchSetId": 7
