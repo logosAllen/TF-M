@@ -16,6 +16,24 @@
       "message": "Does it also require to update CI environment?\nAny patch to CI?",
       "revId": "f9526cb59e851b7ebe10e0218606383fb96e00ff",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f9b0693_d05d89c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-11-01T09:11:53Z",
+      "side": 1,
+      "message": "Yes, need to wait for CI patch to be approved https://review.trustedfirmware.org/c/ci/dockerfiles/+/24556",
+      "parentUuid": "8103ff78_9e264773",
+      "revId": "f9526cb59e851b7ebe10e0218606383fb96e00ff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
