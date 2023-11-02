@@ -143,6 +143,24 @@
       "parentUuid": "07208649_c121a6a4",
       "revId": "9017a056493b85fd92efd78ef29a22821bbc67b5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec3098ed_518397b6",
+        "filename": "platform/ext/target/arm/rss/common/bl1/boot_hal_bl1_2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-11-02T09:07:58Z",
+      "side": 1,
+      "message": "As a corollary, in production chip mode, RSS debug is disabled, and cannot be enabled.",
+      "parentUuid": "86b3323e_643b726e",
+      "revId": "9017a056493b85fd92efd78ef29a22821bbc67b5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
