@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b07e396_96dc3297",
+        "filename": "platform/ext/common/exception_info.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-02T14:01:26Z",
+      "side": 1,
+      "message": "Is this return still necessary?",
+      "range": {
+        "startLine": 191,
+        "startChar": 4,
+        "endLine": 191,
+        "endChar": 27
+      },
+      "revId": "e9af8d421990b9cb624eb3c1196c5076c99f1c2c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
