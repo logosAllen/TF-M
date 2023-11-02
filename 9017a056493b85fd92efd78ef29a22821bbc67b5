@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57b057df_85351770",
+        "filename": "platform/ext/target/arm/rss/common/bl1/boot_hal_bl1_2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-11-02T11:08:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "173aad36_97747614",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 2
+      },
+      "revId": "9017a056493b85fd92efd78ef29a22821bbc67b5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4df55471_08196c03",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-01T12:36:08Z",
       "side": 1,
       "message": "Since we need this to be part of the derivation, it should be moved out of the ifdef and zero initialized to we can keep the config parameters consistent",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 2
+      },
+      "revId": "9017a056493b85fd92efd78ef29a22821bbc67b5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21b3e0fe_b039b994",
+        "filename": "platform/ext/target/arm/rss/common/bl1/boot_hal_bl1_2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-11-02T11:08:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4df55471_08196c03",
       "range": {
         "startLine": 61,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba8a7302_a9736c07",
+        "filename": "platform/ext/target/arm/rss/common/bl1/boot_hal_bl1_2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-11-02T11:08:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "52860a9b_e66d2d2c",
+      "range": {
+        "startLine": 106,
+        "startChar": 12,
+        "endLine": 106,
+        "endChar": 37
+      },
+      "revId": "9017a056493b85fd92efd78ef29a22821bbc67b5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20da0142_2903275d",
@@ -87,6 +159,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfcff1b6_c8bb9b3f",
+        "filename": "platform/ext/target/arm/rss/common/bl1/boot_hal_bl1_2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-11-02T11:08:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "20da0142_2903275d",
+      "revId": "9017a056493b85fd92efd78ef29a22821bbc67b5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f0dafe2_9914944e",
@@ -100,6 +190,30 @@
       "writtenOn": "2023-11-01T12:36:08Z",
       "side": 1,
       "message": "This should be moved out to a separate file (or header?) since they need to be sub-platform specific",
+      "range": {
+        "startLine": 127,
+        "startChar": 1,
+        "endLine": 134,
+        "endChar": 35
+      },
+      "revId": "9017a056493b85fd92efd78ef29a22821bbc67b5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b94cd207_98f8e2aa",
+        "filename": "platform/ext/target/arm/rss/common/bl1/boot_hal_bl1_2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-11-02T11:08:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1f0dafe2_9914944e",
       "range": {
         "startLine": 127,
         "startChar": 1,
