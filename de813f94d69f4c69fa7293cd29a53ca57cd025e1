@@ -882,6 +882,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03ef5f79_4b6e37fc",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-02T14:53:05Z",
+      "side": 1,
+      "message": "Yep. Based on my own experience, it requires developers to drink enough coffee before writing the NS side make files, especially when NS and S share path variables in common make files.\n\n\u003e is there an easy way to check that we\u0027re building files from the right place in the NS build?\n\nI won\u0027t add a \"Pls drink coffee instead of beer\" note here. Instead, do you think if it is more helpful to suggest developers to keep the same folder structure under NS install folder, as that under TF-M platform code? It might make it easier for developers to copy S build files and rewrite them into NS ones.\n\nAnother practise is to override shard path variables in NS/S cpuarch.cmake/config.cmake, to keep common build files simple.\n\n\u003e Will the build fail if this is done wrong?\n\nIt will always fail according to my port work with other platforms.\nActually build failed more easily and frequently since target/link dependencies shall be specified more clearly, such as startup files shall be public to NS target to override weak common symbols.\nIt is good for NS port actually: it can tell developers which file is really needed by NS and which else shall be removed. In current build system, all include/dependencies are mixed.",
+      "parentUuid": "06626149_00086828",
+      "revId": "de813f94d69f4c69fa7293cd29a53ca57cd025e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b10cff8b_0222a084",
