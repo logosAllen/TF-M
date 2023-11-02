@@ -16,6 +16,24 @@
       "message": "Could you append -G\"Unix Makefiles\" to all cmake, so it will work for both Windows and Linux OSs.",
       "revId": "66074b5143b0af74ee05d00e9c15f9910ff7f58a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d53b62e_daf23173",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 11
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-11-02T08:50:18Z",
+      "side": 1,
+      "message": "\"Unix Makefiles\" will work for Windows? In my experience that is not really true, and you need a specific setup to get this to work.\n\nNinja is what I\u0027ve had the most success with, which is also why we use it in the Zephyr project, and the Nordic SDK.",
+      "parentUuid": "5e3905d1_806b96ad",
+      "revId": "66074b5143b0af74ee05d00e9c15f9910ff7f58a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
