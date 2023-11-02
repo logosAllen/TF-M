@@ -900,6 +900,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a054f37_49573db1",
+        "filename": "docs/integration_guide/platform/porting_tfm_to_a_new_hardware.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-11-02T15:55:07Z",
+      "side": 1,
+      "message": "Thanks, David. I guess as long as we have the instructions here and the build fails if it\u0027s done wrong, that will work. Moving forward, we\u0027re expecting new platforms to use split build from the start rather than porting, so we should be writing this document with that use case at the forefront.",
+      "parentUuid": "03ef5f79_4b6e37fc",
+      "revId": "de813f94d69f4c69fa7293cd29a53ca57cd025e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b10cff8b_0222a084",
