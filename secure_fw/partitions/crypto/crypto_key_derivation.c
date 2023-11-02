@@ -19,6 +19,9 @@
 
 #include "crypto_library.h"
 
+/* Adjust crypto module enablement against PSA_WANT prerequisites */
+#include "crypto_check_config.h"
+
 /*!
  * \addtogroup tfm_crypto_api_shim_layer
  *

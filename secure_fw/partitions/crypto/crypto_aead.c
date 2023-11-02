@@ -17,6 +17,9 @@
 
 #include "crypto_library.h"
 
+/* Adjust crypto module enablement against PSA_WANT prerequisites */
+#include "crypto_check_config.h"
+
 /*!
  * \defgroup tfm_crypto_api_shim_layer Set of functions implementing a thin shim
  *                                  layer between the TF-M Crypto service
