@@ -16,6 +16,23 @@
       "message": "Does it make sense to include the check file in a common place?\nThe #ifndef guard in check file actually prevents running the check multiple times. Perhaps it is unnecessary to put it in every alg file.",
       "revId": "d3788d812652e64145635266a108be75e1178138",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b775a31_5a4a3c49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000830
+      },
+      "writtenOn": "2023-11-02T16:39:19Z",
+      "side": 1,
+      "message": "My concern with this one is that if someone will forget to includecrypto_check_config.h theu will have definition defined while in other files that include this check file it would be removed",
+      "revId": "d3788d812652e64145635266a108be75e1178138",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
