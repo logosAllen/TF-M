@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a032e3a_e5407bb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000046
+      },
+      "writtenOn": "2023-11-02T15:04:00Z",
+      "side": 1,
+      "message": "platform/ext/target/stm/stm32h573i_dk/check_config.cmake can be removed, flash size is large enough to support all tests.",
+      "revId": "7ce6ceca5c942cbe9be74b058dec1f5e112053d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8d85831_91eb055e",
