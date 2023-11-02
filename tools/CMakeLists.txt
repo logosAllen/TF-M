@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2020-2022, Arm Limited. All rights reserved.
+# Copyright (c) 2020-2023, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -9,7 +9,8 @@ cmake_minimum_required(VERSION 3.15)
 find_package(Python3)
 
 ############################### Manifest lists declaration #####################
-list(APPEND MANIFEST_LISTS ${TFM_MANIFEST_LIST})
+configure_file(${TFM_MANIFEST_LIST} ${CMAKE_BINARY_DIR}/tfm_manifest_list.yaml)
+list(APPEND MANIFEST_LISTS ${CMAKE_BINARY_DIR}/tfm_manifest_list.yaml)
 
 if (TFM_EXTRA_MANIFEST_LIST_FILES)
     list(APPEND MANIFEST_LISTS ${TFM_EXTRA_MANIFEST_LIST_FILES})
@@ -65,7 +66,13 @@ foreach(MANIFEST_LIST ${MANIFEST_LISTS})
     foreach(MANIFEST ${MANIFESTS})
         # Convert to absolute paths
         if (NOT IS_ABSOLUTE ${MANIFEST})
-            get_filename_component(MANIFEST "${MANIFEST_LIST_PATH}/${MANIFEST}" ABSOLUTE)
+            # First try relative to the manifest
+            if (EXISTS "${MANIFEST_LIST_PATH}/${MANIFEST}")
+                get_filename_component(MANIFEST "${MANIFEST_LIST_PATH}/${MANIFEST}" ABSOLUTE)
+            # Then try relative to the root TF-M source directory
+            elseif (EXISTS "${CMAKE_SOURCE_DIR}/${MANIFEST}")
+                get_filename_component(MANIFEST "${CMAKE_SOURCE_DIR}/${MANIFEST}" ABSOLUTE)
+            endif()
         endif()
         list(APPEND MANIFEST_FILES ${MANIFEST})
     endforeach()
@@ -170,6 +177,7 @@ add_custom_target(
 # is to run the script at cmake-time.
 execute_process(
     COMMAND ${MANIFEST_COMMAND}
+    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
     RESULT_VARIABLE RET
 )
 
