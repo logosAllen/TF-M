@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2020-2022, Arm Limited. All rights reserved.
+# Copyright (c) 2020-2023, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -9,10 +9,12 @@ cmake_minimum_required(VERSION 3.15)
 find_package(Python3)
 
 ############################### Manifest lists declaration #####################
-list(APPEND MANIFEST_LISTS ${TFM_MANIFEST_LIST})
+configure_file(${TFM_MANIFEST_LIST} ${CMAKE_BINARY_DIR}/tfm_manifest_list.yaml)
+list(APPEND MANIFEST_LISTS ${CMAKE_BINARY_DIR}/tfm_manifest_list.yaml)
 
-if (TFM_EXTRA_MANIFEST_LIST_FILES)
-    list(APPEND MANIFEST_LISTS ${TFM_EXTRA_MANIFEST_LIST_FILES})
+if (TFM_EXTRA_MANIFEST_LIST_FILES AND TFM_EXTRA_MANIFEST_LIST)
+    configure_file(${TFM_EXTRA_MANIFEST_LIST} ${CMAKE_BINARY_DIR}/tfm_extra_manifest_list.yaml)
+    list(APPEND MANIFEST_LISTS ${CMAKE_BINARY_DIR}/tfm_extra_manifest_list.yaml)
 endif()
 
 if (TFM_EXTRAS_REPO_EXTRA_MANIFEST_LIST)
