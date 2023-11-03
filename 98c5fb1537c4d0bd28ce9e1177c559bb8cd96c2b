@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51195af1_f4d9c265",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 13
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-03T03:01:11Z",
+      "side": 1,
+      "message": "I wonder if this doc shall be split into 2 separate files\n\n   - Keep building TF-M secure firmware in this document.\n   - Put tests build into another file.\n   \nIt looks like some developers/users are confused and thought build command line were still the same.\n\nSeparating TF-M S build and NS tests build files aligns with build split implementation.",
+      "revId": "98c5fb1537c4d0bd28ce9e1177c559bb8cd96c2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
