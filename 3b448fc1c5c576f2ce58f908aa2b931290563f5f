@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b258332e_fc482b66",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-03T09:00:38Z",
+      "side": 1,
+      "message": "I see. There is another one for IPC.",
+      "parentUuid": "9a30a12c_eea1fb8c",
+      "range": {
+        "startLine": 143,
+        "startChar": 9,
+        "endLine": 143,
+        "endChar": 27
+      },
+      "revId": "3b448fc1c5c576f2ce58f908aa2b931290563f5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f426cc5e_84058664",
         "filename": "secure_fw/spm/core/backend_sfn.c",
         "patchSetId": 15
@@ -97,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "022d80b8_b6e21c9c",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-03T09:00:38Z",
+      "side": 1,
+      "message": "Does it make more sense to initialize them with some invalid values instead?",
+      "parentUuid": "574aee0d_a6c61781",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 27
+      },
+      "revId": "3b448fc1c5c576f2ce58f908aa2b931290563f5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7668122c_2f9cda55",
         "filename": "secure_fw/spm/include/tfm_arch.h",
         "patchSetId": 15
@@ -132,6 +180,30 @@
       "side": 1,
       "message": "How about \"common_partition_init_entry/func\" and \"ns_agent_init_entry/func\"?",
       "parentUuid": "7668122c_2f9cda55",
+      "range": {
+        "startLine": 147,
+        "startChar": 45,
+        "endLine": 148,
+        "endChar": 80
+      },
+      "revId": "3b448fc1c5c576f2ce58f908aa2b931290563f5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bd47158_748ca97e",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-03T09:00:38Z",
+      "side": 1,
+      "message": "Much better.\n\nHow about:\n\n   - secure_partition_entry\n   - ns_agent_entry",
+      "parentUuid": "3fc2c2a5_9d6605b4",
       "range": {
         "startLine": 147,
         "startChar": 45,
