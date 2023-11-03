@@ -16,6 +16,24 @@
       "message": "Actually I see several problems with this code:\n1. These defines are only defined for tfm_psa_rot_partition_crypto target while #defines from .h files are part of tfm_config, so these cmake values would overwrite .h ones only for tfm_psa_rot_partition_crypto and not for other libs. Which mean that definitions will differ vetween different source siles.\n2. $\u003cBOOL:${CRYPTO_AEAD_MODULE_ENABLED}\u003e has to evaluate tot true or fault and from https://cmake.org/cmake/help/latest/manual/cmake-generator-expressions.7.html it looks like this will evaluate to 0 whenever CRYPTO_AEAD_MODULE_ENABLED is not defined or is 0, so if user specifies -DCRYPTO_AEAD_MODULE_ENABLED\u003dOFF then `CRYPTO_AEAD_MODULE_ENABLED` will just be skipped (because $\u003cBOOL:${CRYPTO_AEAD_MODULE_ENABLED}\u003e evaluated to false) and nothing will be overwritten.",
       "revId": "4697ff312d54806b5391460cf7c5ef4d1893c080",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc53c7d6_dadb4fdf",
+        "filename": "secure_fw/partitions/crypto/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-11-03T09:06:49Z",
+      "side": 1,
+      "message": "Regarding point 1, this was kind of done on purpose because this target is the only one which is affected by these defines; these defines are meant to be internal to crypto service and should not be accessed by any other component\n\nRegarding point 2, you\u0027re right, generator expressions always get me. I need to rework it.\n\nIf you prefer to drop it the previous patch and just go for this it\u0027s ok for me.",
+      "parentUuid": "f35eb854_ce406b0a",
+      "revId": "4697ff312d54806b5391460cf7c5ef4d1893c080",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
