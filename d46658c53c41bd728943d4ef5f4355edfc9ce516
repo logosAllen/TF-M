@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed279cd3_3fceb692",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-11-03T06:28:43Z",
+      "side": 1,
+      "message": "point is to?",
+      "range": {
+        "startLine": 10,
+        "startChar": 40,
+        "endLine": 10,
+        "endChar": 48
+      },
+      "revId": "d46658c53c41bd728943d4ef5f4355edfc9ce516",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "910f3eb2_9f95bb38",
@@ -60,6 +83,52 @@
         "startChar": 0,
         "endLine": 20,
         "endChar": 58
+      },
+      "revId": "d46658c53c41bd728943d4ef5f4355edfc9ce516",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39c1d971_f9416cf1",
+        "filename": "platform/ext/target/arm/rss/common/libraries/sds.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-11-03T06:28:43Z",
+      "side": 1,
+      "message": "The structure header is located at the lower address than the payload. So better switch the order of these two lines to make it more logically make sense.",
+      "range": {
+        "startLine": 195,
+        "startChar": 8,
+        "endLine": 196,
+        "endChar": 50
+      },
+      "revId": "d46658c53c41bd728943d4ef5f4355edfc9ce516",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7b64b5a_bfacc329",
+        "filename": "platform/ext/target/arm/rss/common/libraries/sds.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-11-03T06:28:43Z",
+      "side": 1,
+      "message": "Assignment is already done in line 280",
+      "range": {
+        "startLine": 312,
+        "startChar": 4,
+        "endLine": 312,
+        "endChar": 16
       },
       "revId": "d46658c53c41bd728943d4ef5f4355edfc9ce516",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
