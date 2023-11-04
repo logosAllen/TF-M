@@ -34,6 +34,16 @@ if(CONFIG_PSA_ARCH_TESTS_CONFIG_FILE)
     include(${CONFIG_PSA_ARCH_TESTS_CONFIG_FILE})
 endif()
 
+if(CONFIG_TFM_PROF_CONFIG_FILE)
+    if(NOT IS_ABSOLUTE "${CONFIG_TFM_PROF_CONFIG_FILE}")
+        message(SEND_ERROR "CONFIG_TFM_PROF_CONFIG_FILE is not an absolute path:")
+        message(SEND_ERROR "${CONFIG_TFM_PROF_CONFIG_FILE}")
+        message(SEND_ERROR "Configuration might fail.")
+    endif()
+
+    include(${CONFIG_TFM_PROF_CONFIG_FILE})
+endif()
+
 # Load regression configs overrided by platform
 include(${TARGET_PLATFORM_PATH}/reg_config_override.cmake OPTIONAL)
 
