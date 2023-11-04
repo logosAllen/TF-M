@@ -1,0 +1,11 @@
+#-------------------------------------------------------
+# Copyright (c) 2023, Arm Limited. All rights reserved.
+#
+# SPDX-License-Identifier: BSD-3-Clause
+#-------------------------------------------------------
+
+# This file tracks the recommended tf-m-tools version.
+# Developers should keep the version value up to date to make sure it fits current TF-M version.
+# TF-M does not rely on this file to build.
+
+version=0b49b00
