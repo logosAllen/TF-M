@@ -70,7 +70,10 @@ static fih_int tfm_core_init(void)
     SPMLOG_INFMSG("\033[1;34m[Sec Thread] Secure image initializing!\033[0m\r\n");
 
     SPMLOG_DBGMSGVAL("TF-M isolation level is: ", TFM_ISOLATION_LEVEL);
-
+#if 0
+    SPMLOG_INFMSG("Stopping for debug to connect...");
+    __asm volatile("B .");
+#endif
 #if (CONFIG_TFM_FLOAT_ABI == 2)
     SPMLOG_INFMSG("TF-M Float ABI: Hard\r\n");
 #ifdef CONFIG_TFM_LAZY_STACKING
