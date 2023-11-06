@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d96d577_b2eb866b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-11-06T13:10:34Z",
+      "side": 1,
+      "message": "Thanks for this - Summer could you please double check thanks!",
+      "revId": "eeeb7b550d46f94cbe0166bf6cec1936067a4f6f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2adeac78_8d2864ee",
+        "filename": "secure_fw/partitions/crypto/crypto_check_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-11-06T13:10:34Z",
+      "side": 1,
+      "message": "we can safely remove this check completely, because there are no RNG algorithms that have to be configured at PSA level into the interface i.e. the psa_crypto_init() guarantees that a source of randomness is available for psa_generate_random() to work correctly.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 6
+      },
+      "revId": "eeeb7b550d46f94cbe0166bf6cec1936067a4f6f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
