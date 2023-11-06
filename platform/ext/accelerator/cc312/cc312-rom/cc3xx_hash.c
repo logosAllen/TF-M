@@ -172,15 +172,15 @@ void cc3xx_hash_finalize(uint32_t *res, size_t length)
     assert(((uintptr_t)res & 0b11) == 0);
     /* Check size */
     switch (P_CC3XX->hash.hash_control & 0b1111) {
-        case CC3XX_HASH_ALG_SHA256:
-            assert(length == SHA256_OUTPUT_SIZE);
-            break;
-        case CC3XX_HASH_ALG_SHA224:
-            assert(length == SHA224_OUTPUT_SIZE);
-            break;
-        case CC3XX_HASH_ALG_SHA1:
-            assert(length == SHA1_OUTPUT_SIZE);
-            break;
+    case CC3XX_HASH_ALG_SHA256:
+        assert(length >= SHA256_OUTPUT_SIZE);
+        break;
+    case CC3XX_HASH_ALG_SHA224:
+        assert(length >= SHA224_OUTPUT_SIZE);
+        break;
+    case CC3XX_HASH_ALG_SHA1:
+        assert(length >= SHA1_OUTPUT_SIZE);
+        break;
     }
 
     /* If any data has been input to the hash, the DMA block buf will be
