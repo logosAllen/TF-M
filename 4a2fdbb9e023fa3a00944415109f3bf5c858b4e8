@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29350e85_21b1b607",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-06T06:28:50Z",
+      "side": 1,
+      "message": "Hi Ahmad, Michel, this is the port of stm32h573i_dk on build split.\nBuild passed with Armclang. But GCC build failed with internal compiler error: segment fault.\nCan you please help review it? Thank you.",
+      "revId": "4a2fdbb9e023fa3a00944415109f3bf5c858b4e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
