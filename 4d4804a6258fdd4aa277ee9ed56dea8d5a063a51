@@ -141,6 +141,30 @@
       },
       "revId": "4d4804a6258fdd4aa277ee9ed56dea8d5a063a51",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8d945b3_076cea22",
+        "filename": "docs/building/tfm_build_instruction.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-06T08:26:37Z",
+      "side": 1,
+      "message": "Perhaps it would be better to keep it here.\nThe whole build processes are different. Not only about the build commands, but also about the configs/args.",
+      "parentUuid": "fc4541ae_af0cc1f7",
+      "range": {
+        "startLine": 21,
+        "startChar": 47,
+        "endLine": 21,
+        "endChar": 84
+      },
+      "revId": "4d4804a6258fdd4aa277ee9ed56dea8d5a063a51",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
