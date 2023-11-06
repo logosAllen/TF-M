@@ -331,6 +331,122 @@ psa_status_t tfm_crypto_sfn(const psa_msg_t *msg)
     return PSA_ERROR_GENERIC_ERROR;
 }
 
+const char *group_names[] = {
+    "RANDOM",
+    "KEY_MANAGEMENT",
+    "HASH",
+    "MAC",
+    "CIPHER",
+    "AEAD",
+    "ASYM_SIGN",
+    "ASYM_ENCRYPT",
+    "KEY_DERIVATION",
+};
+
+const char *random_names[] = {
+    "GENERATE_RANDOM"
+};
+
+const char *key_management_names[] = {
+    "GET_KEY_ATTRIBUTES",
+    "RESET_KEY_ATTRIBUTES",
+    "OPEN_KEY",
+    "CLOSE_KEY",
+    "IMPORT_KEY",
+    "DESTROY_KEY",
+    "EXPORT_KEY",
+    "EXPORT_PUBLIC_KEY",
+    "PURGE_KEY",
+    "COPY_KEY",
+    "GENERATE_KEY"
+};
+
+const char *hash_names[] = {
+    "COMPUTE",
+    "COMPARE",
+    "SETUP",
+    "UPDATE",
+    "CLONE",
+    "FINISH",
+    "VERIFY",
+    "ABORT2"
+};
+
+const char *mac_names[] = {
+    "COMPUTE",
+    "VERIFY",
+    "SIGN_SETUP",
+    "VERIFY_SETUP",
+    "UPDATE",
+    "SIGN_FINISH",
+    "VERIFY_FINISH",
+    "ABORT"
+};
+
+const char *cipher_names[] = {
+    "ENCRYPT",
+    "DECRYPT",
+    "ENCRYPT_SETUP",
+    "DECRYPT_SETUP",
+    "GENERATE_IV",
+    "SET_IV",
+    "UPDATE",
+    "FINISH",
+    "ABORT"
+};
+
+const char *aead_names[] = {
+    "ENCRYPT",
+    "DECRYPT",
+    "ENCRYPT_SETUP",
+    "DECRYPT_SETUP",
+    "GENERATE_NONCE",
+    "SET_NONCE",
+    "SET_LENGTHS",
+    "UPDATE_AD",
+    "UPDATE",
+    "FINISH",
+    "VERIFY",
+    "ABORT"
+};
+
+const char *asym_sign_names[] = {
+    "SIGN_MESSAGE",
+    "VERIFY_MESSAGE",
+    "SIGN_HASH",
+    "VERIFY_HASH"
+};
+
+const char *asym_encrypt_names[] = {
+    "ENCRYPT",
+    "DECRYPT"
+};
+
+const char *key_derivation_names[] = {
+    "RAW_KEY_AGREEMENT",
+    "SETUP",
+    "GET_CAPACITY",
+    "SET_CAPACITY",
+    "INPUT_BYTES",
+    "INPUT_KEY",
+    "KEY_AGREEMENT",
+    "OUTPUT_BYTES",
+    "OUTPUT_KEY",
+    "ABORT"
+};
+
+const char **func_names[] = {
+    random_names,
+    key_management_names,
+    hash_names,
+    mac_names,
+    cipher_names,
+    aead_names,
+    asym_sign_names,
+    asym_encrypt_names,
+    key_derivation_names
+};
+
 psa_status_t tfm_crypto_api_dispatcher(psa_invec in_vec[],
                                        size_t in_len,
                                        psa_outvec out_vec[],
@@ -365,33 +481,45 @@ psa_status_t tfm_crypto_api_dispatcher(psa_invec in_vec[],
     }
 
     /* Dispatch to each sub-module based on the Group ID */
+    uint32_t func_id = (((struct tfm_crypto_pack_iovec *)(in_vec[0].base))->function_id >> 8) & 0x00FF;
+    LOG_DBGFMT("[DBG][Crypto] (%s, %s) -> ",
+               group_names[group_id], func_names[group_id][func_id]);
     switch (group_id) {
     case TFM_CRYPTO_GROUP_ID_KEY_MANAGEMENT:
-        return tfm_crypto_key_management_interface(in_vec, out_vec,
+        status = tfm_crypto_key_management_interface(in_vec, out_vec,
                                                    &encoded_key);
+        break;
     case TFM_CRYPTO_GROUP_ID_HASH:
-        return tfm_crypto_hash_interface(in_vec, out_vec);
+        status = tfm_crypto_hash_interface(in_vec, out_vec);
+        break;
     case TFM_CRYPTO_GROUP_ID_MAC:
-        return tfm_crypto_mac_interface(in_vec, out_vec, &encoded_key);
+        status = tfm_crypto_mac_interface(in_vec, out_vec, &encoded_key);
+        break;
     case TFM_CRYPTO_GROUP_ID_CIPHER:
-        return tfm_crypto_cipher_interface(in_vec, out_vec, &encoded_key);
+        status = tfm_crypto_cipher_interface(in_vec, out_vec, &encoded_key);
+        break;
     case TFM_CRYPTO_GROUP_ID_AEAD:
-        return tfm_crypto_aead_interface(in_vec, out_vec, &encoded_key);
+        status = tfm_crypto_aead_interface(in_vec, out_vec, &encoded_key);
+        break;
     case TFM_CRYPTO_GROUP_ID_ASYM_SIGN:
-        return tfm_crypto_asymmetric_sign_interface(in_vec, out_vec,
+        status = tfm_crypto_asymmetric_sign_interface(in_vec, out_vec,
                                                     &encoded_key);
+        break;
     case TFM_CRYPTO_GROUP_ID_ASYM_ENCRYPT:
-        return tfm_crypto_asymmetric_encrypt_interface(in_vec, out_vec,
+        status = tfm_crypto_asymmetric_encrypt_interface(in_vec, out_vec,
                                                        &encoded_key);
+        break;
     case TFM_CRYPTO_GROUP_ID_KEY_DERIVATION:
-        return tfm_crypto_key_derivation_interface(in_vec, out_vec,
+        status = tfm_crypto_key_derivation_interface(in_vec, out_vec,
                                                    &encoded_key);
+        break;
     case TFM_CRYPTO_GROUP_ID_RANDOM:
-        return tfm_crypto_random_interface(in_vec, out_vec);
+        status = tfm_crypto_random_interface(in_vec, out_vec);
+        break;
     default:
         LOG_ERRFMT("[ERR][Crypto] Unsupported request!\r\n");
         return PSA_ERROR_NOT_SUPPORTED;
     }
-
-    return PSA_ERROR_NOT_SUPPORTED;
+    LOG_DBGFMT("%d\r\n", status);
+    return status;
 }
