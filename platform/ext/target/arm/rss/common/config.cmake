@@ -75,10 +75,10 @@ set(TFM_PXN_ENABLE                      ON         CACHE BOOL     "Use Privilege
 set(TFM_MANIFEST_LIST                   "${CMAKE_CURRENT_LIST_DIR}/manifest/tfm_manifest_list.yaml" CACHE PATH "Platform specific Secure Partition manifests file")
 
 # Platform-specific configurations
-set(CONFIG_TFM_USE_TRUSTZONE            ON)
-set(TFM_MULTI_CORE_TOPOLOGY             ON)
-set(MCUBOOT_DATA_SHARING                ON)
-set(TFM_PARTITION_MEASURED_BOOT         ON)
+set(CONFIG_TFM_USE_TRUSTZONE            ON         CACHE BOOL      "Whether to build a trustzone interface for the SPE")
+set(TFM_MULTI_CORE_TOPOLOGY             ON         CACHE BOOL      "Whether to build a core-to-core mailbox interface for the SPE")
+set(MCUBOOT_DATA_SHARING                ON         CACHE BOOL      "Whether to share application-specific data using the boot measurement area")
+set(TFM_PARTITION_MEASURED_BOOT         ON         CACHE BOOL      "Disable Measured boot partition")
 
 set(RSS_AMOUNT                          1          CACHE STRING  "Amount of RSSes in the system")
 
