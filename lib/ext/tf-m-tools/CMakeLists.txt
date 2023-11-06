@@ -6,7 +6,7 @@
 #-------------------------------------------------------------------------------
 
 set(TFM_TOOLS_PATH          "DOWNLOAD"     CACHE PATH   "Path to tf-m-tools (or DOWNLOAD to fetch automatically)")
-set(TFM_TOOLS_VERSION       "0b49b00"      CACHE STRING "The version of tf-m-tools to use")
+set(TFM_TOOLS_VERSION       "d1522f5"      CACHE STRING "The version of tf-m-tools to use")
 
 fetch_remote_library(
     LIB_NAME                tfm_tools_repo
