@@ -270,9 +270,12 @@ install(EXPORT tfm-config
         FILE spe_export.cmake
         DESTINATION ${INSTALL_CMAKE_DIR})
 
-configure_file(${CMAKE_SOURCE_DIR}/config/spe_config.cmake.in
-               ${INSTALL_CMAKE_DIR}/spe_config.cmake @ONLY)
+install(FILES ${CMAKE_SOURCE_DIR}/config/spe_config.cmake
+        DESTINATION ${INSTALL_CMAKE_DIR})
 
 # Toolchain utils
 install(FILES       cmake/set_extensions.cmake
+        DESTINATION ${INSTALL_CMAKE_DIR})
+
+install(FILES ${CMAKE_BINARY_DIR}/CMakeCache.txt
         DESTINATION ${INSTALL_CMAKE_DIR})

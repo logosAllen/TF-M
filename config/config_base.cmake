@@ -55,6 +55,8 @@ set(BL1                                 OFF         CACHE BOOL      "Whether to 
 set(BL2                                 ON          CACHE BOOL      "Whether to build BL2")
 set(NS_EVALUATION_APP_PATH              ""          CACHE PATH      "Path to TFM NS Evaluation Application")
 
+set(CONFIG_TFM_USE_TRUSTZONE            ON          CACHE BOOL      "Whether to build a trustzone interface for the SPE")
+set(TFM_MULTI_CORE_TOPOLOGY             OFF         CACHE BOOL      "Whether to build a core-to-core mailbox interface for the SPE")
 set(TFM_ISOLATION_LEVEL                 1           CACHE STRING    "Isolation level")
 set(PSA_FRAMEWORK_HAS_MM_IOVEC          OFF         CACHE BOOL      "Enable MM-IOVEC")
 set(TFM_PROFILE                         ""          CACHE STRING    "Profile to use")
