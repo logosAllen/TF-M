@@ -93,6 +93,30 @@
       },
       "revId": "571e9f780f77612342038f62987c8fa0f66d2a1f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22217f5b_7813a3db",
+        "filename": "lib/ext/tf-m-tools/CMakeLists.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-11-06T10:00:09Z",
+      "side": 1,
+      "message": "I think CI downloads the latest if version is absent?",
+      "parentUuid": "c251a96e_8c53582a",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "571e9f780f77612342038f62987c8fa0f66d2a1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
