@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52d1ca5c_12c29d90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2023-11-06T17:10:30Z",
+      "side": 1,
+      "message": "It\u0027s set here: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/24137/1/platform/ext/target/arm/rss/common/tfm_interrupts.c#104",
+      "parentUuid": "2c1b9317_9cd31b8f",
+      "revId": "969685aa561cd435fb94db7fb2bf42e7403a4838",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e26e2750_f4c36b50",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-10-16T12:28:22Z",
       "side": 1,
       "message": "I think this error message would be better if it specified that the MHU device didn\u0027t have enough channels.",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 2
+      },
+      "revId": "969685aa561cd435fb94db7fb2bf42e7403a4838",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f85520ec_decf4047",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/mhu_wrapper_v2_x.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2023-11-06T17:10:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e26e2750_f4c36b50",
       "range": {
         "startLine": 116,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93969ed8_c393f003",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/mhu_wrapper_v2_x.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2023-11-06T17:10:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "706913d1_60b7ee2b",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 2
+      },
+      "revId": "969685aa561cd435fb94db7fb2bf42e7403a4838",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3599f701_3e6b2c02",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-10-16T12:28:22Z",
       "side": 1,
       "message": "Might want to rename to make clear which security state this MHU goes to",
+      "range": {
+        "startLine": 57,
+        "startChar": 7,
+        "endLine": 57,
+        "endChar": 20
+      },
+      "revId": "969685aa561cd435fb94db7fb2bf42e7403a4838",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf12cf73_a8df9d4b",
+        "filename": "platform/ext/target/arm/rss/tc/device/host_device_definition.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2023-11-06T17:10:30Z",
+      "side": 1,
+      "message": "Good idea, updated for both TC and Kronos.\nDone",
+      "parentUuid": "3599f701_3e6b2c02",
       "range": {
         "startLine": 57,
         "startChar": 7,
