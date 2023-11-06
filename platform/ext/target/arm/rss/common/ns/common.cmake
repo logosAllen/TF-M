@@ -109,7 +109,7 @@ if (RSS_XIP)
         COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/../image_signing/scripts/wrapper/wrapper.py
             -v ${MCUBOOT_IMAGE_VERSION_NS}
             --layout $<TARGET_OBJECTS:signing_layout_ns>
-            -k ${MCUBOOT_KEY_NS}
+            --key ${CMAKE_CURRENT_SOURCE_DIR}/image_signing/keys/image_ns_signing_private_key.pem
             --public-key-format $<IF:$<BOOL:${MCUBOOT_HW_KEY}>,full,hash>
             --align ${MCUBOOT_ALIGN_VAL}
             --pad
@@ -118,10 +118,10 @@ if (RSS_XIP)
             -s ${MCUBOOT_SECURITY_COUNTER_NS}
             -L ${MCUBOOT_ENC_KEY_LEN}
             -d \"\(0, ${MCUBOOT_S_IMAGE_MIN_VER}\)\"
-            ${CMAKE_BINARY_DIR}/bin/tfm_ns_sic_tables.bin
             $<$<STREQUAL:${MCUBOOT_UPGRADE_STRATEGY},OVERWRITE_ONLY>:--overwrite-only>
-            $<$<BOOL:${MCUBOOT_ENC_IMAGES}>:-E${MCUBOOT_KEY_ENC}>
+            $<$<BOOL:${MCUBOOT_ENC_IMAGES}>:-E${CMAKE_CURRENT_SOURCE_DIR}/image_signing/keys/image_enc_key.pem>
             $<$<BOOL:${MCUBOOT_MEASURED_BOOT}>:--measured-boot-record>
+            ${CMAKE_BINARY_DIR}/bin/tfm_ns_sic_tables.bin
             ${CMAKE_CURRENT_BINARY_DIR}/tfm_ns_sic_tables_signed.bin
         COMMAND ${CMAKE_COMMAND} -E copy
         ${CMAKE_CURRENT_BINARY_DIR}/tfm_ns_sic_tables_signed.bin ${CMAKE_BINARY_DIR}/bin
