@@ -16,6 +16,23 @@
       "message": "Not sure if it makes sense to add the following as their own PSA_WANT configurations or not:\nPSA_ALG_RSA_PKCS1V15_SIGN_RAW\nPSA_ALG_RSA_PSS_ANY_SALT\nPSA_ALG_ECDSA_ANY",
       "revId": "bb1feffb7193d6e0f95bffeac68b9e73368fc112",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3c7f3cb_6014c162",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-11-06T16:21:11Z",
+      "side": 1,
+      "message": "For anyone wondering.\n\nWe have support in our cc3xx driver, but we cannot enable it alone in TF-M without triggering one of these check-config checks.\nSo we need to have PURE_EDDSA to be acceptable to enable the assymetric sign module in TF-M.",
+      "revId": "bb1feffb7193d6e0f95bffeac68b9e73368fc112",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
