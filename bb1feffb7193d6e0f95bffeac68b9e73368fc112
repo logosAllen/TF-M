@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "766c17b2_71ff8ff9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-11-06T16:19:45Z",
+      "side": 1,
+      "message": "Not sure if it makes sense to add the following as their own PSA_WANT configurations or not:\nPSA_ALG_RSA_PKCS1V15_SIGN_RAW\nPSA_ALG_RSA_PSS_ANY_SALT\nPSA_ALG_ECDSA_ANY",
+      "revId": "bb1feffb7193d6e0f95bffeac68b9e73368fc112",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
