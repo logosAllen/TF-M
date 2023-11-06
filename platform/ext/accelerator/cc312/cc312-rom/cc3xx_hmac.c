@@ -128,12 +128,12 @@ cc3xx_err_t cc3xx_hmac_set_key(
     const uint8_t *p_key = key;
     size_t key_length = key_size;
 
-    err = cc3xx_hash_init(alg);
-    if (err != CC3XX_ERR_SUCCESS) {
-        return err;
-    }
-
     if (key_size > CC3XX_HMAC_BLOCK_SIZE) {
+        err = cc3xx_hash_init(alg);
+        if (err != CC3XX_ERR_SUCCESS) {
+            return err;
+        }
+
         /* hash the key to L bytes */
         err = cc3xx_hash_update_input(key, key_size);
         if (err != CC3XX_ERR_SUCCESS) {
@@ -141,9 +141,9 @@ cc3xx_err_t cc3xx_hmac_set_key(
         }
         p_key = (const uint8_t *)hash_key_output;
         key_length = CC3XX_HASH_LENGTH(alg);
-    }
 
-    cc3xx_hash_finalize(hash_key_output, sizeof(hash_key_output));
+        cc3xx_hash_finalize(hash_key_output, sizeof(hash_key_output));
+    }
 
     /* K ^ ipad */
     for (idx = 0; idx < key_length; idx++) {
