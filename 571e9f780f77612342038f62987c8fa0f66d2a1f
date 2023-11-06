@@ -45,6 +45,30 @@
       },
       "revId": "571e9f780f77612342038f62987c8fa0f66d2a1f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ece13c2_d8c25c82",
+        "filename": "lib/ext/tf-m-tools/CMakeLists.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-11-06T09:53:28Z",
+      "side": 1,
+      "message": "I think we can remove it for the time being.\nThe `TFM_TOOLS_PATH` can be passed from the command line.\nAnd I even don\u0027t think we need to keep a `version.txt`, do we?\nThe profiling is focusing on the PSA APIs, which do not change a lot.",
+      "parentUuid": "03508f70_7ad216b5",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "571e9f780f77612342038f62987c8fa0f66d2a1f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
