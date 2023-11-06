@@ -79,9 +79,16 @@ enum tfm_plat_err_t comms_permissions_memory_check(uint64_t host_ptr,
     }
 
     /* Is fully within the Non-secure RAM */
-    if (host_ptr >= 0x6000000 && host_ptr + size < 0x6080000) {
+    if (host_ptr >= 0x6000000  && host_ptr + size < 0x6080000) {
         return TFM_PLAT_ERR_SUCCESS;
     }
+
+#ifdef TFM_PARTITION_DPE
+    /* Is fully within the Non-secure SDRAM (BL33) */
+    if (host_ptr >= 0x80000000 && host_ptr + size < 0xf8ffffff) {
+        return TFM_PLAT_ERR_SUCCESS;
+    }
+#endif /* TFM_PARTITION_DPE */
 
     invalid_region_counter++;
     counter_check();
