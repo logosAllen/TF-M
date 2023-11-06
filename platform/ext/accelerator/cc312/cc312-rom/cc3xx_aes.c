@@ -90,8 +90,9 @@ static cc3xx_err_t set_key(cc3xx_aes_key_id_t key_id, const uint32_t *key,
     volatile uint32_t *hw_key_buf_ptr;
     size_t key_word_size = 4 + (key_size * 2);
 
-#if defined(CC3XX_CONFIG_AES_CCM_ENABLE) && defined(CC3XX_CONFIG_AES_TUNNELLING_ENABLE)
+#if !defined(CC3XX_CONFIG_AES_CCM_ENABLE) || !defined(CC3XX_CONFIG_AES_TUNNELLING_ENABLE)
     if (is_tun1) {
+        assert(0); /* Wrong programming for this driver configuration */
         return CC3XX_ERR_INVALID_STATE;
     }
 #endif /* defined(CC3XX_CONFIG_AES_CCM_ENABLE) && defined(CC3XX_CONFIG_AES_TUNNELLING_ENABLE) */
