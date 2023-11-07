@@ -65,6 +65,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69ca8787_8f6b2bd2",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-11-07T06:46:56Z",
+      "side": 1,
+      "message": "I would like to recall as p_seal will be reused in next patch. I can combine the p_statctx lines and combine p_seal lines. p_seal can be kept.",
+      "parentUuid": "3e044438_89652f41",
+      "range": {
+        "startLine": 125,
+        "startChar": 16,
+        "endLine": 125,
+        "endChar": 42
+      },
+      "revId": "78fe868d370d1ad2165c8ac73f799d95aa36dcaa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9dcf189d_4d39a48b",
