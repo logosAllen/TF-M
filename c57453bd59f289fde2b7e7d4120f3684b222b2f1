@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e473a074_2f2368f6",
+        "filename": "cmake/spe-CMakeLists.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-11-07T04:59:38Z",
+      "side": 1,
+      "message": "The key name does not match with the installed one.\nI guess that\u0027s why CI is failing.\nWhich one should be used?",
+      "range": {
+        "startLine": 192,
+        "startChar": 97,
+        "endLine": 192,
+        "endChar": 114
+      },
+      "revId": "c57453bd59f289fde2b7e7d4120f3684b222b2f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
