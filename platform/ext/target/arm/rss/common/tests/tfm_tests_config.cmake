@@ -8,3 +8,7 @@
 # CFB mode is not supported by CC312
 set(TFM_CRYPTO_TEST_ALG_CFB             OFF        CACHE BOOL     "Test CFB cryptography mode")
 set(TEST_NS_MULTI_CORE                  OFF        CACHE BOOL     "Whether to build NS regression multi-core tests")
+
+# NS images are required
+set(RSS_LOAD_NS_IMAGE                   ON         CACHE BOOL     "Whether to load an NS image")
+set(CONFIG_TFM_USE_TRUSTZONE            ON)
