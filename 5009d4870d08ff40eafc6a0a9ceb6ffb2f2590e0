@@ -70,6 +70,30 @@
       },
       "revId": "5009d4870d08ff40eafc6a0a9ceb6ffb2f2590e0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3113832b_113d6129",
+        "filename": "config/tfm_profiling.cmake",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-11-07T05:32:43Z",
+      "side": 1,
+      "message": "So I should move the check to where? LOG_LEVEL should alse be checked when profiling is enabled.",
+      "parentUuid": "b8663755_3640b070",
+      "range": {
+        "startLine": 12,
+        "startChar": 8,
+        "endLine": 12,
+        "endChar": 178
+      },
+      "revId": "5009d4870d08ff40eafc6a0a9ceb6ffb2f2590e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
