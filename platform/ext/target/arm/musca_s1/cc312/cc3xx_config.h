@@ -29,10 +29,10 @@
 #define CC3XX_CONFIG_AES_ECB_ENABLE
 
 /* Whether the AES CBC support is enabled */
-/* #define CC3XX_CONFIG_AES_CBC_ENABLE */
+#define CC3XX_CONFIG_AES_CBC_ENABLE
 
 /* Whether the AES GCM support is enabled */
-/* #define CC3XX_CONFIG_AES_GCM_ENABLE */
+#define CC3XX_CONFIG_AES_GCM_ENABLE
 /* #define CC3XX_CONFIG_AES_GCM_VARIABLE_IV_ENABLE */
 
 /* Whether the AES CMAC support is enabled */
@@ -49,7 +49,7 @@
 /* Whether an external key-loader should be invoked instead of the standard AES
  * hardware key loading mechanism
  */
-//#define CC3XX_CONFIG_AES_EXTERNAL_KEY_LOADER
+/* #define CC3XX_CONFIG_AES_EXTERNAL_KEY_LOADER */
 
 /* Whether CHACHA is enabled */
 /* #define CC3XX_CONFIG_CHACHA_ENABLE */
@@ -58,7 +58,7 @@
 /* #define CC3XX_CONFIG_CHACHA_POLY1305_ENABLE */
 
 /* Whether DMA remapping is enabled */
-#define CC3XX_CONFIG_DMA_REMAP_ENABLE
+/* #define CC3XX_CONFIG_DMA_REMAP_ENABLE */
 
 /* Whether CC will WFI instead of busy-wait looping while waiting for crypto
  * operations to complete.
