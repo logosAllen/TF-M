@@ -22,6 +22,22 @@ target_compile_definitions(platform_region_defs
     INTERFACE
         $<$<BOOL:${TFM_S_REG_TEST}>:TFM_S_REG_TEST>
 )
+
+# The Armv6-M MPU requires that the MPU regions be aligned to the region sizes.
+# The minimal region size is 0x100 bytes.
+#
+# The alignments have to be a power of two and ideally bigger than the section size (which
+# can be checked in the map file).
+# In some cases (TFM_UNPRIV_CODE), the alignment value is smaller than the actual section
+# size to save memory. In that case, multiple MPU region has to be configured to cover it.
+target_compile_definitions(platform_region_defs
+    INTERFACE
+        TFM_LINKER_UNPRIV_CODE_ALIGNMENT=0x10000
+        TFM_LINKER_PSA_ROT_LINKER_CODE_ALIGNMENT=0x2000
+        TFM_LINKER_APP_ROT_LINKER_CODE_ALIGNMENT=0x2000
+        TFM_LINKER_APP_ROT_LINKER_DATA_ALIGNMENT=0x2000
+        TFM_LINKER_SP_META_PTR_ALIGNMENT=0x100
+)
 #========================= Platform common defs ===============================#
 
 # Specify the location of platform specific build dependencies.
