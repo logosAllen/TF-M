@@ -1036,6 +1036,11 @@ cc3xx_err_t cc3xx_aes_finish(uint32_t *tag, size_t *size)
         break;
     }
 
+    /* Get the size before any tag is produced */
+    if (size != NULL) {
+        *size = cc3xx_aes_get_current_output_size();
+    }
+
     switch (aes_state.mode) {
 #ifdef CC3XX_CONFIG_AES_GCM_ENABLE
     case CC3XX_AES_MODE_GCM:
@@ -1054,10 +1059,6 @@ cc3xx_err_t cc3xx_aes_finish(uint32_t *tag, size_t *size)
         break;
     default:
         break;
-    }
-
-    if (size != NULL) {
-        *size = cc3xx_aes_get_current_output_size();
     }
 
     cc3xx_aes_uninit();
