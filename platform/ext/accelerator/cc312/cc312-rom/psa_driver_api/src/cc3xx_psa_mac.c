@@ -210,7 +210,11 @@ static psa_status_t hmac_setup(struct cc3xx_hmac_state_t *state,
 
     err = cc3xx_hmac_set_key(state, key_buffer, key_buffer_size, hash_alg_cc);
     if (err != CC3XX_ERR_SUCCESS) {
-        return PSA_ERROR_HARDWARE_FAILURE; /* ToDo: Map from CC3XX to PSA */
+        if (err == CC3XX_ERR_NOT_IMPLEMENTED) {
+            return PSA_ERROR_NOT_SUPPORTED;
+        } else {
+            return PSA_ERROR_HARDWARE_FAILURE; /* ToDo: Map from CC3XX to PSA */
+        }
     }
 
     cc3xx_hmac_set_tag_length(state, tag_len);
