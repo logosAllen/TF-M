@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "684e6757_018437cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-11-07T11:45:47Z",
+      "side": 1,
+      "message": "Looks like profile type small and medium triggers one of the build errors now.\nThis is because I removed CCM from the list of cipher algs, because this is an AEAD algorithm.\nThere appears to be no PSA_WANT for any of the PSA Ciphers enabled in the mbedcrypto config headers.",
+      "revId": "82d6bd1ef5cb67480511143a1ceadbff9be42ebd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
