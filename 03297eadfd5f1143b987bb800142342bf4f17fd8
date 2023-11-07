@@ -86,6 +86,24 @@
       "parentUuid": "bfd06038_22ec552d",
       "revId": "03297eadfd5f1143b987bb800142342bf4f17fd8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d628cc3_a423b71f",
+        "filename": "platform/ext/target/arm/rss/tc/preload.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-11-07T11:31:36Z",
+      "side": 1,
+      "message": "Could you manually trigger the CI test run? I think it should work fine now",
+      "parentUuid": "dcb1429b_b24d73e0",
+      "revId": "03297eadfd5f1143b987bb800142342bf4f17fd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
