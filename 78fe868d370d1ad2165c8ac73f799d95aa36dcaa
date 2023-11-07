@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45a6e9f4_55c805eb",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-11-07T06:25:48Z",
+      "side": 1,
+      "message": "Can this be simplified to \n```\n*((uint64_t *)(p_statctx + 1)) \u003d TFM_STACK_SEAL_VALUE_64;\n```\n\nAt least, should the two lines with `p_seal` be put together?\n\nPlease re-organize these 4 lines of code.",
+      "range": {
+        "startLine": 125,
+        "startChar": 16,
+        "endLine": 125,
+        "endChar": 42
+      },
+      "revId": "78fe868d370d1ad2165c8ac73f799d95aa36dcaa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9dcf189d_4d39a48b",
         "filename": "secure_fw/spm/include/tfm_core_trustzone.h",
         "patchSetId": 9
