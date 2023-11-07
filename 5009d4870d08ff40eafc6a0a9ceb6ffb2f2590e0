@@ -118,6 +118,30 @@
       },
       "revId": "5009d4870d08ff40eafc6a0a9ceb6ffb2f2590e0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29b3c243_e3042c82",
+        "filename": "config/tfm_profiling.cmake",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-11-07T05:53:26Z",
+      "side": 1,
+      "message": "I have removed the config.cmake in profiling repo. I think it is not required. As we give the usage in the doc, I think we don\u0027t need to check the input in command line then. Let me remove this file.",
+      "parentUuid": "02c78727_7552f45e",
+      "range": {
+        "startLine": 12,
+        "startChar": 8,
+        "endLine": 12,
+        "endChar": 178
+      },
+      "revId": "5009d4870d08ff40eafc6a0a9ceb6ffb2f2590e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
