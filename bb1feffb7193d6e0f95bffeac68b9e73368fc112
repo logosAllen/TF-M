@@ -51,6 +51,75 @@
       "parentUuid": "766c17b2_71ff8ff9",
       "revId": "bb1feffb7193d6e0f95bffeac68b9e73368fc112",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e05c2c88_5253fc82",
+        "filename": "secure_fw/partitions/crypto/crypto_check_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-11-07T03:20:25Z",
+      "side": 1,
+      "message": "For cipher module, you miss the ccm",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 32
+      },
+      "revId": "bb1feffb7193d6e0f95bffeac68b9e73368fc112",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09952b5d_24bf102a",
+        "filename": "secure_fw/partitions/crypto/crypto_check_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-11-07T03:20:25Z",
+      "side": 1,
+      "message": "it is not standard definition, please double check it ~",
+      "range": {
+        "startLine": 53,
+        "startChar": 14,
+        "endLine": 53,
+        "endChar": 35
+      },
+      "revId": "bb1feffb7193d6e0f95bffeac68b9e73368fc112",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83930431_4a691903",
+        "filename": "secure_fw/partitions/crypto/crypto_check_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-11-07T03:20:25Z",
+      "side": 1,
+      "message": "duplicated with line 55",
+      "range": {
+        "startLine": 57,
+        "startChar": 14,
+        "endLine": 57,
+        "endChar": 30
+      },
+      "revId": "bb1feffb7193d6e0f95bffeac68b9e73368fc112",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
