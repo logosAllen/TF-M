@@ -22,6 +22,30 @@
       },
       "revId": "5009d4870d08ff40eafc6a0a9ceb6ffb2f2590e0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14f03038_f46b6eab",
+        "filename": "config/tfm_profiling.cmake",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-11-07T05:14:51Z",
+      "side": 1,
+      "message": "Yes. As we removed the config file which help set the lists, it should give a basic remind to users.",
+      "parentUuid": "e49fd123_2626be00",
+      "range": {
+        "startLine": 12,
+        "startChar": 8,
+        "endLine": 12,
+        "endChar": 178
+      },
+      "revId": "5009d4870d08ff40eafc6a0a9ceb6ffb2f2590e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
