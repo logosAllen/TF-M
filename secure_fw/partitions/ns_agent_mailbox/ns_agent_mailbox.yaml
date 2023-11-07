@@ -20,7 +20,9 @@
     {
       "source": "MAILBOX_IRQ",
       "name": "MAILBOX",
-      "handling": "SLIH"
+      "handling": "SLIH",
+      "client_id_base": "0x0010",
+      "client_id_limit": "0x0020",
     }
   ],
 }

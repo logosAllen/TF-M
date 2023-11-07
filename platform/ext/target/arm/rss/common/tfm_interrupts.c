@@ -70,6 +70,10 @@ enum tfm_hal_status_t mailbox_irq_init(void *p_pt,
     NVIC_ClearTargetState(CMU_MHU0_Receiver_IRQn);
     NVIC_DisableIRQ(CMU_MHU0_Receiver_IRQn);
 
+    if (tfm_multi_core_hal_register_client_id_range(0, p_ildi->client_id_base, p_ildi->client_id_limit)
+        != TFM_PLAT_ERR_SUCCESS) {
+        return TFM_HAL_ERROR_INVALID_INPUT;
+    }
     return TFM_HAL_SUCCESS;
 }
 #endif /* TFM_MULTI_CORE_TOPOLOGY */

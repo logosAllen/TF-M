@@ -268,12 +268,18 @@ const struct partition_{{manifest.name|lower}}_load_info_t {{manifest.name|lower
         {% else %}
             {% set irq_info.signal = irq.name + "_SIGNAL" %}
         {% endif %}
+        {% if manifest.ns_agent is sameas true %}
+            {% set irq_info.client_id_base = irq.client_id_base %}
+            {% set irq_info.client_id_limit = irq.client_id_limit %}
+        {% endif %}
         {
             .init = {{irq_info.source_symbol + "_init"}},
             .flih_func = {{irq_info.flih_func}},
             .pid = {{manifest.name}},
             .source = {{irq_info.source}},
             .signal = {{irq_info.signal}},
+            .client_id_base = {{irq_info.client_id_base}},
+            .client_id_limit = {{irq_info.client_id_limit}},
         },
     {% endfor %}
     },

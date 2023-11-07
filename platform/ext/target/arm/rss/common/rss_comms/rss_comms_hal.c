@@ -16,11 +16,20 @@
 #include "rss_comms_protocol.h"
 #include <string.h>
 
+#define MAX_MAILBOX_NUMBER  1
+
+struct client_id_region_t {
+    uint16_t base;
+    uint16_t limit;
+};
+
 /* Declared statically to avoid using huge amounts of stack space. Maybe revisit
  * if functions not being reentrant becomes a problem.
  */
 static __ALIGNED(4) struct serialized_psa_msg_t msg;
 static __ALIGNED(4) struct serialized_psa_reply_t reply;
+
+static struct client_id_region_t client_id_regions[MAX_MAILBOX_NUMBER];
 
 TFM_POOL_DECLARE(req_pool, sizeof(struct client_request_t),
                  RSS_COMMS_MAX_CONCURRENT_REQ);
@@ -139,6 +148,39 @@ enum tfm_plat_err_t tfm_multi_core_hal_reply(struct client_request_t *req)
 out:
     tfm_pool_free(req_pool, req);
     return err;
+}
+
+enum tfm_plat_err_t tfm_multi_core_hal_register_client_id_range(uint8_t source_index,
+                                                                uint16_t client_id_base,
+                                                                uint16_t client_id_limit)
+{
+    if ((source_index >= MAX_MAILBOX_NUMBER) || (client_id_limit < client_id_base)) {
+        return TFM_PLAT_ERR_SYSTEM_ERR;
+    }
+
+    //TODO: overlap check.
+    client_id_regions[source_index].base = client_id_base;
+    client_id_regions[source_index].limit = client_id_limit;
+    return TFM_PLAT_ERR_SUCCESS;
+}
+
+enum tfm_plat_err_t tfm_multi_core_hal_client_id_translate(void *mhu_sender_dev,
+                                                           uint16_t client_id_in,
+                                                           int32_t *client_id_out)
+{
+    uint16_t base, limit;
+    if ((uintptr_t)mhu_sender_dev == (uintptr_t)&MHU_RSS_TO_AP_DEV) {
+        base = client_id_regions[0].base;
+        limit = client_id_regions[0].limit;
+    } else {
+        return TFM_PLAT_ERR_SYSTEM_ERR;
+    }
+    if (client_id_in <= limit - base) {
+        *client_id_out = -((int32_t)(base + client_id_in));
+        return TFM_PLAT_ERR_SUCCESS;
+    } else {
+        return TFM_PLAT_ERR_SYSTEM_ERR;
+    }
 }
 
 enum tfm_plat_err_t tfm_multi_core_hal_init(void)

@@ -47,6 +47,14 @@ enum tfm_plat_err_t tfm_multi_core_hal_receive(void *mhu_receiver_dev,
  */
 enum tfm_plat_err_t tfm_multi_core_hal_reply(struct client_request_t *req);
 
+enum tfm_plat_err_t tfm_multi_core_hal_register_client_id_range(uint8_t source_index,
+                                                                uint16_t client_id_base,
+                                                                uint16_t client_id_limit);
+
+enum tfm_plat_err_t tfm_multi_core_hal_client_id_translate(void *mhu_sender_dev,
+                                                           uint16_t client_id_in,
+                                                           int32_t *client_id_out);
+
 #ifdef __cplusplus
 }
 #endif

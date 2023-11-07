@@ -26,6 +26,8 @@ struct irq_load_info_t {
     int32_t      pid;                         /* Owner Partition ID           */
     uint32_t     source;                      /* IRQ source (number/index)    */
     psa_signal_t signal;                      /* The signal assigned for IRQ  */
+    uint16_t     client_id_base;
+    uint16_t     client_id_limit;
 };
 
 /* IRQ runtime data */
