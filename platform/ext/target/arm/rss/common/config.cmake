@@ -74,8 +74,15 @@ set(TFM_PXN_ENABLE                      ON         CACHE BOOL     "Use Privilege
 
 set(TFM_MANIFEST_LIST                   "${CMAKE_CURRENT_LIST_DIR}/manifest/tfm_manifest_list.yaml" CACHE PATH "Platform specific Secure Partition manifests file")
 
+set(RSS_HAS_NS_IMAGE                    OFF        CACHE BOOL     "Whether to load an NS image")
+
 # Platform-specific configurations
-set(CONFIG_TFM_USE_TRUSTZONE            ON)
+if (RSS_HAS_NS_IMAGE)
+    set(CONFIG_TFM_USE_TRUSTZONE            ON)
+else()
+    set(CONFIG_TFM_USE_TRUSTZONE            OFF)
+endif()
+
 set(TFM_MULTI_CORE_TOPOLOGY             ON)
 set(MCUBOOT_DATA_SHARING                ON)
 set(TFM_PARTITION_MEASURED_BOOT         ON)
