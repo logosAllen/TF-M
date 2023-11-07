@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e49fd123_2626be00",
+        "filename": "config/tfm_profiling.cmake",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-11-07T05:10:19Z",
+      "side": 1,
+      "message": "What would happen if we skip this check.\nWould build fail?",
+      "range": {
+        "startLine": 12,
+        "startChar": 8,
+        "endLine": 12,
+        "endChar": 178
+      },
+      "revId": "5009d4870d08ff40eafc6a0a9ceb6ffb2f2590e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
