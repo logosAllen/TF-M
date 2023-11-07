@@ -22,6 +22,30 @@
       },
       "revId": "1a1e213488a703495f56ff7da5b5910b24624fa3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23c9477e_69533868",
+        "filename": "platform/ext/target/arm/rss/common/manifest/tfm_manifest_list.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-11-07T04:53:21Z",
+      "side": 1,
+      "message": "Unfortunately, I don\u0027t think I can work out a comprehensive solution in a short time.\nI have some ideas but need more time to sort them out.\nI\u0027d suggest accepting this patch for the time being and improving it later.",
+      "parentUuid": "bc9dfd88_cc82aa9f",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 48
+      },
+      "revId": "1a1e213488a703495f56ff7da5b5910b24624fa3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
