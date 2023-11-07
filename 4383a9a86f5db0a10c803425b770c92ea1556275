@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6adc9af6_1a1e3da7",
+        "filename": "platform/ext/target/arm/rss/common/config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-11-07T13:35:02Z",
+      "side": 1,
+      "message": "When you do a rebase, you\u0027ll need to add this to rss/common/ns/config.cmake.in",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 15
+      },
+      "revId": "4383a9a86f5db0a10c803425b770c92ea1556275",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
