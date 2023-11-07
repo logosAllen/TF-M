@@ -1,0 +1,16 @@
+#-------------------------------------------------------------------------------
+# Copyright (c) 2023, Arm Limited. All rights reserved.
+#
+# SPDX-License-Identifier: BSD-3-Clause
+#
+#-------------------------------------------------------------------------------
+
+# This CMake script template contains the set of options settled on secure side
+# build but necessary for building the non-secure side too.
+
+set(FLASH_S_PARTITION_SIZE              @FLASH_S_PARTITION_SIZE@  CACHE STRING    "")
+set(FLASH_NS_PARTITION_SIZE             @FLASH_NS_PARTITION_SIZE@   CACHE STRING    "")
+
+set(PROVISIONING_CODE_PADDED_SIZE       @PROVISIONING_CODE_PADDED_SIZE@  CACHE STRING    "")
+set(PROVISIONING_VALUES_PADDED_SIZE     @PROVISIONING_VALUES_PADDED_SIZE@   CACHE STRING    "")
+set(PROVISIONING_DATA_PADDED_SIZE       @PROVISIONING_DATA_PADDED_SIZE@   CACHE STRING    "")

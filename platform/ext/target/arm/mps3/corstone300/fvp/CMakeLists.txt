@@ -40,8 +40,5 @@ install(FILES       ${TARGET_PLATFORM_PATH}/ns/cpuarch_ns.cmake
 install(FILES       ${TARGET_PLATFORM_PATH}/ns/CMakeLists.txt
         DESTINATION ${INSTALL_PLATFORM_NS_DIR})
 
-install(FILES       ${TARGET_PLATFORM_PATH}/config.cmake
-        DESTINATION ${INSTALL_PLATFORM_NS_DIR})
-
 install(FILES       ${TARGET_PLATFORM_PATH}/cmsis_drivers/Driver_Flash.c
         DESTINATION ${INSTALL_PLATFORM_NS_DIR})

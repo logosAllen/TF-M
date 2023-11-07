@@ -277,11 +277,13 @@ install(DIRECTORY   ${CORSTONE300_COMMON_DIR}/partition
         DESTINATION ${INSTALL_PLATFORM_NS_DIR}/common)
 
 install(FILES       ${CORSTONE300_COMMON_DIR}/cpuarch.cmake
-                    ${CORSTONE300_COMMON_DIR}/config.cmake
                     ${CORSTONE300_COMMON_DIR}/target_cfg.h
                     ${CORSTONE300_COMMON_DIR}/tfm_peripherals_def.h
                     ${CORSTONE300_COMMON_DIR}/ns/common.cmake
         DESTINATION ${INSTALL_PLATFORM_NS_DIR}/common)
+
+configure_file(${CORSTONE300_COMMON_DIR}/ns/spe_platform_config.cmake.in
+               ${INSTALL_PLATFORM_NS_DIR}/spe_platform_config.cmake @ONLY)
 
 install(FILES       ${CORSTONE300_COMMON_DIR}/check_config.cmake
         DESTINATION ${INSTALL_PLATFORM_NS_DIR})

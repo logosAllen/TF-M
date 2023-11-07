@@ -662,5 +662,5 @@ install(FILES       ${PLATFORM_DIR}/ext/common/gcc/tfm_common_ns.ld
                     ${PLATFORM_DIR}/ext/common/iar/tfm_common_ns.icf
         DESTINATION ${INSTALL_PLATFORM_NS_DIR}/linker_scripts)
 
-configure_file(${CMAKE_CURRENT_SOURCE_DIR}/ns/config.cmake.in
-               ${INSTALL_PLATFORM_NS_DIR}/config.cmake @ONLY)
+configure_file(${CMAKE_CURRENT_SOURCE_DIR}/ns/spe_platform_config.cmake.in
+               ${INSTALL_PLATFORM_NS_DIR}/spe_platform_config.cmake @ONLY)

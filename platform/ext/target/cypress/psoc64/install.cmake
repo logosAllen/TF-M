@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2020-2021, Arm Limited. All rights reserved.
+# Copyright (c) 2020-2023, Arm Limited. All rights reserved.
 # Copyright (c) 2022 Cypress Semiconductor Corporation (an Infineon company)
 # or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
 #
@@ -85,5 +85,5 @@ endif()
 install(DIRECTORY   ${TARGET_PLATFORM_PATH}/libs
         DESTINATION ${INSTALL_PLATFORM_NS_DIR})
 
-install(FILES       ${TARGET_PLATFORM_PATH}/config.cmake
-        DESTINATION ${INSTALL_PLATFORM_NS_DIR})
+configure_file(${TARGET_PLATFORM_PATH}/ns/spe_platform_config.cmake.in
+               ${INSTALL_PLATFORM_NS_DIR}/spe_platform_config.cmake @ONLY)

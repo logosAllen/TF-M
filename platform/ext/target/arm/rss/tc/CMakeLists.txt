@@ -125,7 +125,6 @@ install(DIRECTORY   ns/
         DESTINATION ${INSTALL_PLATFORM_NS_DIR})
 
 install(FILES       cpuarch.cmake
-                    config.cmake
         DESTINATION ${INSTALL_PLATFORM_NS_DIR}/config/subplatform/)
 
 install(FILES       tests/tfm_tests_ns_config.cmake
