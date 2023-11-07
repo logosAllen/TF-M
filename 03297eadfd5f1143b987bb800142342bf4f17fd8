@@ -16,6 +16,40 @@
       "message": "Believe this patch has been verified.\nOK for me.",
       "revId": "03297eadfd5f1143b987bb800142342bf4f17fd8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a4256b9_ea5e62f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-11-07T05:30:35Z",
+      "side": 1,
+      "message": "Sorry for the -1 but there is build error on rss/tc.",
+      "revId": "03297eadfd5f1143b987bb800142342bf4f17fd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e6aabaa_f755f78a",
+        "filename": "platform/ext/target/arm/rss/tc/preload.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-11-07T05:30:35Z",
+      "side": 1,
+      "message": "cpuarch.cmake for rss/tc is missed. \n\nhttps://ci.trustedfirmware.org/job/tf-m-build-config/1266929/",
+      "revId": "03297eadfd5f1143b987bb800142342bf4f17fd8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
