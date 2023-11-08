@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7ab3928_f5f2eb31",
+        "filename": ".gitreview",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-08T08:46:22Z",
+      "side": 1,
+      "message": "I went through git review document again while I could only find `defaultbranch` config:\nhttps://docs.opendev.org/opendev/git-review/latest/installation.html#gitreview-file-format\n\nCan you please double check whether it is `defaultbranch` or `branch`?",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 6
+      },
+      "revId": "f5b98af058fac9b8a527f957f78d4841eeffd22c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "64dc7fd3_e41bbc0c",
