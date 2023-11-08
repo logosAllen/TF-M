@@ -651,7 +651,7 @@ install(FILES       cpuarch.cmake
         DESTINATION ${INSTALL_PLATFORM_NS_DIR}/config/common)
 
 install(FILES       tests/tfm_tests_config.cmake
-        DESTINATION ${INSTALL_PLATFORM_NS_DIR}/tests/common)
+        DESTINATION ${INSTALL_PLATFORM_NS_DIR}/tests/common/tests)
 
 install(FILES       check_config.cmake
         DESTINATION ${INSTALL_PLATFORM_NS_DIR})
