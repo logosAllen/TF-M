@@ -86,6 +86,24 @@
       "parentUuid": "0a1e13f3_a6aff764",
       "revId": "b35da43a63a8ad6861116d4473a5c34e9b148a9a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d061a7d_d7f83b8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-08T09:43:58Z",
+      "side": 1,
+      "message": "Perhaps you can remove the install of RSS config.cmake and install spe_platform_config.cmake only. Since both config files are included optionally in tf-m-tests, I guess platforms won\u0027t conflict.",
+      "parentUuid": "269eeada_6d2fce11",
+      "revId": "b35da43a63a8ad6861116d4473a5c34e9b148a9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
