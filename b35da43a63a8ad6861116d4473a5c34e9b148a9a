@@ -104,6 +104,24 @@
       "parentUuid": "269eeada_6d2fce11",
       "revId": "b35da43a63a8ad6861116d4473a5c34e9b148a9a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aceaa245_98405699",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-11-08T10:12:57Z",
+      "side": 1,
+      "message": "Yeah that\u0027s already done for RSS, I meant more for general platform integrators who might be confused at the difference between installing config.cmake and spe_platform_config.cmake.\n\nI was thinking if we can swap it so that all platforms that need config passed to NSPE specially use spe_platform_config.cmake to load a minimal dynamic config, this would be less confusing. I\u0027m currently working on fixing CS300 and PSOC64. That way we can remove loading `platform/config.cmake` (as per the other change)",
+      "parentUuid": "4d061a7d_d7f83b8b",
+      "revId": "b35da43a63a8ad6861116d4473a5c34e9b148a9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
