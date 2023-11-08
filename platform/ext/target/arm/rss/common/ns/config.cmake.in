@@ -9,6 +9,9 @@
 # build but necessary for building the non-secure side too.
 
 
+# CFB mode is not supported by CC312
+set(TFM_CRYPTO_TEST_ALG_CFB                 @TFM_CRYPTO_TEST_ALG_CFB@ CACHE BOOL "Test CFB cryptography mode")
+
 set(RSS_XIP                                 @RSS_XIP@ CACHE BOOL "Whether to use XIP via SIC")
 set(RSS_DEBUG_UART                          @RSS_DEBUG_UART@ CACHE BOOL "Whether to use the RSS debug UART")
 set(RSS_USE_HOST_UART                       @RSS_USE_HOST_UART@ CACHE BOOL "Whether to use the host system UART")
