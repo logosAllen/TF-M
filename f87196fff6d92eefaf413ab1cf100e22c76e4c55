@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "aeb43b84_7c19dcba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-11-08T11:00:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b0f0623_635b6161",
+      "range": {
+        "startLine": 9,
+        "startChar": 54,
+        "endLine": 9,
+        "endChar": 61
+      },
+      "revId": "f87196fff6d92eefaf413ab1cf100e22c76e4c55",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2bc1b3de_2300ad4e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -37,6 +61,24 @@
       "writtenOn": "2023-11-08T02:58:27Z",
       "side": 1,
       "message": "Could you help to do the same changes for Kconfig file: like profile_small.conf ？",
+      "revId": "f87196fff6d92eefaf413ab1cf100e22c76e4c55",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c659642_f3eb9b65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-11-08T11:00:06Z",
+      "side": 1,
+      "message": "Sure, updated now.",
+      "parentUuid": "2bc1b3de_2300ad4e",
       "revId": "f87196fff6d92eefaf413ab1cf100e22c76e4c55",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
