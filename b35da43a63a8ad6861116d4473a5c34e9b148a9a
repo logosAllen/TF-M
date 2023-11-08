@@ -50,6 +50,24 @@
       "message": "Blocked by https://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/24795",
       "revId": "b35da43a63a8ad6861116d4473a5c34e9b148a9a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a1e13f3_a6aff764",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-11-08T02:16:36Z",
+      "side": 1,
+      "message": "Do they have strong dependencies?\nI don\u0027t think so.\nThis one looks safe to me.\n\nIt just optional include one config file which is provided by platforms thus only individual platforms would be affected.",
+      "parentUuid": "ff00b165_47e78e06",
+      "revId": "b35da43a63a8ad6861116d4473a5c34e9b148a9a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
