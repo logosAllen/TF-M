@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cb6249a_5789e01d",
+        "filename": "lib/ext/tf-m-tests/read_version.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-11-08T02:27:26Z",
+      "side": 1,
+      "message": "I believe you don\u0027t need to `foreach` here, refer to the `parse_field_from_yaml` function.\nSomething like\n\n```\nfile(STRINGS ${CMAKE_CURRENT_LIST_DIR}/version.txt VERSION_STRING REGEX \"^version\u003d[A-Za-z0-9]*\")\n```",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 12
+      },
+      "revId": "d601ffa6af546935d5bfc169a77a5d69583a5137",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
