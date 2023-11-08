@@ -16,6 +16,98 @@
       "message": "Original patch:\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/22784",
       "revId": "43763dfda8e755b579b1c2f9b46e3967d9eb8b39",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e41f8c9_8c0e46ee",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-11-08T06:12:04Z",
+      "side": 1,
+      "message": "FFM or FF-M?\nUnify it with the following.",
+      "range": {
+        "startLine": 37,
+        "startChar": 33,
+        "endLine": 37,
+        "endChar": 36
+      },
+      "revId": "43763dfda8e755b579b1c2f9b46e3967d9eb8b39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b2901d1_787f05ea",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-11-08T06:12:04Z",
+      "side": 1,
+      "message": "Invalid",
+      "range": {
+        "startLine": 269,
+        "startChar": 31,
+        "endLine": 269,
+        "endChar": 39
+      },
+      "revId": "43763dfda8e755b579b1c2f9b46e3967d9eb8b39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1602bfb4_39efe15e",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-11-08T06:12:04Z",
+      "side": 1,
+      "message": "Invalid",
+      "range": {
+        "startLine": 278,
+        "startChar": 31,
+        "endLine": 278,
+        "endChar": 39
+      },
+      "revId": "43763dfda8e755b579b1c2f9b46e3967d9eb8b39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86999997_1e8b11b3",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-11-08T06:12:04Z",
+      "side": 1,
+      "message": "Invalid",
+      "range": {
+        "startLine": 287,
+        "startChar": 31,
+        "endLine": 287,
+        "endChar": 39
+      },
+      "revId": "43763dfda8e755b579b1c2f9b46e3967d9eb8b39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
