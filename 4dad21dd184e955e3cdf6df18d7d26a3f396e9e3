@@ -34,6 +34,24 @@
       "parentUuid": "ef1d42e0_2944741f",
       "revId": "4dad21dd184e955e3cdf6df18d7d26a3f396e9e3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03cb791f_7e71f848",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-11-08T13:28:03Z",
+      "side": 1,
+      "message": "There appears to be a new build error that is also unrelated.\nFrom what I could tell it seems that RSS build was just enabled, and it has a configuration issue in the test setup.\n\n24 | #error \"TFM_CRYPTO_TEST_ALG_CFB enabled, but CFB mode is not defined!\"\n\nTrying to test CFB without CFB enabled.",
+      "parentUuid": "2b995578_aa6ad90f",
+      "revId": "4dad21dd184e955e3cdf6df18d7d26a3f396e9e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
