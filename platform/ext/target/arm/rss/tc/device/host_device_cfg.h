@@ -41,6 +41,8 @@
 /* MHU */
 #define MHU_AP_S_TO_RSS
 #define MHU_RSS_TO_AP_S
+#define MHU_AP_NS_TO_RSS
+#define MHU_RSS_TO_AP_NS
 #define MHU_SCP_TO_RSS
 #define MHU_RSS_TO_SCP
 
