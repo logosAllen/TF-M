@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b642ad02_726a45a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-11-09T06:01:38Z",
+      "side": 1,
+      "message": "Sorry for the late review...\nA minor suggestion but not meaning to block merging this patch.\nThis patch looks good to me.",
+      "revId": "5ee02c6c1795720784db87579c9281c939fe2ee6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b47e9553_ee414e1e",
+        "filename": "config/spe_config.cmake.in",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-11-09T06:01:38Z",
+      "side": 1,
+      "message": "How about directly set recommended tf-m-tests version here and remove version.txt?",
+      "range": {
+        "startLine": 81,
+        "startChar": 44,
+        "endLine": 81,
+        "endChar": 61
+      },
+      "revId": "5ee02c6c1795720784db87579c9281c939fe2ee6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
