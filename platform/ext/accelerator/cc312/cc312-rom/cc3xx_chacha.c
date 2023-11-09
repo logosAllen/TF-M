@@ -260,8 +260,15 @@ cc3xx_err_t cc3xx_chacha20_update(const uint8_t* in, size_t in_len)
     }
 
     err = cc3xx_dma_buffered_input_data(in, in_len, true);
+    if (err != CC3XX_ERR_SUCCESS) {
+        return err;
+    }
 
-    return err;
+    if (dma_state.block_buf_size_in_use == CHACHA_BLOCK_SIZE) {
+        cc3xx_dma_flush_buffer(false);
+    }
+
+    return CC3XX_ERR_SUCCESS;
 }
 
 static cc3xx_err_t tag_cmp_or_copy(uint32_t *tag, uint32_t *calculated_tag)
