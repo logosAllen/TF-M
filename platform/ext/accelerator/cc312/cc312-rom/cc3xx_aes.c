@@ -88,7 +88,6 @@ static cc3xx_err_t set_key(cc3xx_aes_key_id_t key_id, const uint32_t *key,
 {
     cc3xx_err_t err = CC3XX_ERR_SUCCESS;
     volatile uint32_t *hw_key_buf_ptr;
-    size_t key_word_size = 4 + (key_size * 2);
 
 #if !defined(CC3XX_CONFIG_AES_CCM_ENABLE) || !defined(CC3XX_CONFIG_AES_TUNNELLING_ENABLE)
     if (is_tun1) {
@@ -136,6 +135,8 @@ static cc3xx_err_t set_key(cc3xx_aes_key_id_t key_id, const uint32_t *key,
         }
     } else {
 #ifdef CC3XX_CONFIG_DPA_MITIGATIONS_ENABLE
+        size_t key_word_size = 4 + (key_size * 2);
+
         cc3xx_dpa_hardened_word_copy(hw_key_buf_ptr, key, key_word_size - 1);
         hw_key_buf_ptr[key_word_size - 1] = key[key_word_size - 1];
 #else
@@ -832,6 +833,7 @@ static void configure_engine_for_crypted_data(bool *write_output)
 
 cc3xx_err_t cc3xx_aes_update(const uint8_t* in, size_t in_len)
 {
+    cc3xx_err_t err;
     bool write_output;
 
     /* MAC modes have no concept of encryption/decryption, so cc3xx_aes_update
@@ -884,7 +886,16 @@ cc3xx_err_t cc3xx_aes_update(const uint8_t* in, size_t in_len)
     configure_engine_for_crypted_data(&write_output);
 
     aes_state.crypted_length += in_len;
-    return cc3xx_dma_buffered_input_data(in, in_len, write_output);
+    err = cc3xx_dma_buffered_input_data(in, in_len, write_output);
+    if (err != CC3XX_ERR_SUCCESS) {
+        return err;
+    }
+
+    if (dma_state.block_buf_size_in_use == AES_BLOCK_SIZE) {
+        cc3xx_dma_flush_buffer(false);
+    }
+
+    return CC3XX_ERR_SUCCESS;
 }
 
 #if defined(CC3XX_CONFIG_AES_CCM_ENABLE) \
