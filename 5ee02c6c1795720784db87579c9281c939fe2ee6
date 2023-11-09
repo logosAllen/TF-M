@@ -39,6 +39,30 @@
       },
       "revId": "5ee02c6c1795720784db87579c9281c939fe2ee6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19ee71e1_0bc57d75",
+        "filename": "config/spe_config.cmake.in",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-09T06:16:40Z",
+      "side": 1,
+      "message": "It is more friendly for users to read/modify a plain text file, than reading/modifying a cmake template.\nUsers can get/update the version number very easily while they have to scroll down the cmake template to search for this version number.\n\nBesides, build/config process can be terminated if the version number is not correctly updated by accident, when version.txt is parsed.\nThis file, on the other hand, will be installed immediately with the value set.",
+      "parentUuid": "b47e9553_ee414e1e",
+      "range": {
+        "startLine": 81,
+        "startChar": 44,
+        "endLine": 81,
+        "endChar": 61
+      },
+      "revId": "5ee02c6c1795720784db87579c9281c939fe2ee6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
