@@ -5,5 +5,7 @@
 #
 #-------------------------------------------------------------------------------
 
+set(RSS_COMMON_DIR    ${CMAKE_CURRENT_LIST_DIR}/../common)
+
 # Once all options are set, set common options as fallback
-include(${CMAKE_CURRENT_LIST_DIR}/../common/config.cmake)
+include(${RSS_COMMON_DIR}/config.cmake)

@@ -23,5 +23,7 @@ set(TFM_MANIFEST_LIST                          "${CMAKE_CURRENT_LIST_DIR}/manife
 
 set(PLATFORM_HAS_PS_NV_OTP_COUNTERS            ON  CACHE BOOL   "Platform supports nvm counters for PS in OTP")
 
+set(RSS_COMMON_DIR    ${CMAKE_CURRENT_LIST_DIR}/../common)
+
 # Once all options are set, set common options as fallback
-include(${CMAKE_CURRENT_LIST_DIR}/../common/config.cmake)
+include(${RSS_COMMON_DIR}/config.cmake)
