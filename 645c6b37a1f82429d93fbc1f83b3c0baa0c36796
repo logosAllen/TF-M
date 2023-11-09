@@ -98,6 +98,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4809b5d_e0d57abc",
+        "filename": "platform/ext/target/arm/rss/common/tfm_interrupts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2023-11-09T17:35:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4d927b9_6d105a49",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 17
+      },
+      "revId": "645c6b37a1f82429d93fbc1f83b3c0baa0c36796",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "199dad63_05197258",
@@ -111,6 +135,30 @@
       "writtenOn": "2023-10-17T01:42:30Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 63,
+        "startChar": 4,
+        "endLine": 63,
+        "endChar": 17
+      },
+      "revId": "645c6b37a1f82429d93fbc1f83b3c0baa0c36796",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15f6e8c8_c05d15cf",
+        "filename": "platform/ext/target/arm/rss/common/tfm_interrupts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2023-11-09T17:35:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "199dad63_05197258",
       "range": {
         "startLine": 63,
         "startChar": 4,
@@ -138,6 +186,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a0c3994_27d16fa9",
+        "filename": "platform/ext/target/arm/rss/common/tfm_interrupts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2023-11-09T17:35:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e3e07f9_debc76ee",
+      "revId": "645c6b37a1f82429d93fbc1f83b3c0baa0c36796",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8983223_ae7787d5",
@@ -151,6 +217,24 @@
       "writtenOn": "2023-10-17T01:42:30Z",
       "side": 1,
       "message": "ditto",
+      "revId": "645c6b37a1f82429d93fbc1f83b3c0baa0c36796",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "417bf1a7_884a894d",
+        "filename": "platform/ext/target/arm/rss/common/tfm_interrupts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2023-11-09T17:35:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8983223_ae7787d5",
       "revId": "645c6b37a1f82429d93fbc1f83b3c0baa0c36796",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -215,6 +299,48 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d20e1c5a_3f94f304",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2023-11-09T17:35:04Z",
+      "side": 1,
+      "message": "I went for the macro, the new PAL function seemed to be a bit too much, but definitely cleaner. Where to define these macros was a big question.",
+      "parentUuid": "8f41b516_af1784a6",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 18
+      },
+      "revId": "645c6b37a1f82429d93fbc1f83b3c0baa0c36796",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ee61d16_df5a0323",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2023-11-09T17:35:04Z",
+      "side": 1,
+      "message": "Please see: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/24858/",
+      "parentUuid": "fce24ded_5911d6b2",
+      "revId": "645c6b37a1f82429d93fbc1f83b3c0baa0c36796",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4427f7f_f4bbb7c8",
         "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
         "patchSetId": 1
@@ -226,6 +352,30 @@
       "writtenOn": "2023-10-17T01:42:30Z",
       "side": 1,
       "message": "It will also break other platforms with single mailbox agents.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 38
+      },
+      "revId": "645c6b37a1f82429d93fbc1f83b3c0baa0c36796",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b950cc2_5db278b8",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2023-11-09T17:35:04Z",
+      "side": 1,
+      "message": "Updated. Please check if this macro based solution is acceptable.",
+      "parentUuid": "f4427f7f_f4bbb7c8",
       "range": {
         "startLine": 44,
         "startChar": 0,
@@ -273,6 +423,30 @@
       "side": 1,
       "message": "Defining extra interrupts in the manifest but not using them would bring in extra preprocessor definition in header files and won\u0027t occupy extra source code. So this can be the possible solution:\n\n- Keep MAILBOX_IRQ as original.\n- Define extra items MAILBOX_IRQ_1. As the legacy mailbox won\u0027t reference it, it won\u0027t affect the existing logic.\n\nThoughts?",
       "parentUuid": "0bc5067b_7aaeeff9",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 5
+      },
+      "revId": "645c6b37a1f82429d93fbc1f83b3c0baa0c36796",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae48ca64_e376c9d2",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2023-11-09T17:35:04Z",
+      "side": 1,
+      "message": "I\u0027ve kept the original MAILBOX_IRQ. It was simpler, but this second mailbox IRQ can be a bit misleading.",
+      "parentUuid": "7a425580_eb6278c6",
       "range": {
         "startLine": 26,
         "startChar": 0,
