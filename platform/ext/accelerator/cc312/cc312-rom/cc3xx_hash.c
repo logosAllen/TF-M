@@ -12,6 +12,7 @@
 #include "cc3xx_dma.h"
 #include "cc3xx_engine_state.h"
 #include "cc3xx_endian_helpers.h"
+#include "cc3xx_stdlib.h"
 
 #include <assert.h>
 #include <stdint.h>
