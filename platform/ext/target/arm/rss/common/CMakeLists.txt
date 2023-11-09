@@ -648,10 +648,10 @@ install(DIRECTORY   ns/
         DESTINATION ${INSTALL_PLATFORM_NS_DIR})
 
 install(FILES       cpuarch.cmake
-        DESTINATION ${INSTALL_PLATFORM_NS_DIR}/config/common)
+        DESTINATION ${INSTALL_PLATFORM_NS_DIR}/common/config)
 
 install(FILES       tests/tfm_tests_config.cmake
-        DESTINATION ${INSTALL_PLATFORM_NS_DIR}/tests/common)
+        DESTINATION ${INSTALL_PLATFORM_NS_DIR}/common/tests)
 
 install(FILES       check_config.cmake
         DESTINATION ${INSTALL_PLATFORM_NS_DIR})
