@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0a97824_f7f411a6",
+        "filename": "secure_fw/spm/include/aapcs_local.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-09T07:37:16Z",
+      "side": 1,
+      "message": "Can DUAL_U32_T be more specific? Just 2 more chars",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 17
+      },
+      "revId": "76d449ccb7e3a3a684c65e05c20e25d7fc1b2181",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
