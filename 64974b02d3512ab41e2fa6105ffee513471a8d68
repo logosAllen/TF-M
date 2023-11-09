@@ -33,6 +33,23 @@
       "message": "Hi Raef, I uploaded another patch to fix this issue: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/24837.\nIt is a quick fit to unblock release test and CI but could be quite ugly.\nPlease feel free to add more formal fix.",
       "revId": "64974b02d3512ab41e2fa6105ffee513471a8d68",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02035f71_61a95187",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-09T05:28:19Z",
+      "side": 1,
+      "message": "Put a -1 to block merge",
+      "revId": "64974b02d3512ab41e2fa6105ffee513471a8d68",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
