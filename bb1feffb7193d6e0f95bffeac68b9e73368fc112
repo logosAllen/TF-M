@@ -126,6 +126,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "431dc921_94304a57",
+        "filename": "secure_fw/partitions/crypto/crypto_check_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-11-10T10:19:42Z",
+      "side": 1,
+      "message": "CCM_STAR_NO_TAG is that available through PSA Crypto APIs anyway? I can\u0027t find the algorithm identifier in here: https://armmbed.github.io/mbed-crypto/html/api/ops/aead.html#aead-algorithms",
+      "parentUuid": "8c911120_9c5348e6",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 32
+      },
+      "revId": "bb1feffb7193d6e0f95bffeac68b9e73368fc112",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09952b5d_24bf102a",
         "filename": "secure_fw/partitions/crypto/crypto_check_config.h",
         "patchSetId": 2
