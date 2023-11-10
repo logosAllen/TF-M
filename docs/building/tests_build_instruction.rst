@@ -37,10 +37,17 @@ The basic commands for building the regression tests will be:
     cmake -S . -B build_test -DCONFIG_SPE_PATH=<Absolute path to>/build_spe/api_ns
     cmake --build build_test
 
-Instead of enable all the supported Secure (``TEST_S``) and NS (``TEST_NS`` tests, you can also
+Instead of enable all the supported Secure (``TEST_S``) and NS (``TEST_NS``) tests, you can also
 enable individual test suites by using ``-DTEST_S_<SUITE>=ON`` or ``-DTEST_NS_<SUITE>=ON``.
 For the available test suites, refer to the ``default_s_test_config.cmake`` and
 ``default_ns_test_config.cmake`` files in tf-m-tests repo.
+
+.. Note::
+    All the test suite config options should be passed to the SPE build command, including NS ones.
+    The SPE building command also accepts all the other config options used to build a single TF-M.
+    All options passing to SPE build does not have to be duplicated in NSPE build, including NS test
+    suite config options.
+    And this also applies to the below `PSA API tests`_.
 
 PSA API tests
 =============
