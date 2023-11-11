@@ -72,7 +72,10 @@ set(ATTEST_INCLUDE_TEST_CODE    @ATTEST_INCLUDE_TEST_CODE@         CACHE BOOL   
 set(TFM_MBEDCRYPTO_PSA_CRYPTO_CONFIG_PATH @TFM_MBEDCRYPTO_PSA_CRYPTO_CONFIG_PATH@ CACHE STRING "Config to use psa crypto setting for Mbed Crypto")
 
 # Other common options
-set(CONFIG_TFM_ENABLE_FP                   @CONFIG_TFM_ENABLE_FP@    CACHE BOOL      "Enable/disable FP usage")
+set(CONFIG_TFM_FLOAT_ABI                   @CONFIG_TFM_FLOAT_ABI@       CACHE STRING "")
+set(CONFIG_TFM_ENABLE_CP10CP11             @CONFIG_TFM_ENABLE_CP10CP11@ CACHE BOOL   "Make FPU and MVE operational when SPE and/or NSPE require FPU or MVE usage. This alone only enables the coprocessors CP10-CP11, whereas CONFIG_TFM_FLOAT_ABI=hard along with  CONFIG_TFM_ENABLE_FP, CONFIG_TFM_ENABLE_MVE or CONFIG_TFM_ENABLE_MVE_FP compiles the code with hardware FP or MVE instructions and ABI.")
+set(CONFIG_TFM_LAZY_STACKING               @CONFIG_TFM_LAZY_STACKING@   CACHE BOOL   "Enable/disable lazy stacking")
+set(CONFIG_TFM_ENABLE_FP                   @CONFIG_TFM_ENABLE_FP@       CACHE BOOL   "Enable/disable FP usage")
 
 set(TFM_VERSION                            @TFM_VERSION@)
 set(TFM_NS_MANAGE_NSID                     @TFM_NS_MANAGE_NSID@)
