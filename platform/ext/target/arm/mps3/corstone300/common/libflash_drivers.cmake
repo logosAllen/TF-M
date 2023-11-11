@@ -19,7 +19,7 @@ target_link_libraries(flash_drivers_s
 target_link_libraries(flash_drivers_bl2
     PRIVATE
         flash_drivers
-        cmsis_includes_s
+        cmsis_includes_bl2
 )
 
 target_compile_options(flash_drivers_s
