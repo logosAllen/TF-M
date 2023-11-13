@@ -209,6 +209,11 @@ static inline void set_tun1_mode(cc3xx_aes_mode_t mode)
 }
 
 #ifdef CC3XX_CONFIG_AES_GCM_ENABLE
+static void cc3xx_aes_reset_current_output_size(void)
+{
+    dma_state.current_bytes_output = 0;
+}
+
 #ifdef CC3XX_CONFIG_AES_GCM_VARIABLE_IV_ENABLE
 static void gcm_calc_initial_counter_from_iv(uint32_t *counter,
                                              const uint32_t *iv,
@@ -266,6 +271,9 @@ static void gcm_init_iv(const uint32_t *iv, size_t iv_len)
     cc3xx_dma_set_output(aes_state.ghash_key, sizeof(aes_state.ghash_key));
     cc3xx_dma_buffered_input_data(zero_iv, sizeof(zero_iv), true);
     cc3xx_dma_flush_buffer(false);
+
+    /* This is a preparatory operation so no need to count it in the output size */
+    cc3xx_aes_reset_current_output_size();
 
     /* Set GHASH_INIT and set the key */
     P_CC3XX->ghash.ghash_subkey_0[0] = aes_state.ghash_key[0];

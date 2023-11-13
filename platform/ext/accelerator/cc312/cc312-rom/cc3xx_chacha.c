@@ -74,6 +74,11 @@ static inline void set_key(const uint32_t *key)
 #endif /* CC3XX_CONFIG_DPA_MITIGATIONS_ENABLE */
 }
 
+static void cc3xx_chacha20_reset_current_output_size(void)
+{
+    dma_state.current_bytes_output = 0;
+}
+
 void chacha_init_from_state(void)
 {
     P_CC3XX->misc.chacha_clk_enable = 0x1U;
@@ -149,6 +154,9 @@ cc3xx_err_t cc3xx_chacha20_init(cc3xx_chacha_direction_t direction,
         cc3xx_dma_set_output(poly_key, sizeof(poly_key));
         cc3xx_dma_buffered_input_data(poly_key, sizeof(poly_key), true);
         cc3xx_dma_flush_buffer(true);
+
+        /* This is a preparatory operation so no need to count it in the output size */
+        cc3xx_chacha20_reset_current_output_size();
 
         cc3xx_poly1305_init(poly_key,
                             poly_key + (POLY1305_KEY_SIZE / sizeof(uint32_t)));
@@ -295,6 +303,10 @@ cc3xx_err_t cc3xx_chacha20_finish(uint32_t *tag, size_t *size)
 
     cc3xx_dma_flush_buffer(false);
 
+    if (size != NULL) {
+        *size = cc3xx_chacha20_get_current_output_size();
+    }
+
     if (chacha_state.mode == CC3XX_CHACHA_MODE_CHACHA_POLY1305) {
         /* If we're encrypting, input the ciphertext into poly1305 at the end,
          * since we know the DMA buffer is empty now. If we've performed an
@@ -324,10 +336,6 @@ cc3xx_err_t cc3xx_chacha20_finish(uint32_t *tag, size_t *size)
         cc3xx_poly1305_finish(calculated_tag);
 
         return tag_cmp_or_copy(tag, calculated_tag);
-    }
-
-    if (size != NULL) {
-        *size = cc3xx_chacha20_get_current_output_size();
     }
 
     return CC3XX_ERR_SUCCESS;
