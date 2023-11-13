@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a150467b_498eb782",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-13T14:45:54Z",
+      "side": 1,
+      "message": "It is a preprocessor conditional check. Suggest no indentation before the #if.",
+      "revId": "301d5b610cadd2317a04598ee542992393cd4b36",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb5cea1f_65d41f09",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-13T14:45:54Z",
+      "side": 1,
+      "message": "Please keep the indentation",
+      "range": {
+        "startLine": 323,
+        "startChar": 4,
+        "endLine": 323,
+        "endChar": 8
+      },
+      "revId": "301d5b610cadd2317a04598ee542992393cd4b36",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c057a4b5_c680d593",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-13T14:45:54Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 325,
+        "startChar": 4,
+        "endLine": 325,
+        "endChar": 8
+      },
+      "revId": "301d5b610cadd2317a04598ee542992393cd4b36",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
