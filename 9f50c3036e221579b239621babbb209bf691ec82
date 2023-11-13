@@ -34,6 +34,24 @@
       "parentUuid": "a68e18ea_107bcc3f",
       "revId": "9f50c3036e221579b239621babbb209bf691ec82",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dff4340_e5689945",
+        "filename": "docs/building/tests_build_instruction.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-13T03:08:33Z",
+      "side": 1,
+      "message": "\u003e For the optional ones, the build_instruction doc should have the corresponding descriptions.\n\nIIUC, this is a test build instruction. It shall be described in this document.\nIt is quite necessary to highlight that toolchain path argument shall be an absolute one while building TF-M from test-regs/tests_psa_arch.\n\nEither we fix this quickly as a hotfix, or we highlight it in the document.",
+      "parentUuid": "ed50e4a4_171809f0",
+      "revId": "9f50c3036e221579b239621babbb209bf691ec82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
