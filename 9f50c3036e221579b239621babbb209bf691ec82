@@ -16,6 +16,24 @@
       "message": "Better to add an example of Armclang build with absolute paths",
       "revId": "9f50c3036e221579b239621babbb209bf691ec82",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed50e4a4_171809f0",
+        "filename": "docs/building/tests_build_instruction.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-11-13T01:39:52Z",
+      "side": 1,
+      "message": "Not sure if it\u0027s necessary.\nI guess these codes are supposed to have the mandatory args only.\nFor the optional ones, the build_instruction doc should have the corresponding descriptions.",
+      "parentUuid": "a68e18ea_107bcc3f",
+      "revId": "9f50c3036e221579b239621babbb209bf691ec82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
