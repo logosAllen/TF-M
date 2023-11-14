@@ -38,8 +38,7 @@ psa_status_t spm_psa_connect_client_id_associated(struct connection_t **p_connec
                                                   uint32_t sid, uint32_t version, int32_t client_id)
 {
     struct service_t *service;
-    struct connection_t *connection;
-    struct critical_section_t cs_assert = CRITICAL_SECTION_STATIC_INIT;
+    struct connection_t *p_connection;
     bool ns_caller = (client_id < 0) ? true : false;
 
     /*
@@ -76,10 +75,11 @@ psa_status_t spm_psa_connect_client_id_associated(struct connection_t **p_connec
      * Create connection handle here since it is possible to return the error
      * code to client when creation fails.
      */
-    CRITICAL_SECTION_ENTER(cs_assert);
-    connection = spm_allocate_connection();
-    CRITICAL_SECTION_LEAVE(cs_assert);
-    if (!connection) {
+    INTER_INSTANCE_LCOK();
+    p_connection = spm_allocate_connection();
+    INTER_INSTANCE_UNLCOK();
+
+    if (!p_connection) {
         return PSA_ERROR_CONNECTION_BUSY;
     }
 
