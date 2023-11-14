@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec845664_2fdee35d",
+        "filename": "platform/ext/target/arm/rss/common/rss_handshake/rss_handshake.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001122
+      },
+      "writtenOn": "2023-11-14T13:29:33Z",
+      "side": 1,
+      "message": "Replaced by rss_handshake_.",
+      "parentUuid": "bcf76555_380b3a59",
+      "range": {
+        "startLine": 28,
+        "startChar": 15,
+        "endLine": 28,
+        "endChar": 19
+      },
+      "revId": "40fcc8c15115ce6ce2d2620c060f3c10be73cbe0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8273e48a_0d81cfbf",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-14T11:45:02Z",
       "side": 1,
       "message": "This parameter is output-only, no need to initialize it before the call",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 14
+      },
+      "revId": "40fcc8c15115ce6ce2d2620c060f3c10be73cbe0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09de2519_ea79a231",
+        "filename": "platform/ext/target/arm/rss/common/rss_handshake/rss_handshake.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1001122
+      },
+      "writtenOn": "2023-11-14T13:29:33Z",
+      "side": 1,
+      "message": "You\u0027re right, thank you!",
+      "parentUuid": "8273e48a_0d81cfbf",
       "range": {
         "startLine": 78,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d347ffe_67aeed54",
+        "filename": "platform/ext/target/arm/rss/common/rss_handshake/rss_handshake.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1001122
+      },
+      "writtenOn": "2023-11-14T13:29:33Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "1bd191c1_f1e9075b",
+      "range": {
+        "startLine": 307,
+        "startChar": 55,
+        "endLine": 307,
+        "endChar": 59
+      },
+      "revId": "40fcc8c15115ce6ce2d2620c060f3c10be73cbe0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf9b5e4c_e61bc30b",
@@ -93,6 +165,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eceab92b_f934a6a5",
+        "filename": "platform/ext/target/arm/rss/common/rss_handshake/rss_handshake.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001122
+      },
+      "writtenOn": "2023-11-14T13:29:33Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "bf9b5e4c_e61bc30b",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 0
+      },
+      "revId": "40fcc8c15115ce6ce2d2620c060f3c10be73cbe0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87106203_d34e1731",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-11-14T11:45:02Z",
       "side": 1,
       "message": "Avoid using tfm_ prefix, it gives the impression that it is a standard TF-M API.",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 12
+      },
+      "revId": "40fcc8c15115ce6ce2d2620c060f3c10be73cbe0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b54a4208_2666b08d",
+        "filename": "platform/ext/target/arm/rss/common/rss_handshake/rss_handshake.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001122
+      },
+      "writtenOn": "2023-11-14T13:29:33Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "87106203_d34e1731",
       "range": {
         "startLine": 47,
         "startChar": 8,
