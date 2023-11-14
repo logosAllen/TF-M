@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5364eaf4_8936523f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-11-14T03:19:00Z",
+      "side": 1,
+      "message": "Thanks for the FP refinement.\n\nIn the build split FPU configuration, there is a file named `cp_config_default.cmake`, it will always be installed to the NS part:\nhttps://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/cmake/install.cmake#n210\n\nOn the NS side, if a developer wants to load other CP flags like CP10CP11, they can include this cmake file. These related flags are configured by the core options `CONFIG_TFM_ENABLE_FP`, `CONFIG_TFM_ENABLE_MVE` and `CONFIG_TFM_ENABLE_MVE_FP`. I\u0027d suggest exporting the other two MVE configs.",
+      "revId": "1d98ac828e96789d6231b6ab9b596194c8b7ddcd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
