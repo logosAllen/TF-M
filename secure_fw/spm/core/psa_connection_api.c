@@ -8,7 +8,6 @@
  *
  */
 
-#include "critical_section.h"
 #include "ffm/backend.h"
 #include "ffm/psa_api.h"
 #include "load/service_defs.h"
@@ -39,7 +38,6 @@ psa_status_t spm_psa_connect_client_id_associated(struct connection_t **p_connec
 {
     struct service_t *service;
     struct connection_t *connection;
-    struct critical_section_t cs_assert = CRITICAL_SECTION_STATIC_INIT;
     bool ns_caller = (client_id < 0) ? true : false;
 
     /*
@@ -75,10 +73,10 @@ psa_status_t spm_psa_connect_client_id_associated(struct connection_t **p_connec
     /*
      * Create connection handle here since it is possible to return the error
      * code to client when creation fails.
+     *
+     * TODO: Check lock when multiple PE
      */
-    CRITICAL_SECTION_ENTER(cs_assert);
     connection = spm_allocate_connection();
-    CRITICAL_SECTION_LEAVE(cs_assert);
     if (!connection) {
         return PSA_ERROR_CONNECTION_BUSY;
     }
