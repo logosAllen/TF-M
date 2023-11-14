@@ -16,6 +16,24 @@
       "message": "Thanks for the FP refinement.\n\nIn the build split FPU configuration, there is a file named `cp_config_default.cmake`, it will always be installed to the NS part:\nhttps://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/cmake/install.cmake#n210\n\nOn the NS side, if a developer wants to load other CP flags like CP10CP11, they can include this cmake file. These related flags are configured by the core options `CONFIG_TFM_ENABLE_FP`, `CONFIG_TFM_ENABLE_MVE` and `CONFIG_TFM_ENABLE_MVE_FP`. I\u0027d suggest exporting the other two MVE configs.",
       "revId": "1d98ac828e96789d6231b6ab9b596194c8b7ddcd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5719a396_1749465f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-14T05:43:31Z",
+      "side": 1,
+      "message": "Thanks both.\n\nImo, it would be more convenient for NS developers to include spe_config.cmake alone, without including another cp_condig_default.cmake. It is neither necessary for NS developers to understand the relationship between those configs.\n\nI will upload another patch to remove install of cp_config_default.cmake.",
+      "parentUuid": "5364eaf4_8936523f",
+      "revId": "1d98ac828e96789d6231b6ab9b596194c8b7ddcd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
