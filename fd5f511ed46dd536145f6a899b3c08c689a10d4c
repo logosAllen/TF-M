@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cf33a71_cbe09808",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-11-14T23:42:03Z",
+      "side": 1,
+      "message": "I think this is a very useful start. It probably does need the ns_agent_mailbox part added to be usable to identify where they two can be the same and where they need to differ. One key question for the ns_agent_mailbox case is whether the client_id passed in the mailbox is an NSPE domain client_id or an SPE domain client_id.\n\nI think it should also mention consistency between reboots - it\u0027s important that the same task(s) in the NSPE get the same TF-M client_id after a reboot. That presumably prevents just using the TCB address directly as the key for the mapping.",
+      "revId": "fd5f511ed46dd536145f6a899b3c08c689a10d4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
