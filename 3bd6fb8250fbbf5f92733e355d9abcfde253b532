@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfd5e8ed_33a2ce45",
+        "filename": "cmake/install.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-14T07:20:28Z",
+      "side": 0,
+      "message": "I\u0027d suggest to keep the same folder structure between S and NS. In another word, keep uart_stdout.h together with uart_stdout.c in ext/common",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 64
+      },
+      "revId": "3bd6fb8250fbbf5f92733e355d9abcfde253b532",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
