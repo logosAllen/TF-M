@@ -70,6 +70,24 @@
       "parentUuid": "27783769_1c5e43b8",
       "revId": "1d98ac828e96789d6231b6ab9b596194c8b7ddcd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a04408a_9c479366",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-11-14T07:09:15Z",
+      "side": 1,
+      "message": "The S side and NS side float abi should be same, otherwise it may bring security issue.\n\nAnd thanks for David Hu\u0027s deep refinement.",
+      "parentUuid": "fdfd7fe4_0da4b6f0",
+      "revId": "1d98ac828e96789d6231b6ab9b596194c8b7ddcd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
