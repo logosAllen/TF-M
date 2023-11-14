@@ -88,6 +88,24 @@
       "parentUuid": "fdfd7fe4_0da4b6f0",
       "revId": "1d98ac828e96789d6231b6ab9b596194c8b7ddcd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed134672_a8dc1901",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-14T08:26:22Z",
+      "side": 1,
+      "message": "Hmmm, perhaps CONFIG_TFM_ENABLE_MVE and CONFIG_TFM_ENABLE_MVE_FP shall be exported as well.",
+      "parentUuid": "8a04408a_9c479366",
+      "revId": "1d98ac828e96789d6231b6ab9b596194c8b7ddcd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
