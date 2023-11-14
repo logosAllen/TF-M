@@ -52,6 +52,24 @@
       "parentUuid": "ed50e4a4_171809f0",
       "revId": "9f50c3036e221579b239621babbb209bf691ec82",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d717db1e_2451a14b",
+        "filename": "docs/building/tests_build_instruction.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-11-14T02:35:11Z",
+      "side": 1,
+      "message": "This is now one of the \"additional building materials\" as the main build_instructions. So it does not have to repeat what has already in build_instruction.\nThere should be a dedicated build instruction document in the test repo which should contain more details.\n\nAnyway, which build step are you suggesting to add toolchain selection example to, the SPE or NSPE building, or even both?",
+      "parentUuid": "0dff4340_e5689945",
+      "revId": "9f50c3036e221579b239621babbb209bf691ec82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
