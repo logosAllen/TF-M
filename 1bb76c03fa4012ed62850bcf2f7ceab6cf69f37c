@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a5d1adb_9cccb89a",
+        "filename": "platform/ext/target/arm/mps3/corstone300/common/common.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-14T03:00:14Z",
+      "side": 0,
+      "message": "Not intended to block merging. Just out of curious.\nWhat\u0027s the difference between putting those definitions under platform_region_defs and tfm_config? IIRC, NS platform_region_defs also consists of those configs.\n\nActually I\u0027m not sure if exporting tfm_config to NS is always a good idea. tfm_config consists of lots of configs which should be transparent to NS side.",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 56
+      },
+      "revId": "1bb76c03fa4012ed62850bcf2f7ceab6cf69f37c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
