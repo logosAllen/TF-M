@@ -16,6 +16,24 @@
       "message": "I think that allocating a range of client ids for each NSPE is the right way to go, and I like that they can be configured to overlap or not depending on the needs on the system. It makes sense to include any local (on-core) NSPE in that scheme, too, though, and the mechanism used here doesn\u0027t seem like it also covers that case.",
       "revId": "d3570657f3d8aa41ceeacc70a47395c251b6685a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e0fbc94_81bacb74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-11-14T17:55:15Z",
+      "side": 1,
+      "message": "Perhaps we could instead have a HAL function that either checks a client_id for validity, or that returns the base and range for a given NSPE?",
+      "parentUuid": "d8346f1b_e71e44dc",
+      "revId": "d3570657f3d8aa41ceeacc70a47395c251b6685a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
