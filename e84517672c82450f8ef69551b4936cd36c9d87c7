@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aee6fb6_4e555f3a",
+        "filename": "config/spe_config.cmake.in",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-11-14T06:22:13Z",
+      "side": 1,
+      "message": "I guess the type should be `BOOL`.",
+      "range": {
+        "startLine": 73,
+        "startChar": 76,
+        "endLine": 73,
+        "endChar": 83
+      },
+      "revId": "e84517672c82450f8ef69551b4936cd36c9d87c7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
