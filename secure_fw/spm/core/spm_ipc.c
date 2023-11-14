@@ -185,7 +185,6 @@ psa_status_t spm_get_connection(struct connection_t **p_connection,
     struct connection_t *connection;
     struct service_t *service;
     uint32_t sid, version, index;
-    struct critical_section_t cs_assert = CRITICAL_SECTION_STATIC_INIT;
     bool ns_caller = tfm_spm_is_ns_caller();
 
     SPM_ASSERT(p_connection);
@@ -220,9 +219,10 @@ psa_status_t spm_get_connection(struct connection_t **p_connection,
             return PSA_ERROR_PROGRAMMER_ERROR;
         }
 
-        CRITICAL_SECTION_ENTER(cs_assert);
+        MULTI_PE_REENTRY_LOCK();
         connection = spm_allocate_connection();
-        CRITICAL_SECTION_LEAVE(cs_assert);
+        MULTI_PE_REENTRY_UNLOCK();
+
         if (!connection) {
             return PSA_ERROR_CONNECTION_BUSY;
         }

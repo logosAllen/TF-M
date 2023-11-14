@@ -20,4 +20,8 @@ struct critical_section_t {
 #define CRITICAL_SECTION_ENTER(cs)     (cs).state = __save_disable_irq()
 #define CRITICAL_SECTION_LEAVE(cs)     __restore_irq((cs).state)
 
+/* TODO: Section lock/unlock API for multi NS reentrant callers. */
+#define MULTI_PE_REENTRY_LOCK()         NULL
+#define MULTI_PE_REENTRY_UNLOCK()       NULL
+
 #endif /* __TFM_CRITICAL_SECTION_H__ */
