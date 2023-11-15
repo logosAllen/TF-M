@@ -16,6 +16,24 @@
       "message": "Block the merge until CI failure is fixed.",
       "revId": "074e6a26e19f726468ec09d777ed2f613b9d701c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de9a9751_ff806b64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001122
+      },
+      "writtenOn": "2023-11-15T09:36:47Z",
+      "side": 1,
+      "message": "We should compile rss_handshake only for the platform that contains at least 2 RSSs",
+      "parentUuid": "7bbaa0d5_501b6e7d",
+      "revId": "074e6a26e19f726468ec09d777ed2f613b9d701c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
