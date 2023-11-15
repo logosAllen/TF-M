@@ -34,6 +34,24 @@
       "parentUuid": "c1f5de4a_5c0901d5",
       "revId": "a4d23364b6cf240d3955c49f22cdb5070d234ca8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c5fb73e_2a5e5a88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-15T10:21:25Z",
+      "side": 1,
+      "message": "I see your point.\nWhat about adding an invalid_config_check() macro in cp_check.cmake?\nTherefore NS can include cp_check.cmake without any dependency and S doesn\u0027t have to install the whole utils.cmake.",
+      "parentUuid": "c630ad1a_89442c54",
+      "revId": "a4d23364b6cf240d3955c49f22cdb5070d234ca8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
