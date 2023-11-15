@@ -506,7 +506,7 @@ psa_status_t cc3xx_aead_finish(
 {
     cc3xx_err_t err;
     psa_status_t status = PSA_ERROR_CORRUPTION_DETECTED;
-    size_t bytes_produced_on_finish;
+    size_t bytes_produced_on_finish, expected_tag_length;
     uint32_t local_tag[16 / sizeof(uint32_t)];
 
     CC3XX_ASSERT(operation != NULL);
@@ -515,17 +515,24 @@ psa_status_t cc3xx_aead_finish(
     CC3XX_ASSERT(tag != NULL);
     CC3XX_ASSERT(tag_length != NULL);
 
+    /* Initialize */
+    *ciphertext_length = 0;
+    *tag_length = 0;
+
     if (operation->cipher_is_initialized == false) {
         /* This means it was never updated with any data, so just exit now */
         return PSA_SUCCESS;
     }
 
+    expected_tag_length =
+        PSA_AEAD_TAG_LENGTH(operation->key_type, operation->key_bits, operation->alg);
+
+    CC3XX_ASSERT(tag_size >= expected_tag_length);
+
     /* cc3xx_aead_operation_t is just an alias to cc3xx_cipher_operation_t */
     switch (operation->key_type) {
 #if defined(PSA_WANT_KEY_TYPE_CHACHA20)
     case PSA_KEY_TYPE_CHACHA20:
-
-        CC3XX_ASSERT(tag_size >= 16);
 
         cc3xx_chacha20_set_state(&(operation->chacha));
 
@@ -541,7 +548,7 @@ psa_status_t cc3xx_aead_finish(
 
         operation->last_output_num_bytes = bytes_produced_on_finish;
 
-        *tag_length = 16;
+        *tag_length = expected_tag_length;
         memcpy(tag, local_tag, *tag_length);
         status = PSA_SUCCESS;
 
@@ -551,8 +558,6 @@ out_chacha20:
 #endif /* PSA_WANT_KEY_TYPE_CHACHA20 */
 #if defined(PSA_WANT_KEY_TYPE_AES)
     case PSA_KEY_TYPE_AES:
-
-        CC3XX_ASSERT(tag_size >= operation->aes.aes_tag_len);
 
         cc3xx_aes_set_state(&(operation->aes));
 
@@ -568,7 +573,7 @@ out_chacha20:
 
         operation->last_output_num_bytes = bytes_produced_on_finish;
 
-        *tag_length = operation->aes.aes_tag_len;
+        *tag_length = expected_tag_length;
         memcpy(tag, local_tag, *tag_length);
         status = PSA_SUCCESS;
 
