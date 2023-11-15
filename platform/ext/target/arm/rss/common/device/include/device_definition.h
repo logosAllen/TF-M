@@ -49,6 +49,12 @@ extern struct atu_dev_t ATU_DEV_S;
 extern struct sic_dev_t SIC_DEV_S;
 #endif
 
+/* TRAM driver structures */
+#ifdef TRAM_S
+#include "tram_drv.h"
+extern struct tram_dev_t TRAM_DEV_S;
+#endif
+
 /* UART CMSDK driver structures */
 #ifdef UART0_CMSDK_S
 #include "uart_cmsdk_drv.h"
