@@ -1,4 +1,143 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6f71e87_76922965",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-15T06:45:27Z",
+      "side": 1,
+      "message": "\"duplicated\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 11,
+        "endLine": 7,
+        "endChar": 19
+      },
+      "revId": "52fd98e8a4f14d7e855f9f618a5269a80e361cbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e115210_6f9b60e5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-15T06:45:27Z",
+      "side": 1,
+      "message": "\"when\"",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 16
+      },
+      "revId": "52fd98e8a4f14d7e855f9f618a5269a80e361cbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33f71bb1_452fab75",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-15T06:45:27Z",
+      "side": 1,
+      "message": "SPM thread only",
+      "range": {
+        "startLine": 329,
+        "startChar": 16,
+        "endLine": 329,
+        "endChar": 37
+      },
+      "revId": "52fd98e8a4f14d7e855f9f618a5269a80e361cbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b1df656_c0e507ed",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-15T06:45:27Z",
+      "side": 1,
+      "message": "What\u0027s the meaning of \"not there\"?\n\nIf CONFIG_TFM_USE_TRUSTZONE is not defined, NS mailbox agent is still available.",
+      "range": {
+        "startLine": 329,
+        "startChar": 55,
+        "endLine": 329,
+        "endChar": 65
+      },
+      "revId": "52fd98e8a4f14d7e855f9f618a5269a80e361cbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56b73ea8_2a1771a3",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-15T06:45:27Z",
+      "side": 1,
+      "message": "\\+ or -?",
+      "range": {
+        "startLine": 116,
+        "startChar": 19,
+        "endLine": 116,
+        "endChar": 20
+      },
+      "revId": "52fd98e8a4f14d7e855f9f618a5269a80e361cbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd82cc70_e3087651",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-15T06:45:27Z",
+      "side": 1,
+      "message": "It is difficult to understand this check.\n\nEven ctxtl.sp + sizeof(*p_statctx) \u003e UNT_MAX, what is the problem?\nIt makes more sense to check downflow.",
+      "range": {
+        "startLine": 117,
+        "startChar": 9,
+        "endLine": 117,
+        "endChar": 51
+      },
+      "revId": "52fd98e8a4f14d7e855f9f618a5269a80e361cbe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ],
   "submitRequirementResults": []
 }
