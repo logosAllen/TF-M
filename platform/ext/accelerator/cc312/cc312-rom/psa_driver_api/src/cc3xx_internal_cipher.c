@@ -21,6 +21,7 @@
 #include "cc3xx_internal_cipher.h"
 #include "cc3xx_aes.h"
 #include "cc3xx_chacha.h"
+#include "cc3xx_psa_api_config.h"
 
 #if defined(PSA_WANT_KEY_TYPE_AES)
 /**
@@ -190,9 +191,18 @@ psa_status_t cc3xx_internal_cipher_setup_init(
     operation->cipher_is_initialized = false; /* It will not initialize any low level module here */
     operation->iv_length = 0; /* Generic IV length passed from the PSA API layer */
 
+#if defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER)
+    memset(&operation->stream, 0, sizeof(operation->stream));
+    operation->stream.idx = sizeof(operation->stream.buf);
+#endif /* CC3XX_CONFIG_ENABLE_STREAM_CIPHER */
+
     switch (operation->key_type) {
 #if defined(PSA_WANT_KEY_TYPE_CHACHA20)
     case PSA_KEY_TYPE_CHACHA20:
+#if defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER)
+        operation->stream.update = cc3xx_chacha20_update;
+        operation->stream.set_output_buffer = cc3xx_chacha20_set_output_buffer;
+#endif /* CC3XX_CONFIG_ENABLE_STREAM_CIPHER */
         return cc3xx_internal_chacha_setup(&(operation->chacha),
                             attributes, key, key_length, alg, dir);
 #endif /* PSA_WANT_KEY_TYPE_CHACHA20 */
@@ -332,5 +342,72 @@ psa_status_t cc3xx_internal_cipher_setup_complete(
             return PSA_ERROR_NOT_SUPPORTED;
         }
     } /* operation->cipher_is_initialized */
+}
+
+void cc3xx_internal_cipher_stream_pre_update(
+        struct cc3xx_internal_cipher_stream_t *stream,
+        const uint8_t *input, size_t input_length,
+        uint8_t *output, size_t output_size, size_t *output_length)
+{
+    size_t keystream_size, size_to_pre_process, idx;
+
+    CC3XX_ASSERT(stream != NULL);
+    CC3XX_ASSERT(input != NULL);
+    CC3XX_ASSERT(output != NULL);
+    CC3XX_ASSERT(output_length != NULL);
+
+    /* If there is some outstanding state we need to process that first */
+    keystream_size = (sizeof(stream->buf) - stream->idx) > 0 ?
+                            (sizeof(stream->buf) - stream->idx) : 0;
+    size_to_pre_process = keystream_size < input_length ?
+                            keystream_size : input_length;
+    if (size_to_pre_process) {
+        for (idx = 0; idx < size_to_pre_process; idx++) {
+            output[idx] = stream->buf[stream->idx + idx] ^ input[idx];
+        }
+
+        stream->idx += size_to_pre_process;
+        *output_length = size_to_pre_process;
+    }
+}
+
+psa_status_t cc3xx_internal_cipher_stream_post_update(
+        struct cc3xx_internal_cipher_stream_t *stream,
+        size_t processed_length,
+        const uint8_t *input, size_t input_length,
+        uint8_t *output, size_t output_size, size_t *output_length)
+{
+    CC3XX_ASSERT(stream != NULL);
+    CC3XX_ASSERT(input != NULL);
+    CC3XX_ASSERT(output != NULL);
+    CC3XX_ASSERT(output_length != NULL);
+
+    /* Store the last part of the data that couldn't be processed as
+     * a separate block
+     */
+    if (input_length - processed_length) {
+        size_t idx;
+        cc3xx_err_t err;
+        /* Generate a keystream block to keep as state */
+        const uint8_t all_zero_input[CC3XX_CHACHA_BLOCK_SIZE] = {0};
+
+        stream->set_output_buffer(stream->buf, sizeof(stream->buf));
+
+        err = stream->update(all_zero_input, sizeof(all_zero_input));
+        if (err != CC3XX_ERR_SUCCESS) {
+            return PSA_ERROR_HARDWARE_FAILURE;
+        }
+
+        for (idx = 0; idx < input_length - processed_length; idx++) {
+            output[processed_length + idx] = stream->buf[idx] ^ input[processed_length + idx];
+        }
+
+        *output_length += (input_length - processed_length);
+
+        /* Update the pointer to the start of the unprocessed keystream */
+        stream->idx = (input_length - processed_length);
+    }
+
+    return PSA_SUCCESS;
 }
 /** @} */ // end of psa_internal_cipher

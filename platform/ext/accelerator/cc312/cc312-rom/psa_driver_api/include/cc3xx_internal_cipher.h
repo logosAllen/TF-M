@@ -17,10 +17,29 @@
  */
 
 #include "psa/crypto.h"
+#include "cc3xx_error.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+typedef cc3xx_err_t (*block_cipher_update_t)(const uint8_t* in, size_t in_len);
+typedef void (*block_cipher_set_output_buffer_t)(uint8_t *out, size_t out_len);
+
+/**
+ * @brief When an underlying block cipher is used as a stream cipher (AES-CTR or CHACHA-20)
+ *        it possible to use multipart operations and avoid lagging the output by up to
+ *        1 block size, by keeping track of the keystream
+ *
+ * @note  This adds more complexity to the driver layer and increases size requirements of
+ *        the multipart contexts, so it is recommended to disable it when not needed
+ */
+struct cc3xx_internal_cipher_stream_t {
+    uint8_t buf[64]; /*!< This supports only Chacha20, i.e. CC3XX_CHACHA_BLOCK_SIZE */
+    uint8_t idx; /*!< valid range: [0, sizeof(buf)-1], sizeof(buf) means empty */
+    block_cipher_update_t update; /*!< Function pointer to trigger an update using the underlying block cipher */
+    block_cipher_set_output_buffer_t set_output_buffer; /*!<  Function pointer to set the output buffer for the underlying block cipher */
+};
 
 /**
  * @brief A function that takes care of collecting parameters for later initialization of the
@@ -69,6 +88,17 @@ psa_status_t cc3xx_internal_cipher_setup_set_iv(
  */
 psa_status_t cc3xx_internal_cipher_setup_complete(
         cc3xx_cipher_operation_t *operation);
+
+void cc3xx_internal_cipher_stream_pre_update(
+        struct cc3xx_internal_cipher_stream_t *stream,
+        const uint8_t *input, size_t input_length,
+        uint8_t *output, size_t output_size, size_t *output_length);
+
+psa_status_t cc3xx_internal_cipher_stream_post_update(
+        struct cc3xx_internal_cipher_stream_t *stream,
+        size_t processed_length,
+        const uint8_t *input, size_t input_length,
+        uint8_t *output, size_t output_size, size_t *output_length);
 
 #ifdef __cplusplus
 }

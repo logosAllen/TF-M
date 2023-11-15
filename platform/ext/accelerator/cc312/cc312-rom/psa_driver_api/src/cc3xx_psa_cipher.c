@@ -118,21 +118,31 @@ static psa_status_t cipher_crypt(
 #if defined(PSA_WANT_KEY_TYPE_CHACHA20)
     case PSA_KEY_TYPE_CHACHA20:
     {
-        uint32_t initial_counter;
+        uint32_t initial_counter = 0;
 
         if (key_buffer_size != CC3XX_CHACHA_KEY_SIZE ||
             alg != PSA_ALG_STREAM_CIPHER) {
             return PSA_ERROR_INVALID_ARGUMENT;
         }
 
-        /* Read the counter value in little endian */
-        initial_counter = (iv[3] << 24) | (iv[2] << 16) | (iv[1] << 8) | iv[0];
+        if ((iv_length != 16) && (iv_length != 12)) {
+            return PSA_ERROR_INVALID_ARGUMENT;
+        }
+
+        if (iv_length == 16) {
+            /* Read the counter value in little endian */
+            initial_counter = (iv[3] << 24) | (iv[2] << 16) | (iv[1] << 8) | iv[0];
+            /* Move iv and adjust iv_length */
+            iv += sizeof(uint32_t);
+            iv_length -= sizeof(uint32_t);
+        }
+
         err = cc3xx_chacha20_init((dir == PSA_CRYPTO_DRIVER_ENCRYPT) ?
                         CC3XX_AES_DIRECTION_ENCRYPT : CC3XX_AES_DIRECTION_DECRYPT,
                         CC3XX_CHACHA_MODE_CHACHA,
                         (uint32_t *)key_buffer,
                         initial_counter,
-                        (uint32_t *)iv, iv_length - sizeof(initial_counter));
+                        (uint32_t *)iv, iv_length);
 
         if (err != CC3XX_ERR_SUCCESS) {
             return PSA_ERROR_HARDWARE_FAILURE; /* ToDo: Map from CC3XX to PSA */
@@ -363,20 +373,49 @@ psa_status_t cc3xx_cipher_update(
     switch (operation->key_type) {
 #if defined(PSA_WANT_KEY_TYPE_CHACHA20)
     case PSA_KEY_TYPE_CHACHA20:
+    {
+        size_t processed_length;
+
+#if defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER)
+        /* If stream cipher behaviour is enabled, process with any available keystream */
+        cc3xx_internal_cipher_stream_pre_update(
+            &(operation->stream), input, input_length,
+                output, output_size, output_length);
+
+        input += *output_length;
+        input_length -= *output_length;
+        output_size -= *output_length;
+        output += *output_length;
+
+        processed_length = (input_length / CC3XX_CHACHA_BLOCK_SIZE) * CC3XX_CHACHA_BLOCK_SIZE;
+#else
+        processed_length = input_length;
+#endif /* defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER) */
 
         cc3xx_chacha20_set_output_buffer(output, output_size);
 
-        err = cc3xx_chacha20_update(input, input_length);
+        err = cc3xx_chacha20_update(input, processed_length);
         if (err != CC3XX_ERR_SUCCESS) {
             status = PSA_ERROR_HARDWARE_FAILURE; /* ToDo: Map from CC3XX to PSA */
             goto out_chacha20;
         }
 
+#if defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER)
+        *output_length += processed_length;
+
+        status = cc3xx_internal_cipher_stream_post_update(
+            &(operation->stream), processed_length, input, input_length,
+                output, output_size, output_length);
+        if (status != PSA_SUCCESS) {
+            goto out_chacha20;
+        }
+#else
         current_output_size = cc3xx_chacha20_get_current_output_size();
 
         *output_length = current_output_size - last_output_num_bytes;
 
         operation->last_output_num_bytes = current_output_size;
+#endif /* defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER) */
 
         cc3xx_chacha20_get_state(&(operation->chacha));
 
@@ -384,6 +423,7 @@ psa_status_t cc3xx_cipher_update(
 out_chacha20:
         cc3xx_chacha20_uninit();
         return status;
+    }
 #endif /* PSA_WANT_KEY_TYPE_CHACHA20 */
 #if defined(PSA_WANT_KEY_TYPE_AES)
     case PSA_KEY_TYPE_AES:
@@ -427,7 +467,7 @@ psa_status_t cc3xx_cipher_finish(
     size_t bytes_produced_on_finish;
 
     CC3XX_ASSERT(operation != NULL);
-    CC3XX_ASSERT(output != NULL);
+    CC3XX_ASSERT(!output_size ^ (output != NULL));
     CC3XX_ASSERT(output_length != NULL);
 
     /* Initialize */
@@ -442,6 +482,9 @@ psa_status_t cc3xx_cipher_finish(
 #if defined(PSA_WANT_KEY_TYPE_CHACHA20)
     case PSA_KEY_TYPE_CHACHA20:
 
+#if defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER)
+        return PSA_SUCCESS; /* In stream cipher mode, it's all handled in cc3xx_cipher_update() */
+#else
         cc3xx_chacha20_set_state(&(operation->chacha));
 
         cc3xx_chacha20_set_output_buffer(output, output_size);
@@ -461,6 +504,7 @@ psa_status_t cc3xx_cipher_finish(
 out_chacha20:
         cc3xx_chacha20_uninit();
         return status;
+#endif /* defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER) */
 #endif /* PSA_WANT_KEY_TYPE_CHACHA20 */
 #if defined(PSA_WANT_KEY_TYPE_AES)
     case PSA_KEY_TYPE_AES:

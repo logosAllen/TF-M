@@ -29,6 +29,9 @@
 #include "cc3xx_chacha.h"
 #include "cc3xx_aes.h"
 
+/* This is required for struct cc3xx_internal_cipher_stream_t */
+#include "cc3xx_internal_cipher.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -74,6 +77,11 @@ struct cc3xx_cipher_operation_s {
         struct cc3xx_aes_state_t aes; /*!< Underlying state of AES related cipher modes */
         struct cc3xx_chacha_state_t chacha; /*!< Underlying state of CHACHA related cipher modes */
     };
+
+#if defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER)
+    struct cc3xx_internal_cipher_stream_t stream; /*!< Holds the keystream if alg is PSA_ALG_STREAM_CIPHER */
+#endif /* CC3XX_CONFIG_ENABLE_STREAM_CIPHER */
+
     psa_algorithm_t alg; /*!< Cipher algorithm used in this context */
     psa_key_type_t key_type; /*!< The key type identifies if it's Chacha or AES */
     size_t key_bits; /*!< Size in bits of the key used on this context */
