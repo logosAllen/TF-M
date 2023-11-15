@@ -65,6 +65,9 @@
 #define SIC_S
 #endif
 
+/* ARM TRAM */
+#define TRAM_S
+
 /** System Counter Armv8-M */
 #define SYSCOUNTER_CNTRL_ARMV8_M_S
 #define SYSCOUNTER_CNTRL_ARMV8_M_DEV    SYSCOUNTER_CNTRL_ARMV8_M_DEV_S

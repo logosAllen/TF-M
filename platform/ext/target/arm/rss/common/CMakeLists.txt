@@ -29,6 +29,7 @@ target_compile_definitions(platform_region_defs
         $<$<BOOL:${PLATFORM_HAS_PS_NV_OTP_COUNTERS}>:PLATFORM_HAS_PS_NV_OTP_COUNTERS>
         $<$<BOOL:${RSS_ENABLE_BRINGUP_HELPERS}>:RSS_ENABLE_BRINGUP_HELPERS>
         $<$<BOOL:${RSS_OTP_TRNG}>:RSS_OTP_TRNG>
+        $<$<BOOL:${RSS_ENABLE_TRAM}>:RSS_ENABLE_TRAM>
 )
 
 #========================= Platform common defs ===============================#
@@ -66,7 +67,7 @@ target_compile_definitions(bootutil
 
 target_sources(bl1_1
     PRIVATE
-        ${CMAKE_CURRENT_SOURCE_DIR}/device/source/startup_rss.c
+        ${CMAKE_CURRENT_SOURCE_DIR}/device/source/startup_rss_bl1_1.c
 )
 target_add_scatter_file(bl1_1
         $<$<C_COMPILER_ID:ARMClang>:${CMAKE_CURRENT_SOURCE_DIR}/device/source/armclang/rss_bl1_1.sct>
@@ -279,6 +280,7 @@ target_sources(platform_bl1_1
         ./native_drivers/lcm_drv.c
         ./native_drivers/mhu_v2_x.c
         ./native_drivers/mhu_wrapper_v2_x.c
+        ./native_drivers/tram_drv.c
         ./nv_counters.c
         ./otp_lcm.c
         ./tfm_hal_platform_reset.c
