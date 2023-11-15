@@ -23,6 +23,8 @@ extern "C" {
 
 #define CC3XX_CHACHA_KEY_SIZE 32
 
+#define CC3XX_CHACHA_BLOCK_SIZE 64
+
 typedef enum {
     CC3XX_CHACHA_MODE_CHACHA = 0b0,
     CC3XX_CHACHA_MODE_CHACHA_POLY1305 = 0b1,

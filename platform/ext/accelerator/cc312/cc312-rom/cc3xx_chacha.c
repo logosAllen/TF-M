@@ -14,8 +14,6 @@
 #include <string.h>
 #include <assert.h>
 
-#define CHACHA_BLOCK_SIZE 64
-
 struct cc3xx_chacha_state_t chacha_state;
 
 static void set_iv(const uint32_t *iv)
@@ -86,7 +84,7 @@ void chacha_init_from_state(void)
     cc3xx_set_engine(CC3XX_ENGINE_CHACHA);
 
     /* This is the block size */
-    cc3xx_dma_set_buffer_size(CHACHA_BLOCK_SIZE);
+    cc3xx_dma_set_buffer_size(CC3XX_CHACHA_BLOCK_SIZE);
 
     set_key(chacha_state.key);
 
@@ -111,7 +109,7 @@ cc3xx_err_t cc3xx_chacha20_init(cc3xx_chacha_direction_t direction,
                                 uint64_t initial_counter,
                                 const uint32_t *iv, size_t iv_len)
 {
-    uint32_t poly_key[CHACHA_BLOCK_SIZE / sizeof(uint32_t)] = {0};
+    uint32_t poly_key[CC3XX_CHACHA_BLOCK_SIZE / sizeof(uint32_t)] = {0};
     uint32_t idx;
 
     if (mode == CC3XX_CHACHA_MODE_CHACHA_POLY1305) {
@@ -272,7 +270,7 @@ cc3xx_err_t cc3xx_chacha20_update(const uint8_t* in, size_t in_len)
         return err;
     }
 
-    if (dma_state.block_buf_size_in_use == CHACHA_BLOCK_SIZE) {
+    if (dma_state.block_buf_size_in_use == CC3XX_CHACHA_BLOCK_SIZE) {
         cc3xx_dma_flush_buffer(false);
     }
 
