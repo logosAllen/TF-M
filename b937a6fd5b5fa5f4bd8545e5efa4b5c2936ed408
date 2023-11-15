@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "096ec5c4_6b022825",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-11-15T08:03:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "524ed155_3a8cc5ba",
+      "range": {
+        "startLine": 10,
+        "startChar": 23,
+        "endLine": 10,
+        "endChar": 37
+      },
+      "revId": "b937a6fd5b5fa5f4bd8545e5efa4b5c2936ed408",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36799fe2_61e53d37",
@@ -41,6 +65,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec5f7f00_80a48b10",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-11-15T08:03:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36799fe2_61e53d37",
+      "revId": "b937a6fd5b5fa5f4bd8545e5efa4b5c2936ed408",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e00155a_b5495784",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-11-15T07:40:53Z",
       "side": 1,
       "message": "Trustzone",
+      "range": {
+        "startLine": 332,
+        "startChar": 54,
+        "endLine": 332,
+        "endChar": 62
+      },
+      "revId": "b937a6fd5b5fa5f4bd8545e5efa4b5c2936ed408",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a1375cb_6a37203a",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-11-15T08:03:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e00155a_b5495784",
       "range": {
         "startLine": 332,
         "startChar": 54,
