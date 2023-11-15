@@ -70,6 +70,24 @@
       "parentUuid": "9c5fb73e_2a5e5a88",
       "revId": "a4d23364b6cf240d3955c49f22cdb5070d234ca8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd1c742e_68e411d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-15T11:23:58Z",
+      "side": 1,
+      "message": "I would suggest to not install utils.cmake and instead add tfm_invalid_config() in cp_check.config.\n\nHow can NS developers realize to include utils.cmake? They will search for tfm_invalid_config() definitions only after configure failures occurred in cp_check.config. Then they will find out the utils.cmake and include it (or perhaps they will copy the one from tf-m-tests as an example).\nMy point is, installing utils.cmake does solve the problem. However, it is not so helpful until you are aware of it. NS developers will always be blocked once by missing tfm_invalid_config().\n\nSo it would be more convenient to put tfm_invalid_config() in cp_check.config. NS developers won\u0027t be troubled by missing CMake macros and the CP settings in NS are straightforward.",
+      "parentUuid": "2cd9f320_52fac2d7",
+      "revId": "a4d23364b6cf240d3955c49f22cdb5070d234ca8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
