@@ -44,8 +44,8 @@ Header:
 CTRL: 0x10000202
 SRCADDR: "otp_sam_config_base_address"
 DESADDR: "sam_base_address + 0x14"
-XSIZE: 0x00180018
+XSIZE: 'otp_sam_config_size'
 SRCTRANSCFG: 0x00000000
 DSTTRANSCFG: 0x00000000
-GPOVAL0: 0x0000000B
+GPOVAL0: 0x00000005
 LINKADDR: "program5_cmd1_exec_addr"
