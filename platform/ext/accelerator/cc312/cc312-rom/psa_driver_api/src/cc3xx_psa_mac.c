@@ -19,6 +19,7 @@
 #include "cc3xx_stdlib.h"
 #include "cc3xx_assert.h"
 #include "cc3xx_aes.h"
+#include "cc3xx_psa_api_config.h"
 
 /* ToDo: This needs to be sorted out at TF-M level
  * To be able to include the PSA style configuration
