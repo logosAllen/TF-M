@@ -190,6 +190,9 @@ add_compile_options(
     -funsigned-char
     -mthumb
     -nostdlib
+    $<$<COMPILE_LANGUAGE:C>:-std=c99>
+    $<$<COMPILE_LANGUAGE:CXX>:-std=c++11>
+    $<$<OR:$<BOOL:${TFM_DEBUG_SYMBOLS}>,$<BOOL:${TFM_CODE_COVERAGE}>>:-g>
 )
 
 add_link_options(
