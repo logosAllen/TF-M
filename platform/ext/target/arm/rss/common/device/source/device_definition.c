@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2023 Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2024 Arm Limited. All rights reserved.
  *
  * Licensed under the Apache License Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -38,6 +38,13 @@ struct atu_dev_t ATU_DEV_S = {&ATU_DEV_CFG_S};
 static const struct sic_dev_cfg_t SIC_DEV_CFG_S = {
     .base = SIC_BASE_S};
 struct sic_dev_t SIC_DEV_S = {&SIC_DEV_CFG_S};
+#endif
+
+/* Arm TRAM driver structures */
+#ifdef TRAM_S
+static const struct tram_dev_cfg_t TRAM_DEV_CFG_S = {
+    .base = TRAM_BASE_S};
+struct tram_dev_t TRAM_DEV_S = {&TRAM_DEV_CFG_S};
 #endif
 
 /* UART CMSDK driver structures */
