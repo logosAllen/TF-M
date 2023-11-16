@@ -19,7 +19,7 @@
 #include "rse_kmu_slot_ids.h"
 
 #define NUMBER_OF_ELEMENTS_OF(x) sizeof(x)/sizeof(*x)
-#define TFM_NS_PARTITION_ID -1
+#define TFM_NS_PARTITION_ID -0x04000000
 
 static enum tfm_plat_err_t tfm_plat_get_huk(uint8_t *buf, size_t buf_len,
                                             size_t *key_len,
