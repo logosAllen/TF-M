@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "75fcddce_69c71339",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-16T03:45:34Z",
+      "side": 1,
+      "message": "IIUC, it might be more accurate to say \"different NSPEs/non-secure cores/mailbox agents\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 48,
+        "endLine": 7,
+        "endChar": 55
+      },
+      "revId": "d3570657f3d8aa41ceeacc70a47395c251b6685a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d8346f1b_e71e44dc",
@@ -32,6 +55,52 @@
       "side": 1,
       "message": "Perhaps we could instead have a HAL function that either checks a client_id for validity, or that returns the base and range for a given NSPE?",
       "parentUuid": "d8346f1b_e71e44dc",
+      "revId": "d3570657f3d8aa41ceeacc70a47395c251b6685a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "024c1b2d_bf6efe72",
+        "filename": "platform/ext/target/arm/rss/common/tfm_interrupts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-16T03:45:34Z",
+      "side": 1,
+      "message": "I wonder if this HAL function could be defined as general TF-M mailbox ones, rather than RSS specific.\n\nIt can be a common requirements among multi-core platform and those client_id_base/limit are defined in common TF-M code.",
+      "range": {
+        "startLine": 73,
+        "startChar": 8,
+        "endLine": 73,
+        "endChar": 51
+      },
+      "revId": "d3570657f3d8aa41ceeacc70a47395c251b6685a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b17b682_7926461f",
+        "filename": "platform/ext/target/arm/rss/common/tfm_interrupts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-16T03:45:34Z",
+      "side": 1,
+      "message": "nit: over line limit",
+      "range": {
+        "startLine": 73,
+        "startChar": 87,
+        "endLine": 73,
+        "endChar": 102
+      },
       "revId": "d3570657f3d8aa41ceeacc70a47395c251b6685a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
