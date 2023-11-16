@@ -104,3 +104,29 @@ struct mhu_v2_x_dev_t MHU_SIDE_RSS_TO_RSS_S2_DEV = {
     .frame = MHU_V2_X_SENDER_FRAME,
     .subversion = 0};
 #endif /* MHU_SIDE_RSS_TO_RSS_S2 */
+
+#if RSS_AMOUNT > 1
+void* MHU_RSS_TO_RSS_SENDER_DEVS[RSS_AMOUNT-1] = {
+#ifdef MHU_SIDE_RSS_TO_RSS_S0
+    &MHU_SIDE_RSS_TO_RSS_S0_DEV,
+#endif
+#ifdef MHU_SIDE_RSS_TO_RSS_S1
+    &MHU_SIDE_RSS_TO_RSS_S1_DEV,
+#endif
+#ifdef MHU_SIDE_RSS_TO_RSS_S2
+    &MHU_SIDE_RSS_TO_RSS_S2_DEV,
+#endif
+};
+
+void* MHU_RSS_TO_RSS_RECEIVER_DEVS[RSS_AMOUNT-1] = {
+#ifdef MHU_SIDE_RSS_TO_RSS_R0
+    &MHU_SIDE_RSS_TO_RSS_R0_DEV,
+#endif
+#ifdef MHU_SIDE_RSS_TO_RSS_R1
+    &MHU_SIDE_RSS_TO_RSS_R1_DEV,
+#endif
+#ifdef MHU_SIDE_RSS_TO_RSS_R2
+    &MHU_SIDE_RSS_TO_RSS_R2_DEV,
+#endif
+};
+#endif

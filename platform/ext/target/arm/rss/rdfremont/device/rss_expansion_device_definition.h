@@ -40,7 +40,6 @@ extern struct uart_pl011_dev_t UART0_PL011_DEV_S;
 extern struct cfi_strataflashj3_dev_t SPI_STRATAFLASHJ3_DEV;
 #endif
 
-
 #ifdef MHU_SIDE_RSS_TO_RSS_R0
 #include "mhu_v2_x.h"
 extern struct mhu_v2_x_dev_t MHU_SIDE_RSS_TO_RSS_R0_DEV;
