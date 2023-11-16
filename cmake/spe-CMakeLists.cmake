@@ -156,7 +156,8 @@ if(BL2 AND PLATFORM_DEFAULT_IMAGE_SIGNING)
                 $<$<BOOL:${MCUBOOT_ENC_IMAGES}>:-E${CMAKE_CURRENT_SOURCE_DIR}/image_signing/keys/image_enc_key.pem>
                 $<$<BOOL:${MCUBOOT_MEASURED_BOOT}>:--measured-boot-record>
                 $<TARGET_FILE_DIR:tfm_ns>/tfm_ns.bin
-                ${CMAKE_BINARY_DIR}/bin/tfm_ns_signed.bin
+                tfm_ns_signed.bin
+            COMMAND ${CMAKE_COMMAND} -E copy tfm_ns_signed.bin $<TARGET_FILE_DIR:tfm_ns>
         )
 
         # Create concatenated binary image from the two independently signed
@@ -172,8 +173,9 @@ if(BL2 AND PLATFORM_DEFAULT_IMAGE_SIGNING)
             COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/image_signing/scripts/assemble.py
                 --layout ${CMAKE_CURRENT_SOURCE_DIR}/image_signing/layout_files/signing_layout_s.o
                 --secure ${CMAKE_CURRENT_SOURCE_DIR}/bin/tfm_s_signed.bin
-                --non_secure ${CMAKE_BINARY_DIR}/bin/tfm_ns_signed.bin
-                --output ${CMAKE_BINARY_DIR}/tfm_s_ns_signed.bin
+                --non_secure tfm_ns_signed.bin
+                --output tfm_s_ns_signed.bin
+            COMMAND ${CMAKE_COMMAND} -E copy tfm_s_ns_signed.bin $<TARGET_FILE_DIR:tfm_ns>
         )
     else()
         add_custom_target(tfm_s_ns_bin
@@ -190,7 +192,8 @@ if(BL2 AND PLATFORM_DEFAULT_IMAGE_SIGNING)
                 --layout ${CMAKE_CURRENT_SOURCE_DIR}/image_signing/layout_files/signing_layout_s_ns.o
                 --secure ${CMAKE_CURRENT_SOURCE_DIR}/bin/tfm_s.bin
                 --non_secure $<TARGET_FILE_DIR:tfm_ns>/tfm_ns.bin
-                --output ${CMAKE_BINARY_DIR}/bin/tfm_s_ns.bin
+                --output tfm_s_ns.bin
+            COMMAND ${CMAKE_COMMAND} -E copy tfm_s_ns.bin $<TARGET_FILE_DIR:tfm_ns>
         )
 
         add_custom_command(OUTPUT ${CMAKE_BINARY_DIR}/tfm_s_ns_signed.bin
@@ -216,8 +219,9 @@ if(BL2 AND PLATFORM_DEFAULT_IMAGE_SIGNING)
                 $<$<BOOL:${MCUBOOT_CONFIRM_IMAGE}>:--confirm>
                 $<$<BOOL:${MCUBOOT_ENC_IMAGES}>:-E${CMAKE_CURRENT_SOURCE_DIR}/image_signing/keys/image_enc_key.pem>
                 $<$<BOOL:${MCUBOOT_MEASURED_BOOT}>:--measured-boot-record>
-                ${CMAKE_BINARY_DIR}/bin/tfm_s_ns.bin
-                ${CMAKE_BINARY_DIR}/tfm_s_ns_signed.bin
+                tfm_s_ns.bin
+                tfm_s_ns_signed.bin
+            COMMAND ${CMAKE_COMMAND} -E copy tfm_s_ns_signed.bin $<TARGET_FILE_DIR:tfm_ns>
         )
     endif()
 endif()
