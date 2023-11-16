@@ -59,6 +59,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54927fcd_7262c3fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-16T04:09:31Z",
+      "side": 1,
+      "message": "This encoding looks good to me for distinguishing different NS mailbox agent, while I wonder whether it can be smoothly integrated with the feature to support client IDs passed from remote non-secure cores.\n\nIf NS side has to also follow this encoding, it could be a trouble in integration.\nClient IDs defined in non-secure SW side is an arbitrary negative value. It can be quite inconvenient/difficult to tweak ns client ID based on which mailbox agent is assigned for the current non-secure core.\n\nMailbox client_id_base is essential to distinguish na mailbox agents. I wonder if it makes sense to map 32-bit NS client ID into 24-bit/16-bit id in mailbox. Then client_id_base and \"mapped\" id are combined to generate a client ID to identify that NS client in TF-M SPE, which is transparent to NS side.\n\nThe benefit is: NS client ID assignment in NS SW can be decoupled to TF-M SPE mailbox implementation. NS client ID from different NS cores can be duplicated.\n\nAnother benefit: if NSPE is a SMP system, corresponding mailbox agents can be assigned with the same client_id_base. A NS client ID is always mapped to the same ID in SPE. Therefore, no matter which SMP core a NS client is running on, it is always identified in TF-M SPE with a same ID.",
+      "parentUuid": "0e0fbc94_81bacb74",
+      "revId": "d3570657f3d8aa41ceeacc70a47395c251b6685a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "024c1b2d_bf6efe72",
