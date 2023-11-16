@@ -9,10 +9,12 @@
  */
 
 #include "cmsis.h"
+#include "internal_status_code.h"
 #include "device_definition.h"
 #include "spm.h"
 #include "tfm_hal_interrupt.h"
 #include "tfm_peripherals_def.h"
+#include "tfm_multi_core.h"
 #include "interrupt.h"
 #include "load/interrupt_defs.h"
 #include "platform_irq.h"
@@ -88,6 +90,12 @@ enum tfm_hal_status_t mailbox_irq_init(void *p_pt,
     NVIC_ClearTargetState(CMU_MHU0_Receiver_IRQn);
     NVIC_DisableIRQ(CMU_MHU0_Receiver_IRQn);
 
+    if (tfm_multi_core_hal_register_client_id_range(&MHU_RSE_TO_AP_MONITOR_DEV,
+                                                    p_ildi->client_id_base,
+                                                    p_ildi->client_id_limit)
+        != SPM_SUCCESS) {
+        return TFM_HAL_ERROR_INVALID_INPUT;
+    }
     return TFM_HAL_SUCCESS;
 }
 
@@ -106,6 +114,12 @@ enum tfm_hal_status_t mailbox_irq_1_init(void *p_pt,
     NVIC_ClearTargetState(CMU_MHU1_Receiver_IRQn);
     NVIC_DisableIRQ(CMU_MHU1_Receiver_IRQn);
 
+    if (tfm_multi_core_hal_register_client_id_range(&MHU_RSE_TO_AP_NS_DEV,
+                                                    p_ildi->client_id_base,
+                                                    p_ildi->client_id_limit)
+        != SPM_SUCCESS) {
+        return TFM_HAL_ERROR_INVALID_INPUT;
+    }
     return TFM_HAL_SUCCESS;
 }
 #endif /* TFM_MULTI_CORE_TOPOLOGY */
