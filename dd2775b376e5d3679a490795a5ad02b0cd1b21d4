@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f02a4f31_cdab2edb",
+        "filename": "platform/include/tfm_hal_mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-16T03:29:53Z",
+      "side": 1,
+      "message": "May I know the purpose to move `secure_mailbox_queue_t` into HAL layer?\nImo, mailbox queue is irrelevant to platform specific implementation.",
+      "range": {
+        "startLine": 26,
+        "startChar": 7,
+        "endLine": 26,
+        "endChar": 29
+      },
+      "revId": "dd2775b376e5d3679a490795a5ad02b0cd1b21d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33aef4b2_31e6c87b",
+        "filename": "platform/include/tfm_hal_mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-16T03:29:53Z",
+      "side": 1,
+      "message": "dummy blank line",
+      "revId": "dd2775b376e5d3679a490795a5ad02b0cd1b21d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
