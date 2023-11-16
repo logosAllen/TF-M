@@ -196,6 +196,13 @@ psa_status_t cc3xx_internal_cipher_setup_init(
     operation->stream.idx = sizeof(operation->stream.buf);
 #endif /* CC3XX_CONFIG_ENABLE_STREAM_CIPHER */
 
+#if defined(PSA_WANT_ALG_CBC_PKCS7)
+    if (alg == PSA_ALG_CBC_PKCS7) {
+        memset(operation->pkcs7_last_block, 0, sizeof(operation->pkcs7_last_block));
+        operation->pkcs7_last_block_size = 0;
+    }
+#endif /* PSA_WANT_ALG_CBC_PKCS7 */
+
     switch (operation->key_type) {
 #if defined(PSA_WANT_KEY_TYPE_CHACHA20)
     case PSA_KEY_TYPE_CHACHA20:

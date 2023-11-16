@@ -247,19 +247,19 @@ out_chacha20:
         /* In padded modes, we need to deal with padding bytes here */
         if (alg == PSA_ALG_CBC_PKCS7 &&
             dir == PSA_CRYPTO_DRIVER_DECRYPT) {
-            if (*output_length < 16) {
+            if (*output_length < AES_BLOCK_SIZE) {
                 /* In padded mode and decryption, we should at least have decrypted 1 block */
                 *output_length = 0;
                 status = PSA_ERROR_INVALID_PADDING;
             } else {
+                size_t last_block_length = AES_BLOCK_SIZE;
                 /* Pass the last block to double check it */
-                size_t last_block_length = 16;
                 status = get_pkcs_padding(
                                 &output[*output_length - last_block_length],
                                 last_block_length,
                                 &last_block_length);
                 if (status == PSA_SUCCESS) {
-                    *output_length -= (16 - last_block_length);
+                    *output_length -= (AES_BLOCK_SIZE - last_block_length);
                 } else {
                     *output_length = 0;
                 }
@@ -427,8 +427,39 @@ out_chacha20:
 #endif /* PSA_WANT_KEY_TYPE_CHACHA20 */
 #if defined(PSA_WANT_KEY_TYPE_AES)
     case PSA_KEY_TYPE_AES:
-
+    {
         cc3xx_aes_set_output_buffer(output, output_size);
+#if defined(PSA_WANT_ALG_CBC_PKCS7)
+
+        /* In padded mode and decryption, we always cache the last block */
+        if (operation->alg == PSA_ALG_CBC_PKCS7 &&
+            operation->aes.direction == CC3XX_AES_DIRECTION_DECRYPT) {
+
+            /* The driver supports only block aligned updates to reduce complexity in CBC_PKCS7 */
+            if (input_length % AES_BLOCK_SIZE) {
+                status = PSA_ERROR_INVALID_ARGUMENT;
+                goto out_aes;
+            }
+
+            if (operation->pkcs7_last_block_size == AES_BLOCK_SIZE) {
+                err = cc3xx_aes_update(operation->pkcs7_last_block, operation->pkcs7_last_block_size);
+                if (err != CC3XX_ERR_SUCCESS) {
+                    status = PSA_ERROR_HARDWARE_FAILURE; /* ToDo: Map from CC3XX to PSA */
+                    goto out_aes;
+                }
+                operation->pkcs7_last_block_size = 0;
+            }
+
+            if (input_length) {
+            /* Update the cache */
+                memcpy(&operation->pkcs7_last_block, &input[input_length - AES_BLOCK_SIZE], AES_BLOCK_SIZE);
+                operation->pkcs7_last_block_size = AES_BLOCK_SIZE;
+
+                /* Reduce by the amount we have cached */
+                input_length -= AES_BLOCK_SIZE;
+            }
+        } /* PSA_ALG_CBC_PKCS7 && CC3XX_AES_DIRECTION_DECRYPT */
+#endif /* PSA_WANT_ALG_CBC_PKCS7 */
 
         err = cc3xx_aes_update(input, input_length);
         if (err != CC3XX_ERR_SUCCESS) {
@@ -448,6 +479,7 @@ out_chacha20:
 out_aes:
         cc3xx_aes_uninit();
         return status;
+    }
 #endif /* PSA_WANT_KEY_TYPE_AES */
 
     default:
@@ -514,15 +546,35 @@ out_chacha20:
         cc3xx_aes_set_output_buffer(output, output_size);
 
 #if defined(PSA_WANT_ALG_CBC_PKCS7)
-        /* In padded modes, we need to deal with padding bytes here */
+        /* When encrypting on finish, we need to encrypt the padding */
         if (operation->alg == PSA_ALG_CBC_PKCS7 &&
             operation->aes.direction == CC3XX_AES_DIRECTION_ENCRYPT) {
-            uint8_t padded_bytes[16];
-            size_t pad_value = 16  - (operation->aes.crypted_length % 16);
+            uint8_t padded_bytes[AES_BLOCK_SIZE];
+            size_t pad_value = AES_BLOCK_SIZE - (operation->aes.crypted_length % AES_BLOCK_SIZE);
             memset(padded_bytes, pad_value, pad_value);
             err = cc3xx_aes_update(padded_bytes, pad_value);
             if (err != CC3XX_ERR_SUCCESS) {
                 status = PSA_ERROR_HARDWARE_FAILURE; /* ToDo: Map from CC3XX to PSA */
+                goto out_aes;
+            }
+        }
+#endif /* PSA_WANT_ALG_CBC_PKCS7 */
+
+#if defined(PSA_WANT_ALG_CBC_PKCS7)
+        /* When decrypting on finish, we need to process the cache which must be
+         * full otherwise we are in a bad state
+         */
+        if (operation->alg == PSA_ALG_CBC_PKCS7 &&
+            operation->aes.direction == CC3XX_AES_DIRECTION_DECRYPT) {
+
+            if (operation->pkcs7_last_block_size != AES_BLOCK_SIZE) {
+                status = PSA_ERROR_BAD_STATE;
+                goto out_aes;
+            }
+
+            err = cc3xx_aes_update(operation->pkcs7_last_block, AES_BLOCK_SIZE);
+            if (err != CC3XX_ERR_SUCCESS) {
+                status = PSA_ERROR_HARDWARE_FAILURE;
                 goto out_aes;
             }
         }
@@ -538,25 +590,17 @@ out_chacha20:
 
         operation->last_output_num_bytes = bytes_produced_on_finish;
 
-        status = PSA_SUCCESS;
-
 #if defined(PSA_WANT_ALG_CBC_PKCS7)
-        /* If we have produced an output in PKCS#7, this means it contains
-         * the padding in decryption, so we should validate it. If we have
-         * not produced it, this means the padding has been produced as
-         * part of one of the previous update() calls, but there is no way
-         * the API can know it
-         */
         if (operation->alg == PSA_ALG_CBC_PKCS7 &&
-            operation->aes.direction == CC3XX_AES_DIRECTION_DECRYPT &&
-            *output_length != 0) {
-
+            operation->aes.direction == CC3XX_AES_DIRECTION_DECRYPT) {
             status = get_pkcs_padding(output, *output_length, output_length);
             if (status != PSA_SUCCESS) {
                 *output_length = 0;
+                goto out_aes;
             }
         }
 #endif /* PSA_WANT_ALG_CBC_PKCS7 */
+        status = PSA_SUCCESS;
 
 out_aes:
         cc3xx_aes_uninit();

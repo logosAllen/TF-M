@@ -82,6 +82,11 @@ struct cc3xx_cipher_operation_s {
     struct cc3xx_internal_cipher_stream_t stream; /*!< Holds the keystream if alg is PSA_ALG_STREAM_CIPHER */
 #endif /* CC3XX_CONFIG_ENABLE_STREAM_CIPHER */
 
+#if defined(PSA_WANT_ALG_CBC_PKCS7)
+    uint8_t pkcs7_last_block[AES_BLOCK_SIZE]; /*!< In multipart decryption, PKCS#7 needs to cache the last block */
+    size_t pkcs7_last_block_size; /*!< Size of data currently held in ::cc3xx_cipher_operation_s.pkcs7_last_block */
+#endif /* PSA_WANT_ALG_CBC_PKCS7 */
+
     psa_algorithm_t alg; /*!< Cipher algorithm used in this context */
     psa_key_type_t key_type; /*!< The key type identifies if it's Chacha or AES */
     size_t key_bits; /*!< Size in bits of the key used on this context */
