@@ -575,6 +575,15 @@ struct lcm_dev_t LCM_DEV_S = {
 };
 #endif
 
+#ifdef INTEGRITY_CHECKER_S
+static struct integrity_checker_dev_cfg_t INTEGRITY_CHECKER_DEV_CFG_S = {
+    .base = INTEGRITY_CHECKER_BASE_S
+};
+struct integrity_checker_dev_t INTEGRITY_CHECKER_DEV_S = {
+    .cfg = &(INTEGRITY_CHECKER_DEV_CFG_S)
+};
+#endif
+
 #ifdef DMA350_DMA0_S
 static const struct dma350_dev_cfg_t DMA350_DMA0_DEV_CFG_S = {
     .dma_sec_cfg =   (DMASECCFG_TypeDef*)   (DMA_350_BASE_S + 0x0UL),
