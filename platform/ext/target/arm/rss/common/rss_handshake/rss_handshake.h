@@ -19,6 +19,9 @@
 
 #include <stdint.h>
 
+extern void* MHU_RSS_TO_RSS_SENDER_DEVS[RSS_AMOUNT-1];
+extern void* MHU_RSS_TO_RSS_RECEIVER_DEVS[RSS_AMOUNT-1];
+
 int32_t rss_handshake(void);
 
 #endif /* __RSS_HANDSHAKE_H__ */

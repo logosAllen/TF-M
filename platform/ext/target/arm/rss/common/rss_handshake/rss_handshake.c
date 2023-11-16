@@ -25,6 +25,22 @@
 #include "cc3xx_rng.h"
 #include "log.h"
 
+/* Get the index of the protocol driver to use to access remote chip from local chip */
+#define CHIP_ID_TO_PORT_ID(local_chip_id, remote_chip_id) \
+        (remote_chip_id) > (local_chip_id) ? (remote_chip_id) - 1 : (remote_chip_id)
+
+/* Get the id of the chip that an mhu driver maps to for a chip */
+#define PORT_ID_TO_CHIP_ID(local_chip_id, port_id) \
+        (port_id) >= (local_chip_id) ? (port_id) + 1 : (port_id)
+
+/* TODO: Use OTP routing table for this instead */
+
+#define RSS_TO_RSS_SENDER(local_chip_id, remote_chip_id) \
+        MHU_RSS_TO_RSS_SENDER_DEVS[CHIP_ID_TO_PORT_ID((local_chip_id), (remote_chip_id))]
+
+#define RSS_TO_RSS_RECEIVER(local_chip_id, remote_chip_id) \
+        MHU_RSS_TO_RSS_RECEIVER_DEVS[CHIP_ID_TO_PORT_ID((local_chip_id), (remote_chip_id))]
+
 enum rss_handshake_msg_type {
     RSS_HANDSHAKE_SESSION_KEY_MSG,
     RSS_HANDSHAKE_VHUK_MSG,
@@ -218,8 +234,11 @@ int32_t rss_handshake(void)
     struct rss_handshake_msg session1;
     struct rss_handshake_msg msg1;
 
-    uint8_t session_seed[64];
-    uint8_t vhuk_seed[64];
+    uint8_t session_seed[RSS_AMOUNT][32];
+    uint8_t vhuk_seed[RSS_AMOUNT][32];
+
+    uint32_t local_id;
+    uint32_t remote_id;
 
     err = rss_handshake_session_init(&session0);
     if (err != 0) {
@@ -231,97 +250,104 @@ int32_t rss_handshake(void)
         return err;
     }
 
-    if (msg0.header.rss_id == 0) {
-        memcpy(session_seed, session0.body.session_key_iv,
-               sizeof(session0.body.session_key_iv));
+    local_id = msg0.header.rss_id;
 
-        err = rss_handshake_msg_send(&MHU_RSS_TO_RSS_SENDER_DEVS[msg0.header.rss_id],
-                                     &session0, false);
-        if (err != 0) {
-            return err;
-        }
+    /* Wait for sessions seeds from lower id chips then send seed response */
+    for(remote_id=0; remote_id<local_id; remote_id++){
 
-        err = rss_handshake_msg_receive(&MHU_RSS_TO_RSS_RECEIVER_DEVS[msg0.header.rss_id],
+        err = rss_handshake_msg_receive(RSS_TO_RSS_RECEIVER(local_id, remote_id),
                                         &session1, false);
         if (err != 0) {
             return err;
         }
 
-        memcpy(session_seed + 32, session1.body.session_key_iv,
-               sizeof(session1.body.session_key_iv));
-
-        err = rss_derive_session_key((uint8_t*)session_seed,
-                                     sizeof(session_seed),
-                                     RSS_KMU_SLOT_SESSION_KEY_0);
-        if (err) {
-            return err;
-        }
-
-        memcpy(vhuk_seed, msg0.body.vhuk_contribution,
-               sizeof(msg0.body.vhuk_contribution));
-
-        err = rss_handshake_msg_send(&MHU_RSS_TO_RSS_SENDER_DEVS[msg0.header.rss_id],
-                                     &msg0, true);
-        if (err != 0) {
-            return err;
-        }
-
-        err = rss_handshake_msg_receive(&MHU_RSS_TO_RSS_RECEIVER_DEVS[msg0.header.rss_id],
-                                        &msg1, true);
-        if (err != 0) {
-            return err;
-        }
-
-        memcpy(vhuk_seed + 32, msg1.body.vhuk_contribution,
-               sizeof(msg1.body.vhuk_contribution));
-    }
-    else if (msg0.header.rss_id == 1) {
-        memcpy(session_seed + 32, session0.body.session_key_iv,
-               sizeof(session0.body.session_key_iv));
-
-        err = rss_handshake_msg_receive(&MHU_RSS_TO_RSS_RECEIVER_DEVS[msg0.header.rss_id],
-                                        &session1, false);
-        if (err != 0) {
-            return err;
-        }
-
-        err = rss_handshake_msg_send(&MHU_RSS_TO_RSS_SENDER_DEVS[msg0.header.rss_id],
+        err = rss_handshake_msg_send(RSS_TO_RSS_SENDER(local_id, remote_id),
                                      &session0, false);
         if (err != 0) {
             return err;
         }
 
-        memcpy(session_seed, session1.body.session_key_iv,
+        memcpy(session_seed[remote_id], session1.body.session_key_iv,
                sizeof(session1.body.session_key_iv));
+    }
 
-        err = rss_derive_session_key((uint8_t*)session_seed,
-                                     sizeof(session_seed),
-                                     RSS_KMU_SLOT_SESSION_KEY_0);
-        if (err) {
+    memcpy(session_seed[local_id], session0.body.session_key_iv,
+           sizeof(session0.body.session_key_iv));
+
+    /* Send session seeds to higher id chips and wait for seed response */
+
+    for (remote_id=local_id+1; remote_id<RSS_AMOUNT; remote_id++){
+        err = rss_handshake_msg_send(
+                RSS_TO_RSS_SENDER(local_id, remote_id),
+                &session0, false);
+        if (err != 0) {
             return err;
         }
 
-        memcpy(vhuk_seed + 32, msg0.body.vhuk_contribution,
-               sizeof(msg0.body.vhuk_contribution));
+        err = rss_handshake_msg_receive(
+                RSS_TO_RSS_RECEIVER(local_id, remote_id),
+                &session1, false);
+        if (err != 0) {
+            return err;
+        }
 
-        err = rss_handshake_msg_receive(&MHU_RSS_TO_RSS_RECEIVER_DEVS[msg0.header.rss_id],
+        memcpy(session_seed[remote_id], session1.body.session_key_iv,
+                sizeof(session1.body.session_key_iv));
+    }
+
+    /* Derrive session key with seeds from all chips */
+
+    err = rss_derive_session_key((uint8_t*)session_seed,
+                                 sizeof(session_seed),
+                                 RSS_KMU_SLOT_SESSION_KEY_0);
+    if (err) {
+        return err;
+    }
+
+    /* Wait for vhuk seed from lower id chips then send seed response */
+
+    for(remote_id=0; remote_id<local_id; remote_id++){
+        err = rss_handshake_msg_receive(RSS_TO_RSS_RECEIVER(local_id, remote_id),
                                         &msg1, true);
         if (err != 0) {
             return err;
         }
 
-        err = rss_handshake_msg_send(&MHU_RSS_TO_RSS_SENDER_DEVS[msg0.header.rss_id],
+        BL1_LOG("s v\r\n");
+
+        err = rss_handshake_msg_send(RSS_TO_RSS_SENDER(local_id, remote_id),
                                      &msg0, true);
         if (err != 0) {
             return err;
         }
 
-        memcpy(vhuk_seed, msg1.body.vhuk_contribution,
+        memcpy(vhuk_seed[remote_id], msg1.body.vhuk_contribution,
                sizeof(msg1.body.vhuk_contribution));
     }
-    else {
-        return -1;
+
+    memcpy(vhuk_seed[local_id], msg0.body.vhuk_contribution,
+           sizeof(msg0.body.vhuk_contribution));
+
+    /* Send vhuk seed to higher chip ids then wait for seed response */
+
+    for (remote_id=local_id+1; remote_id<RSS_AMOUNT; remote_id++) {
+        err = rss_handshake_msg_send(RSS_TO_RSS_SENDER(local_id, remote_id),
+                                     &msg0, true);
+        if (err != 0) {
+            return err;
+        }
+
+        err = rss_handshake_msg_receive(RSS_TO_RSS_RECEIVER(local_id, remote_id),
+                                        &msg1, true);
+        if (err != 0) {
+            return err;
+        }
+
+        memcpy(vhuk_seed[remote_id], msg1.body.vhuk_contribution,
+               sizeof(msg1.body.vhuk_contribution));
     }
+
+    /* Derrive vhuk with seed from all chips */
 
     err = rss_derive_vhuk((uint8_t *)vhuk_seed, sizeof(vhuk_seed), RSS_KMU_SLOT_VHUK);
     if (err) {
