@@ -34,4 +34,11 @@
 /* CFI Controller */
 #define CFI_S
 
+#define MHU_SIDE_RSS_TO_RSS_R0
+#define MHU_SIDE_RSS_TO_RSS_S0
+#define MHU_SIDE_RSS_TO_RSS_R1
+#define MHU_SIDE_RSS_TO_RSS_S1
+#define MHU_SIDE_RSS_TO_RSS_R2
+#define MHU_SIDE_RSS_TO_RSS_S2
+
 #endif  /* __RSS_EXPANSION_DEVICE_CFG_H__ */

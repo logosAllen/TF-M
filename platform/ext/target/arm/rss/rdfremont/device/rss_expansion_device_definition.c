@@ -62,3 +62,45 @@ struct cfi_strataflashj3_dev_t SPI_STRATAFLASHJ3_DEV = {
     .is_initialized = false
 };
 #endif
+
+#ifdef MHU_SIDE_RSS_TO_RSS_R0
+struct mhu_v2_x_dev_t MHU_SIDE_RSS_TO_RSS_R0_DEV = {
+    .base = MHU_SIDE0_RECEIVER_BASE_S,
+    .frame = MHU_V2_X_RECEIVER_FRAME,
+    .subversion = 0};
+#endif /* MHU_SIDE_RSS_TO_RSS_R0 */
+
+#ifdef MHU_SIDE_RSS_TO_RSS_S0
+struct mhu_v2_x_dev_t MHU_SIDE_RSS_TO_RSS_S0_DEV = {
+    .base = MHU_SIDE0_SENDER_BASE_S,
+    .frame = MHU_V2_X_SENDER_FRAME,
+    .subversion = 0};
+#endif /* MHU_SIDE_RSS_TO_RSS_S0 */
+
+#ifdef MHU_SIDE_RSS_TO_RSS_R1
+struct mhu_v2_x_dev_t MHU_SIDE_RSS_TO_RSS_R1_DEV = {
+    .base = MHU_SIDE1_RECEIVER_BASE_S,
+    .frame = MHU_V2_X_RECEIVER_FRAME,
+    .subversion = 0};
+#endif /* MHU_SIDE_RSS_TO_RSS_R1 */
+
+#ifdef MHU_SIDE_RSS_TO_RSS_S1
+struct mhu_v2_x_dev_t MHU_SIDE_RSS_TO_RSS_S1_DEV = {
+    .base = MHU_SIDE1_SENDER_BASE_S,
+    .frame = MHU_V2_X_SENDER_FRAME,
+    .subversion = 0};
+#endif /* MHU_SIDE_RSS_TO_RSS_S1 */
+
+#ifdef MHU_SIDE_RSS_TO_RSS_R2
+struct mhu_v2_x_dev_t MHU_SIDE_RSS_TO_RSS_R2_DEV = {
+    .base = MHU_SIDE2_RECEIVER_BASE_S,
+    .frame = MHU_V2_X_RECEIVER_FRAME,
+    .subversion = 0};
+#endif /* MHU_SIDE_RSS_TO_RSS_R2 */
+
+#ifdef MHU_SIDE_RSS_TO_RSS_S2
+struct mhu_v2_x_dev_t MHU_SIDE_RSS_TO_RSS_S2_DEV = {
+    .base = MHU_SIDE2_SENDER_BASE_S,
+    .frame = MHU_V2_X_SENDER_FRAME,
+    .subversion = 0};
+#endif /* MHU_SIDE_RSS_TO_RSS_S2 */
