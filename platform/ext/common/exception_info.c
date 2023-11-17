@@ -199,8 +199,18 @@ void store_and_dump_context(uint32_t LR_in, uint32_t MSP_in, uint32_t PSP_in,
     ctx->EXC_RETURN = LR_in;
     ctx->MSP = MSP_in;
     ctx->PSP = PSP_in;
+
     ctx->EXC_FRAME = get_exception_frame(ctx->EXC_RETURN, ctx->MSP, ctx->PSP);
-    memcpy(ctx->EXC_FRAME_COPY, ctx->EXC_FRAME, sizeof(ctx->EXC_FRAME_COPY));
+
+	/* If the stack pointer is corrupted then reading from it will
+	 * hardfault so check that the address looks reasonable before
+	 * running memcpy.
+	 */
+	uint32_t * default_cm33_sram_region_start = (uint32_t *)0x20000000;
+	uint32_t * default_cm33_ppb_region_start  = (uint32_t *)0xE0000000;
+	if(ctx->EXC_FRAME >= default_cm33_sram_region_start && ctx->EXC_FRAME < default_cm33_ppb_region_start) {
+		memcpy(ctx->EXC_FRAME_COPY, ctx->EXC_FRAME, sizeof(ctx->EXC_FRAME_COPY));
+	}
 
 #ifdef FAULT_STATUS_PRESENT
     ctx->CFSR = SCB->CFSR;
