@@ -188,6 +188,7 @@ install(FILES       ${PLATFORM_DIR}/ext/common/uart_stdout.c
 
 install(FILES       ${PLATFORM_DIR}/ext/common/uart_stdout.h
                     startup.h
+                    target_cfg.h
                     nrfx_config.h
                     ns/CMakeLists.txt
                     config.cmake
