@@ -97,7 +97,7 @@ void spu_regions_flash_config_non_secure_callable(uint32_t start_addr, uint32_t 
  * - peripheral shall not be a Non-Secure only peripheral
  * - DMA transactions are configured as Secure
  */
-void spu_peripheral_config_secure(uint32_t periph_base_addr, bool periph_lock);
+void spu_peripheral_config_secure(const uint8_t periph_id, bool periph_lock);
 
 /**
  * Configure a device peripheral to be accessible from Non-Secure domain.
@@ -110,7 +110,7 @@ void spu_peripheral_config_secure(uint32_t periph_base_addr, bool periph_lock);
  * - peripheral shall not be a Secure-only peripheral
  * - DMA transactions are configured as Non-Secure
  */
-void spu_peripheral_config_non_secure(uint32_t periph_base_addr, bool periph_lock);
+void spu_peripheral_config_non_secure(const uint8_t periph_id, bool periph_lock);
 
 /**
  * Configure DPPI channels to be accessible from Non-Secure domain.
