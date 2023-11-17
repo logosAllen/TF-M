@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19d66818_b380464e",
+        "filename": "platform/ext/common/exception_info.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-11-17T13:09:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "88ecdccf_1873cbbd",
+      "range": {
+        "startLine": 120,
+        "startChar": 23,
+        "endLine": 120,
+        "endChar": 31
+      },
+      "revId": "c533deb37ffa666a4f82b5466e45c18f826dd4ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6e2bb58_0bc5a461",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d56c54a_8710946e",
+        "filename": "platform/include/exception_info.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-11-17T13:09:30Z",
+      "side": 1,
+      "message": "It just makes it easier manage the registers in assembly, because I store the MSP and PSP first, and the LR last, that means that I have R2 and R3 free to use instead of R0 and R3.",
+      "parentUuid": "c6e2bb58_0bc5a461",
+      "range": {
+        "startLine": 71,
+        "startChar": 37,
+        "endLine": 71,
+        "endChar": 43
+      },
+      "revId": "c533deb37ffa666a4f82b5466e45c18f826dd4ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "917ccde7_01f50322",
         "filename": "platform/include/exception_info.h",
         "patchSetId": 2
@@ -60,6 +108,30 @@
       "writtenOn": "2023-11-16T03:23:29Z",
       "side": 1,
       "message": "R3",
+      "range": {
+        "startLine": 114,
+        "startChar": 16,
+        "endLine": 114,
+        "endChar": 18
+      },
+      "revId": "c533deb37ffa666a4f82b5466e45c18f826dd4ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5280725d_5ce0abe8",
+        "filename": "platform/include/exception_info.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-11-17T13:09:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "917ccde7_01f50322",
       "range": {
         "startLine": 114,
         "startChar": 16,
