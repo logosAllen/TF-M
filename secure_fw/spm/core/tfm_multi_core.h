@@ -19,6 +19,8 @@
 #define MEM_CHECK_NONSECURE             (MEM_CHECK_AU_NONSECURE | \
                                          MEM_CHECK_MPU_NONSECURE)
 
+#define CLIENT_ID_OWNER_MAGIC           (void *)0xFFFFFFFF
+
 /* Security attributes of target memory region in memory access check. */
 struct security_attr_info_t {
     bool is_valid;             /* Whether the target memory region is valid */
@@ -123,4 +125,13 @@ int32_t tfm_inter_core_comm_init(void);
 int32_t check_address_range(const void *p, size_t s,
                             uintptr_t region_start,
                             uintptr_t region_limit);
+
+int32_t tfm_multi_core_hal_register_client_id_range(void *owner,
+                                                    int32_t client_id_base,
+                                                    int32_t client_id_limit);
+
+int32_t tfm_multi_core_hal_client_id_translate(void *owner,
+                                               int32_t client_id_in,
+                                               int32_t *client_id_out);
+
 #endif /* __TFM_MULTI_CORE_H__ */
