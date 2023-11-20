@@ -95,6 +95,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0070432c_5095d057",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2023-11-20T18:37:54Z",
+      "side": 1,
+      "message": "What if users intend to use TF-M to share data between specific tasks on separate NSPEs? I can imagine a system where processing for one logical \"client\" is split into tasks spread across multiple NSPEs. It seems to me that whether ranges can overlap or not should be a system design decision rather than one enforced by TF-M.",
+      "parentUuid": "d9847da3_4710cc25",
+      "revId": "d3570657f3d8aa41ceeacc70a47395c251b6685a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "024c1b2d_bf6efe72",
