@@ -77,6 +77,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9847da3_4710cc25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-11-20T11:48:42Z",
+      "side": 1,
+      "message": "Hi Chirs and David,\n\nTo take the TZ NSPE into consideration, a client_id range is allocated to each agent partition. The range of partitions cannot be overlapped. If TZ agent and mailbox agent exist at the same time, then they should be assigned different client ID ranges. In this way, client assets are isolated between different clients.\nTo support isolation between different mailbox sources, just like David Hu points out, in a SMP system, the asset can be shared, each mailbox source(interrupt) is assigned with a client ID range which is within the scope of the mailbox agent partition\u0027s client ID range. The client ID of the IRQ can be overlapped with each other.",
+      "parentUuid": "54927fcd_7262c3fa",
+      "revId": "d3570657f3d8aa41ceeacc70a47395c251b6685a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "024c1b2d_bf6efe72",
