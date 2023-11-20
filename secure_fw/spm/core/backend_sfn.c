@@ -138,7 +138,11 @@ void backend_init_comp_assuredly(struct partition_t *p_pt,
      * needs to be specific cared here.
      */
     if (IS_NS_AGENT(p_pldi)) {
+
         if (IS_NS_AGENT_TZ(p_pldi)) {
+            tz_ns_agent_register_client_id_range(p_pt->p_ldinf->client_id_base,
+                                                 p_pt->p_ldinf->client_id_limit);
+
             /* NS agent TZ expects NSPE entry point as the parameter */
             param = (void *)tfm_hal_get_ns_entry_point();
         }
