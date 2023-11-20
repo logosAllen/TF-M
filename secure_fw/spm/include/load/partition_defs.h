@@ -99,6 +99,8 @@ struct partition_load_info_t {
     uint32_t        nservices;          /* Service number                   */
     uint32_t        nassets;            /* Asset numbers                    */
     uint32_t        nirqs;              /* Number of IRQ owned by Partition */
+    int32_t         client_id_base;
+    int32_t         client_id_limit;
 } __attribute__((aligned(4)));
 
 #endif /* __PARTITION_DEFS_H__ */
