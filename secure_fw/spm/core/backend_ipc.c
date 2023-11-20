@@ -271,6 +271,9 @@ static thrd_fn_t ns_agent_tz_init(struct partition_t *p_pt,
     SPM_ASSERT(p_pt);
     SPM_ASSERT(param);
 
+    tz_ns_agent_register_client_id_range(p_pt->p_ldinf->client_id_base,
+                                         p_pt->p_ldinf->client_id_limit);
+
     /* Get the context from ns_agent_tz */
     SPM_THREAD_CONTEXT = &p_pt->ctx_ctrl;
 
