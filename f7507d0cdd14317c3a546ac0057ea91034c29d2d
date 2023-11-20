@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "227245b0_04355f1a",
+        "filename": "cmake/spe-CMakeLists.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-20T03:46:13Z",
+      "side": 1,
+      "message": "I\u0027d suggest to discuss a more comprehensive approach on main branch.\nLet\u0027s keep the current implementation. It could be a bit risky to release process as CI and vendor\u0027s tests have to be changed accordingly, especially in RC2.\n\nImo, putting generated images under ${CMAKE_BIINARY_DIR}/bin, is more like a install convention. It is compatible with the current binary install paths.\n\nAlthough $\u003cTARGET_FILE_DIR:tfm_ns\u003e is fully decided by NS side build, this dir could vary according to the NS build system implementation. It might be inconvenient for NS developers to write common build script or tests script.\n\nFurthermore, imoo, $\u003cTARGET_FILE_DIR:tfm_ns\u003e is actually not \"configurable\" enough. I don\u0027t believe $\u003cTARGET_FILE_DIR:tfm_ns\u003e can be configured by users/build command after a NS build system is completed. Besides, do users really care where $\u003cTARGET_FILE_DIR:tfm_ns\u003e is? tfm_ns target is an intermediate object after all. They won\u0027t be unaware of it unless build fails.\n\nLet\u0027s work on a scheme to get rid of \"tfm_ns\" target naming and enable NS to select the bin dir if required.",
+      "range": {
+        "startLine": 133,
+        "startChar": 63,
+        "endLine": 133,
+        "endChar": 88
+      },
+      "revId": "f7507d0cdd14317c3a546ac0057ea91034c29d2d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
