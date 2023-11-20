@@ -16,11 +16,15 @@
   "model": "IPC",
   "entry_point": "ns_agent_mailbox_entry",
   "stack_size": "NS_AGENT_MAILBOX_STACK_SIZE",
+  "client_id_base": "0",
+  "client_id_limit": "-0x00000020",
   "irqs": [
     {
       "source": "MAILBOX_IRQ",
       "name": "MAILBOX",
-      "handling": "SLIH"
+      "handling": "SLIH",
+      "client_id_base": "-0x00000010",
+      "client_id_limit": "-0x0000001F",
     }
   ],
 }
