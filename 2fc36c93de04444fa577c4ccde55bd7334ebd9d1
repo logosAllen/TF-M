@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ffd9c66_a347d79b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-20T03:04:55Z",
+      "side": 1,
+      "message": "This assumption can be risky\nif the the default memory address on Cortex-M33 is an invalid one on another arch/core, it can also cause a similar issue.\n\nAlthough it is likely that various M-profile arch/cpu might share the same memory mapping for better compatibility, it would be unreliable to follow a particular CPU.",
+      "range": {
+        "startLine": 19,
+        "startChar": 41,
+        "endLine": 19,
+        "endChar": 53
+      },
+      "revId": "2fc36c93de04444fa577c4ccde55bd7334ebd9d1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5b38cacf_5e0e2345",
