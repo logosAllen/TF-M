@@ -18,6 +18,7 @@
 #include "platform_irq.h"
 #ifdef TFM_MULTI_CORE_TOPOLOGY
 #include "rss_comms_hal.h"
+#include "tfm_multi_core.h"
 #endif
 
 static struct irq_t timer0_irq = {0};
@@ -70,6 +71,12 @@ enum tfm_hal_status_t mailbox_irq_init(void *p_pt,
     NVIC_ClearTargetState(CMU_MHU0_Receiver_IRQn);
     NVIC_DisableIRQ(CMU_MHU0_Receiver_IRQn);
 
+    if (tfm_multi_core_hal_register_client_id_range((void *)&MHU_RSS_TO_AP_DEV,
+                                                    p_ildi->client_id_base,
+                                                    p_ildi->client_id_limit)
+        != 0) {
+        return TFM_HAL_ERROR_INVALID_INPUT;
+    }
     return TFM_HAL_SUCCESS;
 }
 #endif /* TFM_MULTI_CORE_TOPOLOGY */

@@ -29,6 +29,7 @@
 #include "load/spm_load_api.h"
 #include "psa/error.h"
 #include "internal_status_code.h"
+#include "tfm_nspm.h"
 
 /* Declare the global component list */
 struct partition_head_t partition_listhead;
@@ -270,6 +271,9 @@ static thrd_fn_t ns_agent_tz_init(struct partition_t *p_pt,
     (void)service_setting;
     SPM_ASSERT(p_pt);
     SPM_ASSERT(param);
+
+    tz_ns_agent_register_client_id_range(p_pt->p_ldinf->client_id_base,
+                                         p_pt->p_ldinf->client_id_limit);
 
     /* Get the context from ns_agent_tz */
     SPM_THREAD_CONTEXT = &p_pt->ctx_ctrl;

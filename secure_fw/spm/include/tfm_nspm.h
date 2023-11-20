@@ -55,4 +55,13 @@ void tfm_nspm_ctx_init(void);
  */
 int32_t tfm_nspm_get_current_client_id(void);
 
+/**
+ * \brief Allocate given client ID range to TZ agent.
+ *
+ * \param[in] client_id_base        Base of the client ID range.
+ * \param[in] client_id_limit       Limit of the client ID range.
+ */
+void tz_ns_agent_register_client_id_range(int32_t client_id_base,
+                                          int32_t client_id_limit);
+
 #endif /* __TFM_NSPM_H__ */
