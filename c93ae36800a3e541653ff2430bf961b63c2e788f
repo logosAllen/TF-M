@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8765d23_6f201e84",
+        "filename": "docs/getting_started/tfm_getting_started.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-11-20T07:06:19Z",
+      "side": 1,
+      "message": "IIUC, the audience of this doc does not care about any tech details.\nThey\u0027d only like to quickly build and try.\nSo I don\u0027t think it\u0027s necessary to split.",
+      "parentUuid": "c291f9f6_325db51c",
+      "revId": "c93ae36800a3e541653ff2430bf961b63c2e788f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a6837715_0b290a9c",
         "filename": "docs/getting_started/tfm_getting_started.rst",
         "patchSetId": 1
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c36a85a5_6b0d7f0e",
+        "filename": "docs/getting_started/tfm_getting_started.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-11-20T07:06:19Z",
+      "side": 1,
+      "message": "I guess it\u0027s OK.\nIt was copied from test build instructions.",
+      "parentUuid": "a6837715_0b290a9c",
+      "range": {
+        "startLine": 261,
+        "startChar": 16,
+        "endLine": 261,
+        "endChar": 17
+      },
+      "revId": "c93ae36800a3e541653ff2430bf961b63c2e788f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "183f1d21_b6a2d270",
         "filename": "docs/getting_started/tfm_getting_started.rst",
         "patchSetId": 1
@@ -54,6 +96,30 @@
       "writtenOn": "2023-11-20T06:47:44Z",
       "side": 1,
       "message": "Would it be better to use \u003cbuild_spe\u003e here? Otherwise it might mislead users that the build dir __must__ be \u003ctf-m-tests/tests_reg/build_spe\u003e.",
+      "range": {
+        "startLine": 262,
+        "startChar": 28,
+        "endLine": 262,
+        "endChar": 37
+      },
+      "revId": "c93ae36800a3e541653ff2430bf961b63c2e788f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "092dcf3e_389e798c",
+        "filename": "docs/getting_started/tfm_getting_started.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-11-20T07:06:19Z",
+      "side": 1,
+      "message": "Hmmm, it\u0027s actually literal `build_spe` if you check the note at #297",
+      "parentUuid": "183f1d21_b6a2d270",
       "range": {
         "startLine": 262,
         "startChar": 28,
