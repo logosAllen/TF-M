@@ -70,6 +70,8 @@ const struct partition_tfm_sp_ns_agent_tz_load_info_t
         .entry                      = ENTRY_TO_POSITION(ns_agent_tz_main),
         .stack_size                 = TFM_NS_AGENT_TZ_STACK_SIZE_ALIGNED,
         .heap_size                  = 0,
+        .client_id_base             = 0,
+        .client_id_limit            = -0x00000020,
         .ndeps                      = TFM_SP_NS_AGENT_NDEPS,
         .nservices                  = TFM_SP_NS_AGENT_NSERVS,
 #if TFM_ISOLATION_LEVEL == 3
