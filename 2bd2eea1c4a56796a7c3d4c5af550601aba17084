@@ -22,6 +22,30 @@
       },
       "revId": "2bd2eea1c4a56796a7c3d4c5af550601aba17084",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14f955c7_574a2c5b",
+        "filename": "platform/include/exception_info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-11-21T18:16:27Z",
+      "side": 1,
+      "message": "Thanks. Updated comment to specify that callee_saved is NULL.",
+      "parentUuid": "d5cf13b0_04c7ef93",
+      "range": {
+        "startLine": 108,
+        "startChar": 3,
+        "endLine": 108,
+        "endChar": 39
+      },
+      "revId": "2bd2eea1c4a56796a7c3d4c5af550601aba17084",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
