@@ -131,6 +131,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c4aed21_f95ec4d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-21T06:41:23Z",
+      "side": 1,
+      "message": "I wonder whether those 2 separated NSPEs are placed in the same security domain.\n\nIf they belong to the same security domain, TF-M can be configured to assign the same \"mailbox ID\" to the corresponding 2 mailbox interfaces to those 2 NSPEs. Those 2 NS clients can share assets stored in SPE when they are assigned with the same client ID.\n\nIf those 2 NSPEs are placed in different security domains, it could be risky. NS client IDs are expected to be assigned and managed by NS privileged SW. It doesn\u0027t make sense to trust and share assets with a thread running in another NS security domain.",
+      "parentUuid": "643568fd_7bddd8b5",
+      "revId": "d3570657f3d8aa41ceeacc70a47395c251b6685a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "024c1b2d_bf6efe72",
