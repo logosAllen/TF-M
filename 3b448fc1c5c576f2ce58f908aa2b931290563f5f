@@ -193,6 +193,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7074eff_4c0c4bea",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-21T05:50:43Z",
+      "side": 1,
+      "message": "Imho, putting 2 dummy operations to pass static checks might be worse than static check failure itself.\nIt is not a good programming practice and it is is neither an elegant implementation.\nIt could become a programming issue in another static check tool.\n\nI\u0027d suggest to get rid of context_ctrl_t in this function. Only 2 members in context_ctrl_t are used in this function. You can just define sp and sp_limit and take advantage of them, rather defining a context_ctrl_t structure.",
+      "parentUuid": "ae7a0ad2_c4e14214",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 27
+      },
+      "revId": "3b448fc1c5c576f2ce58f908aa2b931290563f5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7668122c_2f9cda55",
         "filename": "secure_fw/spm/include/tfm_arch.h",
         "patchSetId": 15
