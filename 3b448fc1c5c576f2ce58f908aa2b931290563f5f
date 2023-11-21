@@ -217,6 +217,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ea6512b3_40477466",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-11-21T06:17:05Z",
+      "side": 1,
+      "message": "In this case, you might consider avoiding using the context_ctrl_t.\nI\u0027m having the feeling of it being abused.\nI guess it was originally introduced for exception returns.",
+      "parentUuid": "ae7a0ad2_c4e14214",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 27
+      },
+      "revId": "3b448fc1c5c576f2ce58f908aa2b931290563f5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7668122c_2f9cda55",
         "filename": "secure_fw/spm/include/tfm_arch.h",
         "patchSetId": 15
