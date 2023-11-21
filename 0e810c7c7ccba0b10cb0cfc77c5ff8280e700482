@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9456824_73571120",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-21T14:52:43Z",
+      "side": 1,
+      "message": "Does it require to update RSS build in CI?",
+      "revId": "0e810c7c7ccba0b10cb0cfc77c5ff8280e700482",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "555d386d_3f804351",
+        "filename": "platform/ext/target/arm/rss/common/tests/tfm_tests_config.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-21T14:52:43Z",
+      "side": 1,
+      "message": "Is this set redundant?",
+      "revId": "0e810c7c7ccba0b10cb0cfc77c5ff8280e700482",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
