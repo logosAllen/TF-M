@@ -69,6 +69,24 @@
       "parentUuid": "2d8973e1_df6a374a",
       "revId": "6766a67d1a37093850bab43095c3759e8674723a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0545407a_38d3ef96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-11-21T17:55:11Z",
+      "side": 1,
+      "message": "Kevin: We only support GCC toolchain for the Nordic platform. We don\u0027t know if this is needed for other toolchains or not.",
+      "parentUuid": "3a90de7f_ca308886",
+      "revId": "6766a67d1a37093850bab43095c3759e8674723a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ],
   "submitRequirementResults": []
