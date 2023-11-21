@@ -113,6 +113,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "643568fd_7bddd8b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-11-21T04:06:05Z",
+      "side": 1,
+      "message": "Hi Chris, even though the FF-M spec does not mention such isolation directly. But the spec says that the RoT Service identifies the client for a connection using the client_id member of the psa_msg_t object returned by the call to psa_get(). That is to say, the client ID is not only part of the asset identity but also part of the connection identity. If the client ID of a mailbox client overlaps with that of a TZ client, then they can close the established connections of each other\u0027s. These two clients belong to different partitions from SPM point of view. So I think that is unacceptable.",
+      "parentUuid": "0070432c_5095d057",
+      "revId": "d3570657f3d8aa41ceeacc70a47395c251b6685a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "024c1b2d_bf6efe72",
