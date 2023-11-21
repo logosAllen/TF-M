@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c217252_13f520b5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-21T06:46:35Z",
+      "side": 1,
+      "message": "Please keep the same case for \"API\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 26,
+        "endLine": 7,
+        "endChar": 29
+      },
+      "revId": "e5770a3e538ae9e810d3fcd6f12864db66d5d346",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b696d6d1_2cd04972",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-21T06:46:35Z",
+      "side": 1,
+      "message": "Add mailbox prefix for mailbox agent API. Otherwise, developers may be mislead that TrustZone NS agent can also call those API.",
+      "range": {
+        "startLine": 9,
+        "startChar": 38,
+        "endLine": 11,
+        "endChar": 9
+      },
+      "revId": "e5770a3e538ae9e810d3fcd6f12864db66d5d346",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47c4eaaa_f181c782",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-21T06:46:35Z",
+      "side": 1,
+      "message": "Please remove psa prefix.\n\nmailbox is TF-M specific implementation, rather than PSA specific one.",
+      "range": {
+        "startLine": 54,
+        "startChar": 50,
+        "endLine": 54,
+        "endChar": 53
+      },
+      "revId": "e5770a3e538ae9e810d3fcd6f12864db66d5d346",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
