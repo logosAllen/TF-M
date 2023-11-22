@@ -17,15 +17,36 @@
 
 #define DEFAULT_NS_CLIENT_ID ((int32_t)-1)
 
+#define CLIENT_ID_USER_INPUT_OFFSET (0)
+#define CLIENT_ID_USER_INPUT_MASK (0xFFFFUL << CLIENT_ID_USER_INPUT_OFFSET)
+
+#define CLIENT_ID_TZ_BASE_OFFSET (16)
+#define CLIENT_ID_TZ_BASE_MASK   (0x7FFFUL << CLIENT_ID_TZ_BASE_OFFSET)
+
+#define NS_CLIENT_ID_IDENTIFIER_FLAG_OFFSET (31)
+#define NS_CLIENT_ID_IDENTIFIER_FLAG_MASK  (0x1UL << NS_CLIENT_ID_IDENTIFIER_FLAG_OFFSET)
+
+#ifndef CLIENT_ID_TZ_BASE
+#define CLIENT_ID_TZ_BASE (0x0000UL << CLIENT_ID_TZ_BASE_OFFSET)
+#endif
+
+static int32_t tz_ns_agent_client_id_translate(int32_t client_id_in)
+{
+    return ((client_id_in & CLIENT_ID_USER_INPUT_MASK) |
+            (CLIENT_ID_TZ_BASE & CLIENT_ID_TZ_BASE_MASK) |
+            (NS_CLIENT_ID_IDENTIFIER_FLAG_MASK));
+}
+
 int32_t tfm_nspm_get_current_client_id(void)
 {
+    int32_t input_client_id;
+
 #ifdef TFM_NS_MANAGE_NSID
-    int32_t client_id;
-    client_id = get_nsid_from_active_ns_ctx();
-    return (client_id < 0 ? client_id:TFM_NS_CLIENT_INVALID_ID);
+    input_client_id = get_nsid_from_active_ns_ctx();
 #else
-    return DEFAULT_NS_CLIENT_ID;
+    input_client_id = DEFAULT_NS_CLIENT_ID;
 #endif
+    return tz_ns_agent_client_id_translate(input_client_id);
 }
 
 void tfm_nspm_ctx_init(void)

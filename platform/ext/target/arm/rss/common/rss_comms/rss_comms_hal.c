@@ -22,6 +22,19 @@
 static __ALIGNED(4) struct serialized_psa_msg_t msg;
 static __ALIGNED(4) struct serialized_psa_reply_t reply;
 
+#define CLIENT_ID_USER_INPUT_OFFSET (0)
+#define CLIENT_ID_USER_INPUT_MASK (0xFFFFUL << CLIENT_ID_USER_INPUT_OFFSET)
+
+#define CLIENT_ID_MHU_BASE_OFFSET (16)
+#define CLIENT_ID_MHU_BASE_MASK   (0x7FFFUL << CLIENT_ID_MHU_BASE_OFFSET)
+
+#define NS_CLIENT_ID_IDENTIFIER_FLAG_OFFSET (31)
+#define NS_CLIENT_ID_IDENTIFIER_FLAG_MASK  (0x1UL << NS_CLIENT_ID_IDENTIFIER_FLAG_OFFSET)
+
+#ifndef MHU0_CLIENT_ID_BASE
+#define MHU0_CLIENT_ID_BASE (0x1000UL << CLIENT_ID_MHU_BASE_OFFSET)
+#endif
+
 TFM_POOL_DECLARE(req_pool, sizeof(struct client_request_t),
                  RSS_COMMS_MAX_CONCURRENT_REQ);
 
@@ -153,4 +166,15 @@ enum tfm_plat_err_t tfm_multi_core_hal_init(void)
     }
 
     return initialize_mhu();
+}
+
+int32_t tfm_multi_core_hal_client_id_translate(void *owner, int32_t client_id_in)
+{
+    if ((uintptr_t)owner == (uintptr_t)&MHU_RSS_TO_AP_DEV) {
+        return ((client_id_in & CLIENT_ID_USER_INPUT_MASK) |
+               (MHU0_CLIENT_ID_BASE & CLIENT_ID_MHU_BASE_MASK) |
+               (NS_CLIENT_ID_IDENTIFIER_FLAG_MASK));
+    } else {
+        return 0;
+    }
 }
