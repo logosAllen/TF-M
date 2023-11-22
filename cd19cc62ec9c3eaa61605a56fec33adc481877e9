@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7fb03891_5f8bf7e7",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-11-22T03:42:33Z",
+      "side": 1,
+      "message": "CONTROL_SPSEL_PSP is redundant because of CONTROL_SPSEL_Msk.",
+      "parentUuid": "4fbaa6cf_a073da0b",
+      "range": {
+        "startLine": 112,
+        "startChar": 24,
+        "endLine": 112,
+        "endChar": 41
+      },
+      "revId": "cd19cc62ec9c3eaa61605a56fec33adc481877e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "75c51d7d_2d3957db",
         "filename": "secure_fw/spm/core/arch/tfm_arch.c",
         "patchSetId": 17
@@ -54,6 +78,30 @@
       "writtenOn": "2023-11-21T06:17:05Z",
       "side": 1,
       "message": "Please avoid over 100 charactors per line.",
+      "range": {
+        "startLine": 128,
+        "startChar": 100,
+        "endLine": 128,
+        "endChar": 119
+      },
+      "revId": "cd19cc62ec9c3eaa61605a56fec33adc481877e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b23aa2d4_4d46c680",
+        "filename": "secure_fw/spm/core/arch/tfm_arch.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-11-22T03:42:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75c51d7d_2d3957db",
       "range": {
         "startLine": 128,
         "startChar": 100,
@@ -77,6 +125,30 @@
       "writtenOn": "2023-11-21T06:17:05Z",
       "side": 1,
       "message": "What\u0027s this header file for?",
+      "range": {
+        "startLine": 24,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 24
+      },
+      "revId": "cd19cc62ec9c3eaa61605a56fec33adc481877e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7af93ac6_77e83d40",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-11-22T03:42:33Z",
+      "side": 1,
+      "message": "For \"SPM_BOOT_STACK_BOTTOM\".",
+      "parentUuid": "e56adadf_f52d4356",
       "range": {
         "startLine": 24,
         "startChar": 10,
@@ -133,6 +205,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06388e3a_b6c1d226",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-11-22T03:42:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6956204c_4d090453",
+      "range": {
+        "startLine": 179,
+        "startChar": 52,
+        "endLine": 179,
+        "endChar": 65
+      },
+      "revId": "cd19cc62ec9c3eaa61605a56fec33adc481877e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c460ac3_317c5249",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-11-22T03:42:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb338090_b963a5d5",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 36
+      },
+      "revId": "cd19cc62ec9c3eaa61605a56fec33adc481877e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a467905_25835be9",
@@ -146,6 +266,24 @@
       "writtenOn": "2023-11-21T06:17:05Z",
       "side": 1,
       "message": "I guess this blank line should be line #183",
+      "revId": "cd19cc62ec9c3eaa61605a56fec33adc481877e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f83a1ea_e99b48a1",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-11-22T03:42:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a467905_25835be9",
       "revId": "cd19cc62ec9c3eaa61605a56fec33adc481877e9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -197,6 +335,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c066db4_a274314a",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-11-22T03:42:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2315dd67_52311ad4",
+      "range": {
+        "startLine": 188,
+        "startChar": 4,
+        "endLine": 188,
+        "endChar": 31
+      },
+      "revId": "cd19cc62ec9c3eaa61605a56fec33adc481877e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89d5440a_cc08c0e4",
@@ -210,6 +372,30 @@
       "writtenOn": "2023-11-21T06:17:05Z",
       "side": 1,
       "message": "Why is this defined in this file?\nDoes not look like arch-related to me.\nSuppose it should be defined in backend_sfn.h\nIt is needed by SFN only anyway.",
+      "range": {
+        "startLine": 135,
+        "startChar": 7,
+        "endLine": 135,
+        "endChar": 18
+      },
+      "revId": "cd19cc62ec9c3eaa61605a56fec33adc481877e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38954e17_ebe3a10f",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-11-22T03:42:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89d5440a_cc08c0e4",
       "range": {
         "startLine": 135,
         "startChar": 7,
