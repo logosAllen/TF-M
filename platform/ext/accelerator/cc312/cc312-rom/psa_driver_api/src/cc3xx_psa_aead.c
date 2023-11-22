@@ -336,28 +336,10 @@ psa_status_t cc3xx_aead_update_ad(
 
     CC3XX_ASSERT(operation != NULL);
 
-    if (operation->cipher_is_initialized == false) {
-        /* Make sure the HW is configured on the low level context now */
-        status = cc3xx_internal_cipher_setup_complete(operation);
-        if (status != PSA_SUCCESS) {
-            return status;
-        }
-    } else {
-        /* Just set the state in case initialization has happened */
-        switch (operation->key_type) {
-#if defined(PSA_WANT_KEY_TYPE_CHACHA20)
-        case PSA_KEY_TYPE_CHACHA20:
-            cc3xx_chacha20_set_state(&(operation->chacha));
-            break;
-#endif /* PSA_WANT_KEY_TYPE_CHACHA20 */
-#if defined(PSA_WANT_KEY_TYPE_AES)
-        case PSA_KEY_TYPE_AES:
-            cc3xx_aes_set_state(&(operation->aes));
-            break;
-#endif /* PSA_WANT_KEY_TYPE_AES */
-        default:
-            return PSA_ERROR_NOT_SUPPORTED;
-        }
+    /* This either restores the state or completes the init */
+    status = cc3xx_internal_cipher_setup_complete(operation);
+    if (status != PSA_SUCCESS) {
+        return status;
     }
 
     /* cc3xx_aead_operation_t is just an alias to cc3xx_cipher_operation_t */
@@ -407,29 +389,10 @@ psa_status_t cc3xx_aead_update(
     CC3XX_ASSERT(output != NULL);
     CC3XX_ASSERT(output_length != NULL);
 
-    if (operation->cipher_is_initialized == false) {
-        /* Make sure the HW is configured on the low level context now */
-        status = cc3xx_internal_cipher_setup_complete(operation);
-        if (status != PSA_SUCCESS) {
-            return status;
-        }
-    } else {
-        /* Just set the state in case initialization has happened */
-        switch (operation->key_type) {
-#if defined(PSA_WANT_KEY_TYPE_CHACHA20)
-        case PSA_KEY_TYPE_CHACHA20:
-            cc3xx_chacha20_set_state(&(operation->chacha));
-            break;
-#endif /* PSA_WANT_KEY_TYPE_CHACHA20 */
-#if defined(PSA_WANT_KEY_TYPE_AES)
-        case PSA_KEY_TYPE_AES:
-            cc3xx_aes_set_state(&(operation->aes));
-            break;
-#endif /* PSA_WANT_KEY_TYPE_AES */
-        default:
-            (void)err;
-            return PSA_ERROR_NOT_SUPPORTED;
-        }
+    /* This either restores the state or completes the init */
+    status = cc3xx_internal_cipher_setup_complete(operation);
+    if (status != PSA_SUCCESS) {
+        return status;
     }
 
     /* cc3xx_aead_operation_t is just an alias to cc3xx_cipher_operation_t */
