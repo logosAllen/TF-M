@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d69c446f_2945127a",
+        "filename": "platform/include/exception_info.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2023-11-22T13:40:27Z",
+      "side": 1,
+      "message": "Is it necessary to do this in assembly?\n\nMaybe the original author thought a little bit of assembly wasn\u0027t too harmful and did not imagine it would grow this much ...",
+      "revId": "c07bfab3ad823bf92dd1d6b5324f75f155ecbff3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
