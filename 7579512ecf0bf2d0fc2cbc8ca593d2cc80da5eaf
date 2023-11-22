@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a042186_f49cf29c",
+        "filename": "secure_fw/spm/include/ffm/backend_sfn.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-11-22T09:38:27Z",
+      "side": 1,
+      "message": "Actually what I suggested was to introduce Macros like\nROUND_UP(x, align).\nThen you can use it here as sp_limit \u003d ROUND_UP(buf, 8), which is to make buf 8 byte aligned.\n\nSuggest keeping the code as is and introducing the new Macros in a seperated patch.\nI don\u0027t feel this Macro is the right thing to do.",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 26
+      },
+      "revId": "7579512ecf0bf2d0fc2cbc8ca593d2cc80da5eaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
