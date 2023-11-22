@@ -172,6 +172,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e7f2971_8bae1455",
+        "filename": "secure_fw/partitions/crypto/crypto_check_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-11-22T12:07:08Z",
+      "side": 1,
+      "message": "Antonio: CCM* is not documented in the PSA crypto documentation, but is added to mbedtls, and available through the cipher API.",
+      "parentUuid": "6bbcdc67_d1fe330a",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 32
+      },
+      "revId": "bb1feffb7193d6e0f95bffeac68b9e73368fc112",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09952b5d_24bf102a",
