@@ -113,6 +113,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dcd2636e_b11378fc",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-22T08:17:37Z",
+      "side": 1,
+      "message": "\u003e In my impression, defining a pointer without assigning an initial value may be a wild pointer, which may cause checking errors.\n\nIt is safe, as long as it is not accessed before being set. This param is a local variable. Imo, it is rare to incorrectly access it inside this function.\n\n\u003e Assigning an initial value will cause a violation?\n\nThis NULL doesn\u0027t take effect. Therefore it will be recognized as dead code.",
+      "parentUuid": "56082709_ef54edd2",
+      "range": {
+        "startLine": 147,
+        "startChar": 15,
+        "endLine": 147,
+        "endChar": 22
+      },
+      "revId": "587184d4356a6201cd1885af579101bb4a8f2314",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d961a1fa_19893d57",
         "filename": "secure_fw/spm/core/backend_sfn.c",
         "patchSetId": 20
@@ -194,6 +218,30 @@
       "side": 1,
       "message": "In this case, several other macros may need to be modified in another patch, such as \"ARCH_CTXCTRL_INIT\" and  \"ARCH_CTXCTRL_ALLOCATE_STACK\" in tfm_arch.h.",
       "parentUuid": "c3b95ba6_0b563e31",
+      "range": {
+        "startLine": 163,
+        "startChar": 69,
+        "endLine": 163,
+        "endChar": 72
+      },
+      "revId": "587184d4356a6201cd1885af579101bb4a8f2314",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db62a5e5_9710db58",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 20
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-22T08:17:37Z",
+      "side": 1,
+      "message": "Yep. But ARCH_CTXCTRL_INIT and ARCH_CTXCTRL_ALLOCATE_STACK are out of the scope of this patch.\nLet\u0027s focus on this function in this patch.",
+      "parentUuid": "4b4bdd4f_900581e9",
       "range": {
         "startLine": 163,
         "startChar": 69,
