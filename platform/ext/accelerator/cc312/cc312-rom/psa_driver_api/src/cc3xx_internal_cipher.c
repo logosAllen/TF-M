@@ -348,6 +348,8 @@ psa_status_t cc3xx_internal_cipher_setup_complete(
         default:
             return PSA_ERROR_NOT_SUPPORTED;
         }
+
+        return PSA_SUCCESS;
     } /* operation->cipher_is_initialized */
 }
 
