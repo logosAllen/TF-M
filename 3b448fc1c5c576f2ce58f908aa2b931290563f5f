@@ -289,6 +289,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b3ad1ec_8a3bbd07",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-11-22T05:37:13Z",
+      "side": 1,
+      "message": "Sorry, the above comment \"The original design...\" is a draft and was posted by mistake, please ignore it.",
+      "parentUuid": "7e7190fd_a618a9a9",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 27
+      },
+      "revId": "3b448fc1c5c576f2ce58f908aa2b931290563f5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7668122c_2f9cda55",
         "filename": "secure_fw/spm/include/tfm_arch.h",
         "patchSetId": 15
