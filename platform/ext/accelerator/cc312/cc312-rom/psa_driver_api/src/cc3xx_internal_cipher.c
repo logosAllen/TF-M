@@ -21,6 +21,7 @@
 #include "cc3xx_internal_cipher.h"
 #include "cc3xx_aes.h"
 #include "cc3xx_chacha.h"
+#include "cc3xx_poly1305.h"
 #include "cc3xx_psa_api_config.h"
 
 #if defined(PSA_WANT_KEY_TYPE_AES)
@@ -138,7 +139,15 @@ static psa_status_t cc3xx_internal_chacha_setup(
         /* Check if this is an AEAD mode if it does not match any Cipher */
         switch (default_alg) {
         case PSA_ALG_CHACHA20_POLY1305:
+#if defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER)
+            /* For CC3XX_CONFIG_ENABLE_STREAM_CIPHER, the low level driver
+             * CHACHA module is just used in non-authenticated mode, and the
+             * Poly1305 computation is called directly from the PSA API layer
+             */
+            mode = CC3XX_CHACHA_MODE_CHACHA;
+#else
             mode = CC3XX_CHACHA_MODE_CHACHA_POLY1305;
+#endif /* defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER) */
             break;
         default:
             return PSA_ERROR_INVALID_ARGUMENT;
@@ -151,13 +160,55 @@ static psa_status_t cc3xx_internal_chacha_setup(
                 CC3XX_CHACHA_DIRECTION_ENCRYPT : CC3XX_CHACHA_DIRECTION_DECRYPT;
 #ifdef CC3XX_CONFIG_DPA_MITIGATIONS_ENABLE
     cc3xx_dpa_hardened_word_copy(state->key, (uint32_t *)key_buffer,
-                                 key_buffer_size / sizeof(uint32_t));
+                                key_buffer_size / sizeof(uint32_t));
 #else
     memcpy(state->key, key_buffer, key_buffer_size);
 #endif /* CC3XX_CONFIG_DPA_MITIGATIONS_ENABLE */
 
     return PSA_SUCCESS;
 }
+
+#if defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER)
+/**
+ * @brief Generates the One Time Key for Chacha20-Poly1305 as per RFC 7539
+ *
+ * @param[in]  key          Key to be used for the AEAD operation
+ * @param[in]  nonce        Nonce to be used in the AEAD
+ * @param[in]  nonce_length Length of the nonce, must be 12 bytes
+ * @param[out] poly_key_r   First 16 bytes of the state
+ * @param[out] poly_key_s   Remaining 16 bytes of the state
+ * @return psa_status_t
+ */
+static psa_status_t cc3xx_internal_chacha20_poly1305_gen_otk(
+    uint32_t *key, uint32_t *nonce, size_t nonce_length,
+    uint32_t *poly_key_r, uint32_t *poly_key_s)
+{
+    cc3xx_err_t err;
+    const uint8_t all_zero_block[CC3XX_CHACHA_BLOCK_SIZE] = {0};
+    uint8_t keystream[CC3XX_CHACHA_BLOCK_SIZE];
+
+    err = cc3xx_chacha20_init(CC3XX_CHACHA_DIRECTION_ENCRYPT,
+                            CC3XX_CHACHA_MODE_CHACHA,
+                            key, 0UL, nonce, nonce_length);
+    if (err != CC3XX_ERR_SUCCESS) {
+        return PSA_ERROR_HARDWARE_FAILURE; /* ToDo: Map from CC3XX to PSA */
+    }
+
+    cc3xx_chacha20_set_output_buffer(keystream, sizeof(keystream));
+
+    err = cc3xx_chacha20_update(all_zero_block, sizeof(all_zero_block));
+    if (err != CC3XX_ERR_SUCCESS) {
+        return PSA_ERROR_HARDWARE_FAILURE; /* ToDo: Map from CC3XX to PSA */
+    }
+
+    memcpy(poly_key_r, &keystream[0], 16);
+    memcpy(poly_key_s, &keystream[16], 16);
+
+    cc3xx_chacha20_uninit();
+
+    return PSA_SUCCESS;
+}
+#endif /* defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER) */
 #endif /* PSA_WANT_KEY_TYPE_CHACHA20 */
 
 /** \defgroup psa_internal_cipher Internal modules requires from PSA to work with AES/Chacha
@@ -243,12 +294,21 @@ psa_status_t cc3xx_internal_cipher_setup_set_iv(
             return PSA_ERROR_INVALID_ARGUMENT;
         }
 
-        if (iv_length == 16) {
-            /* Read the counter value in little endian */
-            initial_counter = (iv[3] << 24) | (iv[2] << 16) | (iv[1] << 8) | iv[0];
-            /* Move iv and adjust iv_length */
-            iv += sizeof(uint32_t);
-            iv_length -= sizeof(uint32_t);
+        if (operation->alg == PSA_ALG_CHACHA20_POLY1305) {
+            /* RFC 7539 restricts the IV to 12 bytes and the counter to 1 */
+            if (iv_length == 16) {
+                return PSA_ERROR_INVALID_ARGUMENT;
+            }
+            initial_counter = 1;
+        } else {
+
+            if (iv_length == 16) {
+                /* Read the counter value in little endian */
+                initial_counter = (iv[3] << 24) | (iv[2] << 16) | (iv[1] << 8) | iv[0];
+                /* Move iv and adjust iv_length */
+                iv += sizeof(uint32_t);
+                iv_length -= sizeof(uint32_t);
+            }
         }
 
         operation->chacha.counter = initial_counter;
@@ -301,6 +361,21 @@ psa_status_t cc3xx_internal_cipher_setup_complete(
         switch (operation->key_type) {
 #if defined(PSA_WANT_KEY_TYPE_CHACHA20)
         case PSA_KEY_TYPE_CHACHA20:
+        {
+#if defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER)
+            psa_status_t status;
+            uint32_t poly_key_r[4], poly_key_s[4];
+
+            if (operation->alg == PSA_ALG_CHACHA20_POLY1305) {
+                status = cc3xx_internal_chacha20_poly1305_gen_otk(
+                    operation->chacha.key, operation->chacha.iv, operation->iv_length,
+                        poly_key_r, poly_key_s);
+
+                if (status != PSA_SUCCESS) {
+                    return status;
+                }
+            }
+#endif /* defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER) */
             err = cc3xx_chacha20_init(operation->chacha.direction,
                                     operation->chacha.mode, operation->chacha.key,
                                     operation->chacha.counter, operation->chacha.iv,
@@ -309,7 +384,14 @@ psa_status_t cc3xx_internal_cipher_setup_complete(
             if (err != CC3XX_ERR_SUCCESS) {
                 return PSA_ERROR_HARDWARE_FAILURE; /* ToDo: Map from CC3XX to PSA */
             }
+
+#if defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER)
+            if (operation->alg == PSA_ALG_CHACHA20_POLY1305) {
+                cc3xx_poly1305_init(poly_key_r, poly_key_s);
+            }
+#endif /* defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER) */
             break;
+        }
 #endif /* PSA_WANT_KEY_TYPE_CHACHA20 */
 #if defined(PSA_WANT_KEY_TYPE_AES)
         case PSA_KEY_TYPE_AES:
@@ -338,6 +420,11 @@ psa_status_t cc3xx_internal_cipher_setup_complete(
 #if defined(PSA_WANT_KEY_TYPE_CHACHA20)
         case PSA_KEY_TYPE_CHACHA20:
             cc3xx_chacha20_set_state(&(operation->chacha));
+#if defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER)
+            if (operation->alg == PSA_ALG_CHACHA20_POLY1305) {
+                cc3xx_poly1305_set_state(&(operation->chacha.poly_state));
+            }
+#endif /* defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER) */
             break;
 #endif /* PSA_WANT_KEY_TYPE_CHACHA20 */
 #if defined(PSA_WANT_KEY_TYPE_AES)
