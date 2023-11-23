@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c696d231_3d149b3c",
+        "filename": "docs/design_docs/dual-cpu/mailbox_ns_agent_update.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-11-23T08:29:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e95466e4_b898682c",
+      "revId": "dca175d157b4f6c5916cf4f1a96b72c54b686a69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cf15d1d_8611fda6",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-11-23T06:35:41Z",
       "side": 1,
       "message": "Indentation",
+      "range": {
+        "startLine": 72,
+        "startChar": 28,
+        "endLine": 72,
+        "endChar": 29
+      },
+      "revId": "dca175d157b4f6c5916cf4f1a96b72c54b686a69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e99189d9_5be61d17",
+        "filename": "secure_fw/spm/core/mailbox_agent_api.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-11-23T08:29:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8cf15d1d_8611fda6",
       "range": {
         "startLine": 72,
         "startChar": 28,
@@ -58,6 +100,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ba69866_91370811",
+        "filename": "secure_fw/spm/core/tfm_rpc.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-11-23T08:29:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e995eba2_c7716837",
+      "revId": "dca175d157b4f6c5916cf4f1a96b72c54b686a69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86b5c71e_d13833b5",
@@ -75,6 +135,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46ba778c_9ebf5006",
+        "filename": "secure_fw/spm/core/tfm_rpc.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-11-23T08:29:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "86b5c71e_d13833b5",
+      "revId": "dca175d157b4f6c5916cf4f1a96b72c54b686a69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db2cb505_54804e6a",
@@ -88,6 +166,30 @@
       "writtenOn": "2023-11-23T06:36:51Z",
       "side": 1,
       "message": "param[in] ns_client_id",
+      "range": {
+        "startLine": 127,
+        "startChar": 44,
+        "endLine": 127,
+        "endChar": 64
+      },
+      "revId": "dca175d157b4f6c5916cf4f1a96b72c54b686a69",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e3460db_0a5d28eb",
+        "filename": "secure_fw/spm/core/tfm_rpc.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-11-23T08:29:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "db2cb505_54804e6a",
       "range": {
         "startLine": 127,
         "startChar": 44,
