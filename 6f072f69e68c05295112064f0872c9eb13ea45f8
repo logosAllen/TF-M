@@ -22,6 +22,30 @@
       },
       "revId": "6f072f69e68c05295112064f0872c9eb13ea45f8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52ae9460_133d78a1",
+        "filename": "platform/ext/target/arm/rss/common/rss_comms/rss_comms_hal.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2023-11-23T21:30:38Z",
+      "side": 1,
+      "message": "You\u0027re right. MHU_RSS_TO_AP_HIGHEST_DOMAIN_DEV might be accurate and general for both 2/4-world cases, but for me it\u0027s getting a bit off the point (the focus is in the wrong place) - I don\u0027t know how understandable it is.\n\nMHU_RSS_TO_AP_ROOT_OR_S_DEV is better I think, but might be too much.\nMHU_RSS_TO_AP_ROOT_DEV (similar problems as with _S) could cover both cases, not 100% accurate, but maybe you\u0027ll understand it\u0027s the most trusted domain on AP.\nI can only \"offer\" this as an alternative: MHU_RSS_TO_AP_MONITOR_DEV \n\nWhat do you think?",
+      "parentUuid": "3ceab447_a22efea5",
+      "range": {
+        "startLine": 32,
+        "startChar": 27,
+        "endLine": 32,
+        "endChar": 46
+      },
+      "revId": "6f072f69e68c05295112064f0872c9eb13ea45f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
