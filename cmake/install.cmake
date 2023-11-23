@@ -175,6 +175,9 @@ if(BL2 AND PLATFORM_DEFAULT_IMAGE_SIGNING)
     install(DIRECTORY ${MCUBOOT_PATH}/scripts/imgtool
             DESTINATION ${INSTALL_IMAGE_SIGNING_DIR}/scripts)
 
+    install(FILES       bl2/ext/mcuboot/install/image_signing.cmake
+            DESTINATION ${INSTALL_IMAGE_SIGNING_DIR})
+
     if (MCUBOOT_ENC_IMAGES)
         install(FILES ${MCUBOOT_KEY_ENC}
                 RENAME image_enc_key.pem
