@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56ddcdba_92bf86b3",
+        "filename": "platform/ext/target/arm/rss/common/rss_comms/rss_comms.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-11-23T07:13:46Z",
+      "side": 1,
+      "message": "```\nstruct client_params_t params \u003d {\n        .p_invecs \u003d req-\u003ein_vec,\n        .p_outvecs \u003d req-\u003eout_vec,\n};\n```",
+      "revId": "7059ba9e7c346f3ffb8d89f5774783025f41ee63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37271ad0_79c8c080",
+        "filename": "platform/ext/target/arm/rss/common/rss_comms/rss_comms.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-11-23T07:13:46Z",
+      "side": 1,
+      "message": "It is confusing that in RSS the translation inverts the value while PSOC does not.\n\nReturn client_id_in and in line 76 check whether it \u003c\u003d0;\nin line 80, \n```\nparams.ns_client_id_stateless \u003d -client_id;\n```",
+      "range": {
+        "startLine": 74,
+        "startChar": 16,
+        "endLine": 74,
+        "endChar": 54
+      },
+      "revId": "7059ba9e7c346f3ffb8d89f5774783025f41ee63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
