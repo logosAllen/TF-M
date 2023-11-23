@@ -22,6 +22,30 @@
       },
       "revId": "7579512ecf0bf2d0fc2cbc8ca593d2cc80da5eaf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21ece2f0_1fb37dcc",
+        "filename": "secure_fw/spm/include/ffm/backend_sfn.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-11-23T08:45:00Z",
+      "side": 1,
+      "message": "Subsequent patch will implement this.",
+      "parentUuid": "9a042186_f49cf29c",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 26
+      },
+      "revId": "7579512ecf0bf2d0fc2cbc8ca593d2cc80da5eaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
