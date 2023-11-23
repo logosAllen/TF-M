@@ -19,6 +19,7 @@
 #include "cc3xx_stdlib.h"
 #include "cc3xx_internal_cipher.h"
 #include "cc3xx_aes.h"
+#include "cc3xx_poly1305.h"
 #include "cc3xx_chacha.h"
 
 /* ToDo: This needs to be sorted out at TF-M level
@@ -347,9 +348,19 @@ psa_status_t cc3xx_aead_update_ad(
 #if defined(PSA_WANT_KEY_TYPE_CHACHA20)
     case PSA_KEY_TYPE_CHACHA20:
 
+#if defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER)
+        cc3xx_poly1305_update(input, input_size);
+#else
         cc3xx_chacha20_update_authed_data(input, input_size);
+#endif /* defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER) */
 
         cc3xx_chacha20_get_state(&operation->chacha);
+
+#if defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER)
+        /* Manually increment the authed length counter */
+        operation->chacha.authed_len += input_size;
+        cc3xx_poly1305_get_state(&(operation->chacha.poly_state));
+#endif
 
         cc3xx_chacha20_uninit();
         return PSA_SUCCESS;
@@ -400,27 +411,76 @@ psa_status_t cc3xx_aead_update(
     switch (operation->key_type) {
 #if defined(PSA_WANT_KEY_TYPE_CHACHA20)
     case PSA_KEY_TYPE_CHACHA20:
+    {
+        size_t processed_length;
+
+#if defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER)
+        /* If stream cipher behaviour is enabled, process with any available keystream */
+        cc3xx_internal_cipher_stream_pre_update(
+            &(operation->stream), input, input_length,
+                output, output_size, output_length);
+
+        input += *output_length;
+        input_length -= *output_length;
+        output_size -= *output_length;
+        output += *output_length;
+
+        processed_length = (input_length / CC3XX_CHACHA_BLOCK_SIZE) * CC3XX_CHACHA_BLOCK_SIZE;
+#else
+        processed_length = input_length;
+#endif /* defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER) */
 
         cc3xx_chacha20_set_output_buffer(output, output_size);
 
-        err = cc3xx_chacha20_update(input, input_length);
+#if defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER)
+        if ((operation->chacha.authed_len % 16) && !operation->chacha.crypted_len) {
+            const uint8_t pad[15] = {0};
+            cc3xx_poly1305_update(pad, 16 - operation->chacha.authed_len % 16);
+        }
+#endif /* defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER) */
+
+        err = cc3xx_chacha20_update(input, processed_length);
         if (err != CC3XX_ERR_SUCCESS) {
             status = PSA_ERROR_HARDWARE_FAILURE; /* ToDo: Map from CC3XX to PSA */
             goto out_chacha20;
         }
 
+#if defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER)
+        *output_length += processed_length;
+
+        status = cc3xx_internal_cipher_stream_post_update(
+            &(operation->stream), processed_length, input, input_length,
+                output, output_size, output_length);
+        if (status != PSA_SUCCESS) {
+            goto out_chacha20;
+        }
+#else
         current_output_size = cc3xx_chacha20_get_current_output_size();
 
         *output_length = current_output_size - last_output_num_bytes;
 
         operation->last_output_num_bytes = current_output_size;
+#endif /* defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER) */
 
         cc3xx_chacha20_get_state(&operation->chacha);
 
+#if defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER)
+        if (operation->chacha.direction == CC3XX_CHACHA_DIRECTION_ENCRYPT) {
+            cc3xx_poly1305_update(output, *output_length);
+        } else {
+            cc3xx_poly1305_update(input, *output_length);
+        }
+        /* Manually increment the crypted length counter */
+        operation->chacha.crypted_len += *output_length;
+        cc3xx_poly1305_get_state(&(operation->chacha.poly_state));
+#endif /* defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER) */
+
         status = PSA_SUCCESS;
+
 out_chacha20:
         cc3xx_chacha20_uninit();
         return status;
+    }
 #endif /* PSA_WANT_KEY_TYPE_CHACHA20 */
 #if defined(PSA_WANT_KEY_TYPE_AES)
     case PSA_KEY_TYPE_AES:
@@ -492,7 +552,29 @@ psa_status_t cc3xx_aead_finish(
     switch (operation->key_type) {
 #if defined(PSA_WANT_KEY_TYPE_CHACHA20)
     case PSA_KEY_TYPE_CHACHA20:
+#if defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER)
+        cc3xx_poly1305_set_state(&(operation->chacha.poly_state));
 
+        if (operation->chacha.crypted_len % 16) {
+            const uint8_t pad[15] = {0};
+            cc3xx_poly1305_update(pad, 16 - operation->chacha.crypted_len % 16);
+        }
+
+        uint32_t last_block[16 / sizeof(uint32_t)];
+        /* Assumes the size_t are LE stored */
+        last_block[0] = operation->chacha.authed_len;
+        last_block[1] = 0;
+        last_block[2] = operation->chacha.crypted_len;
+        last_block[3] = 0;
+
+        cc3xx_poly1305_update((uint8_t *)last_block, sizeof(last_block));
+
+        cc3xx_poly1305_finish(local_tag);
+
+        *tag_length = expected_tag_length;
+        memcpy(tag, local_tag, *tag_length);
+        status = PSA_SUCCESS;
+#else
         cc3xx_chacha20_set_state(&(operation->chacha));
 
         cc3xx_chacha20_set_output_buffer(ciphertext, ciphertext_size);
@@ -513,6 +595,7 @@ psa_status_t cc3xx_aead_finish(
 
 out_chacha20:
         cc3xx_chacha20_uninit();
+#endif /* !defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER) */
         return status;
 #endif /* PSA_WANT_KEY_TYPE_CHACHA20 */
 #if defined(PSA_WANT_KEY_TYPE_AES)
@@ -580,7 +663,41 @@ psa_status_t cc3xx_aead_verify(
     switch (operation->key_type) {
 #if defined(PSA_WANT_KEY_TYPE_CHACHA20)
     case PSA_KEY_TYPE_CHACHA20:
+    {
+        uint8_t diff, idx;
+#if defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER)
+        if (tag_size != POLY1305_TAG_LEN) {
+            return PSA_ERROR_INVALID_SIGNATURE;
+        }
+        cc3xx_poly1305_set_state(&(operation->chacha.poly_state));
 
+        if (operation->chacha.crypted_len % 16) {
+            const uint8_t pad[15] = {0};
+            cc3xx_poly1305_update(pad, 16 - operation->chacha.crypted_len % 16);
+        }
+
+        uint32_t last_block[16 / sizeof(uint32_t)];
+        /* Assumes the size_t are LE stored */
+        last_block[0] = operation->chacha.authed_len;
+        last_block[1] = 0;
+        last_block[2] = operation->chacha.crypted_len;
+        last_block[3] = 0;
+
+        cc3xx_poly1305_update((uint8_t *)last_block, sizeof(last_block));
+
+        cc3xx_poly1305_finish(local_tag);
+
+        /* Check tag in "constant-time" */
+        for (diff = 0, idx = 0; idx < tag_size / sizeof(uint32_t); idx++) {
+            diff |= ((uint32_t *)local_tag)[idx] ^ tag[idx];
+        }
+
+        if (diff != 0) {
+            status = PSA_ERROR_INVALID_SIGNATURE;
+        } else {
+            status = PSA_SUCCESS;
+        }
+#else
         cc3xx_chacha20_set_state(&(operation->chacha));
 
         cc3xx_chacha20_set_output_buffer(plaintext, plaintext_size);
@@ -599,7 +716,9 @@ psa_status_t cc3xx_aead_verify(
 
 out_chacha20:
         cc3xx_chacha20_uninit();
+#endif /* !defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER) */
         return status;
+    }
 #endif /* PSA_WANT_KEY_TYPE_CHACHA20 */
 #if defined(PSA_WANT_KEY_TYPE_AES)
     case PSA_KEY_TYPE_AES:
