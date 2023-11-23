@@ -33,6 +33,42 @@
       "message": "_tfm_nspm_secure_gateway_attributes_ is used in tfm_nspm.h and tfm_ns_client_ext.c. Did you test this with TFM_NS_MANAGE_NSID ON?",
       "revId": "d38fe98af6d5c667a5728ff15850dec94521fb94",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "143c954e_58d7c4c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-11-23T08:55:55Z",
+      "side": 1,
+      "message": "I think these functions will be placed in default section. I will confirm this further.",
+      "parentUuid": "7976cc7d_c78e5e57",
+      "revId": "d38fe98af6d5c667a5728ff15850dec94521fb94",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02abc054_f778e593",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-11-23T08:55:55Z",
+      "side": 1,
+      "message": "Thank you for your reminder.\nAfter deleting \"_tfm_nspm_secure_gateway_attributes_\", the macro “__tz_c_veneer” is needed for those functions that use \"_tfm_nspm_secure_gateway_attributes_\" in tfm_ns_client_ext.c before.",
+      "parentUuid": "b07ff5b4_312cc520",
+      "revId": "d38fe98af6d5c667a5728ff15850dec94521fb94",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
