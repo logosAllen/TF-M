@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7766d8b3_cc4d616e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-11-23T11:40:07Z",
+      "side": 1,
+      "message": "I don\u0027t know which of the boards TF-M supports have armv6 architecture.",
+      "revId": "91863b050c149d514bd7d9bb9637c4c3aa7b1132",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd890eb9_41675d4b",
@@ -41,6 +58,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43690fcc_9a4c84ed",
+        "filename": "platform/ext/common/exception_info.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-11-23T11:40:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd890eb9_41675d4b",
+      "range": {
+        "startLine": 152,
+        "startChar": 59,
+        "endLine": 152,
+        "endChar": 80
+      },
+      "revId": "91863b050c149d514bd7d9bb9637c4c3aa7b1132",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cbe39c8_3ef8e965",
@@ -54,6 +95,30 @@
       "writtenOn": "2023-11-23T03:09:00Z",
       "side": 1,
       "message": "It is a 8-bit field. Is it necessary to define a 32-bit member?",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 12
+      },
+      "revId": "91863b050c149d514bd7d9bb9637c4c3aa7b1132",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d44c8de7_daf7d582",
+        "filename": "platform/include/exception_info.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-11-23T11:40:07Z",
+      "side": 1,
+      "message": "It is 9 bits (Vectactive mask is 0x1ff).\n\nI just used 32 bits as it is all just 32-bits register values in here anyway, struct alignment wouldn\u0027t change.",
+      "parentUuid": "3cbe39c8_3ef8e965",
       "range": {
         "startLine": 30,
         "startChar": 4,
