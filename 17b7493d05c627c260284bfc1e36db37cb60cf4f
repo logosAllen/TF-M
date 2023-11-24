@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8fc371d_ac69f3ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-11-24T03:37:48Z",
+      "side": 1,
+      "message": "Good point!",
+      "parentUuid": "d03f4154_80884e6c",
+      "revId": "17b7493d05c627c260284bfc1e36db37cb60cf4f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16c2b8b0_42551378",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-11-23T17:41:08Z",
       "side": 1,
       "message": "I wonder if this should be TFM_SP_TZ_AGENT, for consistency with the ids in (generated) pid.h",
+      "revId": "17b7493d05c627c260284bfc1e36db37cb60cf4f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9be8bd5_e7251558",
+        "filename": "secure_fw/spm/include/load/partition_defs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-11-24T03:37:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "16c2b8b0_42551378",
       "revId": "17b7493d05c627c260284bfc1e36db37cb60cf4f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
