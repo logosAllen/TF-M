@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6762f9e3_2a3f2631",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-24T05:43:17Z",
+      "side": 1,
+      "message": "from that of other PSA APIs.",
+      "range": {
+        "startLine": 10,
+        "startChar": 35,
+        "endLine": 10,
+        "endChar": 39
+      },
+      "revId": "3857de924c24c713042d95ef05650964c7f96a08",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d963b6f5_29e1029a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-24T05:43:17Z",
+      "side": 1,
+      "message": "Please rephrase it a bit. It is difficult to understand it since \"where\"/\"when\" are mixed.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 45
+      },
+      "revId": "3857de924c24c713042d95ef05650964c7f96a08",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd161769_1852c892",
+        "filename": "interface/include/psa/service.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-24T05:43:17Z",
+      "side": 1,
+      "message": "Why not just (0x8) ?",
+      "range": {
+        "startLine": 46,
+        "startChar": 47,
+        "endLine": 46,
+        "endChar": 58
+      },
+      "revId": "3857de924c24c713042d95ef05650964c7f96a08",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8679bd8c_4b84d368",
+        "filename": "secure_fw/include/async.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-24T05:43:17Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 15,
+        "startChar": 42,
+        "endLine": 15,
+        "endChar": 53
+      },
+      "revId": "3857de924c24c713042d95ef05650964c7f96a08",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17598802_2205c22d",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-24T05:43:17Z",
+      "side": 1,
+      "message": "Why not just arch_attempt_schedule()?",
+      "range": {
+        "startLine": 428,
+        "startChar": 0,
+        "endLine": 428,
+        "endChar": 48
+      },
+      "revId": "3857de924c24c713042d95ef05650964c7f96a08",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0afa15a_70198107",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-24T05:43:17Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 433,
+        "startChar": 0,
+        "endLine": 433,
+        "endChar": 47
+      },
+      "revId": "3857de924c24c713042d95ef05650964c7f96a08",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
