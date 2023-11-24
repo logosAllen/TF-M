@@ -167,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d94fb80e_1b3b8c89",
+        "filename": "secure_fw/include/async.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-24T08:08:41Z",
+      "side": 1,
+      "message": "It is a different story.\n\nPSA spec defines signal values, which are psa_signal_t type already. Therefore they must be 0x00000XXXUL.\nHowever, this macro converts a value into psa_signal_t type.",
+      "parentUuid": "0688eb9b_5dad0e07",
+      "range": {
+        "startLine": 15,
+        "startChar": 42,
+        "endLine": 15,
+        "endChar": 53
+      },
+      "revId": "3857de924c24c713042d95ef05650964c7f96a08",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17598802_2205c22d",
         "filename": "secure_fw/spm/core/backend_ipc.c",
         "patchSetId": 16
@@ -202,6 +226,30 @@
       "side": 1,
       "message": "There is an easily ignored check here:\n```\nlocker_status \u003d arch_release_sched_lock();\n   if (locker_status \u003d\u003d SCHEDULER_ATTEMPTED) {\n       arch_attempt_schedule();\n   }\n```\narch_release_sched_lock() may also directly return SCHEDULER_ATTEMPTED here, and the middle program is skipped.\n\nSo actually we collect three judgements of situations here.",
       "parentUuid": "17598802_2205c22d",
+      "range": {
+        "startLine": 428,
+        "startChar": 0,
+        "endLine": 428,
+        "endChar": 48
+      },
+      "revId": "3857de924c24c713042d95ef05650964c7f96a08",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eee5314_fce3c4d9",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-24T08:08:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2fa62b3a_0e66263e",
       "range": {
         "startLine": 428,
         "startChar": 0,
