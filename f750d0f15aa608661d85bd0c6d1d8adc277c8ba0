@@ -16,6 +16,23 @@
       "message": "LGTM. Thanks!",
       "revId": "f750d0f15aa608661d85bd0c6d1d8adc277c8ba0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "833105a2_d1cfc6cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-11-24T06:15:25Z",
+      "side": 1,
+      "message": "This enhancement involves the advantage of avoiding the agent closing a wrong handle, which is good.\n\nThe existing checking in psa_close() is for ensuring one other Secure Partition cannot close a handle belonging to others. When the agent is maintaining multiple non-secure clients, it is its own duty to ensure the handle to be closed is correct, otherwise, it is a programming error caused by itself. Need to balance between the interface addition caused by size increase and the advantage it could bring.\n\nTo avoid other agents or partitions closing others\u0027 handles, check the ns client ID range while closing can be an option.\n\n   if ((caller \u0026 AGENT) \u0026\u0026 (IN_RANGE(connection-\u003eclient_id, ns_client_id_min, ns_client_max))) { .... correct case }\n\n\nI\u0027d like to merge this one at present if all related places have been modified (mailbox partition e.g.) to watch the practical situation. A follow-up design might update this part later (to recover it back as the design doc which has no agent_psa_close())  if we get another conclusion with better efficiency.\n\nWill come back for +2.",
+      "revId": "f750d0f15aa608661d85bd0c6d1d8adc277c8ba0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
