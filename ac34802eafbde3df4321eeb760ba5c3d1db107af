@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b37c47f6_fac69d49",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-11-24T02:52:58Z",
+      "side": 1,
+      "message": "The translation API for the TZ agent and that for the mailbox agent are in different security domains. One is in the SPM domain and the other is in the secure partition domain. That\u0027s why two APIs are reserved for them.",
+      "parentUuid": "3c0df6f2_b05c29ee",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 7
+      },
+      "revId": "ac34802eafbde3df4321eeb760ba5c3d1db107af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7fbd30b9_aa23ee36",
