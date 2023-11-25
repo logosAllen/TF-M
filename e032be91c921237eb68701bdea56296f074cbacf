@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "90585d77_3a8e0adb",
+        "filename": "docs/design_docs/discussion_id_mapping.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-11-25T03:30:10Z",
+      "side": 1,
+      "message": "The description comes from a usual scenario (Linux e.g.), and might be rough here because of missing other cases:\n\n- The operating system maintains its internal isolation, including the identification between threads/processes. (It is also FFM\u0027s expectation - check \u0027Client identification\u0027 section).\n- The kernel has the straight capability for retrieving the caller ID, a PID, or TID e.g., because the user space application might give the ID casually.\n- A driver is a general part of a macro-kernel operating system.\n\nSo the description did not explain how the mailbox module is implemented, there might be cases where the mailbox library and driver are separated; and cases in a micro-kernel operating system where both drivers and applications are isolated modules. In these cases, the mailbox module needs to have an ID retrieving way that can guarantee the retrieved ID is trustable(by the isolation manager, typically a kernel).\n\nSo the description here might be updated as:\n\n IDs in a mailbox payload need to be guaranteed trustable from the NSPE \n isolation manager\u0027s perspective (Usually a kernel).",
+      "parentUuid": "facafb33_761b7f51",
+      "range": {
+        "startLine": 102,
+        "startChar": 61,
+        "endLine": 103,
+        "endChar": 32
+      },
+      "revId": "e032be91c921237eb68701bdea56296f074cbacf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0598b1de_01749f95",
         "filename": "docs/design_docs/discussion_id_mapping.rst",
         "patchSetId": 2
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e4488a2_3a593682",
+        "filename": "docs/design_docs/discussion_id_mapping.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-11-25T03:30:10Z",
+      "side": 1,
+      "message": "NS Agent needs to find a valid FFM ID (negative value) to pass as Agent API parameters. The NS Agent can look up in a local mapping table with the given native NSPE native ID, or use a mapping scheme. In the current implementation, NSPE passes in negative Int32 ID which is a quite straight mapping scheme.\n\nThis scheme has the advantage of clarifying each role\u0027s duty. NSPE ensures its identification is locally unique, which is good enough. And NS Agent, the bridge between SPM and NSPE, needs to be responsible to SPM (Provide negative FFM ID), and cover the mapping scheme because NSPEs (yes, there could be multiple NSPE) do not need to worry about those FFM affairs. This is quite useful when there are NSPEs with very specific IDs (64-bit e.g.), or multiple NSPEs that have overlapped ID ranges - all these mapping things have been left to the NS Agent.\n\nTo be added into the document.",
+      "parentUuid": "0598b1de_01749f95",
+      "range": {
+        "startLine": 106,
+        "startChar": 27,
+        "endLine": 107,
+        "endChar": 9
+      },
+      "revId": "e032be91c921237eb68701bdea56296f074cbacf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "64a2ae3b_8ba9f833",
         "filename": "docs/design_docs/discussion_id_mapping.rst",
         "patchSetId": 2
@@ -60,6 +108,30 @@
       "writtenOn": "2023-11-24T07:56:40Z",
       "side": 1,
       "message": "\"partial\" is confusing.\n\nIt is very usual to only update non-secure or secure image alone. \"Partial\" is probably not a FWU/OTA term.",
+      "range": {
+        "startLine": 128,
+        "startChar": 20,
+        "endLine": 128,
+        "endChar": 40
+      },
+      "revId": "e032be91c921237eb68701bdea56296f074cbacf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b3ac152_6a695618",
+        "filename": "docs/design_docs/discussion_id_mapping.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-11-25T03:30:10Z",
+      "side": 1,
+      "message": "Let me search the terms in OTA documents.",
+      "parentUuid": "64a2ae3b_8ba9f833",
       "range": {
         "startLine": 128,
         "startChar": 20,
