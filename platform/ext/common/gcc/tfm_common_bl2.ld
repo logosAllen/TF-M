@@ -31,6 +31,9 @@ MEMORY
 __heap_size__  = BL2_HEAP_SIZE;
 __msp_stack_size__ = BL2_MSP_STACK_SIZE;
 
+/* Library configurations */
+GROUP(libgcc.a libc_nano.a libm.a libnosys.a)
+
 ENTRY(Reset_Handler)
 
 SECTIONS
