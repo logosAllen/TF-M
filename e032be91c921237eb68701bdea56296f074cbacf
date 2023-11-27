@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58bba6d7_f855ab31",
+        "filename": "docs/design_docs/discussion_id_mapping.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-27T03:01:01Z",
+      "side": 1,
+      "message": "Imho, unnecessary to guide NSPE to implement the NS Client ID management.\nIn some cases, those NS client ID can be just hard-coded in each NS thread code.\n\nMy point here is to clarify that mailbox, no matter its driver or library, shall just receive NS client ID passed in and submit it to SPE. The NS client ID management and fetch is irrelevant to mailbox.\n\nThe underlying platform differences shall be transparent to NS SW. In other words, it should be expected that a NS SW can run on Armv8-M TrustZone based platforms, dual-core based platforms and other types of platforms, with little port effort.\nTherefore, the NS client ID assignment shall be the same as the assignment is coupled to usage scenarios, rather than platforms. While mailbox can be Off or On on diverse platforms.\nAs a result, it should be clarified here that mailbox just receive NS client ID. Besides, it could be a bad idea to let mailbox call an API to fetch NS client ID.",
+      "parentUuid": "90585d77_3a8e0adb",
+      "range": {
+        "startLine": 102,
+        "startChar": 61,
+        "endLine": 103,
+        "endChar": 32
+      },
+      "revId": "e032be91c921237eb68701bdea56296f074cbacf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0598b1de_01749f95",
         "filename": "docs/design_docs/discussion_id_mapping.rst",
         "patchSetId": 2
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "NS Agent needs to find a valid FFM ID (negative value) to pass as Agent API parameters. The NS Agent can look up in a local mapping table with the given native NSPE native ID, or use a mapping scheme. In the current implementation, NSPE passes in negative Int32 ID which is a quite straight mapping scheme.\n\nThis scheme has the advantage of clarifying each role\u0027s duty. NSPE ensures its identification is locally unique, which is good enough. And NS Agent, the bridge between SPM and NSPE, needs to be responsible to SPM (Provide negative FFM ID), and cover the mapping scheme because NSPEs (yes, there could be multiple NSPE) do not need to worry about those FFM affairs. This is quite useful when there are NSPEs with very specific IDs (64-bit e.g.), or multiple NSPEs that have overlapped ID ranges - all these mapping things have been left to the NS Agent.\n\nTo be added into the document.",
       "parentUuid": "0598b1de_01749f95",
+      "range": {
+        "startLine": 106,
+        "startChar": 27,
+        "endLine": 107,
+        "endChar": 9
+      },
+      "revId": "e032be91c921237eb68701bdea56296f074cbacf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a90adbd_3c625b29",
+        "filename": "docs/design_docs/discussion_id_mapping.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-27T03:01:01Z",
+      "side": 1,
+      "message": "I just wonder if it can be more specific.\nIs it suggested to complete the mapping in platform specific code or common TF-M code(NS agent)?\nI asked because there were 2 different port schemes for platform developers.\nPlatform specific code requires platform to implement mappings, for both TZ and mailbox.\nCommon TF-M code, instead, has to provide enough configurability\u0027s to developers, for example, via manifest. And the mapping algs are very critical.",
+      "parentUuid": "6e4488a2_3a593682",
       "range": {
         "startLine": 106,
         "startChar": 27,
