@@ -62,6 +62,54 @@
       },
       "revId": "6359080c4e2fc541749c0055170513067143226f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51ca454f_ed245924",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-11-27T07:40:11Z",
+      "side": 1,
+      "message": "24383: SPM: Update SPM stack sealing | https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/24383\n\nIn this change, use a local ctxctl instead of the one passed from the parameter.\nThe other is that ARCH_CTXCTRL_ALLOCATE_STACK() is convenient for managing the allocated memory. We may still need a context_control.",
+      "parentUuid": "0c386087_7e95be0c",
+      "range": {
+        "startLine": 100,
+        "startChar": 31,
+        "endLine": 100,
+        "endChar": 37
+      },
+      "revId": "6359080c4e2fc541749c0055170513067143226f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6511fbdf_06ccd857",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-11-27T07:40:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ab33e2ff_94a37c54",
+      "range": {
+        "startLine": 100,
+        "startChar": 25,
+        "endLine": 100,
+        "endChar": 31
+      },
+      "revId": "6359080c4e2fc541749c0055170513067143226f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
