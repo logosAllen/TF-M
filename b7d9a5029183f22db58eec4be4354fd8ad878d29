@@ -16,6 +16,24 @@
       "message": "Might it be clearer to make this NS_PARTITION_START + BL2_HEADER_SIZE?",
       "revId": "b7d9a5029183f22db58eec4be4354fd8ad878d29",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56f4af25_bd13f52a",
+        "filename": "platform/ext/target/arm/rss/common/partition/region_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-11-27T16:46:14Z",
+      "side": 1,
+      "message": "I tried that first, but it didn\u0027t work because NS_PARTITION_START is the Secure alias used by the bootloader (0x31...) and this needs to be the NS alias (0x21...)",
+      "parentUuid": "f0c491ce_39c695fe",
+      "revId": "b7d9a5029183f22db58eec4be4354fd8ad878d29",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
