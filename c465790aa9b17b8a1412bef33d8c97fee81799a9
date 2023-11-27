@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f80f29e_83a38079",
+        "filename": "interface/include/psa/service.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-27T06:24:06Z",
+      "side": 1,
+      "message": "Probably I didn\u0027t make myself clear.\n\nIf you define a signal, either you can\n\n    #define PSA_DOORBELL      (0x00000008UL)\n\nto make sure it naturally is an uint32_t object.\nOr you can\n\n    #define PSA_DOORBELL       ((psa_signal_t)0x8)\n    \nto do a data type cast.",
+      "range": {
+        "startLine": 46,
+        "startChar": 32,
+        "endLine": 46,
+        "endChar": 35
+      },
+      "revId": "c465790aa9b17b8a1412bef33d8c97fee81799a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6043e0a9_72c36876",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-27T06:24:06Z",
+      "side": 1,
+      "message": "I wonder why not calling spm_handle_programmer_errors() for all the result.\n\nThis block looks like result is not checked for the case \"target_fn_addr \u003d\u003d (uintptr_t)tfm_spm_partition_psa_wait\" \"\u0026\u0026 \"psa_signal_t)result !\u003d NO_SIGNAL)\"",
+      "range": {
+        "startLine": 431,
+        "startChar": 7,
+        "endLine": 431,
+        "endChar": 35
+      },
+      "revId": "c465790aa9b17b8a1412bef33d8c97fee81799a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
