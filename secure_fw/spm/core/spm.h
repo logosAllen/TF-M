@@ -331,4 +331,28 @@ void tfm_core_handler_mode(void);
 
 void update_caller_outvec_len(struct connection_t *handle);
 
+#ifdef TFM_PARTITION_NS_AGENT_MAILBOX
+/*
+ * Check if the message was allocated for a non-secure request via RPC
+ *
+ * \param[in] handle        The connection handle context pointer
+ *                          \ref connection_t structures
+ *
+ * \retval true             The message was allocated for a NS request via RPC.
+ * \retval false            Otherwise.
+ */
+__STATIC_INLINE bool tfm_spm_is_rpc_msg(const struct connection_t *handle)
+{
+    if (handle && (handle->caller_data) && (handle->msg.client_id < 0)) {
+        return true;
+    }
+
+    return false;
+}
+#else /* TFM_PARTITION_NS_AGENT_MAILBOX */
+/* RPC is only available in multi-core scenario */
+#define tfm_spm_is_rpc_msg(x)                       (false)
+
+#endif /* TFM_PARTITION_NS_AGENT_MAILBOX */
+
 #endif /* __SPM_H__ */
