@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb583ae7_8dd75ee6",
+        "filename": "interface/include/psa/service.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-11-27T07:43:18Z",
+      "side": 1,
+      "message": "```\n/*\n * Copyright (c) 2019-2022, Arm Limited. All rights reserved.\n *\n * SPDX-License-Identifier: BSD-3-Clause\n *\n */\n\n/***********  WARNING: This is an auto-generated file. Do not edit!  ***********/\n\n#ifndef __PSA_MANIFEST_TFM_IPC_SERVICE_TEST_H__\n#define __PSA_MANIFEST_TFM_IPC_SERVICE_TEST_H__\n\n#ifdef __cplusplus\nextern \"C\" {\n#endif\n\n#define TFM_SP_IPC_SERVICE_TEST_MODEL_IPC                       1\n#define TFM_SP_IPC_SERVICE_TEST_MODEL_SFN                       0\n\n#define IPC_SERVICE_TEST_BASIC_SIGNAL                           (0x10)\n#define IPC_SERVICE_TEST_PSA_ACCESS_APP_MEM_SIGNAL              (0x20)\n#define IPC_SERVICE_TEST_PSA_ACCESS_APP_READ_ONLY_MEM_SIGNAL    (0x40)\n#define IPC_SERVICE_TEST_APP_ACCESS_PSA_MEM_SIGNAL              (0x80)\n#define IPC_SERVICE_TEST_CLIENT_PROGRAMMER_ERROR_SIGNAL         (0x100)\n#define IPC_SERVICE_TEST_STATELESS_ROT_SIGNAL                   (0x200)\n#define IPC_SERVICE_TEST_MMIOVEC_SIGNAL                         (0x400)\n\n\n#ifdef __cplusplus\n}\n#endif\n\n#endif /* __PSA_MANIFEST_TFM_IPC_SERVICE_TEST_H__ */\n\n```\nFYI.",
+      "parentUuid": "3cc1e2bd_fc43928c",
+      "range": {
+        "startLine": 46,
+        "startChar": 32,
+        "endLine": 46,
+        "endChar": 35
+      },
+      "revId": "c465790aa9b17b8a1412bef33d8c97fee81799a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6043e0a9_72c36876",
         "filename": "secure_fw/spm/core/backend_ipc.c",
         "patchSetId": 17
