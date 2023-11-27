@@ -16,6 +16,24 @@
       "message": "Can NS client ID be wider than 16 bits?",
       "revId": "e6ebae93c1c7371a57b8e0374eca233a0b9f68ce",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8d30bad_498e0414",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-11-27T02:27:18Z",
+      "side": 1,
+      "message": "The NS client ID is platform-specific. As long as it is translated into an int32_t bit client ID before entering SPM, it should comply with FF-M.",
+      "parentUuid": "6c691b91_2efa95a5",
+      "revId": "e6ebae93c1c7371a57b8e0374eca233a0b9f68ce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
