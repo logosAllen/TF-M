@@ -97,7 +97,10 @@ static void init_spm_func_context(psa_api_svc_func_t svc_func, uint32_t *ctx)
     uint32_t sp = __get_PSP();
     uint32_t sp_limit = tfm_arch_get_psplim();
     AAPCS_DUAL_U32_T sp_info;
-    struct context_ctrl_t      ctxctl;
+    struct context_ctrl_t      ctxctl = {
+        .sp = sp,
+        .sp_limit = sp_limit,
+    };
     struct tfm_state_context_t *p_statctx = NULL;
     uint64_t                   *p_seal = NULL;
 
