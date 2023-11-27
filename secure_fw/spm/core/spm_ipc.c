@@ -28,7 +28,6 @@
 #include "spm.h"
 #include "tfm_peripherals_def.h"
 #include "tfm_nspm.h"
-#include "tfm_rpc.h"
 #include "tfm_core_trustzone.h"
 #include "lists.h"
 #include "tfm_pools.h"
@@ -40,6 +39,9 @@
 #include "load/asset_defs.h"
 #include "load/spm_load_api.h"
 #include "tfm_nspm.h"
+#ifdef TFM_PARTITION_NS_AGENT_MAILBOX
+#include "tfm_rpc.h"
+#endif
 
 /* Partition and service runtime data list head/runtime data table */
 static struct service_head_t services_listhead;
