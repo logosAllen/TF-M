@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49f62d4a_c36d4fc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-11-27T15:04:12Z",
+      "side": 1,
+      "message": "Hi Chris, could you help to provide some inputs as partner\u0027s point of view ;)",
+      "revId": "e032be91c921237eb68701bdea56296f074cbacf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "facafb33_761b7f51",
@@ -74,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "12afdf94_b51ed3b7",
+        "filename": "docs/design_docs/discussion_id_mapping.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-11-27T15:04:12Z",
+      "side": 1,
+      "message": "Okay, let me clarify it then.",
+      "parentUuid": "58bba6d7_f855ab31",
+      "range": {
+        "startLine": 102,
+        "startChar": 61,
+        "endLine": 103,
+        "endChar": 32
+      },
+      "revId": "e032be91c921237eb68701bdea56296f074cbacf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0598b1de_01749f95",
         "filename": "docs/design_docs/discussion_id_mapping.rst",
         "patchSetId": 2
@@ -133,6 +174,30 @@
       "side": 1,
       "message": "I just wonder if it can be more specific.\nIs it suggested to complete the mapping in platform specific code or common TF-M code(NS agent)?\nI asked because there were 2 different port schemes for platform developers.\nPlatform specific code requires platform to implement mappings, for both TZ and mailbox.\nCommon TF-M code, instead, has to provide enough configurability\u0027s to developers, for example, via manifest. And the mapping algs are very critical.",
       "parentUuid": "6e4488a2_3a593682",
+      "range": {
+        "startLine": 106,
+        "startChar": 27,
+        "endLine": 107,
+        "endChar": 9
+      },
+      "revId": "e032be91c921237eb68701bdea56296f074cbacf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4d710c8_3b361904",
+        "filename": "docs/design_docs/discussion_id_mapping.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000034
+      },
+      "writtenOn": "2023-11-27T15:04:12Z",
+      "side": 1,
+      "message": "Currently, I tend to do the mapping scheme in NS Agent (Can with platform-specific items, but it is definitely not part of the SPM HAL) which could relax NSPE as much as possible - but partners\u0027 inputs are more important than my personal assumption :)\n\nIf we treat the mailbox as a \u0027subsystem\u0027 of TFM, it can have its own dedicated HAL or PAL things, and we can create dedicated design documents for it. This document is created for framework-level designs so might not be that detailed into subsystems.\n\nThe diagram might be:\n```\n  Can be templated\n Or platform-specific              Under SPM governance\n  +---------------+           +---------------------------+\n  | Mailbox Agent |   Claim   | IRQs, Periphral Addresses |\n  |   Manifest    |  -------\u003e | NS Interaction memory     |\n  +---------------+           +---------------------------+\n                                         ^\n                                         |\n                                         v\n  +-------------------+       +---------------------------+\n  |   Mailbox Agent   |       | Abstracted Layer:         |\n  |   Common code     | ----\u003e |   Communication library   |\n  | (Loop, callbacks) |       |   ID mapping scheme       |\n  +-------------------+       +---------------------------+\n    Can be SPRTL API         Platform-specific but not SPM HAL\n```",
+      "parentUuid": "6a90adbd_3c625b29",
       "range": {
         "startLine": 106,
         "startChar": 27,
