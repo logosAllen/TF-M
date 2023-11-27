@@ -73,6 +73,7 @@ set(TFM_MANIFEST_LIST                   "${CMAKE_CURRENT_LIST_DIR}/manifest/tfm_
 
 # Platform-specific configurations
 set(CONFIG_TFM_USE_TRUSTZONE            ON)
+set(RSS_LOAD_NS_IMAGE                   ON)
 set(TFM_MULTI_CORE_TOPOLOGY             ON)
 set(MCUBOOT_DATA_SHARING                ON)
 set(TFM_PARTITION_MEASURED_BOOT         ON)
