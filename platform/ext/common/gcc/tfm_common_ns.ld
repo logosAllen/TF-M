@@ -32,7 +32,7 @@ __heap_size__  = NS_HEAP_SIZE;
 __stack_size__ = NS_STACK_SIZE;
 
 /* Library configurations */
-GROUP(libgcc.a libc.a libm.a libnosys.a)
+GROUP(libgcc.a libc_nano.a libm.a libnosys.a)
 
 ENTRY(Reset_Handler)
 
