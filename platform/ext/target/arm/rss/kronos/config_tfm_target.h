@@ -12,4 +12,7 @@
 #undef CRYPTO_NV_SEED
 #define CRYPTO_NV_SEED                         0
 
+/* Run the scheduler after handling a secure interrupt if the NSPE was pre-empted */
+#define CONFIG_TFM_SCHEDULE_WHEN_NS_INTERRUPTED 1
+
 #endif /* __CONFIG_TFM_TARGET_H__ */
