@@ -34,6 +34,29 @@
       "parentUuid": "671db60f_4fcad506",
       "revId": "02d81b44ebcaaf42876818e31a8ac20f8c875f8d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1e2bd6b_482c5a63",
+        "filename": "tools/tfm_manifest_list.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-27T03:34:28Z",
+      "side": 1,
+      "message": "Is it possible to also define a macro of mailbox agent?\nFor example, at least a default mailbox agent ID can be defined: DEFAULT_NS_MAILBOX_AGENT_ID.\n\nPlatforms can define more mailbox agent ID if necessary.",
+      "range": {
+        "startLine": 34,
+        "startChar": 13,
+        "endLine": 34,
+        "endChar": 14
+      },
+      "revId": "02d81b44ebcaaf42876818e31a8ac20f8c875f8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
