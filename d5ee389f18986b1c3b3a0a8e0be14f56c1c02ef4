@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d51f36fb_4fb1217d",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-11-28T13:02:11Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be checking if it\u0027s a debug build? probably when it\u0027s debug you still don\u0027t want to apply any optimisation?",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 28
+      },
+      "revId": "d5ee389f18986b1c3b3a0a8e0be14f56c1c02ef4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
