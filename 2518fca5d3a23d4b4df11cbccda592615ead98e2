@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05f6afe7_2cd46249",
+        "filename": "platform/ext/target/arm/rss/common/host_drivers/ni_tower/discovery/ni_tower_discovery_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-11-28T14:42:13Z",
+      "side": 1,
+      "message": "Put brackets around the macro parameter to guarantee order of evaluation doesn\u0027t change after expansion.",
+      "range": {
+        "startLine": 14,
+        "startChar": 31,
+        "endLine": 14,
+        "endChar": 40
+      },
+      "revId": "2518fca5d3a23d4b4df11cbccda592615ead98e2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cf2c779_e93d05be",
+        "filename": "platform/ext/target/arm/rss/common/host_drivers/ni_tower/discovery/ni_tower_discovery_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-11-28T14:42:13Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 88,
+        "startChar": 20,
+        "endLine": 88,
+        "endChar": 21
+      },
+      "revId": "2518fca5d3a23d4b4df11cbccda592615ead98e2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
