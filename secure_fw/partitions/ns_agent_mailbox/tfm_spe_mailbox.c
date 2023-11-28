@@ -169,6 +169,18 @@ __STATIC_INLINE int32_t check_mailbox_msg(const struct mailbox_msg_t *msg)
     return MAILBOX_SUCCESS;
 }
 
+static const void *mailbox_get_client_data(void)
+{
+    uint8_t idx;
+
+    idx = spe_mailbox_queue.cur_proc_slot_idx;
+    if (idx < NUM_MAILBOX_QUEUE_SLOT) {
+        return (const void *)&spe_mailbox_queue.queue[idx].msg_handle;
+    }
+
+    return NULL;
+}
+
 /* Passes the request from the mailbox message into SPM.
  * idx indicates the slot used to use for any immediate reply.
  * If it queues the reply immediately, updates reply_slots accordingly.
@@ -184,6 +196,7 @@ static int32_t tfm_mailbox_dispatch(const struct mailbox_msg_t *msg_ptr,
                                   params->psa_call_params.out_len);
     int32_t client_id;
     psa_status_t psa_ret = PSA_ERROR_GENERIC_ERROR;
+    struct mailbox_msg_handle_t *mb_msg_handle = mailbox_get_client_data();
 
 #if CONFIG_TFM_SPM_BACKEND_IPC == 1
     /* Assume asynchronous. Set to synchronous when an error happens. */
@@ -243,7 +256,7 @@ static int32_t tfm_mailbox_dispatch(const struct mailbox_msg_t *msg_ptr,
         client_params.p_invecs = vectors[idx].in_vec;
         client_params.p_outvecs = vectors[idx].out_vec;
         psa_ret = tfm_rpc_psa_call(params->psa_call_params.handle,
-                                   control, &client_params, NULL);
+                                   control, &client_params, mb_msg_handle);
         if (psa_ret != PSA_SUCCESS) {
             sync = true;
         }
@@ -259,7 +272,7 @@ static int32_t tfm_mailbox_dispatch(const struct mailbox_msg_t *msg_ptr,
         psa_ret = tfm_rpc_psa_connect(params->psa_connect_params.sid,
                                       params->psa_connect_params.version,
                                       client_id,
-                                      NULL);
+                                      mb_msg_handle);
         if (psa_ret != PSA_SUCCESS) {
             sync = true;
         }
@@ -337,7 +350,7 @@ int32_t tfm_mailbox_handle_msg(void)
 
         /*
          * Set the current slot index under processing.
-         * The value is used in mailbox_get_caller_data() to identify the
+         * The value is used in mailbox_get_client_data() to identify the
          * mailbox queue slot.
          */
         spe_mailbox_queue.cur_proc_slot_idx = idx;
@@ -428,26 +441,10 @@ static void mailbox_reply(const void *owner, int32_t ret)
     (void)tfm_mailbox_reply_msg(handle, ret);
 }
 
-/* RPC get_caller_data() callback */
-static const void *mailbox_get_caller_data(int32_t client_id)
-{
-    uint8_t idx;
-
-    (void)client_id;
-
-    idx = spe_mailbox_queue.cur_proc_slot_idx;
-    if (idx < NUM_MAILBOX_QUEUE_SLOT) {
-        return (const void *)&spe_mailbox_queue.queue[idx].msg_handle;
-    }
-
-    return NULL;
-}
-
 /* Mailbox specific operations callback for TF-M RPC */
 static const struct tfm_rpc_ops_t mailbox_rpc_ops = {
     .handle_req = mailbox_handle_req,
     .reply      = mailbox_reply,
-    .get_caller_data = mailbox_get_caller_data,
 };
 
 int32_t tfm_mailbox_init(void)
