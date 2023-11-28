@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7521d1b1_7545a7da",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-11-28T08:31:12Z",
+      "side": 1,
+      "message": "Adopted",
+      "parentUuid": "87965712_da90ee46",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 17
+      },
+      "revId": "e3bea0562958126c146f0bdd9745dbd721c96daa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "19049242_d87cd1d0",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-28T03:18:30Z",
       "side": 1,
       "message": "I actually see it being used. Are you referring to `not necessary`?\nI\u0027m wondering where the symbols are located after removing the section. I mean which section in the linker script.",
+      "range": {
+        "startLine": 9,
+        "startChar": 26,
+        "endLine": 9,
+        "endChar": 47
+      },
+      "revId": "e3bea0562958126c146f0bdd9745dbd721c96daa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "130cd6ba_ca41ab73",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000893
+      },
+      "writtenOn": "2023-11-28T08:31:12Z",
+      "side": 1,
+      "message": "I think \"not necessary\" is more consistent with the actual situation.\nStill in \"TFM_UNPRIV_CODE\", without single section \"SFN\", like other functions, prefixed with \".text\".",
+      "parentUuid": "19049242_d87cd1d0",
       "range": {
         "startLine": 9,
         "startChar": 26,
