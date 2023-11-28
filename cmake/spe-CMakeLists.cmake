@@ -35,9 +35,9 @@ target_sources(tfm_api_ns
 
 target_sources(tfm_api_ns
     PRIVATE
-        $<$<BOOL:${TFM_PARTITION_NS_AGENT_MAILBOX}>:${INTERFACE_SRC_DIR}/multi_core/tfm_multi_core_ns_api.c>
-        $<$<BOOL:${TFM_PARTITION_NS_AGENT_MAILBOX}>:${INTERFACE_SRC_DIR}/multi_core/tfm_multi_core_psa_ns_api.c>
-        $<$<BOOL:${CONFIG_TFM_USE_TRUSTZONE}>:${INTERFACE_SRC_DIR}/tfm_tz_psa_ns_api.c>
+        $<$<BOOL:${TFM_NS_MAILBOX_API}>:${INTERFACE_SRC_DIR}/multi_core/tfm_multi_core_ns_api.c>
+        $<$<BOOL:${TFM_NS_MAILBOX_API}>:${INTERFACE_SRC_DIR}/multi_core/tfm_multi_core_psa_ns_api.c>
+        $<$<NOT:$<BOOL:${TFM_NS_MAILBOX_API}>>:${INTERFACE_SRC_DIR}/tfm_tz_psa_ns_api.c>
 )
 
 # Include interface headers exported by TF-M
@@ -45,7 +45,7 @@ target_include_directories(tfm_api_ns
     PUBLIC
         ${INTERFACE_INC_DIR}
         ${INTERFACE_INC_DIR}/crypto_keys
-        $<$<BOOL:${TFM_PARTITION_NS_AGENT_MAILBOX}>:${INTERFACE_INC_DIR}/multi_core>
+        $<$<BOOL:${TFM_NS_MAILBOX_API}>:${INTERFACE_INC_DIR}/multi_core>
 )
 
 add_library(platform_region_defs INTERFACE)
@@ -86,7 +86,7 @@ target_compile_definitions(platform_ns
 target_link_libraries(tfm_api_ns
     PUBLIC
         platform_region_defs
-        $<$<BOOL:${CONFIG_TFM_USE_TRUSTZONE}>:${CMAKE_CURRENT_SOURCE_DIR}/interface/lib/s_veneers.o>
+        $<$<NOT:$<BOOL:${TFM_NS_MAILBOX_API}>>:${CMAKE_CURRENT_SOURCE_DIR}/interface/lib/s_veneers.o>
         platform_ns
 )
 
