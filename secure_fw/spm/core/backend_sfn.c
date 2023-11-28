@@ -153,7 +153,7 @@ uint32_t backend_system_run(void)
 
     pldi = partition->p_ldinf;
 
-    if (!IS_NS_AGENT_TZ(pldi)) {
+    if (!IS_NS_AGENT(pldi)) {
         tfm_core_panic();
     }
 
