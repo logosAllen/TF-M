@@ -105,6 +105,30 @@
       },
       "revId": "02d81b44ebcaaf42876818e31a8ac20f8c875f8d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca98787a_949a4202",
+        "filename": "tools/tfm_manifest_list.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-11-28T03:46:43Z",
+      "side": 1,
+      "message": "When adding a new mailbox agent partition in addition to the existing one, a new manifest for that partition will be added anyway. The existing partition PID should be fixed. For example, even though the PS partition is not enabled, we still reserve that PID. I didn\u0027t see obvious requirement to change the partition\u0027s PID.",
+      "parentUuid": "973efc7c_b7946876",
+      "range": {
+        "startLine": 34,
+        "startChar": 13,
+        "endLine": 34,
+        "endChar": 14
+      },
+      "revId": "02d81b44ebcaaf42876818e31a8ac20f8c875f8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
