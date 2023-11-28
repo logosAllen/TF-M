@@ -311,16 +311,6 @@ void spm_init_connection(struct connection_t *p_connection,
 #if PSA_FRAMEWORK_HAS_MM_IOVEC
     p_connection->iovec_status = 0;
 #endif
-
-#ifdef TFM_PARTITION_NS_AGENT_MAILBOX
-    /* Set the private data of NSPE client caller in multi-core topology */
-    if (IS_NS_AGENT_MAILBOX(p_connection->p_client->p_ldinf)
-         && TFM_CLIENT_ID_IS_NS(client_id)) {
-        tfm_rpc_set_caller_data(p_connection, client_id);
-    } else {
-        p_connection->caller_data = NULL;
-    }
-#endif
 }
 
 int32_t tfm_spm_partition_get_running_partition_id(void)

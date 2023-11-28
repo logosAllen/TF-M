@@ -86,7 +86,7 @@ static psa_status_t message_dispatch(struct client_request_t *req)
                                        req->in_len,
                                        req->out_len),
                             &params,
-                            NULL);
+                            req_to_process);
 }
 
 static void rss_comms_reply(const void *owner, int32_t ret)
@@ -141,17 +141,9 @@ static void rss_comms_handle_req(void)
     }
 }
 
-static const void *rss_comms_get_caller_data(int32_t client_id)
-{
-    (void)client_id;
-
-    return req_to_process;
-}
-
 static struct tfm_rpc_ops_t rpc_ops = {
     .handle_req = rss_comms_handle_req,
     .reply = rss_comms_reply,
-    .get_caller_data = rss_comms_get_caller_data,
 };
 
 int32_t tfm_inter_core_comm_init(void)
