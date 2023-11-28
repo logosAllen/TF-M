@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09155fa6_f1c5a1f5",
+        "filename": "docs/releases/2.0.0.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-28T06:26:45Z",
+      "side": 1,
+      "message": "Why separate them into different rows?",
+      "range": {
+        "startLine": 51,
+        "startChar": 27,
+        "endLine": 55,
+        "endChar": 46
+      },
+      "revId": "9c97231fea949f355a9c0379f47a9e7e847b8b5a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de175da9_cb3322cb",
+        "filename": "docs/releases/2.0.0.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-28T06:26:45Z",
+      "side": 1,
+      "message": "I expect this link shows me the metrics. I\u0027d suggest to use this one instead.\nhttps://qa-reports.linaro.org/tf/tf-m/metrics/?environment\u003dPERF-AN521-GCC-Level1-SFN-Release\u0026environment\u003dMEMORY-AN521-ARMCC-Medium-Minsizerel\u0026environment\u003dMEMORY-AN521-ARMCC-Small-Minsizerel\u0026environment\u003dMEMORY-AN521-ARMCC-Default-Minsizerel\u0026environment\u003dPERF-AN521-GCC-Level1-IPC-Release\u0026environment\u003dMEMORY-AN521-ARMCC-Large-Minsizerel\u0026environment\u003dPERF-AN521-GCC-Level3-IPC-Release\u0026environment\u003dPERF-AN521-GCC-Level2-IPC-Release\u0026metric\u003d:summary:",
+      "range": {
+        "startLine": 152,
+        "startChar": 9,
+        "endLine": 152,
+        "endChar": 70
+      },
+      "revId": "9c97231fea949f355a9c0379f47a9e7e847b8b5a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
