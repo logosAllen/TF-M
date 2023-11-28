@@ -29,6 +29,12 @@ target_sources(cc312_rom
         ./cc3xx_drbg.c
 )
 
+# This file is the performance-limit for ECDSA, so should be compiled with the
+# highest possible optimizations for speed.
+set_source_files_properties(./cc3xx_pka.c
+    PROPERTIES COMPILE_FLAGS -Ofast
+)
+
 target_include_directories(cc312_rom
     PUBLIC
         .
