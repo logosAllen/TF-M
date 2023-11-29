@@ -95,7 +95,7 @@ __naked uint32_t arch_attempt_schedule(void)
         "isb                                           \n"
         "bx      lr                                    \n"
     "mark_schedule_attempted_and_exit:                 \n"
-        "movs    r2, #"M2S(SCHEDULER_ATTEMPTED)"       \n"
+        "movs    r2, #"M2S(ATTEMPTED_SCHEDULE)"        \n"
         "str     r2, [r0, #0]                          \n"
         "dsb     #0xf                                  \n"
         "bx      lr                                    \n"
