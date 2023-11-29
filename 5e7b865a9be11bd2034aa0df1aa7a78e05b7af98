@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5c069a1_82450f63",
+        "filename": "platform/ext/target/arm/rss/common/host_drivers/ni_tower/psam/ni_tower_psam_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000698
+      },
+      "writtenOn": "2023-11-29T09:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5054666d_dd398447",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "5e7b865a9be11bd2034aa0df1aa7a78e05b7af98",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eee7d814_6497540b",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f4c9bb1_01919007",
+        "filename": "platform/ext/target/arm/rss/common/host_drivers/ni_tower/psam/ni_tower_psam_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000698
+      },
+      "writtenOn": "2023-11-29T09:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eee7d814_6497540b",
+      "range": {
+        "startLine": 46,
+        "startChar": 32,
+        "endLine": 46,
+        "endChar": 33
+      },
+      "revId": "5e7b865a9be11bd2034aa0df1aa7a78e05b7af98",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8cfe8bb_4105fc50",
@@ -60,6 +108,24 @@
       "writtenOn": "2023-11-28T15:00:06Z",
       "side": 1,
       "message": "Missing newline at the end of file",
+      "revId": "5e7b865a9be11bd2034aa0df1aa7a78e05b7af98",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6b15d28_f1f3dd35",
+        "filename": "platform/ext/target/arm/rss/common/host_drivers/ni_tower/psam/ni_tower_psam_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000698
+      },
+      "writtenOn": "2023-11-29T09:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8cfe8bb_4105fc50",
       "revId": "5e7b865a9be11bd2034aa0df1aa7a78e05b7af98",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
