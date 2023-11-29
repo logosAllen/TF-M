@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ddcef83c_7b9dd640",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-11-29T03:57:37Z",
+      "side": 1,
+      "message": "I double checked the code details and found it not proper to use async.h.\n\ntfm_spm_is_rpc_msg() uses \"connection_t\" struct as input param, which is defined spm.h. If the check is defined in async.h, it has to include spm.h. \n\nDo you have any suggestion but spm.h?",
+      "parentUuid": "08716d4c_f35caa9c",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 16
+      },
+      "revId": "3c59e1b3da491a5d7acfb2a5903fe772e61fc4d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7f61545f_73423a64",
         "filename": "secure_fw/spm/core/spm.h",
         "patchSetId": 3
