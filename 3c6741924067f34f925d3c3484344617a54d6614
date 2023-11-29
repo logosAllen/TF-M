@@ -51,6 +51,23 @@
       "message": "@Summer, you need to add them to crypto_spe.h as well otherwise you will get multiple definitions of it at linking stage (i.e. the reason why the CI is failing)",
       "revId": "3c6741924067f34f925d3c3484344617a54d6614",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73e802c2_baad1ac5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-11-29T10:02:56Z",
+      "side": 1,
+      "message": "Actually, I think the APIs are present in 3.5.0, so we can do the whole interfacing work in this patch, not just return NOT_SUPPORTED",
+      "revId": "3c6741924067f34f925d3c3484344617a54d6614",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
