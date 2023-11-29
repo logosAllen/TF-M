@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a0a5d16_34378c71",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-29T03:16:07Z",
+      "side": 1,
+      "message": "I cannot fully buy in this justification. There are dozens of files under spm folder while it doesn\u0027t make sense to put everything in spm.h.\n\nspm.h shall be a common header file to collect those most common SPM definitions. \nAny other particular reason to move RPC specific definition into sum.h?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 16
+      },
+      "revId": "3c59e1b3da491a5d7acfb2a5903fe772e61fc4d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f61545f_73423a64",
+        "filename": "secure_fw/spm/core/spm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-29T03:16:07Z",
+      "side": 1,
+      "message": "Perhaps it needs to include stdbool.h",
+      "range": {
+        "startLine": 387,
+        "startChar": 11,
+        "endLine": 387,
+        "endChar": 16
+      },
+      "revId": "3c59e1b3da491a5d7acfb2a5903fe772e61fc4d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a559008f_8944dbc5",
+        "filename": "secure_fw/spm/core/spm_ipc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-29T03:16:07Z",
+      "side": 1,
+      "message": "It actually revert the intention/effort to get rid of \"#ifdef TFM_PARTITION_NS_AGENT_MAILBOX\"\n\nImo, it is a good practice and convention to hide different implementation details in underlying files. So there can be few preprocessor directives in main routines, such as in this spm_ipc.c.\n\nHowever, this change brings those #ifdef back and exploits RPC details to main routines, which is unnecessary from my perspective.",
+      "range": {
+        "startLine": 42,
+        "startChar": 7,
+        "endLine": 42,
+        "endChar": 37
+      },
+      "revId": "3c59e1b3da491a5d7acfb2a5903fe772e61fc4d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2e64fa3_39211495",
+        "filename": "secure_fw/spm/core/tfm_rpc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-29T03:16:07Z",
+      "side": 1,
+      "message": "Should it be removed?",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 17
+      },
+      "revId": "3c59e1b3da491a5d7acfb2a5903fe772e61fc4d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
