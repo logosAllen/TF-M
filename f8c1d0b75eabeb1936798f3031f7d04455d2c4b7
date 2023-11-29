@@ -249,6 +249,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "31ec6f92_ea3e7d75",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-29T09:58:24Z",
+      "side": 1,
+      "message": "Please be careful.\nWill it be an issue if an invalid caller does create a connection? Is the existing protection secured enough?\nIf the protection does exist, you don\u0027t have to write a note here.\nIf the protection is not available, you should implement the protection instead of a comment.",
+      "parentUuid": "80e582db_5b06c0f5",
+      "revId": "f8c1d0b75eabeb1936798f3031f7d04455d2c4b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "026b3332_cdf53d7d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-29T09:58:24Z",
+      "side": 1,
+      "message": "Who will be the \"additional\" caller?",
+      "parentUuid": "78ca14e7_d32ccb01",
+      "revId": "f8c1d0b75eabeb1936798f3031f7d04455d2c4b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7faafa7_59db366e",
         "filename": "secure_fw/spm/core/psa_connection_api.c",
         "patchSetId": 1
