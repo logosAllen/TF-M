@@ -96,6 +96,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c240b13_e2bac825",
+        "filename": "interface/include/psa/service.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-11-29T07:17:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "94dd014e_3aff780d",
+      "range": {
+        "startLine": 46,
+        "startChar": 32,
+        "endLine": 46,
+        "endChar": 35
+      },
+      "revId": "c465790aa9b17b8a1412bef33d8c97fee81799a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6043e0a9_72c36876",
@@ -157,6 +181,30 @@
       "side": 1,
       "message": "ACK.\nAlthough I personally don\u0027t prefer to pass in function pointer to take special care of return code of psa_wait(), I cannot find another way either.",
       "parentUuid": "8782aaef_fffd8a91",
+      "range": {
+        "startLine": 431,
+        "startChar": 7,
+        "endLine": 431,
+        "endChar": 35
+      },
+      "revId": "c465790aa9b17b8a1412bef33d8c97fee81799a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9631b72_d68c08ce",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-11-29T07:17:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f4357589_0295bbbb",
       "range": {
         "startLine": 431,
         "startChar": 7,

@@ -305,6 +305,30 @@
       },
       "revId": "3857de924c24c713042d95ef05650964c7f96a08",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0c2a10d_cab1d80f",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-11-29T07:17:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18e47b0d_8ff2641a",
+      "range": {
+        "startLine": 433,
+        "startChar": 0,
+        "endLine": 433,
+        "endChar": 47
+      },
+      "revId": "3857de924c24c713042d95ef05650964c7f96a08",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
