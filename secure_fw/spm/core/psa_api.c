@@ -59,7 +59,6 @@ psa_signal_t tfm_spm_partition_psa_wait(psa_signal_t signal_mask,
                                         uint32_t timeout)
 {
     struct partition_t *partition = NULL;
-    psa_signal_t signal;
 
     /*
      * Timeout[30:0] are reserved for future use.
@@ -86,15 +85,10 @@ psa_signal_t tfm_spm_partition_psa_wait(psa_signal_t signal_mask,
      * PendSV and blocked thread gets to run.
      */
     if (timeout == PSA_BLOCK) {
-        signal = backend_wait_signals(partition, signal_mask);
-        if (signal == (psa_signal_t)0) {
-            signal = (psa_signal_t)STATUS_NEED_SCHEDULE;
-        }
+        return backend_wait_signals(partition, signal_mask);
     } else {
-        signal = partition->signals_asserted & signal_mask;
+        return partition->signals_asserted & signal_mask;
     }
-
-    return signal;
 }
 #endif
 
