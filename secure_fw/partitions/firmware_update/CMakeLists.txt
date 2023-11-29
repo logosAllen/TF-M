@@ -51,7 +51,6 @@ target_link_libraries(tfm_psa_rot_partition_fwu
         tfm_sprt
 )
 
-
 # Generate firmware update feature
 if (NOT FWU_DEVICE_CONFIG_FILE)
     configure_file(${CMAKE_SOURCE_DIR}/interface/include/psa/fwu_config.h.in
@@ -59,14 +58,20 @@ if (NOT FWU_DEVICE_CONFIG_FILE)
                    @ONLY)
     set(FWU_DEVICE_CONFIG_FILE "${CMAKE_BINARY_DIR}/generated/interface/include/psa/fwu_config.h")
 else()
-    # FWU_DEVICE_CONFIG_FILE exists and is a file
-    if(NOT EXISTS ${FWU_DEVICE_CONFIG_FILE})
+    # FWU_DEVICE_CONFIG_FILE should be defined as a .h.in file or a .h file.
+    # If it is a .h.in file, it will be converted into a .h file.
+    get_filename_component(FWU_DEVICE_CONFIG_FILE_TYPE ${FWU_DEVICE_CONFIG_FILE} EXT)
+    if(FWU_DEVICE_CONFIG_FILE_TYPE MATCHES ".h.in")
+        configure_file(${FWU_DEVICE_CONFIG_FILE}
+                       ${CMAKE_BINARY_DIR}/generated/interface/include/psa/fwu_config.h
+                       @ONLY)
+        set(FWU_DEVICE_CONFIG_FILE "${CMAKE_BINARY_DIR}/generated/interface/include/psa/fwu_config.h")
+    elseif(NOT FWU_DEVICE_CONFIG_FILE_TYPE MATCHES ".h")
+        message(FATAL_ERROR "FWU_DEVICE_CONFIG_FILE:${FWU_DEVICE_CONFIG_FILE} is neither a .h.in file nor a .h file.")
+    elseif(NOT EXISTS ${FWU_DEVICE_CONFIG_FILE})
         message(FATAL_ERROR "FWU_DEVICE_CONFIG_FILE:${FWU_DEVICE_CONFIG_FILE} does not exist.")
-    elseif(IS_DIRECTORY ${FWU_DEVICE_CONFIG_FILE})
-        message(FATAL_ERROR "FWU_DEVICE_CONFIG_FILE:${FWU_DEVICE_CONFIG_FILE} is a folder while a file is expected.")
     endif()
 endif()
-
 
 target_compile_definitions(tfm_psa_rot_partition_fwu
     PRIVATE
