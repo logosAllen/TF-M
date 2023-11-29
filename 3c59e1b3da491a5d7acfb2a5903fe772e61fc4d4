@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "08716d4c_f35caa9c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-11-29T03:27:21Z",
+      "side": 1,
+      "message": "Good catch...\nPerhaps async.h is a better place to define this check because this check to specifically identify async message for mailbox.",
+      "parentUuid": "3a0a5d16_34378c71",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 16
+      },
+      "revId": "3c59e1b3da491a5d7acfb2a5903fe772e61fc4d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7f61545f_73423a64",
         "filename": "secure_fw/spm/core/spm.h",
         "patchSetId": 3
@@ -60,6 +84,30 @@
       "writtenOn": "2023-11-29T03:16:07Z",
       "side": 1,
       "message": "It actually revert the intention/effort to get rid of \"#ifdef TFM_PARTITION_NS_AGENT_MAILBOX\"\n\nImo, it is a good practice and convention to hide different implementation details in underlying files. So there can be few preprocessor directives in main routines, such as in this spm_ipc.c.\n\nHowever, this change brings those #ifdef back and exploits RPC details to main routines, which is unnecessary from my perspective.",
+      "range": {
+        "startLine": 42,
+        "startChar": 7,
+        "endLine": 42,
+        "endChar": 37
+      },
+      "revId": "3c59e1b3da491a5d7acfb2a5903fe772e61fc4d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77d0d2b7_91e989fb",
+        "filename": "secure_fw/spm/core/spm_ipc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000415
+      },
+      "writtenOn": "2023-11-29T03:27:21Z",
+      "side": 1,
+      "message": "Actually this patch is a middle step to totally decouple TFM_PARTITION_NS_AGENT_MAILBOX and spm codes.\n\nThere is a coming patch to deprecate tfm_rpc_set_caller_data() which is used in this file. After that, tfm_rpc.h is no more needed to be included here.",
+      "parentUuid": "a559008f_8944dbc5",
       "range": {
         "startLine": 42,
         "startChar": 7,
