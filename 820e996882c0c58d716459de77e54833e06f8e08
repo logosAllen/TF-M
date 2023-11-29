@@ -39,6 +39,30 @@
       },
       "revId": "820e996882c0c58d716459de77e54833e06f8e08",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5d74e9b_20d3fca5",
+        "filename": "bl2/src/provisioning.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-11-29T06:30:02Z",
+      "side": 1,
+      "message": "Agree, better comment where the public key comes from like bl2/ext/mcuboot/root-RSA-2048.pem.",
+      "parentUuid": "36e7f8be_910bcb90",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 42
+      },
+      "revId": "820e996882c0c58d716459de77e54833e06f8e08",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
