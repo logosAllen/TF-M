@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f859ade_3bf3a55b",
+        "filename": "platform/ext/target/arm/rss/common/host_drivers/ni_tower/apu/ni_tower_apu_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000698
+      },
+      "writtenOn": "2023-11-29T09:14:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6441ea9c_a1de6d8f",
+      "range": {
+        "startLine": 11,
+        "startChar": 10,
+        "endLine": 11,
+        "endChar": 16
+      },
+      "revId": "94cf4e628674cdedc6edd600a7540840e68bc6c7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ba0ac5f_aea7a8a6",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-28T15:15:35Z",
       "side": 1,
       "message": "static\n\nPlease add it to the other functions not declared in the header as well (or add them to the header if they are supposed to be public).",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 1
+      },
+      "revId": "94cf4e628674cdedc6edd600a7540840e68bc6c7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76260903_a2e413e8",
+        "filename": "platform/ext/target/arm/rss/common/host_drivers/ni_tower/apu/ni_tower_apu_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000698
+      },
+      "writtenOn": "2023-11-29T09:14:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ba0ac5f_aea7a8a6",
       "range": {
         "startLine": 18,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6eae995_4d6ef897",
+        "filename": "platform/ext/target/arm/rss/common/host_drivers/ni_tower/apu/ni_tower_apu_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1000698
+      },
+      "writtenOn": "2023-11-29T09:14:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae1912b4_55b204f8",
+      "range": {
+        "startLine": 267,
+        "startChar": 19,
+        "endLine": 267,
+        "endChar": 20
+      },
+      "revId": "94cf4e628674cdedc6edd600a7540840e68bc6c7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e307a89_573a5614",
@@ -93,6 +165,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83208983_6a38ed7f",
+        "filename": "platform/ext/target/arm/rss/common/host_drivers/ni_tower/apu/ni_tower_apu_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000698
+      },
+      "writtenOn": "2023-11-29T09:14:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e307a89_573a5614",
+      "range": {
+        "startLine": 273,
+        "startChar": 15,
+        "endLine": 273,
+        "endChar": 16
+      },
+      "revId": "94cf4e628674cdedc6edd600a7540840e68bc6c7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1dab4536_c21f5ad7",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-11-28T15:15:35Z",
       "side": 1,
       "message": "const",
+      "range": {
+        "startLine": 130,
+        "startChar": 32,
+        "endLine": 130,
+        "endChar": 33
+      },
+      "revId": "94cf4e628674cdedc6edd600a7540840e68bc6c7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "874fb0ac_43a33c73",
+        "filename": "platform/ext/target/arm/rss/common/host_drivers/ni_tower/apu/ni_tower_apu_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000698
+      },
+      "writtenOn": "2023-11-29T09:14:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1dab4536_c21f5ad7",
       "range": {
         "startLine": 130,
         "startChar": 32,
