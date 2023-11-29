@@ -91,7 +91,14 @@ static uint32_t query_state(struct thread_t *p_thrd, uint32_t *p_retval)
         if ((retval_signals ==  ASYNC_MSG_REPLY) &&
             ((p_pt->signals_allowed & ASYNC_MSG_REPLY) != ASYNC_MSG_REPLY)) {
             p_pt->signals_asserted &= ~ASYNC_MSG_REPLY;
-            *p_retval = (uint32_t)p_pt->reply_value;
+
+            /*
+             * For FF-M Secure Partition, the reply is synchronous and only one
+             * replied handle node should be mounted. Take the reply value from
+             * the node and delete it then.
+             */
+            *p_retval = (uint32_t)p_pt->replied_handles->p_handles->reply_value;
+            p_pt->replied_handles->p_handles = NULL;
         } else {
             *p_retval = retval_signals;
         }
@@ -211,6 +218,8 @@ psa_status_t backend_replying(struct connection_t *handle, int32_t status)
 {
     struct partition_t *client = handle->p_client;
 
+    // SPMLOG_DBGMSGVAL("client->replied_handles->p_handles is ", (uint32_t)client->replied_handles->p_handles);
+
     if (is_tfm_rpc_msg(handle)) {
         /*
          * Add to the list of outstanding responses.
@@ -223,7 +232,19 @@ psa_status_t backend_replying(struct connection_t *handle, int32_t status)
         UNI_LIST_INSERT_AFTER(client, handle, p_handles);
         return backend_assert_signal(handle->p_client, ASYNC_MSG_REPLY);
     } else {
-        handle->p_client->reply_value = (uintptr_t)status;
+        /* Prepare the replied handle, including reply value. */
+        handle->reply_value = (uintptr_t)status;
+
+        /*
+        * Mount the replied handle. There are two mode for replying.
+        *
+        *  - For synchronous reply, only one node is mounted.
+        *  - For asynchronous reply, the first moundted is at the tail of the list
+        *    and will be first replied.
+        *    - Currently, this is used for mailbox multi-core technology.
+        */
+        UNI_LIST_INSERT_AFTER(client->replied_handles, handle, p_handles);
+
         return backend_assert_signal(handle->p_client, ASYNC_MSG_REPLY);
     }
 }
