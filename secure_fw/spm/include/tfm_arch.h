@@ -29,7 +29,7 @@
 #error "Unsupported ARM Architecture."
 #endif
 
-#define SCHEDULER_ATTEMPTED 2 /* Schedule attempt when scheduler is locked. */
+#define ATTEMPED_SCHEDULE   2 /* Schedule attempt when scheduler is locked. */
 #define SCHEDULER_LOCKED    1
 #define SCHEDULER_UNLOCKED  0
 
@@ -290,7 +290,7 @@ void arch_acquire_sched_lock(void);
  * not call it a second time after unlock to query attempt status.
  *
  * return value:
- *   SCHEDULER_ATTEMPTED: unlocked successfully but there are recorded attempts
+ *   ATTEMPED_SCHEDULE: unlocked successfully but there are recorded attempts
  *                        or function get called without locked.
  *   other values:        unlocked successfully without attempts detected.
  */
