@@ -45,6 +45,11 @@ static uint32_t saved_psp_limit;
 static uint32_t saved_exc_return;
 static uint32_t saved_control;
 
+struct svc_scratch_t {
+    uint32_t scratch1;
+    uint32_t scratch2;
+};
+
 typedef psa_status_t (*psa_api_svc_func_t)(uint32_t p0, uint32_t p1, uint32_t p2, uint32_t p3);
 
 /* The order of the functions must match the SVC number index defined in svc_num.h */
@@ -76,11 +81,18 @@ static psa_api_svc_func_t psa_api_svc_func_table[] = {
     (psa_api_svc_func_t)tfm_spm_agent_psa_close,
 };
 
-static uint32_t thread_mode_spm_return(uint32_t result)
+static uint32_t thread_mode_spm_return(uint32_t *svc_args)
 {
     struct tfm_state_context_t *p_tctx = (struct tfm_state_context_t *)saved_psp;
+    uint32_t result = (uint32_t)svc_args[0];
 
-    backend_abi_leaving_spm(result);
+    /*
+     * backend_abi_leaving_spm() requires to check if the caller is psa_wait(),
+     * here parse the function address from svc_args.
+     */
+    uintptr_t svc_func = (uintptr_t) svc_args[8];
+
+    backend_abi_leaving_spm(result, svc_func);
 
     ARCH_STATE_CTX_SET_R0(p_tctx, result);
 
@@ -97,6 +109,7 @@ static void init_spm_func_context(psa_api_svc_func_t svc_func, uint32_t *ctx)
 {
     AAPCS_DUAL_U32_T sp_info;
     struct tfm_state_context_t *p_statctx;
+    struct svc_scratch_t *p_svc_scratch;
     uint32_t sp = __get_PSP();
     uint32_t sp_limit = tfm_arch_get_psplim();
 
@@ -110,8 +123,8 @@ static void init_spm_func_context(psa_api_svc_func_t svc_func, uint32_t *ctx)
         sp_limit = sp_info.u32_regs.r1;
     }
 
-    /* Allocate memory for p_statctx on the stack. */
-    sp -= (sizeof(*p_statctx) + 7UL) & ~0x7UL;
+    /* Allocate memory for p_statctx and p_svc_scratch on the stack. */
+    sp -= (sizeof(*p_statctx) + sizeof(*p_svc_scratch) + 7UL) & ~0x7UL;
 
     /* Check if enough space on stack */
     if (sp < sp_limit) {
@@ -121,6 +134,10 @@ static void init_spm_func_context(psa_api_svc_func_t svc_func, uint32_t *ctx)
     p_statctx = (struct tfm_state_context_t *)sp;
     ARCH_CTXCTRL_EXCRET_PATTERN(p_statctx, ctx[0], ctx[1], ctx[2], ctx[3],
                                 svc_func, tfm_svc_thread_mode_spm_return);
+
+    /* Store svc_func for the later checking when exiting SPM. */
+    p_svc_scratch = (struct svc_scratch_t *)(p_statctx + 1);
+    p_svc_scratch->scratch1 = (uint32_t)svc_func;
 
     arch_update_process_sp(sp, sp_limit);
 }
@@ -193,7 +210,7 @@ static uint32_t handle_spm_svc_requests(uint32_t svc_number, uint32_t exc_return
 #endif
 #if TFM_ISOLATION_LEVEL > 1
     case TFM_SVC_THREAD_MODE_SPM_RETURN:
-        exc_return = thread_mode_spm_return(svc_args[0]);
+        exc_return = thread_mode_spm_return(svc_args);
         break;
 #endif
     default:
