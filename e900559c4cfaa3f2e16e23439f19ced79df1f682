@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf03c7c5_6a4f126b",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-11-30T07:28:01Z",
+      "side": 1,
+      "message": "It might not be strong enough.\n\nsp should at first be lager than (sizeof(*p_statctx) + 7UL) \u0026 ~0x7UL. Otherwise it could downflow and always be larger than sp_limit",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 22
+      },
+      "revId": "e900559c4cfaa3f2e16e23439f19ced79df1f682",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
