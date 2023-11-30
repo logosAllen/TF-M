@@ -16,6 +16,24 @@
       "message": "Hi, thanks for the patch, but I still think this is not the best way to do it\n\nWhile we now allow to have generated file, we mandate then if file is generated then it must be generated using configure_file command - which may not be true for some use cases (what if user wants to generate it using python or get it from internet during the build)?\n\nAlso we still restrict file extension to be .h.in.\n\nMy proposal is to not overcomplicate the things and dont limit the use - just let the user do what he has to do. Thus I propose removing this check altogether (for this I have created https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/25247). This is way simpler, core convenient and much more user friendly approach.\n\nIf file is not present when it is needed (on compile time) then compiler will show an error saying that file is not present (exactly what we check here). So removing the check will not result in worse error info or worse user experience",
       "revId": "b9c8af32764790f41d44d972315ad8c59a9c2c07",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac709b7c_4209c551",
+        "filename": "secure_fw/partitions/firmware_update/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2023-11-30T02:23:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "79fe5481_69c57bfd",
+      "revId": "b9c8af32764790f41d44d972315ad8c59a9c2c07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
