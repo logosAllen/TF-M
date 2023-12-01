@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d46621e_ee925ec8",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-12-01T11:03:17Z",
+      "side": 1,
+      "message": "Gerrit formatting dropped the \"__\" when needed above, but you get the gist of it 😊",
+      "parentUuid": "facbc0b2_94411085",
+      "range": {
+        "startLine": 535,
+        "startChar": 0,
+        "endLine": 537,
+        "endChar": 6
+      },
+      "revId": "d5ee389f18986b1c3b3a0a8e0be14f56c1c02ef4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a36bd51f_dabacd1c",
         "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
         "patchSetId": 3
