@@ -22,6 +22,52 @@
       },
       "revId": "d5ee389f18986b1c3b3a0a8e0be14f56c1c02ef4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "facbc0b2_94411085",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-12-01T11:02:31Z",
+      "side": 1,
+      "message": "suggest doing something like this at the beginning of this source file\n\n#if defined(CC3XX_CONFIG_PKA_INLINE_FOR_PERFORMANCE)\n#define CC3XX_PKA_INLINE inline __attribute__((always_inline))\n#else\n#define CC3XX_PKA_INLINE_INLINE\n#endif\n\nand then just prepend each function here with this define",
+      "range": {
+        "startLine": 535,
+        "startChar": 0,
+        "endLine": 537,
+        "endChar": 6
+      },
+      "revId": "d5ee389f18986b1c3b3a0a8e0be14f56c1c02ef4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a36bd51f_dabacd1c",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_pka.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-12-01T11:02:31Z",
+      "side": 1,
+      "message": "This function is defined but not used anywhere, should be removed or need to have a look if you forgot to upstream other parts of this patch",
+      "range": {
+        "startLine": 538,
+        "startChar": 0,
+        "endLine": 538,
+        "endChar": 78
+      },
+      "revId": "d5ee389f18986b1c3b3a0a8e0be14f56c1c02ef4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
