@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a557783f_6e544918",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-12-01T08:06:31Z",
+      "side": 1,
+      "message": "`sizeof(variable_name)` is more preferred, compared to `sizeof(data_type)`, at least in Linux kernel community.\n\nThe rational is: data_type name can be changed time by time, as we also did in TF-M. While the variable name can be constant even if the corresponding data_type changes.",
+      "parentUuid": "c754f2d4_fde90244",
+      "range": {
+        "startLine": 117,
+        "startChar": 11,
+        "endLine": 117,
+        "endChar": 29
+      },
+      "revId": "b5b96200c2a0bd3765d8e8c529d692a0e5995a46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "df8514c4_a92b1637",
         "filename": "secure_fw/spm/core/tfm_svcalls.c",
         "patchSetId": 7
