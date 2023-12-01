@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02e3f911_5774f7f6",
+        "filename": "cmake/spe-CMakeLists.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-12-01T09:36:21Z",
+      "side": 1,
+      "message": "Better to define a local config variable.\n\nRe-using a config defined in tf-m-tests actually couples TF-M and tf-m-tests again.",
+      "range": {
+        "startLine": 38,
+        "startChar": 19,
+        "endLine": 38,
+        "endChar": 37
+      },
+      "revId": "a884a7202ae0c02ca3774d96ae72c2b7303e47d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
