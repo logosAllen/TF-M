@@ -24,6 +24,7 @@
 #define __HOST_DEVICE_DEFINITION_H__
 
 #include "host_device_cfg.h"
+#include "host_base_address.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -38,6 +39,17 @@ extern struct mhu_v3_x_wrapper_dev_t MHU_AP_MONITOR_TO_RSS_DEV;
 #ifdef MHU_V3_RSS_TO_AP_MONITOR
 #include "mhu_v3_x.h"
 extern struct mhu_v3_x_wrapper_dev_t MHU_RSS_TO_AP_MONITOR_DEV;
+
+/* MHUv3 Wrapper Macros */
+/* Flag Value used for AP<->RSS specific doorbell communication */
+#define MHU3_PBX_DBCH_FLAG_AP_COMMS     UINT32_C(0x2)
+
+/* Size of shared outband message buffer in bytes */
+#define MHU3_OUTBAND_BUF_SIZE           UINT64_C(0x1000)
+#define MHU3_OUTBAND_BUF_HEADER_SIZE    UINT64_C(0x4)
+
+/* Base of shared outband mesage buffer */
+#define MHU3_OUTBAND_BUF_BASE           HOST_AP_RSS_MAILBOX_BASE_S
 #endif
 
 #ifdef MHU_V3_SCP_TO_RSS
