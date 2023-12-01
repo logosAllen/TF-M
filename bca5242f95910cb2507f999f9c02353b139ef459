@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "890d106e_161fd700",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 23
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-12-01T07:49:07Z",
+      "side": 1,
+      "message": "Should be `The return type of psa_wait() and ... is`.\nThis would correspond to the `from that of the other ...` 😜",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 56
+      },
+      "revId": "bca5242f95910cb2507f999f9c02353b139ef459",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "929c7c01_a90432e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 23
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-12-01T07:49:07Z",
+      "side": 1,
+      "message": "I cannot really understand this.\nThe problem of the different return types should be highlighted.\nAnd then the descrptions of how the patch solves the problem.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 36
+      },
+      "revId": "bca5242f95910cb2507f999f9c02353b139ef459",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
