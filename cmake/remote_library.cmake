@@ -238,9 +238,7 @@ function(fetch_remote_library)
     endif()
 
     # Set to not download submodules if that option is available
-    if(${CMAKE_VERSION} VERSION_GREATER_EQUAL "3.18.0")
-        cmake_policy(SET CMP0097 NEW)
-    endif()
+    cmake_policy(SET CMP0097 NEW)
 
     if ("${${ARG_LIB_SOURCE_PATH_VAR}}" STREQUAL "DOWNLOAD")
         set(SOURCE_PATH_IS_DOWNLOAD TRUE)
