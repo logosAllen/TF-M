@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72a2a2a4_3d3c81a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-12-04T09:32:52Z",
+      "side": 1,
+      "message": "I think this needs some further refining as an include path for crypto_accelerator_config.h is missing from CryptoCell enabled targets from what I can read from the CI",
+      "revId": "f2383737dd55b033434beca09a25de7670d141af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d405ca00_57703407",
+        "filename": "platform/ext/target/arm/mps3/common/provisioning/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2023-12-04T09:32:52Z",
+      "side": 1,
+      "message": "if you add psa_crypto_config as an INTERFACE depdencny of psa_interface, is this required?",
+      "range": {
+        "startLine": 64,
+        "startChar": 3,
+        "endLine": 64,
+        "endChar": 21
+      },
+      "revId": "f2383737dd55b033434beca09a25de7670d141af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
