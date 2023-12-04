@@ -126,8 +126,8 @@ enum tfm_plat_err_t __attribute__((section("DO_PROVISION"))) do_provision(void) 
     }
 
     err = tfm_plat_otp_write(PLAT_OTP_ID_RSS_TO_RSS_RECEIVER_ROUTING_TABLE,
-                             sizeof(data.rss_to_rss_receiver_routing_table),
-                             (uint8_t *)data.rss_to_rss_receiver_routing_table);
+                             sizeof(data.rss_to_rss_reciever_routing_table),
+                             (uint8_t *)data.rss_to_rss_reciever_routing_table);
     if (err != TFM_PLAT_ERR_SUCCESS) {
         return err;
     }
