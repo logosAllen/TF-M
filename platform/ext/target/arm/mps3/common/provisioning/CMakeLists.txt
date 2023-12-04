@@ -61,6 +61,7 @@ target_include_directories(provisioning_bundle
 target_link_libraries(provisioning_bundle
     platform_s
     psa_interface
+    psa_crypto_config
 )
 
 target_compile_definitions(provisioning_bundle

@@ -14,7 +14,7 @@ include(spe_config)
 include(spe_export)
 
 set_target_properties(tfm_config psa_interface PROPERTIES IMPORTED_GLOBAL True)
-target_link_libraries(tfm_config INTERFACE psa_interface)
+target_link_libraries(tfm_config INTERFACE psa_interface psa_crypto_config)
 
 # In actual NS integration, NS side build should include the source files
 # exported by TF-M build.

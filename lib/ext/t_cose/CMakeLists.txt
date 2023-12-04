@@ -18,6 +18,7 @@ target_link_libraries(tfm_t_cose_s
         tfm_t_cose_common
         tfm_t_cose_defs
         psa_interface
+        psa_crypto_config
         qcbor
 )
 
