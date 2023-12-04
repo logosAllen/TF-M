@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2023, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2024, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -278,13 +278,7 @@ int32_t boot_platform_post_init(void)
         false, /* Don't disable the masking */
     };
 
-#if RSS_AMOUNT > 1
-    rc = rss_handshake();
-    if (rc) {
-        return rc;
-    }
-#else
-    uint32_t vhuk_seed[8];
+    uint32_t vhuk_seed[8 * RSS_AMOUNT];
     size_t vhuk_seed_len;
 
     rc = rss_derive_vhuk_seed(vhuk_seed, sizeof(vhuk_seed), &vhuk_seed_len);
@@ -292,11 +286,17 @@ int32_t boot_platform_post_init(void)
         return rc;
     }
 
+#if RSS_AMOUNT > 1
+    rc = rss_handshake(vhuk_seed);
+    if (rc) {
+        return rc;
+    }
+#endif /* RSS_AMOUNT > 1 */
+
     rc = rss_derive_vhuk((uint8_t *)vhuk_seed, vhuk_seed_len, RSS_KMU_SLOT_VHUK);
     if (rc) {
         return rc;
     }
-#endif
 
     rc = rss_derive_cpak_seed(RSS_KMU_SLOT_CPAK_SEED);
     if (rc) {
