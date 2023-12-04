@@ -31,6 +31,7 @@ target_include_directories(psa_interface
 target_link_libraries(psa_interface
     INTERFACE
         tfm_config
+        psa_crypto_config
 )
 
 target_compile_definitions(psa_interface
