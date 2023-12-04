@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023 Arm Limited. All rights reserved.
+ * Copyright (c) 2023-2024 Arm Limited. All rights reserved.
  *
  * Licensed under the Apache License Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,6 +15,7 @@
  */
 
 #include "rss_handshake.h"
+
 #include "device_definition.h"
 #include "mhu.h"
 #include "tfm_plat_otp.h"
@@ -24,34 +25,59 @@
 #include "cc3xx_aes.h"
 #include "cc3xx_rng.h"
 #include "log.h"
+#include "cmsis.h"
+#include "dpa_hardened_word_copy.h"
+
+#include <string.h>
+
+#define RSS_SERVER_ID            0
+#define SESSION_KEY_IV_SIZE      32
+#define SESSION_KEY_IV_WORD_SIZE 8
+#define VHUK_SEED_SIZE           32
+#define VHUK_SEED_WORD_SIZE      8
+
+uint32_t sending_mhu[RSS_AMOUNT];
+uint32_t receiving_mhu[RSS_AMOUNT];
 
 enum rss_handshake_msg_type {
     RSS_HANDSHAKE_SESSION_KEY_MSG,
+    RSS_HANDSHAKE_SESSION_KEY_REPLY,
     RSS_HANDSHAKE_VHUK_MSG,
+    RSS_HANDSHAKE_VHUK_REPLY,
     RSS_HANDSHAKE_MAX_MSG = UINT32_MAX,
 };
 
-struct __attribute__((__packed__)) rss_handshake_header {
+__PACKED_STRUCT rss_handshake_header {
     enum rss_handshake_msg_type type;
     uint32_t rss_id;
-    uint8_t ccm_iv[12];
+    uint32_t ccm_iv[3];
 };
 
-struct  __attribute__((__packed__)) rss_handshake_trailer {
-    uint8_t ccm_tag[16];
+__PACKED_STRUCT rss_handshake_trailer {
+    uint32_t ccm_tag[4];
 };
 
 struct __attribute__((__packed__)) rss_handshake_msg {
     struct rss_handshake_header header;
-    union __attribute__((__packed__)) {
-        uint8_t vhuk_contribution[32];
-        uint8_t session_key_iv[32];
+    __PACKED_UNION {
+        __PACKED_STRUCT {
+            uint32_t session_key_iv[SESSION_KEY_IV_WORD_SIZE];
+        } session_key_msg;
+        __PACKED_STRUCT {
+            uint32_t session_key_ivs[SESSION_KEY_IV_WORD_SIZE * RSS_AMOUNT];
+        } session_key_reply;
+        __PACKED_STRUCT {
+            uint32_t vhuk_contribution[VHUK_SEED_WORD_SIZE];
+        } vhuk_msg;
+        __PACKED_STRUCT {
+            uint32_t vhuk_contributions[VHUK_SEED_WORD_SIZE * RSS_AMOUNT];
+        } vhuk_reply;
     } body;
     struct rss_handshake_trailer trailer;
 };
 
-static int32_t rss_handshake_header_init(struct rss_handshake_msg *msg,
-                                         enum rss_handshake_msg_type type)
+static int32_t header_init(struct rss_handshake_msg *msg,
+                           enum rss_handshake_msg_type type)
 {
     int32_t err;
 
@@ -72,40 +98,66 @@ static int32_t rss_handshake_header_init(struct rss_handshake_msg *msg,
     return 0;
 }
 
-static int32_t rss_handshake_session_init(struct rss_handshake_msg *msg)
+static int32_t construct_session_key_msg(struct rss_handshake_msg *msg,
+                                         uint32_t *session_key_iv)
 {
     int32_t err;
 
-    err = rss_handshake_header_init(msg, RSS_HANDSHAKE_SESSION_KEY_MSG);
+    err = header_init(msg, RSS_HANDSHAKE_SESSION_KEY_MSG);
     if (err) {
         return err;
     }
 
-    err = cc3xx_lowlevel_rng_get_random((uint8_t*)msg->body.session_key_iv,
-                                        sizeof(msg->body.session_key_iv));
-    if (err != 0) {
-        return err;
-    }
+    dpa_hardened_word_copy(msg->body.session_key_msg.session_key_iv,
+                           session_key_iv, SESSION_KEY_IV_WORD_SIZE);
 
     return 0;
 }
 
-static int32_t rss_handshake_vhuk_init(struct rss_handshake_msg *msg)
+static int32_t construct_vhuk_msg(struct rss_handshake_msg *msg,
+                                  uint32_t *vhuk_seed)
 {
     int32_t err;
-    size_t size;
 
-    err = rss_handshake_header_init(msg, RSS_HANDSHAKE_VHUK_MSG);
+    err = header_init(msg, RSS_HANDSHAKE_VHUK_MSG);
     if (err) {
         return err;
     }
 
-    err = rss_derive_vhuk_seed((uint32_t*)msg->body.vhuk_contribution,
-                               sizeof(msg->body.vhuk_contribution),
-                               &size);
+    dpa_hardened_word_copy(msg->body.vhuk_msg.vhuk_contribution,
+                           vhuk_seed, VHUK_SEED_WORD_SIZE);
+
+    return 0;
+}
+
+static int32_t construct_session_key_reply(struct rss_handshake_msg *msg,
+                                           uint32_t *session_key_ivs)
+{
+    int32_t err;
+
+    err = header_init(msg, RSS_HANDSHAKE_SESSION_KEY_REPLY);
     if (err) {
         return err;
     }
+
+    dpa_hardened_word_copy(msg->body.session_key_reply.session_key_ivs,
+                           session_key_ivs, SESSION_KEY_IV_WORD_SIZE * RSS_AMOUNT);
+
+    return 0;
+}
+
+static int32_t construct_vhuk_reply(struct rss_handshake_msg *msg,
+                                    uint32_t *vhuk_seeds)
+{
+    int32_t err;
+
+    err = header_init(msg, RSS_HANDSHAKE_VHUK_REPLY);
+    if (err) {
+        return err;
+    }
+
+    dpa_hardened_word_copy(msg->body.vhuk_reply.vhuk_contributions,
+                           vhuk_seeds, VHUK_SEED_WORD_SIZE * RSS_AMOUNT);
 
     return 0;
 }
@@ -138,8 +190,8 @@ static int32_t rss_handshake_msg_crypt(cc3xx_aes_direction_t direction,
         return err;
     }
 
-    err = cc3xx_lowlevel_aes_finish((uint32_t*)&msg->trailer.ccm_tag,
-                                    sizeof(msg->trailer.ccm_tag));
+    err = cc3xx_lowlevel_aes_finish((uint32_t *)&msg->trailer.ccm_tag,
+                                    (size_t *)sizeof(msg->trailer.ccm_tag));
     if (err != 0) {
         return err;
     }
@@ -166,7 +218,7 @@ static int32_t rss_handshake_msg_send(void *mhu_sender_dev,
     }
 
     err = mhu_send_data(mhu_sender_dev,
-                        (uint8_t*)msg,
+                        (uint8_t *)msg,
                         sizeof(struct rss_handshake_msg));
     if (err != 0) {
         return err;
@@ -208,127 +260,263 @@ static int32_t rss_handshake_msg_receive(void *mhu_receiver_dev,
     return 0;
 }
 
-int32_t rss_handshake(void)
+static int32_t calculate_session_key_client(uint32_t rss_id)
 {
-    int err;
+    int32_t err;
+    uint32_t session_key_iv[SESSION_KEY_IV_WORD_SIZE];
+    struct rss_handshake_msg msg;
 
-    struct rss_handshake_msg session0;
-    struct rss_handshake_msg msg0;
-
-    struct rss_handshake_msg session1;
-    struct rss_handshake_msg msg1;
-
-    uint8_t session_seed[64];
-    uint8_t vhuk_seed[64];
-
-    err = rss_handshake_session_init(&session0);
-    if (err != 0) {
-        return err;
-    }
-
-    err = rss_handshake_vhuk_init(&msg0);
-    if (err != 0) {
-        return err;
-    }
-
-    if (msg0.header.rss_id == 0) {
-        memcpy(session_seed, session0.body.session_key_iv,
-               sizeof(session0.body.session_key_iv));
-
-        err = rss_handshake_msg_send(&MHU_RSS_TO_RSS_SENDER_DEVS[msg0.header.rss_id],
-                                     &session0, false);
-        if (err != 0) {
-            return err;
-        }
-
-        err = rss_handshake_msg_receive(&MHU_RSS_TO_RSS_RECEIVER_DEVS[msg0.header.rss_id],
-                                        &session1, false);
-        if (err != 0) {
-            return err;
-        }
-
-        memcpy(session_seed + 32, session1.body.session_key_iv,
-               sizeof(session1.body.session_key_iv));
-
-        err = rss_derive_session_key((uint8_t*)session_seed,
-                                     sizeof(session_seed),
-                                     RSS_KMU_SLOT_SESSION_KEY_0);
-        if (err) {
-            return err;
-        }
-
-        memcpy(vhuk_seed, msg0.body.vhuk_contribution,
-               sizeof(msg0.body.vhuk_contribution));
-
-        err = rss_handshake_msg_send(&MHU_RSS_TO_RSS_SENDER_DEVS[msg0.header.rss_id],
-                                     &msg0, true);
-        if (err != 0) {
-            return err;
-        }
-
-        err = rss_handshake_msg_receive(&MHU_RSS_TO_RSS_RECEIVER_DEVS[msg0.header.rss_id],
-                                        &msg1, true);
-        if (err != 0) {
-            return err;
-        }
-
-        memcpy(vhuk_seed + 32, msg1.body.vhuk_contribution,
-               sizeof(msg1.body.vhuk_contribution));
-    }
-    else if (msg0.header.rss_id == 1) {
-        memcpy(session_seed + 32, session0.body.session_key_iv,
-               sizeof(session0.body.session_key_iv));
-
-        err = rss_handshake_msg_receive(&MHU_RSS_TO_RSS_RECEIVER_DEVS[msg0.header.rss_id],
-                                        &session1, false);
-        if (err != 0) {
-            return err;
-        }
-
-        err = rss_handshake_msg_send(&MHU_RSS_TO_RSS_SENDER_DEVS[msg0.header.rss_id],
-                                     &session0, false);
-        if (err != 0) {
-            return err;
-        }
-
-        memcpy(session_seed, session1.body.session_key_iv,
-               sizeof(session1.body.session_key_iv));
-
-        err = rss_derive_session_key((uint8_t*)session_seed,
-                                     sizeof(session_seed),
-                                     RSS_KMU_SLOT_SESSION_KEY_0);
-        if (err) {
-            return err;
-        }
-
-        memcpy(vhuk_seed + 32, msg0.body.vhuk_contribution,
-               sizeof(msg0.body.vhuk_contribution));
-
-        err = rss_handshake_msg_receive(&MHU_RSS_TO_RSS_RECEIVER_DEVS[msg0.header.rss_id],
-                                        &msg1, true);
-        if (err != 0) {
-            return err;
-        }
-
-        err = rss_handshake_msg_send(&MHU_RSS_TO_RSS_SENDER_DEVS[msg0.header.rss_id],
-                                     &msg0, true);
-        if (err != 0) {
-            return err;
-        }
-
-        memcpy(vhuk_seed, msg1.body.vhuk_contribution,
-               sizeof(msg1.body.vhuk_contribution));
-    }
-    else {
-        return -1;
-    }
-
-    err = rss_derive_vhuk((uint8_t *)vhuk_seed, sizeof(vhuk_seed), RSS_KMU_SLOT_VHUK);
+    /* Calculate our session key */
+    err = cc3xx_lowlevel_rng_get_random((uint8_t *)session_key_iv, SESSION_KEY_IV_SIZE);
     if (err) {
         return err;
     }
 
-    BL1_LOG("[INF] vHUK generated and exported to KMU..\r\n");
+    /* Send our session key IV to the server */
+    err = construct_session_key_msg(&msg, session_key_iv);
+    if (err) {
+        return err;
+    }
+    err = rss_handshake_msg_send(&MHU_RSS_TO_RSS_SENDER_DEVS[sending_mhu[RSS_SERVER_ID]],
+                                 &msg, false);
+    if (err) {
+        return err;
+    }
+
+    /* Receive back the session key IVs */
+    err = rss_handshake_msg_receive(&MHU_RSS_TO_RSS_RECEIVER_DEVS[receiving_mhu[RSS_SERVER_ID]],
+                                    &msg, false);
+    if (err) {
+        return err;
+    }
+
+    if (msg.header.type != RSS_HANDSHAKE_SESSION_KEY_REPLY) {
+        return 1;
+    }
+
+    /* Overwrite our session key in the array, in case the sender has
+     * overwritten it.
+     */
+    dpa_hardened_word_copy(msg.body.session_key_reply.session_key_ivs + SESSION_KEY_IV_WORD_SIZE * rss_id,
+                           session_key_iv, SESSION_KEY_IV_WORD_SIZE);
+
+    /* Finally construct the session key */
+    err = rss_derive_session_key((uint8_t *)&msg.body.session_key_reply.session_key_ivs,
+                                 SESSION_KEY_IV_SIZE * RSS_AMOUNT,
+                                 RSS_KMU_SLOT_SESSION_KEY_0);
+}
+
+static int32_t exchange_vhuk_seeds_client(uint32_t rss_id, uint32_t *vhuk_seeds_buf)
+{
+    int32_t err;
+    uint32_t vhuk_seed[VHUK_SEED_WORD_SIZE];
+    struct rss_handshake_msg msg;
+
+    /* Calculate our VHUK contribution key */
+    err = cc3xx_lowlevel_rng_get_random((uint8_t *)vhuk_seed, VHUK_SEED_SIZE);
+    if (err) {
+        return err;
+    }
+
+    /* Send our VHUK contribution to the server */
+    err = construct_session_key_msg(&msg, vhuk_seed);
+    if (err) {
+        return err;
+    }
+    err = rss_handshake_msg_send(&MHU_RSS_TO_RSS_SENDER_DEVS[sending_mhu[RSS_SERVER_ID]],
+                                 &msg, false);
+    if (err) {
+        return err;
+    }
+
+    /* Receive back the VHUK contributions */
+    err = rss_handshake_msg_receive(&MHU_RSS_TO_RSS_RECEIVER_DEVS[receiving_mhu[RSS_SERVER_ID]],
+                                    &msg, false);
+    if (err) {
+        return err;
+    }
+
+    if (msg.header.type != RSS_HANDSHAKE_VHUK_REPLY) {
+        return 1;
+    }
+
+    dpa_hardened_word_copy(vhuk_seeds_buf, msg.body.vhuk_reply.vhuk_contributions,
+                           VHUK_SEED_WORD_SIZE * RSS_AMOUNT);
+    /* Overwrite our VHUK contribution in the array, in case the sender has
+     * overwritten it.
+     */
+    dpa_hardened_word_copy(vhuk_seeds_buf + VHUK_SEED_WORD_SIZE * rss_id,
+                           vhuk_seed, VHUK_SEED_WORD_SIZE);
+}
+
+static int32_t rss_handshake_client(uint32_t rss_id, uint32_t *vhuk_seeds_buf)
+{
+    int err;
+
+    err = calculate_session_key_client(rss_id);
+    if (err) {
+        return err;
+    }
+
+    err = exchange_vhuk_seeds_client(rss_id, vhuk_seeds_buf);
+    if (err) {
+        return err;
+    }
+}
+
+static int32_t calculate_session_key_server()
+{
+    uint32_t idx;
+    int32_t err;
+    uint32_t session_key_ivs[SESSION_KEY_IV_WORD_SIZE * RSS_AMOUNT];
+    struct rss_handshake_msg msg;
+
+    /* Calculate the session key for RSS 0 */
+    err = cc3xx_lowlevel_rng_get_random((uint8_t *)session_key_ivs, SESSION_KEY_IV_SIZE);
+    if (err) {
+        return err;
+    }
+
+    /* Receive all the other session keys */
+    for (idx = 0; idx < RSS_AMOUNT; idx++) {
+        if (idx == RSS_SERVER_ID) {
+            continue;
+        }
+
+        memset(&msg, 0, sizeof(msg));
+        err = rss_handshake_msg_receive(&MHU_RSS_TO_RSS_RECEIVER_DEVS[receiving_mhu[idx]],
+                                        &msg, false);
+        if (err != 0) {
+            return err;
+        }
+
+        if (msg.header.type != RSS_HANDSHAKE_SESSION_KEY_MSG) {
+            return 1;
+        }
+
+        dpa_hardened_word_copy(msg.body.session_key_msg.session_key_iv,
+                               session_key_ivs + (SESSION_KEY_IV_WORD_SIZE * idx),
+                               SESSION_KEY_IV_WORD_SIZE);
+    }
+
+    /* Construct the reply */
+    memset(&msg, 0, sizeof(msg));
+    err = construct_session_key_reply(&msg, session_key_ivs);
+    if (err != 0) {
+        return err;
+    }
+
+    /* Send the session key reply to all other RSSes */
+    for (idx = 0; idx < RSS_AMOUNT; idx++) {
+        if (idx == RSS_SERVER_ID) {
+            continue;
+        }
+
+        err = rss_handshake_msg_send(&MHU_RSS_TO_RSS_SENDER_DEVS[sending_mhu[idx]],
+                                     &msg, false);
+        if (err != 0) {
+            return err;
+        }
+    }
+
+    /* Finally derive our own key */
+    err = rss_derive_session_key((uint8_t *)session_key_ivs, sizeof(session_key_ivs),
+                                 RSS_KMU_SLOT_SESSION_KEY_0);
+    return err;
+}
+
+static int32_t exchange_vhuk_seeds_server(uint32_t *vhuk_seeds_buf)
+{
+    uint32_t idx;
+    int32_t err;
+    struct rss_handshake_msg msg;
+
+    /* Receive all the other vhuk seeds */
+    for (idx = 0; idx < RSS_AMOUNT; idx++) {
+        if (idx == RSS_SERVER_ID) {
+            continue;
+        }
+
+        memset(&msg, 0, sizeof(msg));
+        err = rss_handshake_msg_receive(&MHU_RSS_TO_RSS_RECEIVER_DEVS[receiving_mhu[idx]],
+                                        &msg, false);
+        if (err != 0) {
+            return err;
+        }
+
+        if (msg.header.type != RSS_HANDSHAKE_SESSION_KEY_MSG) {
+            return 1;
+        }
+
+        dpa_hardened_word_copy(msg.body.vhuk_msg.vhuk_contribution,
+                               vhuk_seeds_buf + (SESSION_KEY_IV_WORD_SIZE * idx),
+                               SESSION_KEY_IV_WORD_SIZE);
+    }
+
+    /* Construct the reply */
+    memset(&msg, 0, sizeof(msg));
+    err = construct_vhuk_reply(&msg, vhuk_seeds_buf);
+    if (err != 0) {
+        return err;
+    }
+
+    /* Send the VUHK reply to all other RSSes */
+    for (idx = 0; idx < RSS_AMOUNT; idx++) {
+        if (idx == RSS_SERVER_ID) {
+            continue;
+        }
+
+        err = rss_handshake_msg_send(&MHU_RSS_TO_RSS_SENDER_DEVS[sending_mhu[idx]],
+                                     &msg, false);
+        if (err != 0) {
+            return err;
+        }
+    }
 
     return 0;
+}
+
+static int32_t rss_handshake_server(uint32_t *vhuk_seeds_buf)
+{
+    int32_t err;
+
+    err = calculate_session_key_server();
+    if (err) {
+        return err;
+    }
+
+    err = exchange_vhuk_seeds_server(vhuk_seeds_buf);
+    if (err) {
+        return err;
+    }
+}
+
+int32_t rss_handshake(uint32_t *vhuk_seeds_buf)
+{
+    uint32_t rss_id;
+    enum tfm_plat_err_t plat_err;
+
+    plat_err = tfm_plat_otp_read(PLAT_OTP_ID_RSS_TO_RSS_SENDER_ROUTING_TABLE,
+                                 sizeof(sending_mhu), (uint8_t *)sending_mhu);
+    if (plat_err != TFM_PLAT_ERR_SUCCESS) {
+        return 1;
+    }
+
+    plat_err = tfm_plat_otp_read(PLAT_OTP_ID_RSS_TO_RSS_SENDER_ROUTING_TABLE,
+                                 sizeof(receiving_mhu), (uint8_t *)receiving_mhu);
+    if (plat_err != TFM_PLAT_ERR_SUCCESS) {
+        return 1;
+    }
+
+    plat_err = tfm_plat_otp_read(PLAT_OTP_ID_RSS_ID, sizeof(rss_id),
+                                 (uint8_t*)&rss_id);
+    if (plat_err != TFM_PLAT_ERR_SUCCESS) {
+        return 1;
+    }
+
+    if (rss_id == RSS_SERVER_ID) {
+        return rss_handshake_server(vhuk_seeds_buf);
+    } else {
+        return rss_handshake_client(rss_id, vhuk_seeds_buf);
+    }
 }
