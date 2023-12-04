@@ -197,22 +197,7 @@ size_t cc3xx_chacha20_get_current_output_size(void)
 
 void cc3xx_chacha20_set_output_buffer(uint8_t *out, size_t out_len)
 {
-    uintptr_t prev_addr = dma_state.output_addr + dma_state.block_buf_size_in_use
-                          - chacha_state.bytes_since_dma_output_addr_set;
-
     cc3xx_dma_set_output(out, out_len);
-
-    /* If we've switched output pointer and we're doing and AEAD encrypt, then
-     * input all of the data we've encrypted so for (or since the last output
-     * pointer switch) as otherwise we won't know where that data is.
-     */
-    if (chacha_state.mode == CC3XX_CHACHA_MODE_CHACHA_POLY1305 &&
-        chacha_state.direction == CC3XX_CHACHA_DIRECTION_ENCRYPT &&
-        chacha_state.bytes_since_dma_output_addr_set != 0) {
-        cc3xx_poly1305_update((uint8_t *)prev_addr,
-                              chacha_state.bytes_since_dma_output_addr_set);
-    }
-    chacha_state.bytes_since_dma_output_addr_set = 0;
 }
 
 void cc3xx_chacha20_update_authed_data(const uint8_t* in, size_t in_len)
@@ -231,6 +216,8 @@ cc3xx_err_t cc3xx_chacha20_update(const uint8_t* in, size_t in_len)
 {
     cc3xx_err_t err;
     uint8_t zero_block[POLY1305_BLOCK_SIZE] = {0};
+    size_t block_buf_size_before_update = dma_state.block_buf_size_in_use;
+    size_t bytes_outputted_from_dma;
 
     if (in_len == 0) {
         return CC3XX_ERR_SUCCESS;
@@ -247,7 +234,6 @@ cc3xx_err_t cc3xx_chacha20_update(const uint8_t* in, size_t in_len)
                                                POLY1305_BLOCK_SIZE));
         }
 
-        chacha_state.bytes_since_dma_output_addr_set += in_len;
         chacha_state.crypted_len += in_len;
 
         /* If we're decrypting, then input the input data to poly1305. If we're
@@ -260,6 +246,19 @@ cc3xx_err_t cc3xx_chacha20_update(const uint8_t* in, size_t in_len)
     }
 
     err = cc3xx_dma_buffered_input_data(in, in_len, true);
+
+    /* If we're encrypting, we now need to input any blocks that got outputted
+     * in this operation into poly1305.
+     */
+    bytes_outputted_from_dma = (block_buf_size_before_update + in_len - 1)
+                                / CHACHA_BLOCK_SIZE * CHACHA_BLOCK_SIZE;
+
+    if (chacha_state.mode == CC3XX_CHACHA_MODE_CHACHA_POLY1305 &&
+        chacha_state.direction == CC3XX_CHACHA_DIRECTION_ENCRYPT &&
+        bytes_outputted_from_dma > 0) {
+        cc3xx_poly1305_update((uint8_t *)(dma_state.output_addr - bytes_outputted_from_dma),
+                              bytes_outputted_from_dma);
+    }
 
     return err;
 }
@@ -293,6 +292,7 @@ cc3xx_err_t cc3xx_chacha20_finish(uint32_t *tag, size_t *size)
     uint64_t len_block[2] = {0};
     uint32_t calculated_tag[POLY1305_TAG_LEN / sizeof(uint32_t)];
     size_t pad_len;
+    uint32_t final_data_size = dma_state.block_buf_size_in_use;
 
     /* Check alignment */
     assert(((uintptr_t)tag & 0b11) == 0);
@@ -300,15 +300,11 @@ cc3xx_err_t cc3xx_chacha20_finish(uint32_t *tag, size_t *size)
     cc3xx_dma_flush_buffer(false);
 
     if (chacha_state.mode == CC3XX_CHACHA_MODE_CHACHA_POLY1305) {
-        /* If we're encrypting, input the ciphertext into poly1305 at the end,
-         * since we know the DMA buffer is empty now. If we've performed an
-         * output buffer switch, then just input the ciphertext that's been
-         * output since then.
+        /* Finish inputting the last of the flushed blocks
          */
         if (chacha_state.direction == CC3XX_CHACHA_DIRECTION_ENCRYPT) {
-            cc3xx_poly1305_update((uint8_t *)dma_state.output_addr -
-                                  chacha_state.bytes_since_dma_output_addr_set,
-                                  chacha_state.bytes_since_dma_output_addr_set);
+            cc3xx_poly1305_update((uint8_t *)(dma_state.output_addr - final_data_size),
+                                  final_data_size);
         }
 
         if (chacha_state.crypted_len == 0) {

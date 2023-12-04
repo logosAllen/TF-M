@@ -39,7 +39,6 @@ struct cc3xx_chacha_state_t {
     bool iv_is_96_bit;
     uint32_t key[8];
 
-    size_t bytes_since_dma_output_addr_set;
     size_t crypted_len;
     size_t authed_len;
 
