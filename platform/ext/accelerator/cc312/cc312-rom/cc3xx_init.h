@@ -23,7 +23,7 @@ extern "C" {
  * @return                       CC3XX_ERR_SUCCESS on success, another
  *                               cc3xx_err_t on error.
  */
-cc3xx_err_t cc3xx_init(void);
+cc3xx_err_t cc3xx_initialize(void);
 
 /**
  * @brief                        Uninitialize the CC3XX accelerator.
