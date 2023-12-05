@@ -709,7 +709,7 @@ cc3xx_err_t cc3xx_pka_set_to_random(cc3xx_pka_reg_id_t r0, size_t bit_len)
     uint32_t random_buf[word_size];
     cc3xx_err_t err;
 
-    err = cc3xx_rng_get_random((uint8_t*)random_buf, word_size * sizeof(uint32_t));
+    err = cc3xx_rng_get_random((uint8_t *)random_buf, word_size * sizeof(uint32_t));
     if (err != CC3XX_ERR_SUCCESS) {
         return err;
     }
