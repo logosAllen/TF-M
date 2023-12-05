@@ -230,7 +230,6 @@ psa_status_t backend_replying(struct connection_t *handle, int32_t status)
 
     /* Prepare the replied handle. */
     handle->replied_value = (uintptr_t)status;
-    handle->msg.rhandle = handle;
 
     /* Mount the replied handle. There are two mode for replying.
      *

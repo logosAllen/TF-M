@@ -158,26 +158,9 @@ psa_status_t tfm_spm_partition_psa_get(psa_signal_t signal, psa_msg_t *msg)
     }
 
     if (signal == ASYNC_MSG_REPLY) {
-        struct connection_t **pr_handle_iter, **prev = NULL;
-        struct critical_section_t cs_assert = CRITICAL_SECTION_STATIC_INIT;
-
-        /* Remove tail of the list, which is the first item added */
-        CRITICAL_SECTION_ENTER(cs_assert);
-        if (!partition->p_replied) {
-            tfm_core_panic();
-        }
-        UNI_LIST_FOREACH_NODE_PNODE(pr_handle_iter, handle,
-                                    partition, p_replied) {
-            prev = pr_handle_iter;
-        }
-        handle = *prev;
-        UNI_LIST_REMOVE_NODE_BY_PNODE(prev, p_replied);
+        handle = spm_get_async_replied_handle(partition);
         ret = handle->replied_value;
-        /* Clear the signal if there are no more asynchronous responses waiting */
-        if (!partition->p_replied) {
-            partition->signals_asserted &= ~ASYNC_MSG_REPLY;
-        }
-        CRITICAL_SECTION_LEAVE(cs_assert);
+        msg->rhandle = handle;
     } else {
         /*
          * Get message by signal from partition. It is a fatal error if getting
@@ -189,9 +172,9 @@ psa_status_t tfm_spm_partition_psa_get(psa_signal_t signal, psa_msg_t *msg)
         } else {
             return PSA_ERROR_DOES_NOT_EXIST;
         }
-    }
 
-    spm_memcpy(msg, &handle->msg, sizeof(psa_msg_t));
+        spm_memcpy(msg, &handle->msg, sizeof(psa_msg_t));
+    }
 
     return ret;
 }
