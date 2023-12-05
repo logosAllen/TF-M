@@ -285,6 +285,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a0d1a4a_16ea6926",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-12-05T03:40:15Z",
+      "side": 1,
+      "message": "Yes, leaving a \u0027NOTE\u0027 or \u0027TODO\u0027 in the comment maybe confusing and unnecessary. A strong reminder with the NULL macro which can be defined later makes more sense.",
+      "parentUuid": "31ec6f92_ea3e7d75",
+      "revId": "f8c1d0b75eabeb1936798f3031f7d04455d2c4b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d402a347_fba3c947",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-12-05T03:40:15Z",
+      "side": 1,
+      "message": "Currently we have made sure that only SPM is the caller. So the protection is extra.\n\nAfter the secure context management is enabled in the future, we need to protect the connection allocation again, because multiple NS clients introduce multiple caller contexts.",
+      "parentUuid": "026b3332_cdf53d7d",
+      "revId": "f8c1d0b75eabeb1936798f3031f7d04455d2c4b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7faafa7_59db366e",
         "filename": "secure_fw/spm/core/psa_connection_api.c",
         "patchSetId": 1
