@@ -203,7 +203,7 @@ psa_status_t backend_messaging(struct connection_t *p_connection)
      * If it is a NS request via RPC, it is unnecessary to block current
      * thread.
      */
-    if (is_tfm_rpc_msg(p_connection)) {
+    if (IS_NS_AGENT_MAILBOX(p_connection->p_client->p_ldinf)) {
         ret = PSA_SUCCESS;
     } else {
         signal = backend_wait_signals(p_connection->p_client, ASYNC_MSG_REPLY);
