@@ -128,7 +128,7 @@ patch_bundle = struct_pack([
     rss_id,
 ])
 
-code = struct_pack([code], pad_to=0x8000)
+code = struct_pack([code], pad_to=0xB000)
 values = struct_pack([patch_bundle, values[len(patch_bundle):]], pad_to=0x3800)
 data = struct_pack([values, data], pad_to=0x3E00)
 
