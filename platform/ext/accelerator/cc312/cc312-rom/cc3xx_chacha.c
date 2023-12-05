@@ -276,7 +276,6 @@ cc3xx_err_t cc3xx_chacha20_update(const uint8_t* in, size_t in_len)
         return err;
     }
 
-
     /* Flush the block straight away if we have enough data */
     if (dma_state.block_buf_size_in_use == CC3XX_CHACHA_BLOCK_SIZE) {
         cc3xx_dma_flush_buffer(false);
@@ -286,7 +285,7 @@ cc3xx_err_t cc3xx_chacha20_update(const uint8_t* in, size_t in_len)
     /* If we're encrypting, we now need to input any blocks that got outputted
      * in this operation into poly1305.
      */
-    bytes_outputted_from_dma = (block_buf_size_before_update + in_len)
+    bytes_outputted_from_dma = (block_buf_size_before_update + in_len - 1)
                                 / CC3XX_CHACHA_BLOCK_SIZE * CC3XX_CHACHA_BLOCK_SIZE;
 
     if (chacha_state.mode == CC3XX_CHACHA_MODE_CHACHA_POLY1305 &&
@@ -298,7 +297,6 @@ cc3xx_err_t cc3xx_chacha20_update(const uint8_t* in, size_t in_len)
 #endif /* CC3XX_CONFIG_CHACHA_POLY1305_ENABLE */
 
     return err;
-}
 
 #if defined(CC3XX_CONFIG_CHACHA_POLY1305_ENABLE)
 static cc3xx_err_t tag_cmp_or_copy(uint32_t *tag, uint32_t *calculated_tag)

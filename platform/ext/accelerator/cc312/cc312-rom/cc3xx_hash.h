@@ -66,7 +66,7 @@ cc3xx_err_t cc3xx_hash_init(cc3xx_hash_alg_t alg);
  * @return                       CC3XX_ERR_SUCCESS on success, another
  *                               cc3xx_err_t on error.
  */
-cc3xx_err_t cc3xx_hash_update(const uint8_t *buf, size_t length);
+cc3xx_err_t cc3xx_hash_update_input(const uint8_t *buf, size_t length);
 
 /**
  * @brief                        Get the current state of the hash operation.
@@ -94,7 +94,7 @@ void cc3xx_hash_set_state(const struct cc3xx_hash_state_t *state);
  * @param[in]   length           The size of the result buffer. Must match the
  *                               hash output size. Checked by assert only.
  */
-void cc3xx_hash_finish(uint32_t *res, size_t length);
+void cc3xx_hash_finalize(uint32_t *res, size_t length);
 
 /**
  * @brief                        Uninitialize the hash engine.
