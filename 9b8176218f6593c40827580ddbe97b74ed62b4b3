@@ -97,6 +97,30 @@
       },
       "revId": "9b8176218f6593c40827580ddbe97b74ed62b4b3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70a19915_19925b50",
+        "filename": "platform/ext/common/exception_info.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-12-05T09:36:46Z",
+      "side": 1,
+      "message": "That is intentional, I find it easier to lookup IRQn numbers instead of exception numbers, as I would have to subtract the 16 myself to look up the numbers. \n\nFor example when you want to look up the number you would look here: https://review.trustedfirmware.org/plugins/gitiles/TF-M/trusted-firmware-m/+/refs/tags/TF-Mv2.0.0/platform/ext/target/arm/mps3/an524/device/include/platform_irq.h#22",
+      "parentUuid": "80c76ce5_e71383b7",
+      "range": {
+        "startLine": 182,
+        "startChar": 67,
+        "endLine": 182,
+        "endChar": 72
+      },
+      "revId": "9b8176218f6593c40827580ddbe97b74ed62b4b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
