@@ -59,6 +59,14 @@ target_sources(tfm_sprt
 ###################### Export configurations to NS #############################
 
 if (TFM_MULTI_CORE_TOPOLOGY)
+    # Generate the hash of tfm_mailbox.h
+    file(SHA256 ${CMAKE_CURRENT_LIST_DIR}/include/multi_core/tfm_mailbox.h TFM_MAILBOX_DEFS_HASH)
+    # Read the first 8 char of this hash as the version ID of mailbox definitions
+    string(SUBSTRING ${TFM_MAILBOX_DEFS_HASH} 0 7 TFM_MAILBOX_DEFS_VERSION)
+    # Specify the value as uint32_t type: 0xXXXXXXXXUL
+    string(PREPEND TFM_MAILBOX_DEFS_VERSION "0x")
+    string(APPEND TFM_MAILBOX_DEFS_VERSION "UL")
+
     configure_file(${CMAKE_CURRENT_SOURCE_DIR}/include/multi_core/tfm_mailbox_config.h.in
                    ${CMAKE_BINARY_DIR}/generated/interface/include/tfm_mailbox_config.h
                    NEWLINE_STYLE UNIX
