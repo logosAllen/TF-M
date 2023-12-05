@@ -149,18 +149,18 @@ psa_status_t tfm_spm_partition_psa_get(psa_signal_t signal, psa_msg_t *msg)
 
         /* Remove tail of the list, which is the first item added */
         CRITICAL_SECTION_ENTER(cs_assert);
-        if (!partition->p_handles) {
+        if (!partition->p_replied) {
             tfm_core_panic();
         }
         UNI_LIST_FOREACH_NODE_PNODE(pr_handle_iter, handle,
-                                    partition, p_handles) {
+                                    partition, p_replied) {
             prev = pr_handle_iter;
         }
         handle = *prev;
-        UNI_LIST_REMOVE_NODE_BY_PNODE(prev, p_handles);
-        ret = handle->reply_value;
+        UNI_LIST_REMOVE_NODE_BY_PNODE(prev, p_replied);
+        ret = handle->replied_value;
         /* Clear the signal if there are no more asynchronous responses waiting */
-        if (!partition->p_handles) {
+        if (!partition->p_replied) {
             partition->signals_asserted &= ~ASYNC_MSG_REPLY;
         }
         CRITICAL_SECTION_LEAVE(cs_assert);
