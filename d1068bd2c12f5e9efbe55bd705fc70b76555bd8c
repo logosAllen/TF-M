@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4159edf1_287b98b1",
+        "filename": "interface/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2023-12-05T11:46:58Z",
+      "side": 1,
+      "message": "It seems that such hash will not take into account states of macros provided by external sources like complier options or defined by other headers. For example there is TFM_MULTI_CORE_TEST which is used to define ns_mailbox_queue_t.",
+      "revId": "d1068bd2c12f5e9efbe55bd705fc70b76555bd8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
