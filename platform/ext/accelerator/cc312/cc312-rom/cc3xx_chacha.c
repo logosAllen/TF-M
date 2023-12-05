@@ -276,7 +276,6 @@ cc3xx_err_t cc3xx_chacha20_update(const uint8_t* in, size_t in_len)
         return err;
     }
 
-
     /* Flush the block straight away if we have enough data */
     if (dma_state.block_buf_size_in_use == CC3XX_CHACHA_BLOCK_SIZE) {
         cc3xx_dma_flush_buffer(false);
@@ -297,7 +296,11 @@ cc3xx_err_t cc3xx_chacha20_update(const uint8_t* in, size_t in_len)
     }
 #endif /* CC3XX_CONFIG_CHACHA_POLY1305_ENABLE */
 
-    return err;
+    if (dma_state.block_buf_size_in_use == CC3XX_CHACHA_BLOCK_SIZE) {
+        cc3xx_dma_flush_buffer(false);
+    }
+
+    return CC3XX_ERR_SUCCESS;
 }
 
 #if defined(CC3XX_CONFIG_CHACHA_POLY1305_ENABLE)
