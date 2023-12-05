@@ -27,12 +27,14 @@ static void boot_ns_core(void)
 
 void ns_agent_mailbox_entry(void)
 {
+    int32_t ret;
     psa_signal_t signals = 0;
 
     boot_ns_core();
 
-    if (tfm_inter_core_comm_init()) {
-        LOG_ERRFMT("Inter-core communication init failed\r\n");
+    ret = tfm_inter_core_comm_init();
+    if (ret) {
+        LOG_ERRFMT("Inter-core communication init failed. Error code: %d\r\n", ret);
         psa_panic();
     }
 

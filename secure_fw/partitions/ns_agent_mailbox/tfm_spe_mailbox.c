@@ -18,6 +18,7 @@
 #include "utilities.h"
 #include "tfm_arch.h"
 #include "thread.h"
+#include "tfm_mailbox_config.h"
 #include "tfm_psa_call_pack.h"
 #include "tfm_spe_mailbox.h"
 #include "tfm_rpc.h"
@@ -450,6 +451,15 @@ static const struct tfm_rpc_ops_t mailbox_rpc_ops = {
     .get_caller_data = mailbox_get_caller_data,
 };
 
+static int32_t validate_ns_mailbox_queue(const struct ns_mailbox_queue_t *ns_queue)
+{
+    if (ns_queue->version != TFM_MAILBOX_DEFS_VERSION) {
+        return MAILBOX_INVALID_VERSION;
+    }
+
+    return MAILBOX_SUCCESS;
+}
+
 int32_t tfm_mailbox_init(void)
 {
     int32_t ret;
@@ -474,12 +484,14 @@ int32_t tfm_mailbox_init(void)
      */
     ret = tfm_mailbox_hal_init(&spe_mailbox_queue);
     if (ret != MAILBOX_SUCCESS) {
-        tfm_rpc_unregister_ops();
-
-        return ret;
+        goto cleanup;
     }
 
-    return MAILBOX_SUCCESS;
+    ret = validate_ns_mailbox_queue(spe_mailbox_queue.ns_queue);
+
+cleanup:
+    tfm_rpc_unregister_ops();
+    return ret;
 }
 
 int32_t tfm_inter_core_comm_init(void)

@@ -44,6 +44,7 @@ extern "C" {
 #define MAILBOX_CALLBACK_REG_ERROR          (INT32_MIN + 6)
 #define MAILBOX_INIT_ERROR                  (INT32_MIN + 7)
 #define MAILBOX_GENERIC_ERROR               (INT32_MIN + 8)
+#define MAILBOX_INVALID_VERSION             (INT32_MIN + 9)
 
 /*
  * This structure holds the parameters used in a PSA client call.
@@ -122,6 +123,14 @@ typedef uint32_t   mailbox_queue_status_t;
 
 /* NSPE mailbox queue */
 struct ns_mailbox_queue_t {
+    uint32_t                 version;           /* A hash to check if SPE and NSPE are
+                                                 * including the same NS mailbox queue
+                                                 * definitions
+                                                 */
+    /*
+     * `version` must be the FIRST element,
+     * *before* all the other members.
+     */
     mailbox_queue_status_t   empty_slots;       /* Bitmask of empty slots */
     mailbox_queue_status_t   pend_slots;        /* Bitmask of slots pending
                                                  * for SPE handling

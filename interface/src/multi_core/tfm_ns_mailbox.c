@@ -324,6 +324,8 @@ int32_t tfm_ns_mailbox_init(struct ns_mailbox_queue_t *queue)
 
     memset(queue, 0, sizeof(*queue));
 
+    /* Fill the mailbox definitions version number */
+    queue->version = TFM_MAILBOX_DEFS_VERSION;
     /* Initialize empty bitmask */
     queue->empty_slots =
             (mailbox_queue_status_t)((1UL << (NUM_MAILBOX_QUEUE_SLOT - 1)) - 1);
