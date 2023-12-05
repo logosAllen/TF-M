@@ -51,6 +51,52 @@
       "message": "@Ken, @Kevin, please review the common code.",
       "revId": "9b8176218f6593c40827580ddbe97b74ed62b4b3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba0a79d6_7ca5cfb7",
+        "filename": "platform/ext/common/exception_info.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-12-05T03:21:18Z",
+      "side": 1,
+      "message": "Would it be clearer if the conditions are added to the definitions of the exception numbers?",
+      "range": {
+        "startLine": 160,
+        "startChar": 7,
+        "endLine": 160,
+        "endChar": 27
+      },
+      "revId": "9b8176218f6593c40827580ddbe97b74ed62b4b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80c76ce5_e71383b7",
+        "filename": "platform/ext/common/exception_info.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-12-05T03:21:18Z",
+      "side": 1,
+      "message": "I don\u0027t think the \"- 16\" is needed here.\nThe number is already less than 16. It will make it a \"negative\" int.",
+      "range": {
+        "startLine": 182,
+        "startChar": 67,
+        "endLine": 182,
+        "endChar": 72
+      },
+      "revId": "9b8176218f6593c40827580ddbe97b74ed62b4b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
