@@ -163,18 +163,18 @@ psa_status_t tfm_spm_partition_psa_get(psa_signal_t signal, psa_msg_t *msg)
 
         /* Remove tail of the list, which is the first item added */
         CRITICAL_SECTION_ENTER(cs_assert);
-        if (!partition->p_handles) {
+        if (!partition->p_replied) {
             tfm_core_panic();
         }
         UNI_LIST_FOREACH_NODE_PNODE(pr_handle_iter, handle,
-                                    partition, p_handles) {
+                                    partition, p_replied) {
             prev = pr_handle_iter;
         }
         handle = *prev;
-        UNI_LIST_REMOVE_NODE_BY_PNODE(prev, p_handles);
-        ret = handle->reply_value;
+        UNI_LIST_REMOVE_NODE_BY_PNODE(prev, p_replied);
+        ret = handle->replied_value;
         /* Clear the signal if there are no more asynchronous responses waiting */
-        if (!partition->p_handles) {
+        if (!partition->p_replied) {
             partition->signals_asserted &= ~ASYNC_MSG_REPLY;
         }
         CRITICAL_SECTION_LEAVE(cs_assert);
@@ -204,6 +204,7 @@ psa_status_t tfm_spm_partition_psa_reply(psa_handle_t msg_handle,
     struct connection_t *handle;
     psa_status_t ret = PSA_SUCCESS;
     struct critical_section_t cs_assert = CRITICAL_SECTION_STATIC_INIT;
+    bool delete_connection = false;
 
     /* It is a fatal error if message handle is invalid */
     handle = spm_msg_handle_to_connection(msg_handle);
@@ -233,7 +234,7 @@ psa_status_t tfm_spm_partition_psa_reply(psa_handle_t msg_handle,
         } else if (status == PSA_ERROR_CONNECTION_REFUSED) {
             /* Refuse the client connection, indicating a permanent error. */
             ret = PSA_ERROR_CONNECTION_REFUSED;
-            handle->status = TFM_HANDLE_STATUS_TO_FREE;
+            delete_connection = true;
         } else if (status == PSA_ERROR_CONNECTION_BUSY) {
             /* Fail the client connection, indicating a transient error. */
             ret = PSA_ERROR_CONNECTION_BUSY;
@@ -243,7 +244,7 @@ psa_status_t tfm_spm_partition_psa_reply(psa_handle_t msg_handle,
         break;
     case PSA_IPC_DISCONNECT:
         /* Service handle is not used anymore */
-        handle->status = TFM_HANDLE_STATUS_TO_FREE;
+        delete_connection = true;
 
         /*
          * If the message type is PSA_IPC_DISCONNECT, then the status code is
@@ -275,6 +276,9 @@ psa_status_t tfm_spm_partition_psa_reply(psa_handle_t msg_handle,
             update_caller_outvec_len(handle);
             if (SERVICE_IS_STATELESS(service->p_ldinf->flags)) {
                 handle->status = TFM_HANDLE_STATUS_TO_FREE;
+#if CONFIG_TFM_SPM_BACKEND_SFN == 1
+                delete_connection = true;
+#endif /* CONFIG_TFM_SPM_BACKEND_SFN == 1 */
             }
         } else {
             tfm_core_panic();
@@ -310,13 +314,15 @@ psa_status_t tfm_spm_partition_psa_reply(psa_handle_t msg_handle,
     }
 #endif
 
+    if (handle->status != TFM_HANDLE_STATUS_TO_FREE) {
+        handle->status = TFM_HANDLE_STATUS_IDLE;
+    }
     /*
      * When the asynchronous agent API is not used or when in SFN model, free
      * the connection handle immediately.
      */
-    if (handle->status == TFM_HANDLE_STATUS_TO_FREE) {
+    if (delete_connection) {
         spm_free_connection(handle);
-    } else {
         handle->status = TFM_HANDLE_STATUS_IDLE;
     }
 
