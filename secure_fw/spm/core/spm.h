@@ -149,6 +149,14 @@ void spm_free_connection(struct connection_t *p_connection);
 /******************** Partition management functions *************************/
 
 #if CONFIG_TFM_SPM_BACKEND_IPC == 1
+
+/*
+ * Get the replied handles in the asynchnorous reply mode. The first handle to
+ * be replied is at the tail of list. Take the handle one by one and clean the
+ * asynchronous signal after all handles are operated.
+ */
+struct connection_t *spm_get_async_replied_handle(struct partition_t *partition);
+
 /*
  * Lookup and grab the last spotted handles containing the message
  * by the given signal. Only ONE signal bit can be accepted in 'signal',
