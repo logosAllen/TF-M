@@ -559,6 +559,12 @@ struct kmu_dev_t KMU_DEV_S = {
 };
 #endif
 
+#ifdef SAM_S
+struct sam_dev_t SAM_DEV_S = {
+    .base = SAM_BASE_S,
+};
+#endif
+
 #ifdef LCM_S
 static struct lcm_dev_cfg_t LCM_DEV_CFG_S = {
     .base = LCM_BASE_S
