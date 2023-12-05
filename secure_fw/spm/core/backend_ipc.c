@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021-2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2021-2023, Arm Limited. All rights reserved.
  * Copyright (c) 2021-2023 Cypress Semiconductor Corporation (an Infineon
  * company) or an affiliate of Cypress Semiconductor Corporation. All rights
  * reserved.
@@ -14,12 +14,14 @@
 #include "config_spm.h"
 #include "critical_section.h"
 #include "compiler_ext_defs.h"
+#include "config_spm.h"
 #include "ffm/psa_api.h"
 #include "runtime_defs.h"
 #include "stack_watermark.h"
 #include "spm.h"
 #include "tfm_hal_isolation.h"
 #include "tfm_hal_platform.h"
+#include "tfm_rpc.h"
 #include "ffm/backend.h"
 #include "utilities.h"
 #include "memory_symbols.h"
@@ -206,7 +208,7 @@ psa_status_t backend_messaging(struct connection_t *p_connection)
      * If it is a NS request via RPC, it is unnecessary to block current
      * thread.
      */
-    if (tfm_spm_is_rpc_msg(p_connection)) {
+    if (IS_NS_AGENT_MAILBOX(p_connection->p_client->p_ldinf)) {
         ret = PSA_SUCCESS;
     } else {
         signal = backend_wait_signals(p_connection->p_client, ASYNC_MSG_REPLY);
