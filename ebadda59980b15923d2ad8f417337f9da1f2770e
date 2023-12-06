@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79910f6d_cc6bd1a8",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_hash.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-12-06T12:44:07Z",
+      "side": 1,
+      "message": "I\u0027ve been thinking about this - what we want for the naming is consistency (across the low level and PSA drivers) so people can guess what the function name will be, and also we want to avoid confusion about whether a function belongs to the low level or the PSA driver. For example, between cc3xx_hash_update_input and cc3xx_hash_update, it\u0027s _really_ hard to work out which one is from which layer.\n\nSo I think we want the names to match the PSA layer, but with an added prefix. I propose\n\n* cc3xx_lowlevel_*_setup\n* cc3xx_lowlevel_*_update\n* cc3xx_lowlevel_*_update_aad\n* cc3xx_lowlevel_*_finish\n* cc3xx_lowlevel_*_abort\n\nto replace all function names in the lowlevel driver (apologies this might be a bit change, maybe it should be a new patchset).",
+      "range": {
+        "startLine": 69,
+        "startChar": 12,
+        "endLine": 69,
+        "endChar": 35
+      },
+      "revId": "ebadda59980b15923d2ad8f417337f9da1f2770e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8138a34_6c476e3a",
+        "filename": "platform/ext/accelerator/cc312/cc312_rom_crypto_hw.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-12-06T12:44:07Z",
+      "side": 1,
+      "message": "And these would be _lowlevel_init and _lowlevel_free",
+      "range": {
+        "startLine": 17,
+        "startChar": 11,
+        "endLine": 17,
+        "endChar": 27
+      },
+      "revId": "ebadda59980b15923d2ad8f417337f9da1f2770e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
