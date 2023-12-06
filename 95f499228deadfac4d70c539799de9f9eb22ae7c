@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c63fb077_91ac5f1c",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/mhu_v3_x.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-12-06T17:54:50Z",
+      "side": 1,
+      "message": "This a write-only register so it should be pdbcw_int_clr \u003d 0x1 to avoid the code trying to read the register value to OR with it.",
+      "range": {
+        "startLine": 331,
+        "startChar": 23,
+        "endLine": 331,
+        "endChar": 36
+      },
+      "revId": "95f499228deadfac4d70c539799de9f9eb22ae7c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7372373f_c48587d3",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/mhu_v3_x.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-12-06T17:54:50Z",
+      "side": 1,
+      "message": "mdbcw_clr is write-only, so this should be \"\u003d mask\"",
+      "range": {
+        "startLine": 446,
+        "startChar": 23,
+        "endLine": 446,
+        "endChar": 40
+      },
+      "revId": "95f499228deadfac4d70c539799de9f9eb22ae7c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3a07522_5af43494",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/mhu_v3_x.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-12-06T17:54:50Z",
+      "side": 1,
+      "message": "pdbcw_set is write-only so it should be \"\u003d value\"",
+      "range": {
+        "startLine": 481,
+        "startChar": 23,
+        "endLine": 481,
+        "endChar": 41
+      },
+      "revId": "95f499228deadfac4d70c539799de9f9eb22ae7c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14a3cb1a_69bd6dc6",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/mhu_v3_x.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-12-06T17:54:50Z",
+      "side": 1,
+      "message": "Typo",
+      "range": {
+        "startLine": 544,
+        "startChar": 29,
+        "endLine": 544,
+        "endChar": 31
+      },
+      "revId": "95f499228deadfac4d70c539799de9f9eb22ae7c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2836615_5b4ec2ce",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/mhu_v3_x.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-12-06T17:54:50Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 579,
+        "startChar": 29,
+        "endLine": 579,
+        "endChar": 31
+      },
+      "revId": "95f499228deadfac4d70c539799de9f9eb22ae7c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60532c17_59b3ef9f",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/mhu_v3_x.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-12-06T17:54:50Z",
+      "side": 1,
+      "message": "typo",
+      "revId": "95f499228deadfac4d70c539799de9f9eb22ae7c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
