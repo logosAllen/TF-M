@@ -40,7 +40,7 @@ void SPU_Handler(void)
     /* Clear SPU interrupt flag and pending SPU IRQ */
     spu_clear_events();
 
-    NVIC_ClearPendingIRQ(SPU_IRQn);
+    spu_clear_interrupts();
 
     tfm_core_panic();
 }

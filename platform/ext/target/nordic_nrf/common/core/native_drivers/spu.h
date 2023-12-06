@@ -28,6 +28,24 @@
 #define SPU_SECURE_ATTR_SECURE true
 #define SPU_SECURE_ATTR_NONSECURE false
 
+__attribute__((unused)) static NRF_SPU_Type *spu_instances[] = {
+#ifdef NRF_SPU
+    NRF_SPU,
+#endif
+#ifdef NRF_SPU00
+    NRF_SPU00,
+#endif
+#ifdef NRF_SPU10
+    NRF_SPU10,
+#endif
+#ifdef NRF_SPU20
+    NRF_SPU20,
+#endif
+#ifdef NRF_SPU30
+    NRF_SPU30,
+#endif
+};
+
 /**
  * \brief SPU interrupt enabling
  *
@@ -42,6 +60,11 @@ void spu_enable_interrupts(void);
  * Clear SPU event registers
  */
 void spu_clear_events(void);
+
+/**
+ * Clear pending SPU IRQs from the NVIC.
+ */
+static inline void spu_clear_interrupts(void);
 
 /**
  * \brief Reset TF-M memory regions to being Secure.
@@ -225,5 +248,12 @@ uint32_t spu_regions_sram_get_last_id(void);
  * \return the size of SRAM SPU regions
  */
 uint32_t spu_regions_sram_get_region_size(void);
+
+static inline void spu_clear_interrupts(void)
+{
+    for (int i = 0; i < ARRAY_SIZE(spu_instances); i++) {
+        NVIC_ClearPendingIRQ(NRFX_IRQ_NUMBER_GET(spu_instances[i]));
+    }
+}
 
 #endif
