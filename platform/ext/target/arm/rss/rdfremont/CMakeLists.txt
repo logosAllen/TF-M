@@ -84,6 +84,11 @@ target_include_directories(platform_bl2
         ${PLATFORM_DIR}/ext/target/arm/drivers/usart/pl011
 )
 
+target_compile_definitions(platform_bl2
+    PRIVATE
+        PLAT_LCP_COUNT=${PLAT_LCP_COUNT}
+)
+
 #========================= Platform BL1_1 =====================================#
 
 target_sources(platform_bl1_1

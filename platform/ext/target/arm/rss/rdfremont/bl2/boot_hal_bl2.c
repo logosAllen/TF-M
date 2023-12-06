@@ -424,6 +424,46 @@ static int boot_platform_post_load_lcp(void)
         return 1;
     }
 
+    /* Copy the ITCM contents from LCP0 to other LCPs */
+    for (int lcp_idx = 1; lcp_idx < PLAT_LCP_COUNT; lcp_idx++) {
+        /*
+         * Configure RSS ATU region to access the Cluster utility space and map
+         * to the i-th LCP's ITCM
+         */
+        atu_err = atu_initialize_region(&ATU_DEV_S,
+                                        HOST_LCP_IMG_CODE_ATU_ID,
+                                        HOST_LCP_CODE_BASE_S,
+                                        HOST_LCP_N_PHYS_BASE(lcp_idx),
+                                        HOST_LCP_ATU_SIZE);
+        if (atu_err != ATU_ERR_NONE) {
+            return 1;
+        }
+
+        /*
+         * Cleaning 'rsp' to avoid accidentally loading
+         * the NS image in case of a fault injection attack.
+         */
+        memset(&rsp, 0, sizeof(struct boot_rsp));
+
+        FIH_CALL(boot_go_for_image_id, fih_rc, &rsp, RSS_FIRMWARE_LCP_ID);
+        if (FIH_NOT_EQ(fih_rc, FIH_SUCCESS)) {
+            BOOT_LOG_ERR("BL2: Unable to find bootable LCP image");
+            FIH_PANIC;
+        }
+
+        /*
+         * Clear the header from the header region, do not clear the entire atu
+         * region as could overlap with other data.
+         */
+        memset(HOST_LCP_IMG_BASE_S, 0, BL2_HEADER_SIZE);
+
+        /* Close RSS ATU region configured to access LCP SRAM code region */
+        atu_err = atu_uninitialize_region(&ATU_DEV_S, HOST_LCP_IMG_CODE_ATU_ID);
+        if (atu_err != ATU_ERR_NONE) {
+            return 1;
+        }
+    }
+
     /* Close RSS ATU region configured to access RSS header region for LCP */
     atu_err = atu_uninitialize_region(&ATU_DEV_S, HOST_LCP_IMG_HDR_ATU_ID);
     if (atu_err != ATU_ERR_NONE) {

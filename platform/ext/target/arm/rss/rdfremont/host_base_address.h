@@ -185,6 +185,12 @@ enum rss_atu_ids {
 /* ATU ID for SCP ATU CODE region */
 #define HOST_SCP_IMG_CODE_ATU_ID    RSS_ATU_IMG_CODE_LOAD_ID
 
+/*
+ * All LCP use the same ATU region but map it to a different physical address
+ * The physical address is the cluster utility space in SCP which has an
+ * address translation window for each LCP.
+ */
+
 /* LCP ATU HEADER logical address start */
 #define HOST_LCP_HDR_ATU_BASE_S     (HOST_SCP_CODE_BASE_S + HOST_SCP_ATU_SIZE)
 /* LCP Code region and LCP ATU CODE logical address start */
@@ -194,6 +200,11 @@ enum rss_atu_ids {
 #define HOST_LCP_IMG_BASE_S         (HOST_LCP_CODE_BASE_S - BL2_HEADER_SIZE)
 /* LCP0 ITCM window in AP address start */
 #define HOST_LCP_0_PHYS_BASE        0x0000200050000ULL
+/* Offset between LCP ITCM windows */
+#define HOST_LCP_N_PHYS_OFFSET      0x200000U /*2 MB*/
+/* LCP ITCM window in AP address start for LCP N*/
+#define HOST_LCP_N_PHYS_BASE(n)     \
+    (HOST_LCP_0_PHYS_BASE + HOST_LCP_N_PHYS_OFFSET * n)
 /* LCP ATU CODE size (aligned size of LCP image) */
 #define HOST_LCP_ATU_SIZE           \
     ALIGN_UP(SIZE_DEF_LCP_IMAGE, RSS_ATU_PAGE_SIZE)
