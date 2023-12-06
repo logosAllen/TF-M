@@ -185,8 +185,28 @@ enum rss_atu_ids {
 /* ATU ID for SCP ATU CODE region */
 #define HOST_SCP_IMG_CODE_ATU_ID    RSS_ATU_IMG_CODE_LOAD_ID
 
+/* LCP ATU HEADER logical address start */
+#define HOST_LCP_HDR_ATU_BASE_S     (HOST_SCP_CODE_BASE_S + HOST_SCP_ATU_SIZE)
+/* LCP Code region and LCP ATU CODE logical address start */
+#define HOST_LCP_CODE_BASE_S        \
+    (HOST_LCP_HDR_ATU_BASE_S + RSS_IMG_HDR_ATU_SIZE)
+/* LCP Image address start, offset so end of HEADER is at end of ATU HEADER */
+#define HOST_LCP_IMG_BASE_S         (HOST_LCP_CODE_BASE_S - BL2_HEADER_SIZE)
+/* LCP0 ITCM window in AP address start */
+#define HOST_LCP_0_PHYS_BASE        0x0000200050000ULL
+/* LCP ATU CODE size (aligned size of LCP image) */
+#define HOST_LCP_ATU_SIZE           \
+    ALIGN_UP(SIZE_DEF_LCP_IMAGE, RSS_ATU_PAGE_SIZE)
+/* LCP HEADER physical address start (mapped to end of LCP0 ITCM) */
+#define HOST_LCP_0_PHYS_HDR_BASE \
+    (HOST_LCP_0_PHYS_BASE + HOST_LCP_ATU_SIZE - RSS_IMG_HDR_ATU_SIZE)
+/* ATU ID for LCP ATU HEADER region */
+#define HOST_LCP_IMG_HDR_ATU_ID     RSS_ATU_IMG_HDR_LOAD_ID
+/* ATU ID for LCP ATU CODE region */
+#define HOST_LCP_IMG_CODE_ATU_ID    RSS_ATU_IMG_CODE_LOAD_ID
+
 /* Last rss logical address used for loading images */
-#define RSS_IMAGE_LOADING_END   (HOST_SCP_CODE_BASE_S + HOST_SCP_ATU_SIZE)
+#define RSS_IMAGE_LOADING_END   (HOST_LCP_CODE_BASE_S + HOST_LCP_ATU_SIZE)
 
 /*
  * RSS ATU Regions for accessing the mscp sysctrl registers.

@@ -9,6 +9,7 @@
 
 #include <string.h>
 
+#include "bootutil/bootutil.h"
 #include "bootutil/bootutil_log.h"
 #include "cmsis.h"
 #include "device_definition.h"
@@ -359,6 +360,82 @@ static int boot_platform_post_load_mcp(void)
 }
 
 /*
+ * =================================== LCP ====================================
+ */
+
+/* Fuction called before lcp firmware is loaded. */
+static int boot_platform_pre_load_lcp(void)
+{
+    enum atu_error_t atu_err;
+
+    BOOT_LOG_INF("BL2: LCP pre load start");
+
+    /* Configure ATUs for loading to areas not directly addressable by RSS. */
+
+    /*
+     * Configure RSS ATU to access header region for LCP0. The Header part of
+     * the region is loaded to a different location to the rest of the image so
+     * the start of the code aligns with the start of the memory.
+     */
+    atu_err = atu_initialize_region(&ATU_DEV_S,
+                                    HOST_LCP_IMG_HDR_ATU_ID,
+                                    HOST_LCP_HDR_ATU_BASE_S,
+                                    HOST_LCP_0_PHYS_HDR_BASE,
+                                    RSS_IMG_HDR_ATU_SIZE);
+    if (atu_err != ATU_ERR_NONE) {
+        return 1;
+    }
+    /*
+     * Configure RSS ATU region to access the Cluster utility space.
+     */
+    atu_err = atu_initialize_region(&ATU_DEV_S,
+                                    HOST_LCP_IMG_CODE_ATU_ID,
+                                    HOST_LCP_CODE_BASE_S,
+                                    HOST_LCP_0_PHYS_BASE,
+                                    HOST_LCP_ATU_SIZE);
+    if (atu_err != ATU_ERR_NONE) {
+        return 1;
+    }
+
+    BOOT_LOG_INF("BL2: LCP pre load complete");
+
+    return 0;
+}
+
+/* Fuction called after lcp firmware is loaded. */
+static int boot_platform_post_load_lcp(void)
+{
+    enum atu_error_t atu_err;
+    struct boot_rsp rsp;
+    int lcp_idx;
+    fih_ret fih_rc = FIH_FAILURE;
+
+    BOOT_LOG_INF("BL2: LCP post load start");
+
+    /*
+     * Clear the header from the header region, do not clear the entire atu
+     * region as could overlap with other data.
+     */
+    memset(HOST_LCP_IMG_BASE_S, 0, BL2_HEADER_SIZE);
+
+    /* Close RSS ATU region configured to access LCP SRAM code region */
+    atu_err = atu_uninitialize_region(&ATU_DEV_S, HOST_LCP_IMG_CODE_ATU_ID);
+    if (atu_err != ATU_ERR_NONE) {
+        return 1;
+    }
+
+    /* Close RSS ATU region configured to access RSS header region for LCP */
+    atu_err = atu_uninitialize_region(&ATU_DEV_S, HOST_LCP_IMG_HDR_ATU_ID);
+    if (atu_err != ATU_ERR_NONE) {
+        return 1;
+    }
+
+    BOOT_LOG_INF("BL2: LCP post load complete");
+
+    return 0;
+}
+
+/*
  * ================================= VECTORS ==================================
  */
 
@@ -373,6 +450,7 @@ static int (*boot_platform_pre_load_vector[RSS_FIRMWARE_COUNT]) (void) = {
 #endif /* RSS_LOAD_NS_IMAGE */
     [RSS_FIRMWARE_SCP_ID]           = boot_platform_pre_load_scp,
     [RSS_FIRMWARE_MCP_ID]           = boot_platform_pre_load_mcp,
+    [RSS_FIRMWARE_LCP_ID]           = boot_platform_pre_load_lcp,
 };
 
 /*
@@ -386,6 +464,7 @@ static int (*boot_platform_post_load_vector[RSS_FIRMWARE_COUNT]) (void) = {
 #endif /* RSS_LOAD_NS_IMAGE */
     [RSS_FIRMWARE_SCP_ID]           = boot_platform_post_load_scp,
     [RSS_FIRMWARE_MCP_ID]           = boot_platform_post_load_mcp,
+    [RSS_FIRMWARE_LCP_ID]           = boot_platform_post_load_lcp,
 };
 
 /*
