@@ -16,6 +16,24 @@
       "message": "It seems that such hash will not take into account states of macros provided by external sources like complier options or defined by other headers. For example there is TFM_MULTI_CORE_TEST which is used to define ns_mailbox_queue_t.",
       "revId": "d1068bd2c12f5e9efbe55bd705fc70b76555bd8c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4983991_233763b5",
+        "filename": "interface/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-12-06T05:20:09Z",
+      "side": 1,
+      "message": "Tracking the plain text is the most convenient way. It is also automatically generated and transparent to users.\n\nIt is essential that those options, such as TFM_MULIT_CORE_TEST, must have identical values between NS and S build. It is impossible to guarantee S and NS share the same mailbox structure definitions when config options could be different.\n\ntfm_mailbox.h is a fundamental header file so I guess most of the macros/definitions are self-contained.",
+      "parentUuid": "4159edf1_287b98b1",
+      "revId": "d1068bd2c12f5e9efbe55bd705fc70b76555bd8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
