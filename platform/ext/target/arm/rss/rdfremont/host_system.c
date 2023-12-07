@@ -41,6 +41,19 @@ int host_system_prepare_ap_access(void)
         return 0;
     }
 
+    /*
+     * AP cannot be accessed until SCP setup is complete so wait for signal
+     * from SCP.
+     */
+    while (scp_setup_signal_received == false) {
+        __WFI();
+    }
+
     system_status.ap_access_ready = true;
     return 0;
+}
+
+void host_system_scp_signal_ap_ready( void )
+{
+    scp_setup_signal_received = true;
 }

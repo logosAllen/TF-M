@@ -370,6 +370,19 @@ static int boot_platform_pre_load_lcp(void)
 
     BOOT_LOG_INF("BL2: LCP pre load start");
 
+    BOOT_LOG_INF("BL2: Wait for doorbell from SCP before starting LCP...");
+
+    /*
+     * Ensure everything is ready for access to the AP system where LCP is
+     * located.
+     */
+    if (host_system_prepare_ap_access() != 0) {
+        BOOT_LOG_ERR("BL2: Could not setup access to AP systems.");
+        return 1;
+    }
+
+    BOOT_LOG_INF("BL2: Doorbell received from SCP!");
+
     /* Configure ATUs for loading to areas not directly addressable by RSS. */
 
     /*

@@ -71,6 +71,12 @@ target_sources(platform_bl2
         device/rss_expansion_device_definition.c
         host_drivers/mscp_drv.c
         ${PLATFORM_DIR}/ext/target/arm/drivers/usart/pl011/uart_pl011_drv.c
+        tfm_interrupts.c
+)
+
+target_sources(bl2
+    PRIVATE
+        tfm_interrupts.c
 )
 
 target_include_directories(platform_bl2
