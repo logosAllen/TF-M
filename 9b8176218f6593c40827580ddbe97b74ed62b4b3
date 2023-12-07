@@ -169,6 +169,30 @@
       },
       "revId": "9b8176218f6593c40827580ddbe97b74ed62b4b3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dbcc1ae_7d6618f1",
+        "filename": "platform/ext/common/exception_info.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000710
+      },
+      "writtenOn": "2023-12-07T10:58:40Z",
+      "side": 1,
+      "message": "It\u0027s true, reading negative values in hex is hard, switched back to printing the exception number.\nAdded (IRQn) for the interrupts, hopefully this avoids confusion.\nI don\u0027t see much value in printing the exception number of the interrupt.",
+      "parentUuid": "05ae3870_bcf30f51",
+      "range": {
+        "startLine": 182,
+        "startChar": 67,
+        "endLine": 182,
+        "endChar": 72
+      },
+      "revId": "9b8176218f6593c40827580ddbe97b74ed62b4b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
