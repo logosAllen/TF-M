@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e21ba9f_7f3a7350",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-12-07T06:29:02Z",
+      "side": 1,
+      "message": "yes, I missed the test for the accelerator.",
+      "parentUuid": "72a2a2a4_3d3c81a2",
+      "revId": "f2383737dd55b033434beca09a25de7670d141af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d405ca00_57703407",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-12-04T09:32:52Z",
       "side": 1,
       "message": "if you add psa_crypto_config as an INTERFACE depdencny of psa_interface, is this required?",
+      "range": {
+        "startLine": 64,
+        "startChar": 3,
+        "endLine": 64,
+        "endChar": 21
+      },
+      "revId": "f2383737dd55b033434beca09a25de7670d141af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dbcae95_8029b248",
+        "filename": "platform/ext/target/arm/mps3/common/provisioning/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-12-07T06:29:02Z",
+      "side": 1,
+      "message": "Good idea~",
+      "parentUuid": "d405ca00_57703407",
       "range": {
         "startLine": 64,
         "startChar": 3,
