@@ -16,6 +16,24 @@
       "message": "I think it is a bit risky to add this in isolation, because we also have a lot of code that is using statically-defined ATU region numbers. If this function is called somewhere before one of the statically-numbered ATU regions is created, then it could return the same region number that some later code using the static region number will try to create. I think for this to work, it needs one of the following approaches:\n- Change all code to use dynamically-allocated region numbers\n- Partition the regions into static and dynamic ranges to avoid overlap\n- Use static region numbers in bootloader, dynamic in runtime (but need to take care of regions that are carried over from BL to runtime)",
       "revId": "94dfa0fa16e71329cb0493f5aae280e0747c2752",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2f15bea_13db7d09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000263
+      },
+      "writtenOn": "2023-12-07T06:15:45Z",
+      "side": 1,
+      "message": "Hi Jamie,\n\nThis patch was introduced to support dynamically manage the ATU regions of the host (SCP or MCP). I will mark this patch as WIP for now and send the reworked patch when dynamic ATU manage patch is posted.",
+      "parentUuid": "8cf8e660_ff02ee10",
+      "revId": "94dfa0fa16e71329cb0493f5aae280e0747c2752",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
