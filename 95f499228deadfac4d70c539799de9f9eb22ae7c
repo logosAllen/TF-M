@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7798ed6_78e62ab4",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/mhu_v3_x.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1000263
+      },
+      "writtenOn": "2023-12-07T05:55:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c63fb077_91ac5f1c",
+      "range": {
+        "startLine": 331,
+        "startChar": 23,
+        "endLine": 331,
+        "endChar": 36
+      },
+      "revId": "95f499228deadfac4d70c539799de9f9eb22ae7c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7372373f_c48587d3",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-06T17:54:50Z",
       "side": 1,
       "message": "mdbcw_clr is write-only, so this should be \"\u003d mask\"",
+      "range": {
+        "startLine": 446,
+        "startChar": 23,
+        "endLine": 446,
+        "endChar": 40
+      },
+      "revId": "95f499228deadfac4d70c539799de9f9eb22ae7c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a135f6b2_75cca386",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/mhu_v3_x.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1000263
+      },
+      "writtenOn": "2023-12-07T05:55:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7372373f_c48587d3",
       "range": {
         "startLine": 446,
         "startChar": 23,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "959ba266_aa80ae9f",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/mhu_v3_x.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1000263
+      },
+      "writtenOn": "2023-12-07T05:55:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3a07522_5af43494",
+      "range": {
+        "startLine": 481,
+        "startChar": 23,
+        "endLine": 481,
+        "endChar": 41
+      },
+      "revId": "95f499228deadfac4d70c539799de9f9eb22ae7c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14a3cb1a_69bd6dc6",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-12-06T17:54:50Z",
       "side": 1,
       "message": "Typo",
+      "range": {
+        "startLine": 544,
+        "startChar": 29,
+        "endLine": 544,
+        "endChar": 31
+      },
+      "revId": "95f499228deadfac4d70c539799de9f9eb22ae7c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2df495ec_86a15dcb",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/mhu_v3_x.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1000263
+      },
+      "writtenOn": "2023-12-07T05:55:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14a3cb1a_69bd6dc6",
       "range": {
         "startLine": 544,
         "startChar": 29,
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c228ee31_20d56009",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/mhu_v3_x.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1000263
+      },
+      "writtenOn": "2023-12-07T05:55:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2836615_5b4ec2ce",
+      "range": {
+        "startLine": 579,
+        "startChar": 29,
+        "endLine": 579,
+        "endChar": 31
+      },
+      "revId": "95f499228deadfac4d70c539799de9f9eb22ae7c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60532c17_59b3ef9f",
@@ -129,6 +249,24 @@
       "writtenOn": "2023-12-06T17:54:50Z",
       "side": 1,
       "message": "typo",
+      "revId": "95f499228deadfac4d70c539799de9f9eb22ae7c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f68c3d5_a3adedf5",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/mhu_v3_x.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1000263
+      },
+      "writtenOn": "2023-12-07T05:55:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60532c17_59b3ef9f",
       "revId": "95f499228deadfac4d70c539799de9f9eb22ae7c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
