@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20b18f09_5de48d34",
+        "filename": "platform/ext/target/nordic_nrf/common/core/faults.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2023-12-07T10:46:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "44a4cef0_fc019d42",
+      "revId": "75abae9ac723885395875d1f8f679493c8a691ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7482b03_0c94c6bf",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-12-07T09:55:03Z",
       "side": 1,
       "message": "Do we need this definition?",
+      "revId": "75abae9ac723885395875d1f8f679493c8a691ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2399059_9141e0db",
+        "filename": "platform/ext/target/nordic_nrf/common/core/native_drivers/spu.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2023-12-07T10:46:16Z",
+      "side": 1,
+      "message": "No, but I like the header file to start with declarations. It gives a quick overview of what the driver can do, like an index in a book.\n\nIt also aligns with nrfx\u0027s header files.",
+      "parentUuid": "c7482b03_0c94c6bf",
       "revId": "75abae9ac723885395875d1f8f679493c8a691ac",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -52,6 +88,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72cd0600_864dee85",
+        "filename": "platform/ext/target/nordic_nrf/common/core/native_drivers/spu.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2023-12-07T10:46:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "95fe0e77_8278f6be",
+      "revId": "75abae9ac723885395875d1f8f679493c8a691ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3edd90a_edfebe48",
@@ -69,6 +123,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1307a88_f1b3a1fe",
+        "filename": "platform/ext/target/nordic_nrf/common/core/native_drivers/spu.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2023-12-07T10:46:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b3edd90a_edfebe48",
+      "revId": "75abae9ac723885395875d1f8f679493c8a691ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe114935_f2a0e676",
@@ -82,6 +154,24 @@
       "writtenOn": "2023-12-07T09:55:03Z",
       "side": 1,
       "message": "It seems incomplete, to enable add support for clearing all the interrupts, when we are only enabling 1 interrupt.\nAnd the events are not cleared for all peripherals, this is needed, otherwise the interrupt will fire again.",
+      "revId": "75abae9ac723885395875d1f8f679493c8a691ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7706d73e_4ca456f6",
+        "filename": "platform/ext/target/nordic_nrf/common/core/native_drivers/spu.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1000685
+      },
+      "writtenOn": "2023-12-07T10:46:16Z",
+      "side": 1,
+      "message": "It is incomplete. I thought it best to do this in steps.\n\nBut I can make the entire driver multi-instance aware if you prefer?",
+      "parentUuid": "fe114935_f2a0e676",
       "revId": "75abae9ac723885395875d1f8f679493c8a691ac",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
