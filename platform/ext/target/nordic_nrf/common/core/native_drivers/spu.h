@@ -28,6 +28,21 @@
 #define SPU_SECURE_ATTR_SECURE true
 #define SPU_SECURE_ATTR_NONSECURE false
 
+/* Platform-specific configuration */
+#define FLASH_SECURE_ATTRIBUTION_REGION_SIZE SPU_FLASH_REGION_SIZE
+#define SRAM_SECURE_ATTRIBUTION_REGION_SIZE SPU_SRAM_REGION_SIZE
+
+#define FLASH_SECURE_ATTRIBUTION_REGIONS_START_ID 0
+#define SRAM_SECURE_ATTRIBUTION_REGIONS_START_ID 64
+
+#define NUM_FLASH_SECURE_ATTRIBUTION_REGIONS                                   \
+    (FLASH_TOTAL_SIZE / FLASH_SECURE_ATTRIBUTION_REGION_SIZE)
+#define NUM_SRAM_SECURE_ATTRIBUTION_REGIONS                                    \
+    (TOTAL_RAM_SIZE / SRAM_SECURE_ATTRIBUTION_REGION_SIZE)
+
+#define DEVICE_FLASH_BASE_ADDRESS FLASH_BASE_ADDRESS
+#define DEVICE_SRAM_BASE_ADDRESS SRAM_BASE_ADDRESS
+
 __attribute__((unused)) static NRF_SPU_Type *spu_instances[] = {
 #ifdef NRF_SPU
     NRF_SPU,
@@ -254,6 +269,88 @@ static void spu_clear_interrupts(void)
     for (int i = 0; i < ARRAY_SIZE(spu_instances); i++) {
         NVIC_ClearPendingIRQ(NRFX_IRQ_NUMBER_GET(spu_instances[i]));
     }
+}
+
+static void spu_enable_interrupts(void)
+{
+    nrf_spu_int_enable(NRF_SPU, NRF_SPU_INT_FLASHACCERR_MASK |
+                                    NRF_SPU_INT_RAMACCERR_MASK |
+                                    NRF_SPU_INT_PERIPHACCERR_MASK);
+}
+
+static void spu_clear_events(void)
+{
+    nrf_spu_event_clear(NRF_SPU, NRF_SPU_EVENT_RAMACCERR);
+    nrf_spu_event_clear(NRF_SPU, NRF_SPU_EVENT_FLASHACCERR);
+    nrf_spu_event_clear(NRF_SPU, NRF_SPU_EVENT_PERIPHACCERR);
+}
+
+uint32_t spu_regions_flash_get_base_address_in_region(uint32_t region_id)
+{
+    return FLASH_BASE_ADDRESS +
+           ((region_id - FLASH_SECURE_ATTRIBUTION_REGIONS_START_ID) *
+            FLASH_SECURE_ATTRIBUTION_REGION_SIZE);
+}
+
+uint32_t spu_regions_flash_get_last_address_in_region(uint32_t region_id)
+{
+    return FLASH_BASE_ADDRESS +
+           ((region_id - FLASH_SECURE_ATTRIBUTION_REGIONS_START_ID + 1) *
+            FLASH_SECURE_ATTRIBUTION_REGION_SIZE) -
+           1;
+}
+
+uint32_t spu_regions_flash_get_start_id(void)
+{
+
+    return FLASH_SECURE_ATTRIBUTION_REGIONS_START_ID;
+}
+
+uint32_t spu_regions_flash_get_last_id(void)
+{
+
+    return FLASH_SECURE_ATTRIBUTION_REGIONS_START_ID +
+           NUM_FLASH_SECURE_ATTRIBUTION_REGIONS - 1;
+}
+
+uint32_t spu_regions_flash_get_region_size(void)
+{
+
+    return FLASH_SECURE_ATTRIBUTION_REGION_SIZE;
+}
+
+uint32_t spu_regions_sram_get_base_address_in_region(uint32_t region_id)
+{
+    return SRAM_BASE_ADDRESS +
+           ((region_id - SRAM_SECURE_ATTRIBUTION_REGIONS_START_ID) *
+            SRAM_SECURE_ATTRIBUTION_REGION_SIZE);
+}
+
+uint32_t spu_regions_sram_get_last_address_in_region(uint32_t region_id)
+{
+    return SRAM_BASE_ADDRESS +
+           ((region_id - SRAM_SECURE_ATTRIBUTION_REGIONS_START_ID + 1) *
+            SRAM_SECURE_ATTRIBUTION_REGION_SIZE) -
+           1;
+}
+
+uint32_t spu_regions_sram_get_start_id(void)
+{
+
+    return SRAM_SECURE_ATTRIBUTION_REGIONS_START_ID;
+}
+
+uint32_t spu_regions_sram_get_last_id(void)
+{
+
+    return SRAM_SECURE_ATTRIBUTION_REGIONS_START_ID +
+           NUM_SRAM_SECURE_ATTRIBUTION_REGIONS - 1;
+}
+
+uint32_t spu_regions_sram_get_region_size(void)
+{
+
+    return SRAM_SECURE_ATTRIBUTION_REGION_SIZE;
 }
 
 #endif

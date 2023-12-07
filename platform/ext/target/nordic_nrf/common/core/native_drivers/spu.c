@@ -17,21 +17,6 @@
 #include "spu.h"
 #include "region_defs.h"
 
-/* Platform-specific configuration */
-#define FLASH_SECURE_ATTRIBUTION_REGION_SIZE SPU_FLASH_REGION_SIZE
-#define SRAM_SECURE_ATTRIBUTION_REGION_SIZE  SPU_SRAM_REGION_SIZE
-
-#define FLASH_SECURE_ATTRIBUTION_REGIONS_START_ID 0
-#define SRAM_SECURE_ATTRIBUTION_REGIONS_START_ID  64
-
-#define NUM_FLASH_SECURE_ATTRIBUTION_REGIONS \
-    (FLASH_TOTAL_SIZE / FLASH_SECURE_ATTRIBUTION_REGION_SIZE)
-#define NUM_SRAM_SECURE_ATTRIBUTION_REGIONS \
-    (TOTAL_RAM_SIZE / SRAM_SECURE_ATTRIBUTION_REGION_SIZE)
-
-#define DEVICE_FLASH_BASE_ADDRESS FLASH_BASE_ADDRESS
-#define DEVICE_SRAM_BASE_ADDRESS SRAM_BASE_ADDRESS
-
 /* Convenience macros for SPU Non-Secure Callable (NCS) attribution */
 
 /*
@@ -56,21 +41,6 @@
  */
 #define FLASH_NSC_SIZE_REG(size) ((31 - __builtin_clz(size)) - 4)
 
-
-void spu_enable_interrupts(void)
-{
-    nrf_spu_int_enable(NRF_SPU,
-        NRF_SPU_INT_FLASHACCERR_MASK |
-        NRF_SPU_INT_RAMACCERR_MASK |
-        NRF_SPU_INT_PERIPHACCERR_MASK);
-}
-
-void spu_clear_events(void)
-{
-    nrf_spu_event_clear(NRF_SPU, NRF_SPU_EVENT_RAMACCERR);
-    nrf_spu_event_clear(NRF_SPU, NRF_SPU_EVENT_FLASHACCERR);
-    nrf_spu_event_clear(NRF_SPU, NRF_SPU_EVENT_PERIPHACCERR);
-}
 
 #if defined(REGION_MCUBOOT_ADDRESS) || defined(REGION_B0_ADDRESS) || defined(REGION_S0_ADDRESS) || defined(REGION_S1_ADDRESS)
 static bool spu_region_is_flash_region_in_address_range(uint8_t region_id, uint32_t start_address, uint32_t end_address)
@@ -204,66 +174,6 @@ void spu_regions_flash_config_non_secure_callable(uint32_t start_addr,
         FLASH_NSC_SIZE_REG(nsc_size),
         FLASH_NSC_REGION_FROM_ADDR(start_addr),
         SPU_LOCK_CONF_LOCKED);
-}
-
-uint32_t spu_regions_flash_get_base_address_in_region(uint32_t region_id)
-{
-    return FLASH_BASE_ADDRESS +
-        ((region_id - FLASH_SECURE_ATTRIBUTION_REGIONS_START_ID) *
-            FLASH_SECURE_ATTRIBUTION_REGION_SIZE);
-}
-
-uint32_t spu_regions_flash_get_last_address_in_region(uint32_t region_id)
-{
-    return FLASH_BASE_ADDRESS +
-        ((region_id - FLASH_SECURE_ATTRIBUTION_REGIONS_START_ID + 1) *
-            FLASH_SECURE_ATTRIBUTION_REGION_SIZE) - 1;
-}
-
-uint32_t spu_regions_flash_get_start_id(void) {
-
-    return FLASH_SECURE_ATTRIBUTION_REGIONS_START_ID;
-}
-
-uint32_t spu_regions_flash_get_last_id(void) {
-
-    return FLASH_SECURE_ATTRIBUTION_REGIONS_START_ID +
-        NUM_FLASH_SECURE_ATTRIBUTION_REGIONS - 1;
-}
-
-uint32_t spu_regions_flash_get_region_size(void) {
-
-    return FLASH_SECURE_ATTRIBUTION_REGION_SIZE;
-}
-
-uint32_t spu_regions_sram_get_base_address_in_region(uint32_t region_id)
-{
-    return SRAM_BASE_ADDRESS +
-        ((region_id - SRAM_SECURE_ATTRIBUTION_REGIONS_START_ID) *
-            SRAM_SECURE_ATTRIBUTION_REGION_SIZE);
-}
-
-uint32_t spu_regions_sram_get_last_address_in_region(uint32_t region_id)
-{
-    return SRAM_BASE_ADDRESS +
-        ((region_id - SRAM_SECURE_ATTRIBUTION_REGIONS_START_ID + 1) *
-            SRAM_SECURE_ATTRIBUTION_REGION_SIZE) - 1;
-}
-
-uint32_t spu_regions_sram_get_start_id(void) {
-
-    return SRAM_SECURE_ATTRIBUTION_REGIONS_START_ID;
-}
-
-uint32_t spu_regions_sram_get_last_id(void) {
-
-    return SRAM_SECURE_ATTRIBUTION_REGIONS_START_ID +
-        NUM_SRAM_SECURE_ATTRIBUTION_REGIONS - 1;
-}
-
-uint32_t spu_regions_sram_get_region_size(void) {
-
-    return SRAM_SECURE_ATTRIBUTION_REGION_SIZE;
 }
 
 void spu_peripheral_config_secure(uint32_t periph_base_addr, bool periph_lock)
