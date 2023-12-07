@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e30c4287_e4fdb6e4",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/integrity_checker_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-12-07T18:06:45Z",
+      "side": 1,
+      "message": "too much indent",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 45
+      },
+      "revId": "dd0e0db48b2f611f5c33cae80ec5b9b131ece8d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cccb5747_2c47cbfd",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/integrity_checker_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-12-07T18:06:45Z",
+      "side": 1,
+      "message": "It is not a trivial function, and used twice. I would leave it to compiler to decide whether to inline.",
+      "range": {
+        "startLine": 98,
+        "startChar": 7,
+        "endLine": 98,
+        "endChar": 14
+      },
+      "revId": "dd0e0db48b2f611f5c33cae80ec5b9b131ece8d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8e755f0_b6f5c270",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/integrity_checker_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-12-07T18:06:45Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 118,
+        "startChar": 7,
+        "endLine": 118,
+        "endChar": 13
+      },
+      "revId": "dd0e0db48b2f611f5c33cae80ec5b9b131ece8d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "746756f5_296d2927",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/integrity_checker_drv.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-12-07T18:06:45Z",
+      "side": 1,
+      "message": "uintptr_t",
+      "range": {
+        "startLine": 66,
+        "startChar": 10,
+        "endLine": 66,
+        "endChar": 18
+      },
+      "revId": "dd0e0db48b2f611f5c33cae80ec5b9b131ece8d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09b14008_873bf1e2",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/integrity_checker_drv.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-12-07T18:06:45Z",
+      "side": 1,
+      "message": "Functions could do with Doxygen documentation",
+      "revId": "dd0e0db48b2f611f5c33cae80ec5b9b131ece8d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
