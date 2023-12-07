@@ -237,6 +237,30 @@
       },
       "revId": "b5b96200c2a0bd3765d8e8c529d692a0e5995a46",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "630a4199_24140395",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-12-07T09:24:37Z",
+      "side": 1,
+      "message": "No, one check could cover them both.\n`stack_alloc_size`, I don\u0027t have any preference for this one.",
+      "parentUuid": "431e45d4_b06c3a78",
+      "range": {
+        "startLine": 120,
+        "startChar": 28,
+        "endLine": 120,
+        "endChar": 40
+      },
+      "revId": "b5b96200c2a0bd3765d8e8c529d692a0e5995a46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
