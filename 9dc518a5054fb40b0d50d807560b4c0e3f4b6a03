@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48d4c977_7ec2d4ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000082
+      },
+      "writtenOn": "2023-12-08T03:43:36Z",
+      "side": 1,
+      "message": "I don\u0027t quite like this approach.\nI wonder if it is possible to change the signature of the `tfm_spm_partition_psa_wait`?\n\n\"\"\"\npsa_status_t tfm_spm_partition_psa_wait(psa_signal_t signal_mask,\n                                        uint32_t timeout\n                                        psa_signal_t *out_signal);\n\"\"\"\nSo that you can return both status and signal.",
+      "revId": "9dc518a5054fb40b0d50d807560b4c0e3f4b6a03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
