@@ -22,6 +22,30 @@
       },
       "revId": "c2a9ea76fb298138537b30e582e581208501b11e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d0235d1_c122cc45",
+        "filename": "secure_fw/spm/include/critical_section.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-12-08T02:33:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2993368c_2c84e677",
+      "range": {
+        "startLine": 24,
+        "startChar": 28,
+        "endLine": 24,
+        "endChar": 39
+      },
+      "revId": "c2a9ea76fb298138537b30e582e581208501b11e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
