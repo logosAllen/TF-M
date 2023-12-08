@@ -182,6 +182,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc10a913_f2e044aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-12-08T07:03:30Z",
+      "side": 1,
+      "message": "Let\u0027s come back to the very beginning. You prefer this solution:\n\n* Delete the protection\n* Add a proper comment of note to remind like this, it cannot be \u0027TODO:\u0027 or \u0027NOTE:\u0027.\n\n```\n/*\n * Current SPM doesn\u0027t support multiple context management. There is only one\n * instance in SPM to call the connection pool allocation. It is no need to be\n * protected.\n *\n * Protection should be established after the context management is implemented.\n */\n```",
+      "parentUuid": "de650748_2e4dfff8",
+      "revId": "c2a9ea76fb298138537b30e582e581208501b11e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2aa9ef41_ad6ecd3d",
