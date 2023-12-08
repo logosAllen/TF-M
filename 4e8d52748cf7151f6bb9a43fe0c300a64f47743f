@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bccab7b4_b5155725",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/mhu_wrapper_v3_x.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1001122
+      },
+      "writtenOn": "2023-12-08T09:04:59Z",
+      "side": 1,
+      "message": "Why introduce mhu_v3_x_wrapper_dev_t? By introducing this structure, the MHUv2 wrapper and the MHUv3 wrapper are not synchronised.. As a result, code that uses MHU wrapper will behave differently when it uses MHUv2 or MHUv3.\nI think it\u0027s best to keep the same abstraction..",
+      "revId": "4e8d52748cf7151f6bb9a43fe0c300a64f47743f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29347fcd_44dd380e",
         "filename": "platform/ext/target/arm/rss/common/native_drivers/mhu_wrapper_v3_x.c",
         "patchSetId": 3
@@ -20,6 +37,23 @@
         "endLine": 306,
         "endChar": 41
       },
+      "revId": "4e8d52748cf7151f6bb9a43fe0c300a64f47743f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8bce31c_a623f0f9",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/mhu_wrapper_v3_x.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1001122
+      },
+      "writtenOn": "2023-12-08T09:04:59Z",
+      "side": 1,
+      "message": "Can you please implement mhu_wait_data function that must be called before mhu_receive_data when interrupts are not used?",
       "revId": "4e8d52748cf7151f6bb9a43fe0c300a64f47743f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
