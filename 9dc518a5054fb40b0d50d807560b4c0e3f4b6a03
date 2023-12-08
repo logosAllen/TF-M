@@ -52,6 +52,24 @@
       "parentUuid": "8a261ccc_00d14c6b",
       "revId": "9dc518a5054fb40b0d50d807560b4c0e3f4b6a03",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6136b66e_6cb2793e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-12-08T05:58:00Z",
+      "side": 1,
+      "message": "Yes, the PSA interface standard makes psa_wait() an exception. Even though bypassing the signal result from the parameters, we still need to find a solution to mark the caller.\nIt\u0027s hard to find a perfect solution.",
+      "parentUuid": "4be5ea68_202f72ad",
+      "revId": "9dc518a5054fb40b0d50d807560b4c0e3f4b6a03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
