@@ -22,6 +22,30 @@
       },
       "revId": "ab828df6e9bdc208b52a82a5b4247e7e654d70fc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84655da3_0f642fcd",
+        "filename": "interface/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000065
+      },
+      "writtenOn": "2023-12-08T02:47:18Z",
+      "side": 1,
+      "message": "psa_crypto_config includes MBEDTLS_PSA_CRYPTO_CONFIG_FILE which will be used in spa/crypto.h",
+      "parentUuid": "7287eef4_a3aa4294",
+      "range": {
+        "startLine": 34,
+        "startChar": 42,
+        "endLine": 34,
+        "endChar": 59
+      },
+      "revId": "ab828df6e9bdc208b52a82a5b4247e7e654d70fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
