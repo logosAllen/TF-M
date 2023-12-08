@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "de9abe24_493594e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 26
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000591
+      },
+      "writtenOn": "2023-12-08T07:04:14Z",
+      "side": 1,
+      "message": "Yes, it happens when leaving the SPM. In the title, I limited the scope to psa_wait() and its backend. I also explained the cast is from status to signal.\n\nWe have to use \u0027uint32_t\u0027 to describe all return values:\nhttps://git.trustedfirmware.org/TF-M/trusted-firmware-m.git/tree/secure_fw/spm/core/arch/tfm_arch.c#n78\n\nWe may not avoid the type cast of uint32_t indeed.",
+      "parentUuid": "3b006c34_e7501729",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "9dc518a5054fb40b0d50d807560b4c0e3f4b6a03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "48d4c977_7ec2d4ab",
