@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5cd72ce_d2318134",
+        "filename": "bl2/ext/mcuboot/CMakeLists.txt",
+        "patchSetId": 12
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2023-12-08T21:26:34Z",
+      "side": 1,
+      "message": "Hello David,\nDuring the rebase, I found out that these variables have to be cached because the install step also uses them. \nIs this acceptable?",
+      "revId": "563c2c0dedf6d64621832172d8378fddbad97210",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
