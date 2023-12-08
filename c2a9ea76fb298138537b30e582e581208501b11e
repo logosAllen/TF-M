@@ -164,6 +164,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de650748_2e4dfff8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2023-12-08T06:27:02Z",
+      "side": 1,
+      "message": "\u003e So, how to define the existence or availability of the protection.\n\nIf a protection is unnecessary and removed right now, why do you have to define it?\nHow can you make sure that the future interface will be exactly the same as the current design?\n\nIt is always good to think about extension and scalability while developing the ongoing feature.\nHowever, you will be distracted if you focus on unclear feature requirement, rather the actual patch in your hand.",
+      "parentUuid": "d29c3ef5_85fb2f26",
+      "revId": "c2a9ea76fb298138537b30e582e581208501b11e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2aa9ef41_ad6ecd3d",
