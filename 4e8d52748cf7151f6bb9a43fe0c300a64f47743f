@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd7b3f35_3ead0e50",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/mhu_wrapper_v3_x.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1001122
+      },
+      "writtenOn": "2023-12-11T09:30:24Z",
+      "side": 1,
+      "message": "These extra members are only needed with your current implementation of out-of-band transfer.. If you check the MHUv2 wrapper for example, this type of member is not needed and is not used.\nInstead of pbx_dbch_flag, which is replaced by MHU_NOTIFY_VALUE..\n\nThe goal is to maintain the same interface with components that use MHU wrappers when using MHUv2 or MHUv3.. So no further modifications will be required.",
+      "parentUuid": "c91e53a1_ec9d228d",
+      "revId": "4e8d52748cf7151f6bb9a43fe0c300a64f47743f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29347fcd_44dd380e",
         "filename": "platform/ext/target/arm/rss/common/native_drivers/mhu_wrapper_v3_x.c",
         "patchSetId": 3
@@ -109,6 +127,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5872ca0_7ecc7ead",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/mhu_wrapper_v3_x.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1001122
+      },
+      "writtenOn": "2023-12-11T09:30:24Z",
+      "side": 1,
+      "message": "I can post it, but we can\u0027t support out-of-band and in-band in MHU wrapper..\nWe need to choose which of the two transfer types will be supported.",
+      "parentUuid": "8ced26a1_73fae232",
+      "range": {
+        "startLine": 296,
+        "startChar": 0,
+        "endLine": 306,
+        "endChar": 41
+      },
+      "revId": "4e8d52748cf7151f6bb9a43fe0c300a64f47743f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b8bce31c_a623f0f9",
         "filename": "platform/ext/target/arm/rss/common/native_drivers/mhu_wrapper_v3_x.c",
         "patchSetId": 3
@@ -138,6 +180,24 @@
       "side": 1,
       "message": "Not planning to implement it as part of the initial support, it can be added as incremental support.",
       "parentUuid": "b8bce31c_a623f0f9",
+      "revId": "4e8d52748cf7151f6bb9a43fe0c300a64f47743f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ba85f49_62a38626",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/mhu_wrapper_v3_x.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1001122
+      },
+      "writtenOn": "2023-12-11T09:30:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "19c1f2d2_9eb0fd77",
       "revId": "4e8d52748cf7151f6bb9a43fe0c300a64f47743f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
