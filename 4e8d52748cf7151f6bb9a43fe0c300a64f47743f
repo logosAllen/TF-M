@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c91e53a1_ec9d228d",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/mhu_wrapper_v3_x.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000263
+      },
+      "writtenOn": "2023-12-11T08:26:16Z",
+      "side": 1,
+      "message": "the core mhu_v3_x_dev_t will have info needed to init the mhuv3 device - which will be done by the mhu driver.\n\nThe wrapper_dev will have additional members that will be needed by the v3 wrapper and it is completely irrelevant to the core mhuv3 driver. It has the base of the outband message buffer, the flags used for the outband comms etc. Adding these members to the mhu_v3_x_dev_t is not a good idea. \n\nPlease check the wrapper declaration in https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/25271/3/platform/ext/target/arm/rss/common/native_drivers/mhu_v3_x.h",
+      "parentUuid": "bccab7b4_b5155725",
+      "revId": "4e8d52748cf7151f6bb9a43fe0c300a64f47743f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29347fcd_44dd380e",
         "filename": "platform/ext/target/arm/rss/common/native_drivers/mhu_wrapper_v3_x.c",
         "patchSetId": 3
@@ -67,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ced26a1_73fae232",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/mhu_wrapper_v3_x.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1000263
+      },
+      "writtenOn": "2023-12-11T08:26:16Z",
+      "side": 1,
+      "message": "Hi Aziz, can you post the inband change on top of this change?",
+      "parentUuid": "217f1be2_21216e43",
+      "range": {
+        "startLine": 296,
+        "startChar": 0,
+        "endLine": 306,
+        "endChar": 41
+      },
+      "revId": "4e8d52748cf7151f6bb9a43fe0c300a64f47743f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b8bce31c_a623f0f9",
         "filename": "platform/ext/target/arm/rss/common/native_drivers/mhu_wrapper_v3_x.c",
         "patchSetId": 3
@@ -78,6 +120,24 @@
       "writtenOn": "2023-12-08T09:04:59Z",
       "side": 1,
       "message": "Can you please implement mhu_wait_data function that must be called before mhu_receive_data when interrupts are not used?",
+      "revId": "4e8d52748cf7151f6bb9a43fe0c300a64f47743f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19c1f2d2_9eb0fd77",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/mhu_wrapper_v3_x.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1000263
+      },
+      "writtenOn": "2023-12-11T08:26:16Z",
+      "side": 1,
+      "message": "Not planning to implement it as part of the initial support, it can be added as incremental support.",
+      "parentUuid": "b8bce31c_a623f0f9",
       "revId": "4e8d52748cf7151f6bb9a43fe0c300a64f47743f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
