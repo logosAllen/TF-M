@@ -19,6 +19,7 @@
 #include "tfm_psa_call_pack.h"
 #include "tfm_spm_log.h"
 #include "rss_comms_permissions_hal.h"
+#include "rss_comms_host_hal.h"
 
 static struct client_request_t *req_to_process;
 
@@ -166,6 +167,12 @@ int32_t tfm_inter_core_comm_init(void)
 
     /* Platform specific initialization */
     ret = tfm_multi_core_hal_init();
+    if (ret != TFM_PLAT_ERR_SUCCESS) {
+        tfm_rpc_unregister_ops();
+        return ret;
+    }
+
+    ret = rss_comms_host_hal_init();
     if (ret != TFM_PLAT_ERR_SUCCESS) {
         tfm_rpc_unregister_ops();
         return ret;

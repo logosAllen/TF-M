@@ -52,6 +52,7 @@ target_sources(platform_s
         device/rss_expansion_device_definition.c
         ${PLATFORM_DIR}/ext/target/arm/drivers/usart/pl011/uart_pl011_drv.c
         rss_expansion_peripherals_def.c
+        rss_comms/rss_comms_host_hal.c
         rss_comms/rss_comms_permissions_hal.c
 )
 
