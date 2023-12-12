@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28b962a7_bb9221bd",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/lcm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-12-12T17:19:01Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 308,
+        "startChar": 40,
+        "endLine": 308,
+        "endChar": 41
+      },
+      "revId": "d1b49ccb491c3e252730fa08e8f5e061207fb982",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8193b71_1e0e67f0",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/lcm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-12-12T17:19:01Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 325,
+        "startChar": 40,
+        "endLine": 325,
+        "endChar": 41
+      },
+      "revId": "d1b49ccb491c3e252730fa08e8f5e061207fb982",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "254f0ebe_13a92074",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/lcm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-12-12T17:19:01Z",
+      "side": 1,
+      "message": "idx/sizeof(uint32_t)",
+      "range": {
+        "startLine": 335,
+        "startChar": 20,
+        "endLine": 335,
+        "endChar": 23
+      },
+      "revId": "d1b49ccb491c3e252730fa08e8f5e061207fb982",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfbaa44b_123af5cb",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/lcm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-12-12T17:19:01Z",
+      "side": 1,
+      "message": "This needs to be uint8_t * or uintptr_t to guarantee correct semantics when adding a byte-offset.",
+      "range": {
+        "startLine": 352,
+        "startChar": 28,
+        "endLine": 352,
+        "endChar": 36
+      },
+      "revId": "d1b49ccb491c3e252730fa08e8f5e061207fb982",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20563b2b_382d1366",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/lcm_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-12-12T17:19:01Z",
+      "side": 1,
+      "message": "sizeof(zero_count_mappings)/sizeof(zero_count_mappings[0])",
+      "range": {
+        "startLine": 688,
+        "startChar": 24,
+        "endLine": 688,
+        "endChar": 25
+      },
+      "revId": "d1b49ccb491c3e252730fa08e8f5e061207fb982",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
