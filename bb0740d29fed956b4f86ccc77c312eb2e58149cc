@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d210953_5c5bd4f4",
+        "filename": "platform/ext/target/arm/rss/common/otp_lcm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-12-12T17:51:07Z",
+      "side": 1,
+      "message": "This is a bit of a magic address, can it be determined programmatically or at least named with a def?",
+      "range": {
+        "startLine": 376,
+        "startChar": 30,
+        "endLine": 376,
+        "endChar": 49
+      },
+      "revId": "bb0740d29fed956b4f86ccc77c312eb2e58149cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
