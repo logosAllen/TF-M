@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, Arm Limited. All rights reserved.
+ * Copyright (c) 2023-2024, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -8,7 +8,7 @@
 
 #include "rss_bringup_helpers.h"
 
-#include "rss_bringup_helper_gpio_pin_ids.h"
+#include "rss_bringup_helpers_hal.h"
 #include "platform_base_address.h"
 #include "boot_hal.h"
 #include "flash_layout.h"
@@ -16,15 +16,11 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-static bool check_gpio_pin(uint32_t pin_id)
+static uint8_t check_gpio_pins()
 {
-    if (pin_id < 8) {
-        return (*((uint32_t*)GPIO0_CMSDK_BASE_S) >> pin_id) & 0b1;
-    } else if (pin_id < 16) {
-        return (*((uint32_t*)GPIO1_CMSDK_BASE_S) >> pin_id) & 0b1;
-    } else {
-        return 0;
-    }
+    uint32_t pins_offset = rss_bringup_helpers_hal_get_pins_offset();
+
+    return *((uint32_t*)(GPIO0_CMSDK_BASE_S >> pins_offset)) & 0b11;
 }
 
 static void boot_address(struct boot_arm_vector_table *vt)
@@ -68,21 +64,11 @@ static void boot_from_side_band(void)
 
 void rss_run_bringup_helpers_if_requested(void)
 {
-    #ifdef RSS_BRINGUP_BOOT_FROM_VM0_PIN
-    if (check_gpio_pin(RSS_BRINGUP_BOOT_FROM_VM0_PIN)) {
-        boot_from_vm0();
-    }
-    #endif /* RSS_BRINGUP_BOOT_FROM_VM0_PIN */
+    uint8_t gpio_pins_value = check_gpio_pins();
 
-    #ifdef RSS_BRINGUP_BOOT_FROM_QSPI_PIN
-    if (check_gpio_pin(RSS_BRINGUP_BOOT_FROM_QSPI_PIN)) {
-        boot_from_qspi();
+    switch (gpio_pins_value) {
+        case 1: boot_from_vm0();
+        case 2: boot_from_qspi();
+        case 3: boot_from_side_band();
     }
-    #endif /* RSS_BRINGUP_BOOT_FROM_QSPI_PIN */
-
-    #ifdef RSS_BRINGUP_BOOT_FROM_SIDE_BAND_PIN
-    if (check_gpio_pin(RSS_BRINGUP_BOOT_FROM_SIDE_BAND_PIN)) {
-        boot_from_side_band();
-    }
-    #endif /* RSS_BRINGUP_BOOT_FROM_SIDE_BAND_PIN */
 }
