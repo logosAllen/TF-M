@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0745409_4b6cd57e",
+        "filename": "platform/ext/target/arm/rss/rdfremont/cmsis_drivers/rss_expansion_cmsis_driver_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-12-13T16:24:12Z",
+      "side": 1,
+      "message": "I think the RSS_ prefix is unnecessary for all the definitions introduced in this patch. Peripherals can be assumed to be part of RSS unless stated otherwise and most other peripheral defs don\u0027t have the prefix.",
+      "range": {
+        "startLine": 24,
+        "startChar": 37,
+        "endLine": 24,
+        "endChar": 41
+      },
+      "revId": "c797c8f513e7682cb4b5b1747020e6a6a4404ea4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
