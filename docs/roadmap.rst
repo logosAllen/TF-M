@@ -2,12 +2,18 @@
 Roadmap
 #######
 
-TF-M has been under active development since it was launched in Q1'18. It is being designed to include
+TF-M has been under active development since it was launched in Q1'18. It is
+being designed to include
 
 1. Secure boot ensuring integrity of runtime images and responsible for firmware upgrade.
-2. Runtime firmware consisting of TF-M Core responsible for secure isolation, execution and communication aspects. and a set of Secure Services providing services to the Non-Secure and Secure Applications. The secures services currently supported are Secure Storage, Cryptography, Firmware Update, Attestation and Platform Services
+2. Runtime firmware consisting of TF-M Core responsible for secure isolation,
+   execution and communication aspects. and a set of Secure Services providing
+   services to the Non-Secure and Secure Applications. The secures services
+   currently supported are Secure Storage, Cryptography, Firmware Update,
+   Attestation and Platform Services
 
-If you are interested in collaborating on any of the roadmap features or other features, please mail TF-M mailing list
+If you are interested in collaborating on any of the roadmap features or other
+features, please mail TF-M mailing list
 
 ******************
 Supported Features
@@ -39,7 +45,8 @@ CQ4'23
 ******
 - TF-M v1.9 release
 - Mbed TLS 3.5.0, mcuboot 2.0.0 Integration
-- Design, prototype: Supporting multiple clients i.e. TF-M supporting multiple on core and off core clients on Hetrogeneous (e.g. Cortex-A + Cortex-M platforms)
+- Design, prototype: Supporting multiple clients i.e. TF-M supporting multiple on
+  core and off core clients on Hetrogeneous (e.g. Cortex-A + Cortex-M platforms)
 - Demonstrating TLS in Non-Secure using PSA Crypto APIs in TF-M
 - Build System Enhancements - Separate Secure, Non-Secure Builds
 - Mailbox interrupt handling
