@@ -34,6 +34,7 @@ target_compile_definitions(platform_region_defs
         $<$<BOOL:${RSS_BIT_PROGRAMMABLE_OTP}>:RSS_BIT_PROGRAMMABLE_OTP>
         $<$<BOOL:${RSS_USE_ROM_LIB_FROM_SRAM}>:RSS_USE_ROM_LIB_FROM_SRAM>
         $<$<BOOL:${RSS_BRINGUP_OTP_EMULATION}>:RSS_BRINGUP_OTP_EMULATION>
+        RSS_AMOUNT=${RSS_AMOUNT}
 )
 
 #========================= Platform common defs ===============================#
@@ -346,7 +347,6 @@ target_compile_definitions(platform_bl1_1_interface
     INTERFACE
         $<$<BOOL:${TFM_PARTITION_DELEGATED_ATTESTATION}>:RSS_BOOT_KEYS_CCA>
         $<$<BOOL:${TFM_PARTITION_DPE}>:RSS_BOOT_KEYS_DPE>
-        RSS_AMOUNT=${RSS_AMOUNT}
         KMU_CONFIG_EXTERNAL_SECURE_WORD_COPY
         $<$<BOOL:${RSS_ENCRYPTED_OTP_KEYS}>:RSS_ENCRYPTED_OTP_KEYS>
 )
@@ -436,7 +436,6 @@ target_compile_definitions(platform_bl1_2
     PUBLIC
         $<$<BOOL:${TFM_PARTITION_DELEGATED_ATTESTATION}>:RSS_BOOT_KEYS_CCA>
         $<$<BOOL:${TFM_PARTITION_DPE}>:RSS_BOOT_KEYS_DPE>
-        $<$<BOOL:${RSS_AMOUNT}>:RSS_AMOUNT=${RSS_AMOUNT}>
         $<$<BOOL:${PLATFORM_PSA_ADAC_SECURE_DEBUG}>:PLATFORM_PSA_ADAC_SECURE_DEBUG>
 )
 
