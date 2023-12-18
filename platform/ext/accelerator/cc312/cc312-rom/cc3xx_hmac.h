@@ -41,7 +41,7 @@ struct cc3xx_hmac_state_t {
  * @param[in] alg      Underlying hashing algorithm
  * @return cc3xx_err_t
  */
-cc3xx_err_t cc3xx_hmac_set_key(
+cc3xx_err_t cc3xx_lowlevel_hmac_set_key(
     struct cc3xx_hmac_state_t *state,
     const uint8_t *key,
     size_t key_size,
@@ -55,7 +55,7 @@ cc3xx_err_t cc3xx_hmac_set_key(
  * @param[in] data_length Size in bytes of the buffer \param data
  * @return cc3xx_err_t
  */
-cc3xx_err_t cc3xx_hmac_update(
+cc3xx_err_t cc3xx_lowlevel_hmac_update(
     struct cc3xx_hmac_state_t *state,
     const uint8_t *data,
     size_t data_length);
@@ -68,7 +68,7 @@ cc3xx_err_t cc3xx_hmac_update(
  * @param[in] tag_size  Size in bytes of the buffer \param tag
  * @return cc3xx_err_t
  */
-cc3xx_err_t cc3xx_hmac_finish(
+cc3xx_err_t cc3xx_lowlevel_hmac_finish(
     struct cc3xx_hmac_state_t *state,
     uint32_t *tag,
     size_t tag_size);
