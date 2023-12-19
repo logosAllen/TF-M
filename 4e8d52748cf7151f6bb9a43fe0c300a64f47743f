@@ -54,6 +54,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17b27d32_98342b10",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/mhu_wrapper_v3_x.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2023-12-19T17:31:10Z",
+      "side": 1,
+      "message": "Resolved with merge.",
+      "parentUuid": "cd7b3f35_3ead0e50",
+      "revId": "4e8d52748cf7151f6bb9a43fe0c300a64f47743f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29347fcd_44dd380e",
@@ -163,6 +181,30 @@
       "side": 1,
       "message": "I think in-band is the right implementation for these APIs, so I would support replacing it here. It was the original intention of mhu_send_data() and mhu_receive_data() to abstract the streaming of data over a private channel. For shared-memory, there are higher-level considerations like how the shared memory is allocated, whether the originator of the message has permission to access it and mapping/unmapping of ATU regions. These are better handled in higher-layer logic, as done in rss_comms_protocol_pointer_access.c, so the implementation here could be moved to a protocol layer above.",
       "parentUuid": "e5872ca0_7ecc7ead",
+      "range": {
+        "startLine": 296,
+        "startChar": 0,
+        "endLine": 306,
+        "endChar": 41
+      },
+      "revId": "4e8d52748cf7151f6bb9a43fe0c300a64f47743f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6881c4d7_e34a50a2",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/mhu_wrapper_v3_x.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2023-12-19T17:31:10Z",
+      "side": 1,
+      "message": "Merged with Aziz\u0027s patch + some cleanup and fixes.",
+      "parentUuid": "4c147f68_fb442dcf",
       "range": {
         "startLine": 296,
         "startChar": 0,
