@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a6aaf7a_e4efd997",
+        "filename": "platform/ext/target/arm/rss/rdfremont/bl2/boot_hal_bl2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2023-12-19T17:39:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39317e05_a6bd8fcc",
+      "range": {
+        "startLine": 44,
+        "startChar": 40,
+        "endLine": 44,
+        "endChar": 42
+      },
+      "revId": "c1319aa586092ab8144dfe5471a7580980f9de10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80292471_28e8f853",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-13T18:30:23Z",
       "side": 1,
       "message": "This seems like an odd place to put this. As far as I can see, the comms ATU region should only be required at runtime, so not sure it needs to be here in the bootloader?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 71
+      },
+      "revId": "c1319aa586092ab8144dfe5471a7580980f9de10",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b358fa4_ada01505",
+        "filename": "platform/ext/target/arm/rss/rdfremont/bl2/boot_hal_bl2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2023-12-19T17:39:16Z",
+      "side": 1,
+      "message": "This is no longer needed as MHUv3 is inband.",
+      "parentUuid": "80292471_28e8f853",
       "range": {
         "startLine": 46,
         "startChar": 0,
