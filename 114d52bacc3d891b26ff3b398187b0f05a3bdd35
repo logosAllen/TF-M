@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79281d3d_3ff60409",
+        "filename": "platform/ext/target/arm/rss/rdfremont/rss_memory_sizes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2023-12-19T17:37:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "baf22aeb_fa702ee9",
+      "range": {
+        "startLine": 26,
+        "startChar": 37,
+        "endLine": 26,
+        "endChar": 44
+      },
+      "revId": "114d52bacc3d891b26ff3b398187b0f05a3bdd35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbbe5750_88c97625",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-13T16:57:25Z",
       "side": 1,
       "message": "It was changed to 0x60 recently",
+      "range": {
+        "startLine": 40,
+        "startChar": 35,
+        "endLine": 40,
+        "endChar": 39
+      },
+      "revId": "114d52bacc3d891b26ff3b398187b0f05a3bdd35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39bf8c59_951c0599",
+        "filename": "platform/ext/target/arm/rss/rdfremont/rss_memory_sizes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2023-12-19T17:37:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbbe5750_88c97625",
       "range": {
         "startLine": 40,
         "startChar": 35,
