@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51d57d62_48ed3a49",
+        "filename": "platform/ext/target/arm/rss/rdfremont/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2023-12-19T17:41:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "806ea83e_7355a93d",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 0
+      },
+      "revId": "8feb2a331a3ec2dc447c0fa03db70654e336af01",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76f67f1e_81475be1",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-14T15:12:43Z",
       "side": 1,
       "message": "This source is added unconditionally above, so this won\u0027t have an effect. I think it\u0027s better to compile it unconditionally anyway, and guard any MHUv3 parts with ifdefs in the code since the boot hal is likely to have other uses than MHU.",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 0
+      },
+      "revId": "8feb2a331a3ec2dc447c0fa03db70654e336af01",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf2b0525_a5502dcd",
+        "filename": "platform/ext/target/arm/rss/rdfremont/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2023-12-19T17:41:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76f67f1e_81475be1",
       "range": {
         "startLine": 129,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff2f1f2c_a88ab110",
+        "filename": "platform/ext/target/arm/rss/rdfremont/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2023-12-19T17:41:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53f5e4d3_9f53ae71",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 5
+      },
+      "revId": "8feb2a331a3ec2dc447c0fa03db70654e336af01",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ed7f79f_546238c1",
@@ -83,6 +155,24 @@
       "writtenOn": "2023-12-14T15:12:43Z",
       "side": 1,
       "message": "You also need the tests config since recent changes. See the TC plat for how to add an empty one that just uses the common version.",
+      "revId": "8feb2a331a3ec2dc447c0fa03db70654e336af01",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8b36ec9_27abe32f",
+        "filename": "platform/ext/target/arm/rss/rdfremont/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2023-12-19T17:41:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ed7f79f_546238c1",
       "revId": "8feb2a331a3ec2dc447c0fa03db70654e336af01",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -110,6 +200,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a395027_983a23e6",
+        "filename": "platform/ext/target/arm/rss/rdfremont/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2023-12-19T17:41:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "572ee171_9e5ec027",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 42
+      },
+      "revId": "8feb2a331a3ec2dc447c0fa03db70654e336af01",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36a451af_e93bb22b",
@@ -123,6 +237,30 @@
       "writtenOn": "2023-12-14T15:12:43Z",
       "side": 1,
       "message": "cpuarch",
+      "range": {
+        "startLine": 8,
+        "startChar": 13,
+        "endLine": 8,
+        "endChar": 20
+      },
+      "revId": "8feb2a331a3ec2dc447c0fa03db70654e336af01",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdd40698_87b5a784",
+        "filename": "platform/ext/target/arm/rss/rdfremont/cpuarch.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2023-12-19T17:41:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36a451af_e93bb22b",
       "range": {
         "startLine": 8,
         "startChar": 13,
