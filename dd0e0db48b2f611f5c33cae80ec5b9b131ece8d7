@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f33a0c6a_0aeb8216",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/integrity_checker_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-12-19T15:15:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e30c4287_e4fdb6e4",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 45
+      },
+      "revId": "dd0e0db48b2f611f5c33cae80ec5b9b131ece8d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cccb5747_2c47cbfd",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-07T18:06:45Z",
       "side": 1,
       "message": "It is not a trivial function, and used twice. I would leave it to compiler to decide whether to inline.",
+      "range": {
+        "startLine": 98,
+        "startChar": 7,
+        "endLine": 98,
+        "endChar": 14
+      },
+      "revId": "dd0e0db48b2f611f5c33cae80ec5b9b131ece8d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2518e84b_5ba1ebfc",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/integrity_checker_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-12-19T15:15:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cccb5747_2c47cbfd",
       "range": {
         "startLine": 98,
         "startChar": 7,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0406024_33296d0c",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/integrity_checker_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-12-19T15:15:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8e755f0_b6f5c270",
+      "range": {
+        "startLine": 118,
+        "startChar": 7,
+        "endLine": 118,
+        "endChar": 13
+      },
+      "revId": "dd0e0db48b2f611f5c33cae80ec5b9b131ece8d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "746756f5_296d2927",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-12-07T18:06:45Z",
       "side": 1,
       "message": "uintptr_t",
+      "range": {
+        "startLine": 66,
+        "startChar": 10,
+        "endLine": 66,
+        "endChar": 18
+      },
+      "revId": "dd0e0db48b2f611f5c33cae80ec5b9b131ece8d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10fa75c2_e087bdfe",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/integrity_checker_drv.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-12-19T15:15:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "746756f5_296d2927",
       "range": {
         "startLine": 66,
         "startChar": 10,
