@@ -22,6 +22,30 @@
       },
       "revId": "bb0740d29fed956b4f86ccc77c312eb2e58149cc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fdc7123_bd1f280e",
+        "filename": "platform/ext/target/arm/rss/common/otp_lcm.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-12-19T15:16:01Z",
+      "side": 1,
+      "message": "I\u0027ve moved this bit of the change to a different patch, since it currently doesn\u0027t work on the FVP and in any case it\u0027s a bit tangential to the runtime OTP encryption key",
+      "parentUuid": "4d210953_5c5bd4f4",
+      "range": {
+        "startLine": 376,
+        "startChar": 30,
+        "endLine": 376,
+        "endChar": 49
+      },
+      "revId": "bb0740d29fed956b4f86ccc77c312eb2e58149cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
