@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c74fc2f_68f48606",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/mhu.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2023-12-19T17:29:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "471b51c9_a762ec0e",
+      "range": {
+        "startLine": 122,
+        "startChar": 47,
+        "endLine": 122,
+        "endChar": 49
+      },
+      "revId": "b4d60af33d32fc5510c25ad8043cad51cd93f27f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e13dba51_d3a7e106",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-07T12:25:59Z",
       "side": 1,
       "message": "This is redundant, it does the same in both paths",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 0
+      },
+      "revId": "b4d60af33d32fc5510c25ad8043cad51cd93f27f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9713858a_4fda5d7b",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/mhu_wrapper_v2_x.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2023-12-19T17:29:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e13dba51_d3a7e106",
       "range": {
         "startLine": 107,
         "startChar": 0,
