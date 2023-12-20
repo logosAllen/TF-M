@@ -34,6 +34,24 @@
       "parentUuid": "a88ca50f_34ee6056",
       "revId": "3526b60f5ff7a1cc34b62d1d55fb944b2dc74273",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f425b60_44d557f5",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/mhu_wrapper_v3_x.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2023-12-20T17:00:40Z",
+      "side": 1,
+      "message": "This is fair, I think it was originally done to ensure there was no random data there, but I think it should be an initialized register so that shouldn\u0027t matter.",
+      "parentUuid": "aef4e62a_2a63f1d2",
+      "revId": "3526b60f5ff7a1cc34b62d1d55fb944b2dc74273",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
