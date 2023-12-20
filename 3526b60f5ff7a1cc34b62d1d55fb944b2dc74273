@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a88ca50f_34ee6056",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/mhu_wrapper_v3_x.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1001122
+      },
+      "writtenOn": "2023-12-20T08:18:52Z",
+      "side": 1,
+      "message": "I think it should be mhu_v3_x_doorbell_mask_set instead of mhu_v3_x_doorbell_clear..\nIf a message is currently pending and we clear the channels during the init, we will lose the message.",
+      "revId": "3526b60f5ff7a1cc34b62d1d55fb944b2dc74273",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
