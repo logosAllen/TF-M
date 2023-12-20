@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8994a19f_e036579e",
+        "filename": "platform/ext/target/arm/rss/common/device/config/device_cfg_ns.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-12-20T17:08:27Z",
+      "side": 1,
+      "message": "It is not strictly needed in this case because it only affects function name mangling and this file should not have any functions declared in it. Most platform files seem to follow the pattern of only declaring extern C if they have functions, so I would not change it in one case only.",
+      "parentUuid": "8a3148ef_2dc363f9",
+      "revId": "03160104c9c357dfdb01cc2a80998532b527264e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63894367_caca14ef",
         "filename": "platform/ext/target/arm/rss/common/device/config/device_cfg_ns.h",
         "patchSetId": 3
@@ -31,6 +49,30 @@
       "writtenOn": "2023-12-20T09:25:48Z",
       "side": 1,
       "message": "Is RSS Debug UART config access required from NSPE?",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 28
+      },
+      "revId": "03160104c9c357dfdb01cc2a80998532b527264e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "130c613b_a8e6b940",
+        "filename": "platform/ext/target/arm/rss/common/device/config/device_cfg_ns.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-12-20T17:08:27Z",
+      "side": 1,
+      "message": "Yes, NS main calls stdio_init() which needs these definitions to init UART for printing",
+      "parentUuid": "63894367_caca14ef",
       "range": {
         "startLine": 36,
         "startChar": 8,
