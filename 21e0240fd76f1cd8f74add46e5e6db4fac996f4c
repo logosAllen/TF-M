@@ -16,6 +16,24 @@
       "message": "Moved the set trustzone to after config.cmake as it is not a cached variable and is set as not a cached variable in other cmake files.",
       "revId": "21e0240fd76f1cd8f74add46e5e6db4fac996f4c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b56714a1_8d483dd4",
+        "filename": "platform/ext/target/arm/rss/rdfremont/config.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-12-21T14:49:15Z",
+      "side": 1,
+      "message": "Please can you put this if() in the common config, to replace the unconditional set() of CONFIG_TFM_USE_TRUSTZONE. It should be generally useful.",
+      "parentUuid": "40159b13_3bf3bee5",
+      "revId": "21e0240fd76f1cd8f74add46e5e6db4fac996f4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
