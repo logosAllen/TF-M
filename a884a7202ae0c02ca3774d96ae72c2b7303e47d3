@@ -46,6 +46,30 @@
       },
       "revId": "a884a7202ae0c02ca3774d96ae72c2b7303e47d3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69dbcbb8_fc1074f3",
+        "filename": "cmake/spe-CMakeLists.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-12-21T14:44:09Z",
+      "side": 1,
+      "message": "In the latest PS, I have removed this config variable from TF-M and instead created two NS API libraries for TZ and mailbox, based on existing CONFIG_TZ/MAILBOX_AGENT config variables. Then tf-m-tests needs to choose which library to link against based on its own config, so the coupling is reduced.",
+      "parentUuid": "d52b50e1_03cbccf7",
+      "range": {
+        "startLine": 38,
+        "startChar": 19,
+        "endLine": 38,
+        "endChar": 37
+      },
+      "revId": "a884a7202ae0c02ca3774d96ae72c2b7303e47d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
