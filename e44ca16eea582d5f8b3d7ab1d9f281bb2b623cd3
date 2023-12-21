@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da2db2f7_6df4cbc5",
+        "filename": "platform/ext/target/arm/rss/common/native_drivers/mhu_wrapper_v3_x.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1001122
+      },
+      "writtenOn": "2023-12-21T08:18:40Z",
+      "side": 1,
+      "message": "Redundant comment..\n/* Mask all channels except the notifying channel */\nand \n/* Mask interrupts on channels used for data */\n\nI think we should keep just one, or a combination of both.. Such as\n/* Mask interrupts on all channels except the notifying channel */",
+      "revId": "e44ca16eea582d5f8b3d7ab1d9f281bb2b623cd3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "971ba85d_cf611368",
         "filename": "platform/ext/target/arm/rss/common/native_drivers/mhu_wrapper_v3_x.c",
         "patchSetId": 6
