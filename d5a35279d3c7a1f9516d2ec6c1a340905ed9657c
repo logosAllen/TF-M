@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d6b0903_463c057e",
+        "filename": "platform/ext/target/arm/drivers/sam/sam_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-12-21T17:19:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03efe1e3_dc08a3d7",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 2
+      },
+      "revId": "d5a35279d3c7a1f9516d2ec6c1a340905ed9657c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c88f2ffe_f6622db5",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-21T12:31:38Z",
       "side": 1,
       "message": "Might be better to use CMSIS __IOMs, to align with other drivers",
+      "range": {
+        "startLine": 63,
+        "startChar": 10,
+        "endLine": 63,
+        "endChar": 18
+      },
+      "revId": "d5a35279d3c7a1f9516d2ec6c1a340905ed9657c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7261e7b_3658ff9c",
+        "filename": "platform/ext/target/arm/drivers/sam/sam_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-12-21T17:19:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c88f2ffe_f6622db5",
       "range": {
         "startLine": 63,
         "startChar": 10,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6c4956b_5fe6d41a",
+        "filename": "platform/ext/target/arm/drivers/sam/sam_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-12-21T17:19:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfef5d33_9cf01d34",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 2
+      },
+      "revId": "d5a35279d3c7a1f9516d2ec6c1a340905ed9657c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d16aad57_698f3243",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-12-21T12:31:38Z",
       "side": 1,
       "message": "Might be easier to use regs here instead of the offsetof",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 2
+      },
+      "revId": "d5a35279d3c7a1f9516d2ec6c1a340905ed9657c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c91c8ebf_3ae398ca",
+        "filename": "platform/ext/target/arm/drivers/sam/sam_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-12-21T17:19:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d16aad57_698f3243",
       "range": {
         "startLine": 125,
         "startChar": 0,
@@ -142,6 +238,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f1ad80d0_435c1f58",
+        "filename": "platform/ext/target/arm/drivers/sam/sam_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-12-21T17:19:10Z",
+      "side": 1,
+      "message": "Did you mean this comment for sam_set_watchdog_counter_initial_value? For the samrrls register it is just a response number (0, 1, 2, 3,...), whereas for the watchdog it is a bitfield.",
+      "parentUuid": "d2b4e08b_e77bb87e",
+      "range": {
+        "startLine": 173,
+        "startChar": 59,
+        "endLine": 173,
+        "endChar": 76
+      },
+      "revId": "d5a35279d3c7a1f9516d2ec6c1a340905ed9657c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d20988da_26b2949c",
         "filename": "platform/ext/target/arm/drivers/sam/sam_drv.c",
         "patchSetId": 1
@@ -165,6 +285,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ffc1eefe_671baaae",
+        "filename": "platform/ext/target/arm/drivers/sam/sam_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-12-21T17:19:10Z",
+      "side": 1,
+      "message": "Hmm, the thing is that you have to inspect the sames register to see which event(s) actually caused the interrupt. I could though put a call here to some platform-defined function like sam_plat_handle_event(event_id) for each pending event, and then leave an empty implementation in RSS. Sound okay?",
+      "parentUuid": "d20988da_26b2949c",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 2
+      },
+      "revId": "d5a35279d3c7a1f9516d2ec6c1a340905ed9657c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14cb7cc7_670cae46",
         "filename": "platform/ext/target/arm/drivers/sam/sam_drv.h",
         "patchSetId": 1
@@ -176,6 +320,30 @@
       "writtenOn": "2023-12-21T12:31:38Z",
       "side": 1,
       "message": "Might be better as an enum - it\u0027d mean the functions can have a better type signature as well",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 2
+      },
+      "revId": "d5a35279d3c7a1f9516d2ec6c1a340905ed9657c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7c427d9_5f848049",
+        "filename": "platform/ext/target/arm/drivers/sam/sam_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2023-12-21T17:19:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14cb7cc7_670cae46",
       "range": {
         "startLine": 33,
         "startChar": 0,
