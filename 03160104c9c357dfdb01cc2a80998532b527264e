@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50caa08a_6689290f",
+        "filename": "platform/ext/target/arm/rss/common/device/config/device_cfg_ns.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-12-21T11:36:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8994a19f_e036579e",
+      "revId": "03160104c9c357dfdb01cc2a80998532b527264e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63894367_caca14ef",
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "Yes, NS main calls stdio_init() which needs these definitions to init UART for printing",
       "parentUuid": "63894367_caca14ef",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 28
+      },
+      "revId": "03160104c9c357dfdb01cc2a80998532b527264e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f29118b7_9b21b655",
+        "filename": "platform/ext/target/arm/rss/common/device/config/device_cfg_ns.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-12-21T11:36:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "130c613b_a8e6b940",
       "range": {
         "startLine": 36,
         "startChar": 8,
