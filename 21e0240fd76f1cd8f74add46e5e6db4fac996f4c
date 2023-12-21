@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40159b13_3bf3bee5",
+        "filename": "platform/ext/target/arm/rss/rdfremont/config.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2023-12-21T13:28:21Z",
+      "side": 1,
+      "message": "Moved the set trustzone to after config.cmake as it is not a cached variable and is set as not a cached variable in other cmake files.",
+      "revId": "21e0240fd76f1cd8f74add46e5e6db4fac996f4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
