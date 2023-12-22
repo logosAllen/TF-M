@@ -262,6 +262,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "92b9be5f_3730fcf2",
+        "filename": "platform/ext/target/arm/drivers/sam/sam_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-12-22T09:34:05Z",
+      "side": 1,
+      "message": "Ah yes I have confused this. I think it would be neater if we unified the type of the arguments though. If you look at the subsequent patch the bitfield construction is fairly hard to understand. I\u0027m not sure what is better though, the list is a bit difficult to construct, but if we have the type as a bitfield it means we need a function in `sam_set_event_response` to work out which index in the bitfield is set to convert it back",
+      "parentUuid": "f1ad80d0_435c1f58",
+      "range": {
+        "startLine": 173,
+        "startChar": 59,
+        "endLine": 173,
+        "endChar": 76
+      },
+      "revId": "d5a35279d3c7a1f9516d2ec6c1a340905ed9657c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d20988da_26b2949c",
         "filename": "platform/ext/target/arm/drivers/sam/sam_drv.c",
         "patchSetId": 1
@@ -297,6 +321,30 @@
       "side": 1,
       "message": "Hmm, the thing is that you have to inspect the sames register to see which event(s) actually caused the interrupt. I could though put a call here to some platform-defined function like sam_plat_handle_event(event_id) for each pending event, and then leave an empty implementation in RSS. Sound okay?",
       "parentUuid": "d20988da_26b2949c",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 2
+      },
+      "revId": "d5a35279d3c7a1f9516d2ec6c1a340905ed9657c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0984a982_ef0ba106",
+        "filename": "platform/ext/target/arm/drivers/sam/sam_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2023-12-22T09:34:05Z",
+      "side": 1,
+      "message": "Ah yes I see. Potentially we should have a function which allows you to register an event handler (and have a table of function pointers) with the SAM instead of having a hardcoded function name, since that seems more general.",
+      "parentUuid": "ffc1eefe_671baaae",
       "range": {
         "startLine": 215,
         "startChar": 0,
