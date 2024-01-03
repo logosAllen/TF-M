@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "712e990c_15ca2b7f",
+        "filename": "platform/ext/target/arm/rss/common/target_cfg.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-01-03T17:48:50Z",
+      "side": 1,
+      "message": "This function is from CMSIS and it does not use any priority definitions so I would probably leave it as usual CMSIS way of doing it.",
+      "parentUuid": "4c20496f_7a926fd5",
+      "range": {
+        "startLine": 261,
+        "startChar": 52,
+        "endLine": 261,
+        "endChar": 53
+      },
+      "revId": "bc8be6b030e918e46257a4a3de8547bfaecee06a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ef35b44_48ec5546",
         "filename": "platform/ext/target/arm/rss/common/target_cfg.c",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-29T12:10:45Z",
       "side": 1,
       "message": "Magic number?",
+      "range": {
+        "startLine": 274,
+        "startChar": 63,
+        "endLine": 274,
+        "endChar": 66
+      },
+      "revId": "bc8be6b030e918e46257a4a3de8547bfaecee06a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80a18eb3_f2e21bc6",
+        "filename": "platform/ext/target/arm/rss/common/target_cfg.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-01-03T17:48:50Z",
+      "side": 1,
+      "message": "Have added response definitions that can be ORed together now",
+      "parentUuid": "1ef35b44_48ec5546",
       "range": {
         "startLine": 274,
         "startChar": 63,
