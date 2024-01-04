@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02bfa9e1_84b9379e",
+        "filename": "platform/ext/target/arm/rss/common/device/source/device_definition.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2024-01-04T10:21:16Z",
+      "side": 1,
+      "message": "Just out of curiosity, where do we map event handlers to event. sam_register_event_handler() ?",
+      "range": {
+        "startLine": 591,
+        "startChar": 0,
+        "endLine": 591,
+        "endChar": 26
+      },
+      "revId": "65a476c6784146010fd26b1a545b2822a9e8b82f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
