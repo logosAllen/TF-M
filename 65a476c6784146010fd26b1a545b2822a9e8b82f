@@ -70,6 +70,30 @@
       },
       "revId": "65a476c6784146010fd26b1a545b2822a9e8b82f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15b70cbf_81a0ce5a",
+        "filename": "platform/ext/target/arm/rss/common/device/source/device_definition.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-01-05T14:35:44Z",
+      "side": 1,
+      "message": "Good question, at the moment we don\u0027t have any event handlers so no functions are registered in the table. I\u0027m still not sure exactly which events we would want to try to handle without resetting, so I have left it open for future use. The sam_handle_event() function always checks if the handler is null and just clears the event if it is, so it\u0027s okay to leave it empty, just means the code does nothing other than clear events.",
+      "parentUuid": "3b53cd6f_4b53a48a",
+      "range": {
+        "startLine": 591,
+        "startChar": 0,
+        "endLine": 591,
+        "endChar": 26
+      },
+      "revId": "65a476c6784146010fd26b1a545b2822a9e8b82f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
