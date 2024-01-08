@@ -29,14 +29,6 @@ enum tfm_plat_err_t __attribute__((section("DO_PROVISION"))) do_provision(void) 
         return err;
     }
 
-    err = tfm_plat_otp_write(PLAT_OTP_ID_RSS_ID,
-                             sizeof(data.rss_id),
-                             (const uint8_t *)&data.rss_id);
-    if (err != TFM_PLAT_ERR_SUCCESS) {
-        return err;
-    }
-
-
     err = tfm_plat_otp_write(PLAT_OTP_ID_GUK,
                              sizeof(data.guk),
                              data.guk);
@@ -75,13 +67,6 @@ enum tfm_plat_err_t __attribute__((section("DO_PROVISION"))) do_provision(void) 
     err = tfm_plat_otp_write(PLAT_OTP_ID_SAM_CONFIG,
                              sizeof(data.sam_config),
                              (uint8_t*)&data.sam_config);
-    if (err != TFM_PLAT_ERR_SUCCESS) {
-        return err;
-    }
-
-    err = tfm_plat_otp_write(PLAT_OTP_ID_SCP_DATA,
-                             sizeof(data.scp_data),
-                             (uint8_t*)&data.scp_data);
     if (err != TFM_PLAT_ERR_SUCCESS) {
         return err;
     }
