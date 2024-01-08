@@ -57,7 +57,6 @@ __PACKED_STRUCT plat_user_area_layout_t {
              */
                 uint32_t sam_configuration[OTP_SAM_CONFIGURATION_SIZE / sizeof(uint32_t)];
                 uint32_t cca_system_properties;
-                uint32_t rss_id;
 
                 uint32_t scp_data[OTP_SCP_DATA_SIZE / sizeof(uint32_t)];
 
@@ -84,6 +83,7 @@ __PACKED_STRUCT plat_user_area_layout_t {
 
                 uint32_t dm_config_flags;
 
+                uint32_t rss_id;
 #if RSS_AMOUNT > 1
                 uint32_t rss_to_rss_sender_routing_table[RSS_AMOUNT];
                 uint32_t rss_to_rss_reciever_routing_table[RSS_AMOUNT];
