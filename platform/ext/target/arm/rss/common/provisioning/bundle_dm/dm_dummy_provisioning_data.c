@@ -69,6 +69,8 @@
 #endif /* MCUBOOT_SIGNATURE_TYPE */
 
 const struct dm_provisioning_data data = {
+    /* RSS ID */
+    0,
     /* RSS to RSS sender table */
     {},
     /* RSS to RSS receiver table */
