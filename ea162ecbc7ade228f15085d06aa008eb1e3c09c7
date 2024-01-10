@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2b5f78f_1e57e5af",
+        "filename": "platform/ext/target/arm/rss/common/dpe/dpe_plat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-01-10T14:45:57Z",
+      "side": 1,
+      "message": "I think it would be nicer API design to return an error code and let the partition decide what to do. If this is called in its init function, then it can return an error from that function and it will have the same effect of panicking the partition.",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 20
+      },
+      "revId": "ea162ecbc7ade228f15085d06aa008eb1e3c09c7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
