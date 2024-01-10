@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "475865ae_379ff1b0",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_hash.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-01-10T10:17:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e99fbf44_f769a15b",
+      "range": {
+        "startLine": 69,
+        "startChar": 12,
+        "endLine": 69,
+        "endChar": 35
+      },
+      "revId": "ebadda59980b15923d2ad8f417337f9da1f2770e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8138a34_6c476e3a",
@@ -61,6 +85,30 @@
       "writtenOn": "2023-12-06T12:44:07Z",
       "side": 1,
       "message": "And these would be _lowlevel_init and _lowlevel_free",
+      "range": {
+        "startLine": 17,
+        "startChar": 11,
+        "endLine": 17,
+        "endChar": 27
+      },
+      "revId": "ebadda59980b15923d2ad8f417337f9da1f2770e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94586eb8_4f2de0ec",
+        "filename": "platform/ext/accelerator/cc312/cc312_rom_crypto_hw.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-01-10T10:17:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8138a34_6c476e3a",
       "range": {
         "startLine": 17,
         "startChar": 11,
