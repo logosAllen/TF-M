@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022-2023, Arm Limited. All rights reserved.
+ * Copyright (c) 2022-2024, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -10,19 +10,66 @@
 
 #include <stdint.h>
 
-#include "boot_hal.h"
+#include "rss_kmu_slot_ids.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
+#ifndef SIC_BOOT_ERR_BASE
+#define SIC_BOOT_ERR_BASE   0x40000000
+#endif /* !SIC_BOOT_ERR_BASE */
+
+enum sic_boot_err_t
+{
+    SIC_BOOT_SUCCESS = 0,
+    SIC_BOOT_INVALID_REGION = (SIC_BOOT_ERR_BASE + 0x01),
+    SIC_BOOT_INVALID_ALIGNMENT,
+    SIC_BOOT_ERR_AUTH_INIT,
+    SIC_BOOT_ERR_AUTH_SETUP,
+    SIC_BOOT_ERR_DECR_INIT,
+    SIC_BOOT_ERR_DECR_SETUP,
+    SIC_BOOT_ERR_DECRKEY_EX,
+    SIC_BOOT_ERR_ENABLE,
+};
+
 /**
  * \brief                  Initialise Secure I-Cache, and begin configuration.
  *
- * \return                 0 if operation completed successfully, another value
- *                         on error.
+ * \return                 0 if operation completed successfully.
+ *                         another value on error
  */
-int sic_boot_init(void);
+enum sic_boot_err_t sic_boot_init(void);
+
+/**
+ * \brief               Setup SIC Authentication and Decryption engines for a
+ *                      firmware image in SIC address space.
+ * \note                Assumes that the XIP firmware image is already mapped
+ *                      to SIC region by the ATU.
+ * \param[in] sictbl    XIP table address.
+ * \param[in] img_addr  Address of firmware image in Secure I-Cache region.
+ * \param[in] img_size  Size of firmware image in Secure I-Cache region.
+ * \param[in] key       Key slot to use for decryption \ref{rss_kmu_slot_ids.h}.
+ * \return              int
+ *                      = 0 on success.
+ *                      another value on error
+ */
+enum sic_boot_err_t sic_boot_setup_auth_and_decrypt(uint32_t sictbl,
+                                    uint32_t img_addr,
+                                    uint32_t img_size,
+                                    uint8_t region_idx,
+                                    enum rss_kmu_slot_id_t key);
+
+/**
+ * \brief           Enable Secure I-cache Athentication and Decryption engine.
+ *
+ * \return          int
+ *                  = 0 on success.
+ *                  another value on error
+ */
+enum sic_boot_err_t sic_boot_enable_auth_and_decrypt(void);
+
+#ifdef RSS_USE_HOST_FLASH /* unchanged for compatibility */
 
 /**
  * \brief                        Perform post-image-load steps to setup SIC,
@@ -37,7 +84,7 @@ int sic_boot_init(void);
  * \return                       0 if operation completed successfully, another
  *                               value on error.
  */
-int sic_boot_post_load(uint32_t image_id, uint32_t image_load_offset);
+enum sic_boot_err_t sic_boot_post_load(uint32_t image_id, uint32_t image_load_offset);
 
 /**
  * \brief                  Perform SIC configuration that needs to be run just
@@ -51,7 +98,9 @@ int sic_boot_post_load(uint32_t image_id, uint32_t image_load_offset);
  * \return                 0 if operation completed successfully, another value
  *                         on error.
  */
-int sic_boot_pre_quit(struct boot_arm_vector_table **vt_cpy);
+enum sic_boot_err_t sic_boot_pre_quit(struct boot_arm_vector_table **vt_cpy);
+
+#endif /* RSS_USE_HOST_FLASH */
 
 #ifdef __cplusplus
 }
