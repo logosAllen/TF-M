@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9e127c5_05763329",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/psa_driver_api/src/cc3xx_psa_aead.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-01-11T12:46:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35d8c653_a137bfa5",
+      "range": {
+        "startLine": 737,
+        "startChar": 52,
+        "endLine": 737,
+        "endChar": 82
+      },
+      "revId": "3231afb1f2ba3b6c7ec1e57bc3d80b8c0e65d4b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ee971cf_2884b9ab",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-12T15:58:21Z",
       "side": 1,
       "message": "Does this need to be validated against the size of the buffer to prevent overflows?",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 35
+      },
+      "revId": "3231afb1f2ba3b6c7ec1e57bc3d80b8c0e65d4b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80d4ca77_6e6d5a29",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-01-11T12:46:56Z",
+      "side": 1,
+      "message": "This should be validated already on line 53: \n\nbad |\u003d padding_len \u003e buf_size; /* Can\u0027t be greater than the buffer itself */",
+      "parentUuid": "2ee971cf_2884b9ab",
       "range": {
         "startLine": 49,
         "startChar": 4,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9107da6f_0df52333",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-01-11T12:46:56Z",
+      "side": 1,
+      "message": "here we would be reading anyway just buf, which contains decrypted data (not sensitive material). Plus in any case we won\u0027t read past buf_size in the loop at line 61",
+      "parentUuid": "601543be_45a2eb82",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 2
+      },
+      "revId": "3231afb1f2ba3b6c7ec1e57bc3d80b8c0e65d4b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb3a241b_ecf8b8a4",
         "filename": "platform/ext/accelerator/cc312/cc312-rom/psa_driver_api/src/cc3xx_psa_cipher.c",
         "patchSetId": 8
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "abe584d8_b36a07a9",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-01-11T12:46:56Z",
+      "side": 1,
+      "message": "it was done years ago initially, but can have another go. It\u0027s the same approach used in mbed tls padding removal code by the way.",
+      "parentUuid": "bb3a241b_ecf8b8a4",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 2
+      },
+      "revId": "3231afb1f2ba3b6c7ec1e57bc3d80b8c0e65d4b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e633335_134087b4",
         "filename": "platform/ext/accelerator/cc312/cc312-rom/psa_driver_api/src/cc3xx_psa_cipher.c",
         "patchSetId": 8
@@ -106,6 +202,30 @@
       "writtenOn": "2023-12-12T15:58:21Z",
       "side": 1,
       "message": "Have you checked the compiler isn\u0027t clever enough to work out this trick and de-constant-time the output binary, particularly at higher optimization levels?",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 63,
+        "endChar": 5
+      },
+      "revId": "3231afb1f2ba3b6c7ec1e57bc3d80b8c0e65d4b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd6baf00_643a7a14",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-01-11T12:46:56Z",
+      "side": 1,
+      "message": "can have another look at this",
+      "parentUuid": "8e633335_134087b4",
       "range": {
         "startLine": 61,
         "startChar": 4,

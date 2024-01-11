@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e010faab_7a76ff43",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/psa_driver_api/cc3xx.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-01-11T12:46:56Z",
+      "side": 1,
+      "message": "ah this is just a trick that I used in the past to get it described into the output of Doxygen. If you notice these are all defined but protected in the __DOXYGEN_ONLY__ guard, so it\u0027s just to get them in the output but they don\u0027t play a role in the actual built code",
+      "parentUuid": "1ecaa93f_34f1640d",
+      "range": {
+        "startLine": 53,
+        "startChar": 8,
+        "endLine": 53,
+        "endChar": 44
+      },
+      "revId": "58e94096e701c07658714efa2cf69aa52edd9cd5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bc3a5b8e_466e348c",
         "filename": "platform/ext/accelerator/cc312/cc312-rom/psa_driver_api/include/cc3xx_crypto_primitives.h",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-12T15:58:21Z",
       "side": 1,
       "message": "Why do we need these? I don\u0027t see a reason we can\u0027t expose the underlying operation types to the layer above",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 2
+      },
+      "revId": "58e94096e701c07658714efa2cf69aa52edd9cd5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65289790_e7a301bf",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/psa_driver_api/include/cc3xx_crypto_primitives.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-01-11T12:46:56Z",
+      "side": 1,
+      "message": "This is the way we use to organize the PSA API layer in the old driver. A private header with the structure definitions, and a public one (this one) just with the declarations. It was meant to provide encapsulation of the implementation details of the driver structures from just users of it. It\u0027s not required per se, but it looked a good measure (at the time) to disallow messing up with structure internals when they were not really required (for example for all those modules that handle a pointer to a structure and do not dereference it). But we can just get rid of this I guess if it is just become overkill...",
+      "parentUuid": "bc3a5b8e_466e348c",
       "range": {
         "startLine": 25,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b8b101c_dd6099be",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/psa_driver_api/include/cc3xx_psa_random.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-01-11T12:46:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c2bf1bc_297da3df",
+      "range": {
+        "startLine": 69,
+        "startChar": 54,
+        "endLine": 73,
+        "endChar": 3
+      },
+      "revId": "58e94096e701c07658714efa2cf69aa52edd9cd5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f79e33c_e81aa96f",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-12-12T15:58:21Z",
       "side": 1,
       "message": "I think the new pattern is to always use this, and it\u0027ll switch implementation under the hood",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 32
+      },
+      "revId": "58e94096e701c07658714efa2cf69aa52edd9cd5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5e2ecb7_3da81d89",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/psa_driver_api/src/cc3xx_internal_cipher.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-01-11T12:46:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f79e33c_e81aa96f",
       "range": {
         "startLine": 91,
         "startChar": 4,
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75a06b80_7ffeb592",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/psa_driver_api/src/cc3xx_internal_cipher.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-01-11T12:46:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85e3a870_faa95649",
+      "range": {
+        "startLine": 199,
+        "startChar": 4,
+        "endLine": 199,
+        "endChar": 10
+      },
+      "revId": "58e94096e701c07658714efa2cf69aa52edd9cd5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "defe295f_a6e66c9b",
@@ -139,6 +259,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "396110f0_df77c4a8",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/psa_driver_api/src/cc3xx_internal_cipher.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-01-11T12:46:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "defe295f_a6e66c9b",
+      "range": {
+        "startLine": 473,
+        "startChar": 0,
+        "endLine": 473,
+        "endChar": 2
+      },
+      "revId": "58e94096e701c07658714efa2cf69aa52edd9cd5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ec28dc0_7b0d974c",
@@ -152,6 +296,30 @@
       "writtenOn": "2023-12-12T15:58:21Z",
       "side": 1,
       "message": "likewise here,and anywhere else we read or write the keystream",
+      "range": {
+        "startLine": 509,
+        "startChar": 0,
+        "endLine": 509,
+        "endChar": 2
+      },
+      "revId": "58e94096e701c07658714efa2cf69aa52edd9cd5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82cb23ca_a61ddd40",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/psa_driver_api/src/cc3xx_internal_cipher.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-01-11T12:46:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ec28dc0_7b0d974c",
       "range": {
         "startLine": 509,
         "startChar": 0,
@@ -187,6 +355,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c0761cc6_b06be34f",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-01-11T12:46:56Z",
+      "side": 1,
+      "message": "Not sure I understand: line 50 here is just returning the length of the actual valid payload output, let\u0027s say if buf is as follows:\n\nX X X X P P P P P P\n\nbuf_size would be 10 and *out_len would be 4. This is just a buffer of decrypted data plus padding at the end (P). But we\u0027re not really going out of bounds for buf.",
+      "parentUuid": "cc7dc353_310ab036",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 2
+      },
+      "revId": "58e94096e701c07658714efa2cf69aa52edd9cd5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1862b871_ff16f5f5",
         "filename": "platform/ext/accelerator/cc312/cc312-rom/psa_driver_api/src/cc3xx_psa_cipher.c",
         "patchSetId": 5
@@ -198,6 +390,30 @@
       "writtenOn": "2023-12-12T15:58:21Z",
       "side": 1,
       "message": "nit: AES_BLOCK_SIZE",
+      "range": {
+        "startLine": 225,
+        "startChar": 33,
+        "endLine": 225,
+        "endChar": 35
+      },
+      "revId": "58e94096e701c07658714efa2cf69aa52edd9cd5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2c267b2_f71a1f6b",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-01-11T12:46:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1862b871_ff16f5f5",
       "range": {
         "startLine": 225,
         "startChar": 33,
@@ -231,6 +447,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cde45fa8_cfe69f37",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-01-11T12:46:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1b552d3_5db24c1a",
+      "range": {
+        "startLine": 226,
+        "startChar": 31,
+        "endLine": 226,
+        "endChar": 33
+      },
+      "revId": "58e94096e701c07658714efa2cf69aa52edd9cd5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68e49489_f2f7a21c",
@@ -254,6 +494,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2374b013_8376a92e",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/psa_driver_api/src/cc3xx_psa_hash.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-01-11T12:46:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68e49489_f2f7a21c",
+      "range": {
+        "startLine": 147,
+        "startChar": 4,
+        "endLine": 147,
+        "endChar": 24
+      },
+      "revId": "58e94096e701c07658714efa2cf69aa52edd9cd5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97cf18a4_b834ef95",
@@ -267,6 +531,30 @@
       "writtenOn": "2023-12-12T15:58:21Z",
       "side": 1,
       "message": "finalize does an uninit already, no need for this",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 149,
+        "endChar": 21
+      },
+      "revId": "58e94096e701c07658714efa2cf69aa52edd9cd5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "661278fb_a0cc7f0e",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/psa_driver_api/src/cc3xx_psa_hash.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-01-11T12:46:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97cf18a4_b834ef95",
       "range": {
         "startLine": 149,
         "startChar": 4,
