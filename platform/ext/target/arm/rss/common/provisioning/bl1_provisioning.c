@@ -40,6 +40,18 @@ static const volatile struct cm_provisioning_bundle *cm_encrypted_bundle =
 static const volatile struct dm_provisioning_bundle *dm_encrypted_bundle =
 (const struct dm_provisioning_bundle *)DM_PROVISIONING_BUNDLE_START;
 
+static void reset_got_register(void)
+{
+    /* Load the base address of the GOT into r9. */
+    __asm volatile(
+        "mov r9, %0 \n"
+        "mov r0, %1 \n"
+        "lsl r9, #16 \n"
+        "orr r9, r9, r0 \n"
+        : : "I" (BL1_1_DATA_START >> 16), "I" (BL1_1_DATA_START & 0xFFFF) : "r0"
+    );
+}
+
 static void gpio_set(enum rss_gpio_val_t val)
 {
     volatile uint32_t *gretreg =
