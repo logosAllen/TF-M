@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2022-2024, Arm Limited. All rights reserved.
  * Copyright (c) 2023 Cypress Semiconductor Corporation (an Infineon company)
  * or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
  *
@@ -20,6 +20,7 @@
 #include "tfm_psa_call_pack.h"
 #include "tfm_spm_log.h"
 #include "rss_comms_permissions_hal.h"
+#include "tfm_hal_multi_core.h"
 
 static struct client_request_t *req_to_process;
 
