@@ -34,6 +34,70 @@
       "parentUuid": "0c3766f7_3e740072",
       "revId": "c2c07845309491edd9be1df504410a6ebcadd753",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58af8a1d_728ba419",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-01-11T17:21:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "42132792_f9bf6642",
+      "revId": "c2c07845309491edd9be1df504410a6ebcadd753",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7c6833d_f0058fa6",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-01-11T17:21:50Z",
+      "side": 1,
+      "message": "It\u0027s a bit more readable to append with:\n\n    list(APPEND KEEP_SYMBOL_LIST ${SYMBOLS})",
+      "range": {
+        "startLine": 368,
+        "startChar": 8,
+        "endLine": 368,
+        "endChar": 62
+      },
+      "revId": "c2c07845309491edd9be1df504410a6ebcadd753",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96a0683d_febfdd1c",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-01-11T17:21:50Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 288,
+        "startChar": 8,
+        "endLine": 288,
+        "endChar": 62
+      },
+      "revId": "c2c07845309491edd9be1df504410a6ebcadd753",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
