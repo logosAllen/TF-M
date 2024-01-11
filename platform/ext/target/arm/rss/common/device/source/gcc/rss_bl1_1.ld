@@ -1,5 +1,5 @@
 ;/*
-; * Copyright (c) 2021-2023 Arm Limited. All rights reserved.
+; * Copyright (c) 2021-2024 Arm Limited. All rights reserved.
 ; *
 ; * Licensed under the Apache License, Version 2.0 (the "License");
 ; * you may not use this file except in compliance with the License.
@@ -24,8 +24,9 @@
 
 MEMORY
 {
-    FLASH (rx)  : ORIGIN = BL1_1_CODE_START, LENGTH = BL1_1_CODE_SIZE
-    RAM   (rwx) : ORIGIN = BL1_1_DATA_START, LENGTH = BL1_1_DATA_SIZE
+    FLASH  (rx)  : ORIGIN = BL1_1_CODE_START, LENGTH = BL1_1_CODE_SIZE
+    SHARED (rwx) : ORIGIN = BOOT_TFM_SHARED_DATA_BASE, LENGTH = BOOT_TFM_SHARED_DATA_SIZE
+    RAM    (rwx) : ORIGIN = BL1_1_DATA_START, LENGTH = BL1_1_DATA_SIZE
 }
 
 __heap_size__  = BL1_1_HEAP_SIZE;
@@ -44,8 +45,6 @@ SECTIONS
         __Vectors_End = .;
         __Vectors_Size = __Vectors_End - __Vectors;
         __end__ = .;
-
-        *(.text*)
 
         /* .copy.table
          * To copy multiple ROM to RAM sections,
@@ -112,7 +111,7 @@ SECTIONS
     .tfm_bl2_shared_data : ALIGN(32)
     {
         . += BOOT_TFM_SHARED_DATA_SIZE;
-    } > RAM
+    } > SHARED
     Image$$SHARED_DATA$$RW$$Base = ADDR(.tfm_bl2_shared_data);
     Image$$SHARED_DATA$$RW$$Limit = ADDR(.tfm_bl2_shared_data) + SIZEOF(.tfm_bl2_shared_data);
 
@@ -121,6 +120,12 @@ SECTIONS
     .data : AT (__etext)
     {
         __data_start__ = .;
+        __got_start__ = .;
+        *(.got)
+        *(.got*)
+        *(.rel*)
+        __got_end__ = .;
+
         *(vtable)
         *(.data*)
 
