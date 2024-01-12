@@ -33,6 +33,29 @@
       "message": "Looks good, but need someone else to check.",
       "revId": "3c664b97b76308f8bdd6fc92b5a76a87d17b1860",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3b7f11b_be8e9866",
+        "filename": "secure_fw/partitions/ns_agent_tz/psa_api_veneers_v80m.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-01-12T11:41:10Z",
+      "side": 1,
+      "message": "Can we add\n\nThis is defined as a const in order to be placed in rodata section which has normally lest stringent requirements on HW protection and can be freely accessed during a call to \"tfm_psa_connect_veneer()\".",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 7
+      },
+      "revId": "3c664b97b76308f8bdd6fc92b5a76a87d17b1860",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
