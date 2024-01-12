@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74ab43ff_99f26fec",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001187
+      },
+      "writtenOn": "2024-01-12T14:28:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9b1f1575_8bc6124f",
+      "range": {
+        "startLine": 2,
+        "startChar": 21,
+        "endLine": 2,
+        "endChar": 25
+      },
+      "revId": "c2c07845309491edd9be1df504410a6ebcadd753",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c3766f7_3e740072",
@@ -137,6 +161,30 @@
       "writtenOn": "2024-01-12T10:42:27Z",
       "side": 1,
       "message": "2024",
+      "range": {
+        "startLine": 2,
+        "startChar": 21,
+        "endLine": 2,
+        "endChar": 25
+      },
+      "revId": "c2c07845309491edd9be1df504410a6ebcadd753",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "369b32d6_b624698e",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001187
+      },
+      "writtenOn": "2024-01-12T14:28:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "983899b5_91ce2ca0",
       "range": {
         "startLine": 2,
         "startChar": 21,
