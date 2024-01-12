@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b71efff_08602ea9",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/psa_driver_api/cc3xx.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-01-12T14:27:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e010faab_7a76ff43",
+      "range": {
+        "startLine": 53,
+        "startChar": 8,
+        "endLine": 53,
+        "endChar": 44
+      },
+      "revId": "58e94096e701c07658714efa2cf69aa52edd9cd5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc3a5b8e_466e348c",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "This is the way we use to organize the PSA API layer in the old driver. A private header with the structure definitions, and a public one (this one) just with the declarations. It was meant to provide encapsulation of the implementation details of the driver structures from just users of it. It\u0027s not required per se, but it looked a good measure (at the time) to disallow messing up with structure internals when they were not really required (for example for all those modules that handle a pointer to a structure and do not dereference it). But we can just get rid of this I guess if it is just become overkill...",
       "parentUuid": "bc3a5b8e_466e348c",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 2
+      },
+      "revId": "58e94096e701c07658714efa2cf69aa52edd9cd5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d589e77d_2f4d0687",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/psa_driver_api/include/cc3xx_crypto_primitives.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-01-12T14:27:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65289790_e7a301bf",
       "range": {
         "startLine": 25,
         "startChar": 0,
