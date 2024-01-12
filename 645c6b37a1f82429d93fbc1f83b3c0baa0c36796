@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "92481db9_6642e96f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2024-01-12T13:54:44Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "62a24191_8da525f7",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 29
+      },
+      "revId": "645c6b37a1f82429d93fbc1f83b3c0baa0c36796",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1be4f564_2a475d9f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -363,6 +387,48 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "059867df_9042de47",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2024-01-12T13:54:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ee61d16_df5a0323",
+      "revId": "645c6b37a1f82429d93fbc1f83b3c0baa0c36796",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5f53654_63e25010",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2024-01-12T13:54:44Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d20e1c5a_3f94f304",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 18
+      },
+      "revId": "645c6b37a1f82429d93fbc1f83b3c0baa0c36796",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4427f7f_f4bbb7c8",
@@ -400,6 +466,30 @@
       "side": 1,
       "message": "Updated. Please check if this macro based solution is acceptable.",
       "parentUuid": "f4427f7f_f4bbb7c8",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 38
+      },
+      "revId": "645c6b37a1f82429d93fbc1f83b3c0baa0c36796",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "901bbc55_e3fc7942",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2024-01-12T13:54:44Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7b950cc2_5db278b8",
       "range": {
         "startLine": 44,
         "startChar": 0,
@@ -471,6 +561,30 @@
       "side": 1,
       "message": "I\u0027ve kept the original MAILBOX_IRQ. It was simpler, but this second mailbox IRQ can be a bit misleading.",
       "parentUuid": "7a425580_eb6278c6",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 5
+      },
+      "revId": "645c6b37a1f82429d93fbc1f83b3c0baa0c36796",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54c0c57b_08a80e19",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2024-01-12T13:54:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae48ca64_e376c9d2",
       "range": {
         "startLine": 26,
         "startChar": 0,
