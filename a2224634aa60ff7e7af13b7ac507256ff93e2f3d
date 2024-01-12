@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2558a377_7b20e93b",
+        "filename": "platform/ext/target/arm/rss/common/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-01-12T11:52:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "baa29e75_b35b6cd9",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 0
+      },
+      "revId": "a2224634aa60ff7e7af13b7ac507256ff93e2f3d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8306d83b_27893c1e",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-12T11:49:27Z",
       "side": 1,
       "message": "Better to put an #ifdef CONFIG_TFM_USE_TRUSTZONE block around all of these functions to prove that they are unused when TZ is disabled and so no invalid values get propagated.",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 25
+      },
+      "revId": "a2224634aa60ff7e7af13b7ac507256ff93e2f3d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "129690bf_4a417cb0",
+        "filename": "platform/ext/target/arm/rss/common/tfm_hal_platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-01-12T11:52:41Z",
+      "side": 1,
+      "message": "Unfortunately they _are_ used. The SFN mode unconditionally runs them even if the TZ agent is disabled, for whatever reason",
+      "parentUuid": "8306d83b_27893c1e",
       "range": {
         "startLine": 81,
         "startChar": 0,
