@@ -16,6 +16,24 @@
       "message": "Separate #ifbdef for each macro, could be safer. ?\nNot depending on one macro (MAILBOX_ENABLE_INTERRUPTS).",
       "revId": "746603feccf29fe61c6626dc873602a8ed45fe78",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ef8899e_07f33c51",
+        "filename": "secure_fw/spm/core/tfm_spe_mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2024-01-12T13:53:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8bd1a9cd_2ac681e7",
+      "revId": "746603feccf29fe61c6626dc873602a8ed45fe78",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
