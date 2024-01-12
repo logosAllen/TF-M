@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2024, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -18,6 +18,7 @@
  */
 struct tfm_pool_chunk_t {
     struct tfm_pool_chunk_t *next;        /* Chunk list                     */
+    uint32_t magic;                       /* Magic value indicating allocation state */
     uint8_t data[];                       /* Data indicator                 */
 };
 
