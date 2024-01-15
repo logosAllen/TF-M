@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04b02b27_c49f76ee",
+        "filename": "platform/ext/target/arm/rss/common/device/source/startup_rss_bl1_1.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-01-15T17:56:59Z",
+      "side": 1,
+      "message": "I updated the vector table in a recently merged patch, please propagate here.\n\nBTW, since everything except the faults should not be occur in BL1, we could probably save some code size by getting rid of all the weak default handlers. We could set all of the vectors to 0, but it might be a bit risky if somehow the IRQ was triggered. Other option is to have just one not-weak (in theory unreachable) \"invalid_handler\" function with either an infinite loop, or that does a NVIC_DisableIRQ of the IRQ that triggered and return.",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 76
+      },
+      "revId": "eb21e129ca32ca929a8ddf77e61e9cbdbe043447",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
