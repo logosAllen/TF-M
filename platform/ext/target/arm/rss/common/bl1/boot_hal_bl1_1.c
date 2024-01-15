@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2023, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2024, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -90,6 +90,13 @@ int32_t boot_platform_init(void)
     }
 #endif /* RSS_ENABLE_BRINGUP_HELPERS */
 
+#ifdef RSS_BRINGUP_OTP_EMULATION
+    result = FLASH_DEV_NAME.Initialize(NULL);
+    if (result != ARM_DRIVER_OK) {
+        return 1;
+    }
+#endif /* RSS_BRINGUP_OTP_EMULATION */
+
 #if defined(TFM_BL1_LOGGING) || defined(TEST_BL1_1) || defined(TEST_BL1_2)
     result = init_atu_regions();
     if (result) {
@@ -157,6 +164,14 @@ void boot_platform_quit(struct boot_arm_vector_table *vt)
      * no effect on them.
      */
     static struct boot_arm_vector_table *vt_cpy;
+    int32_t result;
+
+#ifdef RSS_BRINGUP_OTP_EMULATION
+    result = FLASH_DEV_NAME.Uninitialize();
+    if (result != ARM_DRIVER_OK) {
+        while (1){}
+    }
+#endif /* RSS_BRINGUP_OTP_EMULATION */
 
 #if defined(TFM_BL1_LOGGING) || defined(TEST_BL1_1) || defined(TEST_BL1_2)
     stdio_uninit();
