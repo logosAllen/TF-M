@@ -239,6 +239,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74982483_45b05311",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-01-15T13:15:30Z",
+      "side": 1,
+      "message": "This is the release output (with a few comments added):\n\n   0x00000000 \u003c+0\u003e:     push    {r4, r5, lr}\n   0x00000002 \u003c+2\u003e:     add.w   lr, r0, r1\n   0x00000006 \u003c+6\u003e:     ldrb.w  r12, [lr, #-1] // r12 contains padding_len\n   0x0000000a \u003c+10\u003e:    clz     r3, r12\n   0x0000000e \u003c+14\u003e:    sub.w   r4, r1, r12 // r4 \u003d buf_size - padding_len\n   0x00000012 \u003c+18\u003e:    lsrs    r3, r3, #5\n   0x00000014 \u003c+20\u003e:    str     r4, [r2, #0] // *out_len \u003d buf_size - padding_len\n   0x00000016 \u003c+22\u003e:    cmp     r12, r1 // padding_len vs. buf_size\n   0x00000018 \u003c+24\u003e:    ite     ls\n   0x0000001a \u003c+26\u003e:    movls   r2, r3\n   0x0000001c \u003c+28\u003e:    orrhi.w r2, r3, #1\n   0x00000020 \u003c+32\u003e:    cbz     r1, 0x44 \u003cget_pkcs_padding_debug+68\u003e\n   0x00000022 \u003c+34\u003e:    mvns    r5, r0\n   0x00000024 \u003c+36\u003e:    ldrb.w  r1, [r0], #1\n   0x00000028 \u003c+40\u003e:    adds    r3, r5, r0\n   0x0000002a \u003c+42\u003e:    cmp     r4, r3 // pad_idx vs idx\n   0x0000002c \u003c+44\u003e:    ite     hi\n   0x0000002e \u003c+46\u003e:    movhi   r3, #0\n   0x00000030 \u003c+48\u003e:    movls   r3, #1\n   0x00000032 \u003c+50\u003e:    eor.w   r1, r1, r12\n   0x00000036 \u003c+54\u003e:    smulbb  r3, r3, r1\n   0x0000003a \u003c+58\u003e:    cmp     lr, r0\n   0x0000003c \u003c+60\u003e:    orr.w   r2, r2, r3\n   0x00000040 \u003c+64\u003e:    uxtb    r2, r2\n   0x00000042 \u003c+66\u003e:    bne.n   0x24 \u003cget_pkcs_padding_debug+36\u003e\n   0x00000044 \u003c+68\u003e:    cmp     r2, #0\n   0x00000046 \u003c+70\u003e:    ite     ne\n   0x00000048 \u003c+72\u003e:    mvnne.w r0, #149        ; 0x95\n   0x0000004c \u003c+76\u003e:    moveq   r0, #0\n   0x0000004e \u003c+78\u003e:    pop     {r4, r5, pc}\n\n\nFrom what I can understand, this is rendered pretty much the same between Release and MinSizeRel as well, and the flow does not branch, for example:\n\n   0x0000002a \u003c+42\u003e:    cmp     r4, r3 // pad_idx vs idx\n   0x0000002c \u003c+44\u003e:    ite     hi\n   0x0000002e \u003c+46\u003e:    movhi   r3, #0\n   0x00000030 \u003c+48\u003e:    movls   r3, #1\n\nshould be constant time, and the same applies here:\n\n   0x0000003a \u003c+58\u003e:    cmp     lr, r0\n   0x0000003c \u003c+60\u003e:    orr.w   r2, r2, r3\n   0x00000040 \u003c+64\u003e:    uxtb    r2, r2\n   0x00000042 \u003c+66\u003e:    bne.n   0x24 \u003cget_pkcs_padding_debug+36\u003e\n\nwhich would just be looping on the buf_size. So I believe this function is keeping the desired behaviour as being branchless in the loop",
+      "parentUuid": "abe584d8_b36a07a9",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 2
+      },
+      "revId": "3231afb1f2ba3b6c7ec1e57bc3d80b8c0e65d4b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e633335_134087b4",
         "filename": "platform/ext/accelerator/cc312/cc312-rom/psa_driver_api/src/cc3xx_psa_cipher.c",
         "patchSetId": 8
@@ -274,6 +298,30 @@
       "side": 1,
       "message": "can have another look at this",
       "parentUuid": "8e633335_134087b4",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 63,
+        "endChar": 5
+      },
+      "revId": "3231afb1f2ba3b6c7ec1e57bc3d80b8c0e65d4b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4c2f525_ff181acf",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-01-15T13:15:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd6baf00_643a7a14",
       "range": {
         "startLine": 61,
         "startChar": 4,
