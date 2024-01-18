@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efb21022_f15ec07f",
+        "filename": "platform/ext/target/arm/rss/common/bl1/bringup_helpers/rss_bringup_helpers.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-01-18T13:57:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7da7a222_de95a559",
+      "range": {
+        "startLine": 20,
+        "startChar": 30,
+        "endLine": 20,
+        "endChar": 32
+      },
+      "revId": "e23d6d46cb6a03318ba39a16a543b618337f2ca6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c882d73b_793dc4c5",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-16T16:48:50Z",
       "side": 1,
       "message": "This doesn\u0027t look right, the base address is being shifted right, so will end up dereferencing something far below the base address.",
+      "range": {
+        "startLine": 24,
+        "startChar": 25,
+        "endLine": 24,
+        "endChar": 58
+      },
+      "revId": "e23d6d46cb6a03318ba39a16a543b618337f2ca6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01f71cdd_c087c945",
+        "filename": "platform/ext/target/arm/rss/common/bl1/bringup_helpers/rss_bringup_helpers.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-01-18T13:57:55Z",
+      "side": 1,
+      "message": "Ah yes one of the brackets ended up wrong here, good spot",
+      "parentUuid": "c882d73b_793dc4c5",
       "range": {
         "startLine": 24,
         "startChar": 25,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1526f003_a234b0e8",
+        "filename": "platform/ext/target/arm/rss/common/bl1/bringup_helpers/rss_bringup_helpers.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-01-18T13:57:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bbf1221_3076cb56",
+      "range": {
+        "startLine": 60,
+        "startChar": 76,
+        "endLine": 60,
+        "endChar": 77
+      },
+      "revId": "e23d6d46cb6a03318ba39a16a543b618337f2ca6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa2cb864_a9ca3d2a",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-01-16T16:48:50Z",
       "side": 1,
       "message": "void for these",
+      "range": {
+        "startLine": 18,
+        "startChar": 48,
+        "endLine": 18,
+        "endChar": 50
+      },
+      "revId": "e23d6d46cb6a03318ba39a16a543b618337f2ca6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e52067a0_f52b24fe",
+        "filename": "platform/ext/target/arm/rss/common/bl1/bringup_helpers/rss_bringup_helpers_hal.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-01-18T13:57:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa2cb864_a9ca3d2a",
       "range": {
         "startLine": 18,
         "startChar": 48,
