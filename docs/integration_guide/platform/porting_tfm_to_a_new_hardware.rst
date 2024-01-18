@@ -814,8 +814,8 @@ config.cmake
 
 .. code-block:: CMake
 
-    set(CONFIG_TFM_USE_TRUSTZONE            ON)
     set(TFM_MULTI_CORE_TOPOLOGY             OFF)
+    set(CONFIG_TFM_USE_TRUSTZONE            ON          CACHE BOOL      "Enable use of TrustZone to transition between NSPE and SPE")
     set(BL2                                 OFF         CACHE BOOL      "Whether to build BL2")
     set(NS                                  FALSE       CACHE BOOL      "Whether to build NS app" FORCE)
 
@@ -874,7 +874,7 @@ check_config.cmake
 
 .. _cpuarch.cmake:
 
-*Copyright (c) 2021-2023, Arm Limited. All rights reserved.*
+*Copyright (c) 2021-2024, Arm Limited. All rights reserved.*
 
 *Copyright (c) 2022 Cypress Semiconductor Corporation (an Infineon company)
 or an affiliate of Cypress Semiconductor Corporation. All rights reserved.*

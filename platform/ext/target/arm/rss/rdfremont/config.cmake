@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2023, Arm Limited. All rights reserved.
+# Copyright (c) 2023-2024, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -21,7 +21,7 @@ set(RSS_LOAD_NS_IMAGE                   OFF      CACHE BOOL    "Whether to load 
 include(${CMAKE_CURRENT_LIST_DIR}/../common/config.cmake)
 
 if (RSS_LOAD_NS_IMAGE)
-    set(CONFIG_TFM_USE_TRUSTZONE        ON)
+    set(CONFIG_TFM_USE_TRUSTZONE        ON       CACHE BOOL    "Enable use of TrustZone to transition between NSPE and SPE")
 else()
-    set(CONFIG_TFM_USE_TRUSTZONE        OFF)
+    set(CONFIG_TFM_USE_TRUSTZONE        OFF      CACHE BOOL    "Enable use of TrustZone to transition between NSPE and SPE")
 endif()

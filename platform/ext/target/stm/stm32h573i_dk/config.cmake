@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2020-2021, Arm Limited. All rights reserved.
+# Copyright (c) 2020-2024, Arm Limited. All rights reserved.
 # Copyright (c) 2021 STMicroelectronics. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
@@ -31,7 +31,7 @@ set(TFM_PARTITION_LOG_LEVEL             TFM_PARTITION_LOG_LEVEL_INFO    CACHE ST
 
 set(MCUBOOT_HW_ROLLBACK_PROT            ON          CACHE BOOL      "Enable security counter validation against non-volatile HW counters")
 # Added for H5
-set(CONFIG_TFM_USE_TRUSTZONE            ON)
+set(CONFIG_TFM_USE_TRUSTZONE            ON         CACHE BOOL      "Enable use of TrustZone to transition between NSPE and SPE")
 set(TFM_PARTITION_PROTECTED_STORAGE     ON         CACHE BOOL      "Disable Protected Storage partition")
 set(TFM_PARTITION_INITIAL_ATTESTATION   ON         CACHE BOOL      "Disable Initial Attestation partition")
-set(STSAFEA                             ON          CACHE BOOL      "Activate ST SAFE SUPPORT")
+set(STSAFEA                             ON         CACHE BOOL      "Activate ST SAFE SUPPORT")
