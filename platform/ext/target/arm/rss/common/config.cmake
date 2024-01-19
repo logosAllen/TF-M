@@ -95,3 +95,6 @@ set(RSS_ENCRYPTED_OTP_KEYS              ON         CACHE BOOL "Whether keys in O
 set(RSS_ENABLE_TRAM                     OFF        CACHE BOOL "Whether TRAM encryption is enabled")
 
 set(RSS_TP_MODE                         0x111155AA CACHE STRING "Whether system is in Test or Production mode")
+
+set(RSS_CM_CONFIG_FLAGS_VALUE           0x0        CACHE STRING "Chip Manufacturer config flags")
+set(RSS_DM_CONFIG_FLAGS_VALUE           0x0        CACHE STRING "Device Manufacturer config flags")

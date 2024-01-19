@@ -61,6 +61,8 @@ parser.add_argument("--provisioning_values", help="the input provisioning values
 parser.add_argument("--magic", help="the magic constant to insert at the start and end", required=True)
 parser.add_argument("--bl1_2_padded_hash_input_file", help="the hash of the final bl1_2 image", required=False)
 parser.add_argument("--bl1_2_input_file", help="the final bl1_2 image", required=False)
+parser.add_argument("--cm_config_flags", help="the Chip Manufacturer config flags", required=False)
+parser.add_argument("--dm_config_flags", help="the Device Manufacturer config flags", required=False)
 parser.add_argument("--rss_id", help="the ID of the RSS", required=False)
 parser.add_argument("--tp_mode", help="the test or production mode", required=True)
 parser.add_argument("--otp_dma_ics_input_file", help="OTP DMA ICS input file", required=False)
@@ -120,11 +122,23 @@ if args.scp_data_input_file:
 else:
     scp_data = bytes(0)
 
+if args.cm_config_flags != None:
+    cm_config_flags = int(args.cm_config_flags, 0).to_bytes(4, 'little')
+else:
+    cm_config_flags = bytes(0)
+
+if args.dm_config_flags != None:
+    dm_config_flags = int(args.dm_config_flags, 0).to_bytes(4, 'little')
+else:
+    dm_config_flags = bytes(0)
+
 patch_bundle = struct_pack([
     bl1_2_padded_hash,
     bl1_2,
     otp_dma_ics,
     scp_data,
+    cm_config_flags,
+    dm_config_flags,
     rss_id,
 ])
 

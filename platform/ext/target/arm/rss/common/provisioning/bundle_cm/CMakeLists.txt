@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2023, Arm Limited. All rights reserved.
+# Copyright (c) 2023-2024, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -82,6 +82,7 @@ foreach(RSS_ID RANGE ${RSS_AMOUNT_LOOP_RANGE})
                         --bundle_output_file encrypted_cm_provisioning_bundle_${RSS_ID}.bin
                         --magic "0xC0DEFEED"
                         --rss_id ${RSS_ID}
+                        --cm_config_flags ${RSS_CM_CONFIG_FLAGS_VALUE}
                         --tp_mode ${RSS_TP_MODE}
                         --otp_dma_ics_input_file=$<TARGET_FILE_DIR:bl1_2>/otp_dma_ics.bin
                         --key_file=${RSS_RTL_KEY_PATH}

@@ -36,6 +36,12 @@ enum tfm_plat_err_t __attribute__((section("DO_PROVISION"))) do_provision(void) 
         return err;
     }
 
+    err = tfm_plat_otp_write(PLAT_OTP_ID_CM_CONFIG_FLAGS,
+                             sizeof(data.cm_config_flags),
+                             (const uint8_t *)&data.cm_config_flags);
+    if (err != TFM_PLAT_ERR_SUCCESS) {
+        return err;
+    }
 
     err = tfm_plat_otp_write(PLAT_OTP_ID_GUK,
                              sizeof(data.guk),

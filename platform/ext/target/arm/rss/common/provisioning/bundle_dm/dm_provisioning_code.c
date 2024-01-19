@@ -21,6 +21,13 @@ enum tfm_plat_err_t __attribute__((section("DO_PROVISION"))) do_provision(void) 
     uint8_t generated_key_buf[32];
     int32_t int_err;
 
+    err = tfm_plat_otp_write(PLAT_OTP_ID_DM_CONFIG_FLAGS,
+                             sizeof(data.dm_config_flags),
+                             (const uint8_t *)&data.dm_config_flags);
+    if (err != TFM_PLAT_ERR_SUCCESS) {
+        return err;
+    }
+
     int_err = bl1_trng_generate_random(generated_key_buf,
                                        sizeof(generated_key_buf));
     if (int_err != 0) {

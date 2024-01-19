@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2023, Arm Limited. All rights reserved.
+# Copyright (c) 2023-2024, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -76,6 +76,7 @@ add_custom_command(OUTPUT encrypted_dm_provisioning_bundle.bin
                     --provisioning_values dm_provisioning_values.bin
                     --bundle_output_file encrypted_dm_provisioning_bundle.bin
                     --magic "0xBEEFFEED"
+                    --dm_config_flags ${RSS_DM_CONFIG_FLAGS_VALUE}
                     --tp_mode ${RSS_TP_MODE}
                     --key_file=${RSS_RTL_KEY_PATH}
                     --krtl_derivation_label="DM_PROVISIONING"

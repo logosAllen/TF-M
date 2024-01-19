@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, Arm Limited. All rights reserved.
+ * Copyright (c) 2023-2024, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -16,6 +16,8 @@ const struct cm_provisioning_data data = {
     {},
     /* SCP data */
     {},
+    /* CM config flags */
+    0,
     /* RSS_ID */
     0,
     /* SAM config placeholder */
