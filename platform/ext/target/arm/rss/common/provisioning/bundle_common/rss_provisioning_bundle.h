@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, Arm Limited. All rights reserved.
+ * Copyright (c) 2023-2024, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -34,7 +34,6 @@ struct __attribute__((__packed__)) cm_provisioning_bundle {
             uint8_t bl1_2_image_hash[32];
             uint8_t bl1_2_image[BL1_2_CODE_SIZE];
             uint8_t dma_otp_ics[OTP_DMA_ICS_SIZE];
-            uint8_t scp_data[OTP_SCP_DATA_SIZE];
             uint32_t rss_id;
             uint32_t sam_config[OTP_SAM_CONFIGURATION_SIZE / sizeof(uint32_t)];
             uint8_t guk[32];

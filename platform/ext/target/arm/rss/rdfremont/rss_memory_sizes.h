@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, Arm Limited. All rights reserved.
+ * Copyright (c) 2023-2024, Arm Limited. All rights reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -33,8 +33,8 @@
 /* How much space in ROM is used for the DMA Initial Command Sequence */
 #define ROM_DMA_ICS_SIZE   0x1000 /* 4 KiB */
 
-/* How much space in OTP can be used for the SCP data */
-#define OTP_SCP_DATA_SIZE 0x1000
+/* How much space in OTP can be used for the DFT data */
+#define OTP_DFT_DATA_MAX_SIZE 0x1000
 
 /* How much space in OTP can be used for the SAM configuration */
 #define OTP_SAM_CONFIGURATION_SIZE 0x60
