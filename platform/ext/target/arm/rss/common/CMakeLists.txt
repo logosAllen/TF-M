@@ -34,6 +34,7 @@ target_compile_definitions(platform_region_defs
         $<$<BOOL:${RSS_BIT_PROGRAMMABLE_OTP}>:RSS_BIT_PROGRAMMABLE_OTP>
         $<$<BOOL:${RSS_USE_ROM_LIB_FROM_SRAM}>:RSS_USE_ROM_LIB_FROM_SRAM>
         $<$<BOOL:${RSS_BRINGUP_OTP_EMULATION}>:RSS_BRINGUP_OTP_EMULATION>
+        $<$<BOOL:${RSS_HAS_MANUFACTURING_DATA}>:RSS_HAS_MANUFACTURING_DATA>
 )
 
 #========================= Platform common defs ===============================#
