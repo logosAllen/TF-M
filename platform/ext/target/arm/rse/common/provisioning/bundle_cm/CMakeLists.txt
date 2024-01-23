@@ -88,7 +88,6 @@ foreach(RSE_ID RANGE ${RSE_AMOUNT_LOOP_RANGE})
                         --tp_mode ${RSE_TP_MODE}
                         --otp_dma_ics_input_file=$<TARGET_FILE_DIR:bl1_2>/otp_dma_ics.bin
                         --key_file=${RSE_RTL_KEY_PATH}
-                        --scp_data_input_file=${RSE_SCP_DATA_PATH}
                         --krtl_derivation_label="CM_PROVISIONING"
                         --provisioning_lcs 0
         COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_CURRENT_BINARY_DIR}/encrypted_cm_provisioning_bundle_${RSE_ID}.bin ${CMAKE_BINARY_DIR}/bin/encrypted_cm_provisioning_bundle_${RSE_ID}.bin
