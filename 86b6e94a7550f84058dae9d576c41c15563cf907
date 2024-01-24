@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "85bf04fa_8e4b5d1a",
+        "filename": "platform/ext/target/arm/rss/common/rss_handshake/rss_handshake.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1001122
+      },
+      "writtenOn": "2024-01-24T16:25:38Z",
+      "side": 1,
+      "message": "You missed a return here..",
+      "revId": "86b6e94a7550f84058dae9d576c41c15563cf907",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "289f804b_f2698e15",
         "filename": "platform/ext/target/arm/rss/common/rss_handshake/rss_handshake.c",
         "patchSetId": 1
@@ -48,6 +65,40 @@
       "writtenOn": "2024-01-24T11:11:46Z",
       "side": 1,
       "message": "Should be construct_vhuk_msg..",
+      "revId": "86b6e94a7550f84058dae9d576c41c15563cf907",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "348f2336_7c24f212",
+        "filename": "platform/ext/target/arm/rss/common/rss_handshake/rss_handshake.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1001122
+      },
+      "writtenOn": "2024-01-24T16:25:38Z",
+      "side": 1,
+      "message": "You missed a return here..",
+      "revId": "86b6e94a7550f84058dae9d576c41c15563cf907",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33a637fb_657caf0c",
+        "filename": "platform/ext/target/arm/rss/common/rss_handshake/rss_handshake.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1001122
+      },
+      "writtenOn": "2024-01-24T16:25:38Z",
+      "side": 1,
+      "message": "You missed a return here..",
       "revId": "86b6e94a7550f84058dae9d576c41c15563cf907",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
