@@ -16,6 +16,24 @@
       "message": "You should add PLAT_OTP_ID_RSS_TO_RSS_SENDER_ROUTING_TABLE and PLAT_OTP_ID_RSS_TO_RSS_RECIEVER_ROUTING_TABLE fiels in otp_sizes..",
       "revId": "7437d157060280bb91c9fc31eb2b364f0b55e794",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f403542_58a3221c",
+        "filename": "platform/ext/target/arm/rss/common/otp_lcm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-01-25T14:27:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fddce25_8cf4c25d",
+      "revId": "7437d157060280bb91c9fc31eb2b364f0b55e794",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
