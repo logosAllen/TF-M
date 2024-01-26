@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38001c05_61032598",
+        "filename": "platform/ext/target/arm/rss/common/rss_handshake/rss_handshake.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1001122
+      },
+      "writtenOn": "2024-01-26T14:05:44Z",
+      "side": 1,
+      "message": "Should be RECEIVER instead of RECIEVER",
+      "revId": "e2f3f185fb8f909264d908309f67c02a57d662fd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
