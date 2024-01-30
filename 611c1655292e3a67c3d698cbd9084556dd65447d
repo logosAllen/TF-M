@@ -1,0 +1,882 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59b04442_7f17e07c",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "Like in the header file, consider adding \"void\" here as argument.",
+      "range": {
+        "startLine": 106,
+        "startChar": 46,
+        "endLine": 106,
+        "endChar": 47
+      },
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bfc8aed_71ab7b4b",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "Non-matching indentation?",
+      "range": {
+        "startLine": 229,
+        "startChar": 26,
+        "endLine": 229,
+        "endChar": 28
+      },
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e1da935_4274132a",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "Should this instead be CC3XX_ERR_EC_INVALID_CURVE?",
+      "range": {
+        "startLine": 236,
+        "startChar": 15,
+        "endLine": 236,
+        "endChar": 47
+      },
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2146c8e_f647e839",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "This is a matter of taste, but since it only supports a single case, it might had been less code and cleaner to initialize err to CC3XX_ERR_EC_CURVE_NOT_SUPPORTED and then use an if case for the curve-\u003etype. Anyhow, I see no real need to change it, but just a thought I wanted to share.",
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f4f3d84_a28e1af2",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "Non-matching indentation?",
+      "range": {
+        "startLine": 346,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 23
+      },
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33da5018_18379a50",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "Should this (and other places in this file) really be |\u003d (or,equal)?  The \"err\" is a integer and the defined error codes are in an enum, which isn\u0027t a bit field. \n\nI.e., when I read as it is here, I get the impression that you\u0027re able to set multiple and different error codes, which I believe is not the case. Hence I wonder if this shouldn\u0027t be a simple assigned instead of or\u0027ing?",
+      "range": {
+        "startLine": 567,
+        "startChar": 12,
+        "endLine": 567,
+        "endChar": 14
+      },
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7e3c3a4_3975dafb",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "Consider adding void here?",
+      "range": {
+        "startLine": 90,
+        "startChar": 45,
+        "endLine": 90,
+        "endChar": 47
+      },
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3d9fb8f_4d2b1086",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "Adding empty line above this to separate it from the previous function.",
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e831e1e4_a0a7653d",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "The \"curve\" parameter is missing from the docs.",
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04db2c9e_b0f9be38",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "Perhaps better to spell out coordinate? If yes, there are some more below.",
+      "range": {
+        "startLine": 95,
+        "startChar": 58,
+        "endLine": 95,
+        "endChar": 63
+      },
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4f49929_408a29cb",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "Adding empty line above this to separate it from the previous function.",
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a1e234f_1959c233",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "s/An/A/",
+      "range": {
+        "startLine": 121,
+        "startChar": 33,
+        "endLine": 121,
+        "endChar": 35
+      },
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22c3cb3a_4c882880",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "s/An/A/",
+      "range": {
+        "startLine": 140,
+        "startChar": 33,
+        "endLine": 140,
+        "endChar": 35
+      },
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed16f98a_d2a78f40",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "s/An/A/",
+      "range": {
+        "startLine": 160,
+        "startChar": 33,
+        "endLine": 160,
+        "endChar": 35
+      },
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c030680_b43af337",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "s/scalar/scalars/",
+      "range": {
+        "startLine": 176,
+        "startChar": 46,
+        "endLine": 176,
+        "endChar": 52
+      },
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d7e6dfa_fbad9a6c",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "s/shamir/Shamir/",
+      "range": {
+        "startLine": 178,
+        "startChar": 45,
+        "endLine": 178,
+        "endChar": 51
+      },
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0023d108_f04a8ce1",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "s/shamir/Shamir/",
+      "range": {
+        "startLine": 182,
+        "startChar": 53,
+        "endLine": 182,
+        "endChar": 59
+      },
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e24d998_a37aa59d",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "s/An/A/",
+      "range": {
+        "startLine": 185,
+        "startChar": 33,
+        "endLine": 185,
+        "endChar": 35
+      },
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea7eb610_8b090d1b",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec_projective_point.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "Consider adding \"void\" here.",
+      "range": {
+        "startLine": 15,
+        "startChar": 60,
+        "endLine": 15,
+        "endChar": 62
+      },
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9160905e_9216f45c",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec_projective_point.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "Indentation not matching? (next line as well).",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 45
+      },
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f9ad375_6d461ba5",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec_projective_point.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "Indentation not matching? (next line as well).",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 31
+      },
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a7b8899_12b97821",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec_projective_point.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "Consider adding \"void\" here.",
+      "range": {
+        "startLine": 31,
+        "startChar": 60,
+        "endLine": 31,
+        "endChar": 62
+      },
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaea1603_44fc4310",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec_projective_point.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "Add empty line above to separate the functions.",
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbc9eb08_1a868365",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec_projective_point.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "s/An/A/",
+      "range": {
+        "startLine": 64,
+        "startChar": 33,
+        "endLine": 64,
+        "endChar": 35
+      },
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffbfec07_a6fc5274",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec_projective_point.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "s/An/A/",
+      "range": {
+        "startLine": 81,
+        "startChar": 33,
+        "endLine": 81,
+        "endChar": 35
+      },
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a4ffc2a_3a7481fd",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec_projective_point.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "s/An/A/",
+      "range": {
+        "startLine": 94,
+        "startChar": 35,
+        "endLine": 94,
+        "endChar": 36
+      },
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad046d37_abdcdab2",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec_weierstrass.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "Variable is OK, but the other comments above use the names/variables corresponding from the URL, i.e., perhaps the comment here should mention \"T\" and state that we use res-\u003ex for this. Alternatively use \"alias\" variables as done further down in another function. Similar for the following computations. Just a thought.",
+      "range": {
+        "startLine": 104,
+        "startChar": 7,
+        "endLine": 104,
+        "endChar": 14
+      },
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d376da3e_3604b02d",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec_weierstrass.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "spacing doesn\u0027t seem to line up with anything, a single space is probably what we want here.",
+      "range": {
+        "startLine": 264,
+        "startChar": 63,
+        "endLine": 264,
+        "endChar": 67
+      },
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ddb832e_5ccc1e29",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec_weierstrass.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "This probably makes sense to people well versed with this. But perhaps worth adding a comment describing this a bit more or provide a link to where people can read about the \"magic numbers\".",
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c42c1a37_17396bd1",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec_weierstrass.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "Perhaps it would be better to move these after the other variables? I could be wrong, but I believe that with some compiler settings, the compiler eventually would complain here.",
+      "range": {
+        "startLine": 387,
+        "startChar": 0,
+        "endLine": 390,
+        "endChar": 81
+      },
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0c5789a_9b2150a3",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec_weierstrass.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "As asked elsewhere in this review, should this really be |\u003d? Wouldn\u0027t assignment be sufficient?",
+      "range": {
+        "startLine": 448,
+        "startChar": 8,
+        "endLine": 448,
+        "endChar": 10
+      },
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4bca232_c4189497",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec_weierstrass.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "Remove the word \"use\".",
+      "range": {
+        "startLine": 466,
+        "startChar": 54,
+        "endLine": 466,
+        "endChar": 57
+      },
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2229f660_375398ab",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec_weierstrass.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "s/shamir/Shamir/",
+      "range": {
+        "startLine": 467,
+        "startChar": 17,
+        "endLine": 467,
+        "endChar": 23
+      },
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d62bcd78_5ceb56c3",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec_weierstrass.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "s/An/A/",
+      "range": {
+        "startLine": 24,
+        "startChar": 35,
+        "endLine": 24,
+        "endChar": 36
+      },
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c4dd2a9_294a3a60",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec_weierstrass.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "s/An/A/",
+      "range": {
+        "startLine": 37,
+        "startChar": 33,
+        "endLine": 37,
+        "endChar": 35
+      },
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca0255a3_d0d3b27b",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec_weierstrass.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "s/An/A/",
+      "range": {
+        "startLine": 57,
+        "startChar": 33,
+        "endLine": 57,
+        "endChar": 35
+      },
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5799af3f_df74a44b",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec_weierstrass.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "s/An/A/",
+      "range": {
+        "startLine": 88,
+        "startChar": 33,
+        "endLine": 88,
+        "endChar": 35
+      },
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cb83daf_c1e6fa09",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec_weierstrass.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "s/shamir/Shamir/",
+      "range": {
+        "startLine": 108,
+        "startChar": 45,
+        "endLine": 108,
+        "endChar": 51
+      },
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51789482_30393502",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec_weierstrass.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "s/An/A/",
+      "range": {
+        "startLine": 115,
+        "startChar": 33,
+        "endLine": 115,
+        "endChar": 35
+      },
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a338a5db_46d9ecc9",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ecdsa.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000270
+      },
+      "writtenOn": "2024-01-30T15:44:54Z",
+      "side": 1,
+      "message": "Add this due to the uint32_t and size_t?\n#include \u003cstdint.h\u003e\n#include \u003cstddef.h\u003e",
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
