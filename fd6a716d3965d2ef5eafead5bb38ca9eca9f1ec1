@@ -26,6 +26,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a278e448_aa7e5579",
+        "filename": "bl1/bl1_2/main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1001220
+      },
+      "writtenOn": "2024-01-30T17:13:57Z",
+      "side": 1,
+      "message": "Similar to BL1_1: can we check against FIH_SUCCESS?",
+      "revId": "fd6a716d3965d2ef5eafead5bb38ca9eca9f1ec1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1316f780_d8cefdc3",
         "filename": "platform/ext/common/boot_hal_bl1_1.c",
         "patchSetId": 5
