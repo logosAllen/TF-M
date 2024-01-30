@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9470e974_3a46707d",
+        "filename": "platform/ext/target/arm/rss/common/provisioning/bundle_cm/cm_provisioning_code.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001220
+      },
+      "writtenOn": "2024-01-30T18:55:46Z",
+      "side": 1,
+      "message": "Do we have a define?",
+      "revId": "4c8c313ba1699640ab6490b353fa7ca600906886",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "845473cc_ed46a80a",
+        "filename": "platform/ext/target/arm/rss/common/provisioning/bundle_cm/cm_provisioning_code.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001220
+      },
+      "writtenOn": "2024-01-30T18:55:46Z",
+      "side": 1,
+      "message": "Do we have a define?",
+      "revId": "4c8c313ba1699640ab6490b353fa7ca600906886",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2928f56_218611e8",
+        "filename": "platform/ext/target/arm/rss/common/provisioning/bundle_cm/cm_provisioning_code.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001220
+      },
+      "writtenOn": "2024-01-30T18:55:46Z",
+      "side": 1,
+      "message": "Can we return FIH_SUCCESS or TFM_PLAT_ERR_SUCCESS?",
+      "revId": "4c8c313ba1699640ab6490b353fa7ca600906886",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
