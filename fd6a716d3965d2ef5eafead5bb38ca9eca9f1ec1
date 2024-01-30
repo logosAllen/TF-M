@@ -79,6 +79,23 @@
       },
       "revId": "fd6a716d3965d2ef5eafead5bb38ca9eca9f1ec1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f264475_5edbf143",
+        "filename": "platform/ext/common/boot_hal_bl1_2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1001220
+      },
+      "writtenOn": "2024-01-30T17:15:54Z",
+      "side": 1,
+      "message": "Can we return FIH_FAILURE?",
+      "revId": "fd6a716d3965d2ef5eafead5bb38ca9eca9f1ec1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
