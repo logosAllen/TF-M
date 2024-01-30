@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea5aebc0_1472a0a4",
+        "filename": "bl1/bl1_1/main.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1001220
+      },
+      "writtenOn": "2024-01-30T17:13:16Z",
+      "side": 1,
+      "message": "It would be great to check against FIH_SUCCESS, not magic 0.",
+      "range": {
+        "startLine": 133,
+        "startChar": 23,
+        "endLine": 133,
+        "endChar": 24
+      },
+      "revId": "fd6a716d3965d2ef5eafead5bb38ca9eca9f1ec1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1316f780_d8cefdc3",
+        "filename": "platform/ext/common/boot_hal_bl1_1.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1001220
+      },
+      "writtenOn": "2024-01-30T17:13:16Z",
+      "side": 1,
+      "message": "Is it possible to have a define? We will be looking into error handling in BL1_1/BL1_2. Probably returning FIH_FAILURE is better?",
+      "range": {
+        "startLine": 280,
+        "startChar": 11,
+        "endLine": 280,
+        "endChar": 13
+      },
+      "revId": "fd6a716d3965d2ef5eafead5bb38ca9eca9f1ec1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
