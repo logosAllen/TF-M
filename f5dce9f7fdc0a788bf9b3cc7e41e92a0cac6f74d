@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29417a6d_91b662c5",
+        "filename": "config/config_base.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001122
+      },
+      "writtenOn": "2024-01-30T15:45:15Z",
+      "side": 1,
+      "message": "The input is a text file, right?\n++ Comment should be updated",
+      "revId": "f5dce9f7fdc0a788bf9b3cc7e41e92a0cac6f74d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "999ca3b1_7d6e5d07",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1001122
+      },
+      "writtenOn": "2024-01-30T15:45:15Z",
+      "side": 1,
+      "message": "I\u0027m not sure but I think it should be input file here, right?",
+      "revId": "f5dce9f7fdc0a788bf9b3cc7e41e92a0cac6f74d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
