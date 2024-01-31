@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecbe66ea_03c6b018",
+        "filename": "platform/ext/target/arm/rss/common/CMakeLists.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1001122
+      },
+      "writtenOn": "2024-01-31T09:23:11Z",
+      "side": 1,
+      "message": "Are we agree that this is ONLY for debug purposes?\nI think it\u0027s the case as we enable -finstrument-functions..",
+      "revId": "ac58bf2413e2296a31a6b72d47e5121e72be1c99",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62b8a5e1_6c676850",
+        "filename": "platform/ext/target/arm/rss/common/bl1/boot_hal_bl1_2.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001122
+      },
+      "writtenOn": "2024-01-31T09:23:11Z",
+      "side": 1,
+      "message": "Should we set specifically a default value for RSS_USE_ROM_LIB_FROM_SRAM variable?\nOr let platform to enable it if needed?",
+      "revId": "ac58bf2413e2296a31a6b72d47e5121e72be1c99",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9062453d_31165cb4",
+        "filename": "platform/ext/target/arm/rss/common/config.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1001122
+      },
+      "writtenOn": "2024-01-31T09:23:11Z",
+      "side": 1,
+      "message": "Should be input files in comment..\n++ is the input file a .txt or .axf file?",
+      "revId": "ac58bf2413e2296a31a6b72d47e5121e72be1c99",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
