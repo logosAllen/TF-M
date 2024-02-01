@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9aec208_c53bb235",
+        "filename": "platform/ext/target/arm/rss/common/otp_lcm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1001122
+      },
+      "writtenOn": "2024-02-01T17:03:59Z",
+      "side": 1,
+      "message": "We also need to add the part at the end of OTP that can be emulated.\nHere we accept to emulate only the beginning of OTP..",
+      "revId": "4c8c313ba1699640ab6490b353fa7ca600906886",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2a7d3b77_2c8d7945",
         "filename": "platform/ext/target/arm/rss/common/otp_lcm.c",
         "patchSetId": 5
@@ -31,6 +48,23 @@
       "writtenOn": "2024-01-30T18:56:59Z",
       "side": 1,
       "message": "Isn\u0027t we decided to check SCC_OTP_OVERIDE bit from SCC register?",
+      "revId": "4c8c313ba1699640ab6490b353fa7ca600906886",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e88ae39c_94313d27",
+        "filename": "platform/ext/target/arm/rss/common/otp_lcm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1001122
+      },
+      "writtenOn": "2024-02-01T17:03:59Z",
+      "side": 1,
+      "message": "Same as above, we need to add the end of OTP that can be emulated..",
       "revId": "4c8c313ba1699640ab6490b353fa7ca600906886",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
