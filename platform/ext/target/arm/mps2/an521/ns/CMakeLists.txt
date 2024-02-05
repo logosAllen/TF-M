@@ -29,7 +29,8 @@ target_include_directories(platform_ns
         retarget
     PUBLIC
         include
-        ext/cmsis
+        ext/cmsis6/Include
+        ext/cmsis6/Include/m-profile
         cmsis_core
         ext/common
 )

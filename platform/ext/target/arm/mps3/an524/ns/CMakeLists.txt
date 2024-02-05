@@ -25,7 +25,8 @@ target_include_directories(platform_ns
     PRIVATE
         retarget
     PUBLIC
-        ext/cmsis
+        ext/cmsis6/Include
+        ext/cmsis6/Include/m-profile
         device
         device/config
         device/include

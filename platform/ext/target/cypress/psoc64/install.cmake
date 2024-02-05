@@ -52,13 +52,8 @@ install(DIRECTORY   ${TARGET_PLATFORM_PATH}/Device/Config
 install(DIRECTORY   ${TARGET_PLATFORM_PATH}/partition
         DESTINATION ${INSTALL_PLATFORM_NS_DIR})
 
-install(FILES       ${PLATFORM_DIR}/ext/cmsis/cmsis_armclang.h
-                    ${PLATFORM_DIR}/ext/cmsis/cmsis_compiler.h
-                    ${PLATFORM_DIR}/ext/cmsis/cmsis_gcc.h
-                    ${PLATFORM_DIR}/ext/cmsis/cmsis_iccarm.h
-                    ${PLATFORM_DIR}/ext/cmsis/cmsis_version.h
-                    ${PLATFORM_DIR}/ext/cmsis/core_cm4.h
-        DESTINATION ${INSTALL_PLATFORM_NS_DIR}/cmsis)
+install(DIRECTORY   ${CMAKE_BINARY_DIR}/lib/ext/cmsis6-src/CMSIS/Core/Include
+        DESTINATION ${INSTALL_PLATFORM_NS_DIR}/ext/cmsis6)
 
 install(DIRECTORY   ${TARGET_PLATFORM_PATH}/Native_Driver/generated_source
         DESTINATION ${INSTALL_PLATFORM_NS_DIR}/Native_Driver)

@@ -31,7 +31,8 @@ target_sources(platform_ns
 target_include_directories(platform_ns
     PUBLIC
         include
-        ext/cmsis
+        ext/cmsis6/Include
+        ext/cmsis6/Include/m-profile
         ext/common
         Device/Include
         hal/Inc

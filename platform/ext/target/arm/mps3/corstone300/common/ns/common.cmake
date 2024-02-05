@@ -59,7 +59,8 @@ target_include_directories(cmsis_includes
         ${CORSTONE300_COMMON_DIR}/device/config
         ${CORSTONE300_COMMON_DIR}/device/include
         ${CORSTONE300_COMMON_DIR}/cmsis_drivers
-        ${PLATFORM_DIR}/ext/cmsis
+        ${PLATFORM_DIR}/ext/cmsis6/Include
+        ${PLATFORM_DIR}/ext/cmsis6/Include/m-profile
         ${CORSTONE300_COMMON_DIR}/partition
         ${CMAKE_CURRENT_SOURCE_DIR}/include
         ${CMAKE_CURRENT_SOURCE_DIR}/partition

@@ -179,7 +179,6 @@ target_include_directories(flash_drivers
     PRIVATE
         ${PLATFORM_DIR}/ext/target/arm/drivers/usart/pl011
         ${PLATFORM_DIR}/ext/driver
-        ${PLATFORM_DIR}/ext/cmsis
         ${PLATFORM_DIR}/ext/common
         Native_Driver
         CMSIS_Driver/Config
@@ -201,12 +200,14 @@ if(BL2)
     target_link_libraries(platform_bl2
         PRIVATE
             flash_drivers
+            cmsis6
     )
 endif()
 
 target_link_libraries(platform_s
     PRIVATE
         flash_drivers
+        cmsis6
 )
 
 #========================= Files for building NS side platform ================#

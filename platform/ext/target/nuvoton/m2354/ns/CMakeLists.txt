@@ -28,7 +28,8 @@ target_include_directories(platform_ns
         retarget
         partition
         include
-        ext/cmsis
+        ext/cmsis6/Include
+        ext/cmsis6/Include/m-profile
         ext/common
         cmsis_drivers/config
         device/config

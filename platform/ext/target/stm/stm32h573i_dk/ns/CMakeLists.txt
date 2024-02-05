@@ -23,7 +23,8 @@ target_include_directories(platform_ns
     PUBLIC
         ${CMAKE_CURRENT_LIST_DIR}/include
         ${CMAKE_CURRENT_LIST_DIR}/Device/Include
-        ${CMAKE_CURRENT_LIST_DIR}/ext/cmsis
+        ${CMAKE_CURRENT_LIST_DIR}/ext/cmsis6/Include
+        ${CMAKE_CURRENT_LIST_DIR}/ext/cmsis6/Include/m-profile
         ${CMAKE_CURRENT_LIST_DIR}/ext/common
         ${CMAKE_CURRENT_LIST_DIR}/ext/driver
         ${CMAKE_CURRENT_LIST_DIR}/hal/Inc

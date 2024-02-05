@@ -21,7 +21,7 @@
 #include "array.h"
 #include "cmsis.h"
 #include "region.h"
-#include "mpu_armv8.h"
+#include "armv8m_mpu.h"
 #include "common_target_cfg.h"
 #include "tfm_hal_defs.h"
 #include "tfm_hal_isolation.h"

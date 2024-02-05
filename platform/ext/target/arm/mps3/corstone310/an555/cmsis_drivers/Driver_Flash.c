@@ -21,7 +21,7 @@
 #include "flash_device_definition.h"
 
 #include "cmsis.h"
-#include "mpu_armv8.h"
+#include "armv8m_mpu.h"
 #include "assert.h"
 
 #if (RTE_FLASH0)

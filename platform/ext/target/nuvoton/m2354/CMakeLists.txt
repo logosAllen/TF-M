@@ -57,7 +57,6 @@ target_include_directories(platform_s
         bsp/Library/StdDriver/inc
         ../common/bsp/Include
         ../common/bsp/StdDriver/inc
-        ${PLATFORM_DIR}/ext/cmsis
         ${PLATFORM_DIR}/ext/driver
 )
 
@@ -85,6 +84,8 @@ target_compile_options(platform_s
     PUBLIC
         ${COMPILER_CMSE_FLAG}
 )
+
+target_link_libraries(platform_s INTERFACE cmsis6)
 
 #========================= Platform BL2 =======================================#
 
