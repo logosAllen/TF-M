@@ -16,6 +16,24 @@
       "message": "This does seem like a reasonable fix, although I wonder if it should be pushed to the upstream SDK as well, as this will become an issue when trying to pull in a new version of the upstream SDK.\n\nRealistically, this probably doesn\u0027t show up in normal SDK usage, as it is more a quirk of how logging is implemented in TF-M, which is causing the attempt to deinit the driver before it is initialized.",
       "revId": "90bcb2fbc2be2181374e80d8ff2a0d059af26cb2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1ae781d_270690d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2024-02-06T08:12:26Z",
+      "side": 1,
+      "message": "Hi David,\n \nIt is fine.\nThe Driver_USART.c is not part of SDK, it belongs to the TFM port, so the fix can be only in TFM.\nThe low-level SDK drivers are pulled and are not pat for the repository.\n \nThanks",
+      "parentUuid": "e4735225_f61a8579",
+      "revId": "90bcb2fbc2be2181374e80d8ff2a0d059af26cb2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
