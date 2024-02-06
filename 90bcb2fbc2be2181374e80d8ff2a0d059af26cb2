@@ -34,6 +34,41 @@
       "parentUuid": "e4735225_f61a8579",
       "revId": "90bcb2fbc2be2181374e80d8ff2a0d059af26cb2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "111dfaf0_00dd93ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2024-02-06T15:56:10Z",
+      "side": 1,
+      "message": "Ok, if this is part of TF-M, it makes sense to fix it as you\u0027ve done.",
+      "parentUuid": "a1ae781d_270690d0",
+      "revId": "90bcb2fbc2be2181374e80d8ff2a0d059af26cb2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54a482b5_14e66ee0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000030
+      },
+      "writtenOn": "2024-02-06T15:56:10Z",
+      "side": 1,
+      "message": "This seems to be a good approach, given that this is TF-M and LPC specific.",
+      "revId": "90bcb2fbc2be2181374e80d8ff2a0d059af26cb2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
