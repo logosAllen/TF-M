@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ccfa5211_159bfc96",
+        "filename": "platform/ext/target/arm/rss/common/bl1/bringup_helpers/rss_bl1_2_image_otp_or_flash.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001220
+      },
+      "writtenOn": "2024-02-06T14:06:37Z",
+      "side": 1,
+      "message": "Is it guaranteed that otp_lcm returns TFM_PLAT_ERR_UNSUPPORTED? How",
+      "range": {
+        "startLine": 33,
+        "startChar": 15,
+        "endLine": 33,
+        "endChar": 33
+      },
+      "revId": "4c8c313ba1699640ab6490b353fa7ca600906886",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d9aec208_c53bb235",
         "filename": "platform/ext/target/arm/rss/common/otp_lcm.c",
         "patchSetId": 5
@@ -37,6 +60,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e9fa5de1_e492da49",
+        "filename": "platform/ext/target/arm/rss/common/otp_lcm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1001220
+      },
+      "writtenOn": "2024-02-06T14:06:37Z",
+      "side": 1,
+      "message": "Bottom is for ADA DMA ICS. Probably RSS FW will never read this, as it is ROM ICS + OTP ICS chain execution before RSS CPU leaves CPUWAIT.",
+      "parentUuid": "d9aec208_c53bb235",
+      "revId": "4c8c313ba1699640ab6490b353fa7ca600906886",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2a7d3b77_2c8d7945",
         "filename": "platform/ext/target/arm/rss/common/otp_lcm.c",
         "patchSetId": 5
@@ -48,6 +89,24 @@
       "writtenOn": "2024-01-30T18:56:59Z",
       "side": 1,
       "message": "Isn\u0027t we decided to check SCC_OTP_OVERIDE bit from SCC register?",
+      "revId": "4c8c313ba1699640ab6490b353fa7ca600906886",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2c29964_9b3e52a5",
+        "filename": "platform/ext/target/arm/rss/common/otp_lcm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1001220
+      },
+      "writtenOn": "2024-02-06T14:06:37Z",
+      "side": 1,
+      "message": "Anyway GPPC reading is fine. I have another concern though. Every time we read area outside of emulated area, we hit this lcm_otp_read(). Is it fine? I have concern about performance. If this is a single read (BL1_2 binary for example), reading GPPC once is fine. If we read that areas many times, every time we need to read GPCC from OTP...",
+      "parentUuid": "2a7d3b77_2c8d7945",
       "revId": "4c8c313ba1699640ab6490b353fa7ca600906886",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
