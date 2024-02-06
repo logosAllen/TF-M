@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11110ed4_19ad9db0",
+        "filename": "platform/ext/target/arm/rss/common/bl1/bringup_helpers/rss_bl1_2_image_otp_or_flash.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001220
+      },
+      "writtenOn": "2024-02-06T14:19:26Z",
+      "side": 1,
+      "message": "Looks like I can\u0027t delete previous comment. I checked the implementation of OTP read and can see how it is proposedto be checked (with offset check)",
+      "parentUuid": "ccfa5211_159bfc96",
+      "range": {
+        "startLine": 33,
+        "startChar": 15,
+        "endLine": 33,
+        "endChar": 33
+      },
+      "revId": "4c8c313ba1699640ab6490b353fa7ca600906886",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9aec208_c53bb235",
