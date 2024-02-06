@@ -14,6 +14,8 @@
 #include "device_definition.h"
 #include "flash_map/flash_map.h"
 #include "host_base_address.h"
+#include "interrupts_bl2.h"
+#include "mhu.h"
 #include "ni_tower_lib.h"
 #include "platform_base_address.h"
 #include "platform_regs.h"
@@ -144,6 +146,11 @@ int32_t boot_platform_post_init(void)
         return result;
     }
 
+    result = interrupts_bl2_init();
+    if (result != 0) {
+        return result;
+    }
+
 #ifdef CRYPTO_HW_ACCELERATOR
     result = crypto_hw_accelerator_init();
     if (result) {
@@ -188,10 +195,58 @@ static int boot_platform_post_load_non_secure(void)
  * =================================== SCP ====================================
  */
 
+static int initialize_rse_scp_mhu(void)
+{
+    enum mhu_error_t mhu_err;
+    enum mhu_v3_x_error_t mhuv3_err;
+    uint8_t ch;
+    uint8_t num_ch;
+
+    /* Initialize the RSE to SCP Sender MHU */
+    mhu_err = mhu_init_sender(&MHU_V3_RSE_TO_SCP_DEV);
+    if (mhu_err != MHU_ERR_NONE) {
+        BOOT_LOG_ERR("BL2: RSE to SCP MHU driver init failed: %d", mhu_err);
+        return 1;
+    }
+
+    /* Initialize the SCP to RSE Receiver MHU */
+    mhu_err = mhu_init_receiver(&MHU_V3_SCP_TO_RSE_DEV);
+    if (mhu_err != MHU_ERR_NONE) {
+        BOOT_LOG_ERR("BL2: SCP to RSE MHU driver init failed: %d", mhu_err);
+        return 1;
+    }
+
+    mhuv3_err = mhu_v3_x_get_num_channel_implemented(&MHU_V3_SCP_TO_RSE_DEV,
+            MHU_V3_X_CHANNEL_TYPE_DBCH, &num_ch);
+    if (mhuv3_err != MHU_V_3_X_ERR_NONE){
+        return 1;
+    }
+
+    /*
+     * Clear receiver interrupt mask on all channels so interrupts are
+     * triggered when data is received on any channel.
+     */
+    for (ch = 0; ch < num_ch; ch++) {
+        mhuv3_err = mhu_v3_x_doorbell_mask_clear(&MHU_V3_SCP_TO_RSE_DEV, ch,
+                                                 UINT32_MAX);
+        if (mhuv3_err != MHU_V_3_X_ERR_NONE){
+            return 1;
+        }
+    }
+
+    /* Enable SCP to RSE MHUv3 Interrupt */
+    NVIC_ClearPendingIRQ(CMU_MHU4_Receiver_IRQn);
+    NVIC_EnableIRQ(CMU_MHU4_Receiver_IRQn);
+
+    BOOT_LOG_INF("BL2: RSE to SCP and SCP to RSE MHUs initialized");
+    return 0;
+}
+
 /* Fuction called before SCP firmware is loaded. */
 static int boot_platform_pre_load_scp(void)
 {
     enum atu_error_t atu_err;
+    int mhu_err;
 
     BOOT_LOG_INF("BL2: SCP pre load start");
 
@@ -220,6 +275,12 @@ static int boot_platform_pre_load_scp(void)
                                     HOST_SCP_ATU_SIZE);
     if (atu_err != ATU_ERR_NONE) {
         return 1;
+    }
+
+    /* Initialize RSE to SCP and SCP to RSE MHUs */
+    mhu_err = initialize_rse_scp_mhu();
+    if (mhu_err) {
+        return mhu_err;
     }
 
     BOOT_LOG_INF("BL2: SCP pre load complete");
