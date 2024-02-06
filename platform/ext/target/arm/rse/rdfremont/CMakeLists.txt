@@ -42,6 +42,7 @@ target_include_directories(platform_s
 
 target_sources(platform_s
     PRIVATE
+        host_system.c
         cmsis_drivers/Driver_Flash.c
         ${PLATFORM_DIR}/ext/target/arm/drivers/flash/cfi/cfi_drv.c
         ${PLATFORM_DIR}/ext/target/arm/drivers/flash/strata/spi_strataflashj3_flash_lib.c
@@ -60,6 +61,7 @@ target_sources(platform_bl2
         bl2/boot_hal_bl2.c
         bl2/flash_map_bl2.c
         bl2/ni_tower_sysctrl_lib.c
+        host_system.c
         cmsis_drivers/Driver_Flash.c
         ${PLATFORM_DIR}/ext/target/arm/drivers/flash/cfi/cfi_drv.c
         ${PLATFORM_DIR}/ext/target/arm/drivers/flash/strata/spi_strataflashj3_flash_lib.c
@@ -68,6 +70,12 @@ target_sources(platform_bl2
         device/rse_expansion_device_definition.c
         host_drivers/mscp_drv.c
         ${PLATFORM_DIR}/ext/target/arm/drivers/usart/pl011/uart_pl011_drv.c
+        tfm_interrupts.c
+)
+
+target_sources(bl2
+    PRIVATE
+        tfm_interrupts.c
 )
 
 target_include_directories(platform_bl2
