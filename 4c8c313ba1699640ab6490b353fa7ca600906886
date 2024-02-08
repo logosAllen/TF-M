@@ -100,6 +100,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bafd0f4_d0a572be",
+        "filename": "platform/ext/target/arm/rss/common/otp_lcm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-02-08T11:08:07Z",
+      "side": 1,
+      "message": "Yeah that\u0027s correct",
+      "parentUuid": "e9fa5de1_e492da49",
+      "revId": "4c8c313ba1699640ab6490b353fa7ca600906886",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a7d3b77_2c8d7945",
@@ -131,6 +149,24 @@
       "side": 1,
       "message": "Anyway GPPC reading is fine. I have another concern though. Every time we read area outside of emulated area, we hit this lcm_otp_read(). Is it fine? I have concern about performance. If this is a single read (BL1_2 binary for example), reading GPPC once is fine. If we read that areas many times, every time we need to read GPCC from OTP...",
       "parentUuid": "2a7d3b77_2c8d7945",
+      "revId": "4c8c313ba1699640ab6490b353fa7ca600906886",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d09eef6_c6684484",
+        "filename": "platform/ext/target/arm/rss/common/otp_lcm.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-02-08T11:08:07Z",
+      "side": 1,
+      "message": "In order to avoid wearing out the OTP, we need to minimize reads anyway. We expect to only read each field once per boot (sometimes two boot stages might need to read the same item for each stage) and cache the result. So I think the slight performance hit for this approach won\u0027t matter",
+      "parentUuid": "d2c29964_9b3e52a5",
       "revId": "4c8c313ba1699640ab6490b353fa7ca600906886",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
