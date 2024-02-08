@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ca76d877_ccfdf1c7",
+        "filename": "platform/ext/target/arm/rss/common/CMakeLists.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-02-08T12:42:39Z",
+      "side": 1,
+      "message": "No, this isn\u0027t for debug purposes, this will be used in release code. `-finstrument-functions` inserts a function call to a stub function, which can then be edited later in SRAM to be a call to a real function which implements some fix. Without the stub function call, it\u0027s much harder to alter the code of a function as there\u0027s no space to add extra instructions.",
+      "parentUuid": "ecbe66ea_03c6b018",
+      "revId": "ac58bf2413e2296a31a6b72d47e5121e72be1c99",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62b8a5e1_6c676850",
         "filename": "platform/ext/target/arm/rss/common/bl1/boot_hal_bl1_2.c",
         "patchSetId": 8
@@ -31,6 +49,24 @@
       "writtenOn": "2024-01-31T09:23:11Z",
       "side": 1,
       "message": "Should we set specifically a default value for RSS_USE_ROM_LIB_FROM_SRAM variable?\nOr let platform to enable it if needed?",
+      "revId": "ac58bf2413e2296a31a6b72d47e5121e72be1c99",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "281342fb_3c58478c",
+        "filename": "platform/ext/target/arm/rss/common/bl1/boot_hal_bl1_2.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-02-08T12:42:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62b8a5e1_6c676850",
       "revId": "ac58bf2413e2296a31a6b72d47e5121e72be1c99",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -48,6 +84,24 @@
       "writtenOn": "2024-01-31T09:23:11Z",
       "side": 1,
       "message": "Should be input files in comment..\n++ is the input file a .txt or .axf file?",
+      "revId": "ac58bf2413e2296a31a6b72d47e5121e72be1c99",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f38720e5_7739d432",
+        "filename": "platform/ext/target/arm/rss/common/config.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-02-08T12:42:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9062453d_31165cb4",
       "revId": "ac58bf2413e2296a31a6b72d47e5121e72be1c99",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
