@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dab4d5ef_5f53e11d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-02-08T11:35:32Z",
+      "side": 1,
+      "message": "Is this what happens though? I believe the Mbed TLS CMakeLists.txt files add the target unconditionally through add_library(), so P256M will always be built anyway? With this change we are just avoiding to pass the TF-M\u0027s required config defines, but it shouldn\u0027t make any difference wrt build time? Can you clarify on this point?",
+      "range": {
+        "startLine": 7,
+        "startChar": 15,
+        "endLine": 7,
+        "endChar": 49
+      },
+      "revId": "7ccd5cd26e657bad4f440ba8fe2a9035f1106084",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
