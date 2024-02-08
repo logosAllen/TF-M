@@ -16,6 +16,24 @@
       "message": "I think this ifdef should be removed.. \nOtherwise we\u0027ll have built error (most probably undefined reference to setup_dfa_countermeasures) if we disable CC3XX_CONFIG_DFA_MITIGATIONS_ENABLE.",
       "revId": "1a7247611414f67be9bda5139bf25fa97661d9fb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95a179a3_59873852",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_init.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-02-08T12:41:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "095ff93a_d3ddafe3",
+      "revId": "1a7247611414f67be9bda5139bf25fa97661d9fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
