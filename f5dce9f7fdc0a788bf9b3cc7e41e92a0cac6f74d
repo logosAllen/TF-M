@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c31cc5a5_83e90fc1",
+        "filename": "config/config_base.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001122
+      },
+      "writtenOn": "2024-02-08T13:52:22Z",
+      "side": 1,
+      "message": "Makes sense!\nBut you still need to update CODE_SHARING_INPUT_FILE_SUFFIX variable description that should mention \"code-sharing input files\"",
+      "parentUuid": "dbcb3e5f_cef9a8be",
+      "revId": "f5dce9f7fdc0a788bf9b3cc7e41e92a0cac6f74d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "999ca3b1_7d6e5d07",
         "filename": "toolchain_ARMCLANG.cmake",
         "patchSetId": 8
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "No this is correct - `target_share_symbols` creates an output file (this line is a post-filter on the file), and then `target_link_shared_code` takes an input file as input",
       "parentUuid": "999ca3b1_7d6e5d07",
+      "revId": "f5dce9f7fdc0a788bf9b3cc7e41e92a0cac6f74d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb928d1a_aeed73e4",
+        "filename": "toolchain_ARMCLANG.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1001122
+      },
+      "writtenOn": "2024-02-08T13:52:22Z",
+      "side": 1,
+      "message": "You\u0027re right, thanks!",
+      "parentUuid": "5a251db0_601d85a2",
       "revId": "f5dce9f7fdc0a788bf9b3cc7e41e92a0cac6f74d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
