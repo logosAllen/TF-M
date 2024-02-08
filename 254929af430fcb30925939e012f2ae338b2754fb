@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5986dc2_c11ef301",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001091
+      },
+      "writtenOn": "2024-02-08T12:38:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "276859d6_2f0865aa",
+      "revId": "254929af430fcb30925939e012f2ae338b2754fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9dd0ce3f_378ae414",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-02-07T17:12:20Z",
       "side": 1,
       "message": "please link cmsis6 to flash_drivers target and remove the other linkage in this file",
+      "revId": "254929af430fcb30925939e012f2ae338b2754fb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4706f542_53a60e5e",
+        "filename": "platform/ext/target/arm/musca_b1/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1001091
+      },
+      "writtenOn": "2024-02-08T12:38:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dd0ce3f_378ae414",
       "revId": "254929af430fcb30925939e012f2ae338b2754fb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
