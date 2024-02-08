@@ -69,6 +69,24 @@
       "parentUuid": "8ebc60ac_f702f62f",
       "revId": "d06dd96d80325f8293191da81fc1fd9a6640e601",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f000611b_3478fd00",
+        "filename": "platform/ext/common/boot_hal_bl1_1.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-02-08T10:56:38Z",
+      "side": 1,
+      "message": "This file is generic TF-M code - The difference here is that it used to be assumed that if BL1_2 wasn\u0027t in ROM then it was in flash. After this change, it can be set to either ROM, or flash, or some other platform-specific location (which RSE is then using)",
+      "parentUuid": "bab3f166_9ff6f8a2",
+      "revId": "d06dd96d80325f8293191da81fc1fd9a6640e601",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
