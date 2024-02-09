@@ -33,6 +33,24 @@
       "message": "I\u0027m curious why we use \"cmsis6\" for the name of the library rather than just \"cmsis\". Doesn\u0027t that just make more work when we move to cmsis v7 sometime in the future?",
       "revId": "0094cee88fbea0b962d74b452cac3f7bae95fdcb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "996b96ad_c6cf5ba1",
+        "filename": "lib/ext/cmsis6/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001091
+      },
+      "writtenOn": "2024-02-09T08:19:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bda031d_89309168",
+      "revId": "0094cee88fbea0b962d74b452cac3f7bae95fdcb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
