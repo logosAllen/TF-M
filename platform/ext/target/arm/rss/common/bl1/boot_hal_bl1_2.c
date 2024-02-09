@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2023, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2024, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -33,7 +33,7 @@
 #include "rss_key_derivation.h"
 #include "rss_kmu_slot_ids.h"
 #include "mpu_armv8m_drv.h"
-#include "cmsis.h"
+#include "tfm_hal_device_header.h"
 #include "dpa_hardened_word_copy.h"
 #if RSS_AMOUNT > 1
 #include "rss_handshake.h"
