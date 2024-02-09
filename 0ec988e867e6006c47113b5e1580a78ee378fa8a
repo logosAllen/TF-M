@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e607078_4af59c85",
+        "filename": "platform/ext/target/arm/rss/common/bl1/bl1_patch_stubs.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-02-09T17:48:08Z",
+      "side": 1,
+      "message": "angle brackets for stdlib includes",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 20
+      },
+      "revId": "0ec988e867e6006c47113b5e1580a78ee378fa8a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5226e35_cfb21117",
+        "filename": "platform/ext/target/arm/rss/common/provisioning/bl1_provisioning.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-02-09T17:48:08Z",
+      "side": 1,
+      "message": "unused?",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 36
+      },
+      "revId": "0ec988e867e6006c47113b5e1580a78ee378fa8a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
