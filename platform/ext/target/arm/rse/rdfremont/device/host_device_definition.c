@@ -90,6 +90,11 @@ struct ni_tower_apu_dev_cfg SYSCTRL_RSM_AMNI_APU_DEV_CFG  = {
     .component_node_id = SYSCTRL_RSM_AMNI_ID,
 };
 
+struct ni_tower_apu_dev_cfg SYSCTRL_RSM_PMNI_APU_DEV_CFG  = {
+    .component_node_type = NI_TOWER_PMNI,
+    .component_node_id = SYSCTRL_RSM_PMNI_ID,
+};
+
 /* System Control NI-Tower device */
 struct ni_tower_dev SYSCTRL_NI_TOWER_DEV = {
     .periphbase = HOST_NI_TOWER_BASE,
