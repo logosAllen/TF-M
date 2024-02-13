@@ -190,6 +190,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79dc23dd_d01258ae",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1001219
+      },
+      "writtenOn": "2024-02-13T12:14:09Z",
+      "side": 1,
+      "message": "I think what we\u0027re guarding against here mostly will be the caller trying to use a valid curve id (say P384), but the support for that curve having been disabled by config (which is why I\u0027d go with not supported instead of invalid). With that said, we really should have a check before this that the id is a valid index into the curve data array and doesn\u0027t go out of bounds.",
+      "parentUuid": "93628976_511ec31d",
+      "range": {
+        "startLine": 236,
+        "startChar": 15,
+        "endLine": 236,
+        "endChar": 47
+      },
+      "revId": "611c1655292e3a67c3d698cbd9084556dd65447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2146c8e_f647e839",
