@@ -29,4 +29,8 @@
 #define SYSCTRL_NI_TOWER
 #endif /* PLATFORM_HAS_NI_TOWER */
 
+/* MSCP */
+#define HOST_SCP
+#define HOST_MCP
+
 #endif /* __HOST_DEVICE_CFG_H__ */
