@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b3f8007_63b596ee",
+        "filename": "platform/ext/target/arm/rss/common/bl1/scripts/include/program6_cmd1.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1001122
+      },
+      "writtenOn": "2024-02-13T15:23:58Z",
+      "side": 1,
+      "message": "It is slot 8 or slot 7 which needs to be written there?\nCode and spec say different things..",
+      "revId": "b0e4bcdc1e4f7e1f267ded8a2ae54b54aad770c3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
