@@ -185,7 +185,7 @@ created for the mbed-crypto library, which "globalises" these function pointers:
 
 `lib/ext/mbedcrypto/0002-Enable-crypto-code-sharing-between-independent-binar.patch`
 
-The patch need to manually applied in the mbedtls repo, if code sharing is
+The patch needs to be manually applied in the mbedtls repo, if code sharing is
 enabled. The patch has no effect on the functional behaviour of the
 cryptographic library, it only extends the scope of some variables.
 
@@ -364,4 +364,4 @@ could be shared as well. Some possibilities:
 
 --------------
 
-*Copyright (c) 2020-2022, Arm Limited. All rights reserved.*
+*Copyright (c) 2020-2024, Arm Limited. All rights reserved.*

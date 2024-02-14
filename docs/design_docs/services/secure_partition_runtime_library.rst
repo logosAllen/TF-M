@@ -33,7 +33,7 @@ This runtime library is named the ``Secure Partition Runtime Library``, and the
 abbreviation is ``SPRTL``.
 
 ****************
-Design Principal
+Design Principle
 ****************
 The following requirements are mandatory for SPRTL implementation:
 
@@ -365,4 +365,4 @@ from the Secure Partition Local Storage. The implementation can be:
 
 --------------
 
-*Copyright (c) 2019-2020, Arm Limited. All rights reserved.*
+*Copyright (c) 2019-2024, Arm Limited. All rights reserved.*
