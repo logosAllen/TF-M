@@ -15,13 +15,6 @@
  */
 void __cyg_profile_func_enter(void *func, void *callsite)
 {
-    __asm volatile(
-        "mov r9, %0 \n"
-        "mov r2, %1 \n"
-        "lsl r9, #16 \n"
-        "orr r9, r9, r2 \n"
-        : : "I" (BL1_1_DATA_START >> 16), "I" (BL1_1_DATA_START & 0xFFFF) : "r2"
-    );
 }
 
 void __cyg_profile_func_exit(void *func, void *callsite)
