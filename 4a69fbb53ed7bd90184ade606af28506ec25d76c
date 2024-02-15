@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "752b6919_a8aba5b9",
+        "filename": "bl1/bl1_1/shared_lib/crypto/crypto_mbedcrypto.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2024-02-15T17:55:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd46fa55_e34f5f53",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 17
+      },
+      "revId": "4a69fbb53ed7bd90184ade606af28506ec25d76c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "879e4269_75624525",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-02-15T17:29:01Z",
       "side": 1,
       "message": "Very long line, please wrap",
+      "revId": "4a69fbb53ed7bd90184ade606af28506ec25d76c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88a500d3_cf9055e6",
+        "filename": "bl1/bl1_1/shared_lib/crypto/crypto_mbedcrypto.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2024-02-15T17:55:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "879e4269_75624525",
       "revId": "4a69fbb53ed7bd90184ade606af28506ec25d76c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -64,6 +106,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "975e34b8_14420c80",
+        "filename": "bl1/bl1_1/shared_lib/crypto/crypto_mbedcrypto.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2024-02-15T17:55:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9379f486_695dac6f",
+      "range": {
+        "startLine": 128,
+        "startChar": 12,
+        "endLine": 128,
+        "endChar": 21
+      },
+      "revId": "4a69fbb53ed7bd90184ade606af28506ec25d76c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a003f8ea_c63cc76a",
@@ -77,6 +143,30 @@
       "writtenOn": "2024-02-15T17:29:01Z",
       "side": 1,
       "message": "too much indent",
+      "range": {
+        "startLine": 131,
+        "startChar": 4,
+        "endLine": 131,
+        "endChar": 12
+      },
+      "revId": "4a69fbb53ed7bd90184ade606af28506ec25d76c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d6052f3_8921bd27",
+        "filename": "bl1/bl1_1/shared_lib/crypto/crypto_mbedcrypto.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2024-02-15T17:55:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a003f8ea_c63cc76a",
       "range": {
         "startLine": 131,
         "startChar": 4,
