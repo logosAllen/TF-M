@@ -22,6 +22,30 @@
       },
       "revId": "7ccd5cd26e657bad4f440ba8fe2a9035f1106084",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f611deed_3095dc7c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000884
+      },
+      "writtenOn": "2024-02-15T15:04:06Z",
+      "side": 1,
+      "message": "That was the wrong wording if p256 target is not build the target_compile_definitions and _nclude_directories is a problem. \nI was working with TF-M 2.0.0 so looking at it in main the FPU flags should be included into this, so change the commit, include the commit message.",
+      "parentUuid": "dab4d5ef_5f53e11d",
+      "range": {
+        "startLine": 7,
+        "startChar": 15,
+        "endLine": 7,
+        "endChar": 49
+      },
+      "revId": "7ccd5cd26e657bad4f440ba8fe2a9035f1106084",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
