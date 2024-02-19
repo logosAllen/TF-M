@@ -35,6 +35,8 @@ target_compile_definitions(platform_region_defs
         $<$<BOOL:${RSS_USE_ROM_LIB_FROM_SRAM}>:RSS_USE_ROM_LIB_FROM_SRAM>
         $<$<BOOL:${RSS_BRINGUP_OTP_EMULATION}>:RSS_BRINGUP_OTP_EMULATION>
         $<$<BOOL:${RSS_HAS_MANUFACTURING_DATA}>:RSS_HAS_MANUFACTURING_DATA>
+        $<$<BOOL:${TFM_PARTITION_DELEGATED_ATTESTATION}>:RSS_BOOT_KEYS_CCA>
+        $<$<BOOL:${TFM_PARTITION_DPE}>:RSS_BOOT_KEYS_DPE>
 )
 
 #========================= Platform common defs ===============================#
@@ -194,8 +196,6 @@ target_compile_definitions(platform_s
         ATTEST_KEY_BITS=${ATTEST_KEY_BITS}
         spm_memcpy=spm_dma_memcpy
     PRIVATE
-        $<$<BOOL:${TFM_PARTITION_DELEGATED_ATTESTATION}>:RSS_BOOT_KEYS_CCA>
-        $<$<BOOL:${TFM_PARTITION_DPE}>:RSS_BOOT_KEYS_DPE>
         # Needed for DMA-350 library
         CMSIS_device_header="rss.h"
         $<$<BOOL:${PLATFORM_SVC_HANDLERS}>:PLATFORM_SVC_HANDLERS>
