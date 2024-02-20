@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2023, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2024, Arm Limited. All rights reserved.
  * Copyright (c) 2022-2023 Cypress Semiconductor Corporation (an Infineon
  * company) or an affiliate of Cypress Semiconductor Corporation. All rights
  * reserved.
@@ -108,14 +108,6 @@ psa_status_t spm_psa_close_client_id_associated(psa_handle_t handle, int32_t cli
     status = spm_get_connection(&p_connection, handle, client_id);
     if (status != PSA_SUCCESS) {
         return status;
-    }
-
-    /*
-     * It is a PROGRAMMER ERROR if the connection is currently handling a
-     * request.
-     */
-    if (p_connection->status == TFM_HANDLE_STATUS_ACTIVE) {
-        return PSA_ERROR_PROGRAMMER_ERROR;
     }
 
     p_connection->msg.type = PSA_IPC_DISCONNECT;
