@@ -45,6 +45,30 @@
       },
       "revId": "47d199dbf780efdae47e6c0cc956737cf3671939",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffa5b6c3_a7fced92",
+        "filename": "platform/ext/target/arm/rss/common/provisioning/rss_create_provisioning_bundle.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-02-22T10:43:54Z",
+      "side": 1,
+      "message": "Ah yeah I fixed these in the later patch where I split up the provisioning scripts, since it make the rebasing neater. I can change it here too, but I don\u0027t think it\u0027s particularly valuable except for commit neatness",
+      "parentUuid": "684d9c7b_99c5d575",
+      "range": {
+        "startLine": 38,
+        "startChar": 20,
+        "endLine": 38,
+        "endChar": 27
+      },
+      "revId": "47d199dbf780efdae47e6c0cc956737cf3671939",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
