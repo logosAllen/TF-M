@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5de8b1a7_b183b049",
+        "filename": "platform/ext/target/arm/rss/common/otp_lcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-02-22T12:05:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de386345_b6f8f7f2",
+      "revId": "098a331ca232ce882e20afa7c93b0ec178ecba15",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "230d05ef_9d540619",
@@ -49,6 +67,24 @@
       "writtenOn": "2024-02-01T10:53:52Z",
       "side": 1,
       "message": "I think you should always use the same type of variable, not mix them..\nAlways use size_t or always use uint32_t for sizes and offsets.",
+      "revId": "098a331ca232ce882e20afa7c93b0ec178ecba15",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91debfb1_1764dc16",
+        "filename": "platform/ext/target/arm/rss/common/otp_lcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-02-22T12:05:52Z",
+      "side": 1,
+      "message": "Ah yeah I see, agreed",
+      "parentUuid": "230d05ef_9d540619",
       "revId": "098a331ca232ce882e20afa7c93b0ec178ecba15",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -88,6 +124,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54fb1406_5a792171",
+        "filename": "platform/ext/target/arm/rss/common/otp_lcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-02-22T12:05:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85d865a3_8a42fed4",
+      "revId": "098a331ca232ce882e20afa7c93b0ec178ecba15",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb64028e_9dbc681e",
@@ -118,6 +172,24 @@
       "writtenOn": "2024-02-13T11:26:18Z",
       "side": 1,
       "message": "Done.",
+      "parentUuid": "eb64028e_9dbc681e",
+      "revId": "098a331ca232ce882e20afa7c93b0ec178ecba15",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50c8fee7_aa677936",
+        "filename": "platform/ext/target/arm/rss/common/platform_otp_ids.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-02-22T12:05:52Z",
+      "side": 1,
+      "message": "Done",
       "parentUuid": "eb64028e_9dbc681e",
       "revId": "098a331ca232ce882e20afa7c93b0ec178ecba15",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
