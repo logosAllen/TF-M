@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7451c2b7_e54f63b6",
+        "filename": "platform/ext/target/arm/rse/common/rse_handshake/rse_handshake.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-02-22T17:47:37Z",
+      "side": 1,
+      "message": "Can it be a bool?",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 39
+      },
+      "revId": "173e12be9f2a9ef548c125999ab256534a673df1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4db76c7b_ce1df0af",
+        "filename": "platform/ext/target/arm/rse/common/rse_handshake/rse_handshake.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-02-22T17:47:37Z",
+      "side": 1,
+      "message": "merge conflict here",
+      "revId": "173e12be9f2a9ef548c125999ab256534a673df1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "670eec5a_dd0d3b71",
+        "filename": "platform/ext/target/arm/rse/common/rse_handshake/rse_handshake.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-02-22T17:47:37Z",
+      "side": 1,
+      "message": "This looks dodgy, will be a pointer to \u002716\u0027. It\u0027s an output, so maybe it should be NULL or alternatively provide a local variable to output to and compare the output to sizeof(msg-\u003etrailer.ccm_tag).",
+      "range": {
+        "startLine": 205,
+        "startChar": 36,
+        "endLine": 205,
+        "endChar": 74
+      },
+      "revId": "173e12be9f2a9ef548c125999ab256534a673df1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ff103ce_8868850e",
+        "filename": "platform/ext/target/arm/rse/common/rse_handshake/rse_handshake.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-02-22T17:47:37Z",
+      "side": 1,
+      "message": "These are unused, looks like they are not supposed to be here",
+      "range": {
+        "startLine": 308,
+        "startChar": 0,
+        "endLine": 309,
+        "endChar": 26
+      },
+      "revId": "173e12be9f2a9ef548c125999ab256534a673df1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
