@@ -287,7 +287,7 @@ enum tfm_hal_status_t tfm_hal_bind_boundary(
 #endif
 
     ns_agent = IS_NS_AGENT(p_ldinf);
-    p_asset = LOAD_INFO_ASSET(p_ldinf);
+    p_asset = (LOAD_INFO_ASSET(p_ldinf));
 
     /*
      * Validate if the named MMIO of partition is allowed by the platform.
@@ -409,7 +409,7 @@ enum tfm_hal_status_t tfm_hal_activate_boundary(
     localcfg.attr_sh = MPU_ARMV8M_SH_NONE;
     localcfg.region_attridx = MPU_ARMV8M_MAIR_ATTR_DATA_IDX;
     localcfg.attr_access = MPU_ARMV8M_AP_RW_PRIV_UNPRIV;
-    rt_mem = LOAD_INFO_ASSET(p_ldinf);
+    rt_mem = (LOAD_INFO_ASSET(p_ldinf));
     /*
      * MUSCA_B1 shortcut: The first item is the only runtime memory asset.
      * Platforms with many memory assets please check this part.

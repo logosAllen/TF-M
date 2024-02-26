@@ -138,12 +138,12 @@ static const tfm_plat_builtin_key_policy_t g_builtin_keys_policy[] = {
 static const tfm_plat_builtin_key_descriptor_t g_builtin_keys_desc[] = {
     {.key_id = TFM_BUILTIN_KEY_ID_HUK,
      .slot_number = TFM_BUILTIN_KEY_SLOT_HUK,
-     .lifetime = TFM_BUILTIN_KEY_LOADER_LIFETIME,
+     .lifetime = (TFM_BUILTIN_KEY_LOADER_LIFETIME),
      .loader_key_func = tfm_plat_get_huk},
 #ifdef TFM_PARTITION_INITIAL_ATTESTATION
     {.key_id = TFM_BUILTIN_KEY_ID_IAK,
      .slot_number = TFM_BUILTIN_KEY_SLOT_IAK,
-     .lifetime = TFM_BUILTIN_KEY_LOADER_LIFETIME,
+     .lifetime = (TFM_BUILTIN_KEY_LOADER_LIFETIME),
      .loader_key_func = tfm_plat_get_iak},
 #endif /* TFM_PARTITION_INITIAL_ATTESTATION */
 };
