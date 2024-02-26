@@ -19,7 +19,7 @@
 #define TFM_BUILTIN_MAX_KEYS (TFM_BUILTIN_KEY_SLOT_MAX)
 #endif /* TFM_BUILTIN_MAX_KEYS */
 
-#define NUMBER_OF_ELEMENTS_OF(x) sizeof(x)/sizeof(*x)
+#define NUMBER_OF_ELEMENTS_OF(x) (sizeof(x))/(sizeof(*x))
 
 /*!
  * \brief A structure which describes a builtin key slot
@@ -217,7 +217,7 @@ psa_status_t tfm_builtin_key_loader_init(void)
     psa_key_type_t type;
 
     for (size_t key = 0; key < number_of_keys; key++) {
-        if (desc_table[key].lifetime != TFM_BUILTIN_KEY_LOADER_LIFETIME) {
+        if (desc_table[key].lifetime != (TFM_BUILTIN_KEY_LOADER_LIFETIME)) {
             /* If the key is not bound to this driver, just don't load it */
             continue;
         }
@@ -323,7 +323,7 @@ psa_status_t tfm_builtin_key_loader_get_builtin_key(
         goto wrap_up;
     }
 
-    if (key_buffer == NULL || key_buffer_length == NULL) {
+    if ((key_buffer == NULL) || (key_buffer_length == NULL)) {
         err = PSA_ERROR_INVALID_ARGUMENT;
         goto wrap_up;
     }
@@ -335,7 +335,7 @@ psa_status_t tfm_builtin_key_loader_get_builtin_key(
      * they all need access to the raw builtin key.
      */
     int32_t user = CRYPTO_LIBRARY_GET_OWNER(key_id);
-    if (psa_get_key_usage_flags(attributes) & PSA_KEY_USAGE_DERIVE && user != TFM_SP_CRYPTO) {
+    if ((psa_get_key_usage_flags(attributes) & PSA_KEY_USAGE_DERIVE) && (user != TFM_SP_CRYPTO)) {
 
         err = derive_subkey_into_buffer(key_slot, user,
                                         key_buffer, key_buffer_size,
