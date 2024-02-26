@@ -106,7 +106,7 @@ psa_status_t tfm_crypto_core_library_key_attributes_from_client(
 {
     psa_core_key_attributes_t *core;
 
-    if (client_key_attr == NULL || key_attributes == NULL) {
+    if ((client_key_attr == NULL) || (key_attributes == NULL)) {
         return PSA_ERROR_PROGRAMMER_ERROR;
     }
 
@@ -132,7 +132,7 @@ psa_status_t tfm_crypto_core_library_key_attributes_to_client(
                         const psa_key_attributes_t *key_attributes,
                         struct psa_client_key_attributes_s *client_key_attr)
 {
-    if (client_key_attr == NULL || key_attributes == NULL) {
+    if ((client_key_attr == NULL) || (key_attributes == NULL)) {
         return PSA_ERROR_PROGRAMMER_ERROR;
     }
 

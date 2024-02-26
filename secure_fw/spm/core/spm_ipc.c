@@ -163,7 +163,7 @@ int32_t tfm_spm_check_authorization(uint32_t sid,
             tfm_core_panic();
         }
 
-        dep = LOAD_INFO_DEPS(partition->p_ldinf);
+        dep = (LOAD_INFO_DEPS(partition->p_ldinf));
         for (i = 0; i < partition->p_ldinf->ndeps; i++) {
             if (dep[i] == sid) {
                 break;
