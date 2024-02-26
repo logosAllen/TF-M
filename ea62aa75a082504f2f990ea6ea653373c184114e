@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34ebf7d9_3cc42bd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2024-02-26T16:36:28Z",
+      "side": 1,
+      "message": "Sometime ago we migrated docs to RTD and enabled intersphinx to refer docs in different repos. This good occasion to update links to rendered documents instead of RST sources. Here are the guidelines:\nhttps://trustedfirmware-m.readthedocs.io/en/latest/contributing/doc_guidelines.html#document-links",
+      "revId": "ea62aa75a082504f2f990ea6ea653373c184114e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
