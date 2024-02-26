@@ -758,7 +758,7 @@
  * - 0 to 1 bytes of leading 0 due to the sign bit.
  */
 #define PSA_KEY_EXPORT_ASN1_INTEGER_MAX_SIZE(bits)      \
-    ((bits) / 8u + 5u)
+    ((bits) / (8u + 5u))
 
 /* Maximum size of the export encoding of an RSA public key.
  * Assumes that the public exponent is less than 2^32.
@@ -797,7 +797,7 @@
  * - 7 bytes for the public exponent.
  */
 #define PSA_KEY_EXPORT_RSA_KEY_PAIR_MAX_SIZE(key_bits)   \
-    (9u * PSA_KEY_EXPORT_ASN1_INTEGER_MAX_SIZE((key_bits) / 2u + 1u) + 14u)
+    ((9u * PSA_KEY_EXPORT_ASN1_INTEGER_MAX_SIZE((key_bits) / (2u + 1u))) + 14u)
 
 /* Maximum size of the export encoding of a DSA public key.
  *
@@ -816,7 +816,7 @@
  * - 1 + 1 + 32 bytes for 1 sub-size INTEGER (q <= 256 bits).
  */
 #define PSA_KEY_EXPORT_DSA_PUBLIC_KEY_MAX_SIZE(key_bits)        \
-    (PSA_KEY_EXPORT_ASN1_INTEGER_MAX_SIZE(key_bits) * 3u + 59u)
+    ((PSA_KEY_EXPORT_ASN1_INTEGER_MAX_SIZE(key_bits) * 3u) + 59u)
 
 /* Maximum size of the export encoding of a DSA key pair.
  *
@@ -835,7 +835,7 @@
  * - 2 * (1 + 1 + 32) bytes for 2 sub-size INTEGERs (q, x <= 256 bits).
  */
 #define PSA_KEY_EXPORT_DSA_KEY_PAIR_MAX_SIZE(key_bits)   \
-    (PSA_KEY_EXPORT_ASN1_INTEGER_MAX_SIZE(key_bits) * 3u + 75u)
+    ((PSA_KEY_EXPORT_ASN1_INTEGER_MAX_SIZE(key_bits) * 3u) + 75u)
 
 /* Maximum size of the export encoding of an ECC public key.
  *
@@ -848,7 +848,7 @@
  * - 1 byte + 2 * point size.
  */
 #define PSA_KEY_EXPORT_ECC_PUBLIC_KEY_MAX_SIZE(key_bits)        \
-    (2u * PSA_BITS_TO_BYTES(key_bits) + 1u)
+    ((2u * PSA_BITS_TO_BYTES(key_bits)) + 1u)
 
 /* Maximum size of the export encoding of an ECC key pair.
  *
