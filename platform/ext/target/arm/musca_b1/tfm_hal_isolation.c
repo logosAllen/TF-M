@@ -287,7 +287,7 @@ enum tfm_hal_status_t tfm_hal_bind_boundary(
 #endif
 
     ns_agent = IS_NS_AGENT(p_ldinf);
-    p_asset = LOAD_INFO_ASSET(p_ldinf);
+    p_asset = (LOAD_INFO_ASSET(p_ldinf));
 
     /*
      * Validate if the named MMIO of partition is allowed by the platform.
