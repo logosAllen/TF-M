@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fe324fe_0f7219e4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2024-02-26T09:42:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1ec9e674_d50ef74e",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "13645ff9391057ee9924f91dfa6fc5c19a2cb910",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5401af1_431a4fa1",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-02-22T14:23:09Z",
       "side": 1,
       "message": "out of curiosity: Why is the renaming necessary? Why is it just not enough to put in the right section? Is There a naming convention?",
+      "range": {
+        "startLine": 13,
+        "startChar": 19,
+        "endLine": 13,
+        "endChar": 28
+      },
+      "revId": "13645ff9391057ee9924f91dfa6fc5c19a2cb910",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e7bdb69_d8d4add1",
+        "filename": "platform/ext/target/arm/rss/common/libraries/sds_svc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2024-02-26T09:42:06Z",
+      "side": 1,
+      "message": "It was renamed so SVC call distinguishes from regular call to function with same name and makes it simpler to follow.",
+      "parentUuid": "e5401af1_431a4fa1",
       "range": {
         "startLine": 13,
         "startChar": 19,
