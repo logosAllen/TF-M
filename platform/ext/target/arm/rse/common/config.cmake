@@ -55,13 +55,13 @@ set(TFM_PARTITION_PLATFORM              ON         CACHE BOOL     "Enable Platfo
 set(MEASURED_BOOT_HASH_ALG              PSA_ALG_SHA_256 CACHE STRING "Hash algorithm used by Measured boot services")
 set(TFM_MBEDCRYPTO_PLATFORM_EXTRA_CONFIG_PATH ${CMAKE_CURRENT_LIST_DIR}/mbedtls_extra_config.h CACHE PATH "Config to append to standard Mbed Crypto config, used by platforms to cnfigure feature support")
 
-set(TFM_ATTESTATION_SCHEME              "PSA"      CACHE STRING   "Attestation scheme to use [OFF, PSA, CCA]")
+set(TFM_ATTESTATION_SCHEME              "PSA"      CACHE STRING   "Attestation scheme to use [OFF, PSA, CCA, DPE]")
 
 set(TFM_EXTRAS_REPO_PATH                "DOWNLOAD" CACHE PATH    "Path to tf-m-extras repo (or DOWNLOAD to fetch automatically")
 set(TFM_EXTRAS_REPO_VERSION             "f0204f1"  CACHE STRING  "The version of tf-m-extras to use")
-set(TFM_EXTRAS_REPO_EXTRA_PARTITIONS    "measured_boot;delegated_attestation" CACHE STRING "List of extra secure partition directory name(s)")
+set(TFM_EXTRAS_REPO_EXTRA_PARTITIONS    "measured_boot;delegated_attestation;dice_protection_environment" CACHE STRING "List of extra secure partition directory name(s)")
 # Below TFM_EXTRAS_REPO_EXTRA_MANIFEST_LIST path is relative to tf-m-extras repo
-set(TFM_EXTRAS_REPO_EXTRA_MANIFEST_LIST "partitions/measured_boot/measured_boot_manifest_list.yaml;partitions/delegated_attestation/delegated_attestation_manifest_list.yaml" CACHE STRING "List of extra secure partition manifests")
+set(TFM_EXTRAS_REPO_EXTRA_MANIFEST_LIST "partitions/measured_boot/measured_boot_manifest_list.yaml;partitions/delegated_attestation/delegated_attestation_manifest_list.yaml;partitions/dice_protection_environment/dpe_manifest_list.yaml" CACHE STRING "List of extra secure partition manifests")
 
 set(ATTEST_KEY_BITS                     384        CACHE STRING   "The size of the initial attestation key in bits")
 set(PSA_INITIAL_ATTEST_MAX_TOKEN_SIZE   0x800      CACHE STRING    "The maximum possible size of a token")
@@ -84,14 +84,25 @@ endif()
 if (TFM_ATTESTATION_SCHEME      STREQUAL "PSA")
     set(TFM_PARTITION_INITIAL_ATTESTATION   ON      CACHE BOOL  "Enable Initial Attestation partition")
     set(TFM_PARTITION_DELEGATED_ATTESTATION OFF     CACHE BOOL  "Enable Delegated Attestation partition")
+    set(TFM_PARTITION_DPE                   OFF     CACHE BOOL  "Enable Dice Protection Environment partition")
     set(TFM_PARTITION_MEASURED_BOOT         OFF)
 elseif (TFM_ATTESTATION_SCHEME  STREQUAL "CCA")
     set(TFM_PARTITION_INITIAL_ATTESTATION   ON      CACHE BOOL  "Enable Initial Attestation partition")
     set(TFM_PARTITION_DELEGATED_ATTESTATION ON      CACHE BOOL  "Enable Delegated Attestation partition")
+    set(TFM_PARTITION_DPE                   OFF     CACHE BOOL  "Enable Dice Protection Environment partition")
     set(TFM_PARTITION_MEASURED_BOOT         ON)
+elseif (TFM_ATTESTATION_SCHEME  STREQUAL "DPE")
+    set(TFM_PARTITION_INITIAL_ATTESTATION   OFF     CACHE BOOL  "Enable Initial Attestation partition")
+    set(TFM_PARTITION_DELEGATED_ATTESTATION OFF     CACHE BOOL  "Enable Delegated Attestation partition")
+    set(TFM_PARTITION_DPE                   ON      CACHE BOOL  "Enable Dice Protection Environment partition")
+    set(TFM_PARTITION_MEASURED_BOOT         OFF)
+    set(RSE_USE_SDS_LIB                     ON)
+    # Temporarily only 256-bit IAK is allowed when DPE is enabled
+    set(ATTEST_KEY_BITS                     256)
 else()
     set(TFM_PARTITION_INITIAL_ATTESTATION   OFF     CACHE BOOL  "Enable Initial Attestation partition")
     set(TFM_PARTITION_DELEGATED_ATTESTATION OFF     CACHE BOOL  "Enable Delegated Attestation partition")
+    set(TFM_PARTITION_DPE                   OFF     CACHE BOOL  "Enable Dice Protection Environment partition")
     set(TFM_PARTITION_MEASURED_BOOT         OFF)
 endif()
 
@@ -127,4 +138,4 @@ set(RSE_USE_ROM_LIB_FROM_SRAM           OFF        CACHE BOOL "Whether shared RO
 
 ########################## Attestation #########################################
 
-set_property(CACHE TFM_ATTESTATION_SCHEME PROPERTY STRINGS "OFF;PSA;CCA")
+set_property(CACHE TFM_ATTESTATION_SCHEME PROPERTY STRINGS "OFF;PSA;CCA;DPE")
