@@ -70,6 +70,30 @@
       },
       "revId": "a90d9da65bc417be996ee4113cc057e7888e0357",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd398a11_1c9452a6",
+        "filename": "platform/ext/target/arm/rse/common/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2024-02-27T15:49:44Z",
+      "side": 1,
+      "message": "Please see: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/26837",
+      "parentUuid": "d272c475_5fb573f7",
+      "range": {
+        "startLine": 87,
+        "startChar": 8,
+        "endLine": 87,
+        "endChar": 44
+      },
+      "revId": "a90d9da65bc417be996ee4113cc057e7888e0357",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
