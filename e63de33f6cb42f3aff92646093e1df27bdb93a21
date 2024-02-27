@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33397db0_50fc01c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000830
+      },
+      "writtenOn": "2024-02-27T10:26:13Z",
+      "side": 1,
+      "message": "Hi Jamie,\n\nI have tested following patches:\n1.\thttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/26647\n2.\thttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/26648\n\nAnd I see following results:\n\nIn single core config – second PSA connect returns PSA_ERROR_CONNECTION_BUSY which is what I would expect considering there are no more free handles.\n\nIn multi core config thought I have different behavior – second psa_close never returns. \nHave you tested these patches in multicore? Does they work on your platform?",
+      "revId": "e63de33f6cb42f3aff92646093e1df27bdb93a21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
