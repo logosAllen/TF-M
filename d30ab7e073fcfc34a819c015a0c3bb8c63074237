@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b868362_85dd0319",
+        "filename": "platform/ext/target/arm/rse/common/config.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-02-27T17:55:38Z",
+      "side": 1,
+      "message": "OFF only if measured boot partition or dpe partition is enabled, which can encode the measurements",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 116
+      },
+      "revId": "d30ab7e073fcfc34a819c015a0c3bb8c63074237",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8778bef1_4aed9a11",
+        "filename": "platform/ext/target/arm/rse/common/config.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-02-27T17:55:38Z",
+      "side": 1,
+      "message": "I think this is only required if CONFIG_TFM_BOOT_STORE_ENCODED_MEASUREMENTS is OFF",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 43
+      },
+      "revId": "d30ab7e073fcfc34a819c015a0c3bb8c63074237",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "850974ab_7580e60f",
+        "filename": "platform/ext/target/arm/rse/kronos/config.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-02-27T17:55:38Z",
+      "side": 1,
+      "message": "Should be moved from here.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 114
+      },
+      "revId": "d30ab7e073fcfc34a819c015a0c3bb8c63074237",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
