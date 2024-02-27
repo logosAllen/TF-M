@@ -22,6 +22,30 @@
       },
       "revId": "a90d9da65bc417be996ee4113cc057e7888e0357",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87e33746_cda8a113",
+        "filename": "platform/ext/target/arm/rse/common/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2024-02-27T09:21:41Z",
+      "side": 1,
+      "message": "I didn\u0027t mean to change its type (it was a normal variable before this change too).\nIts type was set to normal in f57c6a73e0aa50b36c75de3c96bda65d44f44c6b without really explaining this change. There were other patches to set CACHE variables to normal ones which are not meant to be user-settable (internal only).\nFollowing this logic, I think it\u0027s not a problem if we keep the TFM_PARTITION_MEASURED_BOOT variable as it is (internal) for the time being - the Delegated Attestation partition depends on it and there is no independent use case.",
+      "parentUuid": "7bbe17ab_d536d93f",
+      "range": {
+        "startLine": 87,
+        "startChar": 8,
+        "endLine": 87,
+        "endChar": 44
+      },
+      "revId": "a90d9da65bc417be996ee4113cc057e7888e0357",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
