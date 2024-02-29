@@ -25,6 +25,8 @@
 
 #include <stdbool.h>
 
+#define IC_WORD_SIZE 8
+
 struct _integrity_checker_reg_map_t {
     __IM  uint32_t icbc;
                 /*!< Offset: 0x000 (R/ ) Integrity Checker Build Configuration Register */
@@ -158,11 +160,11 @@ enum integrity_checker_error_t integrity_checker_compute_value(struct integrity_
         return INTEGRITY_CHECKER_ERROR_OUTPUT_BUFFER_TOO_SMALL;
     }
 
-    if (((uintptr_t)data % sizeof(uint32_t)) != 0) {
+    if (((uintptr_t)data % IC_WORD_SIZE) != 0) {
         return INTEGRITY_CHECKER_ERROR_INVALID_ALIGNMENT;
     }
 
-    if ((size % sizeof(uint32_t)) != 0) {
+    if ((size % IC_WORD_SIZE) != 0) {
         return INTEGRITY_CHECKER_ERROR_INVALID_LENGTH;
     }
 
@@ -177,7 +179,7 @@ enum integrity_checker_error_t integrity_checker_compute_value(struct integrity_
 
     /* Configure input data. Size is in words */
     p_integrity_checker->icda = remap_addr(dev, (uint32_t)data);
-    p_integrity_checker->icdl = size / sizeof(uint32_t);
+    p_integrity_checker->icdl = size / IC_WORD_SIZE;
 
     /* Set output address */
     p_integrity_checker->iccva = remap_addr(dev, (uint32_t)value);
@@ -221,11 +223,11 @@ enum integrity_checker_error_t integrity_checker_check_value(struct integrity_ch
         return INTEGRITY_CHECKER_ERROR_VALUE_BUFFER_TOO_SMALL;
     }
 
-    if (((uintptr_t)data % sizeof(uint32_t)) != 0) {
+    if (((uintptr_t)data % IC_WORD_SIZE) != 0) {
         return INTEGRITY_CHECKER_ERROR_INVALID_ALIGNMENT;
     }
 
-    if ((size % sizeof(uint32_t)) != 0) {
+    if ((size % IC_WORD_SIZE) != 0) {
         return INTEGRITY_CHECKER_ERROR_INVALID_LENGTH;
     }
 
@@ -236,7 +238,7 @@ enum integrity_checker_error_t integrity_checker_check_value(struct integrity_ch
 
     /* Configure input data. Size is in words */
     p_integrity_checker->icda = remap_addr(dev, (uint32_t)data);
-    p_integrity_checker->icdl = size / sizeof(uint32_t);
+    p_integrity_checker->icdl = size / IC_WORD_SIZE;
 
     /* Set compare address */
     p_integrity_checker->iceva = remap_addr(dev, (uint32_t)value);
