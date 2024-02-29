@@ -36,6 +36,8 @@ const struct cm_provisioning_data data = {
          */
         0x0000027C,
     },
+    /* Pad to align the GUK to an 8 byte boundary */
+    0,
     /* GUK */
     {
         0x01, 0x23, 0x45, 0x67, 0x89, 0x01, 0x23, 0x45,
