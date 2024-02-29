@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2e3f864_ace6dea9",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1001109
+      },
+      "writtenOn": "2024-02-29T13:48:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b78071c0_fe154f50",
+      "revId": "2e87178d840a7acbd1ca950ba2634cfc8f6c2b82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0056a3fe_c8fc96d6",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-02-29T11:56:30Z",
       "side": 1,
       "message": "ditto",
+      "revId": "2e87178d840a7acbd1ca950ba2634cfc8f6c2b82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "963e8559_f57157a9",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1001109
+      },
+      "writtenOn": "2024-02-29T13:48:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0056a3fe_c8fc96d6",
       "revId": "2e87178d840a7acbd1ca950ba2634cfc8f6c2b82",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -75,6 +111,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5f3640e_f9f03532",
+        "filename": "platform/ext/target/arm/musca_b1/tfm_hal_isolation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1001109
+      },
+      "writtenOn": "2024-02-29T13:48:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fe21782_b92286ed",
+      "range": {
+        "startLine": 290,
+        "startChar": 15,
+        "endLine": 290,
+        "endChar": 30
+      },
+      "revId": "2e87178d840a7acbd1ca950ba2634cfc8f6c2b82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23108adc_a94b39e9",
@@ -88,6 +148,24 @@
       "writtenOn": "2024-02-29T11:56:30Z",
       "side": 1,
       "message": "ditto",
+      "revId": "2e87178d840a7acbd1ca950ba2634cfc8f6c2b82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be772568_4bcfa8bf",
+        "filename": "platform/ext/target/arm/musca_b1/tfm_hal_isolation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1001109
+      },
+      "writtenOn": "2024-02-29T13:48:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23108adc_a94b39e9",
       "revId": "2e87178d840a7acbd1ca950ba2634cfc8f6c2b82",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -115,6 +193,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5de20d7_1dc868ea",
+        "filename": "secure_fw/partitions/crypto/psa_driver_api/tfm_builtin_key_loader.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1001109
+      },
+      "writtenOn": "2024-02-29T13:48:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd38c84f_97e9e75b",
+      "range": {
+        "startLine": 288,
+        "startChar": 34,
+        "endLine": 288,
+        "endChar": 55
+      },
+      "revId": "2e87178d840a7acbd1ca950ba2634cfc8f6c2b82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02caa0b3_2ce85db0",
@@ -128,6 +230,24 @@
       "writtenOn": "2024-02-29T11:56:30Z",
       "side": 1,
       "message": "ditto",
+      "revId": "2e87178d840a7acbd1ca950ba2634cfc8f6c2b82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a72ab453_6a800a19",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1001109
+      },
+      "writtenOn": "2024-02-29T13:48:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02caa0b3_2ce85db0",
       "revId": "2e87178d840a7acbd1ca950ba2634cfc8f6c2b82",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -155,6 +275,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56bf87d9_54b7d640",
+        "filename": "secure_fw/spm/core/rom_loader.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001109
+      },
+      "writtenOn": "2024-02-29T13:48:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee50fb74_9a32b825",
+      "range": {
+        "startLine": 79,
+        "startChar": 37,
+        "endLine": 79,
+        "endChar": 53
+      },
+      "revId": "2e87178d840a7acbd1ca950ba2634cfc8f6c2b82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7de1674_77e99157",
@@ -168,6 +312,24 @@
       "writtenOn": "2024-02-29T11:56:30Z",
       "side": 1,
       "message": "ditto",
+      "revId": "2e87178d840a7acbd1ca950ba2634cfc8f6c2b82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4197414e_ad1c53ec",
+        "filename": "secure_fw/spm/core/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1001109
+      },
+      "writtenOn": "2024-02-29T13:48:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7de1674_77e99157",
       "revId": "2e87178d840a7acbd1ca950ba2634cfc8f6c2b82",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
