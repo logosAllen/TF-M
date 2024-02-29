@@ -10,6 +10,7 @@
 
 #include "flash_layout.h"
 #include "Driver_Flash.h"
+#include "cmsis.h"
 
 #include "device_definition.h"
 
@@ -64,7 +65,7 @@ enum tfm_plat_err_t __attribute__((section("DO_PROVISION"))) do_provision(void) 
     enum tfm_plat_err_t err;
     uint32_t new_lcs;
     uint32_t bl1_2_len = sizeof(data.bl1_2_image);
-    uint8_t generated_key_buf[32];
+    uint8_t __ALIGNED(8) generated_key_buf[32];
     int32_t int_err;
     enum integrity_checker_error_t ic_err;
 
@@ -112,16 +113,7 @@ enum tfm_plat_err_t __attribute__((section("DO_PROVISION"))) do_provision(void) 
         return err;
     }
 
-    /* Sanity-check that the SAM config integrity value is correct */
-    ic_err = integrity_checker_check_value(
-        &INTEGRITY_CHECKER_DEV_S, INTEGRITY_CHECKER_MODE_ZERO_COUNT, data.sam_config,
-        sizeof(data.sam_config) - sizeof(uint32_t),
-        data.sam_config + ((sizeof(data.sam_config) - sizeof(uint32_t)) / sizeof(uint32_t)),
-        sizeof(uint32_t));
-    if (ic_err != INTEGRITY_CHECKER_ERROR_NONE) {
-        return TFM_PLAT_ERR_INVALID_INPUT;
-    }
-
+    BL1_LOG("[INF] Provisioning OTP DMA ICS\r\n");
     err = tfm_plat_otp_write(PLAT_OTP_ID_DMA_ICS,
                              sizeof(data.dma_otp_ics),
                              (uint8_t*)&data.dma_otp_ics);
@@ -129,13 +121,7 @@ enum tfm_plat_err_t __attribute__((section("DO_PROVISION"))) do_provision(void) 
         return err;
     }
 
-    err = tfm_plat_otp_write(PLAT_OTP_ID_SAM_CONFIG,
-                             sizeof(data.sam_config),
-                             (uint8_t*)&data.sam_config);
-    if (err != TFM_PLAT_ERR_SUCCESS) {
-        return err;
-    }
-
+    BL1_LOG("[INF] Generating HUK\r\n");
     int_err = bl1_trng_generate_random(generated_key_buf,
                                        sizeof(generated_key_buf));
     if (int_err != 0) {
