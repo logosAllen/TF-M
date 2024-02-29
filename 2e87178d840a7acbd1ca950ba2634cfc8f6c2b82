@@ -1,0 +1,175 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bcf4d0f_a0e8b36b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2024-02-29T11:56:30Z",
+      "side": 1,
+      "message": "Thanks for addressing that. Good to update TF-M coding guide with the requirement.",
+      "revId": "2e87178d840a7acbd1ca950ba2634cfc8f6c2b82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b78071c0_fe154f50",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2024-02-29T11:56:30Z",
+      "side": 1,
+      "message": "Better modify the definition of TFM_BUILTIN_KEY_LOADER_LIFETIME",
+      "revId": "2e87178d840a7acbd1ca950ba2634cfc8f6c2b82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0056a3fe_c8fc96d6",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2024-02-29T11:56:30Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "2e87178d840a7acbd1ca950ba2634cfc8f6c2b82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fe21782_b92286ed",
+        "filename": "platform/ext/target/arm/musca_b1/tfm_hal_isolation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2024-02-29T11:56:30Z",
+      "side": 1,
+      "message": "better modify the definition of LOAD_INFO_ASSET macro",
+      "range": {
+        "startLine": 290,
+        "startChar": 15,
+        "endLine": 290,
+        "endChar": 30
+      },
+      "revId": "2e87178d840a7acbd1ca950ba2634cfc8f6c2b82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23108adc_a94b39e9",
+        "filename": "platform/ext/target/arm/musca_b1/tfm_hal_isolation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2024-02-29T11:56:30Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "2e87178d840a7acbd1ca950ba2634cfc8f6c2b82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd38c84f_97e9e75b",
+        "filename": "secure_fw/partitions/crypto/psa_driver_api/tfm_builtin_key_loader.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2024-02-29T11:56:30Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 288,
+        "startChar": 34,
+        "endLine": 288,
+        "endChar": 55
+      },
+      "revId": "2e87178d840a7acbd1ca950ba2634cfc8f6c2b82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02caa0b3_2ce85db0",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2024-02-29T11:56:30Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "2e87178d840a7acbd1ca950ba2634cfc8f6c2b82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee50fb74_9a32b825",
+        "filename": "secure_fw/spm/core/rom_loader.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2024-02-29T11:56:30Z",
+      "side": 1,
+      "message": "ditto. multiple places below.",
+      "range": {
+        "startLine": 79,
+        "startChar": 37,
+        "endLine": 79,
+        "endChar": 53
+      },
+      "revId": "2e87178d840a7acbd1ca950ba2634cfc8f6c2b82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7de1674_77e99157",
+        "filename": "secure_fw/spm/core/spm_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2024-02-29T11:56:30Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "2e87178d840a7acbd1ca950ba2634cfc8f6c2b82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
