@@ -14,6 +14,9 @@ from cryptography.hazmat.primitives import cmac
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 import hashlib
 
+def count_zero_bits(x):
+    return ((len(x) * 8 - int.from_bytes(x, 'big').bit_count())).to_bytes(4, byteorder='little')
+
 def struct_pack(objects, pad_to=0):
     defstring = "<"
     for obj in objects:
@@ -102,9 +105,9 @@ else:
 if args.otp_dma_ics_input_file:
     with open(args.otp_dma_ics_input_file, "rb") as in_file:
         otp_dma_ics = in_file.read()
-    otp_dma_ics = struct_pack([ otp_dma_ics], pad_to=0x400 - 4)
-    otp_ics_crc = binascii.crc32(otp_dma_ics).to_bytes(4, byteorder='little')
-    otp_dma_ics = struct_pack([otp_ics_crc, otp_dma_ics])
+    otp_dma_ics = struct_pack([ otp_dma_ics], pad_to=0x400 - 8)
+    otp_ics_zero_count = count_zero_bits(otp_dma_ics)
+    otp_dma_ics = struct_pack([otp_ics_zero_count, bytes(4), otp_dma_ics])
 else:
     otp_dma_ics = bytes(0)
 
