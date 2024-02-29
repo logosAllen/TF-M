@@ -21,12 +21,12 @@ extern "C" {
 #define BL2_ROTPK_HASH_SIZE     (32)
 #endif
 
-#define CM_BUNDLE_MAGIC 0xC0DEFEED
-#define DM_BUNDLE_MAGIC 0xBEEFFEED
+#define CM_BUNDLE_MAGIC 0xAAAAC0DEFEEDAAAA
+#define DM_BUNDLE_MAGIC 0xAAAABEEFFEEDAAAA
 
 struct __attribute__((__packed__)) cm_provisioning_bundle {
     /* This section is authenticated */
-    uint32_t magic;
+    uint64_t magic;
     /* This section is encrypted */
     uint8_t code[PROVISIONING_BUNDLE_CODE_SIZE];
     union __attribute__((__packed__)) {
@@ -34,7 +34,6 @@ struct __attribute__((__packed__)) cm_provisioning_bundle {
             uint8_t bl1_2_image_hash[32];
             uint8_t bl1_2_image[BL1_2_CODE_SIZE];
             uint8_t dma_otp_ics[OTP_DMA_ICS_SIZE];
-            uint32_t sam_config[OTP_SAM_CONFIGURATION_SIZE / sizeof(uint32_t)];
             uint8_t guk[32];
             uint32_t cca_system_properties;
         } values;
@@ -44,12 +43,12 @@ struct __attribute__((__packed__)) cm_provisioning_bundle {
     /* This section is metadata */
     uint32_t iv[3];
     uint32_t tag[4];
-    uint32_t magic2;
+    uint64_t magic2;
 };
 
 struct __attribute__((__packed__)) dm_provisioning_bundle {
     /* This section is authenticated */
-    uint32_t magic;
+    uint64_t magic;
     /* This section is encrypted */
     uint8_t code[PROVISIONING_BUNDLE_CODE_SIZE];
     union __attribute__((__packed__)) {
@@ -78,7 +77,7 @@ struct __attribute__((__packed__)) dm_provisioning_bundle {
     /* This section is metadata */
     uint32_t iv[3];
     uint32_t tag[4];
-    uint32_t magic2;
+    uint64_t magic2;
 };
 
 #ifdef __cplusplus
