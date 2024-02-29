@@ -49,11 +49,11 @@
 __PACKED_STRUCT plat_user_area_layout_t {
     __PACKED_UNION {
         __PACKED_STRUCT {
-            uint32_t cm_locked_size;
+            uint64_t cm_locked_size;
             uint32_t cm_locked_size_zero_count;
             uint32_t cm_zero_count;
 
-            uint32_t dm_locked_size;
+            uint64_t dm_locked_size;
             uint32_t dm_locked_size_zero_count;
             uint32_t dm_zero_count;
 
@@ -63,10 +63,10 @@ __PACKED_STRUCT plat_user_area_layout_t {
             /* Things after this point are not touched by BL1_1, and hence are
              * modifiable by new provisioning code.
              */
-                uint32_t sam_configuration[OTP_SAM_CONFIGURATION_SIZE / sizeof(uint32_t)];
                 uint32_t cca_system_properties;
 
                 uint32_t cm_config_flags;
+                uint32_t _pad0
             } cm_locked;
 
             __PACKED_STRUCT {
@@ -236,7 +236,6 @@ static const uint16_t otp_offsets[PLAT_OTP_ID_MAX] = {
     [PLAT_OTP_ID_RSE_ID] = USER_AREA_OFFSET(dm_locked.rse_id),
 
     [PLAT_OTP_ID_DMA_ICS] = USER_AREA_OFFSET(dma_initial_command_sequence),
-    [PLAT_OTP_ID_SAM_CONFIG] = USER_AREA_OFFSET(cm_locked.sam_configuration),
 
 #ifdef RSE_HAS_MANUFACTURING_DATA
     [PLAT_OTP_ID_MANUFACTURING_DATA_LEN] = USER_AREA_OFFSET(manufacturing_data.size),
@@ -353,7 +352,6 @@ static const uint16_t otp_sizes[PLAT_OTP_ID_MAX] = {
     [PLAT_OTP_ID_RSE_ID] = USER_AREA_SIZE(dm_locked.rse_id),
 
     [PLAT_OTP_ID_DMA_ICS] = USER_AREA_SIZE(dma_initial_command_sequence),
-    [PLAT_OTP_ID_SAM_CONFIG] = USER_AREA_SIZE(cm_locked.sam_configuration),
 
 #ifdef RSE_HAS_MANUFACTURING_DATA
     [PLAT_OTP_ID_MANUFACTURING_DATA_LEN] = USER_AREA_SIZE(manufacturing_data.size),
@@ -556,8 +554,8 @@ static enum tfm_plat_err_t check_keys_for_tampering(enum lcm_lcs_t lcs)
 #ifdef RSE_HAS_MANUFACTURING_DATA
     uint32_t manufacturing_size;
 #endif /* RSE_HAS_MANUFACTURING_DATA */
-    uint32_t cm_size;
-    uint32_t dm_size;
+    uint64_t cm_size;
+    uint64_t dm_size;
 
 #ifdef RSE_HAS_MANUFACTURING_DATA
     err = otp_read(USER_AREA_OFFSET(manufacturing_data.size),
@@ -814,7 +812,7 @@ static enum tfm_plat_err_t otp_write_lcs(size_t in_len, const uint8_t *in)
     enum lcm_error_t lcm_err;
     uint16_t gppc_val = 0;
     uint32_t zero_bit_count;
-    uint32_t region_size;
+    uint64_t region_size;
     enum integrity_checker_error_t ic_err;
 
     if (in_len != sizeof(lcs)) {

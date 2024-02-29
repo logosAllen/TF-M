@@ -27,14 +27,14 @@
 #include <stddef.h>
 #include <stdint.h>
 
-static uint8_t dummy_key_value[32] = {0x01, 0x02, 0x03, 0x04,
-                                      0x01, 0x02, 0x03, 0x04,
-                                      0x01, 0x02, 0x03, 0x04,
-                                      0x01, 0x02, 0x03, 0x04,
-                                      0x01, 0x02, 0x03, 0x04,
-                                      0x01, 0x02, 0x03, 0x04,
-                                      0x01, 0x02, 0x03, 0x04,
-                                      0x01, 0x02, 0x03, 0x04};
+static uint8_t __ALIGNED(8) dummy_key_value[32] = {0x01, 0x02, 0x03, 0x04,
+                                                   0x01, 0x02, 0x03, 0x04,
+                                                   0x01, 0x02, 0x03, 0x04,
+                                                   0x01, 0x02, 0x03, 0x04,
+                                                   0x01, 0x02, 0x03, 0x04,
+                                                   0x01, 0x02, 0x03, 0x04,
+                                                   0x01, 0x02, 0x03, 0x04,
+                                                   0x01, 0x02, 0x03, 0x04};
 
 struct _lcm_reg_map_t {
     volatile uint32_t lcs_value;
@@ -394,7 +394,7 @@ static enum lcm_error_t cm_to_dm(struct lcm_dev_t *dev, uint16_t gppc_val)
 {
     enum lcm_error_t err;
     uint32_t config_val;
-    uint32_t zero_bits;
+    uint32_t __ALIGNED(8) zero_bits;
 
     config_val = LCM_TRUE;
 
@@ -487,7 +487,7 @@ static enum lcm_error_t dm_to_se(struct lcm_dev_t *dev)
 {
     enum lcm_error_t err;
     uint32_t config_val;
-    uint32_t zero_bits;
+    uint32_t __ALIGNED(8) zero_bits;
 
     err = count_otp_zero_bits(dev, offsetof(struct lcm_otp_layout_t, kp_dm), 32,
                               &zero_bits);
