@@ -1,0 +1,225 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce7808df_3cd194fb",
+        "filename": "interface/include/psa/crypto_sizes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-02-29T17:43:04Z",
+      "side": 1,
+      "message": "Looks like parentheses need to be added here",
+      "revId": "732d21d3e93cdbfcbf018fec26833df2d36796d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54d6615a_a4c8b5bd",
+        "filename": "interface/include/psa/crypto_sizes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-02-29T17:43:04Z",
+      "side": 1,
+      "message": "Looks like parentheses need to be added here",
+      "revId": "732d21d3e93cdbfcbf018fec26833df2d36796d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f97d748d_a97a3c4d",
+        "filename": "interface/include/psa/crypto_sizes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-02-29T17:43:04Z",
+      "side": 1,
+      "message": "Looks like parentheses need to be added here",
+      "revId": "732d21d3e93cdbfcbf018fec26833df2d36796d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e30f49ed_e630f8af",
+        "filename": "interface/include/psa/crypto_sizes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-02-29T17:43:04Z",
+      "side": 1,
+      "message": "Looks like parentheses need to be added here",
+      "revId": "732d21d3e93cdbfcbf018fec26833df2d36796d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db96f49e_f5b1c429",
+        "filename": "interface/include/psa/crypto_sizes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-02-29T17:43:04Z",
+      "side": 1,
+      "message": "Looks like parentheses need to be added here",
+      "revId": "732d21d3e93cdbfcbf018fec26833df2d36796d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16d51d00_8f2ccd43",
+        "filename": "interface/include/psa/crypto_sizes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-02-29T17:43:04Z",
+      "side": 1,
+      "message": "I think you probably don\u0027t need the added parentheses here or below if you fix the various defines I flagged above",
+      "revId": "732d21d3e93cdbfcbf018fec26833df2d36796d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6aaf635_63421177",
+        "filename": "interface/include/psa/crypto_struct.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-02-29T17:43:04Z",
+      "side": 1,
+      "message": "Can you explain how adding these parentheses affects operator precedence?",
+      "revId": "732d21d3e93cdbfcbf018fec26833df2d36796d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cac0a134_3baf4288",
+        "filename": "secure_fw/partitions/crypto/psa_driver_api/tfm_builtin_key_loader.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-02-29T17:43:04Z",
+      "side": 1,
+      "message": "Can you please also add parentheses round the \"x\" in \"*x\"? (*x) -\u003e (*(x))",
+      "revId": "732d21d3e93cdbfcbf018fec26833df2d36796d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "591cfc84_6f6c409c",
+        "filename": "secure_fw/partitions/crypto/psa_driver_api/tfm_builtin_key_loader.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-02-29T17:43:04Z",
+      "side": 1,
+      "message": "With PSA_KEY_LIFETIME_FROM_PERSISTENCE_AND_LOCATION fixed, this shouldn\u0027t be needed",
+      "revId": "732d21d3e93cdbfcbf018fec26833df2d36796d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c15f3b1_a5d1e27c",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-02-29T17:43:04Z",
+      "side": 1,
+      "message": "This one looks wrong. Surely we need\n(PSA_FRAMEWORK_HAS_MM_IOVEC \u003d\u003d 1) || (TFM_CONFIG_FWU_MAX_MANIFEST_SIZE \u003d\u003d 0)",
+      "revId": "732d21d3e93cdbfcbf018fec26833df2d36796d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed2ee25c_117ca820",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-02-29T17:43:04Z",
+      "side": 1,
+      "message": "-\u003e (!fwu_ctx[component].in_use) ?",
+      "revId": "732d21d3e93cdbfcbf018fec26833df2d36796d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "956ac541_1bd037ee",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-02-29T17:43:04Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "732d21d3e93cdbfcbf018fec26833df2d36796d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a5f3c95_40034498",
+        "filename": "secure_fw/spm/core/psa_call_api.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-02-29T17:43:04Z",
+      "side": 1,
+      "message": "Again, should probably add parentheses around !PARAM...",
+      "revId": "732d21d3e93cdbfcbf018fec26833df2d36796d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
