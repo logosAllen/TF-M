@@ -83,7 +83,7 @@ foreach(RSE_ID RANGE ${RSE_AMOUNT_LOOP_RANGE})
                         --bl1_2_padded_hash_input_file $<TARGET_FILE_DIR:bl1_2>/bl1_2_padded_hash.bin
                         --bl1_2_input_file $<TARGET_FILE_DIR:bl1_2>/bl1_2_padded.bin
                         --bundle_output_file encrypted_cm_provisioning_bundle_${RSE_ID}.bin
-                        --magic "0xC0DEFEED"
+                        --magic "0xAAAAC0DEFEEDAAAA"
                         --rse_id ${RSE_ID}
                         --tp_mode ${RSE_TP_MODE}
                         --otp_dma_ics_input_file=$<TARGET_FILE_DIR:bl1_2>/otp_dma_ics.bin
