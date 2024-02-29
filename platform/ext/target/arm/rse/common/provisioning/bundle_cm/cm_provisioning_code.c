@@ -10,6 +10,7 @@
 
 #include "flash_layout.h"
 #include "Driver_Flash.h"
+#include "cmsis.h"
 
 #include "trng.h"
 
@@ -62,7 +63,7 @@ enum tfm_plat_err_t __attribute__((section("DO_PROVISION"))) do_provision(void) 
     enum tfm_plat_err_t err;
     uint32_t new_lcs;
     uint32_t bl1_2_len = sizeof(data.bl1_2_image);
-    uint8_t generated_key_buf[32];
+    uint8_t __ALIGNED(8) generated_key_buf[32];
     int32_t int_err;
 
     err = tfm_plat_otp_write(PLAT_OTP_ID_BL1_2_IMAGE_HASH,

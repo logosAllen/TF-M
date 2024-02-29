@@ -127,7 +127,7 @@ data = struct_pack([values, data], pad_to=0x3E00)
 ccm_iv = secrets.token_bytes(12)
 
 to_auth = struct_pack([
-    int(args.magic, 16).to_bytes(4, 'little'),
+    int(args.magic, 16).to_bytes(8, 'little'),
 ])
 
 to_encrypt = struct_pack([
@@ -145,7 +145,7 @@ bundle = struct_pack([
     encrypted_data,
     ccm_iv,
     tag,
-    int(args.magic, 16).to_bytes(4, 'little'),
+    int(args.magic, 16).to_bytes(8, 'little'),
 ])
 
 with open(args.bundle_output_file, "wb") as out_file:
