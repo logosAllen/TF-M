@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e6b12d5_d3791c93",
+        "filename": "platform/ext/target/arm/rse/common/config.cmake",
+        "patchSetId": 15
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-03-01T16:10:03Z",
+      "side": 1,
+      "message": "Unwanted change here, should stay as f0204f1",
+      "revId": "5984b41660c6ecd9083349642fc75fb832e986cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df96bb2e_c51e1791",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bundle_cm/create_cm_provisioning_bundle.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-03-01T16:10:03Z",
+      "side": 1,
+      "message": "I think it would be better not to have a default, since it raises the possibility of someone accidentally provisioning in the wrong mode.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 24
+      },
+      "revId": "5984b41660c6ecd9083349642fc75fb832e986cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c395377c_47902ad0",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bundle_cm/create_cm_provisioning_bundle.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-03-01T16:10:03Z",
+      "side": 1,
+      "message": "This also feels a bit risky if someone doesn\u0027t realise they have used a dummy key. Should at least print a warning or consider making it mandatory to supply the KRTL.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 69
+      },
+      "revId": "5984b41660c6ecd9083349642fc75fb832e986cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "052c22c4_29a000fe",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bundle_dm/create_dm_provisioning_bundle.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-03-01T16:10:03Z",
+      "side": 1,
+      "message": "same comments as CM",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 69
+      },
+      "revId": "5984b41660c6ecd9083349642fc75fb832e986cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
