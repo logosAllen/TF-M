@@ -22,6 +22,8 @@
 #include "integrity_checker_drv.h"
 
 #include "tfm_hal_device_header.h"
+#include "cmsis.h"
+#include "fatal_error.h"
 
 #include <stdbool.h>
 
@@ -107,13 +109,13 @@ static enum integrity_checker_error_t check_mode_is_supported(
     uint32_t bitmask = (1 << (mode + 3 * (is_compute)));
 
     if (mode > INTEGRITY_CHECKER_MODE_SHA256) {
-        return INTEGRITY_CHECKER_ERROR_UNSUPPORTED_MODE;
+        FATAL_ERR(return INTEGRITY_CHECKER_ERROR_UNSUPPORTED_MODE);
     }
 
     if (p_integrity_checker->icbc & bitmask) {
         return INTEGRITY_CHECKER_ERROR_NONE;
     } else {
-        return INTEGRITY_CHECKER_ERROR_UNSUPPORTED_MODE;
+        FATAL_ERR(return INTEGRITY_CHECKER_ERROR_UNSUPPORTED_MODE);
     }
 }
 
@@ -159,15 +161,15 @@ enum integrity_checker_error_t integrity_checker_compute_value(struct integrity_
     }
 
     if (value_size > mode_sizes[mode]) {
-        return INTEGRITY_CHECKER_ERROR_OUTPUT_BUFFER_TOO_SMALL;
+        FATAL_ERR(return INTEGRITY_CHECKER_ERROR_OUTPUT_BUFFER_TOO_SMALL);
     }
 
     if (((uintptr_t)data % IC_WORD_SIZE) != 0) {
-        return INTEGRITY_CHECKER_ERROR_INVALID_ALIGNMENT;
+        FATAL_ERR(return INTEGRITY_CHECKER_ERROR_INVALID_ALIGNMENT);
     }
 
     if ((size % IC_WORD_SIZE) != 0) {
-        return INTEGRITY_CHECKER_ERROR_INVALID_LENGTH;
+        FATAL_ERR(return INTEGRITY_CHECKER_ERROR_INVALID_LENGTH);
     }
 
     if (((uintptr_t)value % IC_WORD_SIZE) != 0) {
@@ -199,7 +201,7 @@ enum integrity_checker_error_t integrity_checker_compute_value(struct integrity_
 
     /* Check for any unusual error interrupts */
     if (p_integrity_checker->icis & (~0b11)) {
-        return INTEGRITY_CHECKER_ERROR_OPERATION_FAILED;
+        FATAL_ERR(return INTEGRITY_CHECKER_ERROR_OPERATION_FAILED);
     }
 
     if (value_ptr != value) {
@@ -233,15 +235,15 @@ enum integrity_checker_error_t integrity_checker_check_value(struct integrity_ch
     }
 
     if (value_size > mode_sizes[mode]) {
-        return INTEGRITY_CHECKER_ERROR_VALUE_BUFFER_TOO_SMALL;
+        FATAL_ERR(return INTEGRITY_CHECKER_ERROR_VALUE_BUFFER_TOO_SMALL);
     }
 
     if (((uintptr_t)data % IC_WORD_SIZE) != 0) {
-        return INTEGRITY_CHECKER_ERROR_INVALID_ALIGNMENT;
+        FATAL_ERR(return INTEGRITY_CHECKER_ERROR_INVALID_ALIGNMENT);
     }
 
     if ((size % IC_WORD_SIZE) != 0) {
-        return INTEGRITY_CHECKER_ERROR_INVALID_LENGTH;
+        FATAL_ERR(return INTEGRITY_CHECKER_ERROR_INVALID_LENGTH);
     }
 
     if (((uintptr_t)value % IC_WORD_SIZE) != 0) {
@@ -273,10 +275,10 @@ enum integrity_checker_error_t integrity_checker_check_value(struct integrity_ch
 
     /* Check for any unusual error interrupts */
     if (p_integrity_checker->icis & (~0b11)) {
-        return INTEGRITY_CHECKER_ERROR_OPERATION_FAILED;
+        FATAL_ERR(return INTEGRITY_CHECKER_ERROR_OPERATION_FAILED);
     } else if (p_integrity_checker->icis & (0b10)) {
         /* Check for comparison failure */
-        return INTEGRITY_CHECKER_ERROR_COMPARISON_FAILED;
+        NONFATAL_ERR(return INTEGRITY_CHECKER_ERROR_COMPARISON_FAILED;)
     }
 
     return INTEGRITY_CHECKER_ERROR_NONE;
