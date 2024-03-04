@@ -24,6 +24,8 @@
 #include "tfm_hal_device_header.h"
 #include "device_definition.h"
 
+#include "fatal_error.h"
+
 #include <stddef.h>
 #include <stdint.h>
 
@@ -113,7 +115,7 @@ static enum lcm_error_t rma_erase_all_keys(struct lcm_dev_t *dev)
                             (uint8_t *)&otp_overwrite_val);
         /* The HW keys are writable in RMA state, but not readable */
         if (err != LCM_ERROR_NONE && err != LCM_ERROR_WRITE_VERIFY_FAIL) {
-            return err;
+            FATAL_ERR(return err);
         }
     }
 
@@ -133,7 +135,7 @@ enum lcm_error_t lcm_init(struct lcm_dev_t *dev)
 
     if (lcs == LCM_LCS_SE) {
         if (p_lcm->key_err) {
-            return LCM_ERROR_INVALID_KEY;
+            FATAL_ERR(return LCM_ERROR_INVALID_KEY);
         }
     } else if (lcs == LCM_LCS_RMA) {
         err = rma_erase_all_keys(dev);
@@ -169,7 +171,7 @@ enum lcm_error_t lcm_set_tp_mode(struct lcm_dev_t *dev, enum lcm_tp_mode_t mode)
     }
 
     if (lcs != LCM_LCS_CM) {
-        return LCM_ERROR_INVALID_LCS;
+        FATAL_ERR(return LCM_ERROR_INVALID_LCS);
     }
 
     err = lcm_get_tp_mode(dev, &curr_mode);
@@ -178,7 +180,7 @@ enum lcm_error_t lcm_set_tp_mode(struct lcm_dev_t *dev, enum lcm_tp_mode_t mode)
     }
 
     if(curr_mode != LCM_TP_MODE_VIRGIN) {
-        return LCM_ERROR_INVALID_TRANSITION;
+        FATAL_ERR(return LCM_ERROR_INVALID_TRANSITION);
     }
 
     switch(mode) {
@@ -191,7 +193,7 @@ enum lcm_error_t lcm_set_tp_mode(struct lcm_dev_t *dev, enum lcm_tp_mode_t mode)
         mode_reg_value = 0xFFFF0000u;
         break;
     default:
-        return LCM_ERROR_INVALID_TRANSITION;
+        FATAL_ERR(return LCM_ERROR_INVALID_TRANSITION);
     }
 
     err = lcm_otp_write(dev, offsetof(struct lcm_otp_layout_t, tp_mode_config),
@@ -207,7 +209,7 @@ enum lcm_error_t lcm_set_tp_mode(struct lcm_dev_t *dev, enum lcm_tp_mode_t mode)
     }
 
     if (readback_reg_value != mode_reg_value) {
-        return LCM_ERROR_INTERNAL_ERROR;
+        FATAL_ERR(return LCM_ERROR_INTERNAL_ERROR);
     }
 
     err = lcm_get_fatal_error(dev, &fatal_err);
@@ -216,7 +218,7 @@ enum lcm_error_t lcm_set_tp_mode(struct lcm_dev_t *dev, enum lcm_tp_mode_t mode)
     }
 
     if (fatal_err == LCM_TRUE) {
-        return LCM_ERROR_FATAL_ERR;
+        FATAL_ERR(return LCM_ERROR_FATAL_ERR);
     }
 
     return LCM_ERROR_NONE;
@@ -261,7 +263,7 @@ enum lcm_error_t lcm_set_sp_enabled(struct lcm_dev_t *dev)
     }
 
     if (fatal_err == LCM_TRUE) {
-        return LCM_ERROR_FATAL_ERR;
+        FATAL_ERR(return LCM_ERROR_FATAL_ERR);
     }
 
     return LCM_ERROR_NONE;
@@ -316,7 +318,7 @@ enum lcm_error_t lcm_get_lcs(struct lcm_dev_t *dev, enum lcm_lcs_t *lcs)
     }
 
     if (fatal_err == LCM_TRUE) {
-        return LCM_ERROR_FATAL_ERR;
+        FATAL_ERR(return LCM_ERROR_FATAL_ERR);
     }
 
 
@@ -343,7 +345,7 @@ static enum lcm_error_t count_zero_bits(const uint32_t *addr, uint32_t len,
     if (ic_err == INTEGRITY_CHECKER_ERROR_NONE) {
         return LCM_ERROR_NONE;
     } else {
-        return LCM_ERROR_INTERNAL_ERROR;
+        FATAL_ERR(return LCM_ERROR_INTERNAL_ERROR);
     }
 }
 #else
@@ -521,7 +523,7 @@ static enum lcm_error_t dm_to_se(struct lcm_dev_t *dev)
     err = lcm_otp_write(dev, offsetof(struct lcm_otp_layout_t, dm_config),
                         sizeof(uint32_t), (uint8_t *)&config_val);
     if (!(err == LCM_ERROR_NONE || err == LCM_ERROR_WRITE_VERIFY_FAIL)) {
-        return err;
+        FATAL_ERR(return err;)
     }
 
     /* Manually check that the readback value is what we expect (0x0 means no
@@ -534,7 +536,7 @@ static enum lcm_error_t dm_to_se(struct lcm_dev_t *dev)
     }
 
     if (config_val != 0) {
-        return LCM_ERROR_WRITE_VERIFY_FAIL;
+        FATAL_ERR(return LCM_ERROR_WRITE_VERIFY_FAIL);
     }
 
     return LCM_ERROR_NONE;
@@ -584,7 +586,7 @@ enum lcm_error_t lcm_set_lcs(struct lcm_dev_t *dev, enum lcm_lcs_t lcs,
         return err;
     }
     if (!(tp_mode == LCM_TP_MODE_PCI || tp_mode == LCM_TP_MODE_TCI)) {
-        return LCM_ERROR_INVALID_TP_MODE;
+        FATAL_ERR(return LCM_ERROR_INVALID_TP_MODE);
     }
 
     err = lcm_get_sp_enabled(dev, &sp_enable);
@@ -610,23 +612,23 @@ enum lcm_error_t lcm_set_lcs(struct lcm_dev_t *dev, enum lcm_lcs_t lcs,
     } while (sp_enable == LCM_FALSE && fatal_err == LCM_FALSE);
 
     if (fatal_err == LCM_TRUE) {
-        return LCM_ERROR_FATAL_ERR;
+        FATAL_ERR(return LCM_ERROR_FATAL_ERR);
     }
 
     switch (lcs) {
     case LCM_LCS_CM:
         /* There's no possible valid transition back to CM */
-        return LCM_ERROR_INVALID_TRANSITION;
+        FATAL_ERR(return LCM_ERROR_INVALID_TRANSITION);
     case LCM_LCS_DM:
         if (curr_lcs != LCM_LCS_CM) {
-            return LCM_ERROR_INVALID_TRANSITION;
+            FATAL_ERR(return LCM_ERROR_INVALID_TRANSITION);
         }
 
         return cm_to_dm(dev, gppc_val);
 
     case LCM_LCS_SE:
         if (curr_lcs != LCM_LCS_DM) {
-            return LCM_ERROR_INVALID_TRANSITION;
+            FATAL_ERR(return LCM_ERROR_INVALID_TRANSITION);
         }
 
         return dm_to_se(dev);
@@ -635,11 +637,11 @@ enum lcm_error_t lcm_set_lcs(struct lcm_dev_t *dev, enum lcm_lcs_t lcs,
         return any_to_rma(dev);
 
     case LCM_LCS_INVALID:
-        return LCM_ERROR_INVALID_LCS;
+        FATAL_ERR(return LCM_ERROR_INVALID_LCS);
     }
 
     /* Should never get here */
-    return LCM_ERROR_INTERNAL_ERROR;
+    FATAL_ERR(return LCM_ERROR_INTERNAL_ERROR);
 }
 
 static const struct lcm_hw_slot_zero_count_mapping {
@@ -770,15 +772,15 @@ enum lcm_error_t lcm_otp_write(struct lcm_dev_t *dev, uint32_t offset, uint32_t 
     uint32_t idx;
 
     if (!is_pointer_word_aligned(p_buf_word)) {
-        return LCM_ERROR_INVALID_ALIGNMENT;
+        FATAL_ERR(return LCM_ERROR_INVALID_ALIGNMENT);
     }
 
     if (offset & (sizeof(uint32_t) - 1)) {
-        return LCM_ERROR_INVALID_OFFSET;
+        FATAL_ERR(return LCM_ERROR_INVALID_OFFSET);
     }
 
     if (len & (sizeof(uint32_t) - 1)) {
-        return LCM_ERROR_INVALID_LENGTH;
+        FATAL_ERR(return LCM_ERROR_INVALID_LENGTH);
     }
 
     err = lcm_get_otp_size(dev, &otp_size);
@@ -787,14 +789,14 @@ enum lcm_error_t lcm_otp_write(struct lcm_dev_t *dev, uint32_t offset, uint32_t 
     }
 
     if (otp_size < (offset + len)) {
-        return LCM_ERROR_INVALID_OFFSET;
+        FATAL_ERR(return LCM_ERROR_INVALID_OFFSET);
     }
 
     /* Reject the write if we'd have to unset a bit. */
     for (idx = 0; idx < len / sizeof(uint32_t); idx++) {
         if (p_buf_word[idx] !=
            (p_lcm->raw_otp[(offset / sizeof(uint32_t)) + idx] | p_buf_word[idx])) {
-            return LCM_ERROR_INVALID_WRITE;
+            FATAL_ERR(return LCM_ERROR_INVALID_WRITE);
         }
     }
 
@@ -810,7 +812,7 @@ enum lcm_error_t lcm_otp_write(struct lcm_dev_t *dev, uint32_t offset, uint32_t 
     /* Verify the write is correct */
     for (idx = 0; idx < len / sizeof(uint32_t); idx++) {
         if (p_buf_word[idx] != p_lcm->raw_otp[(offset / sizeof(uint32_t)) + idx]) {
-            return LCM_ERROR_WRITE_VERIFY_FAIL;
+            NONFATAL_ERR(return LCM_ERROR_WRITE_VERIFY_FAIL);
         }
     }
 
@@ -834,15 +836,15 @@ enum lcm_error_t lcm_otp_read(struct lcm_dev_t *dev, uint32_t offset,
     uint32_t idx;
 
     if (!is_pointer_word_aligned(p_buf_word)) {
-        return LCM_ERROR_INVALID_ALIGNMENT;
+        FATAL_ERR(return LCM_ERROR_INVALID_ALIGNMENT);
     }
 
     if (offset & (sizeof(uint32_t) - 1)) {
-        return LCM_ERROR_INVALID_OFFSET;
+        FATAL_ERR(return LCM_ERROR_INVALID_OFFSET);
     }
 
     if (len & (sizeof(uint32_t) - 1)) {
-        return LCM_ERROR_INVALID_LENGTH;
+        FATAL_ERR(return LCM_ERROR_INVALID_LENGTH);
     }
 
     err = lcm_get_otp_size(dev, &otp_size);
@@ -851,7 +853,7 @@ enum lcm_error_t lcm_otp_read(struct lcm_dev_t *dev, uint32_t offset,
     }
 
     if (otp_size < (offset + len)) {
-        return LCM_ERROR_INVALID_OFFSET;
+        FATAL_ERR(return LCM_ERROR_INVALID_OFFSET);
     }
 
     for (idx = 0; idx < len / sizeof(uint32_t); idx++) {
@@ -866,7 +868,7 @@ enum lcm_error_t lcm_otp_read(struct lcm_dev_t *dev, uint32_t offset,
         if (offset >= sizeof(struct lcm_otp_layout_t)) {
             validation_word = p_lcm->raw_otp[(offset / sizeof(uint32_t)) + idx];
             if (validation_word != p_buf_word[idx]) {
-                return LCM_ERROR_READ_VERIFY_FAIL;
+                FATAL_ERR(return LCM_ERROR_READ_VERIFY_FAIL);
             }
         }
     }
@@ -881,7 +883,7 @@ enum lcm_error_t lcm_dcu_get_enabled(struct lcm_dev_t *dev, uint8_t *val)
     uint32_t idx;
 
     if (!is_pointer_word_aligned(p_val_word)) {
-        return LCM_ERROR_INVALID_ALIGNMENT;
+        FATAL_ERR(return LCM_ERROR_INVALID_ALIGNMENT);
     }
 
     for (idx = 0; idx < LCM_DCU_WIDTH_IN_BYTES / sizeof(uint32_t); idx++) {
@@ -898,7 +900,7 @@ enum lcm_error_t lcm_dcu_set_enabled(struct lcm_dev_t *dev, uint8_t *val)
     uint32_t idx;
 
     if (!is_pointer_word_aligned(p_val_word)) {
-        return LCM_ERROR_INVALID_ALIGNMENT;
+        FATAL_ERR(return LCM_ERROR_INVALID_ALIGNMENT);
     }
 
     for (idx = 0; idx < LCM_DCU_WIDTH_IN_BYTES / sizeof(uint32_t); idx++) {
@@ -907,7 +909,7 @@ enum lcm_error_t lcm_dcu_set_enabled(struct lcm_dev_t *dev, uint8_t *val)
 
     for (idx = 0; idx < LCM_DCU_WIDTH_IN_BYTES / sizeof(uint32_t); idx++) {
         if (p_lcm->dcu_en[idx] != p_val_word[idx]) {
-            return LCM_ERROR_WRITE_VERIFY_FAIL;
+            FATAL_ERR(return LCM_ERROR_WRITE_VERIFY_FAIL);
         }
     }
 
@@ -921,7 +923,7 @@ enum lcm_error_t lcm_dcu_get_locked(struct lcm_dev_t *dev, uint8_t *val)
     uint32_t idx;
 
     if (!is_pointer_word_aligned(p_val_word)) {
-        return LCM_ERROR_INVALID_ALIGNMENT;
+        FATAL_ERR(return LCM_ERROR_INVALID_ALIGNMENT);
     }
 
     for (idx = 0; idx < LCM_DCU_WIDTH_IN_BYTES / sizeof(uint32_t); idx++) {
@@ -938,7 +940,7 @@ enum lcm_error_t lcm_dcu_set_locked(struct lcm_dev_t *dev, uint8_t *val)
     uint32_t idx;
 
     if (!is_pointer_word_aligned(p_val_word)) {
-        return LCM_ERROR_INVALID_ALIGNMENT;
+        FATAL_ERR(return LCM_ERROR_INVALID_ALIGNMENT);
     }
 
     for (idx = 0; idx < LCM_DCU_WIDTH_IN_BYTES / sizeof(uint32_t); idx++) {
@@ -955,7 +957,7 @@ enum lcm_error_t lcm_dcu_get_sp_disable_mask(struct lcm_dev_t *dev, uint8_t *val
     uint32_t idx;
 
     if (!is_pointer_word_aligned(p_val_word)) {
-        return LCM_ERROR_INVALID_ALIGNMENT;
+        FATAL_ERR(return LCM_ERROR_INVALID_ALIGNMENT);
     }
 
     for (idx = 0; idx < LCM_DCU_WIDTH_IN_BYTES / sizeof(uint32_t); idx++) {
@@ -972,7 +974,7 @@ enum lcm_error_t lcm_dcu_get_disable_mask(struct lcm_dev_t *dev, uint8_t *val)
     uint32_t idx;
 
     if (!is_pointer_word_aligned(p_val_word)) {
-        return LCM_ERROR_INVALID_ALIGNMENT;
+        FATAL_ERR(return LCM_ERROR_INVALID_ALIGNMENT);
     }
 
     for (idx = 0; idx < LCM_DCU_WIDTH_IN_BYTES / sizeof(uint32_t); idx++) {
