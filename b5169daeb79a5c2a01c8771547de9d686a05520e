@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b06de430_765e4876",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2024-03-04T11:14:43Z",
+      "side": 1,
+      "message": "Maybe it make sense to change basepri in veneer unconditionally? So, we can avoid interruption of clear_caller_context by non-secure interrupt.\n\nEverything else seems ok.",
+      "revId": "b5169daeb79a5c2a01c8771547de9d686a05520e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
