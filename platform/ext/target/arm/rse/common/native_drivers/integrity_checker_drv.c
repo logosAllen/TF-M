@@ -76,6 +76,13 @@ struct _integrity_checker_reg_map_t {
                 /*!< Offset: 0xFFC (R/ ) Component ID 3 */
 };
 
+enum ic_aprot {
+    IC_APROT_UNPRIVILEGED = 0,
+    IC_APROT_PRIVILEGED   = 0b1,
+    IC_APROT_SECURE        = 0,
+    IC_APROT_NON_SECURE    = 0b10,
+};
+
 static uintptr_t remap_addr(struct integrity_checker_dev_t *dev, uintptr_t addr)
 {
     uint32_t idx;
@@ -132,6 +139,9 @@ static void init_integrity_checker(struct integrity_checker_dev_t *dev,
      * compute mode.
      */
     *iccval |= 1 << 6;
+
+    *iccval |= (IC_APROT_PRIVILEGED & 0b11) << 7;
+    *iccval |= (IC_APROT_PRIVILEGED & 0b11) << 9;
 
     /* Disable all alarms */
     p_integrity_checker->icae = 0;
