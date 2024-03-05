@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "169db6bb_deb4c3fc",
+        "filename": "platform/ext/target/arm/rse/common/host_drivers/ni_tower/util/ni_tower_util.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-03-05T15:10:15Z",
+      "side": 1,
+      "message": "Is the end address itself supposed to be included or excluded in the region? The function actually treats this inconsistently if the order of region 1 and 2 is swapped. Take these two examples:\n\n    ni_tower_check_region_overlaps(1, 2, 2, 3) -\u003e OVERLAPS\n    ni_tower_check_region_overlaps(2, 3, 1, 2) -\u003e SUCCESS",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 5
+      },
+      "revId": "1d3d30a862c44ad5f9bec9ffa35cc7151787b990",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
