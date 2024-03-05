@@ -47,6 +47,7 @@ set(PLATFORM_PSA_ADAC_VERSION           "5f5490cebe66" CACHE STRING "The version
 
 set(PLATFORM_IS_FVP                     FALSE       CACHE BOOL      "Whether to enable FVP or FPGA build of the platform.")
 
+set(TFM_ENABLE_CODE_SHARING             TRUE        CACHE BOOL      "Whether code-sharing is enabled")
 set(CODE_SHARING_OUTPUT_FILE_SUFFIX     "_shared_symbols.axf" CACHE STRING "Suffix to use for code-sharing output files")
 set(CODE_SHARING_INPUT_FILE_SUFFIX      "_shared_symbols.axf" CACHE STRING "Suffix to use for code-sharing input files")
 

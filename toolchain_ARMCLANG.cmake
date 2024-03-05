@@ -356,51 +356,55 @@ macro(add_convert_to_bin_target target)
 endmacro()
 
 macro(target_share_symbols target symbol_name_file)
-    get_target_property(TARGET_TYPE ${target} TYPE)
-    if (NOT TARGET_TYPE STREQUAL "EXECUTABLE")
-        message(FATAL_ERROR "${target} is not an executable. Symbols cannot be shared from libraries.")
+    if (TFM_ENABLE_CODE_SHARING)
+        get_target_property(TARGET_TYPE ${target} TYPE)
+        if (NOT TARGET_TYPE STREQUAL "EXECUTABLE")
+            message(FATAL_ERROR "${target} is not an executable. Symbols cannot be shared from libraries.")
+        endif()
+
+        FILE(STRINGS ${symbol_name_file} KEEP_SYMBOL_LIST
+            LENGTH_MINIMUM 1
+        )
+
+        # strip all the symbols except those proveded as arguments. Long inline
+        # python scripts aren't ideal, but this is both portable and possibly easier
+        # to maintain than trying to filter files at build time in cmake.
+        add_custom_command(TARGET ${target}
+            POST_BUILD
+            VERBATIM
+            COMMAND python3 -c "from sys import argv; import re; f = open(argv[1], 'rt'); p = [x.replace('*', '.*') for x in argv[2:]]; l = [x for x in f.readlines() if re.search(r'(?=('+'$|'.join(p + ['SYMDEFS']) + r'))', x)]; f.close(); f = open(argv[1], 'wt'); f.writelines(l); f.close();" $<TARGET_FILE_DIR:${target}>/${target}${CODE_SHARING_OUTPUT_FILE_SUFFIX} ${KEEP_SYMBOL_LIST})
+
+        # Force the target to not remove the symbols if they're unused.
+        list(TRANSFORM KEEP_SYMBOL_LIST PREPEND --undefined=)
+        target_link_options(${target}
+            PRIVATE
+                ${KEEP_SYMBOL_LIST}
+        )
+
+        # Ask armclang to produce a symdefs file that will
+        target_link_options(${target}
+            PRIVATE
+                --symdefs=$<TARGET_FILE_DIR:${target}>/${target}${CODE_SHARING_OUTPUT_FILE_SUFFIX}
+        )
     endif()
-
-    FILE(STRINGS ${symbol_name_file} KEEP_SYMBOL_LIST
-        LENGTH_MINIMUM 1
-    )
-
-    # strip all the symbols except those proveded as arguments. Long inline
-    # python scripts aren't ideal, but this is both portable and possibly easier
-    # to maintain than trying to filter files at build time in cmake.
-    add_custom_command(TARGET ${target}
-        POST_BUILD
-        VERBATIM
-        COMMAND python3 -c "from sys import argv; import re; f = open(argv[1], 'rt'); p = [x.replace('*', '.*') for x in argv[2:]]; l = [x for x in f.readlines() if re.search(r'(?=('+'$|'.join(p + ['SYMDEFS']) + r'))', x)]; f.close(); f = open(argv[1], 'wt'); f.writelines(l); f.close();" $<TARGET_FILE_DIR:${target}>/${target}${CODE_SHARING_OUTPUT_FILE_SUFFIX} ${KEEP_SYMBOL_LIST})
-
-    # Force the target to not remove the symbols if they're unused.
-    list(TRANSFORM KEEP_SYMBOL_LIST PREPEND --undefined=)
-    target_link_options(${target}
-        PRIVATE
-            ${KEEP_SYMBOL_LIST}
-    )
-
-    # Ask armclang to produce a symdefs file that will
-    target_link_options(${target}
-        PRIVATE
-            --symdefs=$<TARGET_FILE_DIR:${target}>/${target}${CODE_SHARING_OUTPUT_FILE_SUFFIX}
-    )
 endmacro()
 
 macro(target_link_shared_code target)
-    get_target_property(TARGET_SOURCE_DIR ${target} SOURCE_DIR)
+    if (TFM_ENABLE_CODE_SHARING)
+        get_target_property(TARGET_SOURCE_DIR ${target} SOURCE_DIR)
 
-    foreach(symbol_provider ${ARGN})
-        if (TARGET ${symbol_provider})
-            get_target_property(SYMBOL_PROVIDER_TYPE ${symbol_provider} TYPE)
-            if (NOT SYMBOL_PROVIDER_TYPE STREQUAL "EXECUTABLE")
-                message(FATAL_ERROR "${symbol_provider} is not an executable. Symbols cannot be shared from libraries.")
+        foreach(symbol_provider ${ARGN})
+            if (TARGET ${symbol_provider})
+                get_target_property(SYMBOL_PROVIDER_TYPE ${symbol_provider} TYPE)
+                if (NOT SYMBOL_PROVIDER_TYPE STREQUAL "EXECUTABLE")
+                    message(FATAL_ERROR "${symbol_provider} is not an executable. Symbols cannot be shared from libraries.")
+                endif()
             endif()
-        endif()
 
-        add_dependencies(${target} ${symbol_provider})
-        target_link_options(${target} PRIVATE LINKER:$<TARGET_FILE_DIR:${symbol_provider}>/${symbol_provider}${CODE_SHARING_INPUT_FILE_SUFFIX})
-    endforeach()
+            add_dependencies(${target} ${symbol_provider})
+            target_link_options(${target} PRIVATE LINKER:$<TARGET_FILE_DIR:${symbol_provider}>/${symbol_provider}${CODE_SHARING_INPUT_FILE_SUFFIX})
+        endforeach()
+    endif()
 endmacro()
 
 macro(target_strip_symbols target)

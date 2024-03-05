@@ -277,45 +277,49 @@ macro(add_convert_to_bin_target target)
 endmacro()
 
 macro(target_share_symbols target symbol_name_file)
-    get_target_property(TARGET_TYPE ${target} TYPE)
-    if (NOT TARGET_TYPE STREQUAL "EXECUTABLE")
-        message(FATAL_ERROR "${target} is not an executable. Symbols cannot be shared from libraries.")
+    if (TFM_ENABLE_CODE_SHARING)
+        get_target_property(TARGET_TYPE ${target} TYPE)
+        if (NOT TARGET_TYPE STREQUAL "EXECUTABLE")
+            message(FATAL_ERROR "${target} is not an executable. Symbols cannot be shared from libraries.")
+        endif()
+
+        FILE(STRINGS ${symbol_name_file} KEEP_SYMBOL_LIST
+            LENGTH_MINIMUM 1
+        )
+        set(STRIP_SYMBOL_KEEP_LIST ${KEEP_SYMBOL_LIST})
+
+        # Force the target to not remove the symbols if they're unused.
+        list(TRANSFORM KEEP_SYMBOL_LIST PREPEND "-Wl,--undefined=")
+        target_link_options(${target}
+            PRIVATE
+                ${KEEP_SYMBOL_LIST}
+        )
+
+        list(TRANSFORM STRIP_SYMBOL_KEEP_LIST PREPEND  --keep-symbol=)
+        # strip all the symbols except those proveded as arguments
+        add_custom_command(
+            TARGET ${target}
+            POST_BUILD
+            COMMAND ${CMAKE_OBJCOPY}
+            ARGS $<TARGET_FILE:${target}> --wildcard ${STRIP_SYMBOL_KEEP_LIST} --strip-all $<TARGET_FILE_DIR:${target}>/${target}${CODE_SHARING_OUTPUT_FILE_SUFFIX}
+        )
     endif()
-
-    FILE(STRINGS ${symbol_name_file} KEEP_SYMBOL_LIST
-        LENGTH_MINIMUM 1
-    )
-    set(STRIP_SYMBOL_KEEP_LIST ${KEEP_SYMBOL_LIST})
-
-    # Force the target to not remove the symbols if they're unused.
-    list(TRANSFORM KEEP_SYMBOL_LIST PREPEND "-Wl,--undefined=")
-    target_link_options(${target}
-        PRIVATE
-            ${KEEP_SYMBOL_LIST}
-    )
-
-    list(TRANSFORM STRIP_SYMBOL_KEEP_LIST PREPEND  --keep-symbol=)
-    # strip all the symbols except those proveded as arguments
-    add_custom_command(
-        TARGET ${target}
-        POST_BUILD
-        COMMAND ${CMAKE_OBJCOPY}
-        ARGS $<TARGET_FILE:${target}> --wildcard ${STRIP_SYMBOL_KEEP_LIST} --strip-all $<TARGET_FILE_DIR:${target}>/${target}${CODE_SHARING_OUTPUT_FILE_SUFFIX}
-    )
 endmacro()
 
 macro(target_link_shared_code target)
-    foreach(symbol_provider ${ARGN})
-        if (TARGET ${symbol_provider})
-            get_target_property(SYMBOL_PROVIDER_TYPE ${symbol_provider} TYPE)
-            if (NOT SYMBOL_PROVIDER_TYPE STREQUAL "EXECUTABLE")
-                message(FATAL_ERROR "${symbol_provider} is not an executable. Symbols cannot be shared from libraries.")
+    if (TFM_ENABLE_CODE_SHARING)
+        foreach(symbol_provider ${ARGN})
+            if (TARGET ${symbol_provider})
+                get_target_property(SYMBOL_PROVIDER_TYPE ${symbol_provider} TYPE)
+                if (NOT SYMBOL_PROVIDER_TYPE STREQUAL "EXECUTABLE")
+                    message(FATAL_ERROR "${symbol_provider} is not an executable. Symbols cannot be shared from libraries.")
+                endif()
             endif()
-        endif()
 
-        add_dependencies(${target} ${symbol_provider})
-        target_link_options(${target} PRIVATE LINKER:-R$<TARGET_FILE_DIR:${symbol_provider}>/${symbol_provider}${CODE_SHARING_INPUT_FILE_SUFFIX})
-    endforeach()
+            add_dependencies(${target} ${symbol_provider})
+            target_link_options(${target} PRIVATE LINKER:-R$<TARGET_FILE_DIR:${symbol_provider}>/${symbol_provider}${CODE_SHARING_INPUT_FILE_SUFFIX})
+        endforeach()
+    endif()
 endmacro()
 
 macro(target_strip_symbols target)
