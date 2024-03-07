@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26233400_f783edf2",
+        "filename": "platform/ext/target/arm/rse/rdfremont/bl2/ni_tower_sysctrl_lib.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-03-07T15:53:15Z",
+      "side": 1,
+      "message": "Could be const?",
+      "range": {
+        "startLine": 415,
+        "startChar": 6,
+        "endLine": 415,
+        "endChar": 7
+      },
+      "revId": "f1a6738fe7648c9f62a12ba1d423964f7311a0e6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
