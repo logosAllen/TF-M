@@ -21,6 +21,7 @@
 #include "cc3xx_ec_weierstrass.h"
 #endif /* CC3XX_CONFIG_EC_CURVE_TYPE_WEIERSTRASS_ENABLE */
 
+#include "fatal_error.h"
 #include "cmsis.h"
 
 #include <string.h>
@@ -231,13 +232,13 @@ cc3xx_err_t cc3xx_lowlevel_ec_init(cc3xx_ec_curve_id_t id,
     cc3xx_pka_reg_id_t barrett_tag;
 
     if (id >= _CURVE_ID_MAX) {
-        return CC3XX_ERR_EC_CURVE_NOT_SUPPORTED;
+        FATAL_ERR(return CC3XX_ERR_EC_CURVE_NOT_SUPPORTED);
     }
 
     cc3xx_ec_curve_data_t *curve_data = curve_data_map[id];
 
     if (curve_data == NULL) {
-        return CC3XX_ERR_EC_CURVE_NOT_SUPPORTED;
+        FATAL_ERR(return CC3XX_ERR_EC_CURVE_NOT_SUPPORTED);
     }
 
     cc3xx_lowlevel_pka_init(curve_data->register_size);
@@ -287,7 +288,7 @@ cc3xx_err_t cc3xx_lowlevel_ec_init(cc3xx_ec_curve_id_t id,
 #ifdef CC3XX_CONFIG_DFA_MITIGATIONS_ENABLE
     if (!validate_curve(curve)) {
         cc3xx_lowlevel_pka_uninit();
-        return CC3XX_ERR_FAULT_DETECTED;
+        FATAL_ERR(return CC3XX_ERR_FAULT_DETECTED);
     }
 #endif /* CC3XX_CONFIG_DFA_MITIGATIONS_ENABLE */
 
