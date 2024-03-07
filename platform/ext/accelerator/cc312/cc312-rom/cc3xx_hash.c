@@ -14,6 +14,8 @@
 #include "cc3xx_endian_helpers.h"
 #include "cc3xx_stdlib.h"
 
+#include "fatal_error.h"
+
 #include <assert.h>
 #include <stdint.h>
 #include <stddef.h>
@@ -113,7 +115,7 @@ cc3xx_err_t cc3xx_lowlevel_hash_init(cc3xx_hash_alg_t alg)
 #endif /* CC3XX_CONFIG_HASH_SHA1_ENABLE */
     default:
         cc3xx_lowlevel_hash_uninit();
-        return CC3XX_ERR_NOT_IMPLEMENTED;
+        FATAL_ERR(return CC3XX_ERR_NOT_IMPLEMENTED);
     }
 
     set_hash_h(iv, iv_len);

@@ -15,6 +15,8 @@
 #include <stddef.h>
 #include <string.h>
 
+#include "fatal_error.h"
+
 #ifdef CC3XX_CONFIG_RNG_EXTERNAL_TRNG
 #include "cc3xx_rng_external_trng.h"
 #endif /* CC3XX_CONFIG_RNG_EXTERNAL_TRNG */
@@ -95,7 +97,7 @@ static cc3xx_err_t fill_entropy_buf(uint32_t *buf) {
 
     if (attempt_count == CC3XX_CONFIG_RNG_MAX_ATTEMPTS) {
         rng_finish();
-        return CC3XX_ERR_RNG_TOO_MANY_ATTEMPTS;
+        FATAL_ERR(return CC3XX_ERR_RNG_TOO_MANY_ATTEMPTS);
     }
 
     /* Reset EHR register */
@@ -191,7 +193,7 @@ cc3xx_err_t cc3xx_lowlevel_rng_get_random_uint(uint32_t bound, uint32_t *uint)
 
         attempts += 1;
         if (attempts >= CC3XX_CONFIG_RNG_MAX_ATTEMPTS) {
-            return CC3XX_ERR_RNG_TOO_MANY_ATTEMPTS;
+            FATAL_ERR(return CC3XX_ERR_RNG_TOO_MANY_ATTEMPTS);
         }
     } while (value >= bound);
 
