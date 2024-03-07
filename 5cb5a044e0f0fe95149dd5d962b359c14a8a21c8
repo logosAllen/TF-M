@@ -33,6 +33,23 @@
       "message": "Thanks for posting this change. \n\nBased on ExceptionTaken() it seems that EXC_RETURN.SPSEL captures whether the target security state was using PSP or MSP in thread mode, in contrast to what was assumed by this function (SPSEL of the interrupted security state).\n\nThe fix looks good to me.",
       "revId": "5cb5a044e0f0fe95149dd5d962b359c14a8a21c8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0140d3d_d1abd407",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000393
+      },
+      "writtenOn": "2024-03-07T14:10:30Z",
+      "side": 1,
+      "message": "The docs for SPSEL seem to confirm that it refers to the ES not to S.\n\n\"Stack pointer selection. The value of this bit indicates the transitory value of the CONTROL.SPSEL bit\nassociated with the Security state of the exception as indicated by EXC_RETURN.ES.\"\n\nThanks, and good catch!",
+      "revId": "5cb5a044e0f0fe95149dd5d962b359c14a8a21c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
