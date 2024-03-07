@@ -21,6 +21,7 @@
 
 #include "kmu_drv.h"
 
+#include "fatal_error.h"
 #ifdef KMU_CONFIG_EXTERNAL_DPA_HARDENED_WORD_COPY
 #include "dpa_hardened_word_copy.h"
 #endif /* KMU_CONFIG_EXTERNAL_DPA_HARDENED_WORD_COPY */
@@ -82,7 +83,7 @@ enum kmu_error_t kmu_init(struct kmu_dev_t *dev, uint8_t *prbg_seed)
     uint32_t idx;
 
     if ((uint32_t)p_prgb_seed_word & (sizeof(uint32_t) - 1)) {
-        return KMU_ERROR_INVALID_ALIGNMENT;
+        FATAL_ERR(return KMU_ERROR_INVALID_ALIGNMENT);
     }
 
     for (idx = 0; idx < KMU_PRBG_SEED_LEN / sizeof(uint32_t); idx++) {
@@ -104,7 +105,7 @@ enum kmu_error_t kmu_get_key_export_config(struct kmu_dev_t *dev, uint32_t slot,
     struct _kmu_reg_map_t* p_kmu = (struct _kmu_reg_map_t*)dev->cfg->base;
 
     if (slot >= KMU_GET_NKS(p_kmu)) {
-        return KMU_ERROR_INVALID_SLOT;
+        FATAL_ERR(return KMU_ERROR_INVALID_SLOT);
     }
 
     config->export_address = p_kmu->kmudkpa[slot];
@@ -137,7 +138,7 @@ enum kmu_error_t kmu_set_key_export_config(struct kmu_dev_t *dev, uint32_t slot,
     enum kmu_error_t err;
 
     if (slot >= KMU_GET_NKS(p_kmu)) {
-        return KMU_ERROR_INVALID_SLOT;
+        FATAL_ERR(return KMU_ERROR_INVALID_SLOT);
     }
 
     err = kmu_get_key_export_config_locked(dev, slot);
@@ -185,7 +186,7 @@ enum kmu_error_t kmu_set_key_locked(struct kmu_dev_t *dev, uint32_t slot)
     struct _kmu_reg_map_t* p_kmu = (struct _kmu_reg_map_t*)dev->cfg->base;
 
     if (slot >= KMU_GET_NKS(p_kmu)) {
-        return KMU_ERROR_INVALID_SLOT;
+        FATAL_ERR(return KMU_ERROR_INVALID_SLOT);
     }
 
     p_kmu->kmuksc[slot] |= KMU_KMUKSC_LKSKR_MASK;
@@ -198,11 +199,11 @@ enum kmu_error_t kmu_get_key_locked(struct kmu_dev_t *dev, uint32_t slot)
     struct _kmu_reg_map_t* p_kmu = (struct _kmu_reg_map_t*)dev->cfg->base;
 
     if (slot >= KMU_GET_NKS(p_kmu)) {
-        return KMU_ERROR_INVALID_SLOT;
+        FATAL_ERR(return KMU_ERROR_INVALID_SLOT);
     }
 
     if (p_kmu->kmuksc[slot] & KMU_KMUKSC_LKSKR_MASK) {
-        return KMU_ERROR_SLOT_LOCKED;
+        NONFATAL_ERR(return KMU_ERROR_SLOT_LOCKED);
     } else {
         return KMU_ERROR_NONE;
     }
@@ -214,7 +215,7 @@ enum kmu_error_t kmu_set_key_export_config_locked(struct kmu_dev_t *dev,
     struct _kmu_reg_map_t* p_kmu = (struct _kmu_reg_map_t*)dev->cfg->base;
 
     if (slot >= KMU_GET_NKS(p_kmu)) {
-        return KMU_ERROR_INVALID_SLOT;
+        FATAL_ERR(return KMU_ERROR_INVALID_SLOT);
     }
 
     p_kmu->kmuksc[slot] |= KMU_KMUKSC_LKS_MASK;
@@ -228,11 +229,11 @@ enum kmu_error_t kmu_get_key_export_config_locked(struct kmu_dev_t *dev,
     struct _kmu_reg_map_t* p_kmu = (struct _kmu_reg_map_t*)dev->cfg->base;
 
     if (slot >= KMU_GET_NKS(p_kmu)) {
-        return KMU_ERROR_INVALID_SLOT;
+        FATAL_ERR(return KMU_ERROR_INVALID_SLOT);
     }
 
     if (p_kmu->kmuksc[slot] & KMU_KMUKSC_LKS_MASK) {
-        return KMU_ERROR_SLOT_LOCKED;
+        NONFATAL_ERR(return KMU_ERROR_SLOT_LOCKED);
     } else {
         return KMU_ERROR_NONE;
     }
@@ -244,7 +245,7 @@ enum kmu_error_t kmu_set_slot_invalid(struct kmu_dev_t *dev, uint32_t slot)
     enum kmu_error_t err;
 
     if (slot >= KMU_GET_NKS(p_kmu)) {
-        return KMU_ERROR_INVALID_SLOT;
+        FATAL_ERR(return KMU_ERROR_INVALID_SLOT);
     }
 
     p_kmu->kmuksc[slot] |= KMU_KMUKSC_IKS_MASK;
@@ -264,11 +265,11 @@ enum kmu_error_t kmu_get_slot_invalid(struct kmu_dev_t *dev, uint32_t slot)
     struct _kmu_reg_map_t* p_kmu = (struct _kmu_reg_map_t*)dev->cfg->base;
 
     if (slot >= KMU_GET_NKS(p_kmu)) {
-        return KMU_ERROR_INVALID_SLOT;
+        FATAL_ERR(return KMU_ERROR_INVALID_SLOT);
     }
 
     if (p_kmu->kmuksc[slot] | KMU_KMUKSC_KSIP_MASK){
-        return KMU_ERROR_SLOT_INVALIDATED;
+        NONFATAL_ERR(return KMU_ERROR_SLOT_INVALIDATED);
     } else {
         return KMU_ERROR_NONE;
     }
@@ -283,20 +284,20 @@ enum kmu_error_t kmu_set_key(struct kmu_dev_t *dev, uint32_t slot, uint8_t *key,
     size_t idx;
 
     if ((uint32_t)key & (sizeof(uint32_t) - 1)) {
-        return KMU_ERROR_INVALID_ALIGNMENT;
+        FATAL_ERR(return KMU_ERROR_INVALID_ALIGNMENT);
     }
 
     if (key_len & (sizeof(uint32_t) - 1) || key_len > 32) {
-        return KMU_ERROR_INVALID_LENGTH;
+        FATAL_ERR(return KMU_ERROR_INVALID_LENGTH);
     }
 
     if (slot >= KMU_GET_NKS(p_kmu)) {
-        return KMU_ERROR_INVALID_SLOT;
+        FATAL_ERR(return KMU_ERROR_INVALID_SLOT);
     }
 
     err = kmu_get_key_locked(dev, slot);
     if (err != KMU_ERROR_NONE) {
-        return err;
+        FATAL_ERR(return err);
     }
 
 #ifndef KMU_CONFIG_EXTERNAL_DPA_HARDENED_WORD_COPY
@@ -310,7 +311,7 @@ enum kmu_error_t kmu_set_key(struct kmu_dev_t *dev, uint32_t slot, uint8_t *key,
 
     if (p_kmu->kmuis & KMU_KMISR_MWKSW_MASK) {
         p_kmu->kmuis &= ~KMU_KMISR_MWKSW_MASK;
-        return KMU_ERROR_SLOT_ALREADY_WRITTEN;
+        FATAL_ERR(return KMU_ERROR_SLOT_ALREADY_WRITTEN);
     }
 
     return KMU_ERROR_NONE;
@@ -325,20 +326,20 @@ enum kmu_error_t kmu_get_key(struct kmu_dev_t *dev, uint32_t slot, uint8_t *buf,
     size_t idx;
 
     if ((uint32_t)buf & (sizeof(uint32_t) - 1)) {
-        return KMU_ERROR_INVALID_ALIGNMENT;
+        FATAL_ERR(return KMU_ERROR_INVALID_ALIGNMENT);
     }
 
     if ((buf_len & (sizeof(uint32_t) - 1)) || buf_len > 32) {
-        return KMU_ERROR_INVALID_LENGTH;
+        FATAL_ERR(return KMU_ERROR_INVALID_LENGTH);
     }
 
     if (slot >= KMU_GET_NKS(p_kmu)) {
-        return KMU_ERROR_INVALID_SLOT;
+        FATAL_ERR(return KMU_ERROR_INVALID_SLOT);
     }
 
     err = kmu_get_key_locked(dev, slot);
     if (err != KMU_ERROR_NONE) {
-        return err;
+        FATAL_ERR(return err);
     }
 
 #ifndef KMU_CONFIG_EXTERNAL_DPA_HARDENED_WORD_COPY
@@ -362,7 +363,7 @@ enum kmu_error_t kmu_get_key_buffer_ptr(struct kmu_dev_t *dev, uint32_t slot,
     struct _kmu_reg_map_t* p_kmu = (struct _kmu_reg_map_t*)dev->cfg->base;
 
     if (slot >= KMU_GET_NKS(p_kmu)) {
-        return KMU_ERROR_INVALID_SLOT;
+        FATAL_ERR(return KMU_ERROR_INVALID_SLOT);
     }
 
     err = kmu_get_key_locked(dev, slot);
@@ -383,7 +384,7 @@ enum kmu_error_t kmu_export_key(struct kmu_dev_t *dev, uint32_t slot)
     struct _kmu_reg_map_t* p_kmu = (struct _kmu_reg_map_t*)dev->cfg->base;
 
     if (slot >= KMU_GET_NKS(p_kmu)) {
-        return KMU_ERROR_INVALID_SLOT;
+        FATAL_ERR(return KMU_ERROR_INVALID_SLOT);
     }
 
     /* Trigger the key ready operation */
@@ -450,7 +451,7 @@ enum kmu_error_t kmu_random_delay(struct kmu_dev_t *dev,
         foo = p_kmu->kmurd_32;
         break;
     default:
-        return KMU_ERROR_INVALID_DELAY_LENGTH;
+        FATAL_ERR(return KMU_ERROR_INVALID_DELAY_LENGTH);
     }
 
     return KMU_ERROR_NONE;
