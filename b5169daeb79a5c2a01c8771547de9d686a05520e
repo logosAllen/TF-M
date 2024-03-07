@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d6afda60_e6c77004",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2024-03-07T15:03:17Z",
+      "side": 1,
+      "message": "I removed this part from the commit message as it seems to be ambigous.",
+      "parentUuid": "b7ce427f_409f02cf",
+      "revId": "b5169daeb79a5c2a01c8771547de9d686a05520e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b06de430_765e4876",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -31,6 +49,41 @@
       "writtenOn": "2024-03-04T11:14:43Z",
       "side": 1,
       "message": "Maybe it make sense to change basepri in veneer unconditionally? So, we can avoid interruption of clear_caller_context by non-secure interrupt.\n\nEverything else seems ok.",
+      "revId": "b5169daeb79a5c2a01c8771547de9d686a05520e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea532dc3_865e8df0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2024-03-07T15:03:17Z",
+      "side": 1,
+      "message": "Thank you for the reviews",
+      "revId": "b5169daeb79a5c2a01c8771547de9d686a05520e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0143def_7624163b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2024-03-07T15:03:17Z",
+      "side": 1,
+      "message": "But that would mean that it is not possible to interrupt secure partition code at all. That would change TF-M\u0027s behaviour significantly, so I would rather not make it unconditional.",
+      "parentUuid": "b06de430_765e4876",
       "revId": "b5169daeb79a5c2a01c8771547de9d686a05520e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -54,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5f7ce14f_6826a01a",
+        "filename": "secure_fw/partitions/ns_agent_tz/psa_api_veneers_v80m.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2024-03-07T15:03:17Z",
+      "side": 1,
+      "message": "That file seems to be used on architectures other than v8M. On those architectures there is no Secure extension, so there is a single security state.",
+      "parentUuid": "0733b376_87ce6e52",
+      "revId": "b5169daeb79a5c2a01c8771547de9d686a05520e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "51c434db_c742ccb7",
         "filename": "secure_fw/spm/core/backend_ipc.c",
         "patchSetId": 4
@@ -65,6 +136,24 @@
       "writtenOn": "2024-03-04T11:35:27Z",
       "side": 1,
       "message": "why can\u0027t we always clean `BASEPRI` here?\n\nIf it was TZ call then it will be cleaned in veneers again, but that should be fine.\n\nDo we see any problems with always clearing `BASEPRI` here?\n\nOne thing is Roman\u0027s comment regarding context clearing - setting `BASEPRI \u003d 0` here will make that code interruptible. Is this the only issue?",
+      "revId": "b5169daeb79a5c2a01c8771547de9d686a05520e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20e9bc0f_8d70bc72",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2024-03-07T15:03:17Z",
+      "side": 1,
+      "message": "I think the interruption before context clearing in the veneers doesn\u0027t mean a problem, The architecture should clear the FP registers on NS interrupt. \n\nI don\u0027t see a security threat is BASEPRI is set here to 0 unconditionally. It is just that the veneer code that is after the psa_* function call will be possible to be interrupted by NS.\n\nOne argument maybe to not set BASEPRI to 0 is that if the veneer is interrupted than lazy stacking of FP registers might happen. And stacking/clearing/restoring the registers might take longer than the veneer to finish running with a single clearing of the registers.",
+      "parentUuid": "51c434db_c742ccb7",
       "revId": "b5169daeb79a5c2a01c8771547de9d686a05520e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
