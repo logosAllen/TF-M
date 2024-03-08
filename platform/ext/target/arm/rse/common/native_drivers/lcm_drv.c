@@ -475,6 +475,10 @@ static enum lcm_error_t cm_to_dm(struct lcm_dev_t *dev, uint16_t gppc_val)
 
     config_val |= (zero_bits & 0xFF) << 0;
     config_val |= ((uint32_t)gppc_val) << 8;
+#if LCM_VERSION == 0
+    /* The upper bit has been used to trigger the DM->CM transition already */
+    config_val |= 0x800;
+#endif /* LCM_VERSION == 0 */
 
     err = lcm_otp_write(dev, offsetof(struct lcm_otp_layout_t, cm_config_2),
                         sizeof(uint32_t), (uint8_t *)&config_val);
