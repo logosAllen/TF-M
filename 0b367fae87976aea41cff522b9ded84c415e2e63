@@ -22,6 +22,30 @@
       },
       "revId": "0b367fae87976aea41cff522b9ded84c415e2e63",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da720d11_dfc06dcb",
+        "filename": "secure_fw/include/array.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000709
+      },
+      "writtenOn": "2024-03-08T14:29:37Z",
+      "side": 1,
+      "message": "Sorry for possible noise, I kinda use this patch to diagnose https://linaro.atlassian.net/browse/TFC-588 . I started with a legitimate patch (to make sure that CI passes), but now add some breakage here and there to see if I can see the issue reported in that ticket.",
+      "parentUuid": "9e98e797_ab64c68e",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 6
+      },
+      "revId": "0b367fae87976aea41cff522b9ded84c415e2e63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
