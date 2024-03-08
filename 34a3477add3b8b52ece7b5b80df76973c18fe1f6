@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab1e0313_86766a19",
+        "filename": "platform/ext/target/arm/rse/rdfremont/bl2_image_id.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-03-08T17:28:20Z",
+      "side": 1,
+      "message": "Looks a bit odd to reorder these, esp. as the order in all the other files gives the impression MCP id is higher. Is there a need to order it this way?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 38
+      },
+      "revId": "34a3477add3b8b52ece7b5b80df76973c18fe1f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5a250b2_fcb920d5",
+        "filename": "platform/ext/target/arm/rse/rdfremont/host_atu_base_address.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-03-08T17:28:20Z",
+      "side": 1,
+      "message": "same comment as scp",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 64
+      },
+      "revId": "34a3477add3b8b52ece7b5b80df76973c18fe1f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
