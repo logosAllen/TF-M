@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fd401fe_73604538",
+        "filename": "platform/ext/target/arm/rse/rdfremont/host_atu_base_address.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-03-08T17:21:02Z",
+      "side": 1,
+      "message": "This looks like unnecessary indirection, users of this header can use the enumeration value directly.",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 64
+      },
+      "revId": "300e7f7304e3c57d77aeccafb56eeeebeb619afc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
