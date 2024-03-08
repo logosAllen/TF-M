@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "380d043e_5d8441c1",
+        "filename": "platform/ext/target/arm/rse/rdfremont/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-03-08T17:43:13Z",
+      "side": 1,
+      "message": "This should be in target_include_directories(platform_bl2) below as that library has the source.",
+      "range": {
+        "startLine": 29,
+        "startChar": 8,
+        "endLine": 29,
+        "endChar": 20
+      },
+      "revId": "6ed13a71cd4f92b42d2b3b788727a21ba8e90a88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a34242f_406a4eeb",
+        "filename": "platform/ext/target/arm/rse/rdfremont/host_drivers/mscp_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-03-08T17:43:13Z",
+      "side": 1,
+      "message": "It will need to be changed to tfm_hal_device_header.h after commit 97102696b was merged",
+      "range": {
+        "startLine": 10,
+        "startChar": 10,
+        "endLine": 10,
+        "endChar": 17
+      },
+      "revId": "6ed13a71cd4f92b42d2b3b788727a21ba8e90a88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fe453be_d5d8175b",
+        "filename": "platform/ext/target/arm/rse/rdfremont/host_drivers/mscp_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-03-08T17:43:13Z",
+      "side": 1,
+      "message": "struct _mscp_init_ctrl *",
+      "range": {
+        "startLine": 50,
+        "startChar": 46,
+        "endLine": 50,
+        "endChar": 52
+      },
+      "revId": "6ed13a71cd4f92b42d2b3b788727a21ba8e90a88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c95b891e_cc9ffdd7",
+        "filename": "platform/ext/target/arm/rse/rdfremont/host_drivers/mscp_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-03-08T17:43:13Z",
+      "side": 1,
+      "message": "Overall effect of this is to zero the entire register, which doesn\u0027t look like the intention.",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 45
+      },
+      "revId": "6ed13a71cd4f92b42d2b3b788727a21ba8e90a88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5a535be_d8ef400e",
+        "filename": "platform/ext/target/arm/rse/rdfremont/host_drivers/mscp_drv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-03-08T17:43:13Z",
+      "side": 1,
+      "message": "Missing extern C",
+      "revId": "6ed13a71cd4f92b42d2b3b788727a21ba8e90a88",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
