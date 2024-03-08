@@ -41,6 +41,7 @@ target_compile_definitions(platform_region_defs
         $<$<BOOL:${TFM_PARTITION_DPE}>:RSE_BOOT_KEYS_DPE>
         PLATFORM_FATAL_ERROR_HANDLER
         $<$<BOOL:${RSE_LOG_ERR_FILE_AND_LINE}>:RSE_LOG_ERR_FILE_AND_LINE>
+        LCM_VERSION=0
 )
 
 #========================= Platform common defs ===============================#
