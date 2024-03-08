@@ -232,4 +232,4 @@ Tool           `tools` folder or `tf-m-tools` repo
 
 --------------
 
-*Copyright (c) 2020-2022, Arm Limited. All rights reserved.*
+*Copyright (c) 2020-2024, Arm Limited. All rights reserved.*

@@ -1168,4 +1168,4 @@ Reference
 
 --------------------
 
-*Copyright (c) 2020-2022 Arm Limited. All Rights Reserved.*
+*Copyright (c) 2020-2024 Arm Limited. All Rights Reserved.*
