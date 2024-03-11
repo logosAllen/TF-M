@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeea9cfa_e0bbe5de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2024-03-11T15:41:24Z",
+      "side": 1,
+      "message": "Override ATTEST_KEY_BITS CACHE value with FORCE option instead of using a normal variable so it won\u0027t remain hidden when the CMakeCache.txt is examined.",
+      "revId": "e69a98d941417652f86221ce831a27be9c3b56ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
