@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e4824cd_1f226efb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2024-03-11T14:20:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6afda60_e6c77004",
+      "revId": "b5169daeb79a5c2a01c8771547de9d686a05520e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b06de430_765e4876",
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "But that would mean that it is not possible to interrupt secure partition code at all. That would change TF-M\u0027s behaviour significantly, so I would rather not make it unconditional.",
       "parentUuid": "b06de430_765e4876",
+      "revId": "b5169daeb79a5c2a01c8771547de9d686a05520e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e446a459_29a62b1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2024-03-11T14:20:00Z",
+      "side": 1,
+      "message": "Does it means that when CONFIG_TFM_SECURE_THREAD_MASK_NS_INTERRUPT is set to 1 than `it is not possible to interrupt secure partition code at all` ?\n\nBecause, I mean to remove conditions in veneers. It should disable interruption of secure thread by non-secure interrupts only as I can see it.",
+      "parentUuid": "c0143def_7624163b",
       "revId": "b5169daeb79a5c2a01c8771547de9d686a05520e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
