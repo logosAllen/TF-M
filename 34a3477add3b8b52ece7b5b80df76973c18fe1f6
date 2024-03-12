@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6b945fa9_6c95ad63",
+        "filename": "platform/ext/target/arm/rse/rdfremont/bl2_image_id.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2024-03-12T10:47:11Z",
+      "side": 1,
+      "message": "Images are loaded by BL2 in reverse order of ID and SCP is loaded first. I have been considering reordering the other files to be in load order for readability (so SCP, MCP, LCP, AP-BL1, NSF, SF) but I think that would make more sense as a separate patch. (current order in most files is SF, NSF, SCP, MCP, LCP, AP-BL1)",
+      "parentUuid": "ab1e0313_86766a19",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 38
+      },
+      "revId": "34a3477add3b8b52ece7b5b80df76973c18fe1f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a5a250b2_fcb920d5",
         "filename": "platform/ext/target/arm/rse/rdfremont/host_atu_base_address.h",
         "patchSetId": 2
