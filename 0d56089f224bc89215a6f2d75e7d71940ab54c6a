@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5afc6e0_a9c631e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-03-12T18:06:33Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 7,
+        "startChar": 23,
+        "endLine": 7,
+        "endChar": 29
+      },
+      "revId": "0d56089f224bc89215a6f2d75e7d71940ab54c6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31b9a296_1550705d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-03-12T18:06:33Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 8
+      },
+      "revId": "0d56089f224bc89215a6f2d75e7d71940ab54c6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0663f21d_5c41d6ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-03-12T18:06:33Z",
+      "side": 1,
+      "message": "A few minor comments",
+      "revId": "0d56089f224bc89215a6f2d75e7d71940ab54c6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbd51d73_64ab9b8e",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/tfm_multi_core_client_id.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-03-12T18:06:33Z",
+      "side": 1,
+      "message": "probably a good idea to make sure the owner !\u003d NULL as well",
+      "range": {
+        "startLine": 48,
+        "startChar": 31,
+        "endLine": 48,
+        "endChar": 32
+      },
+      "revId": "0d56089f224bc89215a6f2d75e7d71940ab54c6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "580befe8_6566a01a",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/tfm_spe_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-03-12T18:06:33Z",
+      "side": 1,
+      "message": "; missing\n\nditto below",
+      "range": {
+        "startLine": 243,
+        "startChar": 12,
+        "endLine": 243,
+        "endChar": 17
+      },
+      "revId": "0d56089f224bc89215a6f2d75e7d71940ab54c6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3b2c7b0_f7af601f",
+        "filename": "secure_fw/spm/core/rom_loader.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-03-12T18:06:33Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 202,
+        "startChar": 25,
+        "endLine": 202,
+        "endChar": 29
+      },
+      "revId": "0d56089f224bc89215a6f2d75e7d71940ab54c6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "253a8b91_6b677983",
+        "filename": "secure_fw/spm/core/tfm_multi_core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-03-12T18:06:33Z",
+      "side": 1,
+      "message": "Translate",
+      "range": {
+        "startLine": 144,
+        "startChar": 10,
+        "endLine": 144,
+        "endChar": 18
+      },
+      "revId": "0d56089f224bc89215a6f2d75e7d71940ab54c6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
