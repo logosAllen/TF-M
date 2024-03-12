@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8d801c9_95a236a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-03-12T21:18:38Z",
+      "side": 1,
+      "message": "I tried testing this patch by running the PSA Arch IPC test on a multi-core system, and it hangs. Connections are sometimes not freed where they previously were. Without this patch, the number of connections concurrently allocated from the pool peaks at 3 in that test. With this patch, it ramps up to 0x16 concurrently allocated connections before it hangs (which is before the first actual test case).",
+      "revId": "b756c24589c9fff583a1269e8747453c53cd7158",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
