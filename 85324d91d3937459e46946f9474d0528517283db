@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6c636eb_33fce108",
+        "filename": "platform/ext/target/arm/rse/rdfremont/bl2/ni_tower_lib.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000698
+      },
+      "writtenOn": "2024-03-12T07:55:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fff1bb8_55ded68c",
+      "range": {
+        "startLine": 15,
+        "startChar": 44,
+        "endLine": 15,
+        "endChar": 47
+      },
+      "revId": "85324d91d3937459e46946f9474d0528517283db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d59223fb_5e2643eb",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-06T16:54:55Z",
       "side": 1,
       "message": "Looks like it could be const",
+      "range": {
+        "startLine": 84,
+        "startChar": 6,
+        "endLine": 84,
+        "endChar": 7
+      },
+      "revId": "85324d91d3937459e46946f9474d0528517283db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac634258_c10eba86",
+        "filename": "platform/ext/target/arm/rse/rdfremont/bl2/ni_tower_sysctrl_lib.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000698
+      },
+      "writtenOn": "2024-03-12T07:55:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d59223fb_5e2643eb",
       "range": {
         "startLine": 84,
         "startChar": 6,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76c01339_51ebd745",
+        "filename": "platform/ext/target/arm/rse/rdfremont/bl2/ni_tower_sysctrl_lib.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000698
+      },
+      "writtenOn": "2024-03-12T07:55:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2ebc5d0_b6344d20",
+      "range": {
+        "startLine": 217,
+        "startChar": 39,
+        "endLine": 217,
+        "endChar": 41
+      },
+      "revId": "85324d91d3937459e46946f9474d0528517283db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93c2b2cc_c55f8fc1",
@@ -83,6 +155,24 @@
       "writtenOn": "2024-03-06T16:54:55Z",
       "side": 1,
       "message": "Better to put this boot logging a level up in the boot HAL where (I assume) this will be called from. It would avoid coupling platform code to boot code.",
+      "revId": "85324d91d3937459e46946f9474d0528517283db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c01b296c_09c21608",
+        "filename": "platform/ext/target/arm/rse/rdfremont/bl2/ni_tower_sysctrl_lib.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1000698
+      },
+      "writtenOn": "2024-03-12T07:55:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93c2b2cc_c55f8fc1",
       "revId": "85324d91d3937459e46946f9474d0528517283db",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
