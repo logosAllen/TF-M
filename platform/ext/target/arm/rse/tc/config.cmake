@@ -9,4 +9,6 @@
 
 set(TFM_ATTESTATION_SCHEME      "DPE"       CACHE STRING    "Attestation scheme to use [OFF, PSA, CCA, DPE]")
 
+set(RSE_XIP                     ON  CACHE BOOL  "Whether to run runtime firmware XIP via the SIC")
+
 include(${CMAKE_CURRENT_LIST_DIR}/../common/config.cmake)
