@@ -16,6 +16,24 @@
       "message": "Looking at spm_get_connection(), that explicit check is only in the non-static-handle path, but I guess static handles are stateless.\n\nNow I\u0027m curious about the error handling - if the connection is busy, it looks like spm_psa_close_client_id_associated() will return PSA_ERROR_CONNECTION_BUSY rather than PSA_ERROR_PROGRAMMER_ERROR - do we need to convert that error here?\n\nMaybe it would make sense to rename spm_get_connection() to spm_get_idle_connection() to make it clear that it has this functionality?",
       "revId": "c8105c10b40d2bedb6e5b0f8d63cd766556516c2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "195099c7_7d50b1c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-03-13T17:47:41Z",
+      "side": 1,
+      "message": "It is because in the static-handle path the connection is freshly allocated and init\u0027ed (which sets status to idle). But the static handle branch can only be reached from psa_call, it is guarded against on line 111 of spm_psa_close_client_id_associated().\n\nFor the same reason, PSA_ERROR_CONNECTION_BUSY can only be returned for psa_call with a static handle. I think it shouldn\u0027t be a programmer error, because it only indicates that the SPM has run out of pool space for connections, which is probably a transitory issue and not some violation by the caller (if the caller is a secure partition then programmer error would lead to a panic, which seems too extreme for this case).\n\nI think renaming to spm_get_idle_connection() works, any returned connection will always be idle.",
+      "parentUuid": "2770758d_ec983e88",
+      "revId": "c8105c10b40d2bedb6e5b0f8d63cd766556516c2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
