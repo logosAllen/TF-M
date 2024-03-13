@@ -5,6 +5,8 @@
 #
 #-------------------------------------------------------------------------------
 
+set(RSE_XIP                     ON  CACHE BOOL  "Whether to run runtime firmware XIP via the SIC")
+
 # FIXME switch this to DPE once we can fit the DPE partition into memory
 set(TFM_ATTESTATION_SCHEME      "PSA"       CACHE STRING    "Attestation scheme to use [OFF, PSA, CCA, DPE]")
 
