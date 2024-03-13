@@ -29,7 +29,7 @@
  * The size of the SRAM which is allocated to NS. This may be increased
  * depending on the layout.
  */
-#define NS_DATA_SIZE (0x5000)
+#define NS_DATA_SIZE (0x4000)
 
 
 /* The total size of the OTP for the RSE */
