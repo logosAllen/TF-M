@@ -46,6 +46,30 @@
       },
       "revId": "545f1bd222515a6d730cdb732c351ebd7faa15d5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1afd7cb1_cbfa0383",
+        "filename": "platform/ext/target/arm/rse/common/bl1/boot_hal_bl1_2.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-03-13T10:56:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "daffe61e_0293b0e8",
+      "range": {
+        "startLine": 261,
+        "startChar": 0,
+        "endLine": 264,
+        "endChar": 43
+      },
+      "revId": "545f1bd222515a6d730cdb732c351ebd7faa15d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
