@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fe97e76_54d31612",
+        "filename": "platform/ext/target/arm/rse/common/bl2/sic_boot.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001187
+      },
+      "writtenOn": "2024-03-13T17:39:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e82bffd6_398f77e3",
+      "range": {
+        "startLine": 69,
+        "startChar": 32,
+        "endLine": 69,
+        "endChar": 47
+      },
+      "revId": "0b5dc9f2fbd4a9e08d64e41a6afe79abb8efa89d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25172f0d_e347df32",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-13T16:24:40Z",
       "side": 1,
       "message": "Needs to be changed to a sic_boot_err_t value",
+      "range": {
+        "startLine": 164,
+        "startChar": 15,
+        "endLine": 164,
+        "endChar": 17
+      },
+      "revId": "0b5dc9f2fbd4a9e08d64e41a6afe79abb8efa89d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8a61356_41d7c964",
+        "filename": "platform/ext/target/arm/rse/common/bl2/sic_boot.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1001187
+      },
+      "writtenOn": "2024-03-13T17:39:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "25172f0d_e347df32",
       "range": {
         "startLine": 164,
         "startChar": 15,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dad6b207_9ec31931",
+        "filename": "platform/ext/target/arm/rse/common/bl2/sic_boot.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1001187
+      },
+      "writtenOn": "2024-03-13T17:39:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e51718e6_2f21758a",
+      "range": {
+        "startLine": 235,
+        "startChar": 15,
+        "endLine": 235,
+        "endChar": 17
+      },
+      "revId": "0b5dc9f2fbd4a9e08d64e41a6afe79abb8efa89d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f71f3c8_54d5e757",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-03-13T16:24:40Z",
       "side": 1,
       "message": "sic_boot_error_t",
+      "range": {
+        "startLine": 261,
+        "startChar": 9,
+        "endLine": 261,
+        "endChar": 20
+      },
+      "revId": "0b5dc9f2fbd4a9e08d64e41a6afe79abb8efa89d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f57f49d1_b87ed3cd",
+        "filename": "platform/ext/target/arm/rse/common/bl2/sic_boot.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1001187
+      },
+      "writtenOn": "2024-03-13T17:39:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2f71f3c8_54d5e757",
       "range": {
         "startLine": 261,
         "startChar": 9,
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89886ffb_78a613e2",
+        "filename": "platform/ext/target/arm/rse/common/bl2/sic_boot.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1001187
+      },
+      "writtenOn": "2024-03-13T17:39:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3cc42a46_3fe9a18b",
+      "range": {
+        "startLine": 264,
+        "startChar": 19,
+        "endLine": 264,
+        "endChar": 33
+      },
+      "revId": "0b5dc9f2fbd4a9e08d64e41a6afe79abb8efa89d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a142d0d_75b60dbe",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-03-13T16:24:40Z",
       "side": 1,
       "message": "The existing callers of the sic_boot_*() APIs need to be updated in this patch to use the new error type.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "0b5dc9f2fbd4a9e08d64e41a6afe79abb8efa89d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bf026ad_75fac53a",
+        "filename": "platform/ext/target/arm/rse/common/bl2/sic_boot.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001187
+      },
+      "writtenOn": "2024-03-13T17:39:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1a142d0d_75b60dbe",
       "range": {
         "startLine": 24,
         "startChar": 0,
@@ -162,6 +306,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e04f5fc3_66a0d61d",
+        "filename": "platform/ext/target/arm/rse/common/bl2/sic_boot.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001187
+      },
+      "writtenOn": "2024-03-13T17:39:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c01d90bc_e92abac2",
+      "range": {
+        "startLine": 40,
+        "startChar": 27,
+        "endLine": 40,
+        "endChar": 28
+      },
+      "revId": "0b5dc9f2fbd4a9e08d64e41a6afe79abb8efa89d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "307dc9e0_bbc3359c",
@@ -175,6 +343,30 @@
       "writtenOn": "2024-03-13T16:24:40Z",
       "side": 1,
       "message": "sic_boot_err_t",
+      "range": {
+        "startLine": 54,
+        "startChar": 24,
+        "endLine": 55,
+        "endChar": 27
+      },
+      "revId": "0b5dc9f2fbd4a9e08d64e41a6afe79abb8efa89d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f27091b_c9f9a09c",
+        "filename": "platform/ext/target/arm/rse/common/bl2/sic_boot.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001187
+      },
+      "writtenOn": "2024-03-13T17:39:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "307dc9e0_bbc3359c",
       "range": {
         "startLine": 54,
         "startChar": 24,
@@ -208,6 +400,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3264b27_15efdb0b",
+        "filename": "platform/ext/target/arm/rse/common/bl2/sic_boot.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001187
+      },
+      "writtenOn": "2024-03-13T17:39:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "51e60ea8_b762a272",
+      "range": {
+        "startLine": 67,
+        "startChar": 20,
+        "endLine": 68,
+        "endChar": 23
+      },
+      "revId": "0b5dc9f2fbd4a9e08d64e41a6afe79abb8efa89d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f68be7b3_a7f73656",
@@ -231,6 +447,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5722fdb4_be1a16d8",
+        "filename": "platform/ext/target/arm/rse/common/bl2/sic_boot.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1001187
+      },
+      "writtenOn": "2024-03-13T17:39:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f68be7b3_a7f73656",
+      "range": {
+        "startLine": 85,
+        "startChar": 33,
+        "endLine": 85,
+        "endChar": 34
+      },
+      "revId": "0b5dc9f2fbd4a9e08d64e41a6afe79abb8efa89d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6700434_f84475a7",
@@ -244,6 +484,30 @@
       "writtenOn": "2024-03-13T16:24:40Z",
       "side": 1,
       "message": "SIC_BOOT_SUCCESS",
+      "range": {
+        "startLine": 99,
+        "startChar": 27,
+        "endLine": 99,
+        "endChar": 28
+      },
+      "revId": "0b5dc9f2fbd4a9e08d64e41a6afe79abb8efa89d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fcca347_c6f5efc0",
+        "filename": "platform/ext/target/arm/rse/common/bl2/sic_boot.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1001187
+      },
+      "writtenOn": "2024-03-13T17:39:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e6700434_f84475a7",
       "range": {
         "startLine": 99,
         "startChar": 27,
