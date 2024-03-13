@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb7e1632_b9e47105",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-03-13T14:22:06Z",
+      "side": 1,
+      "message": "I believe the patch itself makes sense: with higher isolation levels, when entering or exiting the SPM it must be checked if the isolation boundary needs to be updated between the SPM and the partition, and activate the boundary transition accordingly.\n\nThis patch though highlights a behaviour which does not seem to be consistent in the core implementation: the tfm_hal_activate_boundary() is called through an FIH_CALL() macro, hence should have in each return path a FIH_RET() macro, which is not the case. I am actually wondering why this is still working (there must be some change in the fih.h headers of the TF-M core to allow such behaviour? Don\u0027t know).",
+      "revId": "a8c9ada10578feed374db7015b1af2bcb742a260",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
