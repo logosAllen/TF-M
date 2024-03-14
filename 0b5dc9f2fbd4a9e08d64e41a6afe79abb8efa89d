@@ -193,6 +193,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3066766_b26e2960",
+        "filename": "platform/ext/target/arm/rse/common/bl2/sic_boot.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-03-14T11:54:40Z",
+      "side": 1,
+      "message": "If sic_boot_post_load returns any non-zero value then it does eventually lead to a panic in bl2_main.c line 196 anyway:\n\n        if (boot_platform_post_load(image_id)) {\n            BOOT_LOG_ERR(\"Post-load step for image %d failed\", image_id);\n            FIH_PANIC;\n        }\n\nThe error message there is probably more helpful than getting stuck somewhere else. I think SIC_BOOT_INVALID_REGION is an okay error to return if the ATU setup fails. Or you could add SIC_BOOT_INVALID_IMAGE.",
+      "parentUuid": "71e82133_733fdd42",
+      "range": {
+        "startLine": 164,
+        "startChar": 15,
+        "endLine": 164,
+        "endChar": 17
+      },
+      "revId": "0b5dc9f2fbd4a9e08d64e41a6afe79abb8efa89d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e51718e6_2f21758a",
         "filename": "platform/ext/target/arm/rse/common/bl2/sic_boot.c",
         "patchSetId": 3
