@@ -46,6 +46,30 @@
       },
       "revId": "a53934d03c9b9c0cb06f0bc09de877141a14258e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26f1053c_d2194bca",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-03-14T13:02:13Z",
+      "side": 1,
+      "message": "Aha yes, that makes sense. I wasn\u0027t sure if we should use the register size instead of the modulus size, but I guess we won\u0027t have anything outside ec.c which has larger than the modulus size",
+      "parentUuid": "ea0844e2_5cab5691",
+      "range": {
+        "startLine": 193,
+        "startChar": 7,
+        "endLine": 193,
+        "endChar": 52
+      },
+      "revId": "a53934d03c9b9c0cb06f0bc09de877141a14258e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
