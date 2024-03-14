@@ -22,6 +22,30 @@
       },
       "revId": "a53934d03c9b9c0cb06f0bc09de877141a14258e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea0844e2_5cab5691",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_ec.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-03-14T12:41:47Z",
+      "side": 1,
+      "message": "the PSA driver API requires to know how to allocate temp buffers, 4 byte aligned, for copying keys/signatures directly from the low level driver (as in/out). It could determine the size of the modulus itself based on the knowledge of the curve (there are some PSA macros as well), but the catch would be that the low level driver already takes into account that it deals with 4-byte aligned quantities so it\u0027s probably just faster this way. It will probably matter only for a 521 bit curve where the required byte-aligned size to hold the modulus would be 528 bits (i.e. 66 bytes - this would be returned through the PSA macros) but the low level driver actually requires this to be 68 (i.e. 4-byte aligned), and would be returned through this getter function.",
+      "parentUuid": "6ed11363_f7d3d5be",
+      "range": {
+        "startLine": 193,
+        "startChar": 7,
+        "endLine": 193,
+        "endChar": 52
+      },
+      "revId": "a53934d03c9b9c0cb06f0bc09de877141a14258e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
