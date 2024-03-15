@@ -16,6 +16,75 @@
       "message": "Thanks for the comments",
       "revId": "5dec11fdd0343bec5359aab0c67de83edfe4112b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ccbc479_0b6ffdd1",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-03-15T18:31:57Z",
+      "side": 1,
+      "message": "SPM_ASSERT",
+      "range": {
+        "startLine": 469,
+        "startChar": 8,
+        "endLine": 469,
+        "endChar": 14
+      },
+      "revId": "5dec11fdd0343bec5359aab0c67de83edfe4112b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8386064d_76d9ca7b",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-03-15T18:31:57Z",
+      "side": 1,
+      "message": "SPM_ASSERT",
+      "range": {
+        "startLine": 515,
+        "startChar": 12,
+        "endLine": 515,
+        "endChar": 18
+      },
+      "revId": "5dec11fdd0343bec5359aab0c67de83edfe4112b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "265b53da_09fa3985",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-03-15T18:31:57Z",
+      "side": 1,
+      "message": "Looks like this guard is here because v8-M baseline does not have the BASEPRI register. But in that case I think the CONFIG_TFM_SECURE_THREAD_MASK_NS_INTERRUPT as a whole does not support v8-M baseline, so might be better to make it an explicit error.",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 70
+      },
+      "revId": "5dec11fdd0343bec5359aab0c67de83edfe4112b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
