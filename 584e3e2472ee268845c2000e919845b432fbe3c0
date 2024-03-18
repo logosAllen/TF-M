@@ -22,6 +22,30 @@
       },
       "revId": "584e3e2472ee268845c2000e919845b432fbe3c0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b92dd92c_17cb72f0",
+        "filename": "platform/ext/target/arm/rse/common/bringup_helpers/rse_bringup_helpers.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-03-18T14:31:22Z",
+      "side": 1,
+      "message": "The thinking behind this change is that it\u0027s more likely that we have an issue with the GPIO code than the GPPC code (because it\u0027s per-platform and less well tested). If we have it that way round and the GPIO returns an invalid index, then the system would be totally unbootable, which I think is worse than the case where a board is provisioned incorrectly",
+      "parentUuid": "e01c1f2d_00aec2c8",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 77,
+        "endChar": 30
+      },
+      "revId": "584e3e2472ee268845c2000e919845b432fbe3c0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
