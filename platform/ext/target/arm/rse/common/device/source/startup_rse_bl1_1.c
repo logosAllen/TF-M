@@ -196,6 +196,8 @@ extern const VECTOR_TABLE_Type __VECTOR_TABLE[];
 #endif
 
 #ifdef RSE_ENABLE_TRAM
+extern uint32_t stdio_is_initialized;
+
 /*
  * This can't be inlined, since the stack push to get space for the local
  * variables is done at the start of the function, and the function which calls
@@ -236,6 +238,8 @@ static void __attribute__ ((noinline)) setup_tram_encryption(void) {
     };
     struct lcm_dev_t lcm_dev_s = {&lcm_dev_cfg_s};
 
+    stdio_is_initialized = 0;
+
     lcm_get_sp_enabled(&lcm_dev_s, &sp_enabled);
     lcm_get_lcs(&lcm_dev_s, &lcs);
 
@@ -260,12 +264,24 @@ static void __attribute__ ((noinline)) setup_tram_encryption(void) {
     tram_enable_encryption(&tram_dev_s);
 
     if (sp_enabled == LCM_TRUE && (lcs == LCM_LCS_CM || lcs == LCM_LCS_DM)) {
+
+        /* Write all of the TRAM with a random word, which causes the ECC tag
+         * value to be calculated. If this is not done, then reads (or partial
+         * writes, due to the hardware read-modify-write) will cause an ECC
+         * error because the randomized values from the new TRAM key will not
+         * match the ECC tag. This only needs to be done in secure provisioning
+         * mode as after cold reset the DMA ICS performs this operations, and
+         * under warm reset (except for the SP reset) the KMU registers are not
+         * reset so the export succeeds.
+         */
         bl1_trng_generate_random((uint8_t *)&random_word, sizeof(random_word));
 
         for (idx = 0; idx < DTCM_SIZE / sizeof(uint32_t); idx++) {
             ((uint32_t *)DTCM_BASE_S)[idx] = random_word;
         }
     }
+
+    stdio_is_initialized = 0;
 };
 #endif /* RSE_ENABLE_TRAM */
 
