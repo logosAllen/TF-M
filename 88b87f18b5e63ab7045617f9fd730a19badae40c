@@ -67,6 +67,24 @@
       "message": "Hello Anton,\nYes, sorry for the delay, the change is fine and can be merged.",
       "revId": "88b87f18b5e63ab7045617f9fd730a19badae40c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59b9871f_18772e65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2024-03-18T09:02:45Z",
+      "side": 1,
+      "message": "Hi Anton,\n\nThis change has no effect on my environment, while still not with the CI test.\n\nIn Artifact I find that the compilation is failed for tf-m-build-and-test but I can\u0027t find where these tests are.",
+      "parentUuid": "e249f03e_0c96df97",
+      "revId": "88b87f18b5e63ab7045617f9fd730a19badae40c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
