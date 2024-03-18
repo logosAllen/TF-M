@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd842fd8_0b5e2ace",
+        "filename": "platform/ext/target/arm/rse/common/otp_lcm.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001187
+      },
+      "writtenOn": "2024-03-18T10:13:31Z",
+      "side": 0,
+      "message": "Can we remove `OTP_SAM_CONFIGURATION_SIZE` from sub-platform/rss_memory_sizes.h as well now?",
+      "range": {
+        "startLine": 66,
+        "startChar": 43,
+        "endLine": 66,
+        "endChar": 69
+      },
+      "revId": "72dab078debfc271135bb2ded84cc68c7a712b33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
