@@ -5,8 +5,8 @@
 #
 #-------------------------------------------------------------------------------
 
+# FIXME switch this to DPE once we can fit the DPE partition into memory
+set(TFM_ATTESTATION_SCHEME      "PSA"       CACHE STRING    "Attestation scheme to use [OFF, PSA, CCA, DPE]")
+
 # Once all options are set, set common options as fallback
-
-set(TFM_ATTESTATION_SCHEME      "DPE"       CACHE STRING    "Attestation scheme to use [OFF, PSA, CCA, DPE]")
-
 include(${CMAKE_CURRENT_LIST_DIR}/../common/config.cmake)
