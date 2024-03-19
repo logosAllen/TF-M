@@ -22,6 +22,30 @@
       },
       "revId": "76c76383560d686bf19e7b6775c0106996519ad4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bd14040_ba77ede6",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/psa_driver_api/src/cc3xx_psa_key_agreement.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-03-19T10:59:42Z",
+      "side": 1,
+      "message": "this is done already in this patch, here I just set the return code but the secure erase will happen in any case after this if / else block",
+      "parentUuid": "a1472b72_c2bda45d",
+      "range": {
+        "startLine": 101,
+        "startChar": 21,
+        "endLine": 101,
+        "endChar": 47
+      },
+      "revId": "76c76383560d686bf19e7b6775c0106996519ad4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
