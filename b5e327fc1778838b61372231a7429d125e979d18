@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9944215_7cea040d",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_kdf.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-03-20T14:34:23Z",
+      "side": 1,
+      "message": "Is this enhancement to align to a publically specified improvement to standard CMAC based KDF? If so, can we add a comment here with a link to the countermeasure recommendation?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 40
+      },
+      "revId": "b5e327fc1778838b61372231a7429d125e979d18",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
