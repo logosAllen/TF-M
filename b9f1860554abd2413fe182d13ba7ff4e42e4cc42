@@ -16,6 +16,24 @@
       "message": "1. Please update platform owners if necessary\nhttps://trustedfirmware-m.readthedocs.io/en/latest/contributing/maintainers.html#arm-platforms\n2. Worth to update CI scripts if you want to check the platform build on code changes.",
       "revId": "b9f1860554abd2413fe182d13ba7ff4e42e4cc42",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd188831_6978b25b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001160
+      },
+      "writtenOn": "2024-03-20T03:41:42Z",
+      "side": 1,
+      "message": "For 1 : maintainers.rst files has been updated , to add ArmChina platform and it\u0027s maintainers \n\nFor 2 : AN557 FPGA image is not officail released right now(2024.03.20).I just build the regression_test and passed on AN557 image locally. \n\nBuild command : \nSPE build :\ncmake -S spe -B build_spe  -DTFM_PLATFORM\u003darmchina/mps3/alcor/an557 -DCONFIG_TFM_SOURCE_PATH\u003d\u003ctf-m_path\u003e -DTFM_TOOLCHAIN_FILE\u003d\u003ctfm_path\u003e/toolchain_GNUARM.cmake  -DTEST_S\u003dON -DTEST_NS\u003dON  -DCMAKE_BUILD_TYPE\u003dDebug\nNSPE build :\ncmake -S . -B build_test -DCONFIG_SPE_PATH\u003d\u003cspe_path\u003e/build_spe/api_ns\ncmake --build build_test \n\nQuestion 1:\nCan you tell me how to apply these commands , to create a new CI script for AN557 and test it? I not faimilar with TF-M CI scripts. Some guideline or instruction may be helpful.\n\nQusetion 2:\nAN557 FPGA image is not officaily released. It is OK for corresponding AN557 CI scripts only do build work , but not run and verify output software images?",
+      "parentUuid": "06b70dd4_ca0b0bf6",
+      "revId": "b9f1860554abd2413fe182d13ba7ff4e42e4cc42",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
