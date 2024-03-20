@@ -1,0 +1,25 @@
+/*
+ * Copyright (c) 2024, Arm Limited. All rights reserved.
+ *
+ * SPDX-License-Identifier: BSD-3-Clause
+ *
+ */
+
+#ifndef __RSE_SUBPLATFORM_FATAL_ERROR_H__
+#define __RSE_SUBPLATFORM_FATAL_ERROR_H__
+
+#include <stdint.h>
+#include <stddef.h>
+#include <stdbool.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+void rse_subplatform_log_err(char *file, uint32_t line, uint32_t err, void *sp, bool is_fatal);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* __RSE_SUBPLATFORM_FATAL_ERROR_H__ */
