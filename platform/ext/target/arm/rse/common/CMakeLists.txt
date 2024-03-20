@@ -185,6 +185,7 @@ target_sources(platform_s
         $<$<BOOL:${PLATFORM_SVC_HANDLERS}>:${PLATFORM_DIR}/ext/target/arm/drivers/dma/dma350/dma350_checker_layer.c>
         $<$<BOOL:${PLATFORM_SVC_HANDLERS}>:${CMAKE_CURRENT_SOURCE_DIR}/device/source/dma350_checker_device_defs.c>
         spm_dma_copy.c
+        ./platform_fatal_error.c
 )
 
 target_link_libraries(platform_s
@@ -262,6 +263,7 @@ target_sources(platform_bl2
         otp_lcm.c
         nv_counters.c
         $<$<BOOL:${RSE_XIP}>:${CMAKE_CURRENT_SOURCE_DIR}/bl2/sic_boot.c>
+        ./platform_fatal_error.c
 )
 
 target_include_directories(platform_bl2
@@ -338,6 +340,7 @@ target_sources(platform_bl1_1
         $<$<BOOL:${RSE_BRINGUP_OTP_EMULATION}>:${CMAKE_CURRENT_SOURCE_DIR}/bringup_helpers/rse_bl1_2_image_otp_or_flash.c>
         ./rse_key_derivation.c
         $<$<BOOL:${RSE_SUPPORT_ROM_LIB_RELOCATION}>:${CMAKE_CURRENT_SOURCE_DIR}/bl1/bl1_patch_stubs.c>
+        ./platform_fatal_error.c
 )
 
 target_include_directories(platform_bl1_1_interface
