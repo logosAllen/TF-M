@@ -145,6 +145,9 @@ set(RSE_USE_ROM_LIB_FROM_SRAM           OFF        CACHE BOOL "Whether shared RO
 
 set(RSE_HAS_MANUFACTURING_DATA          OFF        CACHE BOOL "Whether manufacturing data is provisioned into RSE OTP")
 
+set(RSE_SUBPLATFORM_ERROR_HANDLER       OFF        CACHE BOOL "Whether the RSE subplaform defines an alternate fatal error logging handler")
+set(RSE_LOG_ERR_FILE_AND_LINE           ON         CACHE BOOL "Whether error logging should include the file and line")
+
 ################################################################################
 
 # Specifying the accepted values for certain configuration options to facilitate
