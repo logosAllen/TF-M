@@ -1,0 +1,225 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f4926d3_c121d0e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-03-21T19:34:32Z",
+      "side": 1,
+      "message": "A bunch of small details in comments, but functionally it LGTM.",
+      "revId": "f9a4b1d8a22b3e0d4e1ef4024520f50d217e5fe7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2ae7d12_bf602727",
+        "filename": "interface/include/multi_core/tfm_mailbox.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-03-21T19:34:32Z",
+      "side": 1,
+      "message": "\"as\" -\u003e \"is\"\n\nwhy \"TODO\"?",
+      "revId": "f9a4b1d8a22b3e0d4e1ef4024520f50d217e5fe7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caed2617_a42c2bc2",
+        "filename": "interface/include/multi_core/tfm_mailbox.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-03-21T19:34:32Z",
+      "side": 1,
+      "message": "\"depends\" -\u003e \"that depends\"",
+      "revId": "f9a4b1d8a22b3e0d4e1ef4024520f50d217e5fe7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e5cda4f_ecb5e936",
+        "filename": "interface/include/multi_core/tfm_mailbox.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-03-21T19:34:32Z",
+      "side": 1,
+      "message": "I\u0027d prefer to keep a prefix here (either keep \"ns_\" or maybe change to \"shared_\") - it helps make the S code clearer where that code is dealing with both the data shared with the NSPE and its own related data.",
+      "revId": "f9a4b1d8a22b3e0d4e1ef4024520f50d217e5fe7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffb55560_76d63200",
+        "filename": "interface/include/multi_core/tfm_mailbox.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-03-21T19:34:32Z",
+      "side": 1,
+      "message": "This is no longer the queue. Now it\u0027s just the queue status. The queue is the array of msg/reply pairs. Please rename.",
+      "revId": "f9a4b1d8a22b3e0d4e1ef4024520f50d217e5fe7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea67a2bf_a8c06b19",
+        "filename": "interface/include/multi_core/tfm_mailbox.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-03-21T19:34:32Z",
+      "side": 1,
+      "message": "empty_slots is actually only used on the NS side, whereas pend_slots and replied_slots are used to communicate between the SPE and NSPE, so please move empty_slots out of this struct.\n\nIt\u0027s a little confusing because  struct secure_mailbox_queue_t also has an element called empty_slots.",
+      "revId": "f9a4b1d8a22b3e0d4e1ef4024520f50d217e5fe7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e6d48d3_b286ed05",
+        "filename": "interface/include/multi_core/tfm_mailbox.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-03-21T19:34:32Z",
+      "side": 1,
+      "message": "This is the queue status.",
+      "revId": "f9a4b1d8a22b3e0d4e1ef4024520f50d217e5fe7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22847b8a_cb87b8dc",
+        "filename": "interface/include/multi_core/tfm_mailbox.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-03-21T19:34:32Z",
+      "side": 1,
+      "message": "This is the queue.",
+      "revId": "f9a4b1d8a22b3e0d4e1ef4024520f50d217e5fe7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d10a217_372c740a",
+        "filename": "interface/include/multi_core/tfm_ns_mailbox.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-03-21T19:34:32Z",
+      "side": 1,
+      "message": "Why \"TODO\"?",
+      "revId": "f9a4b1d8a22b3e0d4e1ef4024520f50d217e5fe7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8945369_1e740cd2",
+        "filename": "interface/include/multi_core/tfm_ns_mailbox.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-03-21T19:34:32Z",
+      "side": 1,
+      "message": "Again, why \"TODO\"?",
+      "revId": "f9a4b1d8a22b3e0d4e1ef4024520f50d217e5fe7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d81a8709_8d847510",
+        "filename": "interface/include/multi_core/tfm_ns_mailbox.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-03-21T19:34:32Z",
+      "side": 1,
+      "message": "It\u0027s not clear to me why we have a struct that just contains a single nested struct. Can we get rid of one level?",
+      "revId": "f9a4b1d8a22b3e0d4e1ef4024520f50d217e5fe7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b722ead_e8145541",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/tfm_spe_mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-03-21T19:34:32Z",
+      "side": 1,
+      "message": "Hmmm. Looks like the caller doesn\u0027t actually handle this function returning NULL anyway - maybe we should panic instead? This looks like a \"should never happen\" case, I think...\n\n(if so, we should change the \"return NULL;\" above to a panic, too)",
+      "revId": "f9a4b1d8a22b3e0d4e1ef4024520f50d217e5fe7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49ee1bf0_427eb083",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/tfm_spe_mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-03-21T19:34:32Z",
+      "side": 1,
+      "message": "Looks like the upper limit should now be spe_mailbox_queue.ns_slot_count",
+      "revId": "f9a4b1d8a22b3e0d4e1ef4024520f50d217e5fe7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
