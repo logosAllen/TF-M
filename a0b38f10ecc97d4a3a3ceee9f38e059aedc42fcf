@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d75af020_1fe4f43a",
+        "filename": "platform/ext/target/arm/rse/common/platform_fatal_error.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001122
+      },
+      "writtenOn": "2024-03-21T11:37:10Z",
+      "side": 1,
+      "message": "Why FATAL_ERR is a macro and not a function? This code will be copied every time we use FATAL_ERR, which will increase the code size.",
+      "revId": "a0b38f10ecc97d4a3a3ceee9f38e059aedc42fcf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9921c7ff_a6a1d3c6",
         "filename": "platform/ext/target/arm/rse/common/platform_fatal_error.h",
         "patchSetId": 1
@@ -54,6 +71,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "526b7ffd_f06099dc",
+        "filename": "platform/ext/target/arm/rse/common/platform_fatal_error.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1001122
+      },
+      "writtenOn": "2024-03-21T11:37:10Z",
+      "side": 1,
+      "message": "I think it\u0027s better to let platform specify whether we want to hang or not.\nBy the way, in the bootloader all errors are fatal errors. So it might be a good idea to remove NONFATAL_ERR definition and keep only FATAL_ERR.",
+      "revId": "a0b38f10ecc97d4a3a3ceee9f38e059aedc42fcf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0704e7cd_f05ecf02",
         "filename": "platform/ext/target/arm/rse/common/rse_subplatform_fatal_error.c",
         "patchSetId": 1
@@ -82,6 +116,23 @@
       "writtenOn": "2024-03-21T10:01:48Z",
       "side": 1,
       "message": "Same as above, I think it should be line instead of file_size",
+      "revId": "a0b38f10ecc97d4a3a3ceee9f38e059aedc42fcf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b76c9ea4_b8d6fa0d",
+        "filename": "platform/ext/target/arm/rse/common/rse_subplatform_fatal_error.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001122
+      },
+      "writtenOn": "2024-03-21T11:37:10Z",
+      "side": 1,
+      "message": "It might be relevant to add error code as function parameter",
       "revId": "a0b38f10ecc97d4a3a3ceee9f38e059aedc42fcf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
