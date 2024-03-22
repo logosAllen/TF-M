@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85813944_cda7cd21",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2024-03-22T14:06:42Z",
+      "side": 1,
+      "message": "If statement is not there anymore.",
+      "parentUuid": "44dc8fc3_741c36cf",
+      "range": {
+        "startLine": 458,
+        "startChar": 51,
+        "endLine": 458,
+        "endChar": 53
+      },
+      "revId": "837c18708ffcfffb02ab141580fd234db54a9dda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5064def9_dca387bb",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-22T12:21:18Z",
       "side": 1,
       "message": "just for my understanding: this is done because we set the SP of the current thread to what it was before the struct tfm_additional_context_t was stacked, i.e. before the scheduling logic for the next partition triggers?",
+      "range": {
+        "startLine": 462,
+        "startChar": 25,
+        "endLine": 462,
+        "endChar": 79
+      },
+      "revId": "837c18708ffcfffb02ab141580fd234db54a9dda",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a5e7661_223d678f",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2024-03-22T14:06:42Z",
+      "side": 1,
+      "message": "Not exactly.\nFor each thread, that is not scheduled, there is a return context (identical to a stack frame that would be generated on an exception entry by the CPU, except there is always a *State contex* and an *Additional state context*) saved on the top of the thread\u0027s stack. The `sp` pointer points to that stack frame. \nThe problem is that setting the `sp` variable to point to the stackframe happens at the end of the `PendSV_Handler` assembly function (when the current thread is  \"unscheduled\"). \nThe function `tfm_arch_set_context_ret_code` (called from `thrd_next`) assumes that the `sp` pointer in the thread context points to this stack frame, and sets the field in the stack trace that is associated with the saved `R0`.\nHowever the current thread\u0027s `sp` pointer is not updated yet (that would only happen at the end of `PendSV_Handler`, and only if there is actual scheduling), so if there is a return value that should be set for the current thread, `sp` might point to the wrong location.\nThat\u0027s why we need to update it here. \n\nHmmm, and now I\u0027m writing about it, this fix doesn\u0027t seem to be correct. We always have to update `p_curr_ctx-\u003esp`, just as I described earlier. And depending on whether the *Additional state context* is saved or not do we need to extract its size from PSP or not. I updated the code according to this.",
+      "parentUuid": "5064def9_dca387bb",
       "range": {
         "startLine": 462,
         "startChar": 25,
