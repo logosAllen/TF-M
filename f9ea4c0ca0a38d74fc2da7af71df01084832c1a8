@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf9d057b_51b33b2a",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/integrity_checker_drv.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-03-22T09:34:55Z",
+      "side": 1,
+      "message": "It _is_ possible to do this in drivers, but it means that either the data input must be known at compile time, or we have to push the validation to the caller which is dangerous as the caller might not realize they have to validate the data. We did it for the CC driver, but crucially for the version of the CC driver which is used by most of TF-M we\u0027ve had to add a wrapper which does the input validation in front of it. IMO, the IC driver validation isn\u0027t complex enough to perform this splitting.",
+      "parentUuid": "626fb434_00646910",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 1
+      },
+      "revId": "f9ea4c0ca0a38d74fc2da7af71df01084832c1a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0fd7c4ca_551f49fd",
         "filename": "platform/ext/target/arm/rse/common/provisioning/bundle_cm/cm_provisioning_code.c",
         "patchSetId": 14
