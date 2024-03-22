@@ -117,6 +117,30 @@
       },
       "revId": "f9ea4c0ca0a38d74fc2da7af71df01084832c1a8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cb7309a_02fa3782",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bundle_cm/cm_provisioning_code.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-03-22T09:35:43Z",
+      "side": 1,
+      "message": "*software zero-count checking",
+      "parentUuid": "41e7dccb_47fbe597",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 82
+      },
+      "revId": "f9ea4c0ca0a38d74fc2da7af71df01084832c1a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
