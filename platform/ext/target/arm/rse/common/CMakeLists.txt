@@ -42,6 +42,7 @@ target_compile_definitions(platform_region_defs
         PLATFORM_FATAL_ERROR_HANDLER
         LCM_VERSION=0
         RSE_TP_MODE=LCM_TP_MODE_${RSE_TP_MODE}
+        LCM_DCU_PARITY
 )
 
 #========================= Platform common defs ===============================#
