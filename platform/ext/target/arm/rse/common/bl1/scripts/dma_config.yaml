@@ -71,6 +71,7 @@ program:
       - !include include/program2_cmd0.yaml         # Program 2 - Command 0
       - !include include/program2_cmd1.yaml         # Program 2 - Command 1
       - !include include/program2_cmd2.yaml         # Program 2 - Command 2
+      - !include include/program2_cmd3.yaml         # Program 2 - Command 3
 
   - storage_location: "rom"
     execution_location: "rom"
