@@ -20,7 +20,7 @@ Header:
   - XSIZEHI: 0
   - SRCTRANSCFG: 1
   - DESTRANSCFG: 1
-  - XADDRINC: 0
+  - XADDRINC: 1
   - YADDRSTRIDE: 0
   - FILLVAL: 0
   - YSIZE: 0
@@ -40,10 +40,11 @@ Header:
   - AUTOCFG: 0
   - LINKADDR: 1
   - LINKADDRHI: 0
-CTRL: 0x10000202
+CTRL: 0x10000203 # Use doubleword copies to speed this up
 SRCADDR: "otp_base_address"
 DESADDR: "vm0_base_address"
-XSIZE: "otp_size"
+XSIZE: "otp_size / 2" # Divide by 2 since we're using doubleword copies
+XADDRINC: 0x00010001
 SRCTRANSCFG: 0x00000000
 DESTRIGINCFG: 0x000F0044
 GPOVAL0: 0x00000003
