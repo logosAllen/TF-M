@@ -43,6 +43,7 @@ target_compile_definitions(platform_region_defs
         $<$<BOOL:${RSE_LOG_ERR_FILE_AND_LINE}>:RSE_LOG_ERR_FILE_AND_LINE>
         LCM_VERSION=0
         RSE_TP_MODE=LCM_TP_MODE_${RSE_TP_MODE}
+        LCM_DCU_PARITY
 )
 
 #========================= Platform common defs ===============================#
