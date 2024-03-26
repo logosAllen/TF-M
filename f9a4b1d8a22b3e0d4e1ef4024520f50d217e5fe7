@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c962b28e_6315f514",
+        "filename": "interface/include/multi_core/tfm_mailbox.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2024-03-26T18:40:02Z",
+      "side": 1,
+      "message": "Thanks, fixed.",
+      "parentUuid": "f2ae7d12_bf602727",
+      "revId": "f9a4b1d8a22b3e0d4e1ef4024520f50d217e5fe7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "caed2617_a42c2bc2",
         "filename": "interface/include/multi_core/tfm_mailbox.h",
         "patchSetId": 3
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "efc4b248_6dc51cd0",
+        "filename": "interface/include/multi_core/tfm_mailbox.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2024-03-26T18:40:02Z",
+      "side": 1,
+      "message": "Thanks, fixed.",
+      "parentUuid": "caed2617_a42c2bc2",
+      "revId": "f9a4b1d8a22b3e0d4e1ef4024520f50d217e5fe7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4e5cda4f_ecb5e936",
         "filename": "interface/include/multi_core/tfm_mailbox.h",
         "patchSetId": 3
@@ -65,6 +101,24 @@
       "writtenOn": "2024-03-21T19:34:32Z",
       "side": 1,
       "message": "I\u0027d prefer to keep a prefix here (either keep \"ns_\" or maybe change to \"shared_\") - it helps make the S code clearer where that code is dealing with both the data shared with the NSPE and its own related data.",
+      "revId": "f9a4b1d8a22b3e0d4e1ef4024520f50d217e5fe7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10e6b174_bbc092c0",
+        "filename": "interface/include/multi_core/tfm_mailbox.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2024-03-26T18:40:02Z",
+      "side": 1,
+      "message": "\"shared\" is prefix which fits better than \"ns\", because this data are used by both sides. But on the other side there are a lot of types defined in TF-M used by non-secure and secure world without prefixes. So, let\u0027s consider to keep this names as is without extra prefix too.",
+      "parentUuid": "4e5cda4f_ecb5e936",
       "revId": "f9a4b1d8a22b3e0d4e1ef4024520f50d217e5fe7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -105,6 +159,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d7a84285_b505e519",
+        "filename": "interface/include/multi_core/tfm_mailbox.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2024-03-26T18:40:02Z",
+      "side": 1,
+      "message": "Good catch, thanks!",
+      "parentUuid": "ea67a2bf_a8c06b19",
+      "revId": "f9a4b1d8a22b3e0d4e1ef4024520f50d217e5fe7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4e6d48d3_b286ed05",
         "filename": "interface/include/multi_core/tfm_mailbox.h",
         "patchSetId": 3
@@ -116,6 +188,24 @@
       "writtenOn": "2024-03-21T19:34:32Z",
       "side": 1,
       "message": "This is the queue status.",
+      "revId": "f9a4b1d8a22b3e0d4e1ef4024520f50d217e5fe7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a863c736_b5505299",
+        "filename": "interface/include/multi_core/tfm_mailbox.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2024-03-26T18:40:02Z",
+      "side": 1,
+      "message": "Thanks, renamed.",
+      "parentUuid": "4e6d48d3_b286ed05",
       "revId": "f9a4b1d8a22b3e0d4e1ef4024520f50d217e5fe7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -139,6 +229,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5781dff_49f50e57",
+        "filename": "interface/include/multi_core/tfm_mailbox.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2024-03-26T18:40:02Z",
+      "side": 1,
+      "message": "I suppose we can leave it as is, because it\u0027s array of slots.",
+      "parentUuid": "22847b8a_cb87b8dc",
+      "revId": "f9a4b1d8a22b3e0d4e1ef4024520f50d217e5fe7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1d10a217_372c740a",
         "filename": "interface/include/multi_core/tfm_ns_mailbox.h",
         "patchSetId": 3
@@ -150,6 +258,24 @@
       "writtenOn": "2024-03-21T19:34:32Z",
       "side": 1,
       "message": "Why \"TODO\"?",
+      "revId": "f9a4b1d8a22b3e0d4e1ef4024520f50d217e5fe7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc337a27_9ae922f5",
+        "filename": "interface/include/multi_core/tfm_ns_mailbox.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2024-03-26T18:40:02Z",
+      "side": 1,
+      "message": "Thanks, removed.",
+      "parentUuid": "1d10a217_372c740a",
       "revId": "f9a4b1d8a22b3e0d4e1ef4024520f50d217e5fe7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -173,6 +299,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8134b00a_a77edea2",
+        "filename": "interface/include/multi_core/tfm_ns_mailbox.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2024-03-26T18:40:02Z",
+      "side": 1,
+      "message": "Thanks, removed.",
+      "parentUuid": "c8945369_1e740cd2",
+      "revId": "f9a4b1d8a22b3e0d4e1ef4024520f50d217e5fe7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d81a8709_8d847510",
         "filename": "interface/include/multi_core/tfm_ns_mailbox.h",
         "patchSetId": 3
@@ -184,6 +328,24 @@
       "writtenOn": "2024-03-21T19:34:32Z",
       "side": 1,
       "message": "It\u0027s not clear to me why we have a struct that just contains a single nested struct. Can we get rid of one level?",
+      "revId": "f9a4b1d8a22b3e0d4e1ef4024520f50d217e5fe7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a9943da_cd39856d",
+        "filename": "interface/include/multi_core/tfm_ns_mailbox.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2024-03-26T18:40:02Z",
+      "side": 1,
+      "message": "Make sense, ns_mailbox_reply_t is removed.",
+      "parentUuid": "d81a8709_8d847510",
       "revId": "f9a4b1d8a22b3e0d4e1ef4024520f50d217e5fe7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
