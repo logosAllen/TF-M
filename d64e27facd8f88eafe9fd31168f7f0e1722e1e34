@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "538c9545_b9fcc2c4",
+        "filename": "platform/ext/target/arm/rse/rdfremont/bl2/ni_tower_sysctrl_lib.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1000698
+      },
+      "writtenOn": "2024-03-26T17:15:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4782d20_fb010027",
+      "range": {
+        "startLine": 654,
+        "startChar": 42,
+        "endLine": 654,
+        "endChar": 45
+      },
+      "revId": "d64e27facd8f88eafe9fd31168f7f0e1722e1e34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb89e5a1_baf29a88",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a191297_3163be57",
+        "filename": "platform/ext/target/arm/rse/rdfremont/bl2/ni_tower_sysctrl_lib.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1000698
+      },
+      "writtenOn": "2024-03-26T17:15:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb89e5a1_baf29a88",
+      "range": {
+        "startLine": 661,
+        "startChar": 42,
+        "endLine": 661,
+        "endChar": 45
+      },
+      "revId": "d64e27facd8f88eafe9fd31168f7f0e1722e1e34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81ad8e9f_825c73db",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-03-25T17:19:41Z",
       "side": 1,
       "message": "It is good practice to bracket the arg as (n) here to ensure order of operations is preserved after macro expansion. Applies to all the macros in this file.",
+      "range": {
+        "startLine": 30,
+        "startChar": 74,
+        "endLine": 30,
+        "endChar": 75
+      },
+      "revId": "d64e27facd8f88eafe9fd31168f7f0e1722e1e34",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a961017_239561e4",
+        "filename": "platform/ext/target/arm/rse/rdfremont/host_css_io_block_memory_map.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000698
+      },
+      "writtenOn": "2024-03-26T17:15:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81ad8e9f_825c73db",
       "range": {
         "startLine": 30,
         "startChar": 74,
