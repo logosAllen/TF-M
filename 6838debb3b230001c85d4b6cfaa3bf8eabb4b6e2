@@ -93,6 +93,54 @@
       },
       "revId": "6838debb3b230001c85d4b6cfaa3bf8eabb4b6e2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad6f5121_1ba4bf09",
+        "filename": "platform/ext/target/arm/rse/common/bl1/scripts/include/program4_cmd2.yaml",
+        "patchSetId": 14
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-03-26T13:59:29Z",
+      "side": 1,
+      "message": "Right, but otp_sam_config_size is defined as 0x60, but there are 24 words in the config so should be 0x18 I think.",
+      "parentUuid": "c2520e71_cbabeea4",
+      "range": {
+        "startLine": 54,
+        "startChar": 7,
+        "endLine": 54,
+        "endChar": 15
+      },
+      "revId": "6838debb3b230001c85d4b6cfaa3bf8eabb4b6e2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8ad9aa5_b5edee28",
+        "filename": "platform/ext/target/arm/rse/common/bl1/scripts/include/program4_cmd2.yaml",
+        "patchSetId": 14
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-03-26T13:59:29Z",
+      "side": 1,
+      "message": "Yes, that\u0027s okay",
+      "parentUuid": "5e07f8f3_4185a143",
+      "range": {
+        "startLine": 54,
+        "startChar": 18,
+        "endLine": 54,
+        "endChar": 19
+      },
+      "revId": "6838debb3b230001c85d4b6cfaa3bf8eabb4b6e2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
