@@ -16,6 +16,23 @@
       "message": "The build failed on LAVA tests, which shall not be affected. Rerun for double check",
       "revId": "0703ee0a208a583902e64b54b2f3b4bc071b2fc0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02328234_760a5407",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2024-03-26T10:37:10Z",
+      "side": 1,
+      "message": "since other patches have had successful runs recently, attempting to re-run CI.",
+      "revId": "0703ee0a208a583902e64b54b2f3b4bc071b2fc0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
