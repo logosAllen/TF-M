@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6125ac3c_31941828",
+        "filename": "platform/ext/target/arm/rse/common/platform_fatal_error.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-03-26T12:24:51Z",
+      "side": 1,
+      "message": "So that the halt ends up in the same stack frame as the error, which is useful as this is a debugging tool first and foremost. I have moved the error logging into a function, so we only have minimal code (the halt only) in the macro.",
+      "parentUuid": "d75af020_1fe4f43a",
+      "revId": "a0b38f10ecc97d4a3a3ceee9f38e059aedc42fcf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9921c7ff_a6a1d3c6",
         "filename": "platform/ext/target/arm/rse/common/platform_fatal_error.h",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2024-03-21T10:01:48Z",
       "side": 1,
       "message": "I think we should disable stdio if we cannot read TP mode, LCS or secure provisioning status.",
+      "revId": "a0b38f10ecc97d4a3a3ceee9f38e059aedc42fcf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c536025_8ada27c2",
+        "filename": "platform/ext/target/arm/rse/common/platform_fatal_error.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-03-26T12:24:51Z",
+      "side": 1,
+      "message": "No longer applicable, as I\u0027ve reworked it.",
+      "parentUuid": "9921c7ff_a6a1d3c6",
       "revId": "a0b38f10ecc97d4a3a3ceee9f38e059aedc42fcf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -52,6 +88,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53b8fa21_6a4a2bdd",
+        "filename": "platform/ext/target/arm/rse/common/platform_fatal_error.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-03-26T12:24:51Z",
+      "side": 1,
+      "message": "This only tracks the enablement of stdio, it\u0027s perfectly acceptable to output to stdio if it\u0027s disabled. Note the if we change the state of this (which under the new approach we don\u0027t and shouldn\u0027t) then we need to change it back to sync with the state of stdio",
+      "parentUuid": "0238e442_e7e527eb",
+      "revId": "a0b38f10ecc97d4a3a3ceee9f38e059aedc42fcf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4782ecd_280f3ced",
@@ -65,6 +119,24 @@
       "writtenOn": "2024-03-21T10:01:48Z",
       "side": 1,
       "message": "Indentation nit",
+      "revId": "a0b38f10ecc97d4a3a3ceee9f38e059aedc42fcf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f917c08d_7cff3112",
+        "filename": "platform/ext/target/arm/rse/common/platform_fatal_error.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-03-26T12:24:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4782ecd_280f3ced",
       "revId": "a0b38f10ecc97d4a3a3ceee9f38e059aedc42fcf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -86,6 +158,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21a1aa82_c7855fa3",
+        "filename": "platform/ext/target/arm/rse/common/platform_fatal_error.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-03-26T12:24:51Z",
+      "side": 1,
+      "message": "Platforms can do that by disabling `TFM_HALT_ON_FATAL_ERROR` :) \n\nIt\u0027s not true that in the bootloader all errors are fatal errors. For example, kmu_get_key_slot_locked returns an error if it is, to simplify the calling of the function, which is _sometimes_ a fatal error but sometimes not. The non-fatal error captures this, so that if the boot stops after that we can consider that it probably was an error.\n\nAlso, this logging header is designed to be used all over TF-M, and so I\u0027d prefer not to be tailoring it too much to the bootloader\n\nI might split the defines so that we have better control over whether non-fatal errors are also logged, which is useful since then production ROM code can log fatal errors but not log non-fatal errors",
+      "parentUuid": "526b7ffd_f06099dc",
+      "revId": "a0b38f10ecc97d4a3a3ceee9f38e059aedc42fcf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0704e7cd_f05ecf02",
@@ -99,6 +189,24 @@
       "writtenOn": "2024-03-21T10:01:48Z",
       "side": 1,
       "message": "I think it should be line instead of file_size",
+      "revId": "a0b38f10ecc97d4a3a3ceee9f38e059aedc42fcf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf2aa7d9_517c871f",
+        "filename": "platform/ext/target/arm/rse/common/rse_subplatform_fatal_error.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-03-26T12:24:51Z",
+      "side": 1,
+      "message": "No longer applicable, as I\u0027ve reworked it.",
+      "parentUuid": "0704e7cd_f05ecf02",
       "revId": "a0b38f10ecc97d4a3a3ceee9f38e059aedc42fcf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -120,6 +228,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8df05505_173a0e07",
+        "filename": "platform/ext/target/arm/rse/common/rse_subplatform_fatal_error.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-03-26T12:24:51Z",
+      "side": 1,
+      "message": "No longer applicable, as I\u0027ve reworked it.",
+      "parentUuid": "b5dfdd09_7197a805",
+      "revId": "a0b38f10ecc97d4a3a3ceee9f38e059aedc42fcf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b76c9ea4_b8d6fa0d",
@@ -133,6 +259,24 @@
       "writtenOn": "2024-03-21T11:37:10Z",
       "side": 1,
       "message": "It might be relevant to add error code as function parameter",
+      "revId": "a0b38f10ecc97d4a3a3ceee9f38e059aedc42fcf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3876d644_f148d2d5",
+        "filename": "platform/ext/target/arm/rse/common/rse_subplatform_fatal_error.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-03-26T12:24:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b76c9ea4_b8d6fa0d",
       "revId": "a0b38f10ecc97d4a3a3ceee9f38e059aedc42fcf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
