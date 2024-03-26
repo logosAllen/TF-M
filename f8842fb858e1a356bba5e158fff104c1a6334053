@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "589bcf5b_de2ca7b2",
+        "filename": "platform/ext/target/arm/rse/rdfremont/bl2/boot_hal_bl2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-03-26T17:10:16Z",
+      "side": 1,
+      "message": "From a quick scan it looks like these are the only places where the MHU wrapper is used in these patches. If you plan to add more use of the wrapper in future patches then fine to keep it, but if not I think it would be better to directly call the mhu_v3 driver init function here, since the other code already directly uses the mhu_v3 driver and it would reduce the code in BL2 if the wrapper is dropped.",
+      "range": {
+        "startLine": 200,
+        "startChar": 4,
+        "endLine": 207,
+        "endChar": 56
+      },
+      "revId": "f8842fb858e1a356bba5e158fff104c1a6334053",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4cd1027_39fe9d6e",
+        "filename": "platform/ext/target/arm/rse/rdfremont/bl2/boot_hal_bl2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-03-26T17:10:16Z",
+      "side": 1,
+      "message": "The IRQ should be disabled at some point to avoid leaving it enabled at the point BL2 jumps to runtime (and changes the vector table).",
+      "range": {
+        "startLine": 233,
+        "startChar": 4,
+        "endLine": 233,
+        "endChar": 18
+      },
+      "revId": "f8842fb858e1a356bba5e158fff104c1a6334053",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00d4e527_9b9608fa",
+        "filename": "platform/ext/target/arm/rse/rdfremont/tfm_interrupts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-03-26T17:10:16Z",
+      "side": 1,
+      "message": "It\u0027s confusing to call this tfm_interrupts.c because normally the file with that name is for runtime interrupts. I think bl2_interrupts.c would be better.",
+      "revId": "f8842fb858e1a356bba5e158fff104c1a6334053",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16ea53ee_62f8d835",
+        "filename": "platform/ext/target/arm/rse/rdfremont/tfm_interrupts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-03-26T17:10:16Z",
+      "side": 1,
+      "message": "We are supposed to use tfm_hal_device_header.h instead after recent changes",
+      "range": {
+        "startLine": 8,
+        "startChar": 10,
+        "endLine": 8,
+        "endChar": 17
+      },
+      "revId": "f8842fb858e1a356bba5e158fff104c1a6334053",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4939d91_b67a6271",
+        "filename": "platform/ext/target/arm/rse/rdfremont/tfm_interrupts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-03-26T17:10:16Z",
+      "side": 1,
+      "message": "Some spare blank lines here",
+      "revId": "f8842fb858e1a356bba5e158fff104c1a6334053",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e163138_62fa80b9",
+        "filename": "platform/ext/target/arm/rse/rdfremont/tfm_interrupts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-03-26T17:10:16Z",
+      "side": 1,
+      "message": "Init to 0 in case the loop exits without setting mask.",
+      "revId": "f8842fb858e1a356bba5e158fff104c1a6334053",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2a5e99d_78c6ff07",
+        "filename": "platform/ext/target/arm/rse/rdfremont/tfm_interrupts.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-03-26T17:10:16Z",
+      "side": 1,
+      "message": "I think there would only be a pending IRQ if more doorbells arrived while this handler was being executed. But in that case, I think it would be correct for the handler to be tail-chained to handle the next doorbell, so I don\u0027t think clearing pending IRQ is helpful here.",
+      "range": {
+        "startLine": 63,
+        "startChar": 4,
+        "endLine": 63,
+        "endChar": 49
+      },
+      "revId": "f8842fb858e1a356bba5e158fff104c1a6334053",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
