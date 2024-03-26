@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8143d94e_0620f6dd",
+        "filename": "platform/ext/target/arm/rse/rdfremont/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-03-26T17:52:52Z",
+      "side": 1,
+      "message": "I guess it was only added here to override the weak default handler. Since the weak functions were removed I think it can be removed from here and kept only in platform_bl2.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 0
+      },
+      "revId": "070c42a9f1cf196b218fa11ca1b900e3e0d73085",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fa0650f_e79f830e",
+        "filename": "platform/ext/target/arm/rse/rdfremont/host_system.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-03-26T17:52:52Z",
+      "side": 1,
+      "message": "tfm_hal_device_header.h",
+      "range": {
+        "startLine": 12,
+        "startChar": 10,
+        "endLine": 12,
+        "endChar": 17
+      },
+      "revId": "070c42a9f1cf196b218fa11ca1b900e3e0d73085",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "084d9d5c_b62270a9",
+        "filename": "platform/ext/target/arm/rse/rdfremont/host_system.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-03-26T17:52:52Z",
+      "side": 1,
+      "message": "Use __WFE as it checks the event register before sleeping. This would catch the case where the IRQ has executed between the check on line 22 and line 23. In that case WFI would sleep forever.",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 13
+      },
+      "revId": "070c42a9f1cf196b218fa11ca1b900e3e0d73085",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f9e3767_122f0c52",
+        "filename": "platform/ext/target/arm/rse/rdfremont/host_system.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-03-26T17:52:52Z",
+      "side": 1,
+      "message": "Missing extern C block",
+      "revId": "070c42a9f1cf196b218fa11ca1b900e3e0d73085",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
