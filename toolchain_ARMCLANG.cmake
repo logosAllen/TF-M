@@ -362,7 +362,7 @@ macro(target_share_symbols target)
     endif()
 
     foreach(symbol_list ${ARGN})
-        FILE(STRINGS ${symbol_file} SYMBOLS
+        FILE(STRINGS ${symbol_list} SYMBOLS
             LENGTH_MINIMUM 1
         )
         list(APPEND KEEP_SYMBOL_LIST ${SYMBOLS})
