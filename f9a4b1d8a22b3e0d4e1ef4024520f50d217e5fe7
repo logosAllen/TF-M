@@ -565,6 +565,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a67e5f09_0222271a",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/tfm_spe_mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-03-27T15:50:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0d2d9364_505669d6",
+      "revId": "f9a4b1d8a22b3e0d4e1ef4024520f50d217e5fe7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49ee1bf0_427eb083",
@@ -596,6 +614,24 @@
       "side": 1,
       "message": "Thanks, fixed.",
       "parentUuid": "49ee1bf0_427eb083",
+      "revId": "f9a4b1d8a22b3e0d4e1ef4024520f50d217e5fe7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "486e1522_16de7511",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/tfm_spe_mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-03-27T15:50:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cccbb625_e1fc504b",
       "revId": "f9a4b1d8a22b3e0d4e1ef4024520f50d217e5fe7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
