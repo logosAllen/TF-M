@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab08a6c8_8422e394",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-03-28T21:44:00Z",
+      "side": 1,
+      "message": "Checkpatch doesn\u0027t like this version:\n14:10:41  interface/include/multi_core/tfm_mailbox.h:106: WARNING:BLOCK_COMMENT_STYLE: Block comments use a trailing */ on a separate line\n14:10:41  interface/include/multi_core/tfm_mailbox.h:118: WARNING:BLOCK_COMMENT_STYLE: Block comments use a trailing */ on a separate line\n14:10:41  interface/include/multi_core/tfm_ns_mailbox.h:30: WARNING:BLOCK_COMMENT_STYLE: Block comments use a trailing */ on a separate line",
+      "revId": "a82347ad62ffbc44c67556b63d15b22b2af111b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
