@@ -12,7 +12,7 @@
 
 void tfm_core_panic(void)
 {
-    fih_delay();
+    (void)fih_delay();
 
 #ifdef CONFIG_TFM_HALT_ON_CORE_PANIC
 
@@ -23,7 +23,7 @@ void tfm_core_panic(void)
     tfm_hal_system_halt();
 
 #ifdef TFM_FIH_PROFILE_ON
-    fih_delay();
+    (void)fih_delay();
 
     tfm_hal_system_halt();
 #endif
@@ -40,7 +40,7 @@ void tfm_core_panic(void)
     tfm_hal_system_reset();
 
 #ifdef TFM_FIH_PROFILE_ON
-    fih_delay();
+    (void)fih_delay();
 
     tfm_hal_system_reset();
 #endif

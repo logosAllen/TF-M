@@ -24,7 +24,7 @@ void tfm_idle_thread(void)
     }
 
 #ifdef TFM_FIH_PROFILE_ON
-    fih_delay();
+    (void)fih_delay();
 
     while (1) {
         /*
