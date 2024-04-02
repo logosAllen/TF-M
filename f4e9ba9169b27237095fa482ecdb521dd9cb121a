@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70a3f86a_aa944c99",
+        "filename": "platform/ext/target/arm/rse/common/CMakeLists.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-04-02T17:22:22Z",
+      "side": 1,
+      "message": "IMO better to name this LCM_TP_MODE or something to avoid confusion with the same-named thing having different values in build vs source",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 19
+      },
+      "revId": "f4e9ba9169b27237095fa482ecdb521dd9cb121a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
