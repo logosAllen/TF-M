@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c05b046e_18c2e182",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 19
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-04-03T15:26:15Z",
+      "side": 1,
+      "message": "TFM_SPM_LOG_LEVEL_SILENCE",
+      "range": {
+        "startLine": 128,
+        "startChar": 87,
+        "endLine": 128,
+        "endChar": 118
+      },
+      "revId": "eb30fb378fc863624cdd7cfc85a2edd1da7baf81",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "897b7026_4fd1e0c8",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 19
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-04-03T15:26:15Z",
+      "side": 1,
+      "message": "TFM_SPM_LOG_LEVEL_SILENCE",
+      "range": {
+        "startLine": 129,
+        "startChar": 90,
+        "endLine": 129,
+        "endChar": 121
+      },
+      "revId": "eb30fb378fc863624cdd7cfc85a2edd1da7baf81",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9708c368_8fc02d3c",
+        "filename": "platform/include/fatal_error.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-04-03T15:26:15Z",
+      "side": 1,
+      "message": "Just \"while (1)\" would do",
+      "range": {
+        "startLine": 21,
+        "startChar": 21,
+        "endLine": 23,
+        "endChar": 11
+      },
+      "revId": "eb30fb378fc863624cdd7cfc85a2edd1da7baf81",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbc4a658_d25c9686",
+        "filename": "platform/include/fatal_error.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-04-03T15:26:15Z",
+      "side": 1,
+      "message": "This could be simplified further to just defining it to nothing",
+      "range": {
+        "startLine": 27,
+        "startChar": 20,
+        "endLine": 28,
+        "endChar": 11
+      },
+      "revId": "eb30fb378fc863624cdd7cfc85a2edd1da7baf81",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7907cf5c_4dc043a6",
+        "filename": "platform/include/fatal_error.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-04-03T15:26:15Z",
+      "side": 1,
+      "message": "It would be better to wrap this in a function to avoid duplicating this into multiple places. That function could also provide a better place to jump to a platform-specific implementation than overriding the macros.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 7
+      },
+      "revId": "eb30fb378fc863624cdd7cfc85a2edd1da7baf81",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
