@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1adc77c_7b26a1bf",
+        "filename": "platform/ext/target/arm/rse/common/platform_fatal_error.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-04-03T15:37:43Z",
+      "side": 1,
+      "message": "This is never set to true.",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 25
+      },
+      "revId": "7005fae3099f7e0930c89109f06ea897ca7dae8a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a1c54ce_1a8031d6",
+        "filename": "platform/ext/target/arm/rse/common/platform_fatal_error.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-04-03T15:37:43Z",
+      "side": 1,
+      "message": "Since the logging part is standard, and only the check here of whether to log is platform-specific, structuring it this way forces the standard logging code to be duplicated.\n\nlog_err() {\n    if (platform_logging_enabled()) {\n        ...do the logging...\n    }\n}\n\nEven if a platform-specific log function is needed, then it can be defined separately so that only the part that\u0027s customized needs to be reimplemented.",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 31
+      },
+      "revId": "7005fae3099f7e0930c89109f06ea897ca7dae8a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0591ade6_5aa89f4b",
+        "filename": "platform/ext/target/arm/rse/common/platform_fatal_error.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-04-03T15:37:43Z",
+      "side": 1,
+      "message": "These look like they are generally useful to the logging API rather than platform-specific",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 38
+      },
+      "revId": "7005fae3099f7e0930c89109f06ea897ca7dae8a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
