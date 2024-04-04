@@ -148,6 +148,12 @@ if(BL2)
         PRIVATE
             ${PLATFORM_DIR}/..
     )
+
+    target_compile_definitions(platform_bl2
+        PUBLIC
+        TFM_SPM_LOG_LEVEL=${TFM_SPM_LOG_LEVEL} # Required by nvm_sources
+    )
+
 endif()
 
 if (TFM_PARTITION_PLATFORM)
