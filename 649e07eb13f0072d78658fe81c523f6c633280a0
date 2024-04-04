@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d743dbc1_a06c5bdb",
+        "filename": "platform/ext/target/arm/rse/rdfremont/bl2/boot_hal_bl2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-04-04T16:38:15Z",
+      "side": 1,
+      "message": "You could replace this with `static bool lcp_measurement_created \u003d false` and set it to true after the first LCP measurement is stored. It would save doing a full memcmp against the zero measurement, and also fix the memory leak of test_zero_measurement that currently occurs.",
+      "range": {
+        "startLine": 160,
+        "startChar": 4,
+        "endLine": 160,
+        "endChar": 35
+      },
+      "revId": "649e07eb13f0072d78658fe81c523f6c633280a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f861117a_87f2f16b",
+        "filename": "platform/ext/target/arm/rse/rdfremont/bl2/boot_hal_bl2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-04-04T16:38:15Z",
+      "side": 1,
+      "message": "I think it should be !\u003d, otherwise one of the measurements could be smaller for some reason but not be noticed.",
+      "range": {
+        "startLine": 171,
+        "startChar": 29,
+        "endLine": 171,
+        "endChar": 30
+      },
+      "revId": "649e07eb13f0072d78658fe81c523f6c633280a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90e7fc79_9a7ad74a",
+        "filename": "platform/ext/target/arm/rse/rdfremont/bl2/boot_hal_bl2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-04-04T16:38:15Z",
+      "side": 1,
+      "message": "Missing the corresponding free() for these",
+      "range": {
+        "startLine": 706,
+        "startChar": 0,
+        "endLine": 709,
+        "endChar": 64
+      },
+      "revId": "649e07eb13f0072d78658fe81c523f6c633280a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
