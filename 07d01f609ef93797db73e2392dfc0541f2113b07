@@ -22,6 +22,30 @@
       },
       "revId": "07d01f609ef93797db73e2392dfc0541f2113b07",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "755f0eff_171e5b13",
+        "filename": "platform/ext/target/arm/rse/common/bl1/scripts/include/program2_cmd2.yaml",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-04-04T11:20:24Z",
+      "side": 1,
+      "message": "Yeah it\u0027s intentional, it was a mistake in the upstream excel",
+      "parentUuid": "3ceb9cf9_54340d16",
+      "range": {
+        "startLine": 48,
+        "startChar": 9,
+        "endLine": 48,
+        "endChar": 19
+      },
+      "revId": "07d01f609ef93797db73e2392dfc0541f2113b07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
