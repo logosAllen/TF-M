@@ -32,7 +32,9 @@
 #ifndef NRFX_GLUE_H__
 #define NRFX_GLUE_H__
 
+#if !defined(NDEBUG)
 #include <utilities.h>
+#endif
 
 #include <soc/nrfx_coredep.h>
 
