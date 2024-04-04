@@ -15,6 +15,8 @@
 #include "psa/crypto.h"
 #include "psa_crypto_driver_wrappers.h"
 #include "psa_crypto_driver_wrappers_no_static.h"
+#include "tfm_plat_crypto_keys.h"
+#include "tfm_plat_otp.h"
 
 /* For mbedtls_psa_ecdsa_verify_hash() */
 #include "psa_crypto_ecp.h"
@@ -23,7 +25,19 @@
 #include "mbedtls/entropy.h"
 #include "mbedtls/ecp.h"
 
-#define MCUBOOT_THIN_PSA_CRYPTO_CORE_KEY_ID (0x1)
+#if !defined(MCUBOOT_BUILTIN_KEY)
+#   define MCUBOOT_THIN_PSA_CRYPTO_CORE_KEY_ID  (0x1)
+#else /* !MCUBOOT_BUILTIN_KEY */
+#   define MCUBOOT_BUILTIN_KEY_ID_MIN   (0x1)
+#   define MCUBOOT_BUILTIN_KEY_ID_MAX   (MCUBOOT_IMAGE_NUMBER)
+#if defined(MCUBOOT_SIGN_EC256)
+#   define PUBKEY_DATA_SIZE             (65)
+#   define PUBKEY_BUF_SIZE              (68) /* Must be aligned to 4 Bytes */
+#elif defined(MCUBOOT_SIGN_EC384)
+#   define PUBKEY_DATA_SIZE             (97)
+#   define PUBKEY_BUF_SIZE              (100) /* Must be aligned to 4 Bytes */
+#endif /* MCUBOOT_SIGN_EC256 */
+#endif /* !MCUBOOT_BUILTIN_KEY */
 
 /**
  *  \note MCUboot uses the keys by importing them after parsing and then using
@@ -37,7 +51,16 @@ struct thin_key_slot_s {
     psa_key_attributes_t attr;
 };
 
+#if !defined(MCUBOOT_BUILTIN_KEY)
 static struct thin_key_slot_s g_key_slot = {0};
+#else
+static uint8_t pubkey_data[PUBKEY_BUF_SIZE];
+static struct thin_key_slot_s g_key_slot = {
+    .buf  = pubkey_data,
+    .len  = sizeof(pubkey_data),
+    .attr = {0},
+};
+#endif /* !MCUBOOT_BUILTIN_KEY */
 
 static mbedtls_psa_external_random_context_t *g_ctx = NULL;
 
@@ -126,6 +149,7 @@ psa_status_t psa_hash_finish(psa_hash_operation_t *operation,
     return status;
 }
 
+#if !defined(MCUBOOT_BUILTIN_KEY)
 /**
  * The key management subsystem is simplified to support only the BL2 required
  * use case for signature verification either with RSA or ECDSA. MCUboot key
@@ -195,12 +219,55 @@ psa_status_t psa_get_key_attributes(psa_key_id_t key,
     memcpy(attributes, &g_key_slot.attr, sizeof(psa_key_attributes_t));
     return PSA_SUCCESS;
 }
+#endif /* !MCUBOOT_BUILTIN_KEY */
 
 psa_status_t psa_destroy_key(psa_key_id_t key)
 {
+    (void)key;
+
     memset(&g_key_slot, 0, sizeof(struct thin_key_slot_s));
     return PSA_SUCCESS;
 }
+
+#ifdef MCUBOOT_BUILTIN_KEY
+static psa_status_t get_builtin_public_key(psa_key_id_t key_id,
+                                           psa_algorithm_t alg)
+{
+    enum tfm_plat_err_t plat_err;
+
+    if (key_id < MCUBOOT_BUILTIN_KEY_ID_MIN ||
+        key_id > MCUBOOT_BUILTIN_KEY_ID_MAX) {
+        return PSA_ERROR_INVALID_ARGUMENT;
+    }
+
+    /* Decrease key ID by MCUBOOT_BUILTIN_KEY_ID_MIN as zero (PSA_KEY_ID_NULL)
+     * is reserved and considered invalid.
+     */
+    plat_err = tfm_plat_otp_read(
+            (PLAT_OTP_ID_BL2_ROTPK_0 + (key_id - MCUBOOT_BUILTIN_KEY_ID_MIN)),
+            PUBKEY_BUF_SIZE,
+            g_key_slot.buf);
+    if (plat_err == TFM_PLAT_ERR_SUCCESS) {
+        g_key_slot.len = PUBKEY_DATA_SIZE;
+    } else {
+        memset(&g_key_slot, 0, sizeof(struct thin_key_slot_s));
+        return PSA_ERROR_GENERIC_ERROR;
+    }
+
+    psa_set_key_usage_flags(&g_key_slot.attr, PSA_KEY_USAGE_VERIFY_HASH);
+    psa_set_key_algorithm(&g_key_slot.attr, alg);
+#if defined(MCUBOOT_SIGN_RSA)
+    psa_set_key_type(&g_key_slot.attr, PSA_KEY_TYPE_RSA_PUBLIC_KEY);
+#elif defined(MCUBOOT_SIGN_EC256) || defined(MCUBOOT_SIGN_EC384)
+    psa_set_key_type(&g_key_slot.attr,
+                     PSA_KEY_TYPE_ECC_PUBLIC_KEY(PSA_ECC_FAMILY_SECP_R1));
+#endif
+    psa_set_key_bits(&g_key_slot.attr,
+                     PSA_BYTES_TO_BITS((g_key_slot.len - 1)/2));
+
+    return PSA_SUCCESS;
+}
+#endif /* MCUBOOT_BUILTIN_KEY */
 
 /* Signature verification supports only RSA or ECDSA with P256 or P384 */
 psa_status_t psa_verify_hash(psa_key_id_t key,
@@ -211,8 +278,17 @@ psa_status_t psa_verify_hash(psa_key_id_t key,
                              size_t signature_length)
 {
     psa_status_t status;
-    
+
+#if !defined(MCUBOOT_BUILTIN_KEY)
     assert(key == MCUBOOT_THIN_PSA_CRYPTO_CORE_KEY_ID);
+#else
+    assert(key != PSA_KEY_ID_NULL);
+
+    status = get_builtin_public_key(key, alg);
+    if (status != PSA_SUCCESS) {
+        return status;
+    }
+#endif /* !MCUBOOT_BUILTIN_KEY */
 
     status = psa_driver_wrapper_verify_hash(
                 &g_key_slot.attr,
