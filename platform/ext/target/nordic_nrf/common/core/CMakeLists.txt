@@ -148,6 +148,19 @@ if(BL2)
         PRIVATE
             ${PLATFORM_DIR}/..
     )
+
+    target_compile_definitions(platform_bl2
+        PUBLIC
+        TFM_SPM_LOG_LEVEL=${TFM_SPM_LOG_LEVEL} # Required by nvm_sources
+    )
+
+    if ((NOT ${TFM_SPM_LOG_LEVEL} STREQUAL TFM_SPM_LOG_LEVEL_SILENCE))
+        target_compile_definitions(platform_bl2
+            PUBLIC
+            NDEBUG # Debug not compatible with LOG_LEVEL_SILENCE
+        )
+    endif()
+
 endif()
 
 if (TFM_PARTITION_PLATFORM)
