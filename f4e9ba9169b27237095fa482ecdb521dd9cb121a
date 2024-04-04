@@ -22,6 +22,30 @@
       },
       "revId": "f4e9ba9169b27237095fa482ecdb521dd9cb121a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "230274b7_d1f5ab98",
+        "filename": "platform/ext/target/arm/rse/common/CMakeLists.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-04-04T10:08:26Z",
+      "side": 1,
+      "message": "I was avoiding doing that, since then it\u0027s confusingly similar to `LCM_TP_MODE_CM` etc which are part of the LCM driver, whereas this part is RSE-specific",
+      "parentUuid": "70a3f86a_aa944c99",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 19
+      },
+      "revId": "f4e9ba9169b27237095fa482ecdb521dd9cb121a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
