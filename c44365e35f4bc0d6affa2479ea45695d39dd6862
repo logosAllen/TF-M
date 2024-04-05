@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35cd8ea6_8408aad7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000941
+      },
+      "writtenOn": "2024-04-05T08:47:29Z",
+      "side": 1,
+      "message": "While this does appear to fix the SPM problem. Building is still not possible with this change due to:\n$ /home/buildslave/compiler/gcc-10-3/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/bin/ld: platform/libplatform_bl2.a(nrfx_nvmc.o): in function `nrfx_nvmc_page_erase\u0027:\n$ /home/buildslave/workspace/tf-m-build-config/ci_build/spe/build-spe/lib/ext/hal_nordic-src/nrfx/drivers/src/nrfx_nvmc.c:263: undefined reference to `tfm_hal_output_spm_log\u0027\n\nPlease see the following for more information:\nnRF-5340dk: https://ci.trustedfirmware.org/job/tf-m-build-config/1438642/console\nnRF-9160dk: https://ci.trustedfirmware.org/job/tf-m-build-config/1438641/console",
+      "revId": "c44365e35f4bc0d6affa2479ea45695d39dd6862",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
