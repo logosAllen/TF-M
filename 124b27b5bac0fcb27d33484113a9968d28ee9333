@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fdfdf09_134fdedc",
+        "filename": "platform/ext/target/arm/rse/common/device/include/device_definition.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-04-05T17:29:48Z",
+      "side": 1,
+      "message": "Preferable to make all of these `pl061_regblk_t *const` so they can\u0027t be accidentally changed to point to a different place.",
+      "range": {
+        "startLine": 242,
+        "startChar": 7,
+        "endLine": 242,
+        "endChar": 23
+      },
+      "revId": "124b27b5bac0fcb27d33484113a9968d28ee9333",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
