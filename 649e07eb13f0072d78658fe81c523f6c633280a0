@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b61a32a_2f23f4ba",
+        "filename": "platform/ext/target/arm/rse/rdfremont/bl2/boot_hal_bl2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2024-04-05T15:57:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d743dbc1_a06c5bdb",
+      "range": {
+        "startLine": 160,
+        "startChar": 4,
+        "endLine": 160,
+        "endChar": 35
+      },
+      "revId": "649e07eb13f0072d78658fe81c523f6c633280a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f861117a_87f2f16b",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e951529_495dfa4f",
+        "filename": "platform/ext/target/arm/rse/rdfremont/bl2/boot_hal_bl2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2024-04-05T15:57:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f861117a_87f2f16b",
+      "range": {
+        "startLine": 171,
+        "startChar": 29,
+        "endLine": 171,
+        "endChar": 30
+      },
+      "revId": "649e07eb13f0072d78658fe81c523f6c633280a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90e7fc79_9a7ad74a",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-04-04T16:38:15Z",
       "side": 1,
       "message": "Missing the corresponding free() for these",
+      "range": {
+        "startLine": 706,
+        "startChar": 0,
+        "endLine": 709,
+        "endChar": 64
+      },
+      "revId": "649e07eb13f0072d78658fe81c523f6c633280a0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "175a9af2_acbf88d0",
+        "filename": "platform/ext/target/arm/rse/rdfremont/bl2/boot_hal_bl2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2024-04-05T15:57:09Z",
+      "side": 1,
+      "message": "removing calloc as it is not really needed here.",
+      "parentUuid": "90e7fc79_9a7ad74a",
       "range": {
         "startLine": 706,
         "startChar": 0,
