@@ -142,6 +142,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddf75bde_af27a4e2",
+        "filename": "platform/ext/target/arm/corstone1000/rse_comms/rse_comms.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000708
+      },
+      "writtenOn": "2024-04-08T12:50:35Z",
+      "side": 1,
+      "message": "okay, this patch set can go like this. But I think we should eventually test 3072 or 4096",
+      "parentUuid": "3be71dcf_78e12c1b",
+      "range": {
+        "startLine": 19,
+        "startChar": 36,
+        "endLine": 19,
+        "endChar": 42
+      },
+      "revId": "09fa39e943a419ed459555310c43dba9269d7a37",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98faccc6_c56df844",
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "By default the CONFIG_TFM_HALT_ON_CORE_PANIC is off, so we reset the core on panic. \n\nI think that\u0027s the right thing to do in the final software, as halting is more useful during debugging. (Easier to find where the fault happened because the stackframe is still valid)",
       "parentUuid": "98faccc6_c56df844",
+      "range": {
+        "startLine": 49,
+        "startChar": 7,
+        "endLine": 49,
+        "endChar": 36
+      },
+      "revId": "09fa39e943a419ed459555310c43dba9269d7a37",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "445f7d8b_d950688a",
+        "filename": "platform/ext/target/arm/corstone1000/rse_comms_permissions_hal.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000708
+      },
+      "writtenOn": "2024-04-08T12:50:35Z",
+      "side": 1,
+      "message": "hmm, makes sense actually. So maybe we set this ON. I think it\u0027s not this patch-set work, so this patch can go like this. We can fix it later as well.",
+      "parentUuid": "07882611_0554342e",
       "range": {
         "startLine": 49,
         "startChar": 7,
