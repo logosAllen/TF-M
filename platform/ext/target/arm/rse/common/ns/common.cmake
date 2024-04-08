@@ -52,6 +52,7 @@ target_compile_definitions(platform_region_defs
         $<$<BOOL:${RSE_ENABLE_BRINGUP_HELPERS}>:RSE_ENABLE_BRINGUP_HELPERS>
         $<$<BOOL:${RSE_OTP_TRNG}>:RSE_OTP_TRNG>
         $<$<BOOL:${RSE_ENABLE_TRAM}>:RSE_ENABLE_TRAM>
+        $<$<BOOL:${TFM_UNIQUE_ERROR_CODES}>:TFM_UNIQUE_ERROR_CODES>
 )
 
 # Include region_defs.h and flash_layout.h
