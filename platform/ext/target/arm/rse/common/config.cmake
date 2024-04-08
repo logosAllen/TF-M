@@ -147,6 +147,8 @@ set(RSE_USE_ROM_LIB_FROM_SRAM           OFF        CACHE BOOL "Whether shared RO
 
 set(RSE_HAS_MANUFACTURING_DATA          OFF        CACHE BOOL "Whether manufacturing data is provisioned into RSE OTP")
 
+set(TFM_UNIQUE_ERROR_CODES              ON         CACHE BOOL "Enable unique error codes")
+
 ################################################################################
 
 # Specifying the accepted values for certain configuration options to facilitate
