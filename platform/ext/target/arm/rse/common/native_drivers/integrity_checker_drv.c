@@ -168,15 +168,15 @@ enum integrity_checker_error_t integrity_checker_compute_value(struct integrity_
     }
 
     if (value_size != mode_sizes[mode]) {
-        return INTEGRITY_CHECKER_ERROR_OUTPUT_BUFFER_TOO_SMALL;
+        return INTEGRITY_CHECKER_ERROR_COMPUTE_VALUE_BUFFER_TOO_SMALL;
     }
 
     if (((uintptr_t)data % INTEGRITY_CHECKER_REQUIRED_ALIGNMENT) != 0) {
-        return INTEGRITY_CHECKER_ERROR_INVALID_ALIGNMENT;
+        return INTEGRITY_CHECKER_ERROR_COMPUTE_VALUE_INVALID_ALIGNMENT;
     }
 
     if ((size % INTEGRITY_CHECKER_REQUIRED_ALIGNMENT) != 0) {
-        return INTEGRITY_CHECKER_ERROR_INVALID_LENGTH;
+        return INTEGRITY_CHECKER_ERROR_COMPUTE_VALUE_INVALID_LENGTH;
     }
 
     if (((uintptr_t)value % INTEGRITY_CHECKER_REQUIRED_ALIGNMENT) != 0) {
@@ -208,7 +208,7 @@ enum integrity_checker_error_t integrity_checker_compute_value(struct integrity_
 
     /* Check for any unusual error interrupts */
     if (p_integrity_checker->icis & (~0b11)) {
-        return INTEGRITY_CHECKER_ERROR_OPERATION_FAILED;
+        return INTEGRITY_CHECKER_ERROR_COMPUTE_VALUE_OPERATION_FAILED;
     }
 
     if (value_ptr != value) {
@@ -243,15 +243,15 @@ enum integrity_checker_error_t integrity_checker_check_value(struct integrity_ch
     }
 
     if (value_size != mode_sizes[mode]) {
-        return INTEGRITY_CHECKER_ERROR_VALUE_BUFFER_TOO_SMALL;
+        return INTEGRITY_CHECKER_ERROR_CHECK_VALUE_BUFFER_TOO_SMALL;
     }
 
     if (((uintptr_t)data % INTEGRITY_CHECKER_REQUIRED_ALIGNMENT) != 0) {
-        return INTEGRITY_CHECKER_ERROR_INVALID_ALIGNMENT;
+        return INTEGRITY_CHECKER_ERROR_CHECK_VALUE_INVALID_ALIGNMENT;
     }
 
     if ((size % INTEGRITY_CHECKER_REQUIRED_ALIGNMENT) != 0) {
-        return INTEGRITY_CHECKER_ERROR_INVALID_LENGTH;
+        return INTEGRITY_CHECKER_ERROR_CHECK_VALUE_INVALID_LENGTH;
     }
 
     if (((uintptr_t)value % INTEGRITY_CHECKER_REQUIRED_ALIGNMENT) != 0
@@ -284,10 +284,10 @@ enum integrity_checker_error_t integrity_checker_check_value(struct integrity_ch
 
     /* Check for any unusual error interrupts */
     if (p_integrity_checker->icis & (~0b11)) {
-        return INTEGRITY_CHECKER_ERROR_OPERATION_FAILED;
+        return INTEGRITY_CHECKER_ERROR_CHECK_VALUE_OPERATION_FAILED;
     } else if (p_integrity_checker->icis & (0b10)) {
         /* Check for comparison failure */
-        return INTEGRITY_CHECKER_ERROR_COMPARISON_FAILED;
+        return INTEGRITY_CHECKER_ERROR_CHECK_VALUE_COMPARISON_FAILED;
     }
 
     return INTEGRITY_CHECKER_ERROR_NONE;
