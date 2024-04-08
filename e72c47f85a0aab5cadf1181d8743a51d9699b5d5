@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e6481a5_e83ed022",
+        "filename": "platform/ext/target/arm/rse/rdfremont/host_system.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-04-08T14:23:30Z",
+      "side": 1,
+      "message": "This local object will go out of scope at the end of the function, leaving SYSCTRL_NI_TOWER_DEV.skip_discovery_list as a dangling pointer. I suggest either changing this struct to a static variable or setting SYSCTRL_NI_TOWER_DEV.skip_discovery_list back to NULL at the end of the function to indicate it is no longer valid.",
+      "range": {
+        "startLine": 119,
+        "startChar": 9,
+        "endLine": 122,
+        "endChar": 10
+      },
+      "revId": "e72c47f85a0aab5cadf1181d8743a51d9699b5d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
