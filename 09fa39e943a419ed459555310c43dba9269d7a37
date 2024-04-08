@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39a8d68a_81a27433",
+        "filename": "platform/ext/target/arm/corstone1000/rse_comms/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000708
+      },
+      "writtenOn": "2024-04-08T10:50:57Z",
+      "side": 1,
+      "message": "Just out of curiosity do we really support 2 concurrent request? (I don\u0027t know whether TS allows this or not. If this flag does with it says :) , it\u0027d be better to set this to 1 to just to be one the safe side.",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 36
+      },
+      "revId": "09fa39e943a419ed459555310c43dba9269d7a37",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67e3b416_be841f6c",
+        "filename": "platform/ext/target/arm/corstone1000/rse_comms/rse_comms.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000708
+      },
+      "writtenOn": "2024-04-08T10:50:57Z",
+      "side": 1,
+      "message": "do you think we need a fix like this somewhere here? \nhttps://git.yoctoproject.org/meta-arm/tree/meta-arm-bsp/recipes-bsp/trusted-firmware-m/files/corstone1000/0003-Platform-corstone1000-Fix-issues-due-to-adjustment-M.patch\n\nI see that there is a client ID conversion down there. If it works out-of-the-box, I think it\u0027s fine. Do we need to define this somewhere MHU_RSE_TO_AP_NS ?",
+      "range": {
+        "startLine": 81,
+        "startChar": 36,
+        "endLine": 81,
+        "endChar": 45
+      },
+      "revId": "09fa39e943a419ed459555310c43dba9269d7a37",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71e478df_397a30ab",
+        "filename": "platform/ext/target/arm/corstone1000/rse_comms/rse_comms.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000708
+      },
+      "writtenOn": "2024-04-08T10:50:57Z",
+      "side": 1,
+      "message": "so 2048 doesn\u0027t work? better aling this with 1K (so maybe we 2048, 3072 or 4096)",
+      "range": {
+        "startLine": 19,
+        "startChar": 36,
+        "endLine": 19,
+        "endChar": 42
+      },
+      "revId": "09fa39e943a419ed459555310c43dba9269d7a37",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98faccc6_c56df844",
+        "filename": "platform/ext/target/arm/corstone1000/rse_comms_permissions_hal.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000708
+      },
+      "writtenOn": "2024-04-08T10:50:57Z",
+      "side": 1,
+      "message": "we didn\u0027t see this flag before. Do you think we need to set this in corstone config? (or what\u0027s the default one, I think currently we should be resetting when it panics)",
+      "range": {
+        "startLine": 49,
+        "startChar": 7,
+        "endLine": 49,
+        "endChar": 36
+      },
+      "revId": "09fa39e943a419ed459555310c43dba9269d7a37",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
