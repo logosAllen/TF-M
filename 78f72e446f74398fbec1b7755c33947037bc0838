@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "641c78cd_d4f1bee4",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/integrity_checker_drv.c",
+        "patchSetId": 22
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-04-09T17:02:08Z",
+      "side": 1,
+      "message": "Shouldn\u0027t be needed, it\u0027s what \"tfm_hal_device_header.h\" is abstraction for",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 18
+      },
+      "revId": "78f72e446f74398fbec1b7755c33947037bc0838",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
