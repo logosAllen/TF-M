@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc38564d_d50a73c1",
+        "filename": "platform/ext/target/arm/rse/common/platform_fatal_error.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-04-09T10:33:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1adc77c_7b26a1bf",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 25
+      },
+      "revId": "7005fae3099f7e0930c89109f06ea897ca7dae8a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a1c54ce_1a8031d6",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "806b3352_1c207413",
+        "filename": "platform/ext/target/arm/rse/common/platform_fatal_error.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-04-09T10:33:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a1c54ce_1a8031d6",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 31
+      },
+      "revId": "7005fae3099f7e0930c89109f06ea897ca7dae8a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0591ade6_5aa89f4b",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-04-03T15:37:43Z",
       "side": 1,
       "message": "These look like they are generally useful to the logging API rather than platform-specific",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 38
+      },
+      "revId": "7005fae3099f7e0930c89109f06ea897ca7dae8a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4200817_c2fb379a",
+        "filename": "platform/ext/target/arm/rse/common/platform_fatal_error.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-04-09T10:33:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0591ade6_5aa89f4b",
       "range": {
         "startLine": 31,
         "startChar": 0,
