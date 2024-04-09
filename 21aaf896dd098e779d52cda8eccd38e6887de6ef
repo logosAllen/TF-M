@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1fcf8ec8_d89b7f97",
+        "filename": "platform/ext/target/nordic_nrf/common/core/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2024-04-09T14:53:36Z",
+      "side": 1,
+      "message": "The NRFX_ASSERT uses (if NDEBUG is not enabled) SPM_ASSERT and this requires logging to work. The NRFX_ASSERT is used by the nvmc driver which is not hosted in this repo.",
+      "parentUuid": "830551f2_4738ff9c",
+      "revId": "21aaf896dd098e779d52cda8eccd38e6887de6ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bfc43a92_d006fbb6",
         "filename": "platform/ext/target/nordic_nrf/common/core/CMakeLists.txt",
         "patchSetId": 2
@@ -65,6 +83,24 @@
       "writtenOn": "2024-04-09T08:48:48Z",
       "side": 1,
       "message": "This says not, while the comment below seems to indicate opposite.",
+      "revId": "21aaf896dd098e779d52cda8eccd38e6887de6ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6aa7b65_16f3d444",
+        "filename": "platform/ext/target/nordic_nrf/common/core/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2024-04-09T14:53:36Z",
+      "side": 1,
+      "message": "I agree, I refactored the code a bit and I now include the file that include the spm_log_function since it\u0027s basically a requirement for logging as we have it right now.",
+      "parentUuid": "bfc43a92_d006fbb6",
       "revId": "21aaf896dd098e779d52cda8eccd38e6887de6ef",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
