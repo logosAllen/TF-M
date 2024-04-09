@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d5931aa_47b74fed",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 19
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-04-09T10:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c05b046e_18c2e182",
+      "range": {
+        "startLine": 128,
+        "startChar": 87,
+        "endLine": 128,
+        "endChar": 118
+      },
+      "revId": "eb30fb378fc863624cdd7cfc85a2edd1da7baf81",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "897b7026_4fd1e0c8",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-03T15:26:15Z",
       "side": 1,
       "message": "TFM_SPM_LOG_LEVEL_SILENCE",
+      "range": {
+        "startLine": 129,
+        "startChar": 90,
+        "endLine": 129,
+        "endChar": 121
+      },
+      "revId": "eb30fb378fc863624cdd7cfc85a2edd1da7baf81",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de920dd2_80ee7bfc",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 19
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-04-09T10:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "897b7026_4fd1e0c8",
       "range": {
         "startLine": 129,
         "startChar": 90,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee533c1f_181d83fc",
+        "filename": "platform/include/fatal_error.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-04-09T10:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9708c368_8fc02d3c",
+      "range": {
+        "startLine": 21,
+        "startChar": 21,
+        "endLine": 23,
+        "endChar": 11
+      },
+      "revId": "eb30fb378fc863624cdd7cfc85a2edd1da7baf81",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbc4a658_d25c9686",
@@ -93,6 +165,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1145ddf6_6adec410",
+        "filename": "platform/include/fatal_error.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-04-09T10:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbc4a658_d25c9686",
+      "range": {
+        "startLine": 27,
+        "startChar": 20,
+        "endLine": 28,
+        "endChar": 11
+      },
+      "revId": "eb30fb378fc863624cdd7cfc85a2edd1da7baf81",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7907cf5c_4dc043a6",
@@ -106,6 +202,30 @@
       "writtenOn": "2024-04-03T15:26:15Z",
       "side": 1,
       "message": "It would be better to wrap this in a function to avoid duplicating this into multiple places. That function could also provide a better place to jump to a platform-specific implementation than overriding the macros.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 7
+      },
+      "revId": "eb30fb378fc863624cdd7cfc85a2edd1da7baf81",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "478556d4_bb679d63",
+        "filename": "platform/include/fatal_error.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-04-09T10:33:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7907cf5c_4dc043a6",
       "range": {
         "startLine": 34,
         "startChar": 0,
