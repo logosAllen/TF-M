@@ -33,6 +33,40 @@
       "message": "Chris, I will remove Joakim Andersson as a reviewer since he doesn\u0027t work for Nordic anymore. \n\nI will arrange to get another review from another person in Nordic though.",
       "revId": "21aaf896dd098e779d52cda8eccd38e6887de6ef",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "830551f2_4738ff9c",
+        "filename": "platform/ext/target/nordic_nrf/common/core/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000889
+      },
+      "writtenOn": "2024-04-09T08:48:48Z",
+      "side": 1,
+      "message": "I don\u0027t tfm_spm stuff should be mixed with bl2, but I\u0027m not sure",
+      "revId": "21aaf896dd098e779d52cda8eccd38e6887de6ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfc43a92_d006fbb6",
+        "filename": "platform/ext/target/nordic_nrf/common/core/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000889
+      },
+      "writtenOn": "2024-04-09T08:48:48Z",
+      "side": 1,
+      "message": "This says not, while the comment below seems to indicate opposite.",
+      "revId": "21aaf896dd098e779d52cda8eccd38e6887de6ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
