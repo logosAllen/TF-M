@@ -16,6 +16,24 @@
       "message": "The gpio driver header and source need to be installed to NS to fix the CI failure for NS build.",
       "revId": "82c840402b5287bbe4978a25976d0fc0087870ed",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7da8ff2_7fba212c",
+        "filename": "platform/ext/target/arm/rse/common/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1001187
+      },
+      "writtenOn": "2024-04-09T09:14:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d75a8685_941a881d",
+      "revId": "82c840402b5287bbe4978a25976d0fc0087870ed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
