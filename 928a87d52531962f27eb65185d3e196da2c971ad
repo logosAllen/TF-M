@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "17da73d0_3dfbbd78",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-04-10T08:45:59Z",
+      "side": 1,
+      "message": "we should mention which advisory we are referring to in the commit message for easy parsing, i.e. start the commit msg with \"TFMV-7: SPM: ...\" as it\u0027s been done in the past with other TFMV-x",
+      "range": {
+        "startLine": 9,
+        "startChar": 7,
+        "endLine": 9,
+        "endChar": 47
+      },
+      "revId": "928a87d52531962f27eb65185d3e196da2c971ad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "49280ab1_38828bbf",
