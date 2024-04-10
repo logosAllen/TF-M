@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "540dc3aa_37c1fa8d",
+        "filename": "bl2/src/thin_psa_crypto_core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-04-10T13:36:23Z",
+      "side": 1,
+      "message": "meant \"as those RFCs are quite standard\". Might need to specify the exact RFC and definition of the bundles supported to be clear.",
+      "parentUuid": "7e85ed8d_5b238eed",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 2
+      },
+      "revId": "60577352fcfa87d3c0c916525c516545521296a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2bc918a3_6660dd46",
         "filename": "bl2/src/thin_psa_crypto_core.c",
         "patchSetId": 6
