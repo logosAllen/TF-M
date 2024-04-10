@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "632efaf6_3ae3c81a",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 21
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-04-10T08:49:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "406d33bc_8312da49",
+      "range": {
+        "startLine": 270,
+        "startChar": 61,
+        "endLine": 270,
+        "endChar": 78
+      },
+      "revId": "785b8bb66fda4ea3903548cce1e40745f40afd01",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "195d892a_0b11bf60",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-09T16:59:26Z",
       "side": 1,
       "message": "TFM_BL1_LOGGING",
+      "range": {
+        "startLine": 271,
+        "startChar": 64,
+        "endLine": 271,
+        "endChar": 81
+      },
+      "revId": "785b8bb66fda4ea3903548cce1e40745f40afd01",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4720b410_968033c5",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 21
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-04-10T08:49:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "195d892a_0b11bf60",
       "range": {
         "startLine": 271,
         "startChar": 64,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b18c4c2a_fd361fe2",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 21
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-04-10T08:49:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36b832c7_8d8cbb88",
+      "range": {
+        "startLine": 330,
+        "startChar": 61,
+        "endLine": 330,
+        "endChar": 78
+      },
+      "revId": "785b8bb66fda4ea3903548cce1e40745f40afd01",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95806e0a_ae1f0675",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-04-09T16:59:26Z",
       "side": 1,
       "message": "TFM_BL1_LOGGING",
+      "range": {
+        "startLine": 331,
+        "startChar": 64,
+        "endLine": 331,
+        "endChar": 81
+      },
+      "revId": "785b8bb66fda4ea3903548cce1e40745f40afd01",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a278b1de_b0fc2b1b",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 21
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-04-10T08:49:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95806e0a_ae1f0675",
       "range": {
         "startLine": 331,
         "startChar": 64,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "30716ffb_bafbfa1a",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 21
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-04-10T08:49:55Z",
+      "side": 1,
+      "message": "These two don\u0027t depend on the target logging level (detection of which varies for each platform target)",
+      "parentUuid": "b3a71d02_45f7e2de",
+      "range": {
+        "startLine": 382,
+        "startChar": 0,
+        "endLine": 383,
+        "endChar": 75
+      },
+      "revId": "785b8bb66fda4ea3903548cce1e40745f40afd01",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "19a4882b_17f90f7a",
         "filename": "platform/include/fatal_error.h",
         "patchSetId": 21
@@ -129,6 +249,30 @@
       "writtenOn": "2024-04-09T16:59:26Z",
       "side": 1,
       "message": "Looks like a relic from previous PS, this header doesn\u0027t exist",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "785b8bb66fda4ea3903548cce1e40745f40afd01",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7495a4b5_22fdcae2",
+        "filename": "platform/include/fatal_error.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-04-10T08:49:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19a4882b_17f90f7a",
       "range": {
         "startLine": 15,
         "startChar": 0,
