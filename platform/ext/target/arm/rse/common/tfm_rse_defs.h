@@ -29,6 +29,8 @@ enum tfm_rse_err_t {
     TFM_RSE_ERR_PLAT_OTP_WRITE_UNSUPPORTED,
     TFM_RSE_ERR_PLAT_OTP_GET_SIZE_INVALID_INPUT,
     TFM_RSE_ERR_PLAT_OTP_GET_SIZE_UNSUPPORTED,
+    /* RSE BL1 provisioning error codes */
+    TFM_RSE_ERR_BL1_PROVISIONING_INVALID_TP_MODE,
     /* Following entry is only to ensure the error code of int size */
     TFM_RSE_ERR_FORCE_INT_SIZE = UINT_MAX
 };
