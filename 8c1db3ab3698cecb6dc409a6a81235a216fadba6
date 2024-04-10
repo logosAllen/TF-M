@@ -22,6 +22,30 @@
       },
       "revId": "8c1db3ab3698cecb6dc409a6a81235a216fadba6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93aa9f7a_ac0e70cf",
+        "filename": "platform/ext/target/arm/rse/common/partition/region_defs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-04-10T09:47:03Z",
+      "side": 1,
+      "message": "I\u0027ve added a comment to explain the logic here",
+      "parentUuid": "7943d29b_ed503a0d",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 60
+      },
+      "revId": "8c1db3ab3698cecb6dc409a6a81235a216fadba6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
