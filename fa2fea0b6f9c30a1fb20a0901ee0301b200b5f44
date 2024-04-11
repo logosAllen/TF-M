@@ -22,6 +22,30 @@
       },
       "revId": "fa2fea0b6f9c30a1fb20a0901ee0301b200b5f44",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22202b95_442c9cfa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001122
+      },
+      "writtenOn": "2024-04-11T12:03:31Z",
+      "side": 1,
+      "message": "Commit message updated.\nThe aim of these changes is to introduce a unique error code into our ROM code.\nI agree that not all drivers support unique error codes, but let\u0027s see this change as the first step to achieve in the future a perfect error handling.",
+      "parentUuid": "a9e66a20_e9308962",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 40
+      },
+      "revId": "fa2fea0b6f9c30a1fb20a0901ee0301b200b5f44",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
