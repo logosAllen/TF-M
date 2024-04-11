@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cf2ffb7_dc8e43bb",
+        "filename": "interface/include/config_impl.h.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-04-11T07:53:32Z",
+      "side": 1,
+      "message": "can this be CONFIG_TFM_NS_AGENT_TZ_STACK_SIZE?\nIIUC we are only increasing the stack size for FIH profile",
+      "range": {
+        "startLine": 38,
+        "startChar": 64,
+        "endLine": 38,
+        "endChar": 68
+      },
+      "revId": "7059a59b6d42896f201456155030ef806361c9c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
