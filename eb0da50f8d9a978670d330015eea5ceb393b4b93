@@ -33,6 +33,24 @@
       "message": "This is NIT and feel free to ignore it but the grammar here is a bit off.\n\"This fixes the TFMV-7 vulnerability\" is a bit better I think.",
       "revId": "eb0da50f8d9a978670d330015eea5ceb393b4b93",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6b8a03c_fdedc3db",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2024-04-11T12:15:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be384f9e_39b2a34f",
+      "revId": "eb0da50f8d9a978670d330015eea5ceb393b4b93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
