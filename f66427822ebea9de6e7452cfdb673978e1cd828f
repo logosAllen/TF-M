@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e50ceb0_3585d15b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2024-04-11T09:16:17Z",
+      "side": 1,
+      "message": "I think TFM_UNIQUE_ERROR_CODES is a component option, not a build option so it shall go to \"config_base.h\" and does not interfere with a build.",
+      "revId": "f66427822ebea9de6e7452cfdb673978e1cd828f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
