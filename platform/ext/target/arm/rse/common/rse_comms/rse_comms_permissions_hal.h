@@ -9,7 +9,7 @@
 #define __RSE_COMMS_PERMISSIONS_HAL_H__
 
 #include "psa/client.h"
-#include "tfm_plat_defs.h"
+#include "tfm_rse_defs.h"
 #include "rse_comms_atu_hal.h"
 #include "stdbool.h"
 

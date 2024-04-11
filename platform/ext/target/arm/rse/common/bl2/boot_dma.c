@@ -9,7 +9,6 @@
 #include "bootutil/bootutil_log.h"
 #include "boot_dma.h"
 #include "tfm_hal_device_header.h"
-#include "tfm_plat_defs.h"
 #include "dma350_lib.h"
 #include "device_definition.h"
 

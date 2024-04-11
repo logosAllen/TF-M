@@ -9,7 +9,7 @@
 #define __BOOT_DMA_H__
 
 #include <stdint.h>
-#include "tfm_plat_defs.h"
+#include "tfm_rse_defs.h"
 
 #ifdef __cplusplus
 extern "C" {

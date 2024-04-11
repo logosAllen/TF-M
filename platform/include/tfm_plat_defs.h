@@ -15,15 +15,22 @@
 #include <stdint.h>
 #include <limits.h>
 
+#ifdef TFM_UNIQUE_ERROR_CODES
+#include "error_codes_mapping.h"
+#else
+#define TFM_PLAT_ERROR_BASE 0x1u
+#endif /* TFM_UNIQUE_ERROR_CODES */
+
 enum tfm_plat_err_t {
     TFM_PLAT_ERR_SUCCESS = 0,
-    TFM_PLAT_ERR_SYSTEM_ERR = 0x3A5C,
-    TFM_PLAT_ERR_MAX_VALUE = 0x55A3,
-    TFM_PLAT_ERR_INVALID_INPUT = 0xA3C5,
-    TFM_PLAT_ERR_UNSUPPORTED = 0xC35A,
-    TFM_PLAT_ERR_NOT_PERMITTED = 0xC5A3,
+    TFM_PLAT_ERR_SYSTEM_ERR = TFM_PLAT_ERROR_BASE,
+    TFM_PLAT_ERR_MAX_VALUE,
+    TFM_PLAT_ERR_INVALID_INPUT,
+    TFM_PLAT_ERR_UNSUPPORTED,
+    TFM_PLAT_ERR_NOT_PERMITTED,
+    TFM_PLAT_ERR_MAX,
     /* Following entry is only to ensure the error code of int size */
-    TFM_PLAT_ERR_FORCE_INT_SIZE = INT_MAX
+    TFM_PLAT_ERR_FORCE_INT_SIZE = UINT_MAX
 };
 
 #if defined(TFM_ISOLATION_LEVEL) && (TFM_ISOLATION_LEVEL != 1)

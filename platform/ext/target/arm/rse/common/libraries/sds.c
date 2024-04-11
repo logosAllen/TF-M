@@ -12,7 +12,6 @@
 #include "host_base_address.h"
 #include "rse_comms_atu.h"
 #include "sds.h"
-#include "tfm_plat_defs.h"
 #include "utilities.h"
 
 /*!

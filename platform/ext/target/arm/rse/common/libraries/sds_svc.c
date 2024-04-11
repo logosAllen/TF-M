@@ -6,7 +6,6 @@
  */
 
 #include "sds.h"
-#include "tfm_plat_defs.h"
 #include "platform_svc_numbers.h"
 
 TFM_LINK_SET_RO_IN_PARTITION_SECTION("TFM_SP_DPE", "APP-ROT") __attribute__((naked))

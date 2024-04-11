@@ -12,7 +12,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
-#include "tfm_plat_defs.h"
+#include "tfm_rse_defs.h"
 
 struct sds_structure_desc {
     /*! Identifier of the structure to be created. */

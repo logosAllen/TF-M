@@ -9,7 +9,7 @@
 #define __RSE_COMMS_HAL_H__
 
 #include "rse_comms.h"
-#include "tfm_plat_defs.h"
+#include "tfm_rse_defs.h"
 
 #ifdef __cplusplus
 extern "C" {

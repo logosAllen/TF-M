@@ -23,7 +23,7 @@
 #include "Driver_PPC.h"
 #include "Driver_MPC.h"
 #include "region_defs.h"
-#include "tfm_plat_defs.h"
+#include "tfm_rse_defs.h"
 #include "region.h"
 #include "dma350_lib.h"
 #include "device_definition.h"

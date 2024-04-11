@@ -8,7 +8,7 @@
 #ifndef __RSE_COMMS_ATU_H__
 #define __RSE_COMMS_ATU_H__
 
-#include "tfm_plat_defs.h"
+#include "tfm_rse_defs.h"
 #include "rse_comms_atu_hal.h"
 
 #ifdef __cplusplus

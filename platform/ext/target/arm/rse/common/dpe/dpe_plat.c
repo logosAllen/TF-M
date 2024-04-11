@@ -6,11 +6,10 @@
  */
 
 #include "dpe_plat.h"
-#include "tfm_plat_defs.h"
+#include "tfm_rse_defs.h"
 #include "device_definition.h"
 #include "rse_kmu_slot_ids.h"
 #include "tfm_crypto_defs.h"
-#include "tfm_plat_defs.h"
 
 #include "sds.h"
 
