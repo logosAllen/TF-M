@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56617c83_0c1a475e",
+        "filename": "secure_fw/spm/core/spm_ipc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-04-11T14:50:19Z",
+      "side": 1,
+      "message": "this is interesting, the macro seems to be already contained within brackets.\nis this necessary because the MISRA checker is not able to fully resolve/expand the macro?\nsame applies for LOAD_INFO_SERVICE I\u0027ve seen",
+      "range": {
+        "startLine": 165,
+        "startChar": 15,
+        "endLine": 165,
+        "endChar": 29
+      },
+      "revId": "cf3d6ea88fd72939282d7488a399e953dd32fe0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
