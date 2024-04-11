@@ -22,6 +22,30 @@
       },
       "revId": "cf3d6ea88fd72939282d7488a399e953dd32fe0f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1c9c6e2_3ba6a24d",
+        "filename": "secure_fw/spm/core/spm_ipc.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1001109
+      },
+      "writtenOn": "2024-04-11T15:14:15Z",
+      "side": 1,
+      "message": "My bad, thanks for noticing.",
+      "parentUuid": "56617c83_0c1a475e",
+      "range": {
+        "startLine": 165,
+        "startChar": 15,
+        "endLine": 165,
+        "endChar": 29
+      },
+      "revId": "cf3d6ea88fd72939282d7488a399e953dd32fe0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
