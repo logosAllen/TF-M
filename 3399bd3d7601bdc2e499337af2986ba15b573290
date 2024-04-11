@@ -22,6 +22,30 @@
       },
       "revId": "3399bd3d7601bdc2e499337af2986ba15b573290",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b628401c_dc3fc8dd",
+        "filename": "bl2/src/thin_psa_crypto_core.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-04-11T08:46:25Z",
+      "side": 1,
+      "message": "mm, if you don\u0027t set the MBEDTLS_PRIVATE define, it should just be to access those fields directly?",
+      "parentUuid": "b554a73b_b41eb46c",
+      "range": {
+        "startLine": 301,
+        "startChar": 28,
+        "endLine": 301,
+        "endChar": 44
+      },
+      "revId": "3399bd3d7601bdc2e499337af2986ba15b573290",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
