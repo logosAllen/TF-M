@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8573d803_2654e396",
+        "filename": "config/config_base.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2024-04-11T12:09:12Z",
+      "side": 1,
+      "message": "Should it be #ifNdef?",
+      "range": {
+        "startLine": 281,
+        "startChar": 1,
+        "endLine": 281,
+        "endChar": 7
+      },
+      "revId": "ab0a36b9b4a780084a0d763ba384706c62819bcb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
