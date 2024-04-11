@@ -16,6 +16,23 @@
       "message": "Thanks for assessing the comments",
       "revId": "eb0da50f8d9a978670d330015eea5ceb393b4b93",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be384f9e_39b2a34f",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2024-04-11T11:12:30Z",
+      "side": 1,
+      "message": "This is NIT and feel free to ignore it but the grammar here is a bit off.\n\"This fixes the TFMV-7 vulnerability\" is a bit better I think.",
+      "revId": "eb0da50f8d9a978670d330015eea5ceb393b4b93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
