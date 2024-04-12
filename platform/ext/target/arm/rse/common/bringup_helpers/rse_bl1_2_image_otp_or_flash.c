@@ -35,9 +35,14 @@ fih_int bl1_read_bl1_2_image(uint8_t *image)
         /* If this returns unsupported, then the OTP emulation isn't large
          * enough to contain the BL1_2 image.
          */
-        fih_rc = fih_int_encode(FLASH_DEV_NAME.ReadData(BL1_2_IMAGE_FLASH_OFFSET,
-                                                        image,
-                                                        bl1_2_len));
+        fih_rc = fih_not_eq(OTP_EMULATION_FLASH_DEV_NAME.ReadData(BL1_2_IMAGE_FLASH_OFFSET,
+                                                                  image,
+                                                                  bl1_2_len),
+                            bl1_2_len);
+        if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
+            fih_rc = fih_int_encode(TFM_PLAT_ERR_READ_BL1_2_IMAGE_FLASH_INVALID_SIZE);
+            FIH_RET(fih_rc);
+        }
     } else {
         fih_rc = fih_int_encode_zero_equality(plat_err);
     }
