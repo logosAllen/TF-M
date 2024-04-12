@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dcd02de_25acfcc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-04-12T22:48:30Z",
+      "side": 1,
+      "message": "Thanks for this! Much appreciated.\n\nFew minor comments, plus could you please make sure the docs build passes?\n\n18:09:25  Warning, treated as error:\n18:09:25  /home/buildslave/workspace/tf-m-build-docs/trusted-firmware-m/docs/design_docs/services/secure_partition_runtime_library.rst:79:Unknown target name: \"design principal\".\n\nI believe something still needs to be renamed in secure_partition_runtime_library.rst",
+      "revId": "860b69406b4cb519218754cdf76bcf8bd8954276",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bda44f1_8b492b4a",
+        "filename": "docs/design_docs/software/code_sharing.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-04-12T22:48:30Z",
+      "side": 1,
+      "message": "Mbed TLS",
+      "range": {
+        "startLine": 188,
+        "startChar": 46,
+        "endLine": 188,
+        "endChar": 53
+      },
+      "revId": "860b69406b4cb519218754cdf76bcf8bd8954276",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4e84a8f_bfd3dcc4",
+        "filename": "docs/design_docs/software/hardware_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-04-12T22:48:30Z",
+      "side": 1,
+      "message": "first - last",
+      "range": {
+        "startLine": 919,
+        "startChar": 15,
+        "endLine": 919,
+        "endChar": 29
+      },
+      "revId": "860b69406b4cb519218754cdf76bcf8bd8954276",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c809167_c55e6906",
+        "filename": "docs/design_docs/software/tfm_cooperative_scheduling_rules.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-04-12T22:48:30Z",
+      "side": 1,
+      "message": "I think the original is still correct as it\u0027s singular",
+      "range": {
+        "startLine": 13,
+        "startChar": 13,
+        "endLine": 13,
+        "endChar": 20
+      },
+      "revId": "860b69406b4cb519218754cdf76bcf8bd8954276",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc37bc2c_77436444",
+        "filename": "docs/getting_started/tfm_getting_started.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-04-12T22:48:30Z",
+      "side": 1,
+      "message": "In such cases we normally do first year - last year, no matter that 2023 did not have any update",
+      "range": {
+        "startLine": 480,
+        "startChar": 15,
+        "endLine": 480,
+        "endChar": 29
+      },
+      "revId": "860b69406b4cb519218754cdf76bcf8bd8954276",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46a61036_1683398a",
+        "filename": "docs/glossary.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-04-12T22:48:30Z",
+      "side": 1,
+      "message": "first - last should be enough",
+      "range": {
+        "startLine": 143,
+        "startChar": 15,
+        "endLine": 143,
+        "endChar": 29
+      },
+      "revId": "860b69406b4cb519218754cdf76bcf8bd8954276",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
