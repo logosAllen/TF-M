@@ -103,6 +103,7 @@ set(TFM_NS_NV_COUNTER_AMOUNT            0           CACHE STRING    "How many NS
 
 set(PLATFORM_DEFAULT_BL1                ON          CACHE STRING    "Whether to use default BL1 or platform-specific one")
 
+set(PLATFORM_DEFAULT_ERROR_CODES        ON          CACHE BOOL      "Use default platform error codes.")
 set(PLATFORM_DEFAULT_ATTEST_HAL         ON          CACHE BOOL      "Use default attest hal implementation.")
 set(PLATFORM_DEFAULT_NV_COUNTERS        ON          CACHE BOOL      "Use default nv counter implementation.")
 set(PLATFORM_DEFAULT_CRYPTO_KEYS        ON          CACHE BOOL      "Use default crypto keys implementation.")
