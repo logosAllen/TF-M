@@ -167,6 +167,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9385342b_5b4404b3",
+        "filename": "bl2/src/thin_psa_crypto_core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-04-12T22:15:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22776ff9_ac8131ce",
+      "range": {
+        "startLine": 214,
+        "startChar": 18,
+        "endLine": 214,
+        "endChar": 53
+      },
+      "revId": "60577352fcfa87d3c0c916525c516545521296a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8c2bbdc_18a2b9c2",
