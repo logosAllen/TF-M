@@ -776,6 +776,7 @@ install(DIRECTORY   partition
 install(FILES       target_cfg.h
                     tfm_peripherals_def.h
                     error_codes_mapping.h
+                    platform_error_codes.h
                     ${PLATFORM_DIR}/include/tfm_plat_defs.h
                     ${PLATFORM_DIR}/ext/common/uart_stdout.h
         DESTINATION ${INSTALL_PLATFORM_NS_DIR}/include)
