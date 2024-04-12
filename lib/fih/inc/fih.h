@@ -455,7 +455,11 @@ typedef int32_t fih_int;
 
 #define fih_int_encode(x)     (x)
 
+#ifdef TFM_UNIQUE_ERROR_CODES
+#define fih_int_encode_zero_equality(x) (x)
+#else
 #define fih_int_encode_zero_equality(x) ((x) == 0 ? 0 : 1)
+#endif /* TFM_UNIQUE_ERROR_CODES */
 
 #define fih_eq(x, y)          ((x) == (y))
 
