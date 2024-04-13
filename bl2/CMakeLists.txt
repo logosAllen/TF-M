@@ -97,6 +97,8 @@ target_compile_definitions(bl2_mbedcrypto_config
         # Workaround for https://github.com/ARMmbed/mbedtls/issues/1077
         $<$<OR:$<STREQUAL:${TFM_SYSTEM_ARCHITECTURE},armv8-m.base>,$<STREQUAL:${TFM_SYSTEM_ARCHITECTURE},armv6-m>>:MULADDC_CANNOT_USE_R7>
         $<$<BOOL:${CC312_LEGACY_DRIVER_API_ENABLED}>:CC312_LEGACY_DRIVER_API_ENABLED>
+        # Specific option required on thin_psa_crypto_core.c
+        $<$<BOOL:${MCUBOOT_BUILTIN_KEY}>:BLX_BUILTIN_KEY_LOADER>
 )
 
 set(CMAKE_POLICY_DEFAULT_CMP0077 NEW)
