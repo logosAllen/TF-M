@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15b30c05_3686f085",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2024-04-15T11:45:51Z",
+      "side": 1,
+      "message": "The partition is the same, the only difference is starting from this patch, the mapped NS client ID needs to be present here. The value here with the current mapping logic is going to be the range limit, as the client ID is -1. The Client ID mapping is done by the NS agent partitions, and that s different for the TZ and for the mailbox case, that\u0027s the values are different.",
+      "parentUuid": "391a6366_1f9a2c84",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 27
+      },
+      "revId": "2ccef5e12680d52a5ce146ad352a340ce6e2341e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e6d2c9c_8edf91b2",
         "filename": "platform/ext/target/arm/rse/common/crypto_keys.c",
         "patchSetId": 8
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "663eb0ce_644c01d1",
+        "filename": "platform/ext/target/arm/rse/common/crypto_keys.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2024-04-15T11:45:51Z",
+      "side": 1,
+      "message": "Same as the other case",
+      "parentUuid": "3e6d2c9c_8edf91b2",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 27
+      },
+      "revId": "2ccef5e12680d52a5ce146ad352a340ce6e2341e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "262a8199_992f3c83",
         "filename": "secure_fw/spm/core/rom_loader.c",
         "patchSetId": 8
@@ -77,6 +125,24 @@
       "writtenOn": "2024-04-10T16:01:22Z",
       "side": 1,
       "message": "Please fix indentation",
+      "revId": "2ccef5e12680d52a5ce146ad352a340ce6e2341e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06e6f59c_f6360de3",
+        "filename": "secure_fw/spm/core/rom_loader.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2024-04-15T11:45:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "262a8199_992f3c83",
       "revId": "2ccef5e12680d52a5ce146ad352a340ce6e2341e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
