@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe8085e8_52c22023",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2024-04-15T14:13:55Z",
+      "side": 1,
+      "message": "I plan to abandon this patch because it increases build complexity but only gives a different name and location of output files. IMO, this flexibility is not worth the complexity and changes in a building process already documented.\nAn integrator can achieve the same result by just copying the output tfm_ns.bin file.",
+      "revId": "b71b4ca89648656c593035dffda6df1760fee1e3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
