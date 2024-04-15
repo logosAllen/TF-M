@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14a83f7b_ef1d6417",
+        "filename": "bl2/src/thin_psa_crypto_core.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-04-15T09:54:03Z",
+      "side": 1,
+      "message": "these should be `key` not `key_id`",
+      "range": {
+        "startLine": 322,
+        "startChar": 12,
+        "endLine": 322,
+        "endChar": 18
+      },
+      "revId": "4f80cd4d3c83a803366faf1030c9ad80e74aea95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
