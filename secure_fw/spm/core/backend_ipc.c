@@ -49,9 +49,6 @@ ARCH_CLAIM_CTXCTRL_INSTANCE(spm_thread_context,
 struct context_ctrl_t *p_spm_thread_context = &spm_thread_context;
 #endif
 
-/* Indicator point to the partition meta */
-uintptr_t *partition_meta_indicator_pos;
-
 #if (CONFIG_TFM_SECURE_THREAD_MASK_NS_INTERRUPT == 1) && defined(CONFIG_TFM_USE_TRUSTZONE)
 bool basepri_set_by_ipc_schedule;
 #endif
@@ -342,7 +339,6 @@ uint32_t backend_system_run(void)
     /* Init thread callback function. */
     thrd_set_query_callback(query_state);
 
-    partition_meta_indicator_pos = (uintptr_t *)PART_LOCAL_STORAGE_PTR_POS;
     control = thrd_start_scheduler(&CURRENT_THREAD);
 
     p_cur_pt = TO_CONTAINER(CURRENT_THREAD->p_context_ctrl,
@@ -533,10 +529,6 @@ uint64_t ipc_schedule(uint32_t exc_return)
         CURRENT_THREAD = pth_next;
     }
 
-    /* Update meta indicator */
-    if (partition_meta_indicator_pos && (p_part_next->p_metadata)) {
-        *partition_meta_indicator_pos = (uintptr_t)(p_part_next->p_metadata);
-    }
     CRITICAL_SECTION_LEAVE(cs);
 
     return AAPCS_DUAL_U32_AS_U64(ctx_ctrls);
