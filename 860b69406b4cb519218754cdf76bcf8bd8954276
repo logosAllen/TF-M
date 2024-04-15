@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "720c46cb_188a10dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-04-15T10:09:06Z",
+      "side": 1,
+      "message": "thank you for the review",
+      "revId": "860b69406b4cb519218754cdf76bcf8bd8954276",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ffb5550_f6dc5bab",
@@ -31,6 +48,30 @@
       "writtenOn": "2024-04-12T22:50:26Z",
       "side": 1,
       "message": "should be changed to Design Principle in according to the change above and to still be able to build the docs",
+      "range": {
+        "startLine": 80,
+        "startChar": 59,
+        "endLine": 80,
+        "endChar": 75
+      },
+      "revId": "860b69406b4cb519218754cdf76bcf8bd8954276",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebcd189c_688ccb03",
+        "filename": "docs/design_docs/services/secure_partition_runtime_library.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-04-15T10:09:06Z",
+      "side": 1,
+      "message": "thank you",
+      "parentUuid": "0ffb5550_f6dc5bab",
       "range": {
         "startLine": 80,
         "startChar": 59,
@@ -64,6 +105,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74a17786_c5fb08b9",
+        "filename": "docs/design_docs/software/code_sharing.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-04-15T10:09:06Z",
+      "side": 1,
+      "message": "thanks, applied elsewhere",
+      "parentUuid": "0bda44f1_8b492b4a",
+      "range": {
+        "startLine": 188,
+        "startChar": 46,
+        "endLine": 188,
+        "endChar": 53
+      },
+      "revId": "860b69406b4cb519218754cdf76bcf8bd8954276",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4e84a8f_bfd3dcc4",
@@ -77,6 +142,30 @@
       "writtenOn": "2024-04-12T22:48:30Z",
       "side": 1,
       "message": "first - last",
+      "range": {
+        "startLine": 919,
+        "startChar": 15,
+        "endLine": 919,
+        "endChar": 29
+      },
+      "revId": "860b69406b4cb519218754cdf76bcf8bd8954276",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff1b525c_5640ac81",
+        "filename": "docs/design_docs/software/hardware_abstraction_layer.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-04-15T10:09:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4e84a8f_bfd3dcc4",
       "range": {
         "startLine": 919,
         "startChar": 15,
@@ -112,6 +201,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b21d19da_4c748134",
+        "filename": "docs/design_docs/software/tfm_cooperative_scheduling_rules.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-04-15T10:09:06Z",
+      "side": 1,
+      "message": "English is not my first language, so I could have been mistaken.\n\nI believe there are two options:\n- TF-M enabled systems need to\n- A TF-M system enabled system needs to\n\nEither way it\u0027s just a typo I came across and it\u0027s not really a big deal :)",
+      "parentUuid": "3c809167_c55e6906",
+      "range": {
+        "startLine": 13,
+        "startChar": 13,
+        "endLine": 13,
+        "endChar": 20
+      },
+      "revId": "860b69406b4cb519218754cdf76bcf8bd8954276",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bc37bc2c_77436444",
         "filename": "docs/getting_started/tfm_getting_started.rst",
         "patchSetId": 1
@@ -123,6 +236,30 @@
       "writtenOn": "2024-04-12T22:48:30Z",
       "side": 1,
       "message": "In such cases we normally do first year - last year, no matter that 2023 did not have any update",
+      "range": {
+        "startLine": 480,
+        "startChar": 15,
+        "endLine": 480,
+        "endChar": 29
+      },
+      "revId": "860b69406b4cb519218754cdf76bcf8bd8954276",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "847c887b_e81dfef4",
+        "filename": "docs/getting_started/tfm_getting_started.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-04-15T10:09:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc37bc2c_77436444",
       "range": {
         "startLine": 480,
         "startChar": 15,
@@ -146,6 +283,30 @@
       "writtenOn": "2024-04-12T22:48:30Z",
       "side": 1,
       "message": "first - last should be enough",
+      "range": {
+        "startLine": 143,
+        "startChar": 15,
+        "endLine": 143,
+        "endChar": 29
+      },
+      "revId": "860b69406b4cb519218754cdf76bcf8bd8954276",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf061264_a34843f1",
+        "filename": "docs/glossary.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-04-15T10:09:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46a61036_1683398a",
       "range": {
         "startLine": 143,
         "startChar": 15,
