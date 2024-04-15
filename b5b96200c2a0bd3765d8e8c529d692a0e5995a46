@@ -261,6 +261,30 @@
       },
       "revId": "b5b96200c2a0bd3765d8e8c529d692a0e5995a46",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6410b5c1_f990f72a",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-04-15T14:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "630a4199_24140395",
+      "range": {
+        "startLine": 120,
+        "startChar": 28,
+        "endLine": 120,
+        "endChar": 40
+      },
+      "revId": "b5b96200c2a0bd3765d8e8c529d692a0e5995a46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
