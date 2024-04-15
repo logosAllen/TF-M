@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f7710e7_7ce6a3fc",
+        "filename": "bl2/src/thin_psa_crypto_core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2024-04-15T09:30:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0958db2c_3a6ca084",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 25
+      },
+      "revId": "7bfd390f82bcc32df39b6768acf1aa960b55350b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "268a4d8c_cdcae2a0",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-04-12T23:23:18Z",
       "side": 1,
       "message": "Trying to align to the style of this source, start global variables with g_, i.e. g_pubkey_data",
+      "range": {
+        "startLine": 65,
+        "startChar": 15,
+        "endLine": 65,
+        "endChar": 26
+      },
+      "revId": "7bfd390f82bcc32df39b6768acf1aa960b55350b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "709d0e72_edaef29c",
+        "filename": "bl2/src/thin_psa_crypto_core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2024-04-15T09:30:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "268a4d8c_cdcae2a0",
       "range": {
         "startLine": 65,
         "startChar": 15,
@@ -87,6 +135,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cb0d380_15ef3925",
+        "filename": "bl2/src/thin_psa_crypto_core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2024-04-15T09:30:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "218aa620_318a325a",
+      "range": {
+        "startLine": 81,
+        "startChar": 12,
+        "endLine": 81,
+        "endChar": 23
+      },
+      "revId": "7bfd390f82bcc32df39b6768acf1aa960b55350b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f77c5bb_d93395a1",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-04-12T23:23:18Z",
       "side": 1,
       "message": "g_pubkey_data",
+      "range": {
+        "startLine": 82,
+        "startChar": 19,
+        "endLine": 82,
+        "endChar": 30
+      },
+      "revId": "7bfd390f82bcc32df39b6768acf1aa960b55350b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f07f2a8a_3e0e8fcc",
+        "filename": "bl2/src/thin_psa_crypto_core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2024-04-15T09:30:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f77c5bb_d93395a1",
       "range": {
         "startLine": 82,
         "startChar": 19,
@@ -133,6 +229,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d732293_b488e341",
+        "filename": "bl2/src/thin_psa_crypto_core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2024-04-15T09:30:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11d81aea_0e708c04",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 5
+      },
+      "revId": "7bfd390f82bcc32df39b6768acf1aa960b55350b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f975a969_6ac585ff",
@@ -146,6 +266,30 @@
       "writtenOn": "2024-04-12T23:23:18Z",
       "side": 1,
       "message": "It\u0027s fine to memset(g_pubkey_data, 0, sizeof(g_pubkey_data)) only as the state of the g_key_slot for builtin keys is not meaningful",
+      "range": {
+        "startLine": 114,
+        "startChar": 8,
+        "endLine": 114,
+        "endChar": 63
+      },
+      "revId": "7bfd390f82bcc32df39b6768acf1aa960b55350b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e362d615_1bcdac8a",
+        "filename": "bl2/src/thin_psa_crypto_core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2024-04-15T09:30:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f975a969_6ac585ff",
       "range": {
         "startLine": 114,
         "startChar": 8,
@@ -179,6 +323,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af52a705_26293ed5",
+        "filename": "bl2/src/thin_psa_crypto_core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2024-04-15T09:30:00Z",
+      "side": 1,
+      "message": "With provisioning the raw key material it isn\u0027t possible. Otherwise we could do the same as MCUBoot with MCUBOOT_BUILTIN_KEY disbled: https://github.com/mcu-tools/mcuboot/blob/main/boot/bootutil/include/bootutil/crypto/ecdsa.h#L427\nNow we simly trust the key data that was provisioned, the code doesn\u0027t do any key validation and since only 1 key type is allowed in MCUboot (determined by build config) we can use hardcoded key attributes - no need the discover them at runtime.\nWe could use a descriptor table similar to tfm_builtin_key_loader in the future, it results a better organized code.",
+      "parentUuid": "1c88210d_280e3a3e",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 64
+      },
+      "revId": "7bfd390f82bcc32df39b6768acf1aa960b55350b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c14de3cd_f7c19db1",
@@ -192,6 +360,30 @@
       "writtenOn": "2024-04-12T23:23:18Z",
       "side": 1,
       "message": "Assert here on the range of builtin keys",
+      "range": {
+        "startLine": 325,
+        "startChar": 4,
+        "endLine": 326,
+        "endChar": 35
+      },
+      "revId": "7bfd390f82bcc32df39b6768acf1aa960b55350b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5b0e313_ec87a198",
+        "filename": "bl2/src/thin_psa_crypto_core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2024-04-15T09:30:00Z",
+      "side": 1,
+      "message": "I\u0027ve added the assert for the key_id, however I think it makes sense to do some error handling here, even if \"no error correction available anyway\".\nThe key_id is coming from MCUboot and an inavlid value should be ignored (resulting a failed signature verification) instead of trying to read some data from the OTP (when asserts are not enabled).",
+      "parentUuid": "c14de3cd_f7c19db1",
       "range": {
         "startLine": 325,
         "startChar": 4,
