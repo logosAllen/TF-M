@@ -22,6 +22,30 @@
       },
       "revId": "c1b9cfca5198da5df9a5ae56b216cfbe27e15d36",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10d0f586_3efd7c51",
+        "filename": "platform/ext/target/arm/rse/common/bringup_helpers/rse_bl1_2_image_otp_or_flash.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001122
+      },
+      "writtenOn": "2024-04-16T15:02:11Z",
+      "side": 1,
+      "message": "Thanks for spotting this, fixed!",
+      "parentUuid": "347975d1_0f359493",
+      "range": {
+        "startLine": 38,
+        "startChar": 17,
+        "endLine": 38,
+        "endChar": 27
+      },
+      "revId": "c1b9cfca5198da5df9a5ae56b216cfbe27e15d36",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
