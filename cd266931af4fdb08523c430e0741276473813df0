@@ -16,6 +16,24 @@
       "message": "Please don\u0027t merge.\nI\u0027m working on splitting the tfm_plat_err_t error code between platforms.",
       "revId": "cd266931af4fdb08523c430e0741276473813df0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10e1cbbb_446d2720",
+        "filename": "platform/include/tfm_plat_defs.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001122
+      },
+      "writtenOn": "2024-04-16T13:38:43Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "7b57c763_6ef14a41",
+      "revId": "cd266931af4fdb08523c430e0741276473813df0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
