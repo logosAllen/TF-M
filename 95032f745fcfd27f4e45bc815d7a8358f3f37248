@@ -16,6 +16,24 @@
       "message": "Interesting, I understand this is in one of the startup files? does it affect multiple toolchains?",
       "revId": "95032f745fcfd27f4e45bc815d7a8358f3f37248",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb6d235d_7aa02c0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000830
+      },
+      "writtenOn": "2024-04-16T11:56:13Z",
+      "side": 1,
+      "message": "Only tested with GCC\n\nI believe Clang and IAR handle their copying behind the scenes in __PROGRAM_START - we dont need to do anything there",
+      "parentUuid": "c19f2e84_6bb5d7ed",
+      "revId": "95032f745fcfd27f4e45bc815d7a8358f3f37248",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
