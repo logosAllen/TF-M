@@ -115,6 +115,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3e29ac0_a1c26ec9",
+        "filename": "platform/ext/common/template/crypto_keys.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-04-16T15:13:33Z",
+      "side": 1,
+      "message": "That would work, yes",
+      "parentUuid": "773492e5_76998eeb",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 27
+      },
+      "revId": "2ccef5e12680d52a5ce146ad352a340ce6e2341e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e6d2c9c_8edf91b2",
         "filename": "platform/ext/target/arm/rse/common/crypto_keys.c",
         "patchSetId": 8
