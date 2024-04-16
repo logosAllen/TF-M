@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "347975d1_0f359493",
+        "filename": "platform/ext/target/arm/rse/common/bringup_helpers/rse_bl1_2_image_otp_or_flash.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-04-16T14:39:15Z",
+      "side": 1,
+      "message": "This isn\u0027t valid if the FI protection is actually enabled - `fih_not_eq` can only be used on `fih_int`s.\n\nYou\u0027ll need to use fih_int_encode to create an FIH int, and then if it fails the fih_not_eq you can create a new fih_int with the correct error code",
+      "range": {
+        "startLine": 38,
+        "startChar": 17,
+        "endLine": 38,
+        "endChar": 27
+      },
+      "revId": "c1b9cfca5198da5df9a5ae56b216cfbe27e15d36",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
