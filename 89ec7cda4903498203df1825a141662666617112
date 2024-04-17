@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf763491_a0410784",
+        "filename": "secure_fw/spm/core/psa_api.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-04-17T17:16:35Z",
+      "side": 1,
+      "message": "The change to backend_replying() means that we will now sometimes get here after adding handle to p_replied, leaving us using a freed connection.",
+      "revId": "89ec7cda4903498203df1825a141662666617112",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
