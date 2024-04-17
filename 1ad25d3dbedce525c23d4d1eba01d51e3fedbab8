@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b60a1a13_4b686780",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-04-17T09:02:24Z",
+      "side": 1,
+      "message": "We\u0027ve had issues in the past with trying to re-use bits of the BL2 cmake in BL2. Linking them can have uninteded consequences and be hard to untangle later. Is it possible to instead add a new set of BL1 CP flags?",
+      "revId": "1ad25d3dbedce525c23d4d1eba01d51e3fedbab8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
