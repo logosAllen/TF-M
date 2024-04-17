@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aff4adc2_77400a71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-04-17T10:10:01Z",
+      "side": 1,
+      "message": "the workaround needs to be likely conditioned on a check on the GCC version as the option used in this fix seems not to be available in earlier versions",
+      "revId": "3f3c49ec1f696c93193b2c17dae79297dcde57e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
