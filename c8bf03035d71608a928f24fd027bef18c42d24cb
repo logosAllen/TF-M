@@ -16,6 +16,23 @@
       "message": "Apologies I merged it too soon and had to revert it",
       "revId": "c8bf03035d71608a928f24fd027bef18c42d24cb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cc9c5dc_14b8d691",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-04-17T09:41:46Z",
+      "side": 1,
+      "message": "Reverted and reopened here: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/28137",
+      "revId": "c8bf03035d71608a928f24fd027bef18c42d24cb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
