@@ -5,8 +5,8 @@
  *
  */
 
-#ifndef __RSE_KEY_DERIVATION_H__
-#define __RSE_KEY_DERIVATION_H__
+#ifndef __RSE_KMU_KEYS_H__
+#define __RSE_KMU_KEYS_H__
 
 #include <stdint.h>
 #include <stddef.h>
@@ -29,47 +29,46 @@ int rse_derive_vhuk_seed(uint32_t *vhuk_seed, size_t vhuk_seed_buf_len,
                          size_t *vhuk_seed_size);
 
 /**
- * \brief                     Derive the CPAK seed, and lock in a KMU slot.
+ * \brief                     setup the CPAK seed, and lock in a KMU slot.
  *
- * \param[in]  slot           The KMU slot to derive and lock the seed into.
- *
- * \return                    0 on success, non-zero on error.
- */
-int rse_derive_cpak_seed(enum rse_kmu_slot_id_t slot);
-
-/**
- * \brief                     Derive the DAK seed, and lock in a KMU slot.
- *
- * \param[in]  slot           The KMU slot to derive and lock the seed into.
+ * \param[in]  slot           The KMU slot to setup and lock the seed into.
  *
  * \return                    0 on success, non-zero on error.
  */
-int rse_derive_dak_seed(enum rse_kmu_slot_id_t slot);
+int rse_setup_cpak_seed(void);
 
 /**
- * \brief                     Derive the RoT CDI, and lock in a KMU slot.
+ * \brief                     setup the DAK seed, and lock in a KMU slot.
  *
- * \param[in]  slot           The KMU slot to derive and lock the seed into.
+ * \param[in]  slot           The KMU slot to setup and lock the seed into.
  *
  * \return                    0 on success, non-zero on error.
  */
-int rse_derive_rot_cdi(enum rse_kmu_slot_id_t slot);
+int rse_setup_dak_seed(void);
 
 /**
- * \brief                     Derive the VHUK, and lock in a KMU slot.
+ * \brief                     setup the RoT CDI, and lock in a KMU slot.
+ *
+ * \param[in]  slot           The KMU slot to setup and lock the seed into.
+ *
+ * \return                    0 on success, non-zero on error.
+ */
+int rse_setup_rot_cdi(void);
+
+/**
+ * \brief                     setup the VHUK, and lock in a KMU slot.
  *
  * \param[in]  vhuk_seeds     A buffer containing the seed values.
  * \param[in]  vhuk_seeds_len The size of the vhuk_seeds buffer. This must be
  *                            RSE_AMOUNT * 32 in size.
- * \param[in]  slot           The KMU slot to derive and lock the seed into.
+ * \param[in]  slot           The KMU slot to setup and lock the seed into.
  *
  * \return                    0 on success, non-zero on error.
  */
-int rse_derive_vhuk(const uint8_t *vhuk_seeds, size_t vhuk_seeds_len,
-                    enum rse_kmu_slot_id_t slot);
+int rse_setup_vhuk(const uint8_t *vhuk_seeds, size_t vhuk_seeds_len);
 
 /**
- * \brief                     Derive the session key, and lock into two KMU
+ * \brief                     setup the session key, and lock into two KMU
  *                            slots.
  *
  * \note                      Due to a limitation in KMU key export, keys used
@@ -80,15 +79,14 @@ int rse_derive_vhuk(const uint8_t *vhuk_seeds, size_t vhuk_seeds_len,
  * \param[in]  ivs            A buffer containing the iv values.
  * \param[in]  ivs_len        The size of the ivs buffer. This must be
  *                            RSE_AMOUNT * 32 in size.
- * \param[in]  slot           The KMU slot to derive and lock the seed into.
+ * \param[in]  slot           The KMU slot to setup and lock the seed into.
  *
  * \return                    0 on success, non-zero on error.
  */
-int rse_derive_session_key(const uint8_t *ivs, size_t ivs_len,
-                           enum rse_kmu_slot_id_t slot);
+int rse_setup_session_key(const uint8_t *ivs, size_t ivs_len);
 
 /**
- * \brief                     Derive the CM provisioning key, and lock into two
+ * \brief                     setup the CM provisioning key, and lock into two
  *                            KMU slots.
  *
  * \note                      Due to a limitation in KMU key export, keys used
@@ -96,14 +94,14 @@ int rse_derive_session_key(const uint8_t *ivs, size_t ivs_len,
  *                            slots used will be `slot` and `slot + 1`. It is
  *                            invalid for `slot` to be `KMU_USER_SLOT_MAX`
  *
- * \param[in]  slot           The KMU slot to derive and lock the seed into.
+ * \param[in]  slot           The KMU slot to setup and lock the seed into.
  *
  * \return                    0 on success, non-zero on error.
  */
-int rse_derive_cm_provisioning_key(enum rse_kmu_slot_id_t slot);
+int rse_setup_cm_provisioning_key(void);
 
 /**
- * \brief                     Derive the DM provisioning key, and lock into two
+ * \brief                     setup the DM provisioning key, and lock into two
  *                            KMU slots.
  *
  * \note                      Due to a limitation in KMU key export, keys used
@@ -111,14 +109,30 @@ int rse_derive_cm_provisioning_key(enum rse_kmu_slot_id_t slot);
  *                            slots used will be `slot` and `slot + 1`. It is
  *                            invalid for `slot` to be `KMU_USER_SLOT_MAX`
  *
- * \param[in]  slot           The KMU slot to derive and lock the seed into.
+ * \param[in]  slot           The KMU slot to setup and lock the seed into.
  *
  * \return                    0 on success, non-zero on error.
  */
-int rse_derive_dm_provisioning_key(enum rse_kmu_slot_id_t slot);
+int rse_setup_dm_provisioning_key(void);
+
+/**
+ * \brief                     Setup the runtime secure image decryption key, and
+ *                            lock in a KMU slot.
+ *
+ * \return                    0 on success, non-zero on error.
+ */
+int rse_setup_runtime_secure_image_encryption_key();
+
+/**
+ * \brief                     Setup the runtime non-secure image decryption key,
+ *                            and lock in a KMU slot.
+ *
+ * \return                    0 on success, non-zero on error.
+ */
+int rse_setup_runtime_non_secure_image_encryption_key(void);
 
 #ifdef __cplusplus
 }
 #endif
 
-#endif /* __RSE_KEY_DERIVATION_H__ */
+#endif /* __RSE_KMU_KEYS_H__ */
