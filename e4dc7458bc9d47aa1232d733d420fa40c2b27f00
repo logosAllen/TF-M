@@ -1,0 +1,504 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d3b952c_5280e370",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-04-18T16:59:11Z",
+      "side": 1,
+      "message": "A bunch of minor stuff, but this is definitely a good addition overall",
+      "revId": "e4dc7458bc9d47aa1232d733d420fa40c2b27f00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6472fbf_ccfee370",
+        "filename": "docs/releases/release_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-04-18T16:59:11Z",
+      "side": 1,
+      "message": "Too many \"with\"s.\n\nalso, I wonder if \"will be synchronized with\" is slightly easier to read",
+      "range": {
+        "startLine": 91,
+        "startChar": 43,
+        "endLine": 91,
+        "endChar": 52
+      },
+      "revId": "e4dc7458bc9d47aa1232d733d420fa40c2b27f00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a5a2bb6_3e261880",
+        "filename": "docs/releases/release_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-04-18T16:59:11Z",
+      "side": 1,
+      "message": "Two lines later you use \"codebase\". You should probably pick one or the other.",
+      "range": {
+        "startLine": 96,
+        "startChar": 48,
+        "endLine": 96,
+        "endChar": 57
+      },
+      "revId": "e4dc7458bc9d47aa1232d733d420fa40c2b27f00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbbfe1d2_5cffb2a9",
+        "filename": "docs/releases/release_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-04-18T16:59:11Z",
+      "side": 1,
+      "message": "Missing \".\"?",
+      "range": {
+        "startLine": 98,
+        "startChar": 48,
+        "endLine": 98,
+        "endChar": 61
+      },
+      "revId": "e4dc7458bc9d47aa1232d733d420fa40c2b27f00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ed381b2_e4fff7b0",
+        "filename": "docs/releases/release_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-04-18T16:59:11Z",
+      "side": 1,
+      "message": "Missing \"is\"?",
+      "range": {
+        "startLine": 110,
+        "startChar": 33,
+        "endLine": 110,
+        "endChar": 52
+      },
+      "revId": "e4dc7458bc9d47aa1232d733d420fa40c2b27f00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ca02a24_c83bc359",
+        "filename": "docs/releases/release_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-04-18T16:59:11Z",
+      "side": 1,
+      "message": "Missing \"is\"?",
+      "range": {
+        "startLine": 122,
+        "startChar": 15,
+        "endLine": 122,
+        "endChar": 30
+      },
+      "revId": "e4dc7458bc9d47aa1232d733d420fa40c2b27f00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8a1d5d7_eeba51ff",
+        "filename": "docs/releases/release_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-04-18T16:59:11Z",
+      "side": 1,
+      "message": "-\u003e \"remain\"",
+      "range": {
+        "startLine": 123,
+        "startChar": 67,
+        "endLine": 123,
+        "endChar": 74
+      },
+      "revId": "e4dc7458bc9d47aa1232d733d420fa40c2b27f00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9bbad01_a8dd14d5",
+        "filename": "docs/releases/release_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-04-18T16:59:11Z",
+      "side": 1,
+      "message": "Missing \"the\"?",
+      "range": {
+        "startLine": 123,
+        "startChar": 29,
+        "endLine": 123,
+        "endChar": 39
+      },
+      "revId": "e4dc7458bc9d47aa1232d733d420fa40c2b27f00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "713cdd69_0356cc83",
+        "filename": "docs/releases/release_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-04-18T16:59:11Z",
+      "side": 1,
+      "message": "-\u003e \"i.e.\"?",
+      "range": {
+        "startLine": 129,
+        "startChar": 58,
+        "endLine": 129,
+        "endChar": 63
+      },
+      "revId": "e4dc7458bc9d47aa1232d733d420fa40c2b27f00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7f664cd_9101d6d4",
+        "filename": "docs/releases/release_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-04-18T16:59:11Z",
+      "side": 1,
+      "message": "Missing \"is\"?",
+      "range": {
+        "startLine": 130,
+        "startChar": 11,
+        "endLine": 130,
+        "endChar": 28
+      },
+      "revId": "e4dc7458bc9d47aa1232d733d420fa40c2b27f00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a829093b_b114ab0d",
+        "filename": "docs/releases/release_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-04-18T16:59:11Z",
+      "side": 1,
+      "message": "Missing \"is\"?",
+      "range": {
+        "startLine": 202,
+        "startChar": 26,
+        "endLine": 202,
+        "endChar": 53
+      },
+      "revId": "e4dc7458bc9d47aa1232d733d420fa40c2b27f00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13197e77_931a5f68",
+        "filename": "docs/releases/release_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-04-18T16:59:11Z",
+      "side": 1,
+      "message": "-\u003e\"resulting\"",
+      "range": {
+        "startLine": 208,
+        "startChar": 58,
+        "endLine": 208,
+        "endChar": 66
+      },
+      "revId": "e4dc7458bc9d47aa1232d733d420fa40c2b27f00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffdc6ccf_00bf569f",
+        "filename": "docs/releases/release_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-04-18T16:59:11Z",
+      "side": 1,
+      "message": "-\u003e \"platforms\"?",
+      "range": {
+        "startLine": 214,
+        "startChar": 2,
+        "endLine": 214,
+        "endChar": 7
+      },
+      "revId": "e4dc7458bc9d47aa1232d733d420fa40c2b27f00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31a0d10a_791ef544",
+        "filename": "docs/releases/release_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-04-18T16:59:11Z",
+      "side": 1,
+      "message": "missing \"the\"?",
+      "range": {
+        "startLine": 216,
+        "startChar": 48,
+        "endLine": 216,
+        "endChar": 57
+      },
+      "revId": "e4dc7458bc9d47aa1232d733d420fa40c2b27f00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6819d50c_8645edbf",
+        "filename": "docs/releases/release_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-04-18T16:59:11Z",
+      "side": 1,
+      "message": "-\u003e \"other than\"?",
+      "range": {
+        "startLine": 216,
+        "startChar": 13,
+        "endLine": 216,
+        "endChar": 16
+      },
+      "revId": "e4dc7458bc9d47aa1232d733d420fa40c2b27f00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38b4098d_fec7141f",
+        "filename": "docs/releases/release_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-04-18T16:59:11Z",
+      "side": 1,
+      "message": "Remove?",
+      "range": {
+        "startLine": 224,
+        "startChar": 42,
+        "endLine": 224,
+        "endChar": 49
+      },
+      "revId": "e4dc7458bc9d47aa1232d733d420fa40c2b27f00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25a59fb3_d3b14398",
+        "filename": "docs/releases/release_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-04-18T16:59:11Z",
+      "side": 1,
+      "message": "Maybe \"in the form of a hot fix followed by a new minor release\"?",
+      "range": {
+        "startLine": 225,
+        "startChar": 34,
+        "endLine": 226,
+        "endChar": 22
+      },
+      "revId": "e4dc7458bc9d47aa1232d733d420fa40c2b27f00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b8e55b1_5692d29d",
+        "filename": "docs/releases/release_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-04-18T16:59:11Z",
+      "side": 1,
+      "message": "-\u003e \"month\"",
+      "range": {
+        "startLine": 230,
+        "startChar": 65,
+        "endLine": 230,
+        "endChar": 71
+      },
+      "revId": "e4dc7458bc9d47aa1232d733d420fa40c2b27f00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19692709_89ebba43",
+        "filename": "docs/releases/release_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-04-18T16:59:11Z",
+      "side": 1,
+      "message": "-\u003e \"but is expected to be\"?",
+      "range": {
+        "startLine": 230,
+        "startChar": 44,
+        "endLine": 230,
+        "endChar": 53
+      },
+      "revId": "e4dc7458bc9d47aa1232d733d420fa40c2b27f00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e533e064_47741b0b",
+        "filename": "docs/releases/release_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-04-18T16:59:11Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 232,
+        "startChar": 45,
+        "endLine": 232,
+        "endChar": 46
+      },
+      "revId": "e4dc7458bc9d47aa1232d733d420fa40c2b27f00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa53cdfb_ea04c513",
+        "filename": "docs/releases/release_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-04-18T16:59:11Z",
+      "side": 1,
+      "message": "Missing \"a\"",
+      "range": {
+        "startLine": 234,
+        "startChar": 31,
+        "endLine": 234,
+        "endChar": 42
+      },
+      "revId": "e4dc7458bc9d47aa1232d733d420fa40c2b27f00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24c97364_02ef8e23",
+        "filename": "docs/releases/release_process.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-04-18T16:59:11Z",
+      "side": 1,
+      "message": "-\u003e 2024?",
+      "range": {
+        "startLine": 239,
+        "startChar": 20,
+        "endLine": 239,
+        "endChar": 24
+      },
+      "revId": "e4dc7458bc9d47aa1232d733d420fa40c2b27f00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
