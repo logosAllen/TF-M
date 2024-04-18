@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0048109d_3b90df81",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-04-18T08:16:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "719e474e_0d9cdc55",
+      "range": {
+        "startLine": 9,
+        "startChar": 2,
+        "endLine": 9,
+        "endChar": 55
+      },
+      "revId": "1df100aa23af7f741c5295e3fa797bef5d4f2b0b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "696cfa4a_d3903748",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "https://git.trustedfirmware.org/TF-M/trusted-firmware-m/+/1df100aa23af7f741c5295e3fa797bef5d4f2b0b/config/extra_build_config.cmake#24 - there is modification of TFM_EXTRA_GENERATED_FILE_LIST_PATH to add an common https://git.trustedfirmware.org/TF-M/trusted-firmware-m/+/1df100aa23af7f741c5295e3fa797bef5d4f2b0b/platform/ext/common/generated_file_list.yaml\n\nCommit message has been updated.",
       "parentUuid": "696cfa4a_d3903748",
+      "revId": "1df100aa23af7f741c5295e3fa797bef5d4f2b0b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6abfd5df_9053c4f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-04-18T08:16:33Z",
+      "side": 1,
+      "message": "Thanks for pointing me to this. Could you please rebase the change as well as there is a conflict now?",
+      "parentUuid": "96bc3c8c_241be10f",
       "revId": "1df100aa23af7f741c5295e3fa797bef5d4f2b0b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
