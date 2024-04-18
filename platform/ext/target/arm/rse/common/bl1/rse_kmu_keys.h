@@ -121,7 +121,7 @@ int rse_setup_dm_provisioning_key(void);
  *
  * \return                    0 on success, non-zero on error.
  */
-int rse_setup_runtime_secure_image_encryption_key();
+int rse_setup_runtime_secure_image_encryption_key(void);
 
 /**
  * \brief                     Setup the runtime non-secure image decryption key,
@@ -130,6 +130,14 @@ int rse_setup_runtime_secure_image_encryption_key();
  * \return                    0 on success, non-zero on error.
  */
 int rse_setup_runtime_non_secure_image_encryption_key(void);
+
+/**
+ * \brief                     Setup the CC3XX PKA SRAM encryption key, and lock
+ *                            into a KMU slot.
+ *
+ * \return                    0 on success, non-zero on error.
+ */
+int rse_setup_cc3xx_pka_sram_encryption_key(void);
 
 #ifdef __cplusplus
 }
