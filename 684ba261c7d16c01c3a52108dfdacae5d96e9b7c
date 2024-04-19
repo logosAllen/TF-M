@@ -46,6 +46,30 @@
       },
       "revId": "684ba261c7d16c01c3a52108dfdacae5d96e9b7c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c329d2a4_593310c7",
+        "filename": "config/profile/profile_medium_arotless.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-04-19T17:13:16Z",
+      "side": 0,
+      "message": "I think the rationale for this check here is just to have a more meaningful error message rather than the standard check config error messages. But probably it\u0027s not that _more_ meaningful, agree.",
+      "parentUuid": "7f750301_1be9a3b0",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 44
+      },
+      "revId": "684ba261c7d16c01c3a52108dfdacae5d96e9b7c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
