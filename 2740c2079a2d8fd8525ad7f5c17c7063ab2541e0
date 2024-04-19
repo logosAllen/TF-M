@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3bf3c1d_33dc382c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-04-19T15:22:04Z",
+      "side": 1,
+      "message": "https://trustedfirmware-m.readthedocs.io/en/latest/configuration/profiles/tfm_profile_medium_arot-less.html says \"If the platform doesn’t support secure update functionalities, FWU service will be disabled automatically. A warning will be thrown out during build.\" - is that actually true (before or after this patch)?",
+      "revId": "2740c2079a2d8fd8525ad7f5c17c7063ab2541e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
