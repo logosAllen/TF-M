@@ -22,6 +22,30 @@
       },
       "revId": "684ba261c7d16c01c3a52108dfdacae5d96e9b7c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f750301_1be9a3b0",
+        "filename": "config/profile/profile_medium_arotless.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000830
+      },
+      "writtenOn": "2024-04-19T13:43:49Z",
+      "side": 0,
+      "message": "\u003e so check_config will emit an error only if: TFM_PARTITION_FIRMWARE_UPDATE is set to ON and PLATFORM_HAS_FIRMWARE_UPDATE_SUPPORT is OFF ?\n\nYes - correct\n\n\u003e Can we have this check here be conditioned on if (TFM_PARTITION_FIRMWARE_UPDATE \u003d\u003d ON) {} ?\n\nYes, but I don\u0027t see why would we add this check here if it is already present in check_config.cmake. Anyway user will get an error before build is started",
+      "parentUuid": "b3a6a4d3_847d97d6",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 44
+      },
+      "revId": "684ba261c7d16c01c3a52108dfdacae5d96e9b7c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
