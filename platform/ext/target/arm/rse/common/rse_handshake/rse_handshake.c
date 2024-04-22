@@ -95,7 +95,8 @@ static int32_t header_init(struct rse_handshake_msg *msg,
         return err;
 
     err = cc3xx_lowlevel_rng_get_random((uint8_t *)&msg->header.ccm_iv,
-                                        sizeof(msg->header.ccm_iv));
+                                        sizeof(msg->header.ccm_iv),
+                                        CC3XX_RNG_CRYPTOGRAPHICALLY_SECURE);
     if (err != 0) {
         return err;
     }
@@ -271,7 +272,8 @@ static int32_t calculate_session_key_client(uint32_t rse_id)
     struct rse_handshake_msg msg;
 
     /* Calculate our session key */
-    err = cc3xx_lowlevel_rng_get_random((uint8_t *)session_key_iv, SESSION_KEY_IV_SIZE);
+    err = cc3xx_lowlevel_rng_get_random((uint8_t *)session_key_iv, SESSION_KEY_IV_SIZE,
+                                        CC3XX_RNG_CRYPTOGRAPHICALLY_SECURE);
     if (err) {
         return err;
     }
@@ -313,7 +315,8 @@ static int32_t exchange_vhuk_seeds_client(uint32_t rse_id, uint32_t *vhuk_seeds_
     struct rse_handshake_msg msg;
 
     /* Calculate our VHUK contribution key */
-    err = cc3xx_lowlevel_rng_get_random((uint8_t *)vhuk_seed, VHUK_SEED_SIZE);
+    err = cc3xx_lowlevel_rng_get_random((uint8_t *)vhuk_seed, VHUK_SEED_SIZE,
+                                        CC3XX_RNG_CRYPTOGRAPHICALLY_SECURE);
     if (err) {
         return err;
     }
@@ -374,7 +377,8 @@ static int32_t calculate_session_key_server()
     struct rse_handshake_msg msg;
 
     /* Calculate the session key for RSE 0 */
-    err = cc3xx_lowlevel_rng_get_random((uint8_t *)session_key_ivs, SESSION_KEY_IV_SIZE);
+    err = cc3xx_lowlevel_rng_get_random((uint8_t *)session_key_ivs, SESSION_KEY_IV_SIZE,
+                                        CC3XX_RNG_CRYPTOGRAPHICALLY_SECURE);
     if (err) {
         return err;
     }
