@@ -16,6 +16,184 @@
       "message": "Many thanks, Chris for the detailed review.",
       "revId": "cf868b846eea897d42f30ef75597090f6c3edf3c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10f1ddd7_adb62d8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-04-22T11:43:28Z",
+      "side": 1,
+      "message": "just minor comments on formatting and wording, otherwise LGTM!",
+      "revId": "cf868b846eea897d42f30ef75597090f6c3edf3c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2559fa4_e6f3e67b",
+        "filename": "docs/releases/release_process.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-04-22T11:43:28Z",
+      "side": 1,
+      "message": "Mbed TLS (i.e. with a space)",
+      "range": {
+        "startLine": 92,
+        "startChar": 1,
+        "endLine": 92,
+        "endChar": 8
+      },
+      "revId": "cf868b846eea897d42f30ef75597090f6c3edf3c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48a9856d_bcbc765c",
+        "filename": "docs/releases/release_process.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-04-22T11:43:28Z",
+      "side": 1,
+      "message": "suggest:\"to be aligned with LTS releases cadence. Mbed TLS is used as the default cryptography library by the TF-M Crypto service.\"",
+      "range": {
+        "startLine": 93,
+        "startChar": 8,
+        "endLine": 93,
+        "endChar": 48
+      },
+      "revId": "cf868b846eea897d42f30ef75597090f6c3edf3c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3017426a_aa4a0911",
+        "filename": "docs/releases/release_process.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-04-22T11:43:28Z",
+      "side": 1,
+      "message": "no need for a newline here",
+      "range": {
+        "startLine": 95,
+        "startChar": 20,
+        "endLine": 96,
+        "endChar": 11
+      },
+      "revId": "cf868b846eea897d42f30ef75597090f6c3edf3c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "688247a6_ce319b5a",
+        "filename": "docs/releases/release_process.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-04-22T11:43:28Z",
+      "side": 1,
+      "message": "has",
+      "range": {
+        "startLine": 97,
+        "startChar": 38,
+        "endLine": 97,
+        "endChar": 41
+      },
+      "revId": "cf868b846eea897d42f30ef75597090f6c3edf3c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "227ef946_4a0865d7",
+        "filename": "docs/releases/release_process.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-04-22T11:43:28Z",
+      "side": 1,
+      "message": "this is redundant",
+      "range": {
+        "startLine": 99,
+        "startChar": 60,
+        "endLine": 99,
+        "endChar": 69
+      },
+      "revId": "cf868b846eea897d42f30ef75597090f6c3edf3c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd34fb40_b686fd01",
+        "filename": "docs/releases/release_process.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-04-22T11:43:28Z",
+      "side": 1,
+      "message": "newline too early here as well",
+      "range": {
+        "startLine": 105,
+        "startChar": 60,
+        "endLine": 105,
+        "endChar": 63
+      },
+      "revId": "cf868b846eea897d42f30ef75597090f6c3edf3c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3874434_1e7dee88",
+        "filename": "docs/releases/release_process.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-04-22T11:43:28Z",
+      "side": 1,
+      "message": "better to write as \"a selected reference platform\"",
+      "range": {
+        "startLine": 107,
+        "startChar": 11,
+        "endLine": 107,
+        "endChar": 12
+      },
+      "revId": "cf868b846eea897d42f30ef75597090f6c3edf3c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
