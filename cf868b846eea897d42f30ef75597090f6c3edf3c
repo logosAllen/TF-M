@@ -83,6 +83,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b54592d_abb2a070",
+        "filename": "docs/releases/release_process.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-04-22T11:48:21Z",
+      "side": 1,
+      "message": "actually \"to be aligned with LTS releases cadence.\" is redundant as well. Just remove it, and keep the \"...project. Mbed TLS is used as the default cryptography library by the TF-M Crypto service.\"",
+      "parentUuid": "48a9856d_bcbc765c",
+      "range": {
+        "startLine": 93,
+        "startChar": 8,
+        "endLine": 93,
+        "endChar": 48
+      },
+      "revId": "cf868b846eea897d42f30ef75597090f6c3edf3c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3017426a_aa4a0911",
         "filename": "docs/releases/release_process.rst",
         "patchSetId": 2
