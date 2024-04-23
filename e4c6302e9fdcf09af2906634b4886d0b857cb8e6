@@ -46,6 +46,30 @@
       },
       "revId": "e4c6302e9fdcf09af2906634b4886d0b857cb8e6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1d4a934_860497f9",
+        "filename": "lib/fih/inc/fih.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1001122
+      },
+      "writtenOn": "2024-04-23T10:49:59Z",
+      "side": 1,
+      "message": "As discussed, it\u0027s fine to propagate error codes instead of overriding it.",
+      "parentUuid": "074d099a_4e6c45ea",
+      "range": {
+        "startLine": 459,
+        "startChar": 0,
+        "endLine": 459,
+        "endChar": 2
+      },
+      "revId": "e4c6302e9fdcf09af2906634b4886d0b857cb8e6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
