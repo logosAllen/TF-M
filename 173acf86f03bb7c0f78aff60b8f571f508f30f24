@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c90c0ca3_8007d60f",
+        "filename": "secure_fw/spm/core/tfm_multi_core.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-04-23T13:53:15Z",
+      "side": 1,
+      "message": "It should have \u003cstdint.h\u003e as well, not sure why that one doesn\u0027t cause an error...",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 7
+      },
+      "revId": "173acf86f03bb7c0f78aff60b8f571f508f30f24",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
