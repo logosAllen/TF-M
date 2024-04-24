@@ -31,6 +31,7 @@ static enum tfm_plat_err_t initialize_mhu(void)
 {
     enum mhu_error_t err;
 
+#ifdef MHU_AP_MONITOR_TO_RSE
     err = mhu_init_sender(&MHU_RSE_TO_AP_MONITOR_DEV);
     if (err != MHU_ERR_NONE) {
         SPMLOG_ERRMSGVAL("[COMMS] RSE to AP_MONITOR MHU driver init failed: ",
@@ -44,6 +45,7 @@ static enum tfm_plat_err_t initialize_mhu(void)
                          err);
         return TFM_PLAT_ERR_SYSTEM_ERR;
     }
+#endif /* MHU_AP_MONITOR_TO_RSE */
 
 #ifdef MHU_RSE_TO_AP_NS
     err = mhu_init_sender(&MHU_RSE_TO_AP_NS_DEV);
@@ -137,6 +139,50 @@ out_return_err:
     return err;
 }
 
+static void enable_mailbox_irqs(void)
+{
+#if RSE_MHU_AMOUNT > 0
+    NVIC_EnableIRQ(MAILBOX_IRQ_0);
+#endif
+#if RSE_MHU_AMOUNT > 1
+    NVIC_EnableIRQ(MAILBOX_IRQ_1);
+#endif
+#if RSE_MHU_AMOUNT > 2
+    NVIC_EnableIRQ(MAILBOX_IRQ_2);
+#endif
+#if RSE_MHU_AMOUNT > 3
+    NVIC_EnableIRQ(MAILBOX_IRQ_3);
+#endif
+#if RSE_MHU_AMOUNT > 4
+    NVIC_EnableIRQ(MAILBOX_IRQ_4);
+#endif
+#if RSE_MHU_AMOUNT > 5
+    NVIC_EnableIRQ(MAILBOX_IRQ_5);
+#endif
+}
+
+static void disable_mailbox_irqs(void)
+{
+#if RSE_MHU_AMOUNT > 0
+    NVIC_DisableIRQ(MAILBOX_IRQ_0);
+#endif
+#if RSE_MHU_AMOUNT > 1
+    NVIC_DisableIRQ(MAILBOX_IRQ_1);
+#endif
+#if RSE_MHU_AMOUNT > 2
+    NVIC_DisableIRQ(MAILBOX_IRQ_2);
+#endif
+#if RSE_MHU_AMOUNT > 3
+    NVIC_DisableIRQ(MAILBOX_IRQ_3);
+#endif
+#if RSE_MHU_AMOUNT > 4
+    NVIC_DisableIRQ(MAILBOX_IRQ_4);
+#endif
+#if RSE_MHU_AMOUNT > 5
+    NVIC_DisableIRQ(MAILBOX_IRQ_5);
+#endif
+}
+
 enum tfm_plat_err_t tfm_multi_core_hal_reply(struct client_request_t *req)
 {
     enum tfm_plat_err_t err;
@@ -147,7 +193,7 @@ enum tfm_plat_err_t tfm_multi_core_hal_reply(struct client_request_t *req)
      * MHU interrupts must be disabled to prevent concurrent accesses by
      * tfm_multi_core_hal_receive().
      */
-    NVIC_DisableIRQ(MAILBOX_IRQ);
+    disable_mailbox_irqs();
 
     if (!is_valid_chunk_data_in_pool(req_pool, (uint8_t *)req)) {
         err = TFM_PLAT_ERR_SYSTEM_ERR;
@@ -172,7 +218,7 @@ enum tfm_plat_err_t tfm_multi_core_hal_reply(struct client_request_t *req)
 out_free_req:
     tfm_pool_free(req_pool, req);
 out:
-    NVIC_EnableIRQ(MAILBOX_IRQ);
+    enable_mailbox_irqs();
     return err;
 }
 

@@ -23,8 +23,8 @@
   "client_id_limit": "-0x04000000",
   "irqs": [
     {
-      "source": "MAILBOX_IRQ",
-      "name": "MAILBOX_INTERRUPT",
+      "source": "MAILBOX_IRQ_0",
+      "name": "MAILBOX_INTERRUPT_0",
       "handling": "SLIH",
       "client_id_base": "-0x0400ffff",
       "client_id_limit": "-0x04000000",
@@ -35,6 +35,55 @@
       "handling": "SLIH",
       "client_id_base": "-0x0800ffff",
       "client_id_limit": "-0x08000000",
-    }
+    },
+    {
+      "source": "MAILBOX_IRQ_2",
+      "name": "MAILBOX_INTERRUPT_2",
+      "handling": "SLIH",
+      "client_id_base": "-0x0c00ffff",
+      "client_id_limit": "-0x0c000000",
+    },
+    {
+      "source": "MAILBOX_IRQ_3",
+      "name": "MAILBOX_INTERRUPT_3",
+      "handling": "SLIH",
+      "client_id_base": "-0x1000ffff",
+      "client_id_limit": "-0x10000000",
+    },
+    {
+      "source": "MAILBOX_IRQ_4",
+      "name": "MAILBOX_INTERRUPT_4",
+      "handling": "SLIH",
+      "client_id_base": "-0x1800ffff",
+      "client_id_limit": "-0x18000000",
+    },
+    {
+      "source": "MAILBOX_IRQ_5",
+      "name": "MAILBOX_INTERRUPT_5",
+      "handling": "SLIH",
+      "client_id_base": "-0x1c00ffff",
+      "client_id_limit": "-0x1c000000",
+    },
+    {
+      "source": "MAILBOX_IRQ_6",
+      "name": "MAILBOX_INTERRUPT_6",
+      "handling": "SLIH",
+      "client_id_base": "-0x2000ffff",
+      "client_id_limit": "-0x20000000",
+    },
+    {
+      "source": "MAILBOX_IRQ_7",
+      "name": "MAILBOX_INTERRUPT_7",
+      "handling": "SLIH",
+      "client_id_base": "-0x2400ffff",
+      "client_id_limit": "-0x24000000",
+    },
+    {
+      "source": "MAILBOX_IRQ_8",
+      "name": "MAILBOX_INTERRUPT_8",
+      "handling": "SLIH",
+      "client_id_base": "-0x2800ffff",
+      "client_id_limit": "-0x28000000",
+    },
   ],
 }

@@ -104,3 +104,16 @@ struct mhu_v2_x_dev_t MHU_RSE_TO_SCP_DEV = {
     MHU2_SENDER_BASE_S,
     MHU_V2_X_SENDER_FRAME};
 #endif
+
+
+void *mhu_id_to_mhu_sender_dev[RSE_MHU_AMOUNT] = {
+#ifdef MHU_AP_MONITOR_TO_RSE
+    [0] = &MHU_RSE_TO_AP_MONITOR_DEV,
+#endif /* MHU_AP_MONITOR_TO_RSE */
+};
+
+void *mhu_id_to_mhu_receiver_dev[RSE_MHU_AMOUNT] = {
+#ifdef MHU_AP_MONITOR_TO_RSE
+    [0] = &MHU_AP_MONITOR_TO_RSE_DEV,
+#endif /* MHU_AP_MONITOR_TO_RSE */
+};

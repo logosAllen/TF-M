@@ -39,6 +39,7 @@
 #define CFI_S
 
 /* MHU */
+#define RSE_MHU_AMOUNT 3
 #define MHU_AP_MONITOR_TO_RSE
 #define MHU_RSE_TO_AP_MONITOR
 #define MHU_AP_NS_TO_RSE

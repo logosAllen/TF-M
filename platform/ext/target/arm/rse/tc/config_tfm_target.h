@@ -28,13 +28,13 @@
 #undef MAILBOX_SIGNAL_GET_ACTIVE
 #endif /* MAILBOX_ENABLE_INTERRUPTS */
 #define MAILBOX_ENABLE_INTERRUPTS() \
-                        psa_irq_enable(MAILBOX_INTERRUPT_SIGNAL); \
+                        psa_irq_enable(MAILBOX_INTERRUPT_0_SIGNAL); \
                         psa_irq_enable(MAILBOX_INTERRUPT_1_SIGNAL)
 #define MAILBOX_SIGNAL_IS_ACTIVE(signals) \
-                        (((signals) & MAILBOX_INTERRUPT_SIGNAL) || \
+                        (((signals) & MAILBOX_INTERRUPT_0_SIGNAL) || \
                          ((signals) & MAILBOX_INTERRUPT_1_SIGNAL))
 #define MAILBOX_SIGNAL_GET_ACTIVE(signals) \
-                        (((signals) & MAILBOX_INTERRUPT_SIGNAL) ? \
-                         MAILBOX_INTERRUPT_SIGNAL : MAILBOX_INTERRUPT_1_SIGNAL)
+                        (((signals) & MAILBOX_INTERRUPT_0_SIGNAL) ? \
+                         MAILBOX_INTERRUPT_0_SIGNAL : MAILBOX_INTERRUPT_1_SIGNAL)
 
 #endif /* __CONFIG_TFM_TARGET_H__ */

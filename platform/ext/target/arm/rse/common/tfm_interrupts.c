@@ -43,96 +43,176 @@ enum tfm_hal_status_t tfm_timer0_irq_init(void *p_pt,
 }
 
 #ifdef TFM_MULTI_CORE_TOPOLOGY
-static struct irq_t mbox_irq_info[2] = {0};
+enum _IRQn_Type mhu_id_to_mailbox_irq[] = {
+    CMU_MHU0_Receiver_IRQn,
+    CMU_MHU1_Receiver_IRQn,
+    CMU_MHU2_Receiver_IRQn,
+    CMU_MHU3_Receiver_IRQn,
+    CMU_MHU4_Receiver_IRQn,
+    CMU_MHU5_Receiver_IRQn,
+    CMU_MHU6_Receiver_IRQn,
+    CMU_MHU7_Receiver_IRQn,
+    CMU_MHU8_Receiver_IRQn,
+};
 
-/* Platform specific inter-processor communication interrupt handler. */
+static struct irq_t mbox_irq_info[RSE_MHU_AMOUNT] = {0};
+
+extern void *mhu_id_to_mhu_receiver_dev[];
+extern void *mhu_id_to_mhu_sender_dev[];
+
+enum tfm_hal_status_t rse_mailbox_irq_init(void *p_pt,
+                                           const struct irq_load_info_t *p_ildi,
+                                           uint32_t mhu_idx)
+{
+    /* If we can't set up the IRQ (either because this RSE doesn't use that
+     * many, or because it's not mapped to a device, then disable it.
+     */
+    if (mhu_idx >= RSE_MHU_AMOUNT
+     || mhu_id_to_mhu_sender_dev[mhu_idx] == NULL
+     || mhu_id_to_mhu_receiver_dev[mhu_idx] == NULL) {
+        NVIC_DisableIRQ(mhu_id_to_mailbox_irq[mhu_idx]);
+        return TFM_HAL_SUCCESS;
+    }
+
+    mbox_irq_info[mhu_idx].p_pt = p_pt;
+    mbox_irq_info[mhu_idx].p_ildi = p_ildi;
+
+    /* Set MHU interrupt priority to the same as PendSV (the lowest)
+     * TODO: Consider advantages/disadvantages of setting it one higher
+     */
+    NVIC_SetPriority(mhu_id_to_mailbox_irq[mhu_idx], NVIC_GetPriority(PendSV_IRQn));
+
+    /* CMU_MHU<n> is a secure peripheral, so its IRQs have to target S state */
+    NVIC_ClearTargetState(mhu_id_to_mailbox_irq[mhu_idx]);
+    NVIC_DisableIRQ(mhu_id_to_mailbox_irq[mhu_idx]);
+
+    if (tfm_multi_core_register_client_id_range(mhu_id_to_mhu_receiver_dev[mhu_idx],
+                                                p_ildi->client_id_base,
+                                                p_ildi->client_id_limit)
+        != SPM_SUCCESS) {
+        return TFM_HAL_ERROR_INVALID_INPUT;
+    }
+    return TFM_HAL_SUCCESS;
+}
+
+enum tfm_hal_status_t mailbox_irq_0_init(void *p_pt,
+                                         const struct irq_load_info_t *p_ildi)
+{
+    return rse_mailbox_irq_init(p_pt, p_ildi, 0);
+}
+
+enum tfm_hal_status_t mailbox_irq_1_init(void *p_pt,
+                                         const struct irq_load_info_t *p_ildi)
+{
+    return rse_mailbox_irq_init(p_pt, p_ildi, 1);
+}
+
+enum tfm_hal_status_t mailbox_irq_2_init(void *p_pt,
+                                         const struct irq_load_info_t *p_ildi)
+{
+    return rse_mailbox_irq_init(p_pt, p_ildi, 2);
+}
+
+enum tfm_hal_status_t mailbox_irq_3_init(void *p_pt,
+                                         const struct irq_load_info_t *p_ildi)
+{
+    return rse_mailbox_irq_init(p_pt, p_ildi, 3);
+}
+
+enum tfm_hal_status_t mailbox_irq_4_init(void *p_pt,
+                                         const struct irq_load_info_t *p_ildi)
+{
+    return rse_mailbox_irq_init(p_pt, p_ildi, 4);
+}
+
+enum tfm_hal_status_t mailbox_irq_5_init(void *p_pt,
+                                         const struct irq_load_info_t *p_ildi)
+{
+    return rse_mailbox_irq_init(p_pt, p_ildi, 5);
+}
+
+enum tfm_hal_status_t mailbox_irq_6_init(void *p_pt,
+                                         const struct irq_load_info_t *p_ildi)
+{
+    return rse_mailbox_irq_init(p_pt, p_ildi, 6);
+}
+
+enum tfm_hal_status_t mailbox_irq_7_init(void *p_pt,
+                                         const struct irq_load_info_t *p_ildi)
+{
+    return rse_mailbox_irq_init(p_pt, p_ildi, 7);
+}
+
+enum tfm_hal_status_t mailbox_irq_8_init(void *p_pt,
+                                         const struct irq_load_info_t *p_ildi)
+{
+    return rse_mailbox_irq_init(p_pt, p_ildi, 8);
+}
+
+void rse_mailbox_irq_handler(uint32_t mhu_idx)
+{
+    if (mhu_idx > RSE_MHU_AMOUNT) {
+        /* This should never happen */
+        tfm_core_panic();
+    }
+
+    (void)tfm_multi_core_hal_receive(mhu_id_to_mhu_receiver_dev[mhu_idx],
+                                     mhu_id_to_mhu_sender_dev[mhu_idx],
+                                     mbox_irq_info[mhu_idx].p_ildi->source);
+
+    /*
+     * SPM will send a MAILBOX_INTERRUPT_SIGNAL to the corresponding partition
+     * indicating that a message has arrived and can be processed.
+     */
+    spm_handle_interrupt(mbox_irq_info[mhu_idx].p_pt,
+                         mbox_irq_info[mhu_idx].p_ildi);
+}
+
 void CMU_MHU0_Receiver_Handler(void)
 {
-    (void)tfm_multi_core_hal_receive(&MHU_AP_MONITOR_TO_RSE_DEV,
-                                     &MHU_RSE_TO_AP_MONITOR_DEV,
-                                     mbox_irq_info[0].p_ildi->source);
-
-    /*
-     * SPM will send a MAILBOX_INTERRUPT_SIGNAL to the corresponding partition
-     * indicating that a message has arrived and can be processed.
-     */
-    spm_handle_interrupt(mbox_irq_info[0].p_pt, mbox_irq_info[0].p_ildi);
+    rse_mailbox_irq_handler(0);
 }
 
-#ifdef MHU_AP_NS_TO_RSE
-/* Platform specific inter-processor communication interrupt handler. */
 void CMU_MHU1_Receiver_Handler(void)
 {
-    (void)tfm_multi_core_hal_receive(&MHU_AP_NS_TO_RSE_DEV,
-                                     &MHU_RSE_TO_AP_NS_DEV,
-                                     mbox_irq_info[1].p_ildi->source);
-
-    /*
-     * SPM will send a MAILBOX_INTERRUPT_SIGNAL to the corresponding partition
-     * indicating that a message has arrived and can be processed.
-     */
-    spm_handle_interrupt(mbox_irq_info[1].p_pt, mbox_irq_info[1].p_ildi);
+    rse_mailbox_irq_handler(1);
 }
-#endif /* MHU_AP_NS_TO_RSE */
 
-enum tfm_hal_status_t mailbox_irq_init(void *p_pt,
-                                       const struct irq_load_info_t *p_ildi)
+void CMU_MHU2_Receiver_Handler(void)
 {
-    mbox_irq_info[0].p_pt = p_pt;
-    mbox_irq_info[0].p_ildi = p_ildi;
-
-    /* Set MHU interrupt priority to the same as PendSV (the lowest)
-     * TODO: Consider advantages/disadvantages of setting it one higher
-     */
-    NVIC_SetPriority(CMU_MHU0_Receiver_IRQn, NVIC_GetPriority(PendSV_IRQn));
-
-    /* CMU_MHU0 is a secure peripheral, so its IRQs have to target S state */
-    NVIC_ClearTargetState(CMU_MHU0_Receiver_IRQn);
-    NVIC_DisableIRQ(CMU_MHU0_Receiver_IRQn);
-
-    if (tfm_multi_core_register_client_id_range(&MHU_RSE_TO_AP_MONITOR_DEV,
-                                                p_ildi->client_id_base,
-                                                p_ildi->client_id_limit)
-        != SPM_SUCCESS) {
-        return TFM_HAL_ERROR_INVALID_INPUT;
-    }
-    return TFM_HAL_SUCCESS;
+    rse_mailbox_irq_handler(2);
 }
 
-#ifdef MHU_AP_NS_TO_RSE
-enum tfm_hal_status_t mailbox_irq_1_init(void *p_pt,
-                                         const struct irq_load_info_t *p_ildi)
+void CMU_MHU3_Receiver_Handler(void)
 {
-    mbox_irq_info[1].p_pt = p_pt;
-    mbox_irq_info[1].p_ildi = p_ildi;
-
-    /* Set MHU interrupt priority to the same as PendSV (the lowest)
-     * TODO: Consider advantages/disadvantages of setting it one higher
-     */
-    NVIC_SetPriority(CMU_MHU1_Receiver_IRQn, NVIC_GetPriority(PendSV_IRQn));
-
-    /* CMU_MHU1 is a secure peripheral, so its IRQs have to target S state */
-    NVIC_ClearTargetState(CMU_MHU1_Receiver_IRQn);
-    NVIC_DisableIRQ(CMU_MHU1_Receiver_IRQn);
-
-    if (tfm_multi_core_register_client_id_range(&MHU_RSE_TO_AP_NS_DEV,
-                                                p_ildi->client_id_base,
-                                                p_ildi->client_id_limit)
-        != SPM_SUCCESS) {
-        return TFM_HAL_ERROR_INVALID_INPUT;
-    }
-    return TFM_HAL_SUCCESS;
+    rse_mailbox_irq_handler(3);
 }
-#else /* MHU_AP_NS_TO_RSE */
-enum tfm_hal_status_t mailbox_irq_1_init(void *p_pt,
-                                         const struct irq_load_info_t *p_ildi)
+
+void CMU_MHU4_Receiver_Handler(void)
 {
-    (void)p_pt;
-    (void)p_ildi;
-
-    return TFM_HAL_ERROR_NOT_SUPPORTED;
+    rse_mailbox_irq_handler(4);
 }
-#endif /* MHU_AP_NS_TO_RSE */
+
+void CMU_MHU5_Receiver_Handler(void)
+{
+    rse_mailbox_irq_handler(5);
+}
+
+void CMU_MHU6_Receiver_Handler(void)
+{
+    rse_mailbox_irq_handler(6);
+}
+
+void CMU_MHU7_Receiver_Handler(void)
+{
+    rse_mailbox_irq_handler(7);
+}
+
+void CMU_MHU8_Receiver_Handler(void)
+{
+    rse_mailbox_irq_handler(8);
+}
+
 #endif /* TFM_MULTI_CORE_TOPOLOGY */
 
 static struct irq_t dma0_ch0_irq = {0};

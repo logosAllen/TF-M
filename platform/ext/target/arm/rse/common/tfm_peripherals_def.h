@@ -35,8 +35,15 @@ extern struct platform_data_t tfm_peripheral_dma0_ch0;
 #define TFM_PERIPHERAL_DMA0_CH0  (&tfm_peripheral_dma0_ch0)
 
 /* AP to RSE MHU receiver interrupt */
-#define MAILBOX_IRQ   CMU_MHU0_Receiver_IRQn    /* AP_MONITOR  */
-#define MAILBOX_IRQ_1 CMU_MHU1_Receiver_IRQn    /* AP_NS */
+#define MAILBOX_IRQ_0 CMU_MHU0_Receiver_IRQn
+#define MAILBOX_IRQ_1 CMU_MHU1_Receiver_IRQn
+#define MAILBOX_IRQ_2 CMU_MHU2_Receiver_IRQn
+#define MAILBOX_IRQ_3 CMU_MHU3_Receiver_IRQn
+#define MAILBOX_IRQ_4 CMU_MHU4_Receiver_IRQn
+#define MAILBOX_IRQ_5 CMU_MHU5_Receiver_IRQn
+#define MAILBOX_IRQ_6 CMU_MHU6_Receiver_IRQn
+#define MAILBOX_IRQ_7 CMU_MHU7_Receiver_IRQn
+#define MAILBOX_IRQ_8 CMU_MHU8_Receiver_IRQn
 
 /* Append RSE-specific static MPU regions to the standard ones in
  * tfm_hal_isolation_v8m.c.

@@ -50,6 +50,18 @@ extern struct mhu_v3_x_dev_t MHU_V3_SCP_TO_RSE_DEV;
 extern struct mhu_v3_x_dev_t MHU_V3_RSE_TO_SCP_DEV;
 #endif
 
+void *mhu_id_to_mhu_sender_dev[RSE_MHU_AMOUNT] = {
+#ifdef MHU_V3_AP_MONITOR_TO_RSE
+    [0] = &MHU_RSE_TO_AP_MONITOR_DEV,
+#endif /* MHU_V3_AP_MONITOR_TO_RSE */
+};
+
+void *mhu_id_to_mhu_receiver_dev[RSE_MHU_V3_AMOUNT] = {
+#ifdef MHU_V3_AP_MONITOR_TO_RSE
+    [0] = &MHU_AP_MONITOR_TO_RSE_DEV,
+#endif /* MHU_V3_AP_MONITOR_TO_RSE */
+};
+
 #ifdef RD_SYSCTRL_NI_TOWER
 #include "ni_tower_lib.h"
 extern struct ni_tower_dev SYSCTRL_NI_TOWER_DEV;
