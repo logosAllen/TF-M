@@ -62,6 +62,7 @@ target_sources(platform_s
         ${PLATFORM_DIR}/ext/target/arm/drivers/usart/pl011/uart_pl011_drv.c
         rse_expansion_peripherals_def.c
         rse_comms/rse_comms_permissions_hal.c
+        rse_comms/rse_comms_mhu_mapping.c
         $<$<EQUAL:${PLAT_MHU_VERSION},0>:${CMAKE_CURRENT_SOURCE_DIR}/../common/native_drivers/mhu_v3_x.c>
         $<$<EQUAL:${PLAT_MHU_VERSION},0>:${CMAKE_CURRENT_SOURCE_DIR}/../common/native_drivers/mhu_wrapper_v3_x.c>
 )

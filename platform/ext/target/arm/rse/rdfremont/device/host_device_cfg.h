@@ -18,6 +18,7 @@
 #define __HOST_DEVICE_CFG_H__
 
 /* MHU */
+#define RSE_MHU_AMOUNT 2
 #define MHU_V3_RSE_TO_AP_MONITOR
 #define MHU_V3_AP_MONITOR_TO_RSE
 

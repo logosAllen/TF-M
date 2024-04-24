@@ -17,6 +17,7 @@
 #include "tfm_pools.h"
 #include "rse_comms_protocol.h"
 #include <string.h>
+#include "rse_comms_mhu_mapping.h"
 
 /* Declared statically to avoid using huge amounts of stack space. Maybe revisit
  * if functions not being reentrant becomes a problem.
@@ -31,6 +32,7 @@ static enum tfm_plat_err_t initialize_mhu(void)
 {
     enum mhu_error_t err;
 
+#ifdef MHU_AP_MONITOR_TO_RSE
     err = mhu_init_sender(&MHU_RSE_TO_AP_MONITOR_DEV);
     if (err != MHU_ERR_NONE) {
         SPMLOG_ERRMSGVAL("[COMMS] RSE to AP_MONITOR MHU driver init failed: ",
@@ -44,6 +46,7 @@ static enum tfm_plat_err_t initialize_mhu(void)
                          err);
         return TFM_PLAT_ERR_SYSTEM_ERR;
     }
+#endif /* MHU_AP_MONITOR_TO_RSE */
 
 #ifdef MHU_RSE_TO_AP_NS
     err = mhu_init_sender(&MHU_RSE_TO_AP_NS_DEV);
@@ -137,6 +140,24 @@ out_return_err:
     return err;
 }
 
+static void enable_mailbox_irqs(void)
+{
+    for (uint32_t idx = 0; idx < RSE_MHU_AMOUNT; idx++) {
+        if (rse_comms_mhu_is_enabled(idx)) {
+            NVIC_EnableIRQ(MHU_ID_TO_MAILBOX_IRQ(idx));
+        }
+    }
+}
+
+static void disable_mailbox_irqs(void)
+{
+    for (uint32_t idx = 0; idx < RSE_MHU_AMOUNT; idx++) {
+        if (rse_comms_mhu_is_enabled(idx)) {
+            NVIC_DisableIRQ(MHU_ID_TO_MAILBOX_IRQ(idx));
+        }
+    }
+}
+
 enum tfm_plat_err_t tfm_multi_core_hal_reply(struct client_request_t *req)
 {
     enum tfm_plat_err_t err;
@@ -147,7 +168,7 @@ enum tfm_plat_err_t tfm_multi_core_hal_reply(struct client_request_t *req)
      * MHU interrupts must be disabled to prevent concurrent accesses by
      * tfm_multi_core_hal_receive().
      */
-    NVIC_DisableIRQ(MAILBOX_IRQ);
+    disable_mailbox_irqs();
 
     if (!is_valid_chunk_data_in_pool(req_pool, (uint8_t *)req)) {
         err = TFM_PLAT_ERR_SYSTEM_ERR;
@@ -172,7 +193,7 @@ enum tfm_plat_err_t tfm_multi_core_hal_reply(struct client_request_t *req)
 out_free_req:
     tfm_pool_free(req_pool, req);
 out:
-    NVIC_EnableIRQ(MAILBOX_IRQ);
+    enable_mailbox_irqs();
     return err;
 }
 
