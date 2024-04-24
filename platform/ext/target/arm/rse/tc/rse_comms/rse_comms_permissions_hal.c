@@ -62,6 +62,7 @@ enum tfm_plat_err_t comms_permissions_memory_check(void *owner,
                                                    uint32_t size,
                                                    bool is_write)
 {
+#ifdef MHU_RSE_TO_AP_MONITOR
     if ((uintptr_t)owner == (uintptr_t)&MHU_RSE_TO_AP_MONITOR_DEV) {
         /* Is fully within the Secure ROM and is a read */
         if (host_ptr >= 0x0 && host_ptr + size < 0x80000 && !is_write) {
@@ -72,6 +73,7 @@ enum tfm_plat_err_t comms_permissions_memory_check(void *owner,
             return TFM_PLAT_ERR_SUCCESS;
         }
     }
+#endif /* MHU_RSE_TO_AP_MONITOR */
 
     /* Is fully within the Non-secure ROM and is a read */
     if (host_ptr >= 0x5000000 && host_ptr + size < 0x5080000 && !is_write) {
