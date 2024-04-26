@@ -207,6 +207,7 @@ target_sources(platform_s
         ${PLATFORM_DIR}/ext/target/arm/drivers/gpio/pl061/gpio_pl061_drv.c
         ./platform_fatal_error.c
         ./cc3xx/cc3xx_aes_external_key_loader.c
+        ./rse_sam_config.c
 )
 
 target_link_libraries(platform_s
@@ -287,6 +288,9 @@ target_sources(platform_bl2
         $<$<BOOL:${RSE_XIP}>:${CMAKE_CURRENT_SOURCE_DIR}/bl2/sic_boot.c>
         ${PLATFORM_DIR}/ext/target/arm/drivers/gpio/pl061/gpio_pl061_drv.c
         ./platform_fatal_error.c
+        ${PLATFORM_DIR}/ext/target/arm/drivers/sam/sam_drv.c
+        ./sam_interrupts.c
+        ./rse_sam_config.c
 )
 
 target_include_directories(platform_bl2
@@ -375,6 +379,9 @@ target_sources(platform_bl1_1
         $<$<NOT:$<BOOL:${TFM_BL1_SOFTWARE_CRYPTO}>>:${CMAKE_CURRENT_SOURCE_DIR}/bl1/cc3xx/cc3xx_rom_crypto.c>
         $<$<NOT:$<BOOL:${TFM_BL1_DUMMY_TRNG}>>:${CMAKE_CURRENT_SOURCE_DIR}/bl1/cc3xx/cc3xx_rom_trng.c>
         $<$<AND:$<BOOL:${RSE_OTP_TRNG}>,$<NOT:$<BOOL:${TFM_BL1_DUMMY_TRNG}>>>:${CMAKE_CURRENT_SOURCE_DIR}/rse_trng.c>
+        ${PLATFORM_DIR}/ext/target/arm/drivers/sam/sam_drv.c
+        ./sam_interrupts.c
+        ./rse_sam_config.c
 )
 
 target_include_directories(platform_bl1_1_interface
@@ -481,6 +488,7 @@ target_sources(platform_bl1_2
         $<$<BOOL:${PLATFORM_PSA_ADAC_SECURE_DEBUG}>:${PLATFORM_DIR}/ext/target/arm/drivers/lcm/lcm_drv.c>
         $<$<BOOL:${PLATFORM_PSA_ADAC_SECURE_DEBUG}>:${CMAKE_CURRENT_SOURCE_DIR}/device/source/device_definition.c>
         $<$<BOOL:${PLATFORM_PSA_ADAC_SECURE_DEBUG}>:${CMAKE_CURRENT_SOURCE_DIR}/platform_dcu.c>
+        ./sam_interrupts.c
 )
 
 target_include_directories(platform_bl1_2
