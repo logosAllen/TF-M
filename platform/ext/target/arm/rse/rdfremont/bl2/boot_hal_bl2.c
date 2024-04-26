@@ -213,6 +213,11 @@ int32_t boot_platform_post_init(void)
 {
     int32_t result;
 
+    result = rse_sam_init(false);
+    if (result) {
+        return result;
+    }
+
     result = host_system_init();
     if (result != 0) {
         return result;
@@ -265,6 +270,8 @@ static int boot_platform_finish(void)
         return 1;
     }
     BOOT_LOG_INF("BL2: RSE to SCP doorbell set!");
+
+    rse_sam_finish();
 
     /*
      * Disable SCP to RSE MHUv3 Interrupt to ensure interrupt doesn't trigger
