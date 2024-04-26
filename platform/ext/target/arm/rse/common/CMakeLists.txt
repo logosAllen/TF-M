@@ -196,7 +196,6 @@ target_sources(platform_s
         otp_lcm.c
         nv_counters.c
         attest_hal.c
-        sam_interrupts.c
         tfm_hal_platform_reset.c
         $<$<BOOL:${PLATFORM_SVC_HANDLERS}>:${CMAKE_CURRENT_SOURCE_DIR}/platform_svc_handler.c>
         $<$<BOOL:${PLATFORM_SVC_HANDLERS}>:${PLATFORM_DIR}/ext/target/arm/drivers/dma/dma350/dma350_checker_layer.c>
@@ -205,6 +204,7 @@ target_sources(platform_s
         ${PLATFORM_DIR}/ext/target/arm/drivers/gpio/pl061/gpio_pl061_drv.c
         ./platform_fatal_error.c
         ./cc3xx/cc3xx_aes_external_key_loader.c
+        ./rse_sam_config.c
         ./rse_attack_tracking_counter.c
 )
 
@@ -234,6 +234,11 @@ target_compile_definitions(platform_s
 target_compile_options(platform_s
     PUBLIC
         ${COMPILER_CMSE_FLAG}
+)
+
+target_sources(tfm_s
+    PRIVATE
+        sam_interrupts.c
 )
 
 #========================= Platform Crypto Keys ===============================#
@@ -287,6 +292,8 @@ target_sources(platform_bl2
         $<$<BOOL:${RSE_XIP}>:${CMAKE_CURRENT_SOURCE_DIR}/bl2/sic_boot.c>
         ${PLATFORM_DIR}/ext/target/arm/drivers/gpio/pl061/gpio_pl061_drv.c
         ./platform_fatal_error.c
+        ${PLATFORM_DIR}/ext/target/arm/drivers/sam/sam_drv.c
+        ./rse_sam_config.c
         ./rse_attack_tracking_counter.c
 )
 
@@ -344,6 +351,11 @@ target_compile_options(platform_bl2
         $<$<BOOL:${PLATFORM_HAS_BOOT_DMA}>:${COMPILER_CMSE_FLAG}>
 )
 
+target_sources(bl2
+    PRIVATE
+        sam_interrupts.c
+)
+
 #========================= Platform bl1_1 =======================================#
 
 target_sources(platform_bl1_1
@@ -377,6 +389,8 @@ target_sources(platform_bl1_1
         $<$<NOT:$<BOOL:${TFM_BL1_SOFTWARE_CRYPTO}>>:${CMAKE_CURRENT_SOURCE_DIR}/bl1/cc3xx/cc3xx_rom_crypto.c>
         $<$<NOT:$<BOOL:${TFM_BL1_DUMMY_TRNG}>>:${CMAKE_CURRENT_SOURCE_DIR}/bl1/cc3xx/cc3xx_rom_trng.c>
         $<$<AND:$<BOOL:${RSE_OTP_TRNG}>,$<NOT:$<BOOL:${TFM_BL1_DUMMY_TRNG}>>>:${CMAKE_CURRENT_SOURCE_DIR}/rse_trng.c>
+        ${PLATFORM_DIR}/ext/target/arm/drivers/sam/sam_drv.c
+        ./rse_sam_config.c
         ./rse_attack_tracking_counter.c
 )
 
@@ -458,6 +472,11 @@ target_sources(bl1_1_shared_lib
         $<$<AND:$<BOOL:${RSE_OTP_TRNG}>,$<NOT:$<BOOL:${TFM_BL1_DUMMY_TRNG}>>>:${CMAKE_CURRENT_SOURCE_DIR}/rse_trng.c>
 )
 
+target_sources(bl1_1
+    PRIVATE
+        sam_interrupts.c
+)
+
 #========================= Platform BL1_2 =====================================#
 
 target_sources(platform_bl1_2
@@ -469,6 +488,7 @@ target_sources(platform_bl1_2
         $<$<BOOL:${PLATFORM_PSA_ADAC_SECURE_DEBUG}>:${PLATFORM_DIR}/ext/target/arm/drivers/lcm/lcm_drv.c>
         $<$<BOOL:${PLATFORM_PSA_ADAC_SECURE_DEBUG}>:${CMAKE_CURRENT_SOURCE_DIR}/device/source/device_definition.c>
         $<$<BOOL:${PLATFORM_PSA_ADAC_SECURE_DEBUG}>:${CMAKE_CURRENT_SOURCE_DIR}/platform_dcu.c>
+        ./sam_interrupts.c
 )
 
 target_include_directories(platform_bl1_2
@@ -502,6 +522,11 @@ if(RSE_SUPPORT_ROM_LIB_RELOCATION)
             -fno-inline
     )
 endif()
+
+target_sources(bl1_2
+    PRIVATE
+        sam_interrupts.c
+)
 
 #========================= ns_agent_mailbox ===================================#
 
