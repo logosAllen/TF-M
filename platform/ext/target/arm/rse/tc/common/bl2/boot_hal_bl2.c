@@ -33,6 +33,7 @@
 #include "plat_def_fip_uuid.h"
 #include "flash_map/flash_map.h"
 #include "mhu.h"
+#include "rse_sam_config.h"
 
 #ifdef FLASH_DEV_NAME
 extern ARM_DRIVER_FLASH FLASH_DEV_NAME;
@@ -87,13 +88,17 @@ int32_t boot_platform_post_init(void)
 #elif PLAT_MHU_VERSION == 3
     enum mhu_error_t status;
 #endif
+    int32_t result;
 #ifdef PLATFORM_HAS_BOOT_DMA
     enum tfm_plat_err_t plat_err;
 #endif /* PLATFORM_HAS_BOOT_DMA */
 
-#ifdef CRYPTO_HW_ACCELERATOR
-    int32_t result;
+    result = rse_sam_init(false);
+    if (result) {
+        return result;
+    }
 
+#ifdef CRYPTO_HW_ACCELERATOR
     result = crypto_hw_accelerator_init();
     if (result) {
         return 1;
@@ -317,6 +322,8 @@ void boot_platform_quit(struct boot_arm_vector_table *vt)
         while(1){}
     }
 #endif /* FLASH_DEV_NAME_SCRATCH */
+
+    rse_sam_finish();
 
     kmu_random_delay(&KMU_DEV_S, KMU_DELAY_LIMIT_32_CYCLES);
 
