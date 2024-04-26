@@ -31,7 +31,11 @@
 #include "rse_otp_emulation.h"
 #endif /* RSE_BRINGUP_OTP_EMULATION */
 #include "trng.h"
+<<<<<<< PATCH SET (324d24 RSE: Split SAM into base driver and RSE integ)
+#include "rse_sam_config.h"
+=======
 #include "tfm_log.h"
+>>>>>>> BASE      (de4318 CC3XX: Add support for custom config files)
 
 /* Flash device name must be specified by target */
 extern ARM_DRIVER_FLASH FLASH_DEV_NAME;
@@ -91,6 +95,11 @@ int32_t boot_platform_init(void)
         rse_run_bringup_helpers_if_requested();
     }
 #endif /* RSE_ENABLE_BRINGUP_HELPERS */
+
+    err = rse_sam_init(true);
+    if (err) {
+        return err;
+    }
 
 #ifdef RSE_BRINGUP_OTP_EMULATION
     if (rse_otp_emulation_is_enabled()) {
