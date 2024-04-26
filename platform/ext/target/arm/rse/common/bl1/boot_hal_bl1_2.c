@@ -35,6 +35,7 @@
 #include "tfm_hal_device_header.h"
 #include "dpa_hardened_word_copy.h"
 #include "rse_clocks.h"
+#include "rse_sam_config.h"
 #if RSE_AMOUNT > 1
 #include "rse_handshake.h"
 #endif
@@ -397,6 +398,8 @@ void boot_platform_quit(struct boot_arm_vector_table *vt)
         while (1);
     }
 #endif /* CRYPTO_HW_ACCELERATOR */
+
+    rse_sam_finish();
 
     result = FLASH_DEV_NAME.Uninitialize();
     if (result != ARM_DRIVER_OK) {
