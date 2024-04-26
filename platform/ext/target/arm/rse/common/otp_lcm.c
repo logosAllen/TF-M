@@ -770,6 +770,7 @@ enum tfm_plat_err_t tfm_plat_otp_init(void)
     }
 
     if (unset_tracking_bits == 0) {
+        lcm_set_fatal_error(&LCM_DEV_S);
         return TFM_PLAT_ERR_NOT_PERMITTED;
     }
 
