@@ -50,6 +50,12 @@ __NO_RETURN void exception_handler(void)
     while (1);
 }
 
+/* Catch all IRQs which should be passed to the SAM. */
+void sam_handler(void)
+{
+    sam_handle_all_events(&SAM_DEV_S);
+}
+
 /* No IRQs are enabled in BL1, so this handler should be unreachable. In case it
  * is ever reached, disable the IRQ that was triggered and return. In debug
  * builds, block execution to catch the bug.
@@ -76,7 +82,7 @@ extern const VECTOR_TABLE_Type __VECTOR_TABLE[];
        const VECTOR_TABLE_Type __VECTOR_TABLE[] __VECTOR_TABLE_ATTRIBUTE = {
   (VECTOR_TABLE_Type)(&__INITIAL_SP), /*     Initial Stack Pointer */
   Reset_Handler,                     /*      Reset Handler */
-  exception_handler,                 /* -14: NMI Handler */
+  sam_handler,                       /* -14: NMI Handler */
   exception_handler,                 /* -13: Hard Fault Handler */
   exception_handler,                 /* -12: MPU Fault Handler */
   exception_handler,                 /* -11: Bus Fault Handler */
@@ -125,12 +131,12 @@ extern const VECTOR_TABLE_Type __VECTOR_TABLE[];
   0,                                 /*  31: Reserved */
 
   /* External interrupts */
-  invalid_irq_handler,               /*  32: SAM Critical Security Fault (Secure) Handler */
-  invalid_irq_handler,               /*  33: SAM Security Fault (Secure) Handler */
+  sam_handler,                       /*  32: SAM Critical Security Fault (Secure) Handler */
+  sam_handler,                       /*  33: SAM Security Fault (Secure) Handler */
   invalid_irq_handler,               /*  34: GPIO Combined (Secure) Handler */
   invalid_irq_handler,               /*  35: Secure Debug Channel Handler */
   invalid_irq_handler,               /*  36: FPU Exception Handler */
-  invalid_irq_handler,               /*  37: SRAM or TRAM Corrected ECC Error (Secure) Handler */
+  sam_handler,                       /*  37: SRAM or TRAM Corrected ECC Error (Secure) Handler */
   invalid_irq_handler,               /*  38: Secure I-Cache (Secure) Handler */
   invalid_irq_handler,               /*  39: ATU (Secure) Handler */
   invalid_irq_handler,               /*  40: CMU MHU 0 Sender Handler */
@@ -154,7 +160,7 @@ extern const VECTOR_TABLE_Type __VECTOR_TABLE[];
   invalid_irq_handler,               /*  58: Crypto Engine (Secure) Handler */
   invalid_irq_handler,               /*  59: SoC System Timer 0 AON Handler */
   invalid_irq_handler,               /*  60: SoC System Timer 1 AON Handler */
-  invalid_irq_handler,               /*  61: SRAM ECC Detected Partial Write (Secure) Handler */
+  sam_handler        ,               /*  61: SRAM ECC Detected Partial Write (Secure) Handler */
   invalid_irq_handler,               /*  62: Integrity Checker Handler */
   0,                                 /*  63: Reserved */
   0,                                 /*  64: Reserved */
@@ -280,6 +286,11 @@ static void __attribute__ ((noinline)) setup_tram_encryption(void) {
  *----------------------------------------------------------------------------*/
 void Reset_Handler(void)
 {
+    /* Prevent IRQs while we set up the TRAM, as we may not have a valid stack
+     * during this time.
+     */
+    __disable_irq();
+
 #ifdef RSE_SUPPORT_ROM_LIB_RELOCATION
     /*
      * Use the GOT table from ROM at this point. This saves copying it into
@@ -305,6 +316,8 @@ void Reset_Handler(void)
 #endif /* RSE_ENABLE_TRAM */
 
     __set_MSPLIM((uint32_t)(&__STACK_LIMIT));
+
+    __enable_irq();
 
     SystemInit();                    /* CMSIS System Initialization */
     __PROGRAM_START();               /* Enter PreMain (C library entry point) */
