@@ -10,7 +10,7 @@
 # the sequence is updated here the docs must also be updated.
 
 # Load extra config
-if(TFM_EXTRA_CONFIG_PATH)
+if(DEFINED TFM_EXTRA_CONFIG_PATH AND NOT TFM_EXTRA_CONFIG_PATH STREQUAL "")
     include(${TFM_EXTRA_CONFIG_PATH})
 endif()
 
