@@ -10,8 +10,12 @@
 # the sequence is updated here the docs must also be updated.
 
 # Load extra config
-if(TFM_EXTRA_CONFIG_PATH)
-    include(${TFM_EXTRA_CONFIG_PATH})
+if(DEFINED TFM_EXTRA_CONFIG_PATH)
+    if (NOT TFM_EXTRA_CONFIG_PATH STREQUAL "")
+        include(${TFM_EXTRA_CONFIG_PATH})
+    else()
+        message(FATAL_ERROR "TFM_EXTRA_CONFIG_PATH is defined but empty")
+    endif()
 endif()
 
 # Load build type config, setting options not already set
