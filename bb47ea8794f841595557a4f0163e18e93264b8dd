@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7893af98_a76c67ea",
+        "filename": "docs/design_docs/media/psa_rot_crypto_service_architecture.png",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-04-29T11:42:35Z",
+      "side": 1,
+      "message": "libmedcrypto -\u003e libmbedcrypto\nShould ALLOC be in a different case?",
+      "revId": "bb47ea8794f841595557a4f0163e18e93264b8dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c015d0b3_073ce27c",
+        "filename": "docs/design_docs/services/tfm_crypto_design.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-04-29T11:42:35Z",
+      "side": 1,
+      "message": "These aren\u0027t rendering as bold or italics - the single backticks seem to be rendering as italics, likely that\u0027s a better option.",
+      "range": {
+        "startLine": 44,
+        "startChar": 64,
+        "endLine": 44,
+        "endChar": 73
+      },
+      "revId": "bb47ea8794f841595557a4f0163e18e93264b8dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b42d20d_70f85c2f",
+        "filename": "docs/design_docs/services/tfm_crypto_design.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-04-29T11:42:35Z",
+      "side": 1,
+      "message": "Should be double-backticks IMO. Likely also the other parts of this line",
+      "range": {
+        "startLine": 47,
+        "startChar": 138,
+        "endLine": 47,
+        "endChar": 152
+      },
+      "revId": "bb47ea8794f841595557a4f0163e18e93264b8dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "542c6a3c_a72b67bc",
+        "filename": "docs/design_docs/services/tfm_crypto_design.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-04-29T11:42:35Z",
+      "side": 1,
+      "message": "sanitization",
+      "range": {
+        "startLine": 79,
+        "startChar": 67,
+        "endLine": 79,
+        "endChar": 77
+      },
+      "revId": "bb47ea8794f841595557a4f0163e18e93264b8dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b719ff12_fd931f93",
+        "filename": "docs/design_docs/services/tfm_crypto_design.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-04-29T11:42:35Z",
+      "side": 1,
+      "message": "I can\u0027t parse this sentence fragment",
+      "range": {
+        "startLine": 97,
+        "startChar": 82,
+        "endLine": 98,
+        "endChar": 81
+      },
+      "revId": "bb47ea8794f841595557a4f0163e18e93264b8dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0e5d78d_844f10c5",
+        "filename": "docs/design_docs/services/tfm_crypto_design.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-04-29T11:42:35Z",
+      "side": 1,
+      "message": "module\u0027s I think",
+      "range": {
+        "startLine": 100,
+        "startChar": 53,
+        "endLine": 100,
+        "endChar": 59
+      },
+      "revId": "bb47ea8794f841595557a4f0163e18e93264b8dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62fd4fc9_fc57abc4",
+        "filename": "docs/design_docs/services/tfm_crypto_design.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-04-29T11:42:35Z",
+      "side": 1,
+      "message": "better as a comma?",
+      "range": {
+        "startLine": 101,
+        "startChar": 71,
+        "endLine": 101,
+        "endChar": 72
+      },
+      "revId": "bb47ea8794f841595557a4f0163e18e93264b8dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fcb07a4_195a1838",
+        "filename": "docs/design_docs/services/tfm_crypto_design.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-04-29T11:42:35Z",
+      "side": 1,
+      "message": "I think this was required earlier, but I\u0027m not sure if this is the same usecase",
+      "range": {
+        "startLine": 173,
+        "startChar": 10,
+        "endLine": 173,
+        "endChar": 21
+      },
+      "revId": "bb47ea8794f841595557a4f0163e18e93264b8dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "041cfc74_994c3a07",
+        "filename": "docs/design_docs/services/tfm_crypto_design.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-04-29T11:42:35Z",
+      "side": 1,
+      "message": "As far as I can tell, this is already supported (and actually the default behaviour). Implementations should only really disable the builtin key loader when _all_ keys are in a secure element (so it isn\u0027t needed).",
+      "range": {
+        "startLine": 244,
+        "startChar": 1,
+        "endLine": 245,
+        "endChar": 32
+      },
+      "revId": "bb47ea8794f841595557a4f0163e18e93264b8dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1760a731_722fc33d",
+        "filename": "docs/design_docs/services/tfm_crypto_design.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-04-29T11:42:35Z",
+      "side": 1,
+      "message": "I think concurrent here could be misconstrued as the crypto service allowing multithreaded calling, though I\u0027m not sure what I\u0027d replace it with",
+      "range": {
+        "startLine": 274,
+        "startChar": 71,
+        "endLine": 274,
+        "endChar": 81
+      },
+      "revId": "bb47ea8794f841595557a4f0163e18e93264b8dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27cb615b_1f56db58",
+        "filename": "docs/design_docs/services/tfm_crypto_design.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-04-29T11:42:35Z",
+      "side": 1,
+      "message": "a",
+      "range": {
+        "startLine": 339,
+        "startChar": 101,
+        "endLine": 339,
+        "endChar": 105
+      },
+      "revId": "bb47ea8794f841595557a4f0163e18e93264b8dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
