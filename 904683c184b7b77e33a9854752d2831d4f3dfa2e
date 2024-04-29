@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15ea6d78_2dced5a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-04-29T20:54:38Z",
+      "side": 1,
+      "message": "@Anton, can you comment on this? I don\u0027t know the split build service enough to understand if this is expected or is the CI behaving strangely? surely we shouldn\u0027t include in any case a CMake file which is just an empty string. But then it appears to be the CI glitching on this right now as that should not be the case.",
+      "revId": "904683c184b7b77e33a9854752d2831d4f3dfa2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
