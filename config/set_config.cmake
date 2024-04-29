@@ -10,9 +10,7 @@
 # the sequence is updated here the docs must also be updated.
 
 # Load extra config
-if(TFM_EXTRA_CONFIG_PATH)
-    include(${TFM_EXTRA_CONFIG_PATH})
-endif()
+include(${TFM_EXTRA_CONFIG_PATH} OPTIONAL)
 
 # Load build type config, setting options not already set
 string(TOLOWER "${CMAKE_BUILD_TYPE}" CMAKE_BUILD_TYPE_LOWERCASE)
