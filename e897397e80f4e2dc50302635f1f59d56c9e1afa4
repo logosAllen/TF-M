@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8eb04e3_9a925fbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2024-04-30T15:41:04Z",
+      "side": 1,
+      "message": "MCUboot left the RC1 tag behind with 1 commit. This patch takes the latest version of MCUboot, but it can only be merged once the final MCUboot release tag is created and the commit hash is replaced with it. Hopefully, the version of the code itself won\u0027t change.",
+      "revId": "e897397e80f4e2dc50302635f1f59d56c9e1afa4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
