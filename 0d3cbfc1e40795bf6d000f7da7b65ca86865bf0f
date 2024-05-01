@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12c261d7_38a503b9",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_rng.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-05-01T09:50:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7a8e668_89652fc0",
+      "range": {
+        "startLine": 92,
+        "startChar": 12,
+        "endLine": 92,
+        "endChar": 27
+      },
+      "revId": "0d3cbfc1e40795bf6d000f7da7b65ca86865bf0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c76d8263_21762569",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-04-29T09:59:54Z",
       "side": 1,
       "message": "if this is related to the 24 bits of entropy the hw can give in one go, it\u0027s better either to leave a comment before the assert or use a define for this 6",
+      "range": {
+        "startLine": 96,
+        "startChar": 11,
+        "endLine": 96,
+        "endChar": 26
+      },
+      "revId": "0d3cbfc1e40795bf6d000f7da7b65ca86865bf0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "649b00ef_255afff7",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_rng.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-05-01T09:50:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c76d8263_21762569",
       "range": {
         "startLine": 96,
         "startChar": 11,
@@ -87,6 +135,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b9bd924_b5c5145c",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_rng.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-05-01T09:50:51Z",
+      "side": 1,
+      "message": "I\u0027ve added a link to the algorithm",
+      "parentUuid": "26fc406e_0e04f244",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 34
+      },
+      "revId": "0d3cbfc1e40795bf6d000f7da7b65ca86865bf0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edf9bba6_ea71de0b",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-04-29T09:59:54Z",
       "side": 1,
       "message": "could use the round_up function here?",
+      "range": {
+        "startLine": 298,
+        "startChar": 45,
+        "endLine": 298,
+        "endChar": 79
+      },
+      "revId": "0d3cbfc1e40795bf6d000f7da7b65ca86865bf0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c5a1712_0bca75ba",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_rng.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-05-01T09:50:51Z",
+      "side": 1,
+      "message": "I\u0027m actually just going to simplify this, since most of the time it will now be calling the LFSR under the hood, which is _much_ faster",
+      "parentUuid": "edf9bba6_ea71de0b",
       "range": {
         "startLine": 298,
         "startChar": 45,
