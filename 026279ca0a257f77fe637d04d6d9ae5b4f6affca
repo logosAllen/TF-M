@@ -22,6 +22,30 @@
       },
       "revId": "026279ca0a257f77fe637d04d6d9ae5b4f6affca",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a44c3730_d7f31f05",
+        "filename": "tools/tfm_manifest_list.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000830
+      },
+      "writtenOn": "2024-05-07T15:38:47Z",
+      "side": 1,
+      "message": "This is our platform which is not a part of upstream for now but we try to submit platform independent changes that are needed so that the diff is as small as possible",
+      "parentUuid": "ddb13bfb_5a57cfee",
+      "range": {
+        "startLine": 82,
+        "startChar": 12,
+        "endLine": 82,
+        "endChar": 35
+      },
+      "revId": "026279ca0a257f77fe637d04d6d9ae5b4f6affca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
