@@ -37,19 +37,11 @@ if (PLATFORM_DEFAULT_PROVISIONING)
 endif()
 
 ################################ BL2 ###########################################
-if(BL2)
+if (BL2)
 
-    set(STM_LIB_TARGET bl2_crypto_hw)
-
-    target_compile_definitions(bl2_mbedcrypto
+    target_compile_definitions(bl2_crypto
         PUBLIC
-            CRYPTO_HW_ACCELERATOR
-    )
-
-    target_compile_options(bl2_mbedcrypto
-        PRIVATE
-            $<$<C_COMPILER_ID:GNU>:-Wno-unused-parameter>
-            $<$<C_COMPILER_ID:ARMClang>:-Wno-unused-parameter>
+            MBEDTLS_ACCELERATOR_CONFIG_FILE="${PLATFORM_DIR}/ext/target/${TFM_PLATFORM}/accelerator/mbedtls_accelerator_config.h"
     )
 endif()
 include(${PLATFORM_DIR}/ext/target/${TFM_PLATFORM}/accelerator/CMakeLists.txt)
