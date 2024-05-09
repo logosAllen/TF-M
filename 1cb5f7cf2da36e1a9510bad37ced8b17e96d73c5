@@ -16,6 +16,23 @@
       "message": "Allow-CI does not work on the release branch automatically, I suggest to either use the Jenkins UI to trigger a manual build with this refspec, or just try it locally, it should be enough to say it is manually verified",
       "revId": "1cb5f7cf2da36e1a9510bad37ced8b17e96d73c5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "584f5a0a_a03cbc9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-05-09T11:48:47Z",
+      "side": 1,
+      "message": "@Anton verified manually",
+      "revId": "1cb5f7cf2da36e1a9510bad37ced8b17e96d73c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
