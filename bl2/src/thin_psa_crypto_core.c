@@ -100,7 +100,6 @@ static mbedtls_psa_external_random_context_t *g_ctx = NULL;
 #if defined(BLX_BUILTIN_KEY_LOADER)
 static psa_status_t get_builtin_key(psa_key_id_t key_id)
 {
-
     const tfm_plat_builtin_key_descriptor_t *desc_table = NULL;
     size_t number_of_keys = tfm_plat_builtin_key_get_desc_table_ptr(&desc_table);
     size_t idx;
@@ -352,6 +351,11 @@ psa_status_t psa_verify_hash(psa_key_id_t key,
                 signature, signature_length);
 
     return status;
+}
+
+void mbedtls_psa_crypto_free(void)
+{
+    psa_driver_wrapper_free();
 }
 
 psa_status_t mbedtls_to_psa_error(int ret)
