@@ -207,6 +207,7 @@ if(BL2)
             cmsis_stack_override
             cmsis
         PRIVATE
+            bl2_crypto
             bl2_hal
             mcuboot_config
             $<$<AND:$<BOOL:${CONFIG_TFM_BOOT_STORE_MEASUREMENTS}>,$<NOT:$<BOOL:${CONFIG_TFM_BOOT_STORE_ENCODED_MEASUREMENTS}>>>:tfm_boot_status>
