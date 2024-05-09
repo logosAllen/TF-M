@@ -358,6 +358,11 @@ psa_status_t psa_verify_hash(psa_key_id_t key,
     return status;
 }
 
+void mbedtls_psa_crypto_free(void)
+{
+    psa_driver_wrapper_free();
+}
+
 psa_status_t mbedtls_to_psa_error(int ret)
 {
     /* We don't require precise error translation */

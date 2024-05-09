@@ -234,4 +234,24 @@ psa_status_t mbedtls_psa_external_get_random(
 {
     return PSA_ERROR_NOT_SUPPORTED;
 }
+
+/* The PSA Crypto core acts as an Hardware Abstraction Layer which replaces
+ * functionalities offered by crypto_hw_accelerator_* functions called by the
+ * boot_hal_bl2 in the legacy solution. Hence we can just stub them here to
+ * avoid breaking compatibility with the boot_hal_bl2
+ */
+int crypto_hw_accelerator_init(void)
+{
+    /* Do not perform any init in the boot_hal_bl2 itself as the init will
+     * be done by psa_crypto_init() in this case
+     */
+    return 0;
+}
+
+int crypto_hw_accelerator_finish(void)
+{
+  mbedtls_psa_crypto_free();
+
+  return 0;
+}
 #endif /* MCUBOOT_USE_PSA_CRYPTO */
