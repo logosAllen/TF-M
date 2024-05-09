@@ -44,7 +44,7 @@ target_sources(${CC3XX_TARGET_NAME}
 # code size.
 string(TOLOWER "${CMAKE_BUILD_TYPE}" BUILD_TYPE_LOWER)
 if (${BUILD_TYPE_LOWER} STREQUAL "release" OR ${BUILD_TYPE_LOWER} STREQUAL "minsizerel")
-    set_source_files_properties(./cc3xx_pka.c
+    set_source_files_properties(cc3xx_pka.c
         PROPERTIES COMPILE_FLAGS -Ofast
     )
 endif()
