@@ -6,13 +6,13 @@
  */
 
 #include "dpe_plat.h"
-#include "tfm_plat_defs.h"
 #include "device_definition.h"
+#include "platform_locality.h"
+#include "platform_svc_numbers.h"
 #include "rse_kmu_slot_ids.h"
+#include "sds.h"
 #include "tfm_crypto_defs.h"
 #include "tfm_plat_defs.h"
-
-#include "sds.h"
 
 #define SDS_DPE_CTX_HANDLE_STRUCT_ID    (0x0000000A)
 
@@ -45,4 +45,13 @@ int dpe_plat_share_context_with_ap(int ctx_handle)
     }
 
     return 0;
+}
+
+TFM_LINK_SET_RO_IN_PARTITION_SECTION("TFM_SP_DPE", "APP-ROT") __attribute__((naked))
+int32_t dpe_plat_get_locality(int32_t client_id)
+{
+    /* Platform SVC handlers can be added for secure world in TF-M */
+    __asm("SVC %0\n"
+          "BX LR\n"
+          : : "I" (TFM_SVC_PLATFORM_GET_LOCALITY));
 }

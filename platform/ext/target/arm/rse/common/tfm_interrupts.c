@@ -19,8 +19,11 @@
 #include "load/interrupt_defs.h"
 #include "platform_irq.h"
 #ifdef TFM_MULTI_CORE_TOPOLOGY
+#ifdef TFM_PARTITION_DPE
+#include "platform_locality.h"
+#endif /* TFM_PARTITION_DPE */
 #include "rse_comms_hal.h"
-#endif
+#endif /* TFM_MULTI_CORE_TOPOLOGY */
 
 static struct irq_t timer0_irq = {0};
 
@@ -75,6 +78,7 @@ void CMU_MHU1_Receiver_Handler(void)
 }
 #endif /* MHU_AP_NS_TO_RSE */
 
+#ifdef MHU_AP_MONITOR_TO_RSE
 enum tfm_hal_status_t mailbox_irq_init(void *p_pt,
                                        const struct irq_load_info_t *p_ildi)
 {
@@ -96,8 +100,18 @@ enum tfm_hal_status_t mailbox_irq_init(void *p_pt,
         != SPM_SUCCESS) {
         return TFM_HAL_ERROR_INVALID_INPUT;
     }
+
+#ifdef TFM_PARTITION_DPE
+    if (tfm_plat_map_locality(p_ildi->client_id_base,
+                              p_ildi->client_id_limit,
+                              LOCALITY_AP_S)) {
+        return TFM_HAL_ERROR_INVALID_INPUT;
+    }
+#endif /* TFM_PARTITION_DPE */
+
     return TFM_HAL_SUCCESS;
 }
+#endif /* MHU_AP_MONITOR_TO_RSE */
 
 #ifdef MHU_AP_NS_TO_RSE
 enum tfm_hal_status_t mailbox_irq_1_init(void *p_pt,
@@ -121,6 +135,15 @@ enum tfm_hal_status_t mailbox_irq_1_init(void *p_pt,
         != SPM_SUCCESS) {
         return TFM_HAL_ERROR_INVALID_INPUT;
     }
+
+#ifdef TFM_PARTITION_DPE
+    if (tfm_plat_map_locality(p_ildi->client_id_base,
+                              p_ildi->client_id_limit,
+                              LOCALITY_AP_NS)) {
+        return TFM_HAL_ERROR_INVALID_INPUT;
+    }
+#endif /* TFM_PARTITION_DPE */
+
     return TFM_HAL_SUCCESS;
 }
 #else /* MHU_AP_NS_TO_RSE */
