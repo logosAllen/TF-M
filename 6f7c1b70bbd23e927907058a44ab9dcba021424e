@@ -137,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "116ddc61_3fdc757c",
+        "filename": "docs/releases/2.1.0.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-05-13T12:41:04Z",
+      "side": 1,
+      "message": "I did tweak the threat model so that the existing threats no longer assume that TZ and off-core are mutually exclusive https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/28763. It doesn\u0027t show up in the rendered version yet.\n\nI didn\u0027t consider if there are any entirely new threats, so that still needs to be done at a later date.",
+      "parentUuid": "110744af_5bbf781f",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 48
+      },
+      "revId": "6f7c1b70bbd23e927907058a44ab9dcba021424e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fae942e8_47da497f",
         "filename": "docs/releases/2.1.0.rst",
         "patchSetId": 8
@@ -195,6 +219,24 @@
       "writtenOn": "2024-05-13T10:43:21Z",
       "side": 1,
       "message": "Security Review General comment. TF-A has a supply chain threat model that has been made public https://trustedfirmware-a.readthedocs.io/en/latest/threat_model/supply_chain_threat_model.html Does TF-M plan to make a supply chain threat model public?",
+      "revId": "6f7c1b70bbd23e927907058a44ab9dcba021424e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bbce28e_4b9bf972",
+        "filename": "docs/releases/2.1.0.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-05-13T12:41:04Z",
+      "side": 1,
+      "message": "We created a supply chain threat model internally some time back, but as far as I know there isn\u0027t currently any plan to release it publicly.",
+      "parentUuid": "6505f35c_4004e037",
       "revId": "6f7c1b70bbd23e927907058a44ab9dcba021424e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
