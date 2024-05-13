@@ -35,6 +35,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d6758e8_fb498489",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-05-13T11:40:12Z",
+      "side": 1,
+      "message": "Replied to the item which I am aware of. @Anton / @Nicola please reply to the others.",
+      "revId": "6f7c1b70bbd23e927907058a44ab9dcba021424e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83a90e60_fa7abedc",
@@ -71,6 +88,30 @@
       "writtenOn": "2024-05-13T10:43:21Z",
       "side": 1,
       "message": "Security Review: I see MCUBoot mentioned its the current threat model, Any update needed for ECDSA support?",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 102
+      },
+      "revId": "6f7c1b70bbd23e927907058a44ab9dcba021424e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fcec598_b8002a63",
+        "filename": "docs/releases/2.1.0.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-05-13T11:40:12Z",
+      "side": 1,
+      "message": "No I don\u0027t believe so, the threat model for MCUboot does not encompass anything which relates to the actual signature verification scheme used",
+      "parentUuid": "fae942e8_47da497f",
       "range": {
         "startLine": 15,
         "startChar": 2,
