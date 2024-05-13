@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d17fd115_c206e25a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000049
+      },
+      "writtenOn": "2024-05-13T10:43:21Z",
+      "side": 1,
+      "message": "Security Review: This concludes the security review. Nothing identified below blocks the release.",
+      "revId": "6f7c1b70bbd23e927907058a44ab9dcba021424e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83a90e60_fa7abedc",
+        "filename": "docs/releases/2.1.0.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000049
+      },
+      "writtenOn": "2024-05-13T10:43:21Z",
+      "side": 1,
+      "message": "Security Review: Has Threat model been updated with any new threats of this feature? I cannot see anything in the current latest version https://trustedfirmware-m.readthedocs.io/en/latest/security/threat_models/generic_threat_model.html#\n\nIs this feature ready for production use or is it still experimental or under development? If its experimental or under development that should be called out but it is ok if no complete threat model is available but it would be good to know you have plans for one as I can imagine there are lots of new Data Flows etc?",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 48
+      },
+      "revId": "6f7c1b70bbd23e927907058a44ab9dcba021424e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fae942e8_47da497f",
+        "filename": "docs/releases/2.1.0.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000049
+      },
+      "writtenOn": "2024-05-13T10:43:21Z",
+      "side": 1,
+      "message": "Security Review: I see MCUBoot mentioned its the current threat model, Any update needed for ECDSA support?",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 102
+      },
+      "revId": "6f7c1b70bbd23e927907058a44ab9dcba021424e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6505f35c_4004e037",
+        "filename": "docs/releases/2.1.0.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000049
+      },
+      "writtenOn": "2024-05-13T10:43:21Z",
+      "side": 1,
+      "message": "Security Review General comment. TF-A has a supply chain threat model that has been made public https://trustedfirmware-a.readthedocs.io/en/latest/threat_model/supply_chain_threat_model.html Does TF-M plan to make a supply chain threat model public?",
+      "revId": "6f7c1b70bbd23e927907058a44ab9dcba021424e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78165349_8b00b592",
+        "filename": "docs/releases/2.1.0.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000049
+      },
+      "writtenOn": "2024-05-13T10:43:21Z",
+      "side": 1,
+      "message": "Security Review: Any security considerations needing documenting?",
+      "range": {
+        "startLine": 134,
+        "startChar": 6,
+        "endLine": 135,
+        "endChar": 50
+      },
+      "revId": "6f7c1b70bbd23e927907058a44ab9dcba021424e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
