@@ -113,6 +113,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "110744af_5bbf781f",
+        "filename": "docs/releases/2.1.0.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-05-13T12:25:08Z",
+      "side": 1,
+      "message": "Thanks for your comment.\nYes, the \"hybrid platform\" feature is still under development, and we should explicitly mention that in this note. thanks!\nThe threat model has not been changed/updated for such feature since the work is still under development. I imagine that once the feature is consolidated and tested with a good level of confidence we will update the threat model as well.\nIs this plan compatible with the security review?\nThanks",
+      "parentUuid": "83a90e60_fa7abedc",
+      "range": {
+        "startLine": 13,
+        "startChar": 1,
+        "endLine": 14,
+        "endChar": 48
+      },
+      "revId": "6f7c1b70bbd23e927907058a44ab9dcba021424e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fae942e8_47da497f",
         "filename": "docs/releases/2.1.0.rst",
         "patchSetId": 8
@@ -188,6 +212,30 @@
       "writtenOn": "2024-05-13T10:43:21Z",
       "side": 1,
       "message": "Security Review: Any security considerations needing documenting?",
+      "range": {
+        "startLine": 134,
+        "startChar": 6,
+        "endLine": 135,
+        "endChar": 50
+      },
+      "revId": "6f7c1b70bbd23e927907058a44ab9dcba021424e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "274bb221_11b17a4d",
+        "filename": "docs/releases/2.1.0.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-05-13T12:25:08Z",
+      "side": 1,
+      "message": "Not that I can think of, but could be wrong.\nThere are a few patches in review for some time but there are still some further tests/investigations to be done as it seems that they break something else :(\n\nI can take a note on reviewing the threat model, once we have finalized the changes, if that works with the process.\n\nHope that helps, thanks.",
+      "parentUuid": "78165349_8b00b592",
       "range": {
         "startLine": 134,
         "startChar": 6,
