@@ -123,7 +123,7 @@ set(PLAT_MHU_VERSION                    2          CACHE STRING  "Supported MHU 
 
 set(RSE_AMOUNT                          1          CACHE STRING  "Amount of RSEes in the system")
 
-set(BL1_SHARED_SYMBOLS_PATH             ${CMAKE_CURRENT_LIST_DIR}/bl1/bl1_1_shared_symbols.txt CACHE FILEPATH "Path to list of symbols that BL1_1 that can be referenced from BL1_2")
+set(BL1_1_SHARED_SYMBOLS_PATH           ${CMAKE_CURRENT_LIST_DIR}/bl1/bl1_1_shared_symbols.txt CACHE FILEPATH "Path to list of symbols that BL1_1 that can be referenced from BL1_2")
 set(RSE_TP_MODE                         TCI        CACHE STRING "Whether system is in Test or Production mode")
 
 if (RSE_TP_MODE STREQUAL "TCI")
