@@ -278,9 +278,9 @@ int main(void)
         FIH_PANIC;
     }
 
-#ifdef TEST_BL1_2
+#if defined(TEST_BL1_2) && defined(PLATFORM_DEFAULT_BL1_2_TESTS)
     run_bl1_2_testsuite();
-#endif /* TEST_BL1_2 */
+#endif /* defined(TEST_BL1_2) && defined(PLATFORM_DEFAULT_BL1_2_TESTS) */
 
     fih_rc = fih_int_encode_zero_equality(boot_platform_pre_load(0));
     if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
