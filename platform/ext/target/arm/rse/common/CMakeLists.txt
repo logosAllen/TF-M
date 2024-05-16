@@ -44,6 +44,8 @@ target_compile_definitions(platform_region_defs
         LCM_VERSION=0
         RSE_TP_MODE=LCM_TP_MODE_${RSE_TP_MODE}
         LCM_DCU_PARITY
+        $<$<BOOL:${RSE_BL1_TEST_BINARY}>:RSE_BL1_TEST_BINARY>
+        $<$<BOOL:${RSE_TEST_BINARY_IN_ROM}>:RSE_TEST_BINARY_IN_ROM>
 )
 
 #========================= Platform common defs ===============================#
@@ -112,6 +114,10 @@ if (RSE_AMOUNT GREATER 1)
 endif()
 
 add_subdirectory(${CMAKE_CURRENT_LIST_DIR}/provisioning provisioning)
+
+if (RSE_BL1_TEST_BINARY)
+    add_subdirectory(${CMAKE_CURRENT_LIST_DIR}/tests/rse_test_executable rse_test_executable)
+endif()
 
 # Set which PLATFORM depedency must be used by the CC3XX driver
 set(CC3XX_PLATFORM_INTERFACE platform_bl1_1_interface)
@@ -460,6 +466,7 @@ target_include_directories(platform_bl1_2
         ${PLATFORM_DIR}/ext/target/arm/drivers/dma/dma350
         ${PLATFORM_DIR}/ext/target/arm/drivers/kmu
         ${PLATFORM_DIR}/ext/target/arm/drivers/lcm
+        ./tests
 )
 
 target_compile_definitions(platform_bl1_2
@@ -477,7 +484,7 @@ if(RSE_SUPPORT_ROM_LIB_RELOCATION)
     target_compile_options(platform_bl1_2
         PUBLIC
             # Prevent BL1_2 from using r9
-            -ffixed-reg=r9
+            -ffixed-r9
             # Inlining causes gcc to generate reads and writes to r9. This is
             # probably a bug, but work around it by not inlining functions.
             -fno-inline

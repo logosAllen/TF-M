@@ -38,6 +38,7 @@
 #if RSE_AMOUNT > 1
 #include "rse_handshake.h"
 #endif
+#include "run_remote_tests.h"
 
 #ifdef PLATFORM_PSA_ADAC_SECURE_DEBUG
 #include <stdbool.h>
@@ -384,6 +385,10 @@ int32_t boot_platform_post_init(void)
         return rc;
     }
 #endif /* PLATFORM_PSA_ADAC_SECURE_DEBUG */
+
+#if (defined(TEST_BL1_1) || defined(TEST_BL1_2)) && defined(RSE_BL1_TEST_BINARY)
+    run_rse_testsuite();
+#endif /* (defined(TEST_BL1_1) || defined(TEST_BL1_2)) && defined(RSE_BL1_TEST_BINARY) */
 
     return 0;
 }
