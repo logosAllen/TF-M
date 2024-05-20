@@ -395,6 +395,19 @@ int mbedtls_psa_get_random(void *p_rng,
 }
 #endif /* MBEDTLS_PSA_CRYPTO_EXTERNAL_RNG */
 
+/* The PSA Crypto layer is configured to use an external RNG generator through
+ * MBEDTLS_PSA_CRYPTO_EXTERNAL_RNG. But the cryptographic APIs required by BLx
+ * stages don't require access to randomness hence we can just stub this API to
+ * always return an error code. If requirements change this API must be properly
+ * implemented to access the output of a RNG
+ */
+psa_status_t mbedtls_psa_external_get_random(
+    mbedtls_psa_external_random_context_t *context,
+    uint8_t *output, size_t output_size, size_t *output_length)
+{
+    return PSA_ERROR_NOT_SUPPORTED;
+}
+
 psa_status_t psa_generate_random(uint8_t *output,
                                  size_t output_size)
 {

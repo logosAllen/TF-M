@@ -9,6 +9,52 @@ cmake_minimum_required(VERSION 3.21)
 
 project("Bootloader" VERSION 0.1.0 LANGUAGES C ASM)
 
+############################### BL2_CRYPTO_CONFIG ##############################
+
+if(NOT ${MCUBOOT_SIGNATURE_TYPE} STREQUAL "")
+    string(REGEX MATCH "[0-9]*$" SIG_LEN ${MCUBOOT_SIGNATURE_TYPE})
+    string(REGEX MATCH "^[A-Z]*" SIG_TYPE ${MCUBOOT_SIGNATURE_TYPE})
+endif()
+
+set(is_ec_signature  "$<STREQUAL:${SIG_TYPE},EC>")
+set(is_rsa_signature "$<STREQUAL:${SIG_TYPE},RSA>")
+
+add_library(bl2_crypto_config INTERFACE)
+
+target_compile_definitions(bl2_crypto_config
+    INTERFACE
+        MBEDTLS_CONFIG_FILE="${MCUBOOT_MBEDCRYPTO_CONFIG_FILEPATH}"
+        MBEDTLS_PSA_CRYPTO_CONFIG_FILE="${MCUBOOT_PSA_CRYPTO_CONFIG_FILEPATH}"
+        # The config files have conditional includes based on these four definitions
+        $<${is_rsa_signature}:MCUBOOT_SIGN_RSA>
+        $<${is_rsa_signature}:MCUBOOT_SIGN_RSA_LEN=${SIG_LEN}>
+        $<${is_ec_signature}:MCUBOOT_SIGN_EC${SIG_LEN}>
+        $<$<BOOL:${MCUBOOT_USE_PSA_CRYPTO}>:MCUBOOT_USE_PSA_CRYPTO>
+)
+
+target_include_directories(bl2_crypto_config
+    INTERFACE
+        ${MBEDCRYPTO_PATH}/include
+)
+
+# Check if the p256m driver is enabled in the config file, as that will require
+# to build some 3rd party specific source code in addition to Mbed TLS source.
+# Note that 0 means SUCCESS here, 1 means FAILURE
+set(MBEDTLS_P256M_NOT_FOUND 1)
+execute_process(COMMAND
+    ${Python3_EXECUTABLE}
+    ${MBEDCRYPTO_PATH}/scripts/config.py -f "${MCUBOOT_MBEDCRYPTO_CONFIG_FILEPATH}" get MBEDTLS_PSA_P256M_DRIVER_ENABLED
+    RESULT_VARIABLE MBEDTLS_P256M_NOT_FOUND)
+
+# If the enablement is conditional, the script would still mark it as found
+if (${MBEDTLS_P256M_NOT_FOUND} EQUAL 0)
+    set(MBEDTLS_P256M_ENABLED true)
+else()
+    set(MBEDTLS_P256M_ENABLED false)
+endif()
+
+############################### BL2 ############################################
+
 add_executable(bl2
     src/flash_map.c
     $<$<BOOL:${DEFAULT_MCUBOOT_SECURITY_COUNTERS}>:src/security_cnt.c>
@@ -38,7 +84,6 @@ target_link_libraries(bl2
     PRIVATE
         tfm_boot_status
         $<$<BOOL:${TEST_BL2}>:mcuboot_tests>
-        platform_bl2
     PUBLIC
         bl2_crypto
 )
@@ -78,45 +123,6 @@ target_include_directories(bl2_hal
         include
 )
 
-############################### BL2_CRYPTO_CONFIG ##############################
-
-if(NOT ${MCUBOOT_SIGNATURE_TYPE} STREQUAL "")
-    string(REGEX MATCH "[0-9]*$" SIG_LEN ${MCUBOOT_SIGNATURE_TYPE})
-    string(REGEX MATCH "^[A-Z]*" SIG_TYPE ${MCUBOOT_SIGNATURE_TYPE})
-endif()
-
-set(is_ec_signature  "$<STREQUAL:${SIG_TYPE},EC>")
-set(is_rsa_signature "$<STREQUAL:${SIG_TYPE},RSA>")
-
-add_library(bl2_crypto_config INTERFACE)
-
-target_compile_definitions(bl2_crypto_config
-    INTERFACE
-        MBEDTLS_CONFIG_FILE="${MCUBOOT_MBEDCRYPTO_CONFIG_FILEPATH}"
-        MBEDTLS_PSA_CRYPTO_CONFIG_FILE="${MCUBOOT_PSA_CRYPTO_CONFIG_FILEPATH}"
-        # The config files have conditional includes based on these four definitions
-        $<${is_rsa_signature}:MCUBOOT_SIGN_RSA>
-        $<${is_rsa_signature}:MCUBOOT_SIGN_RSA_LEN=${SIG_LEN}>
-        $<${is_ec_signature}:MCUBOOT_SIGN_EC${SIG_LEN}>
-        $<$<BOOL:${MCUBOOT_USE_PSA_CRYPTO}>:MCUBOOT_USE_PSA_CRYPTO>
-)
-
-# Check if the p256m driver is enabled in the config file, as that will require
-# to build some 3rd party specific source code in addition to Mbed TLS source.
-# Note that 0 means SUCCESS here, 1 means FAILURE
-set(MBEDTLS_P256M_NOT_FOUND 1)
-execute_process(COMMAND
-    ${Python3_EXECUTABLE}
-    ${MBEDCRYPTO_PATH}/scripts/config.py -f "${MCUBOOT_MBEDCRYPTO_CONFIG_FILEPATH}" get MBEDTLS_PSA_P256M_DRIVER_ENABLED
-    RESULT_VARIABLE MBEDTLS_P256M_NOT_FOUND)
-
-# If the enablement is conditional, the script would still mark it as found
-if (${MBEDTLS_P256M_NOT_FOUND} EQUAL 0)
-    set(MBEDTLS_P256M_ENABLED true)
-else()
-    set(MBEDTLS_P256M_ENABLED false)
-endif()
-
 ############################### BL2_CRYPTO #####################################
 
 set(is_384_bit_curve "$<STREQUAL:${SIG_LEN},384>")
@@ -155,7 +161,6 @@ add_library(bl2_crypto ${BL2_CRYPTO_SRC})
 
 target_include_directories(bl2_crypto
     PUBLIC
-        ${MBEDCRYPTO_PATH}/include
         ${MBEDCRYPTO_PATH}/library
 )
 

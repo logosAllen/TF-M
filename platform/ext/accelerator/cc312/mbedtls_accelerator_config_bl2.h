@@ -18,6 +18,13 @@ extern "C" {
  */
 #define PSA_CRYPTO_DRIVER_CC3XX
 
+/* As CC3XX has HW P256 acceleration for signature verification, we can just disable the
+ * P256M software driver if it is being enabled in the BL2 config.
+ */
+#if defined(MBEDTLS_PSA_P256M_DRIVER_ENABLED)
+#undef MBEDTLS_PSA_P256M_DRIVER_ENABLED
+#endif /* */
+
 #ifdef __cplusplus
 }
 #endif /* __cplusplus */

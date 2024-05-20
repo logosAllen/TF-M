@@ -25,10 +25,65 @@ target_include_directories(psa_crypto_library_config
 ################################ BL2 ###########################################
 
 if (BL2)
+
     target_compile_definitions(bl2_crypto
         PUBLIC
             MBEDTLS_ACCELERATOR_CONFIG_FILE="${CMAKE_CURRENT_SOURCE_DIR}/mbedtls_accelerator_config_bl2.h"
     )
+
+    # BL2 only supports CC3XX, also known as cc312-rom
+    set(CC3XX_PLATFORM_INTERFACE platform_bl2)
+
+    # Performing the full build of the driver for the BL2, i.e.
+    #
+    #   set(CC3XX_TARGET_PREFIX bl2_)
+    #   add_subdirectory(cc312-rom ${CMAKE_CURRENT_BINARY_DIR}/${CC3XX_TARGET_PREFIX}cc312-rom)
+    #
+    #   target_link_libraries(bl2_crypto
+    #       PUBLIC
+    #           ${CC3XX_TARGET_PREFIX}cc312_rom_psa_driver_api
+    #   )
+    #
+    #   target_link_libraries(${CC3XX_TARGET_PREFIX}cc312_rom_psa_driver_api
+    #       PUBLIC
+    #           bl2_crypto_config
+    #   )
+    #
+    # is not necessary, instead just build the source files required from cc312-rom
+    # and the relative psa_driver_api target and add them to the bl2_crypto itself
+
+    target_include_directories(bl2_crypto
+        PUBLIC
+            cc312-rom
+            cc312-rom/psa_driver_api
+            cc312-rom/psa_driver_api/include
+    )
+
+    target_sources(bl2_crypto
+        PUBLIC
+            cc312-rom/psa_driver_api/src/cc3xx_misc.c
+            cc312-rom/psa_driver_api/src/cc3xx_psa_init.c
+            cc312-rom/psa_driver_api/src/cc3xx_psa_hash.c
+            cc312-rom/psa_driver_api/src/cc3xx_psa_asymmetric_signature.c
+            cc312-rom/cc3xx_init.c
+            cc312-rom/cc3xx_hash.c
+            cc312-rom/cc3xx_ecdsa.c
+            cc312-rom/cc3xx_ec.c
+            cc312-rom/cc3xx_pka.c
+            cc312-rom/cc3xx_rng.c
+            cc312-rom/cc3xx_ec_curve_data.c
+            cc312-rom/cc3xx_ec_weierstrass.c
+            cc312-rom/cc3xx_ec_projective_point.c
+            cc312-rom/cc3xx_dma.c
+            cc312-rom/cc3xx_stdlib.c
+            cc312-rom/cc3xx_engine_state.c
+    )
+
+    target_link_libraries(bl2_crypto
+        PUBLIC
+            ${CC3XX_PLATFORM_INTERFACE}
+    )
+
 endif()
 
 ############################ Crypto Service ####################################
