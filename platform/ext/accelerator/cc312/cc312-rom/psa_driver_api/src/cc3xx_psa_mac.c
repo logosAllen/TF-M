@@ -26,6 +26,7 @@
  */
 #include "mbedtls/build_info.h"
 
+#if defined(PSA_WANT_ALG_CMAC)
 /**
  * @brief Perform CMAC in integrated way directly calling
  *        the low level driver APIs
@@ -155,7 +156,9 @@ static psa_status_t cmac_finish(struct cc3xx_aes_state_t *state,
     cc3xx_lowlevel_aes_uninit();
     return PSA_SUCCESS;
 }
+#endif /* PSA_WANT_ALG_CMAC */
 
+#if defined(PSA_WANT_ALG_HMAC)
 /**
  * @brief Perform HMAC in integrated way directly calling
  *        the low level driver APIs
@@ -248,6 +251,7 @@ static psa_status_t hmac_setup(struct cc3xx_hmac_state_t *state,
 
     return PSA_SUCCESS;
 }
+#endif /* PSA_WANT_ALG_HMAC */
 
 /** @brief Setup a multipart MAC operation context with given key and algorithm
  *
@@ -333,6 +337,7 @@ psa_status_t cc3xx_mac_update(cc3xx_mac_operation_t *operation,
     } else
 #endif /* PSA_WANT_ALG_HMAC */
     {
+        (void)err;
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 }
@@ -373,9 +378,9 @@ psa_status_t cc3xx_mac_verify_finish(cc3xx_mac_operation_t *operation,
                                      const uint8_t *mac, size_t mac_length)
 {
     psa_status_t status = PSA_ERROR_CORRUPTION_DETECTED;
-    uint32_t actual_mac[SHA256_OUTPUT_SIZE / sizeof(uint32_t)]; /* needs to take into account both hash and mac */
+    uint32_t actual_mac[SHA256_OUTPUT_SIZE / sizeof(uint32_t)] = {0}; /* needs to take into account both hash and mac */
     uint8_t idx, diff;
-    size_t produced_mac_length;
+    size_t produced_mac_length = 0;
 
     CC3XX_ASSERT(operation != NULL);
     CC3XX_ASSERT(mac != NULL);
