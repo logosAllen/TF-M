@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95d8147b_8a0b134b",
+        "filename": "platform/ext/target/arm/drivers/usart/pl011/Driver_USART_PL011.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-05-21T15:20:50Z",
+      "side": 1,
+      "message": "Please indent to align with the parameter on the line above",
+      "range": {
+        "startLine": 86,
+        "startChar": 32,
+        "endLine": 86,
+        "endChar": 53
+      },
+      "revId": "9addcb4280547ec094dedce6770f5881940dd239",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45facf51_52c57055",
+        "filename": "platform/ext/target/arm/drivers/usart/pl011/Driver_USART_PL011.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-05-21T15:20:50Z",
+      "side": 1,
+      "message": "Indent to align",
+      "range": {
+        "startLine": 103,
+        "startChar": 24,
+        "endLine": 103,
+        "endChar": 36
+      },
+      "revId": "9addcb4280547ec094dedce6770f5881940dd239",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96847649_ea5ea19d",
+        "filename": "platform/ext/target/arm/drivers/usart/pl011/Driver_USART_PL011.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-05-21T15:20:50Z",
+      "side": 1,
+      "message": "Indent",
+      "range": {
+        "startLine": 138,
+        "startChar": 28,
+        "endLine": 138,
+        "endChar": 29
+      },
+      "revId": "9addcb4280547ec094dedce6770f5881940dd239",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6c53df5_4d980724",
+        "filename": "platform/ext/target/arm/drivers/usart/pl011/Driver_USART_PL011.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-05-21T15:20:50Z",
+      "side": 1,
+      "message": "Indent",
+      "range": {
+        "startLine": 180,
+        "startChar": 28,
+        "endLine": 180,
+        "endChar": 29
+      },
+      "revId": "9addcb4280547ec094dedce6770f5881940dd239",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8c8b5da_44e40802",
+        "filename": "platform/ext/target/arm/drivers/usart/pl011/Driver_USART_PL011.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-05-21T15:20:50Z",
+      "side": 1,
+      "message": "Missing indent",
+      "range": {
+        "startLine": 211,
+        "startChar": 8,
+        "endLine": 211,
+        "endChar": 9
+      },
+      "revId": "9addcb4280547ec094dedce6770f5881940dd239",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9f25f59_eb49ca2b",
+        "filename": "platform/ext/target/arm/drivers/usart/pl011/Driver_USART_PL011.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-05-21T15:20:50Z",
+      "side": 1,
+      "message": "It should call ARM_USARTx_Uninitialize above",
+      "range": {
+        "startLine": 261,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 28
+      },
+      "revId": "9addcb4280547ec094dedce6770f5881940dd239",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
