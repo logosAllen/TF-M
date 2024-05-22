@@ -226,15 +226,8 @@ void add_tests_to_testsuite(struct rse_test_t *tests, uint32_t test_am,
     enum lcm_error_t lcm_err;
     struct rse_test_t *test;
 
-    lcm_err = lcm_get_tp_mode(&LCM_DEV_S, &tp_mode);
-    if (lcm_err != LCM_ERROR_NONE) {
-        return;
-    }
-
-    lcm_err = lcm_get_sp_enabled(&LCM_DEV_S, &sp_enabled);
-    if (lcm_err != LCM_ERROR_NONE) {
-        return;
-    }
+    lcm_get_tp_mode(&LCM_DEV_S, &tp_mode);
+    lcm_get_sp_enabled(&LCM_DEV_S, &sp_enabled);
 
     lcm_err = lcm_get_lcs(&LCM_DEV_S, &lcs);
     if (lcm_err != LCM_ERROR_NONE) {
