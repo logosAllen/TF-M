@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06235d3a_a55ae857",
+        "filename": "cmake/spe-CMakeLists.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-05-23T15:50:46Z",
+      "side": 1,
+      "message": "wouldn\u0027t be best to remove this and force the broken target to update? pretty sure if we leave this here it will remain like this for years...",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 41
+      },
+      "revId": "3c2b933ecc99bdecd84f2599c281ee5aeef669f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
