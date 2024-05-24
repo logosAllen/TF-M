@@ -34,6 +34,24 @@
       "parentUuid": "4159edf1_287b98b1",
       "revId": "d1068bd2c12f5e9efbe55bd705fc70b76555bd8c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "990c7fcd_7f347d76",
+        "filename": "interface/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2024-05-24T08:56:20Z",
+      "side": 1,
+      "message": "There are changes https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/25408 to share necessary data only. So, there is less dependency between secure and non-secure side now. Thus TFM_MULTI_CORE_TEST and TFM_MULTI_CORE_NS_OS_MAILBOX_THREAD are irrelevant now.",
+      "parentUuid": "b4983991_233763b5",
+      "revId": "d1068bd2c12f5e9efbe55bd705fc70b76555bd8c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
