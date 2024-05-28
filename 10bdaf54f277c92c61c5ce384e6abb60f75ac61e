@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9cbd19b5_9aa334e9",
+        "filename": "platform/ext/target/arm/rse/common/platform_locality.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2024-05-28T09:04:14Z",
+      "side": 1,
+      "message": "Pls talk to Mate, he mentioned that the client_id ranges could be put in a generated header file at build time. Then we can avoid the runtime init call (tfm_plat_map_locality).",
+      "range": {
+        "startLine": 17,
+        "startChar": 30,
+        "endLine": 17,
+        "endChar": 45
+      },
+      "revId": "10bdaf54f277c92c61c5ce384e6abb60f75ac61e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59b75572_f698fd5d",
         "filename": "platform/ext/target/arm/rse/common/platform_locality.c",
         "patchSetId": 1
