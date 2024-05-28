@@ -23,7 +23,7 @@ SCRIPT=$(readlink -f $0)
 SCRIPTPATH=`dirname $SCRIPT`
 BINPATH_SPE="$SCRIPTPATH/bin"
 BINPATH_BL2="$SCRIPTPATH/bin"
-BINPATH_NSPE="$SCRIPTPATH/image_signing/scripts"
+BINPATH_NSPE="$SCRIPTPATH/../../build_ns/bin"
 
 PATH="/C/Program Files/STMicroelectronics/STM32Cube/STM32CubeProgrammer/bin/":$PATH
 stm32programmercli="STM32_Programmer_CLI"
