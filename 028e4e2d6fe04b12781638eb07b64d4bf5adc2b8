@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9552a07_65873526",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2024-05-29T09:42:24Z",
+      "side": 1,
+      "message": "I am ok with this patch as an intermediate solution but it looks like we need a more general mechanism allowing platforms to customise HAL implementation. This way (as in the patch) complicates the build scripts (already complex) and can confuse TF-M developers. Open to ideas.",
+      "revId": "028e4e2d6fe04b12781638eb07b64d4bf5adc2b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
