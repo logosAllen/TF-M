@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "787ea17b_b322b6b5",
+        "filename": "cmake/spe-CMakeLists.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-05-29T14:08:45Z",
+      "side": 1,
+      "message": "I originally split these libraries because, both `tfm_multi_core_psa_ns_api.c` and `tfm_tz_psa_ns_api.c` contain definitions of the psa_call/connect/close functions. On hybrid platforms both CONFIG_TFM_USE_TRUSTZONE and TFM_PARTITION_NS_AGENT_MAILBOX will be true, so it would try to put two versions of the same functions into the same library twice. In practice the linker seemed to choose one \"winner\" and the other was dropped rather than emitting an error. This made it impossible for the NSPE to link against one of the two psa API implementations.\n\nFor hybrid platforms, the NSPE does need to be able to make an active choice about whether it is linking against the TZ API or the mailbox APIs since both are options. There are more details in the original change https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/25227.\n\nI think if we roll this back it will break hybrid platforms.",
+      "range": {
+        "startLine": 59,
+        "startChar": 12,
+        "endLine": 59,
+        "endChar": 71
+      },
+      "revId": "3c2b933ecc99bdecd84f2599c281ee5aeef669f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06235d3a_a55ae857",
         "filename": "cmake/spe-CMakeLists.cmake",
         "patchSetId": 1
