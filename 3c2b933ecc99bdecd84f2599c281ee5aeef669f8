@@ -46,6 +46,30 @@
       },
       "revId": "3c2b933ecc99bdecd84f2599c281ee5aeef669f8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30eb8a89_5bec4f58",
+        "filename": "cmake/spe-CMakeLists.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2024-05-29T09:24:27Z",
+      "side": 1,
+      "message": "I also prefer removing those targets and would ask TF-M application for fixes, but concern about the downstream projects already adjusted to this bug.\nAt least tf-m-example-app (Hello TF-M) will have this issue.",
+      "parentUuid": "10015263_d14cb014",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 41
+      },
+      "revId": "3c2b933ecc99bdecd84f2599c281ee5aeef669f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
