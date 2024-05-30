@@ -16,6 +16,24 @@
       "message": "LAVA test failed on \"Error: File does not exist: tfm_ns_signed.bin\"\nhttps://tf.validation.linaro.org/scheduler/job/2461649#:~:text\u003dError%3A%20File%20does%20not%20exist%3A%20tfm_ns_signed.bin",
       "revId": "81facb1fef649eef5410facedaf54e591140422b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02314c81_c2fd8d01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2024-05-30T07:24:56Z",
+      "side": 1,
+      "message": "The new path to tfm_ns_signed.bin is in build_ns/bin, before it was in build_s/api_ns/image_siginig/scripts.\nSo, if I don\u0027t change my script to the new path I will have the same issues\n[Error: File does not exist: tfm_ns_signed.bin].",
+      "parentUuid": "6757e543_3048c97b",
+      "revId": "81facb1fef649eef5410facedaf54e591140422b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
