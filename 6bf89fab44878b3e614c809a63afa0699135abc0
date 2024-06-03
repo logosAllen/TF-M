@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25b80fb7_595948ad",
+        "filename": "platform/ext/target/arm/rse/common/device/source/system_core_init.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-06-03T10:55:34Z",
+      "side": 1,
+      "message": "Do these really need to be global variables? It looks to me like SystemCoreClock is updated using the rse_get_sysclk function and that PeripheralClock isn\u0027t updated at all. Can we not replace all accesses to the SystemCoreClock variable with just a rse_get_sysclk function call. All accesses to PeripheralClock look like they can just be replaced with the PERIPHERAL_CLOCK macro",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 44
+      },
+      "revId": "6bf89fab44878b3e614c809a63afa0699135abc0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
