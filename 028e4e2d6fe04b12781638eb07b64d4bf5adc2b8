@@ -16,6 +16,24 @@
       "message": "I am ok with this patch as an intermediate solution but it looks like we need a more general mechanism allowing platforms to customise HAL implementation. This way (as in the patch) complicates the build scripts (already complex) and can confuse TF-M developers. Open to ideas.",
       "revId": "028e4e2d6fe04b12781638eb07b64d4bf5adc2b8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9f94685_3f7b73ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2024-06-04T15:48:36Z",
+      "side": 1,
+      "message": "a. Common implementation should be included by platform directly if there is need in it.\nb. Use option to suppress compilation of common HAL implementations.\nc. Use weak implementation. But I would like to avoid it, because it\u0027s hard to validate that strong function is linked.",
+      "parentUuid": "a9552a07_65873526",
+      "revId": "028e4e2d6fe04b12781638eb07b64d4bf5adc2b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
