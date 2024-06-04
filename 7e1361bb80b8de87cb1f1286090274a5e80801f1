@@ -62,6 +62,24 @@
       "message": "1. There is another code that uses `tfm_ns_mailbox_os_spin_lock` to lock same resources.\n2. The woken flag is not shared between cores, so we can use a lock that protect access within secure core only. I suppose `tfm_ns_mailbox_os_spin_lock` is a good one for this.\nWhile using `tfm_ns_mailbox_hal_enter_critical_isr` or `tfm_ns_mailbox_hal_enter_critical` would block non-secure core from accessing mailbox queue which make no sense at this point.",
       "revId": "7e1361bb80b8de87cb1f1286090274a5e80801f1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3726424_48f7050d",
+        "filename": "interface/src/multi_core/tfm_ns_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2024-06-04T17:15:23Z",
+      "side": 1,
+      "message": "... While using tfm_ns_mailbox_hal_enter_critical_isr or tfm_ns_mailbox_hal_enter_critical would block secure core ...",
+      "parentUuid": "08e12e30_d402d624",
+      "revId": "7e1361bb80b8de87cb1f1286090274a5e80801f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
