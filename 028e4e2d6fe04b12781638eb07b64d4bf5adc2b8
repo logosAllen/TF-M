@@ -34,6 +34,24 @@
       "parentUuid": "a9552a07_65873526",
       "revId": "028e4e2d6fe04b12781638eb07b64d4bf5adc2b8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc3e42e9_fbfd25ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-06-04T17:38:41Z",
+      "side": 1,
+      "message": "The approach taken here does seem to be consistent with how we pull in a lot of the other code in ext/common, for example using PLATFORM_DEFAULT_UART_STDOUT, PLATFORM_DEFAULT_SYSTEM_RESET_HALT, PLATFORM_DEFAULT_ATTEST_HAL, PLATFORM_DEFAULT_NV_COUNTERS, PLATFORM_DEFAULT_ROTPK, PLATFORM_DEFAULT_NV_SEED, etc.\n\nThe main difference is that in those case we don\u0027t have the additional test of a second flag that we have here. For PLATFORM_DEFAULT_ATTEST_HAL, that second test is implicitly present because the first is in secure_fw/partitions/initial_attestation/CMakeLists.txt. That leads me to wonder whether these might be better moved to secure_fw/partitions/protected_storage/CMakeLists.txt and secure_fw/partitions/internal_trusted_storage/CMakeLists.txt",
+      "parentUuid": "d9f94685_3f7b73ce",
+      "revId": "028e4e2d6fe04b12781638eb07b64d4bf5adc2b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
