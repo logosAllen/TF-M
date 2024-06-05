@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7ccd2f58_f1cae487",
+        "filename": "interface/src/multi_core/tfm_ns_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2024-06-05T16:24:48Z",
+      "side": 1,
+      "message": "tfm_ns_mailbox_hal_enter_critical_isr() shall be renamed as well, to more clearly indicate that it is used between non-secure and secure cores.",
+      "parentUuid": "bb5166d5_71ea353a",
+      "range": {
+        "startLine": 237,
+        "startChar": 8,
+        "endLine": 237,
+        "endChar": 37
+      },
+      "revId": "7e1361bb80b8de87cb1f1286090274a5e80801f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "08e12e30_d402d624",
         "filename": "interface/src/multi_core/tfm_ns_mailbox.c",
         "patchSetId": 1
