@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "701baea1_e768e94c",
+        "filename": "secure_fw/spm/core/psa_api.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-06-06T20:01:20Z",
+      "side": 1,
+      "message": "Swap these two lines? It looks odd to free the handle and then set its content...",
+      "revId": "543b637ad9142c0dcac25f6d9d8d15d44743f458",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
