@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57615da4_9abd0b25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2024-06-06T09:07:22Z",
+      "side": 1,
+      "message": "Looks like WEAK symbols do not solve this problem. Suggest to stop using weak symbols and switch to explicit linking.",
+      "revId": "ef651a984dd55d34eb38b79b5e57528f31b2c166",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
