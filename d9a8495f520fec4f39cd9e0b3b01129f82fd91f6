@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa797716_1373f187",
+        "filename": "platform/ext/target/arm/rse/common/manifest/ns_agent_mailbox.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-06-07T15:41:46Z",
+      "side": 1,
+      "message": "There is a bigger gap between this one and the previous than the others (0x8000000 instead of 0x4000000)",
+      "range": {
+        "startLine": 58,
+        "startChar": 26,
+        "endLine": 58,
+        "endChar": 37
+      },
+      "revId": "d9a8495f520fec4f39cd9e0b3b01129f82fd91f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cefe997f_e703df3a",
+        "filename": "platform/ext/target/arm/rse/common/tfm_interrupts.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-06-07T15:41:46Z",
+      "side": 1,
+      "message": "I still think this isn\u0027t the right abstraction, because if, say, mhu_idx\u003d1 then it means the interrupt came from CMU_MHU1_Receiver_Handler and so the device must be CMU_MHU1, which has a known base address etc. in the RSE arch. So the device definition returned by this function can\u0027t actually vary at all, it\u0027s still just CMU_MHU1. I think we could do a different approach:\n\n- Move the device definitions for CMU_MHU0..8 to RSE common device definition (and remove any indication of what they are connected to), since these are part of RSE base, not integration layer.\n- RSE_MHU_AMOUNT can guard how many of those device defs are present (or could even leave it unguarded since unused ones should get compiled-out)\n- RSE_COMMS_USE_MHU0..8 can guard each of the init and handler functions in this file and the various bits of rse_comms_hal.c. (If RSE_MHU_AMOUNT \u003e x but RSE_COMMS_USE_MHUx\u003d0 then it must mean that MHU targets NS)\n- Only the rse_comms_permissions_hal.c needs to care about which MHU is connected to which endpoint, and that bit is already subplatform-specific, so that information can be limited to that file.\n\nI think it can work and should actually simplify things, what do you think?",
+      "range": {
+        "startLine": 143,
+        "startChar": 37,
+        "endLine": 143,
+        "endChar": 63
+      },
+      "revId": "d9a8495f520fec4f39cd9e0b3b01129f82fd91f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
