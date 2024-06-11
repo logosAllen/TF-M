@@ -18,6 +18,7 @@ Previously known as Runtime Security Subsystem (RSS).
     RSE ROM unit test guidelines <rse_unit_tests_guidelines.rst>
     RSE staged boot <rse_staged_boot.rst>
     RSE firmware update metadata <rse_fwu_metadata.rst>
+    RSE threat model <rse_threat_model.rst>
 
 RSE also includes the following extra partitions:
 
