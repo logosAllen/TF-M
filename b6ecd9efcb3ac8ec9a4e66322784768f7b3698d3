@@ -46,6 +46,30 @@
       },
       "revId": "b6ecd9efcb3ac8ec9a4e66322784768f7b3698d3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3edc9c85_df349086",
+        "filename": "platform/ext/target/arm/rse/automotive_rd/rd1ae/bl2/boot_hal_bl2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-06-11T10:25:07Z",
+      "side": 1,
+      "message": "Hmm interesting. In theory the message should just stay in the MHU registers until the secure FW has initialised the MHU and enabled the interrupt, at which point it will immediately fire and the message should be handled correctly at that point. But possibly this is not working as expected, so fine to keep it this way for now.",
+      "parentUuid": "0605e4b0_fbfd9e40",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 70
+      },
+      "revId": "b6ecd9efcb3ac8ec9a4e66322784768f7b3698d3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
