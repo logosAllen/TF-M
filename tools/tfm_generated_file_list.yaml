@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2018-2022, Arm Limited. All rights reserved.
+# Copyright (c) 2018-2024, Arm Limited. All rights reserved.
 # Copyright (c) 2022 Cypress Semiconductor Corporation (an Infineon company)
 # or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
 #
@@ -33,7 +33,11 @@
         "output": "interface/include/config_impl.h"
     },
     {
-        "description": "CMake variables generated",
+        "description": "NS Mailbox client ID header",
+        "template": "interface/include/ns_mailbox_client_id.h.template",
+        "output": "interface/include/ns_mailbox_client_id.h"
+    },
+    {   "description": "CMake variables generated",
         "template": "tools/config_impl.cmake.template",
         "output": "tools/config_impl.cmake"
     }
