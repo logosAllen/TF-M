@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a60b36c3_89dbe713",
+        "filename": "platform/ext/target/arm/rse/tc/common/bl2/boot_hal_bl2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-06-12T14:25:21Z",
+      "side": 1,
+      "message": "This could be moved outside the ifdef and de-duplicated",
+      "range": {
+        "startLine": 203,
+        "startChar": 8,
+        "endLine": 203,
+        "endChar": 50
+      },
+      "revId": "802db7498328d313f8d7eecf663fce7dc4cbc451",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1c295b4_a53a85da",
+        "filename": "platform/ext/target/arm/rse/tc/common/bl2/boot_hal_bl2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-06-12T14:25:21Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 219,
+        "startChar": 8,
+        "endLine": 219,
+        "endChar": 47
+      },
+      "revId": "802db7498328d313f8d7eecf663fce7dc4cbc451",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
