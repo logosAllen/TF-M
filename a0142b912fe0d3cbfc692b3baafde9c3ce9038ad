@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bc99b5c_bf28494b",
+        "filename": "platform/ext/target/arm/rse/common/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-06-12T17:08:50Z",
+      "side": 1,
+      "message": "needs to be renamed RSS-\u003eRSE across the board",
+      "range": {
+        "startLine": 48,
+        "startChar": 19,
+        "endLine": 48,
+        "endChar": 22
+      },
+      "revId": "a0142b912fe0d3cbfc692b3baafde9c3ce9038ad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f56aa7c_0b96549c",
+        "filename": "platform/ext/target/arm/rse/tc/common/device/host_device_definition.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-06-12T17:08:50Z",
+      "side": 1,
+      "message": "This is selecting which MHU device rather than which channel (each MHU dev has a number of channels)",
+      "range": {
+        "startLine": 83,
+        "startChar": 41,
+        "endLine": 83,
+        "endChar": 56
+      },
+      "revId": "a0142b912fe0d3cbfc692b3baafde9c3ce9038ad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e206d908_fbf86478",
+        "filename": "platform/ext/target/arm/rse/tc/common/device/host_device_definition.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-06-12T17:08:50Z",
+      "side": 1,
+      "message": "I have a similar comment about this to: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/28388/comment/cefe997f_e703df3a/\n\nIt seems like it would be simpler if we defined `MHU0_[SENDER/RECEIVER]_DEV` ot `MHU8_[SENDER/RECEIVER]_DEV` as common RSE device definitions using their known addresses `MHU0_[S/R]_BASE_S` to `MHU8_[S/R]_BASE_S`. Then all this patch would need to do is add something like `#define MHU_SCP_TO_RSE_DEV MHU2_RECEIVER_DEV` to config_tfm_target.h\n\nIt doesn\u0027t need to block this patch series, but would be good to align on this.",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 32
+      },
+      "revId": "a0142b912fe0d3cbfc692b3baafde9c3ce9038ad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
