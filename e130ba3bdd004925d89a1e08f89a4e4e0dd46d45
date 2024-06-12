@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18e2e688_38047e04",
+        "filename": "platform/ext/target/arm/rse/tc/common/tests/tfm_tests_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-06-12T13:48:52Z",
+      "side": 1,
+      "message": "This one and tfm_tests_ns_config.cmake need to move to tc2/tests directory, since the TF-M build system looks for it at `${TARGET_PLATFORM_PATH}/tests`",
+      "revId": "e130ba3bdd004925d89a1e08f89a4e4e0dd46d45",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29fcba9a_b9711d11",
+        "filename": "platform/ext/target/arm/rse/tc/tc2/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-06-12T13:48:52Z",
+      "side": 1,
+      "message": "Could be just `../common`",
+      "range": {
+        "startLine": 9,
+        "startChar": 59,
+        "endLine": 9,
+        "endChar": 74
+      },
+      "revId": "e130ba3bdd004925d89a1e08f89a4e4e0dd46d45",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6c9e438_d403d532",
+        "filename": "platform/ext/target/arm/rse/tc/tc2/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-06-12T13:48:52Z",
+      "side": 1,
+      "message": "I think the CMAKE_ prefix should be removed, because it\u0027s used for variables provided by CMake itself",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 10
+      },
+      "revId": "e130ba3bdd004925d89a1e08f89a4e4e0dd46d45",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a125ffd4_15276d40",
+        "filename": "platform/ext/target/arm/rse/tc/tc2/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-06-12T13:48:52Z",
+      "side": 1,
+      "message": "Looks like this is changed to RSS by mistake",
+      "range": {
+        "startLine": 28,
+        "startChar": 25,
+        "endLine": 28,
+        "endChar": 28
+      },
+      "revId": "e130ba3bdd004925d89a1e08f89a4e4e0dd46d45",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
