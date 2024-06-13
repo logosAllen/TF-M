@@ -69,6 +69,30 @@
       },
       "revId": "d9a8495f520fec4f39cd9e0b3b01129f82fd91f6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd4deadf_7e306e09",
+        "filename": "platform/ext/target/arm/rse/common/tfm_interrupts.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-06-13T14:44:37Z",
+      "side": 1,
+      "message": "In that case you would add `#define RSE_COMMS_USE_MHU2 1`, which would guard the `CMU_MHU2_Receiver_Handler()` function here. The handler would call `rse_mailbox_irq_handler(2, \u0026CMU_MHU2_RECEIVER_DEV)`, which then calls `tfm_multi_core_hal_receive()` with the pointer passed to it. So all the common comms code needs to know is a boolean flag per-MHU device that tells it whether to use that MHU.",
+      "parentUuid": "5ae7a715_f6e49bd5",
+      "range": {
+        "startLine": 143,
+        "startChar": 37,
+        "endLine": 143,
+        "endChar": 63
+      },
+      "revId": "d9a8495f520fec4f39cd9e0b3b01129f82fd91f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
