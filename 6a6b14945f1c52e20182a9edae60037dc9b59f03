@@ -68,6 +68,30 @@
       },
       "revId": "6a6b14945f1c52e20182a9edae60037dc9b59f03",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1850a6a6_1ddf3ccf",
+        "filename": "secure_fw/spm/include/load/ns_client_id_tz.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2024-06-13T08:45:17Z",
+      "side": 1,
+      "message": "Yes, it is. In NS mailbox partitions these numbers are hardcoded in the partition manifest, however with the current TF-M implementation the load info for the TZ NS partition is not generated from a yaml, but is commited in the source tree as a C file.",
+      "parentUuid": "f247f59c_3450f1cb",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 74
+      },
+      "revId": "6a6b14945f1c52e20182a9edae60037dc9b59f03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
