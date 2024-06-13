@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ddb28e7_3aab9ed0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000010
+      },
+      "writtenOn": "2024-06-13T07:54:48Z",
+      "side": 1,
+      "message": "Looks good to me, maybe one thing to clean up the generated headers:\n\nIn tools/templates/partition_load_info.template the load info structure could use the define from the new header instead of the literal value. So `irq.client_id_[base|limit]` could be replaced with `irq.source + \"_CLIENT_ID_[BASE|LIMIT]`, and `ns_mailbox_client_id.h` be included.",
+      "revId": "fe26278d84581b7767c273fc9d69e6bd163ef56a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
