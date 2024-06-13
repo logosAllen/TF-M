@@ -45,6 +45,30 @@
       },
       "revId": "d9a8495f520fec4f39cd9e0b3b01129f82fd91f6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ae7a715_f6e49bd5",
+        "filename": "platform/ext/target/arm/rse/common/tfm_interrupts.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-06-13T08:59:02Z",
+      "side": 1,
+      "message": "I think there might be issues with this, for example if MHU1 targets NS but MHU2 calls the rse comms. A bit contrived I know but at some point we\u0027re going to have a bunch of MHUs which need to be routed to the runtime version of the RSE-to-RSE comms so it seems more likely we\u0027ll have some non-contiguous allocations.\n\nI agree that that mhu_id_to_mhu_receiver_dev does look a bit odd. I wonder if we could inline it so that the compiler would just fill in the right device.",
+      "parentUuid": "cefe997f_e703df3a",
+      "range": {
+        "startLine": 143,
+        "startChar": 37,
+        "endLine": 143,
+        "endChar": 63
+      },
+      "revId": "d9a8495f520fec4f39cd9e0b3b01129f82fd91f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
