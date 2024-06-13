@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "807413aa_28135576",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-06-13T10:20:41Z",
+      "side": 1,
+      "message": "Have raised  https://review.trustedfirmware.org/c/ci/tf-m-ci-scripts/+/29394. Please could you let me know how to run the TC2 pipeline to verify that it works correctly?",
+      "parentUuid": "d564339f_64862bdc",
+      "revId": "e130ba3bdd004925d89a1e08f89a4e4e0dd46d45",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "18e2e688_38047e04",
         "filename": "platform/ext/target/arm/rse/tc/common/tests/tfm_tests_config.cmake",
         "patchSetId": 1
