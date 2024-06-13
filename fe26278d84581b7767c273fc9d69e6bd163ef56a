@@ -34,6 +34,23 @@
       "parentUuid": "4ddb28e7_3aab9ed0",
       "revId": "fe26278d84581b7767c273fc9d69e6bd163ef56a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8be5d5d5_9da34c74",
+        "filename": "interface/include/ns_mailbox_client_id.h.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-06-13T16:39:34Z",
+      "side": 1,
+      "message": "Is this intended to be used outside TF-M? IIRC, internal TF-M headers don\u0027t have the C++ stuff",
+      "revId": "fe26278d84581b7767c273fc9d69e6bd163ef56a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
