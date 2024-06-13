@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d564339f_64862bdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-06-13T09:42:56Z",
+      "side": 1,
+      "message": "Sure, I will take a look at doing that!",
+      "parentUuid": "4f7e896d_26bc7be2",
+      "revId": "e130ba3bdd004925d89a1e08f89a4e4e0dd46d45",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "18e2e688_38047e04",
         "filename": "platform/ext/target/arm/rse/tc/common/tests/tfm_tests_config.cmake",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2024-06-12T13:48:52Z",
       "side": 1,
       "message": "This one and tfm_tests_ns_config.cmake need to move to tc2/tests directory, since the TF-M build system looks for it at `${TARGET_PLATFORM_PATH}/tests`",
+      "revId": "e130ba3bdd004925d89a1e08f89a4e4e0dd46d45",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a925250_22d3cbcc",
+        "filename": "platform/ext/target/arm/rse/tc/common/tests/tfm_tests_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-06-13T09:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18e2e688_38047e04",
       "revId": "e130ba3bdd004925d89a1e08f89a4e4e0dd46d45",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -81,6 +117,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7caf8e15_0c7aee21",
+        "filename": "platform/ext/target/arm/rse/tc/tc2/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-06-13T09:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29fcba9a_b9711d11",
+      "range": {
+        "startLine": 9,
+        "startChar": 59,
+        "endLine": 9,
+        "endChar": 74
+      },
+      "revId": "e130ba3bdd004925d89a1e08f89a4e4e0dd46d45",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6843bc37_c6fcbf97",
+        "filename": "platform/ext/target/arm/rse/tc/tc2/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-06-13T09:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6c9e438_d403d532",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 10
+      },
+      "revId": "e130ba3bdd004925d89a1e08f89a4e4e0dd46d45",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a125ffd4_15276d40",
@@ -104,6 +188,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad64c2af_8dbc7776",
+        "filename": "platform/ext/target/arm/rse/tc/tc2/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-06-13T09:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a125ffd4_15276d40",
+      "range": {
+        "startLine": 28,
+        "startChar": 25,
+        "endLine": 28,
+        "endChar": 28
+      },
+      "revId": "e130ba3bdd004925d89a1e08f89a4e4e0dd46d45",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2987a8fd_8d549d52",
@@ -117,6 +225,30 @@
       "writtenOn": "2024-06-12T14:35:22Z",
       "side": 1,
       "message": "as above",
+      "range": {
+        "startLine": 76,
+        "startChar": 25,
+        "endLine": 76,
+        "endChar": 28
+      },
+      "revId": "e130ba3bdd004925d89a1e08f89a4e4e0dd46d45",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "495f832b_490c9ef4",
+        "filename": "platform/ext/target/arm/rse/tc/tc2/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-06-13T09:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2987a8fd_8d549d52",
       "range": {
         "startLine": 76,
         "startChar": 25,
