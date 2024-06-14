@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fd91bf1_b1c8114e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2024-06-14T09:37:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "947407dc_3d21ab0d",
+      "revId": "fe26278d84581b7767c273fc9d69e6bd163ef56a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8be5d5d5_9da34c74",
@@ -49,6 +67,24 @@
       "writtenOn": "2024-06-13T16:39:34Z",
       "side": 1,
       "message": "Is this intended to be used outside TF-M? IIRC, internal TF-M headers don\u0027t have the C++ stuff",
+      "revId": "fe26278d84581b7767c273fc9d69e6bd163ef56a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d42e32e8_7ccc92b3",
+        "filename": "interface/include/ns_mailbox_client_id.h.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2024-06-14T09:37:16Z",
+      "side": 1,
+      "message": "As of now, it will be used by RSE platform(s). But these address ranges can be used by any platform or NS client id management code.",
+      "parentUuid": "8be5d5d5_9da34c74",
       "revId": "fe26278d84581b7767c273fc9d69e6bd163ef56a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
