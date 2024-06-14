@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e0b09f0_4f52c389",
+        "filename": "interface/include/ns_mailbox_client_id.h.template",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-06-14T14:29:16Z",
+      "side": 1,
+      "message": "Ah never mind, it\u0027s needed for MAILBOX_IRQ etc. But it should still include stdint.h as well",
+      "parentUuid": "144a2d2a_6320725d",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 32
+      },
+      "revId": "7b94a80cb9f6b9ed5ad7a550a6847349f3ae4b2a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dfec6f44_52383c8a",
         "filename": "interface/include/ns_mailbox_client_id.h.template",
         "patchSetId": 2
