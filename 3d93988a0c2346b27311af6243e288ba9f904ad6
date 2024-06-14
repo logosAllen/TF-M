@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db200a9a_d04cbba6",
+        "filename": "platform/ext/target/arm/rse/common/platform_locality.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2024-06-14T09:37:22Z",
+      "side": 1,
+      "message": "So this file (i.e. mapping of mhu to locality) is only compiled if TFM_PARTITION_DPE is enabled. By default, it is enabled for TC.\n\nBut in future, when this service is enabled for other RSE subplatforms, eg. RD Fremeont, then platform specific implementation will be required for that platform.\nThis is similar to platform/ext/target/arm/rse/common/tfm_interrupts.c inclusion where mailbox irqs are mapped to AP_S or AP_NS and will also need updating for other rse platforms.",
+      "parentUuid": "b8e1fbd8_228c01da",
+      "revId": "3d93988a0c2346b27311af6243e288ba9f904ad6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "be433da6_2c60c93b",
         "filename": "platform/ext/target/arm/rse/common/platform_locality.h",
         "patchSetId": 2
@@ -31,6 +49,30 @@
       "writtenOn": "2024-06-13T08:54:47Z",
       "side": 1,
       "message": "nit: fix indentation",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 2
+      },
+      "revId": "3d93988a0c2346b27311af6243e288ba9f904ad6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e276ef42_fd959e6f",
+        "filename": "platform/ext/target/arm/rse/common/platform_locality.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2024-06-14T09:37:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "be433da6_2c60c93b",
       "range": {
         "startLine": 20,
         "startChar": 0,
@@ -54,6 +96,30 @@
       "writtenOn": "2024-06-13T08:54:47Z",
       "side": 1,
       "message": "nit: vertical alignment",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 74
+      },
+      "revId": "3d93988a0c2346b27311af6243e288ba9f904ad6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a12fb61_ab69291e",
+        "filename": "platform/ext/target/arm/rse/common/platform_svc_numbers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2024-06-14T09:37:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "affc5026_c62e8ebe",
       "range": {
         "startLine": 14,
         "startChar": 0,
