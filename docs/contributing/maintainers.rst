@@ -168,6 +168,13 @@ Jidong Mei
     :email: `Jidong.Mei@armchina.com <Jidong.Mei@armchina.com>`__
     :github: `JidongMei <https://github.com/JidongMei>`__
 
+Raspberry Pi Platform:
+~~~~~~~~~~~~~~~~~~~~~~
+
+TODO RPI
+    :email: TODO RPI
+    :github: TODO RPI
+
 =============
 
 .. _Project Maintenance Process: https://trusted-firmware-docs.readthedocs.io/en/latest/generic_processes/project_maintenance_process.html
