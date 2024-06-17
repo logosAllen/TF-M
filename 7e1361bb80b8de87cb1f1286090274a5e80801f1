@@ -145,6 +145,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "22b08f23_a7c450df",
+        "filename": "interface/src/multi_core/tfm_ns_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2024-06-17T11:13:19Z",
+      "side": 1,
+      "message": "There are 4 functions used to lock access to mailbox data between cores - tfm_ns_mailbox_hal_enter_critical, tfm_ns_mailbox_hal_exit_critical, tfm_ns_mailbox_hal_enter_critical_isr, tfm_ns_mailbox_hal_exit_critical_isr.\n\nThus if you think it make sense to rename tfm_ns_mailbox_hal_enter_critical_isr than we should consider to rename all of this. But I think it would be better to update functions documentation.",
+      "parentUuid": "7ccd2f58_f1cae487",
+      "range": {
+        "startLine": 237,
+        "startChar": 8,
+        "endLine": 237,
+        "endChar": 37
+      },
+      "revId": "7e1361bb80b8de87cb1f1286090274a5e80801f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "08e12e30_d402d624",
         "filename": "interface/src/multi_core/tfm_ns_mailbox.c",
         "patchSetId": 1
