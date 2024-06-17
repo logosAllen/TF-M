@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75815f54_93747ec4",
+        "filename": "platform/ext/target/arm/rse/common/platform_locality.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2024-06-17T12:04:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8f04aecc_637aece0",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 33
+      },
+      "revId": "290738df8a3bcdc22b8878e101a7ba6e06f273e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "608ce6e8_95b72236",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-14T14:50:55Z",
       "side": 1,
       "message": "size_t to match the type of ARRAY_SIZE",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 7
+      },
+      "revId": "290738df8a3bcdc22b8878e101a7ba6e06f273e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cf64010_e9eea3bf",
+        "filename": "platform/ext/target/arm/rse/common/platform_locality.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2024-06-17T12:04:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "608ce6e8_95b72236",
       "range": {
         "startLine": 29,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4153ea1_2a13b32a",
+        "filename": "platform/ext/target/arm/rse/common/platform_locality.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2024-06-17T12:04:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "024936b3_07b68298",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 28
+      },
+      "revId": "290738df8a3bcdc22b8878e101a7ba6e06f273e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bf38a81_e5f84356",
@@ -93,6 +165,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "617142d0_9712b5c0",
+        "filename": "platform/ext/target/arm/rse/common/platform_locality.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2024-06-17T12:04:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8bf38a81_e5f84356",
+      "range": {
+        "startLine": 26,
+        "startChar": 42,
+        "endLine": 26,
+        "endChar": 49
+      },
+      "revId": "290738df8a3bcdc22b8878e101a7ba6e06f273e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc8d5439_068cc535",
@@ -106,6 +202,30 @@
       "writtenOn": "2024-06-14T14:50:55Z",
       "side": 1,
       "message": "Typo correponding-\u003ecorresponding",
+      "range": {
+        "startLine": 28,
+        "startChar": 25,
+        "endLine": 28,
+        "endChar": 37
+      },
+      "revId": "290738df8a3bcdc22b8878e101a7ba6e06f273e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75e04ea3_f831e57e",
+        "filename": "platform/ext/target/arm/rse/common/platform_locality.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2024-06-17T12:04:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "dc8d5439_068cc535",
       "range": {
         "startLine": 28,
         "startChar": 25,
