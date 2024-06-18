@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54a88262_daa42cce",
+        "filename": "docs/design_docs/dual-cpu/mailbox_design_on_dual_core_system.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-06-18T15:03:28Z",
+      "side": 1,
+      "message": "just a suggestion: can we use an positive statement instead of a double negative?\n\nsomething like: only to be used if/when locking data that is shared b/w non-secure and secure sides.\nor something like that.. usually it\u0027s easier to understand a than a double negative, but feel free to ignore\n\nalso, can we suggest the alternative when the above condition is not satisfied?",
+      "range": {
+        "startLine": 978,
+        "startChar": 17,
+        "endLine": 979,
+        "endChar": 17
+      },
+      "revId": "f9d9af13ca33549b476fd53dd2d6cbe8bdc1b9f5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
