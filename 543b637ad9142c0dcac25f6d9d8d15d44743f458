@@ -16,6 +16,24 @@
       "message": "Swap these two lines? It looks odd to free the handle and then set its content...",
       "revId": "543b637ad9142c0dcac25f6d9d8d15d44743f458",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18853ec2_d7ba1e04",
+        "filename": "secure_fw/spm/core/psa_api.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-06-18T10:46:49Z",
+      "side": 1,
+      "message": "Thanks. In fact, it\u0027s not needed once the handle has been freed up. I\u0027ll remove line 326 if you also agree.",
+      "parentUuid": "701baea1_e768e94c",
+      "revId": "543b637ad9142c0dcac25f6d9d8d15d44743f458",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
