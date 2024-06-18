@@ -87,6 +87,24 @@
       "parentUuid": "8be5d5d5_9da34c74",
       "revId": "fe26278d84581b7767c273fc9d69e6bd163ef56a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bae4aa52_edd2545d",
+        "filename": "interface/include/ns_mailbox_client_id.h.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-06-18T10:03:20Z",
+      "side": 1,
+      "message": "TF-M headers should anyway have header guards for C++. I think probably a few of them are not enforcing it strictly, but we should really make an effort to make sure headers have C++ guards.",
+      "parentUuid": "d42e32e8_7ccc92b3",
+      "revId": "fe26278d84581b7767c273fc9d69e6bd163ef56a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
