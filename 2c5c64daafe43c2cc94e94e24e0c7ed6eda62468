@@ -16,6 +16,24 @@
       "message": "Do we want to update this comment?",
       "revId": "2c5c64daafe43c2cc94e94e24e0c7ed6eda62468",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "981d3db8_fb336f36",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-06-18T10:52:45Z",
+      "side": 1,
+      "message": "How about:\n\"If it is a request from NS Mailbox Agent, it is unnecessary to block the current thread\" ?",
+      "parentUuid": "17031e34_e5cfaf74",
+      "revId": "2c5c64daafe43c2cc94e94e24e0c7ed6eda62468",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
