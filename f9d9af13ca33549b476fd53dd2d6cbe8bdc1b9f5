@@ -22,6 +22,30 @@
       },
       "revId": "f9d9af13ca33549b476fd53dd2d6cbe8bdc1b9f5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9884a8c_d2037f56",
+        "filename": "docs/design_docs/dual-cpu/mailbox_design_on_dual_core_system.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2024-06-19T09:10:58Z",
+      "side": 1,
+      "message": "Alternative is to use non-secure application specific implementation taking into account RTOS/bare metal design. So, I don\u0027t think there is anything we can advice here.",
+      "parentUuid": "54a88262_daa42cce",
+      "range": {
+        "startLine": 978,
+        "startChar": 17,
+        "endLine": 979,
+        "endChar": 17
+      },
+      "revId": "f9d9af13ca33549b476fd53dd2d6cbe8bdc1b9f5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
