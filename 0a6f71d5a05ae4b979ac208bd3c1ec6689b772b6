@@ -34,6 +34,24 @@
       "parentUuid": "6454278a_2bbdbf2b",
       "revId": "0a6f71d5a05ae4b979ac208bd3c1ec6689b772b6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dec2f63f_6471a8ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-06-20T14:45:44Z",
+      "side": 1,
+      "message": "yes, pushed just now:\nhttps://review.trustedfirmware.org/c/ci/dockerfiles/+/29532\nhttps://review.trustedfirmware.org/c/ci/tf-m-job-configs/+/29531\nhttps://review.trustedfirmware.org/c/ci/tf-m-ci-scripts/+/29529/1\nhttps://review.trustedfirmware.org/c/ci/tf-m-ci-scripts/+/29530/1\n\nI expect the following merge sequence: we need first the new dockerfile deployed, then the scripts (in theory the new build option will be discarded by cmake) and finally the job-configs.\nAfter the above have been merged, we should be able to run successfully the tests for this patch, and the one on top (29063)\n\nThanks",
+      "parentUuid": "5faf466a_db7cc168",
+      "revId": "0a6f71d5a05ae4b979ac208bd3c1ec6689b772b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
