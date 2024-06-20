@@ -606,7 +606,33 @@ enum tfm_plat_err_t system_reset_cfg(void)
 
 enum tfm_plat_err_t init_debug(void)
 {
-#if defined(NRF91_SERIES)
+#if defined(ENABLE_APPROTECT) || defined(ENABLE_SECURE_APPROTECT)
+
+#if !defined(DAUTH_CHIP_DEFAULT)
+#error "Debug access controlled by ENABLE_APPROTECT and ENABLE_SECURE_APPROTECT."
+#endif
+
+#if defined(ENABLE_APPROTECT)
+    /* For nRF53 and nRF91x1 already active. For nRF9160, active in the next boot.*/
+    if (nrfx_nvmc_word_writable_check((uint32_t)&NRF_UICR_S->APPROTECT,
+                                    UICR_APPROTECT_PALL_Protected)) {
+        nrfx_nvmc_word_write((uint32_t)&NRF_UICR_S->APPROTECT, UICR_APPROTECT_PALL_Protected);
+    } else {
+        return TFM_PLAT_ERR_SYSTEM_ERR;
+    }
+#endif
+#if defined(ENABLE_SECURE_APPROTECT)
+    /* For nRF53 and nRF91x1 already active. For nRF9160, active in the next boot. */
+    if (nrfx_nvmc_word_writable_check((uint32_t)&NRF_UICR_S->SECUREAPPROTECT,
+                                    UICR_SECUREAPPROTECT_PALL_Protected)) {
+        nrfx_nvmc_word_write((uint32_t)&NRF_UICR_S->SECUREAPPROTECT,
+            UICR_SECUREAPPROTECT_PALL_Protected);
+    } else {
+        return TFM_PLAT_ERR_SYSTEM_ERR;
+    }
+#endif
+
+#elif defined(NRF91_SERIES)
 
 #if !defined(DAUTH_CHIP_DEFAULT)
 #error "Debug access on this platform can only be configured by programming the corresponding registers in UICR."
