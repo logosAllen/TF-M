@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ea41f28_db92a7af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-06-21T20:55:48Z",
+      "side": 1,
+      "message": "This fails in CI in during RSE boot... is it expected?\n\nhttps://ci-builds.trustedfirmware.org/static-files/jT8mg1EflcMzht930sUyZEHjorsG0MySgxWzUFz49DIxNzE5MDAzMjk2Njg1Ojc6YWRlYWFybTpqb2IvdGYtbS1idWlsZC1hbmQtdGVzdC8xMDQ2NS9hcnRpZmFjdA\u003d\u003d/cfgs/2iCcSLgOzTjSNStY0WSqr8j8YSK_2iCb55BfOs2J69qBeQGFkRsBpz3_definition/target_log.txt\n\n[INF] Telling SCP to start AP cores\n[INF] Primary   slot: version\u003d0.0.0+0\n[INF] Secondary slot: version\u003d0.0.0+0\n[INF] Image 1 RAM loading to 0x31013800 is succeeded.\n[INF] Image 1 loaded from the primary slot\n[ERR] Post-load step for image 1 failed",
+      "revId": "7afeb6a2ecbb4a7da0f44cdfe50d0af7ba35d957",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "111aa773_649d977a",
