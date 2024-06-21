@@ -16,6 +16,23 @@
       "message": "Run CS315 jobs: https://ci.trustedfirmware.org/view/TF-M/job/tf-m-build-and-test/10411/ on child commit (https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/29561/1)",
       "revId": "534f02a210c3cb0211492f0cdb89702561dd2526",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "669a7315_709d431d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2024-06-21T09:22:22Z",
+      "side": 1,
+      "message": "AN521_GCC_1_FF_Release_BL2 Failed in the first CI run, but retriggering the CI solved it.",
+      "revId": "534f02a210c3cb0211492f0cdb89702561dd2526",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
