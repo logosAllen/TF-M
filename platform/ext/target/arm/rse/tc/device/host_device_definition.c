@@ -27,6 +27,8 @@
 #include "platform_base_address.h"
 #include "host_base_address.h"
 
+#include "uart_internal.h"
+
 /* Arm UART PL011 driver structures */
 #ifdef UART0_PL011_S
 static const struct uart_pl011_dev_cfg_t UART0_PL011_DEV_CFG_S = {
@@ -53,8 +55,16 @@ static struct uart_pl011_dev_data_t UART0_PL011_DEV_DATA_NS = {
     .state = 0,
     .uart_clk = 0,
     .baudrate = 0};
-struct uart_pl011_dev_t UART0_PL011_DEV_NS = {&(UART0_PL011_DEV_CFG_NS),
+static struct uart_pl011_dev_t UART0_PL011_DEV_NS = {&(UART0_PL011_DEV_CFG_NS),
                                               &(UART0_PL011_DEV_DATA_NS)};
+
+/* TODO: This will be defined in the PL011 driver */
+static struct uart_funcs_s uart_pl011_funcs;
+
+struct uart_dev_s UART0_GENERIC_DEVICE = {
+    .drv_dev = &UART0_PL011_DEV_NS,
+    .funcs = &uart_pl011_funcs,
+};
 #endif
 
 #if (defined (SPI_STRATAFLASHJ3_S) && defined (CFI_S))

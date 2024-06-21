@@ -22,8 +22,13 @@
 #include "RTE_Device.h"
 
 #ifdef RSE_USE_HOST_UART
-#define UART0_DEV                    UART0_PL011_DEV_NS
+//#define UART0_DEV                    UART0_PL011_DEV_NS
 #endif /* RSE_USE_HOST_UART */
+
+extern struct uart_dev_s UART0_GENERIC_DEVICE;
+
+#define FOR_EACH_UART_DEVICE(_func) \
+    _func(UART0_GENERIC_DEVICE, Driver_USART0)
 
 #define FLASH0_DEV                   SPI_STRATAFLASHJ3_DEV
 
