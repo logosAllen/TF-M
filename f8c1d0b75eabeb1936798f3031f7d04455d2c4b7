@@ -177,6 +177,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cc98f0d_66a4dc36",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-06-21T18:59:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "501e7d57_33e22de8",
+      "range": {
+        "startLine": 14,
+        "startChar": 42,
+        "endLine": 14,
+        "endChar": 68
+      },
+      "revId": "f8c1d0b75eabeb1936798f3031f7d04455d2c4b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63f29dab_fa966569",
@@ -315,6 +339,42 @@
       "side": 1,
       "message": "Currently we have made sure that only SPM is the caller. So the protection is extra.\n\nAfter the secure context management is enabled in the future, we need to protect the connection allocation again, because multiple NS clients introduce multiple caller contexts.",
       "parentUuid": "026b3332_cdf53d7d",
+      "revId": "f8c1d0b75eabeb1936798f3031f7d04455d2c4b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c1b6f31_92f72ab0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-06-21T18:59:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d402a347_fba3c947",
+      "revId": "f8c1d0b75eabeb1936798f3031f7d04455d2c4b7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "136a56e4_c0979038",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-06-21T18:59:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6a0d1a4a_16ea6926",
       "revId": "f8c1d0b75eabeb1936798f3031f7d04455d2c4b7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },

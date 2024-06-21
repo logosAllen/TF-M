@@ -47,6 +47,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c00c400_ff271c74",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-06-21T18:59:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0ba1b46b_a4c95b1c",
+      "range": {
+        "startLine": 9,
+        "startChar": 42,
+        "endLine": 10,
+        "endChar": 20
+      },
+      "revId": "c2a9ea76fb298138537b30e582e581208501b11e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8014a696_e841c957",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-06-21T18:59:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4a643b78_5b442a82",
+      "range": {
+        "startLine": 10,
+        "startChar": 28,
+        "endLine": 10,
+        "endChar": 39
+      },
+      "revId": "c2a9ea76fb298138537b30e582e581208501b11e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55a28801_614b0208",
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3495bc73_2ddf156d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-06-21T18:59:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "55a28801_614b0208",
+      "range": {
+        "startLine": 11,
+        "startChar": 23,
+        "endLine": 11,
+        "endChar": 60
+      },
+      "revId": "c2a9ea76fb298138537b30e582e581208501b11e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e2fd5c3_5475f3e2",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-12-08T02:54:29Z",
       "side": 1,
       "message": "It is unnecessary to put such a reminder in the commit message.\nBesides, if such an empty interface is not used, do not put dead/unused code.\n\nFurthermore, \"multiple instances\" is confusing and unclear. Please rephrase the descriptions in the code comment.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 29
+      },
+      "revId": "c2a9ea76fb298138537b30e582e581208501b11e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b1d7477_f9ae3b81",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-06-21T18:59:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9e2fd5c3_5475f3e2",
       "range": {
         "startLine": 14,
         "startChar": 0,
