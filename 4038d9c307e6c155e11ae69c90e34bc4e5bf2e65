@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c5bc80a_a4417864",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-06-24T16:58:41Z",
+      "side": 1,
+      "message": "Ran an extra build on this patch with all the nightly configs https://ci.trustedfirmware.org/job/tf-m-extra-build/982/\n\nIt fixes the builds that were broken in nightly after the previous change https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/29550",
+      "revId": "4038d9c307e6c155e11ae69c90e34bc4e5bf2e65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
