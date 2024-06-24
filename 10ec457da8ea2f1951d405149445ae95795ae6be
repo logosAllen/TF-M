@@ -81,6 +81,24 @@
       "parentUuid": "8efe1994_f47d213a",
       "revId": "10ec457da8ea2f1951d405149445ae95795ae6be",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d00dfa74_a4f08f46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-06-24T10:02:25Z",
+      "side": 1,
+      "message": "Apache-2.0 is generally used for Arm device drivers, otherwise BSD-3-Clause is preferred unless it is derivative of existing Apache-2.0 code. So BSD-3-Clause is as expected for CMake files",
+      "parentUuid": "d8368c6f_08003edf",
+      "revId": "10ec457da8ea2f1951d405149445ae95795ae6be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
