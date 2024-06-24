@@ -806,6 +806,27 @@ void cc3xx_lowlevel_aes_update_authed_data(const uint8_t* in, size_t in_len)
 
     aes_state.authed_length += in_len;
     cc3xx_lowlevel_dma_buffered_input_data(in, in_len, write_output);
+
+    /* For CCM is mandatory to set the lengths in advance, hence check here if
+     * this is the last block of authed data, in that case zero pad and flush.
+     * Then prepare the stage 1 IV in case tunneling is enabled.
+     */
+#if defined(CC3XX_CONFIG_AES_CCM_ENABLE)
+    if (aes_state.mode == CC3XX_AES_MODE_CCM) {
+        assert(aes_state.authed_length <= aes_state.aes_to_auth_len);
+        if (aes_state.authed_length == aes_state.aes_to_auth_len) {
+            /* Zero pad and flush */
+            cc3xx_lowlevel_dma_flush_buffer(true);
+#ifdef CC3XX_CONFIG_AES_TUNNELLING_ENABLE
+            /* Prepare the tunnel stage 1 IV */
+            P_CC3XX->aes.aes_iv_1[0] = P_CC3XX->aes.aes_iv_0[0];
+            P_CC3XX->aes.aes_iv_1[1] = P_CC3XX->aes.aes_iv_0[1];
+            P_CC3XX->aes.aes_iv_1[2] = P_CC3XX->aes.aes_iv_0[2];
+            P_CC3XX->aes.aes_iv_1[3] = P_CC3XX->aes.aes_iv_0[3];
+#endif /* CC3XX_CONFIG_AES_TUNNELLING_ENABLE */
+        }
+    }
+#endif /* defined(CC3XX_CONFIG_AES_CCM_ENABLE) */
 }
 
 static void configure_engine_for_crypted_data(bool *write_output)
