@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6dae0a8_f74b9a60",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/psa_driver_api/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-06-26T12:53:16Z",
+      "side": 1,
+      "message": "why did you change from NAME to \u003cPREFIX\u003ecc3xx ? TARGET_NAME is defined anyway as \u003cPREFIX\u003ecc3xx. There is the risk that if the define of TARGET_NAME changes, we forget to update this part here",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 35
+      },
+      "revId": "54b8717a21f2e3d9a94379a90390706acba53965",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
