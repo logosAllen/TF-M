@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "687f45ca_b65c689f",
+        "filename": "platform/ext/target/arm/musca_s1/config.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-06-26T15:07:57Z",
+      "side": 1,
+      "message": "I would prefer some rewording: \"Path to additional secure test suite to be run\"",
+      "range": {
+        "startLine": 27,
+        "startChar": 95,
+        "endLine": 27,
+        "endChar": 125
+      },
+      "revId": "868345a2c8ec07056bab782fd18b49bf5076a735",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61fbe79e_2ea2b1ba",
+        "filename": "platform/ext/target/arm/musca_s1/tests/secure/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-06-26T15:07:57Z",
+      "side": 1,
+      "message": "{CC3XX_TARGET_PREFIX}cc3xx_tests",
+      "range": {
+        "startLine": 32,
+        "startChar": 7,
+        "endLine": 32,
+        "endChar": 34
+      },
+      "revId": "868345a2c8ec07056bab782fd18b49bf5076a735",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26ad3d74_f7dd3ce0",
+        "filename": "platform/ext/target/arm/musca_s1/tests/secure/secure_test.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-06-26T15:07:57Z",
+      "side": 1,
+      "message": "This name is too generic. It should be something along the lines of \"Low-level CC3XX driver interface tests\"",
+      "range": {
+        "startLine": 22,
+        "startChar": 19,
+        "endLine": 22,
+        "endChar": 33
+      },
+      "revId": "868345a2c8ec07056bab782fd18b49bf5076a735",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eced7a57_f3efb215",
+        "filename": "platform/ext/target/arm/musca_s1/tests/secure/secure_test_config.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-06-26T15:07:57Z",
+      "side": 1,
+      "message": "Emtpy file",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 61
+      },
+      "revId": "868345a2c8ec07056bab782fd18b49bf5076a735",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
