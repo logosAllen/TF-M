@@ -34,6 +34,24 @@
       "parentUuid": "11c760bc_d4b7e829",
       "revId": "ae923b1e9f76a76a377e3145c49958b7375486f3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3898ecf_379f56a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000812
+      },
+      "writtenOn": "2024-06-27T11:30:10Z",
+      "side": 1,
+      "message": "cmake 3.22 is the default cmake version for Ubuntu jammy, probably that\u0027s why this version is used. I think we can set it to 3.21.",
+      "parentUuid": "bf965791_c4d759a2",
+      "revId": "ae923b1e9f76a76a377e3145c49958b7375486f3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
