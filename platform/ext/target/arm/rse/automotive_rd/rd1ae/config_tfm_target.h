@@ -35,6 +35,9 @@
                         ((signals) & MAILBOX_INTERRUPT_2_SIGNAL)
 #define MAILBOX_SIGNAL_GET_ACTIVE(signals) MAILBOX_INTERRUPT_2_SIGNAL
 
+/* The maximum number of assets to be stored in the Protected Storage area. */
+#define PS_NUM_ASSETS 20
+
 /* Default RSE SYSCLK/CPU0CLK value in Hz */
 #define SYSCLK         100000000UL /* 100 MHz */
 
