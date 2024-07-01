@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ec2860f_c49f7c33",
+        "filename": "platform/include/tfm_hal_isolation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2024-07-01T13:46:58Z",
+      "side": 1,
+      "message": "Is `#if SOME_MACRO \u003d\u003d 1` a new coding convention instead of `#if SOME_MACRO` ? Maybe it worth to mention it in https://trustedfirmware-m.readthedocs.io/en/latest/contributing/coding_guide.html ?",
+      "parentUuid": "4b680a98_e9e5e42c",
+      "range": {
+        "startLine": 128,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 30
+      },
+      "revId": "7c4063f3da0649d61cf1d1d0881237161daeac5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "011fd8a0_e7077b7d",
         "filename": "secure_fw/spm/core/spm_ipc.c",
         "patchSetId": 1
