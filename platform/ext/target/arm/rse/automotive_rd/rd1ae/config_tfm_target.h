@@ -35,6 +35,15 @@
                         ((signals) & MAILBOX_INTERRUPT_2_SIGNAL)
 #define MAILBOX_SIGNAL_GET_ACTIVE(signals) MAILBOX_INTERRUPT_2_SIGNAL
 
+/* The maximum asset size to be stored in the Internal Trusted Storage */
+#define ITS_MAX_ASSET_SIZE 4096
+
+/*
+ * The maximum number of assets to be stored in the Internal Trusted
+ * Storage area.
+ */ 
+#define ITS_NUM_ASSETS 20
+
 /* The maximum number of assets to be stored in the Protected Storage area. */
 #define PS_NUM_ASSETS 20
 
