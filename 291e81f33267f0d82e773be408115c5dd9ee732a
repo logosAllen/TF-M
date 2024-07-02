@@ -22,6 +22,30 @@
       },
       "revId": "291e81f33267f0d82e773be408115c5dd9ee732a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02e961d3_4ef903f9",
+        "filename": "docs/contributing/issue_tracking.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-07-02T19:11:03Z",
+      "side": 1,
+      "message": "info in docs/security/index.rst is anyway outdated as the project does not have an issue tracker anymore, at least not as conceived when that document was originally written.\n\nMaybe we could change \"security issues\" here to \"security issues post public disclosure\" with an emphasis on post public disclosure.",
+      "parentUuid": "c9438033_9aa3fdc9",
+      "range": {
+        "startLine": 7,
+        "startChar": 40,
+        "endLine": 7,
+        "endChar": 55
+      },
+      "revId": "291e81f33267f0d82e773be408115c5dd9ee732a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
