@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38b1a10b_1f61482f",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_aes.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-07-02T09:46:04Z",
+      "side": 1,
+      "message": "I think it might be better to:\n* Abstract out the IV setup into a separate function to avoid the duplication\n* Instead perform this in `aes_finish` in the case where there is no crypted data",
+      "range": {
+        "startLine": 808,
+        "startChar": 4,
+        "endLine": 827,
+        "endChar": 49
+      },
+      "revId": "b892a6bff9d5a6dc3b383498282cd44f7d7e8b84",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
