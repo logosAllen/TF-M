@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee495003_3f0ebad2",
+        "filename": "platform/ext/accelerator/cc312/cc312-rom/cc3xx_aes.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-07-02T09:37:55Z",
+      "side": 1,
+      "message": "I\u0027d go for \"Do not increment aes_state.authed_length in this case because no authed data has been input\"",
+      "range": {
+        "startLine": 794,
+        "startChar": 15,
+        "endLine": 794,
+        "endChar": 68
+      },
+      "revId": "8053e2701d38ae309783daeab74d8bc7b0d9679a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
