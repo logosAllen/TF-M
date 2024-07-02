@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d7a59d4d_7df03203",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-07-02T08:54:29Z",
+      "side": 1,
+      "message": "static?",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 19
+      },
+      "revId": "bcb282e43c1e3913d97b752edd7dac5653d58b21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a8d4382c_6b21269d",
         "filename": "platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.c",
         "patchSetId": 12
@@ -42,6 +65,29 @@
         "startChar": 0,
         "endLine": 151,
         "endChar": 7
+      },
+      "revId": "bcb282e43c1e3913d97b752edd7dac5653d58b21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e51ce5aa_3295223f",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-07-02T08:54:29Z",
+      "side": 1,
+      "message": "This can be const as well",
+      "range": {
+        "startLine": 232,
+        "startChar": 4,
+        "endLine": 232,
+        "endChar": 29
       },
       "revId": "bcb282e43c1e3913d97b752edd7dac5653d58b21",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
