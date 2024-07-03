@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1279e696_53988f16",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-07-03T13:13:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4ed8010_029736ed",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 19
+      },
+      "revId": "bcb282e43c1e3913d97b752edd7dac5653d58b21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7a59d4d_7df03203",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-07-02T08:54:29Z",
       "side": 1,
       "message": "static?",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 19
+      },
+      "revId": "bcb282e43c1e3913d97b752edd7dac5653d58b21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9946b0ce_c22d12b2",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-07-03T13:13:14Z",
+      "side": 1,
+      "message": "This function is added to the header in a later patch, so I think it\u0027s easier to avoid having to add and then un-add the static here",
+      "parentUuid": "d7a59d4d_7df03203",
       "range": {
         "startLine": 119,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "847cb122_b64fa42c",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-07-03T13:13:14Z",
+      "side": 1,
+      "message": "With a different crypto accelerator this would need to be altered yeah, but that\u0027s also true of the export addresses above. In general RSE is quite cryptocell-specific at the moment, at some point we need to tidy that up (likely by using the psa crypto driver API in BL1, along with many other changes). I think for now, it\u0027s best to leave it as is.",
+      "parentUuid": "a8d4382c_6b21269d",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 7
+      },
+      "revId": "bcb282e43c1e3913d97b752edd7dac5653d58b21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e51ce5aa_3295223f",
@@ -93,6 +165,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07a03eb9_ae50e894",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-07-03T13:13:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e51ce5aa_3295223f",
+      "range": {
+        "startLine": 232,
+        "startChar": 4,
+        "endLine": 232,
+        "endChar": 29
+      },
+      "revId": "bcb282e43c1e3913d97b752edd7dac5653d58b21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7927f61d_253a7ef3",
@@ -106,6 +202,30 @@
       "writtenOn": "2024-06-26T15:20:01Z",
       "side": 1,
       "message": "could be const? applies below as well.",
+      "range": {
+        "startLine": 233,
+        "startChar": 3,
+        "endLine": 233,
+        "endChar": 27
+      },
+      "revId": "bcb282e43c1e3913d97b752edd7dac5653d58b21",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1773bee1_7322a6b1",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-07-03T13:13:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7927f61d_253a7ef3",
       "range": {
         "startLine": 233,
         "startChar": 3,
