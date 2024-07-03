@@ -22,6 +22,30 @@
       },
       "revId": "1b7aa7d69a7a51a45749ff8727b95ca72ae573e1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab136a15_7bb86a11",
+        "filename": "bl1/config/bl1_config_default.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-07-03T09:09:08Z",
+      "side": 1,
+      "message": "None, as this sets the platform to use the default behaviour (which was the case before).",
+      "parentUuid": "3abb0ec8_e3aa6eba",
+      "range": {
+        "startLine": 36,
+        "startChar": 40,
+        "endLine": 36,
+        "endChar": 42
+      },
+      "revId": "1b7aa7d69a7a51a45749ff8727b95ca72ae573e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
