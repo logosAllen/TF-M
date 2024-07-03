@@ -46,6 +46,29 @@
       },
       "revId": "278c2a8d15dd49bb1a7bd021515a69a6f5b9ac39",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b59e8d20_af2e7343",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-07-03T10:18:48Z",
+      "side": 1,
+      "message": "are these meant to be public?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 64
+      },
+      "revId": "278c2a8d15dd49bb1a7bd021515a69a6f5b9ac39",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
