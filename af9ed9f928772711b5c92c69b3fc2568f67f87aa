@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c777c81_8b2c6819",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-07-04T11:26:30Z",
+      "side": 1,
+      "message": "The first two of these are static but not const, second two are const but not static. Looks like they could all be static const unless I missed something.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 7
+      },
+      "revId": "af9ed9f928772711b5c92c69b3fc2568f67f87aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c5eed9a_f7298ddc",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-07-04T11:26:30Z",
+      "side": 1,
+      "message": "There is RSE_BOOT_KEYS_CCA def added to the platform target for this would be better to use, not sure if the TFM_PARTITION_DELEGATED_ATTESTATION def is supposed to be present in the BL1 build?",
+      "range": {
+        "startLine": 248,
+        "startChar": 7,
+        "endLine": 248,
+        "endChar": 42
+      },
+      "revId": "af9ed9f928772711b5c92c69b3fc2568f67f87aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b69adb8_51145231",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-07-04T11:26:30Z",
+      "side": 1,
+      "message": "As above, RSE_BOOT_KEYS_DPE",
+      "range": {
+        "startLine": 264,
+        "startChar": 7,
+        "endLine": 264,
+        "endChar": 24
+      },
+      "revId": "af9ed9f928772711b5c92c69b3fc2568f67f87aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
