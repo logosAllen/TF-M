@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf8d77d0_383c7d01",
+        "filename": "platform/ext/target/arm/musca_s1/config.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-07-04T14:39:47Z",
+      "side": 1,
+      "message": "As discussed in the other change, I think this patch(set) isn\u0027t the right place for that change",
+      "parentUuid": "687f45ca_b65c689f",
+      "range": {
+        "startLine": 27,
+        "startChar": 95,
+        "endLine": 27,
+        "endChar": 125
+      },
+      "revId": "868345a2c8ec07056bab782fd18b49bf5076a735",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61fbe79e_2ea2b1ba",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-26T15:07:57Z",
       "side": 1,
       "message": "{CC3XX_TARGET_PREFIX}cc3xx_tests",
+      "range": {
+        "startLine": 32,
+        "startChar": 7,
+        "endLine": 32,
+        "endChar": 34
+      },
+      "revId": "868345a2c8ec07056bab782fd18b49bf5076a735",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a75345b_8ce8135e",
+        "filename": "platform/ext/target/arm/musca_s1/tests/secure/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-07-04T14:39:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61fbe79e_2ea2b1ba",
       "range": {
         "startLine": 32,
         "startChar": 7,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb8b5292_5a1fa837",
+        "filename": "platform/ext/target/arm/musca_s1/tests/secure/secure_test.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-07-04T14:39:47Z",
+      "side": 1,
+      "message": "We can\u0027t have multiple extra testsuites, so this has to contain any musca-s1 platform tests that we have - at the moment it is all CC3XX tests, but I think it\u0027s better to consider the possibility that might change.",
+      "parentUuid": "26ad3d74_f7dd3ce0",
+      "range": {
+        "startLine": 22,
+        "startChar": 19,
+        "endLine": 22,
+        "endChar": 33
+      },
+      "revId": "868345a2c8ec07056bab782fd18b49bf5076a735",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eced7a57_f3efb215",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-06-26T15:07:57Z",
       "side": 1,
       "message": "Emtpy file",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 61
+      },
+      "revId": "868345a2c8ec07056bab782fd18b49bf5076a735",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d280a326_a9e7d6d3",
+        "filename": "platform/ext/target/arm/musca_s1/tests/secure/secure_test_config.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-07-04T14:39:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eced7a57_f3efb215",
       "range": {
         "startLine": 1,
         "startChar": 0,
