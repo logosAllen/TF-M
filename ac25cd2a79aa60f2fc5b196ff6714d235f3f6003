@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "437b33fc_8182c099",
+        "filename": "platform/ext/target/arm/rse/common/tests/secure/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-07-04T14:41:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24db8ab2_c03dfd43",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 34
+      },
+      "revId": "ac25cd2a79aa60f2fc5b196ff6714d235f3f6003",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c298cca_9d0ea610",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "705872c2_c01e0e46",
+        "filename": "platform/ext/target/arm/rse/common/tests/secure/secure_test.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-07-04T14:41:00Z",
+      "side": 1,
+      "message": "I don\u0027t think that is necessary - these tests are executed as part of the secure testsuite so that they\u0027re the secure tests is implied IMO. The relevant part IMO is that these tests are the platform-specific tests, which is why I went for the RSE naming here.",
+      "parentUuid": "7c298cca_9d0ea610",
+      "range": {
+        "startLine": 24,
+        "startChar": 19,
+        "endLine": 24,
+        "endChar": 28
+      },
+      "revId": "ac25cd2a79aa60f2fc5b196ff6714d235f3f6003",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "327dfef8_6b0cf31f",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-06-26T15:11:20Z",
       "side": 1,
       "message": "I\u0027d prefer naming it additional. I see that the extra naming is used in other sets, might be worth aligning the name on all of them?",
+      "range": {
+        "startLine": 10,
+        "startChar": 95,
+        "endLine": 10,
+        "endChar": 125
+      },
+      "revId": "ac25cd2a79aa60f2fc5b196ff6714d235f3f6003",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "035fcfd4_578dc8a7",
+        "filename": "platform/ext/target/arm/rse/common/tests/tfm_tests_config.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-07-04T14:41:00Z",
+      "side": 1,
+      "message": "I\u0027d prefer to avoid extra changes in such a large patchset already - this comes from the test repo and is aligned with other options, so such a change should IMO be in a different patch",
+      "parentUuid": "327dfef8_6b0cf31f",
       "range": {
         "startLine": 10,
         "startChar": 95,
