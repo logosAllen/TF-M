@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72ad6053_1dde8e77",
+        "filename": "platform/ext/target/arm/rse/common/tests/bl1_1/bl1_1_test.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-07-04T14:30:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8156b72_eb73bc2e",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 37
+      },
+      "revId": "32c2c5ecc552848c6e7bf8907e85bd41b4908176",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "310d5e97_79923aed",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-21T17:59:51Z",
       "side": 1,
       "message": "braces may help readability",
+      "range": {
+        "startLine": 40,
+        "startChar": 34,
+        "endLine": 40,
+        "endChar": 58
+      },
+      "revId": "32c2c5ecc552848c6e7bf8907e85bd41b4908176",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80c59295_1002476d",
+        "filename": "platform/ext/target/arm/rse/common/tests/rse_test_common.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-07-04T14:30:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "310d5e97_79923aed",
       "range": {
         "startLine": 40,
         "startChar": 34,
