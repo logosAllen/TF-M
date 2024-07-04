@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb64940c_359d2cfb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-07-04T12:02:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0055d71b_225b173c",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 11
+      },
+      "revId": "a6a4e31a5ca88ff7cea59137f82981712c64cdc3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "749ead04_18398702",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-06-21T17:55:09Z",
       "side": 1,
       "message": "suggest (() || ())",
+      "range": {
+        "startLine": 295,
+        "startChar": 10,
+        "endLine": 295,
+        "endChar": 66
+      },
+      "revId": "a6a4e31a5ca88ff7cea59137f82981712c64cdc3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fec2ff2a_d14cfd6a",
+        "filename": "platform/ext/target/arm/drivers/lcm/lcm_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-07-04T12:02:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "749ead04_18398702",
       "range": {
         "startLine": 295,
         "startChar": 10,
