@@ -51,6 +51,24 @@
       "parentUuid": "d2bf6435_60185c3d",
       "revId": "f70f0ff2b4142af4b1184abd68fe73cf22eed457",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2bf7af2_250b1070",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000830
+      },
+      "writtenOn": "2024-07-08T10:31:54Z",
+      "side": 1,
+      "message": "functions are placed in the correct place now\n\nBefore the fix\n```c\n.iplt           0x140babe0        0x0\n .iplt          0x140babe0        0x0 c:/users/hunkob/modustoolbox/tools_3.2/gcc/bin/../lib/gcc/arm-none-eabi/11.3.1/thumb/v8-m.main+dp/hard/crtbegin.o\n\n.psa_interface_thread_fn_call\n                0x140babe0       0xfc\n .psa_interface_thread_fn_call\n                0x140babe0       0xfc partitions/lib/runtime/libtfm_sprt.a(psa_interface_thread_fn_call.o)\n                0x140babe0                psa_framework_version_thread_fn_call\n                0x140babf0                psa_version_thread_fn_call\n                0x140bac00                tfm_psa_call_pack_thread_fn_call\n                0x140bac10                psa_wait_thread_fn_call\n                0x140bac20                psa_get_thread_fn_call\n                0x140bac30                psa_read_thread_fn_call\n                0x140bac40                psa_skip_thread_fn_call\n                0x140bac50                psa_write_thread_fn_call\n                0x140bac5e                psa_reply_thread_fn_call\n                0x140bac6c                psa_notify_thread_fn_call\n                0x140bac7a                psa_clear_thread_fn_call\n                0x140bac88                psa_panic_thread_fn_call\n                0x140bac96                psa_rot_lifecycle_state_thread_fn_call\n```\n\nAfter the fix\n```c\n.text.psa_framework_version_thread_fn_call\n                0x00000000140a3580       0x10 \n...\n```",
+      "parentUuid": "de874339_77f99e34",
+      "revId": "f70f0ff2b4142af4b1184abd68fe73cf22eed457",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
