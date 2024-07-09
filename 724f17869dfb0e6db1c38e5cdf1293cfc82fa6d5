@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb5cef2d_686ce51b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-07-09T13:47:10Z",
+      "side": 1,
+      "message": "Possibly,the gotcha here is that when using this and a Debug build, it seems to overflow the FLASH region (tested with TC anyway).\n\nThe `funwind-tables` add significant memory. This is the difference with BL2...\n```\n   text\t   data\t    bss\t    dec\t    hex\tfilename\n  49708\t    536\t  21260\t  71504\t  11750\t./rse/build/bin/bl2.elf\n\n   text\t   data\t    bss\t    dec\t    hex\tfilename\n  43804\t    536\t  21260\t  65600\t  10040\t./rse/build/bin/bl2.elf\n```\n\nAnd with the Debug build that tips it over the edge. I need to think further how exactly this can be used, but we can\u0027t do a blanket enable for now",
+      "parentUuid": "51a5bc9d_171d42f8",
+      "revId": "724f17869dfb0e6db1c38e5cdf1293cfc82fa6d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "64ecd93b_ff10705a",
         "filename": "lib/backtrace/src/backtrace.c",
         "patchSetId": 1
@@ -48,6 +66,30 @@
       "writtenOn": "2024-07-09T12:49:58Z",
       "side": 1,
       "message": "This probably needs to be based on the logging macro, as just using printf won\u0027t likely work in higher isolation levels",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 10
+      },
+      "revId": "724f17869dfb0e6db1c38e5cdf1293cfc82fa6d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff5243af_a1984362",
+        "filename": "lib/backtrace/src/backtrace.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-07-09T13:47:10Z",
+      "side": 1,
+      "message": "Sure, I was wondering the best way to make that work - with different logging APIs I can\u0027t really think of a clean way of doing that without something like\n```\nstatic void dump_val(uint32_t val)\n{\n#ifdef BL1\n   BL1_LOG\n#else if defined(BL2)\n   BL2_LOG\n#else if defined(SPM)\n  SPM_LOG\n...\n}\n```\nAny other thoughts?",
+      "parentUuid": "64ecd93b_ff10705a",
       "range": {
         "startLine": 65,
         "startChar": 4,
