@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90a805a8_1a0ae3b6",
+        "filename": "platform/ext/target/arm/rse/common/tests/bl1_1/CMakeLists.txt",
+        "patchSetId": 14
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-07-09T08:26:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da7ad56b_4676b1e8",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 0
+      },
+      "revId": "33b8e31acc56434d0942628be6599fe99cfc88be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74f07e38_ed9e1f4f",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-07-08T17:24:21Z",
       "side": 1,
       "message": "wrong copyright header?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 0
+      },
+      "revId": "33b8e31acc56434d0942628be6599fe99cfc88be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf307ebe_b58dd747",
+        "filename": "platform/ext/target/arm/rse/common/tests/bl1_2/CMakeLists.txt",
+        "patchSetId": 14
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-07-09T08:26:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74f07e38_ed9e1f4f",
       "range": {
         "startLine": 1,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6b40e88_a3d08147",
+        "filename": "platform/ext/target/arm/rse/common/tests/bl1_2/bl1_2_test.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-07-09T08:26:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb98a12c_ee1461e5",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "33b8e31acc56434d0942628be6599fe99cfc88be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d1613a5_54039637",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-07-08T17:24:21Z",
       "side": 1,
       "message": "Should be angle brackets and grouped with standard headers",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 20
+      },
+      "revId": "33b8e31acc56434d0942628be6599fe99cfc88be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7b9380c_f5ecf44b",
+        "filename": "platform/ext/target/arm/rse/common/tests/rse_test_common.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-07-09T08:26:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d1613a5_54039637",
       "range": {
         "startLine": 16,
         "startChar": 0,
