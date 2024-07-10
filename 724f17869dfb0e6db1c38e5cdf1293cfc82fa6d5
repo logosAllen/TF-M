@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e72cb244_22dab92a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-07-10T08:51:51Z",
+      "side": 1,
+      "message": "Yes, exactly - my initial thinking was to get this library in and let people play around with it. Initially, people can link it in themselves and stick a `tfm_dump_backtrace` in to get the dump. Going forward, we can discuss exactly where to use it more widely. I would suggest it being an option feature for debug builds which platforms enable individually.",
+      "parentUuid": "4d4de92c_6435c821",
+      "range": {
+        "startLine": 17,
+        "startChar": 21,
+        "endLine": 17,
+        "endChar": 58
+      },
+      "revId": "724f17869dfb0e6db1c38e5cdf1293cfc82fa6d5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ed23f7ef_6cc4e4d6",
