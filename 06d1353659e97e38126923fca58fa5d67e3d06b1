@@ -70,6 +70,30 @@
       },
       "revId": "06d1353659e97e38126923fca58fa5d67e3d06b1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0e91588_974ec04c",
+        "filename": "cmake/version.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001303
+      },
+      "writtenOn": "2024-07-10T09:05:12Z",
+      "side": 1,
+      "message": "Good questions. I guess the tags not being present in the fork is just a consequence of how it was done (it\u0027s not even a real fork in fact). The second question I don\u0027t know, maybe. I am not the maintainer or the one in charge of this, but I\u0027ll raise this possibility.\nHowever I\u0027d still like to get this change in for now, to silence warnings in Zephyr as soon as possible (maybe even for the soon-to-come release). We can then revert it (along with https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/28706 and https://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/28708) later if we are able to push the upstream tags to Zephyr\u0027s TF-M repo.\nI think overall it\u0027s best to not having any warning (or even log) if it\u0027s not for something that should rightfully catch the user\u0027s attention.",
+      "parentUuid": "9ec227e9_cc2e48a0",
+      "range": {
+        "startLine": 22,
+        "startChar": 11,
+        "endLine": 22,
+        "endChar": 33
+      },
+      "revId": "06d1353659e97e38126923fca58fa5d67e3d06b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
