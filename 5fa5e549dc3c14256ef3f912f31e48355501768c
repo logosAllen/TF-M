@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19ae1d5b_5e8a4f6c",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/fip_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-07-10T13:06:15Z",
+      "side": 1,
+      "message": "missed renaming it to fip_offset",
+      "range": {
+        "startLine": 39,
+        "startChar": 51,
+        "endLine": 39,
+        "endChar": 59
+      },
+      "revId": "5fa5e549dc3c14256ef3f912f31e48355501768c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37c69383_c37077d5",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/host_flash_atu.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-07-10T13:06:15Z",
+      "side": 1,
+      "message": "missing space",
+      "range": {
+        "startLine": 105,
+        "startChar": 40,
+        "endLine": 105,
+        "endChar": 42
+      },
+      "revId": "5fa5e549dc3c14256ef3f912f31e48355501768c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
