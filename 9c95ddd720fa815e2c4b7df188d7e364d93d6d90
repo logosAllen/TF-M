@@ -22,6 +22,30 @@
       },
       "revId": "9c95ddd720fa815e2c4b7df188d7e364d93d6d90",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e135510_273771a8",
+        "filename": "platform/ext/target/arm/rse/automotive_rd/rd1ae/bl2/boot_hal_bl2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001244
+      },
+      "writtenOn": "2024-07-15T07:50:37Z",
+      "side": 1,
+      "message": "We decided to leave the channel for all safety island clusters. In the near future when a new automotive platform arrives we would like to keep the code scalable as possible as other platforms might have more than 3 clusters.\n\nWell channel 1 is not skipped, it will be used for shutdowns/resets soon.",
+      "parentUuid": "3a0575c9_5b61c3ae",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 45
+      },
+      "revId": "9c95ddd720fa815e2c4b7df188d7e364d93d6d90",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
