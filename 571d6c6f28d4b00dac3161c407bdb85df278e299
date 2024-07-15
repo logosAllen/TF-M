@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c52328e_43e1802e",
+        "filename": "platform/ext/target/arm/drivers/usart/common/uart.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-07-15T08:21:34Z",
+      "side": 1,
+      "message": "This is required to satisfy the CMSIS API (which have a GetCapabilities function). As long as we have to support the CMSIS API, we need this structure and corresponding function.",
+      "parentUuid": "d156edb7_f2d5f643",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 2
+      },
+      "revId": "571d6c6f28d4b00dac3161c407bdb85df278e299",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f2ae5df7_32b6d5b7",
         "filename": "platform/ext/target/arm/drivers/usart/common/uart_internal.h",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2024-07-12T16:03:10Z",
       "side": 1,
       "message": "The problem we\u0027ve had with these function pointers structs in the past is that they prevent the linker pruning from removing the unused functions, which can be quite a large saving with some of the drivers (more of an issue with the flash drivers, but if we\u0027re reinventing the HAL then we should establish a common pattern).\n\nInstead, I\u0027d suggest an interface where we have `uint32_t read(void *dev, uint8_t buf, size_t size)` where we can have a single set of functions for the implementation and then determine which actual device we\u0027re using via the void pointer - this would let the linker pruning work properly and IMO be a bit neater",
+      "range": {
+        "startLine": 27,
+        "startChar": 7,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "571d6c6f28d4b00dac3161c407bdb85df278e299",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b1aeb33_110c202b",
+        "filename": "platform/ext/target/arm/drivers/usart/common/uart_internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-07-15T08:21:34Z",
+      "side": 1,
+      "message": "I don\u0027t really understand how that is different to what I have here. Are you suggesting that the underlying hardware driver defines extern functions, which are then used by the wrapper? Or are you suggesting removing the wrapper all together and just using the underlying driver functions directly?\n\nI understand your concerns about memory usage, the wrapper functions themselves should be taken care of by the linker so that just leaves the function pointer table entries, which yes won\u0027t be able to be tidied up. I still much prefer the function table approach in general, however, as it allows you to generalise the wrapper and also make use of it for multiple types of underlying hardware, just by changing the passed pointer. With a well designed API, the memory impact would be minimal.",
+      "parentUuid": "f2ae5df7_32b6d5b7",
       "range": {
         "startLine": 27,
         "startChar": 7,
