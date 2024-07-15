@@ -22,6 +22,30 @@
       },
       "revId": "d77e9ba2cf9dd7665f2205c82583b893cdbe5c05",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "503a2d24_5b03f991",
+        "filename": "platform/ext/target/arm/rse/tc/cmsis_drivers/host_cmsis_driver_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-07-15T08:23:33Z",
+      "side": 1,
+      "message": "Yes, this is how the CMSIS wrapper gets defined - see https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/29569/2",
+      "parentUuid": "57de2b9a_9d9126fa",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 28
+      },
+      "revId": "d77e9ba2cf9dd7665f2205c82583b893cdbe5c05",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
