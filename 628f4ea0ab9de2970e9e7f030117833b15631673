@@ -16,6 +16,24 @@
       "message": "I would propose to rename the symbols to be more Nordic specific. Maybe just prefix  them with NRF_.  Also you can add these symbols (with default OFF of course) in the file:\nplatform/ext/target/nordic_nrf/common/core/config.cmake\n\nThis will make them usable from the upstream project as well. You can see the option NRF_SECURE_UART_INSTANCE and basically copy the same mechanism.",
       "revId": "628f4ea0ab9de2970e9e7f030117833b15631673",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd6ca694_3850f0d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-07-15T19:14:21Z",
+      "side": 1,
+      "message": "Are you going to follow up on this comment? Otherwise this LGTM, I could merge it if no other work is planned.",
+      "parentUuid": "4ef294fc_3e9c3779",
+      "revId": "628f4ea0ab9de2970e9e7f030117833b15631673",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
