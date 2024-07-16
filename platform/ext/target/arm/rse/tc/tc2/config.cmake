@@ -10,3 +10,6 @@ set(RSE_XIP                     ON  CACHE BOOL  "Whether to run runtime firmware
 set(TFM_ATTESTATION_SCHEME      "DPE"       CACHE STRING    "Attestation scheme to use [OFF, PSA, CCA, DPE]")
 
 include(${CMAKE_CURRENT_LIST_DIR}/../../common/config.cmake)
+
+set(MCUBOOT_USE_PSA_CRYPTO            ON               CACHE BOOL      "Enable the cryptographic abstraction layer to use PSA Crypto APIs")
+set(MCUBOOT_SIGNATURE_TYPE            "EC-P256"        CACHE STRING    "Algorithm to use for signature validation [RSA-2048, RSA-3072, EC-P256, EC-P384]")
