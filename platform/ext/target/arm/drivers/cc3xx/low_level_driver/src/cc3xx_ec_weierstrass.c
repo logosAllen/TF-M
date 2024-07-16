@@ -60,6 +60,10 @@ bool cc3xx_lowlevel_ec_weierstrass_validate_point(cc3xx_ec_curve_t *curve,
     return validate_succeeded;
 }
 
+#if !defined(CC3XX_CONFIG_EC_SHAMIR_TRICK_ENABLE) ||                                            \
+    !(defined(CC3XX_CONFIG_ECDSA_VERIFY_ENABLE)                                                 \
+      && !defined(CC3XX_CONFIG_ECDSA_SIGN_ENABLE) && !defined(CC3XX_CONFIG_ECDSA_KEYGEN_ENABLE) \
+      && !defined(CC3XX_CONFIG_ECDH_ENABLE))
 static void negate_point(cc3xx_ec_point_projective *p,
                          cc3xx_ec_point_projective *res)
 {
@@ -70,6 +74,7 @@ static void negate_point(cc3xx_ec_point_projective *p,
 
     cc3xx_lowlevel_pka_mod_neg(p->y, res->y);
 }
+#endif
 
 void cc3xx_lowlevel_ec_weierstrass_negate_point(cc3xx_ec_point_affine *p,
                                                 cc3xx_ec_point_affine *res)
@@ -263,6 +268,10 @@ cc3xx_err_t cc3xx_lowlevel_ec_weierstrass_add_points(cc3xx_ec_curve_t *curve,
     return err;
 }
 
+#if !defined(CC3XX_CONFIG_EC_SHAMIR_TRICK_ENABLE) ||                                            \
+    !(defined(CC3XX_CONFIG_ECDSA_VERIFY_ENABLE)                                                 \
+      && !defined(CC3XX_CONFIG_ECDSA_SIGN_ENABLE) && !defined(CC3XX_CONFIG_ECDSA_KEYGEN_ENABLE) \
+      && !defined(CC3XX_CONFIG_ECDH_ENABLE))
 static cc3xx_err_t multiply_point_by_scalar_side_channel_protected(
                                              cc3xx_ec_curve_t *curve,
                                              cc3xx_ec_point_affine *p,
@@ -394,7 +403,7 @@ static cc3xx_err_t multiply_point_by_scalar_side_channel_protected(
 
     return err;
 }
-
+#else
 static cc3xx_err_t shamir_multiply_points_by_scalars_and_add(
                                              cc3xx_ec_curve_t *curve,
                                              cc3xx_ec_point_affine *p1,
@@ -477,6 +486,7 @@ static cc3xx_err_t shamir_multiply_points_by_scalars_and_add(
 
     return err;
 }
+#endif
 
 cc3xx_err_t cc3xx_lowlevel_ec_weierstrass_multiply_point_by_scalar(
                                              cc3xx_ec_curve_t *curve,
