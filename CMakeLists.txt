@@ -42,6 +42,7 @@ tfm_toolchain_reload_compiler()
 
 add_subdirectory(lib/ext)
 add_subdirectory(lib/fih)
+add_subdirectory(lib/tfm_log)
 add_subdirectory(tools)
 add_subdirectory(secure_fw)
 
