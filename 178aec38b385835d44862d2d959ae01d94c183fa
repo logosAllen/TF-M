@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f31e0c39_706d8744",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2024-07-16T09:32:37Z",
+      "side": 1,
+      "message": "Verified -1 seems to be because of CI error.\nfatal: unable to access \u0027https://git.trustedfirmware.org/mirror/mcuboot.git/\u0027: The requested URL returned error: 502\n\nGoing to retry it later.",
+      "revId": "178aec38b385835d44862d2d959ae01d94c183fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
