@@ -45,7 +45,7 @@ target_compile_definitions(platform_region_defs
         # with the MPU regions. These regions also have to be the power of 2 and
         # the start addresses have to be aligned to these sizes. The sizes can be calculated
         # from the S_DATA_START and S_DATA_SIZE defines.
-        RAM_MPU_REGION_BLOCK_1_SIZE=0x4000
+        RAM_MPU_REGION_BLOCK_1_SIZE=0x10000
         RAM_MPU_REGION_BLOCK_2_SIZE=0x20000
 
 )
