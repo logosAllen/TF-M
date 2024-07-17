@@ -33,6 +33,24 @@
       "message": "TF-M prefers spaces against tabs.\n.editorconfig file can help if your editor supports it.",
       "revId": "741e35b5e93589436a1b3856cee2bd313e8a9f49",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e75dba4_f5e5d56e",
+        "filename": "lib/tfm_log/inc/tfm_log.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-07-17T14:20:58Z",
+      "side": 1,
+      "message": "Indeed, fixed now",
+      "parentUuid": "a2466950_e533b631",
+      "revId": "741e35b5e93589436a1b3856cee2bd313e8a9f49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
