@@ -123,6 +123,25 @@ psa_status_t cc3xx_get_random(cc3xx_random_context_t *context,
     return PSA_SUCCESS;
 }
 
+psa_status_t cc3xx_internal_get_random(uint8_t *output, size_t output_size, size_t *output_length)
+{
+    CC3XX_ASSERT(output != NULL);
+    CC3XX_ASSERT(output_length != NULL);
+
+    if (!cc3xx_psa_random_state.isInitialized) {
+        status = cc3xx_init_random(&cc3xx_psa_random_state.ctx);
+        if (status == PSA_SUCCESS) {
+            cc3xx_psa_random_state.isInitialized = true;
+        } else {
+            return status;
+        }
+    }
+
+    return cc3xx_get_random(&cc3xx_psa_random_state.ctx,
+                            output, output_size, output_length);
+}
+
+#if defined(MBEDTLS_PSA_CRYPTO_EXTERNAL_RNG)
 /* As of mbed TLS 3.5, there is no support in the Core for the random entry points,
  * so the integration happens through the definition of MBEDTLS_PSA_CRYPTO_EXTERNAL_RNG
  * as the function that mbed TLS uses to retrieve random numbers from an external
@@ -137,20 +156,7 @@ psa_status_t mbedtls_psa_external_get_random(
     psa_status_t status;
     (void)context; /* The driver keeps the state internal for simplicity */
 
-    CC3XX_ASSERT(output != NULL);
-    CC3XX_ASSERT(output_length != NULL);
-
-    if (!cc3xx_psa_random_state.isInitialized) {
-        status = cc3xx_init_random(&cc3xx_psa_random_state.ctx);
-        if (status == PSA_SUCCESS) {
-            cc3xx_psa_random_state.isInitialized = true;
-        } else {
-            return status;
-        }
-    }
-
-    status = cc3xx_get_random(&cc3xx_psa_random_state.ctx,
-                              output, output_size, output_length);
-    return status;
+    return cc3xx_internal_get_random(output, output_size, output_length);
 }
+#endif /* MBEDTLS_PSA_CRYPTO_EXTERNAL_RNG */
 /** @} */ // end of psa_random
