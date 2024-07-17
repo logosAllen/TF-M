@@ -123,6 +123,7 @@ psa_status_t cc3xx_get_random(cc3xx_random_context_t *context,
     return PSA_SUCCESS;
 }
 
+#if defined(MBEDTLS_PSA_CRYPTO_EXTERNAL_RNG)
 /* As of mbed TLS 3.5, there is no support in the Core for the random entry points,
  * so the integration happens through the definition of MBEDTLS_PSA_CRYPTO_EXTERNAL_RNG
  * as the function that mbed TLS uses to retrieve random numbers from an external
@@ -153,4 +154,5 @@ psa_status_t mbedtls_psa_external_get_random(
                               output, output_size, output_length);
     return status;
 }
+#endif /* MBEDTLS_PSA_CRYPTO_EXTERNAL_RNG */
 /** @} */ // end of psa_random
