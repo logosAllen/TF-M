@@ -137,7 +137,7 @@
 
 /* Bank configurations */
 #define BANK_PARTITION_SIZE             (0xFE0000)   /* 15.875 MB */
-#define TFM_PARTITION_SIZE              (0x5C000)    /* 368 KB */
+#define TFM_PARTITION_SIZE              (0x5A000)    /* 360 KB */
 
 /************************************************************/
 /* Bank : Images flash offsets are with respect to the bank */
