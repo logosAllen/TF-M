@@ -16,6 +16,20 @@
 #include "tfm_hal_device_header.h"
 #include <string.h>
 
+#ifdef MCUBOOT_SIGN_EC384
+#define PUB_KEY_HASH_SIZE (48)
+#define PUB_KEY_SIZE      (100) /* Size must be aligned to 4 Bytes */
+#else
+#define PUB_KEY_HASH_SIZE (32)
+#define PUB_KEY_SIZE      (68)  /* Size must be aligned to 4 Bytes */
+#endif /* MCUBOOT_SIGN_EC384 */
+
+#ifdef MCUBOOT_BUILTIN_KEY
+#define PROV_ROTPK_DATA_SIZE    PUB_KEY_SIZE
+#else
+#define PROV_ROTPK_DATA_SIZE    PUB_KEY_HASH_SIZE
+#endif /* MCUBOOT_BUILTIN_KEY */
+
 /* Define some offsets from the CC312 base address, to access particular
  * registers and memory regions
  */
@@ -29,7 +43,6 @@
 static inline uint32_t cc_read_reg(uint32_t offset) {
     return *((volatile uint32_t*)(DX_BASE_CC + offset));
 }
-
 
 /** @struct plat_otp_layout_t
  *  @brief  This struct documents the layout of the CC312 OTP. It documents both
@@ -226,7 +239,7 @@ __PACKED_STRUCT plat_otp_layout_t {
         uint8_t verification_service_url[32];
         uint8_t profile_definition[32];
 
-        uint8_t bl2_rotpk[4][32];
+        uint8_t bl2_rotpk[4][PROV_ROTPK_DATA_SIZE];
         uint8_t bl2_nv_counter[4][64];
 
 #ifdef BL1
