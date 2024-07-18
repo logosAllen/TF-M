@@ -22,6 +22,30 @@
       },
       "revId": "ac2db4e488a4d27ffd6e16241187aad8149fa963",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceabaf87_0d2cf790",
+        "filename": "lib/tfm_log/src/tfm_log.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-07-18T14:15:49Z",
+      "side": 1,
+      "message": "Have updated to have usual printf style format specifying. AKA,\n```\nprintf (\"%10x\", 0x10) -\u003e \u0027        10\u0027\nprintf (\"%010x\", 0x10) -\u003e \u00270000000010\u0027\n```\nNote that I have removed the default padding and printing of `0x`, but can add them back if we feel like they\u0027re useful. So be default, we not do\n```\nprintf(\"%x\", 0x2401) -\u003e \u00272401\u0027\n```",
+      "parentUuid": "7178806e_12ad961e",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 39
+      },
+      "revId": "ac2db4e488a4d27ffd6e16241187aad8149fa963",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
