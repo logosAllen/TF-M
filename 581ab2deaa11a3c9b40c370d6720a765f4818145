@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "51b62576_eda98e41",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1000397
+      },
+      "writtenOn": "2024-07-18T20:34:58Z",
+      "side": 1,
+      "message": "Can this be just called as \"log\"?",
+      "range": {
+        "startLine": 45,
+        "startChar": 21,
+        "endLine": 45,
+        "endChar": 28
+      },
+      "revId": "581ab2deaa11a3c9b40c370d6720a765f4818145",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "784e5ad6_0d696fdd",
         "filename": "lib/tfm_log/inc/tfm_log.h",
         "patchSetId": 4
