@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "024b6c5c_868bff4d",
+        "filename": "docs/integration_guide/services/tfm_adac_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-07-18T10:22:11Z",
+      "side": 1,
+      "message": "Very long line, please wrap",
+      "revId": "4ba379556e93ee4e50adcb5de144ab2a21e4e67c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41f9e0cc_9c3fa251",
+        "filename": "docs/integration_guide/services/tfm_adac_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-07-18T10:22:11Z",
+      "side": 1,
+      "message": "Long line",
+      "revId": "4ba379556e93ee4e50adcb5de144ab2a21e4e67c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acd42925_7c92a84f",
+        "filename": "docs/integration_guide/services/tfm_adac_integration_guide.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-07-18T10:22:11Z",
+      "side": 1,
+      "message": "Needs to be updated after it\u0027s relocated in TF-M extras. Also better to use a doc link:\n\n    :doc:`ADAC Implementation for RSE \u003cTF-M-Extras:partitions/adac_impl_for_rse\u003e`\n\nThe link in docs/platform/arm/rse/index.rst will need updating as well (might want to point it here instead).",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 0
+      },
+      "revId": "4ba379556e93ee4e50adcb5de144ab2a21e4e67c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
