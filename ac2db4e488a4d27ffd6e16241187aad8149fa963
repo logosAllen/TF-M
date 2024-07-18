@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7178806e_12ad961e",
+        "filename": "lib/tfm_log/src/tfm_log.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-07-18T12:16:02Z",
+      "side": 1,
+      "message": "Any possibility to add support for formats such as:\n\n%MNx where M is the filler character and N the up to number of digits to fill?\n\nThis would be quite useful to have when printing hex data",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 39
+      },
+      "revId": "ac2db4e488a4d27ffd6e16241187aad8149fa963",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
