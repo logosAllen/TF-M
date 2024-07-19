@@ -1,6 +1,6 @@
 #-------------------------------------------------------------------------------
 # Copyright (c) 2020-2022, Arm Limited. All rights reserved.
-# Copyright (c) 2021-2022 Cypress Semiconductor Corporation (an Infineon
+# Copyright (c) 2021-2024 Cypress Semiconductor Corporation (an Infineon
 # company) or an affiliate of Cypress Semiconductor Corporation. All rights
 # reserved.
 #
@@ -35,6 +35,7 @@ target_compile_definitions(tfm_config
         $<$<STREQUAL:${PS_CRYPTO_AEAD_ALG},PSA_ALG_CCM>:PS_CRYPTO_AEAD_ALG_CCM>
         $<$<BOOL:${PS_ENCRYPTION}>:PS_ENCRYPTION>
         $<$<BOOL:${PS_SUPPORT_FORMAT_TRANSITION}>:PS_SUPPORT_FORMAT_TRANSITION>
+        PS_AES_KEY_USAGE_LIMIT=${PS_AES_KEY_USAGE_LIMIT}
 )
 
 target_include_directories(secure_fw
