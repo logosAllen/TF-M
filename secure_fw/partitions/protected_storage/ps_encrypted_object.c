@@ -39,18 +39,20 @@
  * \brief Performs authenticated decryption on object data, with the header as
  *        the associated data.
  *
- * \param[in]  fid       File ID
- * \param[in]  cur_size  Size of the object data to decrypt
- * \param[in,out] obj    Pointer to the object structure to authenticate and
- *                       fill in with the decrypted data. The tag of the object
- *                       is the one stored in the object table for the given
- *                       File ID.
+ * \param[in]     fid      File ID
+ * \param[in]     cur_size Size of the object data to decrypt
+ * \param[in,out] obj      Pointer to the object structure to authenticate and
+ *                         fill in with the decrypted data. The tag of the object
+ *                         is the one stored in the object table for the given
+ *                         File ID.
+ * \param[out]    p_blocks Pointer to a counter of decryption blocks used.
  *
  * \return Returns error code as specified in \ref psa_status_t
  */
 static psa_status_t ps_object_auth_decrypt(uint32_t fid,
                                            uint32_t cur_size,
-                                           struct ps_object_t *obj)
+                                           struct ps_object_t *obj,
+                                           uint32_t *p_blocks)
 {
     psa_status_t err;
     uint8_t *p_obj_data = (uint8_t *)&obj->header.info;
@@ -60,6 +62,9 @@ static psa_status_t ps_object_auth_decrypt(uint32_t fid,
      * the object in the FS. The tag will be stored in the object table and
      * not as a part of the object's data stored in the FS.
      */
+
+    /* Assume that we used the key even if the crypto operation fails */
+    *p_blocks = ps_crypto_to_blocks(cur_size);
 
     err = ps_crypto_auth_and_decrypt(&obj->header.crypto,
                                      (const uint8_t *)&fid,
@@ -121,7 +126,9 @@ static psa_status_t ps_object_auth_encrypt(uint32_t fid,
     return PSA_SUCCESS;
 }
 
-psa_status_t ps_encrypted_object_read(uint32_t fid, struct ps_object_t *obj)
+psa_status_t ps_encrypted_object_read(uint32_t fid,
+                                      struct ps_object_t *obj,
+                                      uint32_t *p_blocks)
 {
     psa_status_t err;
     uint32_t decrypt_size;
@@ -147,12 +154,19 @@ psa_status_t ps_encrypted_object_read(uint32_t fid, struct ps_object_t *obj)
     decrypt_size = data_length - STORED_HEADER_DATA_SIZE;
 
     /* Decrypt the object data */
-    err = ps_object_auth_decrypt(fid, decrypt_size, obj);
+    err = ps_object_auth_decrypt(fid, decrypt_size, obj, p_blocks);
     if (err != PSA_SUCCESS) {
         return err;
     }
 
     return PSA_SUCCESS;
+}
+
+uint32_t ps_encrypted_object_blocks(uint32_t size)
+{
+    uint32_t wrt_size = PS_ENCRYPT_SIZE(size);
+
+    return ps_crypto_to_blocks(wrt_size);
 }
 
 psa_status_t ps_encrypted_object_write(uint32_t fid, struct ps_object_t *obj)
