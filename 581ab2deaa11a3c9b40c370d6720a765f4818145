@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c6b407f8_b768e2cd",
+        "filename": "CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-07-19T09:50:12Z",
+      "side": 1,
+      "message": "Sure, I can but is there any particular reason? Users should never use the function directly and `tfm_log` reduces the chance of symbol clashes (although I guess there shouldn\u0027t really be any with this anyway)",
+      "parentUuid": "51b62576_eda98e41",
+      "range": {
+        "startLine": 45,
+        "startChar": 21,
+        "endLine": 45,
+        "endChar": 28
+      },
+      "revId": "581ab2deaa11a3c9b40c370d6720a765f4818145",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "784e5ad6_0d696fdd",
         "filename": "lib/tfm_log/inc/tfm_log.h",
         "patchSetId": 4
