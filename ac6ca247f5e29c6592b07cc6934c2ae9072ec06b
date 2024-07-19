@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7f5d703_ad420def",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2024-07-19T09:07:48Z",
+      "side": 1,
+      "message": "CI failures seem to be irrelevant to the commit:\n\n- Doc failure:\n/home/buildslave/workspace/tf-m-build-docs/trusted-firmware-m/docs/platform/arm/rse/index.rst:21:unknown document: \u0027TF-M-Extras:partitions/adac/index\u0027\n\n- Lava failure: RSE_TC2_GCC_2_RegS_RegNS_Debug_BL2 failed",
+      "revId": "ac6ca247f5e29c6592b07cc6934c2ae9072ec06b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
