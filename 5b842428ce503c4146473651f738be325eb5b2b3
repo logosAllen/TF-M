@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15d0b013_c22a8c0f",
+        "filename": "lib/tfm_log/src/tfm_log.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-07-22T11:52:59Z",
+      "side": 1,
+      "message": "Is there a reason this doesn\u0027t use the `vprintf` implementation which we already have in TF-M (tfm_sp_log_raw.c)?",
+      "range": {
+        "startLine": 95,
+        "startChar": 12,
+        "endLine": 95,
+        "endChar": 23
+      },
+      "revId": "5b842428ce503c4146473651f738be325eb5b2b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
