@@ -141,6 +141,30 @@
       },
       "revId": "571d6c6f28d4b00dac3161c407bdb85df278e299",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55923f6c_e7e60fff",
+        "filename": "platform/ext/target/arm/drivers/usart/common/uart_internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-07-22T13:18:26Z",
+      "side": 1,
+      "message": "I still don\u0027t understand how the calls into the driver will be made without the function pointer table. Are you suggesting something like the following\n```\nwrapper.c\nuint32_t read(void *dev, uint8_t buf, size_t size)\n{\n  _uart_driver_read(dev, buf, size);\n}\n```\n```\npl011_driver.c\nvoid _uart_driver_read(void *dev, uint8_t buf, size_t size);\n{\n  /* Access UART */\n}\n```\n```\nother_uart_hw.c\nvoid _uart_driver_read(void *dev, uint8_t buf, size_t size);\n{\n  /* Access UART */\n}\n```\nIf so, this has the limitations I laid out above.\n\nI am also confused how you would determine the device from the void pointer. I guess we could have a lookup table with the devices and then the wrapper layout could switch case between them but that feels rather unpleasant to me",
+      "parentUuid": "f1cc8170_4240d220",
+      "range": {
+        "startLine": 27,
+        "startChar": 7,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "571d6c6f28d4b00dac3161c407bdb85df278e299",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
