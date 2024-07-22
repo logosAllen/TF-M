@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82cd1352_dbf8b914",
+        "filename": "platform/ext/target/arm/drivers/usart/common/uart.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-07-22T12:31:58Z",
+      "side": 1,
+      "message": "Ah I assumed the point of this change was to specify a new API to replace the CMSIS api, which I guess was incorrect.",
+      "parentUuid": "7c52328e_43e1802e",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 2
+      },
+      "revId": "571d6c6f28d4b00dac3161c407bdb85df278e299",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f2ae5df7_32b6d5b7",
         "filename": "platform/ext/target/arm/drivers/usart/common/uart_internal.h",
         "patchSetId": 1
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "I don\u0027t really understand how that is different to what I have here. Are you suggesting that the underlying hardware driver defines extern functions, which are then used by the wrapper? Or are you suggesting removing the wrapper all together and just using the underlying driver functions directly?\n\nI understand your concerns about memory usage, the wrapper functions themselves should be taken care of by the linker so that just leaves the function pointer table entries, which yes won\u0027t be able to be tidied up. I still much prefer the function table approach in general, however, as it allows you to generalise the wrapper and also make use of it for multiple types of underlying hardware, just by changing the passed pointer. With a well designed API, the memory impact would be minimal.",
       "parentUuid": "f2ae5df7_32b6d5b7",
+      "range": {
+        "startLine": 27,
+        "startChar": 7,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "571d6c6f28d4b00dac3161c407bdb85df278e299",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1cc8170_4240d220",
+        "filename": "platform/ext/target/arm/drivers/usart/common/uart_internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-07-22T12:31:58Z",
+      "side": 1,
+      "message": "The problem is that every function which is downstream of the function pointer table can\u0027t be optimized - so you end up having a large chunk of the underlying hardware driver always included even when it\u0027s not actually needed.\n\nThere\u0027s also the issue that the function pointer table only makes sense if the semantics of the function pointed to needs to exactly match the interface we expect - if it doesn\u0027t we need a wrapper layer (which I think would be almost all the cases), and in that case it seems like the wrapper could just implement some header interface directly\n\nI think what I\u0027m proposing is:\n1. Some TF-M HAL, distinct to CMSIS, with the interface I suggested, calling:\n2. Some wrapper layer which implements the interface, calling:\n3. The underlying driver\n\nBecause we can pass the actual device into the TF-M HAL function via the void *, we don\u0027t need to do the weird tricks like duplicating functions so we can have distinct functions etc.\n\nWhat do you think?",
+      "parentUuid": "6b1aeb33_110c202b",
       "range": {
         "startLine": 27,
         "startChar": 7,
