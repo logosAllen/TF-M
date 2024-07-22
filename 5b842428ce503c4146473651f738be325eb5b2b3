@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2913ade_f8ead96b",
+        "filename": "lib/tfm_log/src/tfm_log.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-07-22T12:58:53Z",
+      "side": 1,
+      "message": "Removed the comment - was left over from a previous implementation",
+      "parentUuid": "80b14466_2d41e24c",
+      "range": {
+        "startLine": 93,
+        "startChar": 36,
+        "endLine": 93,
+        "endChar": 38
+      },
+      "revId": "5b842428ce503c4146473651f738be325eb5b2b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15d0b013_c22a8c0f",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-07-22T11:52:59Z",
       "side": 1,
       "message": "Is there a reason this doesn\u0027t use the `vprintf` implementation which we already have in TF-M (tfm_sp_log_raw.c)?",
+      "range": {
+        "startLine": 95,
+        "startChar": 12,
+        "endLine": 95,
+        "endChar": 23
+      },
+      "revId": "5b842428ce503c4146473651f738be325eb5b2b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eb61dc7_42402e18",
+        "filename": "lib/tfm_log/src/tfm_log.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-07-22T12:58:53Z",
+      "side": 1,
+      "message": "This is intended to be a much trimmed down vprintf which only allows a couple format specifiers. The intention is that it can be used anywhere across TF-M without incurring too much memory usage",
+      "parentUuid": "15d0b013_c22a8c0f",
       "range": {
         "startLine": 95,
         "startChar": 12,
