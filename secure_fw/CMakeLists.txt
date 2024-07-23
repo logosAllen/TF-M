@@ -166,3 +166,10 @@ if (TFM_CODE_SHARING)
     )
 
 endif()
+
+add_custom_command(
+    TARGET tfm_s PRE_LINK
+    COMMAND echo "========= scatters =========================="
+    COMMAND ls -hsRFl ${CMAKE_BINARY_DIR}/generated/platform/ext/common
+    COMMAND echo "============================================="
+    VERBATIM)

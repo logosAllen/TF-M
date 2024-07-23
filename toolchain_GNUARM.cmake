@@ -266,6 +266,10 @@ macro(target_add_scatter_file target)
         tfm_config
     )
 
+    add_dependencies(${target}_scatter
+        manifest_tool
+    )
+
     target_compile_options(${target}_scatter
         PRIVATE
             -E
