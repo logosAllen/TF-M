@@ -73,10 +73,9 @@ struct ps_obj_table_t {
 };
 
 #ifdef PS_ENCRYPTION
-/* Even tho ps_table_key_label is read only it is left as non constant variable
- * to ensure that it is protected as part of PS partition data.
- */
-static uint8_t ps_table_key_label[] = "table_key_label";
+/* Arbitrary constants used to derive key for the object table */
+#define PS_OBJ_TABLE_CLIENT_ID 0xbf6d36d2
+#define PS_OBJ_TABLE_UID       0x4ee143e1df40bd00
 #endif
 
 /* Object table indexes */
@@ -561,12 +560,6 @@ static psa_status_t ps_object_table_save_table(
 #endif /* PS_ROLLBACK_PROTECTION */
 
 #ifdef PS_ENCRYPTION
-    /* Set object table key */
-    err = ps_crypto_setkey(ps_table_key_label, sizeof(ps_table_key_label));
-    if (err != PSA_SUCCESS) {
-        return err;
-    }
-
 #if PS_ROLLBACK_PROTECTION
     /* Generate authentication tag from the current table content and PS
      * NV counter 1.
@@ -576,16 +569,6 @@ static psa_status_t ps_object_table_save_table(
     /* Generate authentication tag from the current table content */
     err = ps_object_table_generate_auth_tag(obj_table);
 #endif /* PS_ROLLBACK_PROTECTION */
-
-    if (err != PSA_SUCCESS) {
-        (void)ps_crypto_destroykey();
-        return err;
-    }
-
-    err = ps_crypto_destroykey();
-    if (err != PSA_SUCCESS) {
-        return err;
-    }
 #endif /* PS_ENCRYPTION */
 
     err = ps_object_table_fs_write_table(obj_table);
@@ -829,6 +812,11 @@ psa_status_t ps_object_table_create(void)
     (void)memset(&ps_obj_table_ctx, PS_DEFAULT_EMPTY_BUFF_VAL,
                  sizeof(struct ps_obj_table_ctx_t));
 
+#ifdef PS_ENCRYPTION
+    p_table->crypto.ref.client_id = PS_OBJ_TABLE_CLIENT_ID;
+    p_table->crypto.ref.uid = PS_OBJ_TABLE_UID;
+#endif
+
     /* Invert the other in the context as ps_object_table_save_table will
      * use the scratch index to create and store the current table.
      */
@@ -859,32 +847,19 @@ psa_status_t ps_object_table_init(uint8_t *obj_data)
     ps_object_table_fs_read_table(&init_ctx);
 
 #ifdef PS_ENCRYPTION
-    err = ps_crypto_init();
-    if (err != PSA_SUCCESS) {
-        return err;
+    for (uint32_t i=0; i < PS_NUM_OBJ_TABLES; i++) {
+        init_ctx.p_table[i]->crypto.ref.client_id = PS_OBJ_TABLE_CLIENT_ID;
+        init_ctx.p_table[i]->crypto.ref.uid = PS_OBJ_TABLE_UID;
     }
-
-    /* Set object table key */
-    err = ps_crypto_setkey(ps_table_key_label, sizeof(ps_table_key_label));
-    if (err != PSA_SUCCESS) {
-        return err;
-    }
-
 #if PS_ROLLBACK_PROTECTION
     /* Authenticate table */
     err = ps_object_table_nvc_authenticate(&init_ctx);
     if (err != PSA_SUCCESS) {
-        (void)ps_crypto_destroykey();
         return err;
     }
 #else
     ps_object_table_authenticate_ctx_tables(&init_ctx);
 #endif /* PS_ROLLBACK_PROTECTION */
-
-    err = ps_crypto_destroykey();
-    if (err != PSA_SUCCESS) {
-        return err;
-    }
 #endif /* PS_ENCRYPTION */
 
     /* Check tables version */
