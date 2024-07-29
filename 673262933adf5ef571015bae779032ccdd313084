@@ -16,6 +16,24 @@
       "message": "Does this platform have different crt0.S?\nSee original justification in:\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/29037\n\nWhat compiler and what C library?",
       "revId": "673262933adf5ef571015bae779032ccdd313084",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c68e779e_7554341c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-07-29T16:28:20Z",
+      "side": 1,
+      "message": "I tested with two different gcc toolchains, both from Arm - gcc-arm-none-eabi-7-2018-q2-update and gcc-arm-11.2-2022.02-x86_64-arm-none-eabi. Both exhibited the same behaviour (crash on boot). With this revert, builds with both toolchains run fine.\n\nThe startup code for PSoC64 is in platform/ext/target/cypress/psoc64/Device/Source/gcc/startup_psoc64_s.S Obviously a change could be made there, but I\u0027m not convinced that that\u0027s the correct fix because of the CMSIS code that I cite in the commit message (I updated the commit message to point directly to that code).\n\nAll the PSoC code is in the TF-M repo, so you should be able to build it yourself and it\u0027s easy enough to look through the startup code and see the breakage.",
+      "parentUuid": "89dd99d5_388368f4",
+      "revId": "673262933adf5ef571015bae779032ccdd313084",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
