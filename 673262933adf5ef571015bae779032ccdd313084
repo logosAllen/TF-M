@@ -52,6 +52,24 @@
       "parentUuid": "c68e779e_7554341c",
       "revId": "673262933adf5ef571015bae779032ccdd313084",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bff742c7_4badfdc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-07-30T19:12:28Z",
+      "side": 1,
+      "message": "Thanks, Jamie! Looks like it is the PSoC code that\u0027s wrong here - skipping _start doesn\u0027t sound like a good idea.",
+      "parentUuid": "2e94a8a9_cac4f649",
+      "revId": "673262933adf5ef571015bae779032ccdd313084",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
