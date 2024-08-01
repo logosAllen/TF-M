@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f5e5ae58_df19da3a",
+        "filename": "platform/ext/target/arm/drivers/usart/common/uart.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-01T17:45:32Z",
+      "side": 1,
+      "message": "I think for it to make sense to create our own TF-M UART API, it needs to be cut down to only the features TF-M requires (i.e. log output). Otherwise we are just duplicating CMSIS for no real benefit.\n\nI think it could even be cut down to three functions: init, uninit, send. Baudrate, clock etc. could become static config in the device struct, since we never change them.",
+      "parentUuid": "82cd1352_dbf8b914",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 2
+      },
+      "revId": "571d6c6f28d4b00dac3161c407bdb85df278e299",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f2ae5df7_32b6d5b7",
         "filename": "platform/ext/target/arm/drivers/usart/common/uart_internal.h",
         "patchSetId": 1
@@ -157,6 +181,30 @@
       "side": 1,
       "message": "I still don\u0027t understand how the calls into the driver will be made without the function pointer table. Are you suggesting something like the following\n```\nwrapper.c\nuint32_t read(void *dev, uint8_t buf, size_t size)\n{\n  _uart_driver_read(dev, buf, size);\n}\n```\n```\npl011_driver.c\nvoid _uart_driver_read(void *dev, uint8_t buf, size_t size);\n{\n  /* Access UART */\n}\n```\n```\nother_uart_hw.c\nvoid _uart_driver_read(void *dev, uint8_t buf, size_t size);\n{\n  /* Access UART */\n}\n```\nIf so, this has the limitations I laid out above.\n\nI am also confused how you would determine the device from the void pointer. I guess we could have a lookup table with the devices and then the wrapper layout could switch case between them but that feels rather unpleasant to me",
       "parentUuid": "f1cc8170_4240d220",
+      "range": {
+        "startLine": 27,
+        "startChar": 7,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "571d6c6f28d4b00dac3161c407bdb85df278e299",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3d0eee3_78001c30",
+        "filename": "platform/ext/target/arm/drivers/usart/common/uart_internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-01T17:45:32Z",
+      "side": 1,
+      "message": "Avoiding function pointers would be my preference too. In most cases there will only be one type of UART device in the system, so the uart_pl011 or uart_cmsdk etc. implementation of this API could be selected statically. If someone has multiple drivers they need to use depending on device then yes they need to do a switch case, which is a downside, but it won\u0027t be the common case.\n\nAlthough if the driver is cut down to only the functions TF-M uses, then it does negate the issue of the function table causing unused code to be retained, so it\u0027s not such a big issue in that case.",
+      "parentUuid": "55923f6c_e7e60fff",
       "range": {
         "startLine": 27,
         "startChar": 7,
