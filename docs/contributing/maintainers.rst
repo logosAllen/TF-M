@@ -123,13 +123,16 @@ Andrej Butok
     :email: `Andrey.Butok@nxp.com <andrey.butok@nxp.com>`__
     :github: `butok <https://github.com/butok>`__
 
-STM Platforms: DISCO_L562QE, NUCLEO_L552ZE_Q
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+STM Platforms: STM32H573I_DK, B_U585I_IOT02A, STM32L562E_DK, NUCLEO_L552ZE_Q
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Michel JAOUEN
     :email: `Michel.Jaouen@st.com <michel.jaouen@st.com>`__
     :github: `jamike <https://github.com/jamike>`__
 
+Ahmad EL JOUAID
+    :email: `ahmad.eljouaid@st.com <ahmad.eljouaid@st.com>`__
+    :github: `ahmadstm <https://github.com/ahmadstm>`__
 
 Infineon/Cypress Platforms
 ~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,0 +1,32 @@
+#-------------------------------------------------------------------------------
+# Copyright (c) 2020-2023, Arm Limited. All rights reserved.
+# Copyright (c) 2021 STMicroelectronics. All rights reserved.
+# Copyright (c) 2022 Cypress Semiconductor Corporation (an Infineon company)
+# or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
+#
+# SPDX-License-Identifier: BSD-3-Clause
+#
+#-------------------------------------------------------------------------------
+
+################################## Dependencies ####################################
+set(TFM_PARTITION_INTERNAL_TRUSTED_STORAGE ON           CACHE BOOL      "Enable Internal Trusted Storage partition")
+set(TFM_PARTITION_CRYPTO                   ON           CACHE BOOL      "Enable Crypto partition")
+set(TFM_PARTITION_PROTECTED_STORAGE        ON           CACHE BOOL        "Enable Protected Storage partition")
+set(TFM_PARTITION_INITIAL_ATTESTATION      ON           CACHE BOOL      "Disable Initial Attestation partition")
+set(CRYPTO_HW_ACCELERATOR                  ON           CACHE BOOL      "Whether to enable the crypto hardware accelerator on supported platforms")
+set(MBEDCRYPTO_BUILD_TYPE                  minsizerel   CACHE STRING    "Build type of Mbed Crypto library")
+set(TFM_DUMMY_PROVISIONING                 ON           CACHE BOOL      "Provision with dummy values. NOT to be used in production")
+set(PLATFORM_DEFAULT_OTP_WRITEABLE         ON           CACHE BOOL      "Use on chip flash with write support")
+set(PLATFORM_DEFAULT_NV_COUNTERS           ON           CACHE BOOL      "Use default nv counter implementation.")
+set(PLATFORM_DEFAULT_OTP                   ON           CACHE BOOL      "Use trusted on-chip flash to implement OTP memory")
+set(PS_CRYPTO_AEAD_ALG                     PSA_ALG_GCM  CACHE STRING    "The AEAD algorithm to use for authenticated encryption in Protected Storage")
+
+################################## Platform-specific configurations ####################################
+set(BL2                                    OFF          CACHE BOOL      "Whether to build BL2")
+set(CONFIG_TFM_USE_TRUSTZONE               ON           CACHE BOOL      "Use TrustZone")
+set(TFM_MULTI_CORE_TOPOLOGY                OFF          CACHE BOOL      "Platform has multi core")
+set(PLATFORM_HAS_FIRMWARE_UPDATE_SUPPORT   ON           CACHE BOOL      "Wheter the platform has firmware update support")
+
+# LOG LEVEL
+set(TFM_SPM_LOG_LEVEL                   TFM_SPM_LOG_LEVEL_INFO         CACHE STRING    "Set default SPM log level as INFO level")
+set(TFM_PARTITION_LOG_LEVEL             TFM_PARTITION_LOG_LEVEL_INFO    CACHE STRING    "Set default Secure Partition log level as INFO level")
