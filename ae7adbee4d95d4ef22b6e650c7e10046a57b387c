@@ -46,6 +46,30 @@
       },
       "revId": "ae7adbee4d95d4ef22b6e650c7e10046a57b387c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a47036b9_ca151ee3",
+        "filename": "bl2/ext/mcuboot/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-08-02T08:21:11Z",
+      "side": 1,
+      "message": "Thanks.\nSo to remove doubts, if - for example - the existing MCUBOOT_UPGRADE_STRATEGY is the default, should we then rename it to MCUBOOT_UPGRADE_STRATEGY_DEFAULT?\nThat way is explicitly clear one is choice and the other is DEFAULT?",
+      "parentUuid": "a8420a3d_10a09ff0",
+      "range": {
+        "startLine": 49,
+        "startChar": 21,
+        "endLine": 49,
+        "endChar": 28
+      },
+      "revId": "ae7adbee4d95d4ef22b6e650c7e10046a57b387c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
