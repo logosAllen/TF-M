@@ -22,6 +22,30 @@
       },
       "revId": "ae7adbee4d95d4ef22b6e650c7e10046a57b387c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8420a3d_10a09ff0",
+        "filename": "bl2/ext/mcuboot/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001318
+      },
+      "writtenOn": "2024-08-02T07:56:55Z",
+      "side": 1,
+      "message": "Yes. On many cases there was already a string config that had default values indicating the choice\n\n```\nconfig MCUBOOT_UPGRADE_STRATEGY\n    string \"Upgrade strategy for images\"\n    default \"OVERWRITE_ONLY\" if MCUBOOT_UPGRADE_STRATEGY_OVERWRITE_ONLY\n    default \"SWAP_USING_SCRATCH\" if MCUBOOT_UPGRADE_STRATEGY_SWAP_USING_SCRATCH\n    default \"SWAP_USING_MOVE\" if MCUBOOT_UPGRADE_STRATEGY_SWAP_USING_MOVE\n    default \"DIRECT_XIP\" if MCUBOOT_UPGRADE_STRATEGY_DIRECT_XIP\n    default \"RAM_LOAD\" if MCUBOOT_UPGRADE_STRATEGY_RAM_LOAD\n```\n\nSo I could not use the MCUBOOT_UPGRADE_STRATEGY as a name, so I just appended _CHOICE there. I think this should not mess up the code because you never refer to the actual _CHOICE label but instead one of the values inside it.",
+      "parentUuid": "7b5277fe_54e40b20",
+      "range": {
+        "startLine": 49,
+        "startChar": 21,
+        "endLine": 49,
+        "endChar": 28
+      },
+      "revId": "ae7adbee4d95d4ef22b6e650c7e10046a57b387c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
