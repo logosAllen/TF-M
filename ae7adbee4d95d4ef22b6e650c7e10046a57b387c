@@ -70,6 +70,30 @@
       },
       "revId": "ae7adbee4d95d4ef22b6e650c7e10046a57b387c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "008c700d_4512e0ac",
+        "filename": "bl2/ext/mcuboot/Kconfig",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001318
+      },
+      "writtenOn": "2024-08-02T10:20:34Z",
+      "side": 1,
+      "message": "Maybe.\nThose string values have prompt so it allows user to set those to something that actually is wrong. I see that these string values are used in CMake\n```\n$\u003c$\u003cSTREQUAL:${MCUBOOT_UPGRADE_STRATEGY},DIRECT_XIP\u003e:IMAGE_ROM_FIXED\u003e\n```\n\nWhy it uses strings, I\u0027m not sure, but definitely it allows user to break builds by assigning wrong values into those.\n\nI\u0027m not familiar enough with CMake, but I would assume that it should be possible to check the value of actual Kconfig value,",
+      "parentUuid": "a47036b9_ca151ee3",
+      "range": {
+        "startLine": 49,
+        "startChar": 21,
+        "endLine": 49,
+        "endChar": 28
+      },
+      "revId": "ae7adbee4d95d4ef22b6e650c7e10046a57b387c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
