@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3413a22_80ff9117",
+        "filename": "platform/ext/target/arm/drivers/usart/common/uart.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-06T13:42:46Z",
+      "side": 1,
+      "message": "We need to make sure that platforms that have already implemented CMSIS drivers can carry on using them. But it would be okay to move away from CMSIS Driver being the top-level API used by TF-M.",
+      "parentUuid": "62743233_d9847b24",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 2
+      },
+      "revId": "571d6c6f28d4b00dac3161c407bdb85df278e299",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f2ae5df7_32b6d5b7",
         "filename": "platform/ext/target/arm/drivers/usart/common/uart_internal.h",
         "patchSetId": 1
@@ -253,6 +277,30 @@
       "side": 1,
       "message": "Ok, fair enough - what about things like flash devices, will those all be of the same type? I would like to establish a common framework here. I understand the benefits of what is laid out above, and I agree in the case that there is a single type of device that it is better. But in the case where there is more than one type, I would probably prefer to keep the function pointer approach but only populating the table entries which are used by the higher levels.",
       "parentUuid": "a3d0eee3_78001c30",
+      "range": {
+        "startLine": 27,
+        "startChar": 7,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "571d6c6f28d4b00dac3161c407bdb85df278e299",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf7919f6_739ee7d7",
+        "filename": "platform/ext/target/arm/drivers/usart/common/uart_internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-06T13:42:46Z",
+      "side": 1,
+      "message": "For flash, there are a few platforms that have two different flash devices attached to them.",
+      "parentUuid": "0294170e_7b527eee",
       "range": {
         "startLine": 27,
         "startChar": 7,
