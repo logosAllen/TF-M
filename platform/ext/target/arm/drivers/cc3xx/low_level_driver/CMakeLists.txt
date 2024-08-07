@@ -53,6 +53,7 @@ target_include_directories(${CC3XX_TARGET_NAME}
     PUBLIC
         include
         ../common
+        ../mutex_api
     PRIVATE
         src
 )

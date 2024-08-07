@@ -26,6 +26,18 @@ target_sources(${CC3XX_PSA_TARGET_NAME}
         ./src/cc3xx_misc.c
 )
 
+if(${CC3XX_MUTEX_TYPE} STREQUAL "ZEPHYR")
+    target_compile_definitions(${CC3XX_PSA_TARGET_NAME}
+        PRIVATE
+            CC3XX_CONFIG_MUTEX_ENABLE
+    )
+
+    target_sources(${CC3XX_PSA_TARGET_NAME}
+        PRIVATE
+            ../mutex_api/cc3xx_pal_mutex_zephyr_impl.c
+    )
+endif()
+
 target_include_directories(${CC3XX_PSA_TARGET_NAME}
     PUBLIC
         .

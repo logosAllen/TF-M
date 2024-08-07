@@ -22,6 +22,7 @@
 #include "cc3xx_poly1305.h"
 #include "cc3xx_chacha.h"
 #include "cc3xx_rng.h"
+#include "cc3xx_pal_mutex.h"
 
 /* ToDo: This needs to be sorted out at TF-M level
  * To be able to include the PSA style configuration
@@ -124,13 +125,15 @@ static psa_status_t aead_crypt(
             nonce_length -= sizeof(uint32_t);
         }
 
+        CC3XX_MUTEX_LOCK(SYMMETRIC_ENGINE);
         err = cc3xx_lowlevel_chacha20_init((dir == PSA_CRYPTO_DRIVER_ENCRYPT) ?
                 CC3XX_CHACHA_DIRECTION_ENCRYPT : CC3XX_CHACHA_DIRECTION_DECRYPT,
                 CC3XX_CHACHA_MODE_CHACHA_POLY1305, (uint32_t *)key_buffer,
                 initial_counter, (uint32_t *)nonce, nonce_length);
 
         if (err != CC3XX_ERR_SUCCESS) {
-            return cc3xx_to_psa_err(err);
+            status = cc3xx_to_psa_err(err);
+            goto out;
         }
 
         /* Update AAD */
@@ -183,6 +186,7 @@ static psa_status_t aead_crypt(
             return PSA_ERROR_INVALID_ARGUMENT;
         }
 
+        CC3XX_MUTEX_LOCK(SYMMETRIC_ENGINE);
         err = cc3xx_lowlevel_aes_init((dir == PSA_CRYPTO_DRIVER_ENCRYPT) ?
                 CC3XX_AES_DIRECTION_ENCRYPT : CC3XX_AES_DIRECTION_DECRYPT,
                 mode, CC3XX_AES_KEY_ID_USER_KEY,
@@ -190,7 +194,8 @@ static psa_status_t aead_crypt(
                 (uint32_t *)nonce, nonce_length);
 
         if (err != CC3XX_ERR_SUCCESS) {
-            return cc3xx_to_psa_err(err);
+            status = cc3xx_to_psa_err(err);
+            goto out;
         }
 
         /* AES modes need to have lengths set first */
@@ -227,8 +232,7 @@ static psa_status_t aead_crypt(
     default:
         (void)default_alg;
         (void)err;
-        status = PSA_ERROR_NOT_SUPPORTED;
-        goto out;
+        return PSA_ERROR_NOT_SUPPORTED;
     }
 
     /* Bytes produced on finish will take into account all bytes up to finish, minus the tag */
@@ -244,6 +248,7 @@ static psa_status_t aead_crypt(
     status = PSA_SUCCESS;
 
 out:
+    CC3XX_MUTEX_UNLOCK(SYMMETRIC_ENGINE);:wchar_t
     memset(local_tag, 0, sizeof(local_tag));
     return status;
 }
@@ -333,17 +338,17 @@ psa_status_t cc3xx_aead_update_ad(
 
     CC3XX_ASSERT(operation != NULL);
 
+    CC3XX_MUTEX_LOCK(SYMMETRIC_ENGINE);
     /* This either restores the state or completes the init */
     status = cc3xx_internal_cipher_setup_complete(operation);
     if (status != PSA_SUCCESS) {
-        return status;
+        goto out;
     }
 
     /* cc3xx_aead_operation_t is just an alias to cc3xx_cipher_operation_t */
     switch (operation->key_type) {
 #if defined(PSA_WANT_KEY_TYPE_CHACHA20)
     case PSA_KEY_TYPE_CHACHA20:
-
 #if defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER)
         cc3xx_lowlevel_poly1305_update(input, input_size);
 #else
@@ -359,24 +364,27 @@ psa_status_t cc3xx_aead_update_ad(
 #endif
 
         cc3xx_lowlevel_chacha20_uninit();
-        return PSA_SUCCESS;
+        status = PSA_SUCCESS;
+        goto out;
 #endif /* PSA_WANT_KEY_TYPE_CHACHA20 */
 #if defined(PSA_WANT_KEY_TYPE_AES)
     case PSA_KEY_TYPE_AES:
-
         cc3xx_lowlevel_aes_update_authed_data(input, input_size);
 
         cc3xx_lowlevel_aes_get_state(&operation->aes);
 
         cc3xx_lowlevel_aes_uninit();
-        return PSA_SUCCESS;
+        status = PSA_SUCCESS;
+        goto out;
 #endif /* PSA_WANT_KEY_TYPE_AES */
 
     default:
-        return PSA_ERROR_NOT_SUPPORTED;
+        status = PSA_ERROR_NOT_SUPPORTED;
     }
 
-    return PSA_ERROR_CORRUPTION_DETECTED;
+out:
+    CC3XX_MUTEX_UNLOCK(SYMMETRIC_ENGINE);
+    return status;
 }
 
 psa_status_t cc3xx_aead_update(
@@ -397,9 +405,10 @@ psa_status_t cc3xx_aead_update(
     CC3XX_ASSERT(output_length != NULL);
 
     /* This either restores the state or completes the init */
+    CC3XX_MUTEX_LOCK(SYMMETRIC_ENGINE);
     status = cc3xx_internal_cipher_setup_complete(operation);
     if (status != PSA_SUCCESS) {
-        return status;
+        goto out;
     }
 
     /* cc3xx_aead_operation_t is just an alias to cc3xx_cipher_operation_t */
@@ -477,7 +486,7 @@ psa_status_t cc3xx_aead_update(
 
 out_chacha20:
         cc3xx_lowlevel_chacha20_uninit();
-        return status;
+        goto out;
     }
 #endif /* PSA_WANT_KEY_TYPE_CHACHA20 */
 #if defined(PSA_WANT_KEY_TYPE_AES)
@@ -501,16 +510,18 @@ out_chacha20:
         status = PSA_SUCCESS;
 out_aes:
         cc3xx_lowlevel_aes_uninit();
-        return status;
+        goto out;
 #endif /* PSA_WANT_KEY_TYPE_AES */
 
     default:
         (void)err;
         (void)current_output_size;
-        return PSA_ERROR_NOT_SUPPORTED;
+        status = PSA_ERROR_NOT_SUPPORTED;
     }
 
-    return PSA_ERROR_CORRUPTION_DETECTED;
+out:
+    CC3XX_MUTEX_UNLOCK(SYMMETRIC_ENGINE);
+    return status;
 }
 
 psa_status_t cc3xx_aead_finish(
@@ -523,7 +534,7 @@ psa_status_t cc3xx_aead_finish(
         size_t *tag_length)
 {
     cc3xx_err_t err;
-    psa_status_t status;
+    psa_status_t status = PSA_ERROR_CORRUPTION_DETECTED;
     size_t bytes_produced_on_finish;
     uint32_t local_tag[16 / sizeof(uint32_t)];
 
@@ -544,6 +555,8 @@ psa_status_t cc3xx_aead_finish(
 
     CC3XX_ASSERT(tag_size >= PSA_AEAD_TAG_LENGTH(operation->key_type, operation->key_bits, operation->alg));
 
+    CC3XX_MUTEX_LOCK(SYMMETRIC_ENGINE);
+
     /* cc3xx_aead_operation_t is just an alias to cc3xx_cipher_operation_t */
     switch (operation->key_type) {
 #if defined(PSA_WANT_KEY_TYPE_CHACHA20)
@@ -569,7 +582,8 @@ psa_status_t cc3xx_aead_finish(
 
         *tag_length = POLY1305_TAG_LEN;
         memcpy(tag, local_tag, *tag_length);
-        return PSA_SUCCESS;
+        status = PSA_SUCCESS;
+        goto out;
 #else
         cc3xx_lowlevel_chacha20_set_state(&(operation->chacha));
 
@@ -587,16 +601,16 @@ psa_status_t cc3xx_aead_finish(
 
         *tag_length = POLY1305_TAG_LEN;
         memcpy(tag, local_tag, *tag_length);
-        return PSA_SUCCESS;
+        status = PSA_SUCCESS;
+        goto out;
 
 out_chacha20:
         cc3xx_lowlevel_chacha20_uninit();
 #endif /* !defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER) */
-        return status;
+        goto out;
 #endif /* PSA_WANT_KEY_TYPE_CHACHA20 */
 #if defined(PSA_WANT_KEY_TYPE_AES)
     case PSA_KEY_TYPE_AES:
-
         cc3xx_lowlevel_aes_set_state(&(operation->aes));
 
         cc3xx_lowlevel_aes_set_output_buffer(ciphertext, ciphertext_size);
@@ -613,11 +627,12 @@ out_chacha20:
 
         *tag_length = operation->aes.aes_tag_len;
         memcpy(tag, local_tag, *tag_length);
-        return PSA_SUCCESS;
+        status = PSA_SUCCESS;
+        goto out;
 
 out_aes:
         cc3xx_lowlevel_aes_uninit();
-        return status;
+        goto out;
 #endif /* PSA_WANT_KEY_TYPE_AES */
 
     default:
@@ -625,10 +640,12 @@ out_aes:
         (void)local_tag;
         (void)bytes_produced_on_finish;
         (void)status;
-        return PSA_ERROR_NOT_SUPPORTED;
+        status = PSA_ERROR_NOT_SUPPORTED;
     }
 
-    return PSA_ERROR_CORRUPTION_DETECTED;
+out:
+    CC3XX_MUTEX_UNLOCK(SYMMETRIC_ENGINE);
+    return status;
 }
 
 psa_status_t cc3xx_aead_verify(
@@ -640,7 +657,7 @@ psa_status_t cc3xx_aead_verify(
         size_t tag_size)
 {
     cc3xx_err_t err;
-    psa_status_t status;
+    psa_status_t status = PSA_ERROR_CORRUPTION_DETECTED;
     size_t bytes_produced_on_finish;
     uint32_t local_tag[16 / sizeof(uint32_t)];
 
@@ -658,6 +675,8 @@ psa_status_t cc3xx_aead_verify(
     /* Copy the tag in a 4-byte aligned local buffer */
     memcpy(local_tag, tag, tag_size);
 
+    CC3XX_MUTEX_LOCK(SYMMETRIC_ENGINE)
+
     /* cc3xx_aead_operation_t is just an alias to cc3xx_cipher_operation_t */
     switch (operation->key_type) {
 #if defined(PSA_WANT_KEY_TYPE_CHACHA20)
@@ -669,7 +688,8 @@ psa_status_t cc3xx_aead_verify(
         uint8_t permutation_buf[tag_word_size];
 
         if (tag_size != POLY1305_TAG_LEN) {
-            return PSA_ERROR_INVALID_SIGNATURE;
+            status = PSA_ERROR_INVALID_SIGNATURE;
+            goto out;
         }
         cc3xx_lowlevel_poly1305_set_state(&(operation->chacha.poly_state));
 
@@ -689,9 +709,11 @@ psa_status_t cc3xx_aead_verify(
 
         cc3xx_lowlevel_poly1305_finish(local_tag);
 
+        CC3XX_LOCK_MUTEX(TRNG);
         /* Generate a random permutation */
         cc3xx_lowlevel_rng_get_random_permutation(permutation_buf, tag_word_size,
                                                   CC3XX_RNG_FAST);
+        CC3XX_LOCK_UNMUTEX(TRNG);
 
         /* Check tag in "constant-time" */
         for (diff = 0, idx = 0; idx < tag_word_size; idx++) {
@@ -723,12 +745,11 @@ psa_status_t cc3xx_aead_verify(
 out_chacha20:
         cc3xx_lowlevel_chacha20_uninit();
 #endif /* !defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER) */
-        return status;
+        goto out;
     }
 #endif /* PSA_WANT_KEY_TYPE_CHACHA20 */
 #if defined(PSA_WANT_KEY_TYPE_AES)
     case PSA_KEY_TYPE_AES:
-
         cc3xx_lowlevel_aes_set_state(&(operation->aes));
 
         cc3xx_lowlevel_aes_set_output_buffer(plaintext, plaintext_size);
@@ -747,17 +768,19 @@ out_chacha20:
 
 out_aes:
         cc3xx_lowlevel_aes_uninit();
-        return status;
+        goto out;
 #endif /* PSA_WANT_KEY_TYPE_AES */
 
     default:
         (void)bytes_produced_on_finish;
         (void)err;
         (void)status;
-        return PSA_ERROR_NOT_SUPPORTED;
+        status = PSA_ERROR_NOT_SUPPORTED;
     }
 
-    return PSA_ERROR_CORRUPTION_DETECTED;
+out:
+    CC3XX_MUTEX_UNLOCK(SYMMETRIC_ENGINE);
+    return status;
 }
 
 psa_status_t cc3xx_aead_abort(cc3xx_aead_operation_t *operation)

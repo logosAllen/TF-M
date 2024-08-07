@@ -20,6 +20,7 @@
 #include "cc3xx_misc.h"
 #include "cc3xx_aes.h"
 #include "cc3xx_psa_api_config.h"
+#include "cc3xx_pal_mutex.h"
 
 /* ToDo: This needs to be sorted out at TF-M level
  * To be able to include the PSA style configuration
@@ -51,13 +52,15 @@ static psa_status_t cmac_compute(size_t tag_len,
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
+
+    CC3XX_MUTEX_LOCK(SYMMETRIC_ENGINE);
     err = cc3xx_lowlevel_aes_init(CC3XX_AES_DIRECTION_ENCRYPT,
                                   CC3XX_AES_MODE_CMAC,
                                   CC3XX_AES_KEY_ID_USER_KEY,
                                   (const uint32_t *)key_buffer, key_size,
                                   NULL, 0);
     if (err != CC3XX_ERR_SUCCESS) {
-        return cc3xx_to_psa_err(err);
+        goto out;
     }
 
     cc3xx_lowlevel_aes_set_tag_len(tag_len);
@@ -68,14 +71,17 @@ static psa_status_t cmac_compute(size_t tag_len,
 
     err = cc3xx_lowlevel_aes_finish((uint32_t *)mac, NULL);
     if (err != CC3XX_ERR_SUCCESS) {
-        return cc3xx_to_psa_err(err);
+        goto out;
     }
 
     *mac_length = tag_len;
 
     cc3xx_lowlevel_aes_uninit();
 
-    return PSA_SUCCESS;
+    out:
+    CC3XX_MUTEX_UNLOCK(SYMMETRIC_ENGINE);
+
+    return cc3xx_to_psa_err(err);
 }
 
 /** @brief Setup a multipart CMAC context
@@ -98,13 +104,14 @@ static psa_status_t cmac_setup(struct cc3xx_aes_state_t *state,
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
+    CC3XX_MUTEX_LOCK(SYMMETRIC_ENGINE);
     err = cc3xx_lowlevel_aes_init(CC3XX_AES_DIRECTION_ENCRYPT,
                                   CC3XX_AES_MODE_CMAC,
                                   CC3XX_AES_KEY_ID_USER_KEY,
                                   (const uint32_t *)key_buffer, key_size,
                                   NULL, 0);
     if (err != CC3XX_ERR_SUCCESS) {
-        return cc3xx_to_psa_err(err);
+        goto out;
     }
 
     cc3xx_lowlevel_aes_set_tag_len(tag_len);
@@ -112,7 +119,10 @@ static psa_status_t cmac_setup(struct cc3xx_aes_state_t *state,
     cc3xx_lowlevel_aes_get_state(state);
 
     cc3xx_lowlevel_aes_uninit();
-    return PSA_SUCCESS;
+
+    out:
+    CC3XX_MUTEX_UNLOCK(SYMMETRIC_ENGINE);
+    return cc3xx_to_psa_err(err);
 }
 
 /** @brief Update a multipart CMAC operation with new inut data
@@ -126,6 +136,7 @@ static psa_status_t cmac_update(struct cc3xx_aes_state_t *state,
         return PSA_SUCCESS;
     }
 
+    CC3XX_MUTEX_LOCK(SYMMETRIC_ENGINE);
     cc3xx_lowlevel_aes_set_state(state);
 
     cc3xx_lowlevel_aes_update_authed_data(input, ilen);
@@ -133,6 +144,7 @@ static psa_status_t cmac_update(struct cc3xx_aes_state_t *state,
     cc3xx_lowlevel_aes_get_state(state);
 
     cc3xx_lowlevel_aes_uninit();
+    CC3XX_MUTEX_UNLOCK(SYMMETRIC_ENGINE);
     return PSA_SUCCESS;
 }
 
@@ -144,17 +156,21 @@ static psa_status_t cmac_finish(struct cc3xx_aes_state_t *state,
 {
     cc3xx_err_t err;
 
+    CC3XX_MUTEX_LOCK(SYMMETRIC_ENGINE);
     cc3xx_lowlevel_aes_set_state(state);
 
     err = cc3xx_lowlevel_aes_finish(output, NULL);
     if (err != CC3XX_ERR_SUCCESS) {
-        return cc3xx_to_psa_err(err);
+        goto out;
     }
 
     *output_length = state->aes_tag_len;
 
     cc3xx_lowlevel_aes_uninit();
-    return PSA_SUCCESS;
+
+    out:
+    CC3XX_MUTEX_UNLOCK(SYMMETRIC_ENGINE);
+    return cc3xx_to_psa_err(err);
 }
 #endif /* PSA_WANT_ALG_CMAC */
 
@@ -198,9 +214,11 @@ static psa_status_t hmac_compute(size_t tag_len, const uint8_t *key_buffer,
         return PSA_ERROR_NOT_SUPPORTED;
     }
 
+    CC3XX_MUTEX_LOCK(SYMMETRIC_ENGINE);
     err = cc3xx_lowlevel_hmac_compute(tag_len, key_buffer, key_buffer_size, hash_alg_cc,
                                       input, input_length,
                                       (uint32_t *)mac, mac_size, mac_length);
+    CC3XX_MUTEX_UNLOCK(SYMMETRIC_ENGINE);
     return cc3xx_to_psa_err(err);
 }
 
@@ -242,14 +260,17 @@ static psa_status_t hmac_setup(struct cc3xx_hmac_state_t *state,
         return PSA_ERROR_NOT_SUPPORTED;
     }
 
+    CC3XX_MUTEX_LOCK(SYMMETRIC_ENGINE);
     err = cc3xx_lowlevel_hmac_set_key(state, key_buffer, key_buffer_size, hash_alg_cc);
     if (err != CC3XX_ERR_SUCCESS) {
-        return cc3xx_to_psa_err(err);
+        goto out;
     }
 
     cc3xx_lowlevel_hmac_set_tag_length(state, tag_len);
 
-    return PSA_SUCCESS;
+    out:
+    CC3XX_MUTEX_UNLOCK(SYMMETRIC_ENGINE);
+    return cc3xx_to_psa_err(err);
 }
 #endif /* PSA_WANT_ALG_HMAC */
 

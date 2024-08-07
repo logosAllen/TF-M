@@ -17,6 +17,7 @@
 #include "cc3xx_crypto_primitives_private.h"
 #include "cc3xx_stdlib.h"
 #include "cc3xx_misc.h"
+#include "cc3xx_pal_mutex.h"
 
 /* ToDo: This needs to be sorted out at TF-M level
  * To be able to include the PSA style configuration
@@ -63,16 +64,20 @@ psa_status_t cc3xx_hash_setup(cc3xx_hash_operation_t *operation,
         return PSA_ERROR_NOT_SUPPORTED;
     }
 
+    CC3XX_MUTEX_LOCK(SYMMETRIC_ENGINE);
     err = cc3xx_lowlevel_hash_init(hash_alg);
     if (err != CC3XX_ERR_SUCCESS) {
-        return cc3xx_to_psa_err(err);
+        goto out;
     }
 
     cc3xx_lowlevel_hash_get_state(&operation->ctx);
 
     cc3xx_lowlevel_hash_uninit();
 
-    return PSA_SUCCESS;
+    out:
+    CC3XX_MUTEX_UNLOCK(SYMMETRIC_ENGINE);
+
+    return cc3xx_to_psa_err(err);
 }
 
 psa_status_t cc3xx_hash_clone(const cc3xx_hash_operation_t *source_operation,
@@ -103,48 +108,60 @@ psa_status_t cc3xx_hash_update(cc3xx_hash_operation_t *operation,
     /* if len not zero, but pointer is NULL */
     CC3XX_ASSERT(input != NULL);
 
+    CC3XX_MUTEX_LOCK(SYMMETRIC_ENGINE);
     cc3xx_lowlevel_hash_set_state(&operation->ctx);
 
     err = cc3xx_lowlevel_hash_update(input, input_length);
 
     if (err != CC3XX_ERR_SUCCESS) {
-        return cc3xx_to_psa_err(err);
+        goto out;
     }
 
     cc3xx_lowlevel_hash_get_state(&operation->ctx);
 
     cc3xx_lowlevel_hash_uninit();
 
-    return PSA_SUCCESS;
+    out:
+    CC3XX_MUTEX_UNLOCK(SYMMETRIC_ENGINE);
+
+    return cc3xx_to_psa_err(err);
 }
 
 psa_status_t cc3xx_hash_finish(cc3xx_hash_operation_t *operation,
                                uint8_t *hash,
                                size_t hash_size, size_t *hash_length)
 {
+    psa_status_t status = PSA_ERROR_CORRUPTION_DETECTED;
     CC3XX_ASSERT(operation != NULL);
     CC3XX_ASSERT(hash_length != NULL);
 
+    CC3XX_MUTEX_LOCK(SYMMETRIC_ENGINE);
     cc3xx_lowlevel_hash_set_state(&operation->ctx);
 
     switch (operation->ctx.alg) {
     case CC3XX_HASH_ALG_SHA1:
         *hash_length = SHA1_OUTPUT_SIZE;
+        status = PSA_SUCCESS;
         break;
     case CC3XX_HASH_ALG_SHA224:
         *hash_length = SHA224_OUTPUT_SIZE;
+        status = PSA_SUCCESS;
         break;
     case CC3XX_HASH_ALG_SHA256:
         *hash_length = SHA256_OUTPUT_SIZE;
+        status = PSA_SUCCESS;
         break;
     default:
         *hash_length = 0; /* This can't happen if the object has not been tampered with */
-        return PSA_ERROR_CORRUPTION_DETECTED;
+        goto out;
     }
 
     cc3xx_lowlevel_hash_finish((uint32_t *)hash, hash_size);
 
-    return PSA_SUCCESS;
+    out:
+    CC3XX_MUTEX_UNLOCK(SYMMETRIC_ENGINE);
+
+    return status;
 }
 
 psa_status_t cc3xx_hash_abort(cc3xx_hash_operation_t *operation)

@@ -20,6 +20,7 @@
 #include "cc3xx_internal_cipher.h"
 #include "cc3xx_aes.h"
 #include "cc3xx_chacha.h"
+#include "cc3xx_pal_mutex.h"
 
 /* ToDo: This needs to be sorted out at TF-M level
  * To be able to include the PSA style configuration
@@ -97,7 +98,7 @@ static psa_status_t cipher_crypt(
         size_t *output_length,
         psa_encrypt_or_decrypt_t dir)
 {
-    psa_status_t status;
+    psa_status_t status = PSA_ERROR_CORRUPTION_DETECTED;
     psa_key_type_t key_type = PSA_KEY_TYPE_NONE;
     cc3xx_err_t err;
     size_t bytes_produced_on_finish;
@@ -137,6 +138,7 @@ static psa_status_t cipher_crypt(
             iv_length -= sizeof(uint32_t);
         }
 
+        CC3XX_MUTEX_LOCK(SYMMETRIC_ENGINE);
         err = cc3xx_lowlevel_chacha20_init((dir == PSA_CRYPTO_DRIVER_ENCRYPT) ?
                         CC3XX_AES_DIRECTION_ENCRYPT : CC3XX_AES_DIRECTION_DECRYPT,
                         CC3XX_CHACHA_MODE_CHACHA,
@@ -145,7 +147,8 @@ static psa_status_t cipher_crypt(
                         (uint32_t *)iv, iv_length);
 
         if (err != CC3XX_ERR_SUCCESS) {
-            return cc3xx_to_psa_err(err);
+            status = cc3xx_to_psa_err(err);
+            goto out;
         }
 
         cc3xx_lowlevel_chacha20_set_output_buffer(output, output_size);
@@ -168,7 +171,7 @@ static psa_status_t cipher_crypt(
         status = PSA_SUCCESS;
 out_chacha20:
         cc3xx_lowlevel_chacha20_uninit();
-        return status;
+        goto out;
     }
 #endif /* PSA_WANT_KEY_TYPE_CHACHA20 */
 #if defined(PSA_WANT_KEY_TYPE_AES)
@@ -200,6 +203,7 @@ out_chacha20:
             return PSA_ERROR_INVALID_ARGUMENT;
         }
 
+        CC3XX_MUTEX_LOCK(SYMMETRIC_ENGINE);
         err = cc3xx_lowlevel_aes_init((dir == PSA_CRYPTO_DRIVER_ENCRYPT) ?
                         CC3XX_AES_DIRECTION_ENCRYPT : CC3XX_AES_DIRECTION_DECRYPT,
                         mode, CC3XX_AES_KEY_ID_USER_KEY,
@@ -207,7 +211,8 @@ out_chacha20:
                         (uint32_t *)iv, iv_length);
 
         if (err != CC3XX_ERR_SUCCESS) {
-            return cc3xx_to_psa_err(err);
+            status = cc3xx_to_psa_err(err);
+            goto out;
         }
 
         cc3xx_lowlevel_aes_set_output_buffer(output, output_size);
@@ -271,7 +276,7 @@ out_chacha20:
         status = PSA_SUCCESS;
 out_aes:
         cc3xx_lowlevel_aes_uninit();
-        return status;
+        goto out;
     }
 #endif /* PSA_WANT_KEY_TYPE_AES */
 
@@ -282,7 +287,9 @@ out_aes:
         return PSA_ERROR_NOT_SUPPORTED;
     }
 
-    return PSA_ERROR_CORRUPTION_DETECTED;
+out:
+    CC3XX_MUTEX_UNLOCK(SYMMETRIC_ENGINE);
+    return status;
 }
 
 /** \defgroup psa_cipher PSA driver entry points for symmetric cipher
