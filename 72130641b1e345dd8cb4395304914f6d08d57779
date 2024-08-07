@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "563b5a43_86b36065",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-08-07T08:18:17Z",
+      "side": 1,
+      "message": "Please have a look at the psoc64 build failures",
+      "revId": "72130641b1e345dd8cb4395304914f6d08d57779",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17707fc8_a1094818",
@@ -65,6 +82,52 @@
         "startChar": 8,
         "endLine": 43,
         "endChar": 34
+      },
+      "revId": "72130641b1e345dd8cb4395304914f6d08d57779",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdc87c5d_d16be570",
+        "filename": "interface/include/multi_core/tfm_mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-08-07T08:18:17Z",
+      "side": 1,
+      "message": "gcc does not seem to like the way these attributes are put onto these declarations. Maybe use __attribute__aligned((X)) directly? This anyway needs a rework as the build is failing",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 15
+      },
+      "revId": "72130641b1e345dd8cb4395304914f6d08d57779",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ebbf64b_fe103f23",
+        "filename": "interface/include/multi_core/tfm_mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-08-07T08:18:17Z",
+      "side": 1,
+      "message": "This is putting an alignment requirement on the pointer, is it what we really need here?",
+      "range": {
+        "startLine": 157,
+        "startChar": 36,
+        "endLine": 157,
+        "endChar": 49
       },
       "revId": "72130641b1e345dd8cb4395304914f6d08d57779",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
