@@ -142,6 +142,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "459d6928_e32c6c43",
+        "filename": "interface/include/multi_core/tfm_ns_mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-08-08T07:41:20Z",
+      "side": 1,
+      "message": "thanks for double-checking. I looked at the documentation in https://www.keil.com/pack/doc/CMSIS_Dev/Core/html/group__Dcache__functions__m7.html and they mention that restriction. Probably out of date.",
+      "parentUuid": "03e32e09_88b451e4",
+      "range": {
+        "startLine": 36,
+        "startChar": 40,
+        "endLine": 36,
+        "endChar": 63
+      },
+      "revId": "12fb9c6269bb85cbfd1f34a421c5590f5c2c3507",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a53a015b_049e27c9",
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "The idea is to always pass the actual block that needs to be invalidated/cleaned. the implementation of SCB_CleanDCache_by_Addr() and SCB_InvalidateDCache_by_Addr() actually deal with rounding the start address and size to cover full cache lines",
       "parentUuid": "a53a015b_049e27c9",
+      "range": {
+        "startLine": 371,
+        "startChar": 8,
+        "endLine": 371,
+        "endChar": 52
+      },
+      "revId": "12fb9c6269bb85cbfd1f34a421c5590f5c2c3507",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4c4b2ec_423fc7f0",
+        "filename": "interface/include/multi_core/tfm_ns_mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-08-08T07:41:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b26d44fa_5ad7cee4",
       "range": {
         "startLine": 371,
         "startChar": 8,
