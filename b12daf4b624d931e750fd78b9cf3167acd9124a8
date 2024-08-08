@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dafc4381_7bac0f04",
+        "filename": "platform/ext/target/arm/drivers/lcm/lcm_drv.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-08T17:46:33Z",
+      "side": 1,
+      "message": "Looks like it should be in a different patch",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 44
+      },
+      "revId": "b12daf4b624d931e750fd78b9cf3167acd9124a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e03e436c_73399064",
+        "filename": "platform/ext/target/arm/drivers/sam/sam_drv.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-08T17:46:33Z",
+      "side": 1,
+      "message": "\u003c\u003d",
+      "range": {
+        "startLine": 223,
+        "startChar": 32,
+        "endLine": 223,
+        "endChar": 33
+      },
+      "revId": "b12daf4b624d931e750fd78b9cf3167acd9124a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2240715f_a41570c7",
+        "filename": "platform/ext/target/arm/drivers/sam/sam_drv.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-08T17:46:33Z",
+      "side": 1,
+      "message": "The problem with this, and the reason I wrote the previous version differently, is that it will require a minimum of 64 SAM register reads inside every SAM interrupt, which is a fairly heavy cost for a max priority interrupt. The previous version reads SAMES only 4 times.",
+      "range": {
+        "startLine": 235,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 5
+      },
+      "revId": "b12daf4b624d931e750fd78b9cf3167acd9124a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b07ab5c6_b9afcb8e",
+        "filename": "platform/ext/target/arm/drivers/sam/sam_drv.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-08T17:46:33Z",
+      "side": 1,
+      "message": "\u003c\u003d",
+      "range": {
+        "startLine": 250,
+        "startChar": 32,
+        "endLine": 250,
+        "endChar": 33
+      },
+      "revId": "b12daf4b624d931e750fd78b9cf3167acd9124a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7547d5ba_29ac0529",
+        "filename": "platform/ext/target/arm/rse/common/CMakeLists.txt",
+        "patchSetId": 27
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-08T17:46:33Z",
+      "side": 1,
+      "message": "It should be in the attack tracking counter patch",
+      "range": {
+        "startLine": 210,
+        "startChar": 8,
+        "endLine": 210,
+        "endChar": 39
+      },
+      "revId": "b12daf4b624d931e750fd78b9cf3167acd9124a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d27bd61_df1dc6c5",
+        "filename": "platform/ext/target/arm/rse/common/device/source/startup_rse_bl1_1.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-08T17:46:33Z",
+      "side": 1,
+      "message": "Looks like it shouldn\u0027t be needed since the non-weak NMI handler is coming from sam_interrupt.h anyway. Same in the other startup file.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 32
+      },
+      "revId": "b12daf4b624d931e750fd78b9cf3167acd9124a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3250cfa_52ddf5d4",
+        "filename": "platform/ext/target/arm/rse/common/device/source/startup_rse_bl1_1.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-08T17:46:33Z",
+      "side": 1,
+      "message": "The reset value is interrupts not masked already, just all interrupts are disabled in the NVIC at reset.",
+      "range": {
+        "startLine": 318,
+        "startChar": 4,
+        "endLine": 318,
+        "endChar": 19
+      },
+      "revId": "b12daf4b624d931e750fd78b9cf3167acd9124a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "114a322b_d8c319da",
+        "filename": "platform/ext/target/arm/rse/common/rse_sam_config.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-08T17:46:33Z",
+      "side": 1,
+      "message": "handler",
+      "range": {
+        "startLine": 244,
+        "startChar": 7,
+        "endLine": 244,
+        "endChar": 13
+      },
+      "revId": "b12daf4b624d931e750fd78b9cf3167acd9124a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0820948_8050e569",
+        "filename": "platform/ext/target/arm/rse/common/sam_interrupts.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-08T17:46:33Z",
+      "side": 1,
+      "message": "Should be inside the extern C block",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "b12daf4b624d931e750fd78b9cf3167acd9124a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
