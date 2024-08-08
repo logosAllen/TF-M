@@ -15,6 +15,7 @@
 extern "C" {
 #endif
 
+#ifdef CC3XX_CONFIG_DPA_MITIGATIONS_ENABLE
 /**
  * @brief                        Copy a series of words in a randomised order.
  *                               Intended to be used as a DPA countermeasure
@@ -29,6 +30,8 @@ extern "C" {
  */
 void cc3xx_dpa_hardened_word_copy(volatile uint32_t *dst,
                                   volatile const uint32_t *src, size_t word_count);
+#endif
+
 /**
  * @brief Securely erases the buffer pointed by buf by overwriting it with random values. Assumes
  *        the size of the buffer in bytes is a multiple of 4
