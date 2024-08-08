@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eb596b7_5d7531e4",
+        "filename": "platform/ext/target/arm/rse/common/otp_lcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-08T15:51:27Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 1
+      },
+      "revId": "cf9b0cba538a6b806422f2f20c2e7d906278d9d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3df7312_74a083db",
+        "filename": "platform/ext/target/arm/rse/common/rse_attack_tracking_counter.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-08T15:51:27Z",
+      "side": 1,
+      "message": "better to be uint32_t to match the type it is compared against",
+      "range": {
+        "startLine": 28,
+        "startChar": 9,
+        "endLine": 28,
+        "endChar": 12
+      },
+      "revId": "cf9b0cba538a6b806422f2f20c2e7d906278d9d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a141008_95a01985",
+        "filename": "platform/ext/target/arm/rse/common/rse_attack_tracking_counter.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-08T15:51:27Z",
+      "side": 1,
+      "message": "These are unused",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "cf9b0cba538a6b806422f2f20c2e7d906278d9d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aba4c30_b0fc505d",
+        "filename": "platform/ext/target/arm/rse/common/sam_interrupts.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-08T15:51:27Z",
+      "side": 1,
+      "message": "Is it intentionally empty?",
+      "revId": "cf9b0cba538a6b806422f2f20c2e7d906278d9d8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
