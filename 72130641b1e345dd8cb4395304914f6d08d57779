@@ -206,6 +206,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68bf7b9d_beaff9c0",
+        "filename": "interface/include/multi_core/tfm_mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-08-08T08:44:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7531b71a_29c3c95f",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 15
+      },
+      "revId": "72130641b1e345dd8cb4395304914f6d08d57779",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ebbf64b_fe103f23",
@@ -243,6 +267,30 @@
       "side": 1,
       "message": "Yes. The mailbox_status_t struct itself is also aligned (line 150). This mailbox_init_t struct is passed to the SPE during startup.",
       "parentUuid": "0ebbf64b_fe103f23",
+      "range": {
+        "startLine": 157,
+        "startChar": 36,
+        "endLine": 157,
+        "endChar": 49
+      },
+      "revId": "72130641b1e345dd8cb4395304914f6d08d57779",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "034eaca1_5e648ee7",
+        "filename": "interface/include/multi_core/tfm_mailbox.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-08-08T08:44:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7a77df28_a70229d6",
       "range": {
         "startLine": 157,
         "startChar": 36,
