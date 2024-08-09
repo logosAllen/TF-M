@@ -18,6 +18,7 @@ set(MCUBOOT_DATA_SHARING                ON          CACHE BOOL      "Enable Data
 set(MCUBOOT_BOOTSTRAP                   ON          CACHE BOOL      "Allow initial state with images in secondary slots(empty primary slots)")
 set(MCUBOOT_ENC_IMAGES                  ON          CACHE BOOL      "Enable encrypted image upgrade support")
 set(MCUBOOT_ENCRYPT_RSA                 ON          CACHE BOOL      "Use RSA for encrypted image upgrade support")
+set(MCUBOOT_USE_PSA_CRYPTO              ON          CACHE BOOL      "Enable the cryptographic abstraction layer to use PSA Crypto APIs")
 ################################## Dependencies ################################
 set(TFM_PARTITION_INTERNAL_TRUSTED_STORAGE ON       CACHE BOOL      "Enable Internal Trusted Storage partition")
 set(TFM_PARTITION_CRYPTO                ON          CACHE BOOL      "Enable Crypto partition")
