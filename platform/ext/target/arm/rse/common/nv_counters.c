@@ -98,7 +98,7 @@ static enum tfm_plat_err_t read_otp_counter(enum tfm_otp_element_id_t id,
 
     count = (counter_size * 8) - count;
     if (count == counter_size * 8) {
-        return TFM_PLAT_ERR_ICREMENT_NV_COUNTER_MAX_VALUE;
+        return TFM_PLAT_ERR_READ_OTP_COUNTER_MAX_VALUE;
     }
 
     memcpy(val, &count, NV_COUNTER_SIZE);
@@ -140,7 +140,7 @@ static enum tfm_plat_err_t read_otp_counter(enum tfm_otp_element_id_t id,
     }
 
     if (count == (counter_size / sizeof(uint32_t))) {
-        return TFM_PLAT_ERR_ICREMENT_NV_COUNTER_MAX_VALUE;
+        return TFM_PLAT_ERR_READ_OTP_COUNTER_MAX_VALUE;
     }
 
     memcpy(val, &count, NV_COUNTER_SIZE);
