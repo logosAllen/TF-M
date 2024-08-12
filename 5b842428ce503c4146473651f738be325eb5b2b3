@@ -141,6 +141,30 @@
       },
       "revId": "5b842428ce503c4146473651f738be325eb5b2b3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2dc04af_b55ae785",
+        "filename": "lib/tfm_log/src/tfm_log.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-08-12T14:58:14Z",
+      "side": 1,
+      "message": "It actually doesn\u0027t look like that would work - we probably need to determine this dynamically, to determine whether we are in the SPM or a partition...\n```\nstatic void output_string(...) {\nif (is_in_partition())\n  __ASM volatile(\"SVC %0           \\n\"\n                   \"BX LR            \\n\"\n                   : : \"I\" (TFM_SVC_OUTPUT_UNPRIV_STRING));\n   }\nelse\n   stdio_output_string(...)\n}\n```",
+      "parentUuid": "b15fbe0d_48089202",
+      "range": {
+        "startLine": 95,
+        "startChar": 12,
+        "endLine": 95,
+        "endChar": 23
+      },
+      "revId": "5b842428ce503c4146473651f738be325eb5b2b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
