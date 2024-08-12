@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2d51080_cf48178a",
+        "filename": "platform/ext/target/arm/drivers/lcm/lcm_drv.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-08-12T12:40:07Z",
+      "side": 1,
+      "message": "Rebase error I think",
+      "parentUuid": "dafc4381_7bac0f04",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 44
+      },
+      "revId": "b12daf4b624d931e750fd78b9cf3167acd9124a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e03e436c_73399064",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-08T17:46:33Z",
       "side": 1,
       "message": "\u003c\u003d",
+      "range": {
+        "startLine": 223,
+        "startChar": 32,
+        "endLine": 223,
+        "endChar": 33
+      },
+      "revId": "b12daf4b624d931e750fd78b9cf3167acd9124a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef236d27_baf483fb",
+        "filename": "platform/ext/target/arm/drivers/sam/sam_drv.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-08-12T12:40:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e03e436c_73399064",
       "range": {
         "startLine": 223,
         "startChar": 32,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06792dc2_fd94d00f",
+        "filename": "platform/ext/target/arm/drivers/sam/sam_drv.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-08-12T12:40:07Z",
+      "side": 1,
+      "message": "Ah yes you\u0027re right. I\u0027ll keep the high-performance version for the _all_events versions.",
+      "parentUuid": "2240715f_a41570c7",
+      "range": {
+        "startLine": 235,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 5
+      },
+      "revId": "b12daf4b624d931e750fd78b9cf3167acd9124a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b07ab5c6_b9afcb8e",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-08-08T17:46:33Z",
       "side": 1,
       "message": "\u003c\u003d",
+      "range": {
+        "startLine": 250,
+        "startChar": 32,
+        "endLine": 250,
+        "endChar": 33
+      },
+      "revId": "b12daf4b624d931e750fd78b9cf3167acd9124a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7cec87d_da948567",
+        "filename": "platform/ext/target/arm/drivers/sam/sam_drv.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-08-12T12:40:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b07ab5c6_b9afcb8e",
       "range": {
         "startLine": 250,
         "startChar": 32,
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66783eae_6c1961d5",
+        "filename": "platform/ext/target/arm/rse/common/CMakeLists.txt",
+        "patchSetId": 27
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-08-12T12:40:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7547d5ba_29ac0529",
+      "range": {
+        "startLine": 210,
+        "startChar": 8,
+        "endLine": 210,
+        "endChar": 39
+      },
+      "revId": "b12daf4b624d931e750fd78b9cf3167acd9124a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d27bd61_df1dc6c5",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-08-08T17:46:33Z",
       "side": 1,
       "message": "Looks like it shouldn\u0027t be needed since the non-weak NMI handler is coming from sam_interrupt.h anyway. Same in the other startup file.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 32
+      },
+      "revId": "b12daf4b624d931e750fd78b9cf3167acd9124a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f64fbd13_84125a6e",
+        "filename": "platform/ext/target/arm/rse/common/device/source/startup_rse_bl1_1.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-08-12T12:40:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d27bd61_df1dc6c5",
       "range": {
         "startLine": 48,
         "startChar": 0,
@@ -162,6 +306,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0babeb26_a3ae5da4",
+        "filename": "platform/ext/target/arm/rse/common/device/source/startup_rse_bl1_1.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-08-12T12:40:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3250cfa_52ddf5d4",
+      "range": {
+        "startLine": 318,
+        "startChar": 4,
+        "endLine": 318,
+        "endChar": 19
+      },
+      "revId": "b12daf4b624d931e750fd78b9cf3167acd9124a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "114a322b_d8c319da",
@@ -185,6 +353,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "932707c2_baac0512",
+        "filename": "platform/ext/target/arm/rse/common/rse_sam_config.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-08-12T12:40:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "114a322b_d8c319da",
+      "range": {
+        "startLine": 244,
+        "startChar": 7,
+        "endLine": 244,
+        "endChar": 13
+      },
+      "revId": "b12daf4b624d931e750fd78b9cf3167acd9124a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0820948_8050e569",
@@ -198,6 +390,30 @@
       "writtenOn": "2024-08-08T17:46:33Z",
       "side": 1,
       "message": "Should be inside the extern C block",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "b12daf4b624d931e750fd78b9cf3167acd9124a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f78c1582_36e73793",
+        "filename": "platform/ext/target/arm/rse/common/sam_interrupts.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-08-12T12:40:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0820948_8050e569",
       "range": {
         "startLine": 13,
         "startChar": 0,
