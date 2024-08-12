@@ -54,7 +54,7 @@ sign images in the required format. To sign a host image using the development
 key distributed with TF-M, use the following command::
 
     imgtool sign \
-        -k <TF-M base directory>/bl2/ext/mcuboot/root-RSA-3072.pem \
+        -k <TF-M base directory>/bl2/ext/mcuboot/root-EC-P256.pem \
         --public-key-format full \
         --max-align 8 \
         --align 1 \

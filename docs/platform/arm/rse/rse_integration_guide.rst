@@ -180,10 +180,10 @@ SPE and other PE BL1 images.
 Generate a keypair using the `imgtool <https://pypi.org/project/imgtool/>`_
 ``keygen`` command::
 
-    imgtool keygen -k keyname.pem -t rsa-3072
+    imgtool keygen -k keyname.pem -t ecdsa-p256
 
 This will generate a private key ``keyname.pem``, which can be used to replace
-the development key in ``bl2/ext/mcuboot/root-RSA-3072.pem``. Build TF-M with
+the development key in ``bl2/ext/mcuboot/root-EC-P256.pem``. Build TF-M with
 the parameter ``MCUBOOT_KEY_S=path/to/keyname.pem`` to set the key to sign the
 RSE SPE and ``MCUBOOT_KEY_NS=path/to/keyname.pem`` for the NSPE. The keys for
 signing the SPE and NSPE may be the same or different depending on whether the
@@ -207,13 +207,12 @@ build, use the ``imgtool sign`` command::
         <binary infile> \
         <signed binary outfile>
 
-The public key can be extracted from the private key file using the ``imgtool
-getpub`` command::
+The public key can then be extracted from the private key file using the
+``imgtool getpub`` command::
 
-    imgtool getpub -o keyname.pub -k keyname.pem -e raw
+    imgtool getpub -o keyname.pub -k keyname.pem -e lang-c
 
-The SHA-256 hashes of the public keys must be added to the provisioning values
-(see below).
+The public keys must be added to the provisioning values (see below).
 
 Provisioning values
 ===================
@@ -238,7 +237,7 @@ must be replaced with files containing the real provisioning values.
 The GUK must be included in the CM provisioning data.
 
 The BL1 public key and encryption key must be included in the DM provisioning
-data, along with the hash of the BL2 public key for each BL2 image.
+data, along with the BL2 public key for each BL2 image.
 
 --------------
 
