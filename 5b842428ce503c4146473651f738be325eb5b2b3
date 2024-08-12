@@ -117,6 +117,30 @@
       },
       "revId": "5b842428ce503c4146473651f738be325eb5b2b3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b15fbe0d_48089202",
+        "filename": "lib/tfm_log/src/tfm_log.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-08-12T08:53:48Z",
+      "side": 1,
+      "message": "Ah right, indeed - are we ok with having a compile flag which will do an SVC should we compile it for a secure partition?",
+      "parentUuid": "4eff7b24_9e4272ad",
+      "range": {
+        "startLine": 95,
+        "startChar": 12,
+        "endLine": 95,
+        "endChar": 23
+      },
+      "revId": "5b842428ce503c4146473651f738be325eb5b2b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
