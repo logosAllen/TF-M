@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed3a2665_5fab19af",
+        "filename": "lib/tfm_log/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-08-12T15:02:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23d4de6c_4b35c4c6",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 25
+      },
+      "revId": "c3c71d67ce04a3fe900a14fc2f2b227720c9d355",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f16f217_7f24c5b4",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-08-07T16:58:18Z",
       "side": 1,
       "message": "If significant proportion is copied from TF-A we should keep the original copyright header from TF-A",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 0
+      },
+      "revId": "c3c71d67ce04a3fe900a14fc2f2b227720c9d355",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72b7e26a_31b141f4",
+        "filename": "lib/tfm_log/inc/tfm_log.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-08-12T15:02:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f16f217_7f24c5b4",
       "range": {
         "startLine": 7,
         "startChar": 0,
@@ -110,6 +158,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "237daa81_7d8ee213",
+        "filename": "lib/tfm_log/src/tfm_log.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-08-12T15:02:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b84b010f_526ce266",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 24
+      },
+      "revId": "c3c71d67ce04a3fe900a14fc2f2b227720c9d355",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "604e0d6a_c5e996dd",
@@ -123,6 +195,30 @@
       "writtenOn": "2024-08-07T16:58:18Z",
       "side": 1,
       "message": "I think this is a GCC extension, we should use only standard C",
+      "range": {
+        "startLine": 127,
+        "startChar": 8,
+        "endLine": 127,
+        "endChar": 25
+      },
+      "revId": "c3c71d67ce04a3fe900a14fc2f2b227720c9d355",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f100ac9f_15a2e200",
+        "filename": "lib/tfm_log/src/tfm_log.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-08-12T15:02:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "604e0d6a_c5e996dd",
       "range": {
         "startLine": 127,
         "startChar": 8,
