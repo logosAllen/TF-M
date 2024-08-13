@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "375c1b7e_06f5c2ac",
+        "filename": "lib/tfm_log/src/tfm_log.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-13T15:04:35Z",
+      "side": 1,
+      "message": "This will still cause an issue in TF-M runtime with isolation level 2/3, because any RW data that doesn\u0027t belong to a partition goes into privileged memory, so shared unprivileged library code needs to be code only.\n\nAlso need to ensure this code ends up in an unpriv code region. Easiest way to do that is to put it in the tfm_sprtl library which is already captured by the linker scripts.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 46
+      },
+      "revId": "fe14411ec965ab2a08ca20c99fa3ec52c04a6d7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
