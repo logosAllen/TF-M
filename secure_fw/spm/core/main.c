@@ -17,6 +17,7 @@
 #include "tfm_version.h"
 #include "tfm_plat_otp.h"
 #include "tfm_plat_provisioning.h"
+#include "tfm_log.h"
 #include "ffm/backend.h"
 
 #ifdef CONFIG_TFM_ENABLE_PROFILING
@@ -24,6 +25,21 @@
 #endif
 
 uintptr_t spm_boundary = (uintptr_t)NULL;
+
+static bool is_in_secure_partition(void)
+{
+    return (__get_IPSR() == 0) && (__get_CONTROL() & 0x1);
+}
+
+/* Logging function from both SPM and SPs */
+static void tfm_spm_log_func(const unsigned char *str, uint32_t len)
+{
+    if (is_in_secure_partition()) {
+        tfm_hal_output_sp_log(str, len);
+    } else {
+        tfm_hal_output_spm_log(str, len);
+    }
+}
 
 static fih_int tfm_core_init(void)
 {
@@ -50,11 +66,13 @@ static fih_int tfm_core_init(void)
         FIH_RET(fih_int_encode(SPM_ERROR_GENERIC));
     }
 
+    tfm_log_init(tfm_spm_log_func);
+
     /*
      * Print the TF-M version now that the platform has initialized
      * the logging backend.
      */
-    SPMLOG_INFMSG("\033[1;34mBooting TF-M "VERSION_FULLSTR"\033[0m\r\n");
+    INFO("\033[1;34mBooting TF-M "VERSION_FULLSTR"\033[0m\n");
 
     plat_err = tfm_plat_otp_init();
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {
@@ -74,7 +92,7 @@ static fih_int tfm_core_init(void)
     /* Configures architecture */
     tfm_arch_config_extensions();
 
-    SPMLOG_INFMSG("\033[1;34m[Sec Thread] Secure image initializing!\033[0m\r\n");
+    INFO("\033[1;34m[Sec Thread] Secure image initializing!\033[0m\n");
 
     SPMLOG_DBGMSGVAL("TF-M isolation level is: ", TFM_ISOLATION_LEVEL);
 
