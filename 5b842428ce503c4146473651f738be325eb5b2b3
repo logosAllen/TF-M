@@ -165,6 +165,30 @@
       },
       "revId": "5b842428ce503c4146473651f738be325eb5b2b3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc7f6a89_5cc5a6cf",
+        "filename": "lib/tfm_log/src/tfm_log.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-08-13T10:37:55Z",
+      "side": 1,
+      "message": "Have come up with a solution which allows platforms to register functions which are used to log the string - see https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/30534/1?usp\u003drelated-change for an example as to how that works for the SPM.",
+      "parentUuid": "a2dc04af_b55ae785",
+      "range": {
+        "startLine": 95,
+        "startChar": 12,
+        "endLine": 95,
+        "endChar": 23
+      },
+      "revId": "5b842428ce503c4146473651f738be325eb5b2b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
