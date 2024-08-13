@@ -32,6 +32,8 @@
 #include "psa/service.h"
 #include "psa_manifest/tfm_crypto.h"
 
+#include "tfm_log_unpriv.h"
+
 /**
  * \brief Aligns a value x up to an alignment a.
  */
@@ -329,12 +331,12 @@ static psa_status_t tfm_crypto_engine_init(void)
      * PSA Crypto core layer
      */
     library_info = tfm_crypto_library_get_info();
-    LOG_DBGFMT("[DBG][Crypto] Init \033[0;32m%s\033[0m...\r\n", library_info);
+    INFO_UNPRIV("[DBG][Crypto] Init \033[0;32m%s\033[0m...\n", library_info);
     status = tfm_crypto_core_library_init();
     if (status != PSA_SUCCESS) {
         return status;
     }
-    LOG_DBGFMT("[DBG][Crypto] Init \033[0;32m%s\033[0m... \033[0;32mcomplete\033[0m.\r\n", library_info);
+    INFO_UNPRIV("[DBG][Crypto] Init \033[0;32m%s\033[0m... \033[0;32mcomplete\033[0m.\n", library_info);
 
     /* Initialise the crypto accelerator if one is enabled. If the driver API is
      * the one defined by the PSA Unified Driver interface, the initialisation is

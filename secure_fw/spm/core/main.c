@@ -17,6 +17,7 @@
 #include "tfm_version.h"
 #include "tfm_plat_otp.h"
 #include "tfm_plat_provisioning.h"
+#include "tfm_log.h"
 #include "ffm/backend.h"
 
 #ifdef CONFIG_TFM_ENABLE_PROFILING
@@ -54,7 +55,7 @@ static fih_int tfm_core_init(void)
      * Print the TF-M version now that the platform has initialized
      * the logging backend.
      */
-    SPMLOG_INFMSG("\033[1;34mBooting TF-M "VERSION_FULLSTR"\033[0m\r\n");
+    INFO("\033[1;34mBooting TF-M "VERSION_FULLSTR"\033[0m\n");
 
     plat_err = tfm_plat_otp_init();
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {
@@ -74,7 +75,7 @@ static fih_int tfm_core_init(void)
     /* Configures architecture */
     tfm_arch_config_extensions();
 
-    SPMLOG_INFMSG("\033[1;34m[Sec Thread] Secure image initializing!\033[0m\r\n");
+    INFO("\033[1;34m[Sec Thread] Secure image initializing!\033[0m\n");
 
     SPMLOG_DBGMSGVAL("TF-M isolation level is: ", TFM_ISOLATION_LEVEL);
 
