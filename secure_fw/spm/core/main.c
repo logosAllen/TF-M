@@ -17,6 +17,7 @@
 #include "tfm_version.h"
 #include "tfm_plat_otp.h"
 #include "tfm_plat_provisioning.h"
+#include "tfm_log.h"
 #include "ffm/backend.h"
 
 #ifdef CONFIG_TFM_ENABLE_PROFILING
@@ -24,6 +25,21 @@
 #endif
 
 uintptr_t spm_boundary = (uintptr_t)NULL;
+
+static bool is_in_secure_partition(void)
+{
+    return (__get_IPSR() == 0) && (__get_CONTROL() & 0x1);
+}
+
+/* Logging function from both SPM and SPs */
+static void tfm_spm_log_func(const unsigned char *str, uint32_t len)
+{
+    if (is_in_secure_partition()) {
+        tfm_hal_output_sp_log(str, len);
+    } else {
+        tfm_hal_output_spm_log(str, len);
+    }
+}
 
 static fih_int tfm_core_init(void)
 {
@@ -49,6 +65,8 @@ static fih_int tfm_core_init(void)
     if (fih_not_eq(fih_rc, fih_int_encode(TFM_HAL_SUCCESS))) {
         FIH_RET(fih_int_encode(SPM_ERROR_GENERIC));
     }
+
+    tfm_log_init(tfm_spm_log_func);
 
     /*
      * Print the TF-M version now that the platform has initialized
