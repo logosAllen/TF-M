@@ -16,6 +16,24 @@
       "message": "What\u0027s the reason for this? We aim to align to tagged versions, not commits",
       "revId": "0af053b4fe03db693667f0208b158b97c8a7bda7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75ba7659_d12d8b3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2024-08-14T08:47:24Z",
+      "side": 1,
+      "message": "MCUboot update is needed in zephyr, which means alignment is needed in TF-M otherwise all TF-M builds will fail, same reason as https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/22679",
+      "parentUuid": "37983677_fb5284e6",
+      "revId": "0af053b4fe03db693667f0208b158b97c8a7bda7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
