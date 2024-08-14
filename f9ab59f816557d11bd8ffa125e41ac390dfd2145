@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d853dd63_0a436d30",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-08-14T08:04:59Z",
+      "side": 1,
+      "message": "I am probably confused but looks to me that we are moving a number of platform to this new tfm_isolation linkers file. I don\u0027t see AN521 in the list of the CMake files being changed.\nWhat am I missing?\nAlso, would it not be better, if possible, to split this change for new linker files with the actual platform change support?",
+      "range": {
+        "startLine": 26,
+        "startChar": 24,
+        "endLine": 27,
+        "endChar": 48
+      },
+      "revId": "f9ab59f816557d11bd8ffa125e41ac390dfd2145",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "201e54a6_5818704a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-08-14T08:04:59Z",
+      "side": 1,
+      "message": "LGTM, just a few questions.",
+      "revId": "f9ab59f816557d11bd8ffa125e41ac390dfd2145",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6bd7564_78294b1d",
+        "filename": "platform/ext/common/gcc/tfm_isolation_s.ld.template",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-08-14T08:04:59Z",
+      "side": 1,
+      "message": "does libplatform* need to be in this block?",
+      "range": {
+        "startLine": 110,
+        "startChar": 8,
+        "endLine": 110,
+        "endChar": 9
+      },
+      "revId": "f9ab59f816557d11bd8ffa125e41ac390dfd2145",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eda6c825_0319f87b",
+        "filename": "platform/ext/common/tfm_hal_isolation_v8m.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-08-14T08:04:59Z",
+      "side": 1,
+      "message": "how do we enforce this? I wonder if this may be left behind by mistake..",
+      "range": {
+        "startLine": 587,
+        "startChar": 63,
+        "endLine": 587,
+        "endChar": 64
+      },
+      "revId": "f9ab59f816557d11bd8ffa125e41ac390dfd2145",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
