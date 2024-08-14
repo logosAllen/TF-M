@@ -253,8 +253,15 @@ void tfm_arch_config_extensions(void)
      */
     SCB->CPACR |= (3U << 10U*2U)     /* enable CP10 full access */
                   | (3U << 11U*2U);  /* enable CP11 full access */
+#else /* defined(CONFIG_TFM_ENABLE_CP10CP11) */
+    /* Disable privileged and unprivilged access to the floating-point
+     * coprocessor.
+     */
+    SCB->CPACR &= ~((3U << 10U*2U)   /* disable CP10 full access */
+                  | (3U << 11U*2U)); /* disable CP11 full access */
+#endif /* defined(CONFIG_TFM_ENABLE_CP10CP11) */
+#endif
+
     __DSB();
     __ISB();
-#endif
-#endif
 }
