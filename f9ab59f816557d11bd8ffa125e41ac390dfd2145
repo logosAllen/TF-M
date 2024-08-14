@@ -157,6 +157,30 @@
       },
       "revId": "f9ab59f816557d11bd8ffa125e41ac390dfd2145",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca3727d8_63df9cfc",
+        "filename": "platform/ext/common/tfm_hal_isolation_v8m.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-14T13:42:27Z",
+      "side": 1,
+      "message": "Tweaked the comments in the new PS.",
+      "parentUuid": "06706b2d_1c535e29",
+      "range": {
+        "startLine": 587,
+        "startChar": 63,
+        "endLine": 587,
+        "endChar": 64
+      },
+      "revId": "f9ab59f816557d11bd8ffa125e41ac390dfd2145",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
