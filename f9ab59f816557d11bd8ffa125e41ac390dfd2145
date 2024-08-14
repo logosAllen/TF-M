@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9a29f66_cb88b44f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-14T13:00:00Z",
+      "side": 1,
+      "message": "I copied the AN521 isolation level 3 implementation into the common v8-M HAL, but I didn\u0027t change AN521 to use the common v8-M HAL (or the new linker script) because it also has some special fault-injection-hardening features in its HAL and it seemed like too much for one change to also move those to common. So, the platforms changed in this patch are only the ones that were already using the common v8-M HAL, but it should be possible for more platforms to migrate to the standard v8-M HAL in the future.\n\nOn splitting, I could add the three new linker files in different patch under this one, but no-one would be able to use them without the isolation HAL changes, so not sure it achieves much?",
+      "parentUuid": "d853dd63_0a436d30",
+      "range": {
+        "startLine": 26,
+        "startChar": 24,
+        "endLine": 27,
+        "endChar": 48
+      },
+      "revId": "f9ab59f816557d11bd8ffa125e41ac390dfd2145",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "201e54a6_5818704a",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a711c63a_c1f45c1e",
+        "filename": "platform/ext/common/gcc/tfm_isolation_s.ld.template",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-14T13:00:00Z",
+      "side": 1,
+      "message": "No, platform code should be privileged (unless the TFM_*_APP-ROT_ATTR_FN attribute is applied to it), so it gets captured by the wildcard at the end of ER_TFM_CODE.",
+      "parentUuid": "f6bd7564_78294b1d",
+      "range": {
+        "startLine": 110,
+        "startChar": 8,
+        "endLine": 110,
+        "endChar": 9
+      },
+      "revId": "f9ab59f816557d11bd8ffa125e41ac390dfd2145",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eda6c825_0319f87b",
         "filename": "platform/ext/common/tfm_hal_isolation_v8m.c",
         "patchSetId": 2
@@ -77,6 +125,30 @@
       "writtenOn": "2024-08-14T08:04:59Z",
       "side": 1,
       "message": "how do we enforce this? I wonder if this may be left behind by mistake..",
+      "range": {
+        "startLine": 587,
+        "startChar": 63,
+        "endLine": 587,
+        "endChar": 64
+      },
+      "revId": "f9ab59f816557d11bd8ffa125e41ac390dfd2145",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06706b2d_1c535e29",
+        "filename": "platform/ext/common/tfm_hal_isolation_v8m.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-14T13:00:00Z",
+      "side": 1,
+      "message": "I think this is basically fine because `tools/templates/partition_load_info.template` puts the linker regions first and then MMIO after, which is unlikely to change without someone checking for consequences. And MMIO regions can be ignored here because only named MMIO regions (which don\u0027t have memory base \u0026 limit specified in the manifest) are supported, and they are handled separately in the next section of code.\n\nI will make the comment more clear about what the limitation is.",
+      "parentUuid": "eda6c825_0319f87b",
       "range": {
         "startLine": 587,
         "startChar": 63,
