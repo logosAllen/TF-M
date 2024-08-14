@@ -52,6 +52,24 @@
       "parentUuid": "75ba7659_d12d8b3f",
       "revId": "0af053b4fe03db693667f0208b158b97c8a7bda7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bf86e1e_a58a91e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2024-08-14T10:43:25Z",
+      "side": 1,
+      "message": "For zephyr 3.7 lts it might be sticking with 2.1 but for main (which is where this change is needed) there\u0027s no reason it can\u0027t be updated to a newer version of tfm",
+      "parentUuid": "4217d8df_b6ae0dc4",
+      "revId": "0af053b4fe03db693667f0208b158b97c8a7bda7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
