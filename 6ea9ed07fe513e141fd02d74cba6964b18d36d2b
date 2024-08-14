@@ -16,6 +16,24 @@
       "message": "would this be ok?\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/26892/18/secure_fw/partitions/crypto/psa_driver_api/tfm_builtin_key_loader.c#22",
       "revId": "6ea9ed07fe513e141fd02d74cba6964b18d36d2b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2babb5d6_3ccd06c8",
+        "filename": "secure_fw/partitions/crypto/psa_driver_api/tfm_builtin_key_loader.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-08-14T20:22:27Z",
+      "side": 1,
+      "message": "That\u0027s a different fix (which is also a good idea).\n\nIt\u0027s tough to come with up reasonable code that breaks it, but this patch fixes a compilation error for something like this:\n\nint bar[5];\nint *foo;\n\nint count \u003d NUMBER_OF_ELEMENTS_OF(foo \u003d bar);\n\nBecause \\*foo \u003d bar is different to \\*(foo \u003d bar).",
+      "parentUuid": "8cdffd74_1a918a1f",
+      "revId": "6ea9ed07fe513e141fd02d74cba6964b18d36d2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
