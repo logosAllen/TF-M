@@ -27,4 +27,11 @@
 #define SCP_BOOT_SRAM_BASE  0x1000000000000 /* SCP initial boot SRAM base address */
 #define SCP_BOOT_SRAM_SIZE  0x20000U        /* 128KB */
 
+#define SCP_SYSTEM_CONTROL_REGS_PHYS_BASE (0x1000058020000)
+
+#define SCP_SYSTEM_CONTROL_BLOCK_OFFSET (0x1000)
+
+/* System control regs are 4KB */
+#define SCP_SYSTEM_CONTROL_REGS_SIZE (ALIGN_UP(0x1000, RSE_ATU_PAGE_SIZE))
+
 #endif  /* __HOST_BASE_ADDRESS_H__ */
