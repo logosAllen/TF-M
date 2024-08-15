@@ -34,6 +34,24 @@
       "parentUuid": "8cdffd74_1a918a1f",
       "revId": "6ea9ed07fe513e141fd02d74cba6964b18d36d2b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6efec5e_48c426a2",
+        "filename": "secure_fw/partitions/crypto/psa_driver_api/tfm_builtin_key_loader.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-08-15T07:45:09Z",
+      "side": 1,
+      "message": "Thanks, in that case it\u0027s better to have both changes: yours and 26892.\nMaybe the example above could be mentioned in the commit msg.",
+      "parentUuid": "2babb5d6_3ccd06c8",
+      "revId": "6ea9ed07fe513e141fd02d74cba6964b18d36d2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
