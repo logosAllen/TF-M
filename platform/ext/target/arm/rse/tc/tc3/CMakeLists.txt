@@ -74,6 +74,10 @@ target_include_directories(platform_bl2
 target_compile_definitions(platform_bl2
     PRIVATE
         $<$<BOOL:${TC_NO_RELEASE_RESET}>:TC_NO_RELEASE_RESET>
+        # Different FVPs support different mechanisms of releasing the SCP from reset -
+        # either using the RSE retention register or SCP cpu wait register. By default use
+        # the RSE register by allow the user to use the SCP register from the command line
+        $<$<BOOL:${RELEASE_RESET_USE_SCP_CPUWAIT}>:RELEASE_RESET_USE_SCP_CPUWAIT>
 )
 
 #========================= Platform BL1 =======================================#
