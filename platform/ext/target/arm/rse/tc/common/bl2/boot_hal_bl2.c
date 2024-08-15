@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2023, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2024, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -21,6 +21,7 @@
 #include "platform_regs.h"
 #include "host_device_definition.h"
 #include "rse_platform_defs.h"
+#include "tc_scp_release_reset.h"
 
 #ifdef CRYPTO_HW_ACCELERATOR
 #include "crypto_hw.h"
@@ -213,11 +214,11 @@ int boot_platform_post_load(uint32_t image_id)
 #if PLAT_MHU_VERSION == 2
         uint32_t channel_stat = 0;
 #endif
-        struct rse_sysctrl_t *sysctrl =
-                                     (struct rse_sysctrl_t *)RSE_SYSCTRL_BASE_S;
 
-        /* Release SCP CPU from wait */
-        RELEASE_SCP_CPU(sysctrl->gretreg);
+        err = tc_scp_release_reset();
+        if (err) {
+            return err;
+        }
 
         /* Wait for SCP to finish its startup */
         BOOT_LOG_INF("Waiting for SCP BL1 started event");
