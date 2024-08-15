@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01bfdd84_c5816a4d",
+        "filename": "platform/ext/target/nordic_nrf/common/core/services/src/tfm_platform_hal_ioctl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000889
+      },
+      "writtenOn": "2024-08-15T14:19:32Z",
+      "side": 1,
+      "message": "Should probably be \nstart \u003e\u003d NRF_UICR_S_BASE \u0026\u0026 (start+size) \u003c\u003d (NRF_UICR_S_BASE + sizeof(NRF_UICR))\nor something like that?",
+      "revId": "73c19acd6f06a9811e0ee283853fd3010fd80c49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
