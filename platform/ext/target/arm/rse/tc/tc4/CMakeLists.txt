@@ -74,6 +74,7 @@ target_include_directories(platform_bl2
 target_compile_definitions(platform_bl2
     PRIVATE
         $<$<BOOL:${TC_NO_RELEASE_RESET}>:TC_NO_RELEASE_RESET>
+        RELEASE_RESET_USE_SCP_CPUWAIT
 )
 
 #========================= Platform BL1 =======================================#
