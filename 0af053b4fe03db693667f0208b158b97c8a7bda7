@@ -158,6 +158,24 @@
       "parentUuid": "08eacf1a_28ee1eed",
       "revId": "0af053b4fe03db693667f0208b158b97c8a7bda7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4465c479_1de32b8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2024-08-15T15:31:20Z",
+      "side": 1,
+      "message": "MCUboot PR to sort out the builtin KEK configuration which solves the build issues for the stm32h573i_dk and b_u585i_iot02a platforms:\nhttps://github.com/mcu-tools/mcuboot/pull/2037\n\nCould you please help with the review?\nThanks!",
+      "parentUuid": "bd2f1629_7121ee9c",
+      "revId": "0af053b4fe03db693667f0208b158b97c8a7bda7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
