@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21021458_b9d71031",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-08-16T23:34:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1579cdd_081ede77",
+      "range": {
+        "startLine": 16,
+        "startChar": 30,
+        "endLine": 17,
+        "endChar": 1
+      },
+      "revId": "e95197aa8b16137b01e438ca89a0dd67c84952d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2bcf555_5aa84870",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ff0110b_5bf308a1",
+        "filename": "secure_fw/partitions/protected_storage/crypto/ps_crypto_interface.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-08-16T23:34:45Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "d2bcf555_5aa84870",
+      "range": {
+        "startLine": 150,
+        "startChar": 10,
+        "endLine": 150,
+        "endChar": 17
+      },
+      "revId": "e95197aa8b16137b01e438ca89a0dd67c84952d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c82df87_b43cb2a9",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-08-14T08:25:32Z",
       "side": 1,
       "message": "how about key_gen_nr ?",
+      "range": {
+        "startLine": 36,
+        "startChar": 17,
+        "endLine": 36,
+        "endChar": 20
+      },
+      "revId": "e95197aa8b16137b01e438ca89a0dd67c84952d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3507a61_42f5a4e9",
+        "filename": "secure_fw/partitions/protected_storage/crypto/ps_crypto_interface.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-08-16T23:34:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c82df87_b43cb2a9",
       "range": {
         "startLine": 36,
         "startChar": 17,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0c126c28_4c68b037",
+        "filename": "secure_fw/partitions/protected_storage/ps_object_system.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-08-16T23:34:45Z",
+      "side": 1,
+      "message": "That path actually does several things - switches keys if the limit has been reached, updates the object table (to store num_blocks), and zeroes out g_ps_object. Those are all things that need to be done on both a success and error exit from the function.\n\nIn this case, we could get rid of the goto and instead put lines 280..286 inside an \"else\" block. We could do the same thing in ps_object_get_info() to get rid of the update_table_and_return label and goto. It\u0027s not as simple in ps_object_delete(), though, where we\u0027d need nested ifs and elses (I presume that\u0027s why this style was used in this file originally). Overall, I think I prefer to keep a similar flow in all the functions, but could be persuaded :-)",
+      "parentUuid": "9eea21dd_e7d70fef",
+      "range": {
+        "startLine": 277,
+        "startChar": 12,
+        "endLine": 277,
+        "endChar": 34
+      },
+      "revId": "e95197aa8b16137b01e438ca89a0dd67c84952d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58cb1708_13d1bea5",
         "filename": "secure_fw/partitions/protected_storage/ps_object_system.c",
         "patchSetId": 2
@@ -106,6 +202,30 @@
       "writtenOn": "2024-08-14T08:25:32Z",
       "side": 1,
       "message": "can probably put these 2 into single line",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 299,
+        "endChar": 31
+      },
+      "revId": "e95197aa8b16137b01e438ca89a0dd67c84952d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41d1bf35_5bbd19fe",
+        "filename": "secure_fw/partitions/protected_storage/ps_object_system.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-08-16T23:34:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58cb1708_13d1bea5",
       "range": {
         "startLine": 298,
         "startChar": 0,
@@ -141,6 +261,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c2e9a05c_fb719c58",
+        "filename": "secure_fw/partitions/protected_storage/ps_object_system.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-08-16T23:34:45Z",
+      "side": 1,
+      "message": "I\u0027ve done a fair amount of refactoring in this version, including pulling some common code from this function and ps_object_write() into a new function. I also fixed up some of the error paths. My whole patch set changes this function from 118 lines to 128 (including comments, blank lines, etc). It does add some complexity.\n\nI tried to identify other blocks that could be factored out into stand-alone functions, but it\u0027s pretty difficult to do that and avoid repeating code that is needed to handle (some) errors as well as the success path.\n\nIt would be reasonable to pull out lines 393..405 into a new function that\u0027s the inverse of the ps_store_object() function I added, but I\u0027m not sure how much that helps, particularly as lines 510..520 aren\u0027t quite identical.",
+      "parentUuid": "892dea69_207e9e06",
+      "range": {
+        "startLine": 315,
+        "startChar": 13,
+        "endLine": 315,
+        "endChar": 29
+      },
+      "revId": "e95197aa8b16137b01e438ca89a0dd67c84952d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c57b0a04_a0a33bcc",
         "filename": "secure_fw/partitions/protected_storage/ps_object_system.c",
         "patchSetId": 2
@@ -164,6 +308,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "48bd8a12_9f2d3087",
+        "filename": "secure_fw/partitions/protected_storage/ps_object_system.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-08-16T23:34:45Z",
+      "side": 1,
+      "message": "I\u0027ve done a fair amount of refactoring in this version, including pulling some common code from this function and ps_object_create() into a new function. I also fixed up some of the error paths. My whole patch set keeps this function at 109 lines (including comments, blank lines, etc). It does add some complexity.\n\nI tried to identify other blocks that could be factored out into stand-alone functions, but it\u0027s pretty difficult to do that and avoid repeating code that is needed to handle (some) errors as well as the success path.",
+      "parentUuid": "c57b0a04_a0a33bcc",
+      "range": {
+        "startLine": 461,
+        "startChar": 13,
+        "endLine": 461,
+        "endChar": 28
+      },
+      "revId": "e95197aa8b16137b01e438ca89a0dd67c84952d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2a34323f_b50fba38",
         "filename": "secure_fw/partitions/protected_storage/ps_object_table.h",
         "patchSetId": 2
@@ -175,6 +343,30 @@
       "writtenOn": "2024-08-14T08:25:32Z",
       "side": 1,
       "message": "blocks_number or blocks_count or similar?",
+      "range": {
+        "startLine": 31,
+        "startChar": 13,
+        "endLine": 31,
+        "endChar": 19
+      },
+      "revId": "e95197aa8b16137b01e438ca89a0dd67c84952d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c0682c0_a7c35c7e",
+        "filename": "secure_fw/partitions/protected_storage/ps_object_table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-08-16T23:34:45Z",
+      "side": 1,
+      "message": "I went with num_blocks",
+      "parentUuid": "2a34323f_b50fba38",
       "range": {
         "startLine": 31,
         "startChar": 13,
