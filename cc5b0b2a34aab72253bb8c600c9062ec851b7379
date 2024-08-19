@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15de2e19_56a3667f",
+        "filename": "secure_fw/partitions/protected_storage/ps_encrypted_object.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-19T17:31:05Z",
+      "side": 1,
+      "message": "It\u0027s a bit of a mouthful (and shouldn\u0027t change the value), but I think it should be `offsetof(struct ps_object_t, header.crypto.ref.iv)` instead, as otherwise it\u0027s not clear that the purpose of this is to calculate the distance between two points in ps_object_t.",
+      "range": {
+        "startLine": 21,
+        "startChar": 77,
+        "endLine": 21,
+        "endChar": 112
+      },
+      "revId": "cc5b0b2a34aab72253bb8c600c9062ec851b7379",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
