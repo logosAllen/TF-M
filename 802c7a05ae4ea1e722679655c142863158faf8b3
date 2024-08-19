@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "944f0bd6_0712519a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001318
+      },
+      "writtenOn": "2024-08-19T12:42:36Z",
+      "side": 1,
+      "message": "Addressed a problem pointed out by Georgios.",
+      "revId": "802c7a05ae4ea1e722679655c142863158faf8b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26c29346_461c41ba",
@@ -14,6 +31,24 @@
       "writtenOn": "2024-08-19T10:59:58Z",
       "side": 1,
       "message": "This check doesn\u0027t take into account possible misconfigurations I think. If the start address is \u003e\u003d start but the length exceeds the start + size then we will just do memcpy. Does it make sense handle this case as well, maybe return an error or something?",
+      "revId": "802c7a05ae4ea1e722679655c142863158faf8b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7c58d96_8de0e555",
+        "filename": "platform/ext/target/nordic_nrf/common/core/services/src/tfm_platform_hal_ioctl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001318
+      },
+      "writtenOn": "2024-08-19T12:42:36Z",
+      "side": 1,
+      "message": "I\u0027ll address this.\nAs the first comparison checks that we are inside configured range, I don\u0027t need to check size on this second if-clause, so I just check that start is inside UICR.\nThen if args-\u003eaddr+args-\u003elen goes beyond UICR, I return error.",
+      "parentUuid": "26c29346_461c41ba",
       "revId": "802c7a05ae4ea1e722679655c142863158faf8b3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
