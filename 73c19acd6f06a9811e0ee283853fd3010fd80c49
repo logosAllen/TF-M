@@ -70,6 +70,24 @@
       "parentUuid": "bc5baa33_8f1d6eb6",
       "revId": "73c19acd6f06a9811e0ee283853fd3010fd80c49",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b95e4c8_76b82d7f",
+        "filename": "platform/ext/target/nordic_nrf/common/core/services/src/tfm_platform_hal_ioctl.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001318
+      },
+      "writtenOn": "2024-08-19T08:49:13Z",
+      "side": 1,
+      "message": "\u003e \u003c\u003d should be \u003c as well?\n\nNo, it should be \u003c\u003d because we compare to start+size.\nSo technically, if someone reads whole UICR, then start\u003dUICR_BASE, size\u003dsizeof(UICR_Type), then the comparison\nstart+size would equal to UICR_BASE+Sizeof(UICR_type). So less-than would fail.",
+      "parentUuid": "aa5189ac_bb3c59f4",
+      "revId": "73c19acd6f06a9811e0ee283853fd3010fd80c49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
