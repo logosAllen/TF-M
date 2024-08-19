@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eafafd41_6229bc4e",
+        "filename": "secure_fw/partitions/protected_storage/ps_object_system.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-08-19T17:25:04Z",
+      "side": 1,
+      "message": "This one is an interesting case. It\u0027s a little different to the case I changed, where g_ps_object has definitely not been modified at all. The read failed, but ps_encrypted_object_read() may have modified g_ps_object. Presumably if it contained unencrypted data, the call would have returned PSA_SUCCESS, but it feels safer to clear g_ps_object.\n\nWould be useful to get Jamie\u0027s thoughts...",
+      "parentUuid": "fbcd8387_aaedf354",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 9
+      },
+      "revId": "4d109f926a8b36937b00716f0f7d9980768bd5e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "18401f05_2ffce4f8",
         "filename": "secure_fw/partitions/protected_storage/ps_object_system.c",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-19T08:02:47Z",
       "side": 1,
       "message": "if I understand the scope of this change, we can avpid clearing data if the object has not been modified? so this path here would also be redundant the same as the one being modified below? Am I missing something?",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 9
+      },
+      "revId": "4d109f926a8b36937b00716f0f7d9980768bd5e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d344744_fdb68bd8",
+        "filename": "secure_fw/partitions/protected_storage/ps_object_system.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-08-19T17:25:04Z",
+      "side": 1,
+      "message": "In this case we read the object successfully, so g_ps_object contains the unencrypted data. In that case, we do want to clear it before returning.",
+      "parentUuid": "18401f05_2ffce4f8",
       "range": {
         "startLine": 264,
         "startChar": 0,
