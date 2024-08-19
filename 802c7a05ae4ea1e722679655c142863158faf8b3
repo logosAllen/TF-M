@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26c29346_461c41ba",
+        "filename": "platform/ext/target/nordic_nrf/common/core/services/src/tfm_platform_hal_ioctl.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2024-08-19T10:59:58Z",
+      "side": 1,
+      "message": "This check doesn\u0027t take into account possible misconfigurations I think. If the start address is \u003e\u003d start but the length exceeds the start + size then we will just do memcpy. Does it make sense handle this case as well, maybe return an error or something?",
+      "revId": "802c7a05ae4ea1e722679655c142863158faf8b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
