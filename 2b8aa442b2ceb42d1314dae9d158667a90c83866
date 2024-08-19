@@ -1,0 +1,383 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7e3ad20_2b5c3b56",
+        "filename": "docs/platform/arm/rse/rse_unit_tests_guidelines.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-19T16:49:03Z",
+      "side": 1,
+      "message": "Add a link to this doc from the RSE index doc",
+      "revId": "2b8aa442b2ceb42d1314dae9d158667a90c83866",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6465dacb_1afd0b40",
+        "filename": "docs/platform/arm/rse/rse_unit_tests_guidelines.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-19T16:49:03Z",
+      "side": 1,
+      "message": "Please tweak the header styles to match the ones in the guidelines in docs/contributing/doc_guidelines.rst",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 21
+      },
+      "revId": "2b8aa442b2ceb42d1314dae9d158667a90c83866",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96927e68_c65bf6f6",
+        "filename": "docs/platform/arm/rse/rse_unit_tests_guidelines.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-19T16:49:03Z",
+      "side": 1,
+      "message": "contain",
+      "range": {
+        "startLine": 133,
+        "startChar": 56,
+        "endLine": 133,
+        "endChar": 64
+      },
+      "revId": "2b8aa442b2ceb42d1314dae9d158667a90c83866",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f36855eb_8d1cf226",
+        "filename": "docs/platform/arm/rse/rse_unit_tests_guidelines.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-19T16:49:03Z",
+      "side": 1,
+      "message": "Filenames look better formatted as code with double backticks \\`\\`",
+      "range": {
+        "startLine": 135,
+        "startChar": 3,
+        "endLine": 135,
+        "endChar": 18
+      },
+      "revId": "2b8aa442b2ceb42d1314dae9d158667a90c83866",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "079e3623_a8a957ae",
+        "filename": "docs/platform/arm/rse/rse_unit_tests_guidelines.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-19T16:49:03Z",
+      "side": 1,
+      "message": "You can use the Sphinx directive `.. note::` to format it as note box",
+      "range": {
+        "startLine": 160,
+        "startChar": 3,
+        "endLine": 160,
+        "endChar": 12
+      },
+      "revId": "2b8aa442b2ceb42d1314dae9d158667a90c83866",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35df36cb_5631afa7",
+        "filename": "docs/platform/arm/rse/rse_unit_tests_guidelines.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-19T16:49:03Z",
+      "side": 1,
+      "message": "stray backslash",
+      "range": {
+        "startLine": 162,
+        "startChar": 49,
+        "endLine": 162,
+        "endChar": 50
+      },
+      "revId": "2b8aa442b2ceb42d1314dae9d158667a90c83866",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff7f373e_80d4909d",
+        "filename": "docs/platform/arm/rse/rse_unit_tests_guidelines.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-19T16:49:03Z",
+      "side": 1,
+      "message": "stray dots",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 2
+      },
+      "revId": "2b8aa442b2ceb42d1314dae9d158667a90c83866",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bc2c1d3_59d2af06",
+        "filename": "docs/platform/arm/rse/rse_unit_tests_guidelines.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-19T16:49:03Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 174,
+        "startChar": 2,
+        "endLine": 174,
+        "endChar": 12
+      },
+      "revId": "2b8aa442b2ceb42d1314dae9d158667a90c83866",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a69301c7_94bec317",
+        "filename": "docs/platform/arm/rse/rse_unit_tests_guidelines.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-19T16:49:03Z",
+      "side": 1,
+      "message": "This one should be removed from here",
+      "range": {
+        "startLine": 222,
+        "startChar": 5,
+        "endLine": 222,
+        "endChar": 23
+      },
+      "revId": "2b8aa442b2ceb42d1314dae9d158667a90c83866",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07950572_6424c716",
+        "filename": "platform/ext/target/arm/rse/common/unittests/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-19T16:49:03Z",
+      "side": 1,
+      "message": "Not sure if this version number represents anything in particular? Better to just call it 1.0.0 if not.",
+      "range": {
+        "startLine": 22,
+        "startChar": 12,
+        "endLine": 22,
+        "endChar": 17
+      },
+      "revId": "2b8aa442b2ceb42d1314dae9d158667a90c83866",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6d7b435_3a3fb133",
+        "filename": "platform/ext/target/arm/rse/common/unittests/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-19T16:49:03Z",
+      "side": 1,
+      "message": "Better to use the built-in CMake module to find it: find_package(Ruby)",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 32
+      },
+      "revId": "2b8aa442b2ceb42d1314dae9d158667a90c83866",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4c19312_bded5134",
+        "filename": "platform/ext/target/arm/rse/common/unittests/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-19T16:49:03Z",
+      "side": 1,
+      "message": "find_package(Python3)",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 37
+      },
+      "revId": "2b8aa442b2ceb42d1314dae9d158667a90c83866",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0948ea14_abaf4e00",
+        "filename": "platform/ext/target/arm/rse/common/unittests/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-19T16:49:03Z",
+      "side": 1,
+      "message": "Can we reuse the existing CMSIS lib fetcher with `add_subdirectory(${TFM_ROOT_DIR}/lib/ext/cmsis)`?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 33
+      },
+      "revId": "2b8aa442b2ceb42d1314dae9d158667a90c83866",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f1a3c14_e43d79cd",
+        "filename": "platform/ext/target/arm/rse/common/unittests/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-19T16:49:03Z",
+      "side": 1,
+      "message": "Missing indent",
+      "revId": "2b8aa442b2ceb42d1314dae9d158667a90c83866",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "044f3a14_c36c9ccc",
+        "filename": "platform/ext/target/arm/rse/common/unittests/framework/cmock/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-19T16:49:03Z",
+      "side": 1,
+      "message": "PUBLIC",
+      "range": {
+        "startLine": 29,
+        "startChar": 33,
+        "endLine": 29,
+        "endChar": 42
+      },
+      "revId": "2b8aa442b2ceb42d1314dae9d158667a90c83866",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09a1a10e_96ea89fa",
+        "filename": "platform/ext/target/arm/rse/common/unittests/framework/cmsis/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-19T16:49:03Z",
+      "side": 1,
+      "message": "v6.1.0 is the latest",
+      "range": {
+        "startLine": 12,
+        "startChar": 20,
+        "endLine": 12,
+        "endChar": 26
+      },
+      "revId": "2b8aa442b2ceb42d1314dae9d158667a90c83866",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5386f640_26d9c993",
+        "filename": "platform/ext/target/arm/rse/common/unittests/framework/unity/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-19T16:49:03Z",
+      "side": 1,
+      "message": "PUBLIC",
+      "range": {
+        "startLine": 32,
+        "startChar": 33,
+        "endLine": 32,
+        "endChar": 42
+      },
+      "revId": "2b8aa442b2ceb42d1314dae9d158667a90c83866",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
