@@ -16,6 +16,24 @@
       "message": "secure_fw/partitions/ns_agent_mailbox/tfm_multi_core_mem_check.c references TFM_UNPRIV_CODE, TFM_APP_CODE, and TFM_APP_RW_STACK, none of which seem to exist in the new scripts.",
       "revId": "9500f6035be56350d7d6872b5e3b0cca214e2257",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ebe4d63_c485c4c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-19T17:44:51Z",
+      "side": 1,
+      "message": "True, but I haven\u0027t changed any multicore platforms to use the new link scripts in this patch, so it shouldn\u0027t break them. It should be easy enough to change it to use the PT_XX markers instead, I will push it in a separate patch that also changes psoc64 to the new link script.",
+      "parentUuid": "a337186e_74e0f772",
+      "revId": "9500f6035be56350d7d6872b5e3b0cca214e2257",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
