@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "febaaa8c_adb41a85",
+        "filename": "secure_fw/partitions/protected_storage/crypto/ps_crypto_interface.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-20T10:55:38Z",
+      "side": 1,
+      "message": "This will require a further tweak to the authenticated encryption. Currently the start of the encrypted data is `obj-\u003eheader.info`, so this wouldn\u0027t be included, but I think it needs to be authenticated to prevent an attacker from setting it back to a previous value. I don\u0027t think it has be encrypted, so another option could be to add it as more additional data.",
+      "revId": "d37a1c1d7e92e6d467dd2a6097f9663016de910d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
