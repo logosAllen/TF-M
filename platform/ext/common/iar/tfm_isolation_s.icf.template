@@ -203,7 +203,7 @@ define block TFM_SP_META_PTR_END with alignment = TFM_LINKER_SP_META_PTR_ALIGNME
 {% for partition in partitions %}
     {% if partition.manifest.type == 'APPLICATION-ROT' %}
 /* Position tag: Start of Application RoT partition's private data */
-define block PT_{{partition.manifest.name}}_PRIVATE_DATA_START with alignment = TFM_LINKER_PT_APP_ROT_DATA_ALIGNMENT, size = 0 { };
+define block PT_{{partition.manifest.name}}_PRIVATE_DATA_START with alignment = TFM_LINKER_PT_AROT_PART_PRIVATE_DATA_ALIGNMENT, size = 0 { };
 
 define block ER_{{partition.manifest.name}}_RWZI {
     {% if partition.attr.linker_pattern.library_list %}
@@ -221,7 +221,7 @@ define block ER_{{partition.manifest.name}}_RWZI {
 };
 
 /* Position tag: End of Application RoT partition's private data */
-define block PT_{{partition.manifest.name}}_PRIVATE_DATA_END with alignment = TFM_LINKER_PT_APP_ROT_DATA_ALIGNMENT, size = 0 { };
+define block PT_{{partition.manifest.name}}_PRIVATE_DATA_END with alignment = TFM_LINKER_PT_AROT_PART_PRIVATE_DATA_ALIGNMENT, size = 0 { };
     {% endif %}
 {% endfor %}
 
@@ -257,7 +257,7 @@ define block STACKSEAL with size = STACKSEAL_SIZE { };
 {% for partition in partitions %}
     {% if partition.manifest.type == 'PSA-ROT' %}
 /* Position tag: Start of PSA RoT partition's private data */
-define block PT_{{partition.manifest.name}}_PRIVATE_DATA_START with alignment = TFM_LINKER_PT_PSA_ROT_DATA_ALIGNMENT, size = 0 { };
+define block PT_{{partition.manifest.name}}_PRIVATE_DATA_START with alignment = TFM_LINKER_PT_PROT_PART_PRIVATE_DATA_ALIGNMENT, size = 0 { };
 
 define block ER_{{partition.manifest.name}}_RWZI {
     {% if partition.attr.linker_pattern.library_list %}
@@ -275,7 +275,7 @@ define block ER_{{partition.manifest.name}}_RWZI {
 };
 
 /* Position tag: End of PSA RoT partition's private data */
-define block PT_{{partition.manifest.name}}_PRIVATE_DATA_END with alignment = TFM_LINKER_PT_PSA_ROT_DATA_ALIGNMENT, size = 0 { };
+define block PT_{{partition.manifest.name}}_PRIVATE_DATA_END with alignment = TFM_LINKER_PT_PROT_PART_PRIVATE_DATA_ALIGNMENT, size = 0 { };
     {% endif %}
 {% endfor %}
 

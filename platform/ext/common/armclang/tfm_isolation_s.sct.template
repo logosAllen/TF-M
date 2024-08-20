@@ -250,7 +250,7 @@ LR_CODE S_CODE_START S_CODE_SIZE {
     {% if partition.manifest.type == 'APPLICATION-ROT' %}
 
     /* Position tag: Start of Application RoT partition's private data */
-    PT_{{partition.manifest.name}}_PRIVATE_DATA_START +0 ALIGN TFM_LINKER_PT_APP_ROT_DATA_ALIGNMENT EMPTY 0x0 {
+    PT_{{partition.manifest.name}}_PRIVATE_DATA_START +0 ALIGN TFM_LINKER_PT_AROT_PART_PRIVATE_DATA_ALIGNMENT EMPTY 0x0 {
     }
 
     ER_{{partition.manifest.name}}_RWZI +0 {
@@ -269,7 +269,7 @@ LR_CODE S_CODE_START S_CODE_SIZE {
     }
 
     /* Position tag: End of Application RoT partition's private data */
-    PT_{{partition.manifest.name}}_PRIVATE_DATA_END +0 ALIGN TFM_LINKER_PT_APP_ROT_DATA_ALIGNMENT EMPTY 0x0 {
+    PT_{{partition.manifest.name}}_PRIVATE_DATA_END +0 ALIGN TFM_LINKER_PT_AROT_PART_PRIVATE_DATA_ALIGNMENT EMPTY 0x0 {
     }
 
     {% endif %}
@@ -315,7 +315,7 @@ LR_CODE S_CODE_START S_CODE_SIZE {
     {% if partition.manifest.type == 'PSA-ROT' %}
 
     /* Position tag: Start of PSA RoT partition's private data */
-    PT_{{partition.manifest.name}}_PRIVATE_DATA_START +0 ALIGN TFM_LINKER_PT_PSA_ROT_DATA_ALIGNMENT EMPTY 0x0 {
+    PT_{{partition.manifest.name}}_PRIVATE_DATA_START +0 ALIGN TFM_LINKER_PT_PROT_PART_PRIVATE_DATA_ALIGNMENT EMPTY 0x0 {
     }
 
     ER_{{partition.manifest.name}}_RWZI +0 {
@@ -334,7 +334,7 @@ LR_CODE S_CODE_START S_CODE_SIZE {
     }
 
     /* Position tag: End of PSA RoT partition's private data */
-    PT_{{partition.manifest.name}}_PRIVATE_DATA_END +0 ALIGN TFM_LINKER_PT_PSA_ROT_DATA_ALIGNMENT EMPTY 0x0 {
+    PT_{{partition.manifest.name}}_PRIVATE_DATA_END +0 ALIGN TFM_LINKER_PT_PROT_PART_PRIVATE_DATA_ALIGNMENT EMPTY 0x0 {
     }
 
     {% endif %}
