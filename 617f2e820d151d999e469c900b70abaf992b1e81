@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "253aa9b6_a5057133",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001187
+      },
+      "writtenOn": "2024-08-20T16:34:29Z",
+      "side": 1,
+      "message": "updated commit message, what do you think?",
+      "parentUuid": "668ad0c0_149802af",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 41
+      },
+      "revId": "617f2e820d151d999e469c900b70abaf992b1e81",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7dc6faac_7de3f3f8",
         "filename": "platform/ext/target/arm/rse/common/unittests/native_drivers/atu_rse_drv/test_atu_rse_drv.c",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-19T17:04:21Z",
       "side": 1,
       "message": "It shouldn\u0027t need this header, but does need stdbool.h stddef.h and stdint.h instead",
+      "range": {
+        "startLine": 8,
+        "startChar": 10,
+        "endLine": 8,
+        "endChar": 18
+      },
+      "revId": "617f2e820d151d999e469c900b70abaf992b1e81",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b804332e_b1f357e2",
+        "filename": "platform/ext/target/arm/rse/common/unittests/native_drivers/atu_rse_drv/test_atu_rse_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1001187
+      },
+      "writtenOn": "2024-08-20T16:34:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7dc6faac_7de3f3f8",
       "range": {
         "startLine": 8,
         "startChar": 10,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69a8d6bf_610e219b",
+        "filename": "platform/ext/target/arm/rse/common/unittests/native_drivers/atu_rse_drv/test_atu_rse_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001187
+      },
+      "writtenOn": "2024-08-20T16:34:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "773586a2_1c03b658",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 1
+      },
+      "revId": "617f2e820d151d999e469c900b70abaf992b1e81",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c1215ca_78419e4c",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-08-19T17:04:21Z",
       "side": 1,
       "message": "const",
+      "range": {
+        "startLine": 97,
+        "startChar": 6,
+        "endLine": 97,
+        "endChar": 7
+      },
+      "revId": "617f2e820d151d999e469c900b70abaf992b1e81",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98359bf3_0f27288e",
+        "filename": "platform/ext/target/arm/rse/common/unittests/native_drivers/atu_rse_drv/test_atu_rse_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1001187
+      },
+      "writtenOn": "2024-08-20T16:34:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8c1215ca_78419e4c",
       "range": {
         "startLine": 97,
         "startChar": 6,
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e01a213_5141a775",
+        "filename": "platform/ext/target/arm/rse/common/unittests/native_drivers/atu_rse_drv/test_atu_rse_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001187
+      },
+      "writtenOn": "2024-08-20T16:34:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a16b859a_3d6e99bc",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 1
+      },
+      "revId": "617f2e820d151d999e469c900b70abaf992b1e81",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6b622f1_d39e255b",
@@ -139,6 +259,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca474fde_94955df5",
+        "filename": "platform/ext/target/arm/rse/common/unittests/native_drivers/atu_rse_drv/test_atu_rse_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1001187
+      },
+      "writtenOn": "2024-08-20T16:34:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f6b622f1_d39e255b",
+      "range": {
+        "startLine": 101,
+        "startChar": 12,
+        "endLine": 101,
+        "endChar": 13
+      },
+      "revId": "617f2e820d151d999e469c900b70abaf992b1e81",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab307fdd_a37bad70",
@@ -152,6 +296,30 @@
       "writtenOn": "2024-08-19T17:04:21Z",
       "side": 1,
       "message": "void",
+      "range": {
+        "startLine": 134,
+        "startChar": 31,
+        "endLine": 134,
+        "endChar": 33
+      },
+      "revId": "617f2e820d151d999e469c900b70abaf992b1e81",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "402a05b1_2c2db5a4",
+        "filename": "platform/ext/target/arm/rse/common/unittests/native_drivers/atu_rse_drv/test_atu_rse_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1001187
+      },
+      "writtenOn": "2024-08-20T16:34:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ab307fdd_a37bad70",
       "range": {
         "startLine": 134,
         "startChar": 31,
