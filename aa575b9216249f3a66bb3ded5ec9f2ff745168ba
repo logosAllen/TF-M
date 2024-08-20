@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be98b7d2_957ecdba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-08-20T16:15:27Z",
+      "side": 1,
+      "message": "I have removed the duplicated scripts from the docs tree, as the readme.rst files reference the script in the platform directory directory (plus the docs tree should be reserved for docs only)",
+      "revId": "aa575b9216249f3a66bb3ded5ec9f2ff745168ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
