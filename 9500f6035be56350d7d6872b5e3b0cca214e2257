@@ -52,6 +52,24 @@
       "parentUuid": "8ebe4d63_c485c4c2",
       "revId": "9500f6035be56350d7d6872b5e3b0cca214e2257",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7c82fe2_6ad210b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-20T16:26:55Z",
+      "side": 1,
+      "message": "I\u0027ve pushed a patch for the multi-core platforms here https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/30674. It actually simplifies them a bit, mainly because the meta ptr is now grouped with the other App RoT data.\n\nI only checked that it compiled since I don\u0027t have a PSoC64, so you might want to do a bit more testing.",
+      "parentUuid": "d904133f_44a09215",
+      "revId": "9500f6035be56350d7d6872b5e3b0cca214e2257",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
