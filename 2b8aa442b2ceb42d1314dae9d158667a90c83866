@@ -313,6 +313,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "97095587_df7962dd",
+        "filename": "platform/ext/target/arm/rse/common/unittests/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1001187
+      },
+      "writtenOn": "2024-08-20T09:43:54Z",
+      "side": 1,
+      "message": "We can discard all ARGS to ctest",
+      "range": {
+        "startLine": 143,
+        "startChar": 13,
+        "endLine": 143,
+        "endChar": 16
+      },
+      "revId": "2b8aa442b2ceb42d1314dae9d158667a90c83866",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6e78e1d_632dbf8f",
+        "filename": "platform/ext/target/arm/rse/common/unittests/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1001187
+      },
+      "writtenOn": "2024-08-20T09:43:54Z",
+      "side": 1,
+      "message": "file://${CMAKE_BINARY_DIR}/coverage_report/index.html to link directly to the report",
+      "range": {
+        "startLine": 165,
+        "startChar": 38,
+        "endLine": 165,
+        "endChar": 84
+      },
+      "revId": "2b8aa442b2ceb42d1314dae9d158667a90c83866",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "044f3a14_c36c9ccc",
         "filename": "platform/ext/target/arm/rse/common/unittests/framework/cmock/CMakeLists.txt",
         "patchSetId": 1
