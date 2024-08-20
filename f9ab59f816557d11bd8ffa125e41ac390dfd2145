@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "598fc0c6_4551278d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-08-20T08:31:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d994f6cc_844f2978",
+      "range": {
+        "startLine": 26,
+        "startChar": 24,
+        "endLine": 27,
+        "endChar": 48
+      },
+      "revId": "f9ab59f816557d11bd8ffa125e41ac390dfd2145",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "201e54a6_5818704a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -245,6 +269,30 @@
       "side": 1,
       "message": "thanks a lot",
       "parentUuid": "ca3727d8_63df9cfc",
+      "range": {
+        "startLine": 587,
+        "startChar": 63,
+        "endLine": 587,
+        "endChar": 64
+      },
+      "revId": "f9ab59f816557d11bd8ffa125e41ac390dfd2145",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f4b0a16_5ec2e4d3",
+        "filename": "platform/ext/common/tfm_hal_isolation_v8m.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-08-20T08:31:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bff8f53_c3b0c6c0",
       "range": {
         "startLine": 587,
         "startChar": 63,
