@@ -141,6 +141,30 @@
       },
       "revId": "a8e63db0cf1ce5ec79751b8fdb77c5dd6b3dbbc9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aabf184_fb5de9b2",
+        "filename": "platform/ext/target/arm/musca_b1/cc312/cc3xx_config.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-08-20T16:18:13Z",
+      "side": 1,
+      "message": "https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/30666 this adds support for custom config files. I think next step would be to have a separate patch that enables custom configs when required (out of scope for this present change)",
+      "parentUuid": "e2749766_95dfe3a4",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 2
+      },
+      "revId": "a8e63db0cf1ce5ec79751b8fdb77c5dd6b3dbbc9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
