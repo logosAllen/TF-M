@@ -38,8 +38,7 @@ target_compile_definitions(platform_region_defs
 # attributes.
 target_compile_definitions(platform_region_defs
     INTERFACE
-        TFM_LINKER_APP_ROT_LINKER_DATA_ALIGNMENT=0x2000
-        TFM_LINKER_SP_META_PTR_ALIGNMENT=0x100
+        TFM_LINKER_PT_APP_ROT_DATA_ALIGNMENT=0x2000
 
         # The RAM MPU Region block sizes are calculated manually. The RAM has to be covered
         # with the MPU regions. These regions also have to be the power of 2 and
@@ -60,7 +59,7 @@ target_sources(tfm_s
     $<$<C_COMPILER_ID:GNU>:${CMAKE_CURRENT_SOURCE_DIR}/Device/Source/startup_corstone1000.c>
 )
 target_add_scatter_file(tfm_s
-    $<$<C_COMPILER_ID:GNU>:${CMAKE_BINARY_DIR}/generated/platform/ext/common/gcc/tfm_common_s.ld>
+    $<$<C_COMPILER_ID:GNU>:${CMAKE_BINARY_DIR}/generated/platform/ext/common/gcc/tfm_isolation_s.ld>
 )
 
 target_sources(bl2
