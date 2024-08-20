@@ -93,6 +93,30 @@
       },
       "revId": "4d109f926a8b36937b00716f0f7d9980768bd5e5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f34f3260_a8c6e972",
+        "filename": "secure_fw/partitions/protected_storage/ps_object_system.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-08-20T08:32:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2d344744_fdb68bd8",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 9
+      },
+      "revId": "4d109f926a8b36937b00716f0f7d9980768bd5e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
