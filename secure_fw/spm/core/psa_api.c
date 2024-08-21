@@ -30,6 +30,10 @@
 #include "tfm_psa_call_pack.h"
 #include "tfm_hal_isolation.h"
 
+#ifdef CONFIG_TFM_BACKTRACE_ON_CORE_PANIC
+#include "backtrace.h"
+#endif
+
 void spm_handle_programmer_errors(psa_status_t status)
 {
     if (status == PSA_ERROR_PROGRAMMER_ERROR ||
@@ -346,6 +350,9 @@ psa_status_t tfm_spm_partition_psa_clear(void)
 
 psa_status_t tfm_spm_partition_psa_panic(void)
 {
+#ifdef CONFIG_TFM_BACKTRACE_ON_CORE_PANIC
+    tfm_dump_backtrace("psa_panic");
+#endif
 #ifdef CONFIG_TFM_HALT_ON_CORE_PANIC
     tfm_hal_system_halt();
 #else

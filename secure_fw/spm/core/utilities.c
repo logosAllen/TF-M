@@ -13,9 +13,17 @@
 #include "utilities.h"
 #include "tfm_hal_platform.h"
 
+#ifdef CONFIG_TFM_BACKTRACE_ON_CORE_PANIC
+#include "backtrace.h"
+#endif
+
 void tfm_core_panic(void)
 {
     (void)fih_delay();
+
+#ifdef CONFIG_TFM_BACKTRACE_ON_CORE_PANIC
+    tfm_dump_backtrace("tfm_core_panic");
+#endif
 
 #ifdef CONFIG_TFM_HALT_ON_CORE_PANIC
 

@@ -103,6 +103,7 @@ target_link_libraries(platform_s
         cmsis
         tfm_log_unpriv
         tfm_log
+        $<$<BOOL:${CONFIG_TFM_BACKTRACE_ON_CORE_PANIC}>:tfm_backtrace>
     PRIVATE
         tfm_config
         tfm_spm_defs # For tfm_spm_log.h
