@@ -22,6 +22,30 @@
       },
       "revId": "08fe8b2658502b282f58548d3dddb81efefb58e4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ee5f101_96c8d11c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2024-08-21T12:04:54Z",
+      "side": 1,
+      "message": "TF-M is not always the first application that is started after the reset. For example mcuboot can enable FPU and than start TF-M.",
+      "parentUuid": "4474b88d_2074ad51",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 15
+      },
+      "revId": "08fe8b2658502b282f58548d3dddb81efefb58e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
