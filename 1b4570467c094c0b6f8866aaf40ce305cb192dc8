@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b58f34f9_a60c4a5b",
+        "filename": "lib/tfm_log/src/tfm_log.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-21T10:43:05Z",
+      "side": 1,
+      "message": "I think `tfm_hal_output_spm_log()` is supposed to be used for this to abstract the platform function",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 23
+      },
+      "revId": "1b4570467c094c0b6f8866aaf40ce305cb192dc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5640e72b_fa63f54c",
+        "filename": "lib/tfm_log_unpriv/src/tfm_log_unpriv.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-21T10:43:05Z",
+      "side": 1,
+      "message": "You could put this directly as the parameter to tfm_vprintf",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 36
+      },
+      "revId": "1b4570467c094c0b6f8866aaf40ce305cb192dc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bbc269f_88f19b82",
+        "filename": "lib/tfm_vprintf/src/tfm_vprintf.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-21T10:43:05Z",
+      "side": 1,
+      "message": "This will generate quite a few SVCs for single characters in the unpriv case. You might want to check on a Musca board or FPGA to see if the performance is acceptable. If not, then it could buffer to a small stack-allocated array like tfm_sp_log_raw.c does instead.",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 15
+      },
+      "revId": "1b4570467c094c0b6f8866aaf40ce305cb192dc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6166b2d7_c37f5884",
+        "filename": "lib/tfm_vprintf/src/tfm_vprintf.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-21T10:43:05Z",
+      "side": 1,
+      "message": "It should just be output_char(output_func, c), otherwise when % is used to escape a %, it will print a double % instead of single.",
+      "range": {
+        "startLine": 147,
+        "startChar": 12,
+        "endLine": 148,
+        "endChar": 40
+      },
+      "revId": "1b4570467c094c0b6f8866aaf40ce305cb192dc8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
