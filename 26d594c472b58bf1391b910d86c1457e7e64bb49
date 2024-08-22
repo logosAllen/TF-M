@@ -16,6 +16,24 @@
       "message": "How come it\u0027s not failing on the CI without this change?",
       "revId": "26d594c472b58bf1391b910d86c1457e7e64bb49",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f336fded_25c971b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000889
+      },
+      "writtenOn": "2024-08-22T09:54:27Z",
+      "side": 1,
+      "message": "This code path is for encrypted ITS, maybe it\u0027s not tested in CI? We see this failing internally.",
+      "parentUuid": "40776717_db4763ff",
+      "revId": "26d594c472b58bf1391b910d86c1457e7e64bb49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
