@@ -194,6 +194,24 @@
       "parentUuid": "58504318_bf62faf7",
       "revId": "b1d68d6629524a7c1ffda2e812fe81b985c731ef",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "020ffe51_7f6b9864",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2024-08-22T11:09:17Z",
+      "side": 1,
+      "message": "Because to use swap using scratch mode, you do not define any other options (that file is the one that sets it but here it is being set in cmake), if you add a check for that to the mix then it will fail.\n\nGCC 10 likely doesn\u0027t include those compilation checks, that doesn\u0027t mean there isn\u0027t an issue.\n\nThe stm maintainer is away on vacation, zephyr is blocked so this board needs to be disabled in CI now then they can fix it when they\u0027re back.",
+      "parentUuid": "e20204bf_a253056d",
+      "revId": "b1d68d6629524a7c1ffda2e812fe81b985c731ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
