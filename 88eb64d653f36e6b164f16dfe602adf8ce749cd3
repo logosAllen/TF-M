@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5357a263_0b600d92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001407
+      },
+      "writtenOn": "2024-08-22T14:28:36Z",
+      "side": 1,
+      "message": "It looks like BL2 runs as a Flash binary, which makes it susceptible to someone with physical access multiplexing out the Flash after the bootrom has done the signature check and therefore bypassing Secure Boot on RP2350. This would allow arbitrary code execution for anyone with physical access. It would be better for BL2 to be a packaged SRAM binary, which is stored in Flash, but copied into SRAM by the bootrom before performing the signature check and launching it.\n\nPackaged SRAM binaries can be created by linking the entire binary as if it is just running from SRAM in the linker scripts (including adding `pico_set_binary_type(\u003ctarget_name\u003e no_flash)` to the CMakeLists.txt file, or setting the PICO_NO_FLASH compile definition), and then using `picotool seal` to add appropriate LOAD_MAP metadata so the bootrom knows what to sign and copy to SRAM. I don\u0027t think the SDK functions will work for this as BL2 is created in a separate directory, but you can manually invoke it by adding the following (or something similar) into the pico2 CMakeLists.txt file\n```\npico_init_picotool()\npico_set_binary_type(bl2 no_flash)\nget_target_property(out_dir bl2 RUNTIME_OUTPUT_DIRECTORY)\nadd_custom_target(bl2_packaged ALL\n    COMMAND picotool seal bl2.elf bl2.elf\n    DEPENDS bl2\n    WORKING_DIRECTORY ${out_dir}\n    VERBATIM)\n```",
+      "revId": "88eb64d653f36e6b164f16dfe602adf8ce749cd3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
