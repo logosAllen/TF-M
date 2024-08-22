@@ -33,6 +33,24 @@
       "message": "The stm32 failure needs the st maintainer to look at it who is out of office until september, can we disable this board in CI to allow this to get merged as this is blocking urgent zephyr development work? There\u0027s multiple problems with that stm32 platform and I doubt it\u0027s ever worked, one of the warnings from the build is that it\u0027s trying to access array elements out of bounds for example. @Antonio.deAngelis@arm.com @david.vincze@arm.com",
       "revId": "b1d68d6629524a7c1ffda2e812fe81b985c731ef",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c156eeb6_d0c2f9fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2024-08-22T07:52:16Z",
+      "side": 1,
+      "message": "Supporting evidence: out of bounds array access in `main` without the changes in this PR:\n```\nIn function \u0027boot_initialize_area\u0027,\n    inlined from \u0027boot_read_sectors\u0027 at /tmp/trusted-firmware-m/lib/ext/mcuboot-src/boot/bootutil/src/loader.c:665:10:\n/tmp/trusted-firmware-m/lib/ext/mcuboot-src/boot/bootutil/src/bootutil_priv.h:367:45: warning: array subscript 2 is above array bounds of \u0027struct \u003canonymous\u003e[2][2]\u0027 [-Warray-bounds\u003d]\n  367 | #define BOOT_IMG(state, slot) ((state)-\u003eimgs[BOOT_CURR_IMG(state)][(slot)])\n      |                                ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~\n/tmp/trusted-firmware-m/lib/ext/mcuboot-src/boot/bootutil/src/loader.c:619:23: note: in expansion of macro \u0027BOOT_IMG\u0027\n  619 |         out_sectors \u003d BOOT_IMG(state, BOOT_PRIMARY_SLOT).sectors;\n      |                       ^~~~~~~~\n/tmp/trusted-firmware-m/lib/ext/mcuboot-src/boot/bootutil/src/bootutil_priv.h: In function \u0027boot_read_sectors\u0027:\n/tmp/trusted-firmware-m/lib/ext/mcuboot-src/boot/bootutil/src/bootutil_priv.h:223:7: note: while referencing \u0027imgs\u0027\n  223 |     } imgs[BOOT_IMAGE_NUMBER][BOOT_NUM_SLOTS];\n      |       ^~~~\nIn function \u0027boot_initialize_area\u0027,\n    inlined from \u0027boot_read_sectors\u0027 at /tmp/trusted-firmware-m/lib/ext/mcuboot-src/boot/bootutil/src/loader.c:665:10:\n/tmp/trusted-firmware-m/lib/ext/mcuboot-src/boot/bootutil/src/loader.c:620:27: warning: array subscript 2 is above array bounds of \u0027struct \u003canonymous\u003e[2][2]\u0027 [-Warray-bounds\u003d]\n  620 |         out_num_sectors \u003d \u0026BOOT_IMG(state, BOOT_PRIMARY_SLOT).num_sectors;\n      |                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n/tmp/trusted-firmware-m/lib/ext/mcuboot-src/boot/bootutil/src/bootutil_priv.h: In function \u0027boot_read_sectors\u0027:\n/tmp/trusted-firmware-m/lib/ext/mcuboot-src/boot/bootutil/src/bootutil_priv.h:223:7: note: while referencing \u0027imgs\u0027\n  223 |     } imgs[BOOT_IMAGE_NUMBER][BOOT_NUM_SLOTS];\n      |       ^~~~\n```\nand also a linking failure:\n```\n/usr/lib/gcc/arm-none-eabi/14.1.0/../../../../arm-none-eabi/bin/ld: warning: bin/tfm_s.axf has a LOAD segment with RWX permissions\nMemory region         Used Size  Region Size  %age Used\n           FLASH:      149576 B     252032 B     59.35%\n             RAM:       39640 B        63 KB     61.45%\n         VENEERS:          64 B        896 B      7.14%\ncollect2: error: ld returned 1 exit status\nninja: build stopped: subcommand failed.\n```",
+      "parentUuid": "95dc01c9_bcf8458c",
+      "revId": "b1d68d6629524a7c1ffda2e812fe81b985c731ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
