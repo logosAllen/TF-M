@@ -16,6 +16,23 @@
       "message": "@arthur.she the stm32h573i_dk board is completely broken, please take a look at submit a fix, I can\u0027t see how it\u0027s ever worked. It sets MCUboot mode to overwrite only, plus swap using scratch, plus direct XIP... There can be at most ONE mode, this configuration is completely invalid",
       "revId": "b1d68d6629524a7c1ffda2e812fe81b985c731ef",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95dc01c9_bcf8458c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000552
+      },
+      "writtenOn": "2024-08-22T07:31:42Z",
+      "side": 1,
+      "message": "The stm32 failure needs the st maintainer to look at it who is out of office until september, can we disable this board in CI to allow this to get merged as this is blocking urgent zephyr development work? There\u0027s multiple problems with that stm32 platform and I doubt it\u0027s ever worked, one of the warnings from the build is that it\u0027s trying to access array elements out of bounds for example. @Antonio.deAngelis@arm.com @david.vincze@arm.com",
+      "revId": "b1d68d6629524a7c1ffda2e812fe81b985c731ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
