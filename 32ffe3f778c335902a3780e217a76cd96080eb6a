@@ -51,6 +51,24 @@
       "message": "The default Kconfig and CMake values for XIP_REVERT seems to differ. We could enable XIP_REVERT when XIP is enabled to keep the default behaviour (or modify the default value in KConfig).",
       "revId": "32ffe3f778c335902a3780e217a76cd96080eb6a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85209ebe_aeaac472",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-08-26T15:02:25Z",
+      "side": 1,
+      "message": "You\u0027re right, if the expectation is that when direct_xip is selected, then direct_xip_revert must be selected as well, we need to have some logic in CMake to enforce that.",
+      "parentUuid": "80a45c7e_e17c90e8",
+      "revId": "32ffe3f778c335902a3780e217a76cd96080eb6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ],
   "submitRequirementResults": []
