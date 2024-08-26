@@ -266,6 +266,24 @@
       "parentUuid": "a7977a65_38913912",
       "revId": "b1d68d6629524a7c1ffda2e812fe81b985c731ef",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb0a2596_0cda2fda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2024-08-26T08:23:12Z",
+      "side": 1,
+      "message": "Regarding the upgrade mechanisms of Mcuboot it seems to me that indeed that STM32H5 seems to have an invalid configuration.\n\nFirst of all it should be clear that in Mcuboot only upgrade mechanism may be used. This is written in the documentation but even easier we see that here in the TFM Kconfig options the upgrade mechanisms of Mcuboot are defined as a choice:\nhttps://git.trustedfirmware.org/plugins/gitiles/TF-M/trusted-firmware-m.git/+/refs/heads/main/bl2/ext/mcuboot/Kconfig#68\n\nIn the CMakefile configuration of the STM32H5 the Mcuboot upgrade mechanism is set as SWAP_USING_SCRATCH:\nhttps://git.trustedfirmware.org/plugins/gitiles/TF-M/trusted-firmware-m.git/+/refs/heads/main/platform/ext/target/stm/stm32h573i_dk/config.cmake#14\n\nBut then in the same targets flash_layout.h header they define the overwrite method:\nhttps://git.trustedfirmware.org/plugins/gitiles/TF-M/trusted-firmware-m.git/+/refs/heads/main/platform/ext/target/stm/stm32h573i_dk/include/flash_layout.h#59\n\nThis configuration seems invalid to me as well. Also I see that no other STM32 devices define the upgrade mechanism in the the header file.\n\nI guess the configuration in cmake needs to get propagated to the header? Not really sure if this is the correct solution but the current configuration does seem invalid to me at least.",
+      "parentUuid": "b1d6e6ca_474485e5",
+      "revId": "b1d68d6629524a7c1ffda2e812fe81b985c731ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
