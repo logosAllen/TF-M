@@ -70,6 +70,24 @@
       "parentUuid": "4b52f051_992b6d10",
       "revId": "d068dd44e77f9058e51e16dd0160faa735f00337",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f466e0a8_0ecd2fed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-08-27T10:59:34Z",
+      "side": 1,
+      "message": "Have now updated to catch the panic before we exit the partition and dump the backtrace then. An example of the backtrace we get...\n```\ndiff --git a/secure_fw/partitions/crypto/crypto_init.c b/secure_fw/partitions/crypto/crypto_init.c\nindex 2928bb8e6..dc45c7d7c 100644\n--- a/secure_fw/partitions/crypto/crypto_init.c\n+++ b/secure_fw/partitions/crypto/crypto_init.c\n@@ -319,6 +319,8 @@ static psa_status_t tfm_crypto_engine_init(void)\n     psa_status_t status \u003d PSA_ERROR_GENERIC_ERROR;\n     char *library_info \u003d NULL;\n \n+    psa_panic();\n+\n #if CRYPTO_NV_SEED\n     LOG_INFFMT(\"[INF][Crypto] Provision entropy seed...\\r\\n\");\n     if (tfm_plat_crypto_provision_entropy_seed() !\u003d TFM_CRYPTO_NV_SEED_SUCCESS) {\n```\nGives the following backtrace...\n```\n112     00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n113     00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n114     00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00\n115  - client_id \u003d 278\n116 [ERR] BACKTRACE: START: psa_panic\n117 [ERR] 0: 0x1203ac0a\n118 [ERR] 1: 0x1203ac36\n119 [ERR] 2: 0x1201c7bc\n120 [ERR] 3: 0x120005c8\n121 [ERR] 4: 0x120028d0\n122 [ERR] 5: 0x1201c608\n123 [ERR] BACKTRACE: END: psa_panic\n```",
+      "parentUuid": "cb5c1725_adb4a5e0",
+      "revId": "d068dd44e77f9058e51e16dd0160faa735f00337",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
