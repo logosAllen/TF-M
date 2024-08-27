@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "818098ce_792b4822",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-08-27T12:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3f5864c_eea2044a",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 52
+      },
+      "revId": "134ceb60ae921c1eb6730b57b3606548da209dd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ead9422_e078575d",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-08-27T12:44:54Z",
       "side": 1,
       "message": "I don\u0027t think you meant to update the binary blob here, probably just a mistake when doing git add -u.",
+      "revId": "134ceb60ae921c1eb6730b57b3606548da209dd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3d7e56c_d3b41cd5",
+        "filename": "bl1/bl1_2/bl1_dummy_rotpk.prv",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-08-27T12:50:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ead9422_e078575d",
       "revId": "134ceb60ae921c1eb6730b57b3606548da209dd4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
