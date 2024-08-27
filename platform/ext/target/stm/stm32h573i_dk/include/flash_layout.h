@@ -56,8 +56,12 @@
 /* TFM Partition configuration : end */
 
 /* Flash layout configuration : begin */
-#define MCUBOOT_OVERWRITE_ONLY    /* Defined: the FW installation uses ovewrite method.
-                                      UnDefined: The FW installation uses swap mode. */
+/*#define MCUBOOT_OVERWRITE_ONLY    /* Defined: the FW installation uses ovewrite method.
+                                       UnDefined: The FW installation uses swap mode. Note
+                                       that when defining it, the corresponding value of
+                                       the MCUBOOT_UPGRADE_STRATEGY config item in config.cmake
+                                       must be updated accordingly to OVERWRITE_ONLY for the
+                                       platform */
 
 /*#define MCUBOOT_PRIMARY_ONLY*/   /* Defined: No secondary (download) slot(s),
                                               only primary slot(s) for each image.
