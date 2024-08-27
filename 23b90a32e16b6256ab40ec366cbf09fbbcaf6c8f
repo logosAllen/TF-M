@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e59d1f8_84626e36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-08-27T14:15:59Z",
+      "side": 1,
+      "message": "PS1 was configuring everything to OVERWRITE_ONLY, and passed CI on the stm32h5 board. PS2 is configurng everyhing to SWAP_USING_SCRATCH (i.e. undefine MCUBOOT_OVERWRITE_ONLY).",
+      "revId": "23b90a32e16b6256ab40ec366cbf09fbbcaf6c8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
