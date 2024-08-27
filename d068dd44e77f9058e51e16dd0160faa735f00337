@@ -16,6 +16,24 @@
       "message": "Nice addition! Did you manually verify it?",
       "revId": "d068dd44e77f9058e51e16dd0160faa735f00337",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8fa8757_a6627328",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-08-27T09:49:57Z",
+      "side": 1,
+      "message": "Yes, manually verified and it works correctly within the SPM - when there is a panic in a partition (`tfm_spm_partition_psa_panic`), it unwinds as far as `tfm_arch_thread_fn_call` but no further",
+      "parentUuid": "16a2827e_54213a9f",
+      "revId": "d068dd44e77f9058e51e16dd0160faa735f00337",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
