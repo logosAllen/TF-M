@@ -16,6 +16,24 @@
       "message": "The tfm_hal_device_header.h will include the whole platform\u0027s cmsis definition like core headers and whatever the platform owner included in their cmsis.h file, like base addresses, irq definitions and so on.\nIf this wider include is not necessary, please restrict the scope and include only the cmsis_compiler file.",
       "revId": "26d421711e72c76364497267ec8c66a21067b05c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88271df8_d6cb4a26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000812
+      },
+      "writtenOn": "2024-08-28T15:57:01Z",
+      "side": 1,
+      "message": "This include is only needed because the __NO_RETURN macro, so I would suggest to keep it as is and do not change it.",
+      "parentUuid": "2cfb69ac_0b3524dd",
+      "revId": "26d421711e72c76364497267ec8c66a21067b05c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
