@@ -69,6 +69,41 @@
       "parentUuid": "80a45c7e_e17c90e8",
       "revId": "32ffe3f778c335902a3780e217a76cd96080eb6a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d341fa1a_a57eab0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2024-08-28T17:10:05Z",
+      "side": 1,
+      "message": "Please see this review: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/30802",
+      "parentUuid": "85209ebe_aeaac472",
+      "revId": "32ffe3f778c335902a3780e217a76cd96080eb6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d3fb1dd_b74bdb24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2024-08-28T17:10:05Z",
+      "side": 1,
+      "message": "Note: The check_config addition will be redundant if the https://github.com/mcu-tools/mcuboot/pull/2047 gets merged",
+      "revId": "32ffe3f778c335902a3780e217a76cd96080eb6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ],
   "submitRequirementResults": []
