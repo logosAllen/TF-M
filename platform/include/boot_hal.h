@@ -12,7 +12,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <stdbool.h>
-#include "cmsis_compiler.h"
+#include "tfm_hal_device_header.h"
 
 /* Include header section */
 
