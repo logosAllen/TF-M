@@ -77,6 +77,23 @@ target_compile_definitions(platform_region_defs
         PROVISIONING_VALUES_PADDED_SIZE=${PROVISIONING_VALUES_PADDED_SIZE}
         PROVISIONING_DATA_PADDED_SIZE=${PROVISIONING_DATA_PADDED_SIZE}
 )
+
+if(NOT PLATFORM_DEFAULT_PROVISIONING)
+    add_subdirectory(${PLATFORM_DIR}/ext/common/provisioning_bundle provisioning)
+
+    if(NOT PLATFORM_DEFAULT_PROV_LINKER_SCRIPT)
+        target_add_scatter_file(provisioning_bundle
+            linker_provisioning.ld
+        )
+
+        target_compile_definitions(provisioning_bundle_scatter
+            PRIVATE
+                # u modifier in scatter file is not valid
+                NO_U_MODIFIER=1
+        )
+    endif()
+endif()
+
 #========================= Platform common defs ===============================#
 
 # Specify the location of platform specific build dependencies.
