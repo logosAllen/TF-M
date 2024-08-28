@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1feffa6e_9498bc92",
+        "filename": "docs/platform/arm/rse/index.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001187
+      },
+      "writtenOn": "2024-08-28T12:14:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "586e8295_5aa10c48",
+      "range": {
+        "startLine": 18,
+        "startChar": 34,
+        "endLine": 18,
+        "endChar": 58
+      },
+      "revId": "49cfb45518a7d74fb6fc5fd29785ab10680808f5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ec9aa76_d059595b",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-08-28T12:00:56Z",
       "side": 1,
       "message": "I\u0027d say it\u0027s better to have code changes kept apart from UT additions/changes.",
+      "range": {
+        "startLine": 15,
+        "startChar": 10,
+        "endLine": 15,
+        "endChar": 33
+      },
+      "revId": "49cfb45518a7d74fb6fc5fd29785ab10680808f5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eb61473_ed304943",
+        "filename": "platform/include/boot_hal.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001187
+      },
+      "writtenOn": "2024-08-28T12:14:31Z",
+      "side": 1,
+      "message": "Acknowledged. Moved to 30792",
+      "parentUuid": "2ec9aa76_d059595b",
       "range": {
         "startLine": 15,
         "startChar": 10,
