@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1884fa4_c6ec164c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-08-28T15:11:41Z",
+      "side": 1,
+      "message": "Looks fine as an individual change, but please follow it up with the same for BL1_2 and removal of `bl1/bl1_1/shared_lib/interface/log.h`, as it leaves the repo in a slightly transient state with two types of logging in BL1.",
+      "revId": "072a32052565e3ddcb4546b56cba9acfcaac03dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
