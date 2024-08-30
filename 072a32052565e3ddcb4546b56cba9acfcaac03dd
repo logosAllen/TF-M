@@ -22,6 +22,30 @@
       },
       "revId": "072a32052565e3ddcb4546b56cba9acfcaac03dd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f840535b_881530c4",
+        "filename": "bl1/bl1_2/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-08-30T08:05:44Z",
+      "side": 0,
+      "message": "There are still a few more references which I am yet to tackle here - including in the RSE provisioning code and some platform specific code (corestone). Would you like me to tackle all of these now, or can that come later? I will work on them in the next couple weeks or so",
+      "parentUuid": "2e869ad4_e80e5b09",
+      "range": {
+        "startLine": 18,
+        "startChar": 9,
+        "endLine": 18,
+        "endChar": 16
+      },
+      "revId": "072a32052565e3ddcb4546b56cba9acfcaac03dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
