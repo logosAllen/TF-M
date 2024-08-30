@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9322a84_ea1d8830",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-08-30T12:24:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbed3352_c254c95e",
+      "revId": "0d7962a73265177ba4b5629f31a6051d03462070",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55d0bea3_a3f8a7ae",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-08-29T17:45:07Z",
       "side": 1,
       "message": "It should be possible to replace printf usage with tfm_log.h here as well.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 6
+      },
+      "revId": "0d7962a73265177ba4b5629f31a6051d03462070",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "133b951f_14f9f8ca",
+        "filename": "bl1/bl1_1/bl1_1_shared_symbols.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-08-30T12:24:15Z",
+      "side": 1,
+      "message": "Yes, am currently working on adding support for that but again a much more involved change as have to also add the logging library into the SPM and BL2. Let\u0027s get the BL1 changes in and then I will submit that change as a separate patch",
+      "parentUuid": "55d0bea3_a3f8a7ae",
       "range": {
         "startLine": 21,
         "startChar": 0,
