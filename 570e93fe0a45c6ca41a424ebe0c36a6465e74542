@@ -16,6 +16,24 @@
       "message": "Looks like the CI failure is due to the tfm_log.h header missing in the provisioning target:\n\n    13:30:12  /home/buildslave/workspace/tf-m-build-config/trusted-firmware-m/platform/ext/target/arm/corstone1000/bl1/provisioning.c:15:10: fatal error: tfm_log.h: No such file or directory\n    13:30:12     15 | #include \"tfm_log.h\"\n    13:30:12        |          ^~~~~~~~~~~\n\nIt should be fixed in one of the parent commits.",
       "revId": "570e93fe0a45c6ca41a424ebe0c36a6465e74542",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3591a9d8_85a660a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-09-02T10:42:56Z",
+      "side": 1,
+      "message": "Updated and now CI runs correctly",
+      "parentUuid": "c3632dc9_aa12a6b1",
+      "revId": "570e93fe0a45c6ca41a424ebe0c36a6465e74542",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
