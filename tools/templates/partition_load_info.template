@@ -194,7 +194,7 @@ const struct partition_{{manifest.name|lower}}_load_info_t {{manifest.name|lower
         {
             .mem.start              = (uintptr_t)&REGION_NAME(Image$$, PT_{{manifest.name}}_PRIVATE, _DATA_START$$Base),
             .mem.limit              = (uintptr_t)&REGION_NAME(Image$$, PT_{{manifest.name}}_PRIVATE, _DATA_END$$Base),
-            .attr                   = ASSET_ATTR_READ_WRITE,
+            .attr                   = ASSET_ATTR_NUMBERED_MMIO | ASSET_ATTR_READ_WRITE,
         },
 {% if counter.asset_counter > 0 %}
     {% for region in manifest.mmio_regions %}
