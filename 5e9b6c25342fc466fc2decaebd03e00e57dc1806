@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98b6ae73_6e70b091",
+        "filename": "platform/ext/target/arm/rse/common/nv_counters.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-09-05T14:24:41Z",
+      "side": 1,
+      "message": "These two directives can be removed to combine it into a single RSE_BIT_PROGRAMMABLE_OTP block",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 31
+      },
+      "revId": "5e9b6c25342fc466fc2decaebd03e00e57dc1806",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bcedc1d_f0b634da",
+        "filename": "platform/ext/target/arm/rse/common/nv_counters.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-09-05T14:24:41Z",
+      "side": 1,
+      "message": "The issue with putting this check inside the read_otp_counter() implementation is that tfm_plat_read_nv_counter() would return an error when the counter is at its max value, but that should be a valid case. Only incrementing the counter when it is at its max value should be an error, so I think the check should only be in set_otp_counter().",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 0
+      },
+      "revId": "5e9b6c25342fc466fc2decaebd03e00e57dc1806",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
