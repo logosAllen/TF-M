@@ -33,6 +33,24 @@
       "message": "The common v8m isolation file only supports L1 and L2. So if we drop the L3 support for Musca, we can merge this, otherwise we have to improve the common files and add the L3 support.",
       "revId": "6b4ccf473089ff7da4809964e2a229f136ffb3d0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82c9a63f_c54e5c5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-09-05T12:30:59Z",
+      "side": 1,
+      "message": "Yes, creating a common L1-L3 linker file \u0026 isolation HAL is what https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/30316 does! This change is showing the benefit of the change :)",
+      "parentUuid": "4f1614ed_fc970d3d",
+      "revId": "6b4ccf473089ff7da4809964e2a229f136ffb3d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
