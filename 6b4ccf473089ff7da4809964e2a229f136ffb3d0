@@ -16,6 +16,23 @@
       "message": "Ran the full set of Musca-B1 tests (including isolation L3): https://ci.trustedfirmware.org/view/TF-M/job/tf-m-build-and-test/11025/console\n\nOnly NSOFF configs failed, which are known existing failures.",
       "revId": "6b4ccf473089ff7da4809964e2a229f136ffb3d0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f1614ed_fc970d3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000812
+      },
+      "writtenOn": "2024-09-05T12:25:22Z",
+      "side": 1,
+      "message": "The common v8m isolation file only supports L1 and L2. So if we drop the L3 support for Musca, we can merge this, otherwise we have to improve the common files and add the L3 support.",
+      "revId": "6b4ccf473089ff7da4809964e2a229f136ffb3d0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
