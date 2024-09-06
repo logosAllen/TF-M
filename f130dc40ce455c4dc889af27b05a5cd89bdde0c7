@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7066ace_525e54b6",
+        "filename": "platform/ext/target/arm/rse/common/unittests/common/rse_boot_state/test_rse_boot_state.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-09-06T17:49:58Z",
+      "side": 1,
+      "message": "It shouldn\u0027t be returning these enumeration values if it has int return type (or alternatively it should have enum return type if returning these values is desired). It would be better to fix it rather than enforcing the unwanted behaviour with the tests.",
+      "range": {
+        "startLine": 98,
+        "startChar": 27,
+        "endLine": 98,
+        "endChar": 51
+      },
+      "revId": "f130dc40ce455c4dc889af27b05a5cd89bdde0c7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
