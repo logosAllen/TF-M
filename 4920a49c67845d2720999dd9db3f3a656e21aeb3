@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62b133cc_c14712a1",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2024-09-06T15:18:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "81741103_dfd3885c",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 11
+      },
+      "revId": "4920a49c67845d2720999dd9db3f3a656e21aeb3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b9305f4_cc583b1d",
@@ -95,6 +119,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2303cb13_edc752ed",
+        "filename": "secure_fw/partitions/internal_trusted_storage/flash_fs/its_flash_fs.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2024-09-06T15:18:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "48e2882a_45079afc",
+      "range": {
+        "startLine": 248,
+        "startChar": 35,
+        "endLine": 248,
+        "endChar": 42
+      },
+      "revId": "4920a49c67845d2720999dd9db3f3a656e21aeb3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "208618c7_f5b48397",
@@ -126,6 +174,24 @@
       "side": 1,
       "message": "I forget it.\nPerhaps I can only recall it when the issue is reproduced.",
       "parentUuid": "208618c7_f5b48397",
+      "revId": "4920a49c67845d2720999dd9db3f3a656e21aeb3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "635e6894_b20a6ea6",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2024-09-06T15:18:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c0faf225_58b18e91",
       "revId": "4920a49c67845d2720999dd9db3f3a656e21aeb3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -167,6 +233,30 @@
       "side": 1,
       "message": "Line 130 is a dummy line to make sure all the input arguments are referred inside the function.\nOtherwise, check tools will warn that an argument is defined but not used.",
       "parentUuid": "f68fe28c_15f61571",
+      "range": {
+        "startLine": 124,
+        "startChar": 42,
+        "endLine": 124,
+        "endChar": 57
+      },
+      "revId": "4920a49c67845d2720999dd9db3f3a656e21aeb3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15bd6be5_f7273fc1",
+        "filename": "secure_fw/spm/core/backend_sfn.c",
+        "patchSetId": 24
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2024-09-06T15:18:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "498a1e0f_ed64ca55",
       "range": {
         "startLine": 124,
         "startChar": 42,

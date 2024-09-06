@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee5965fa_13d34ab0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2024-09-06T15:18:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7be71a83_6c8d1e4d",
+      "revId": "594a016da6d4aac25a5c62a02d20c9d803675554",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0aa47dc_66f81006",
@@ -35,6 +53,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f64a7c0c_1222be18",
+        "filename": "secure_fw/partitions/initial_attestation/attest_token.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2024-09-06T15:18:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0aa47dc_66f81006",
+      "revId": "594a016da6d4aac25a5c62a02d20c9d803675554",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c715917_6733f8b0",
@@ -48,6 +84,24 @@
       "writtenOn": "2024-03-12T22:09:27Z",
       "side": 1,
       "message": "Same here\n\nAlso, I guess out_buffer_ptr should be out_buf-\u003eptr?",
+      "revId": "594a016da6d4aac25a5c62a02d20c9d803675554",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a34d17eb_05c1f178",
+        "filename": "secure_fw/partitions/initial_attestation/attest_token.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2024-09-06T15:18:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c715917_6733f8b0",
       "revId": "594a016da6d4aac25a5c62a02d20c9d803675554",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
