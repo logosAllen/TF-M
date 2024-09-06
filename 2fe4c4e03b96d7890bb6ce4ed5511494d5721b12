@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b6157fc_22aabff0",
+        "filename": "platform/ext/target/arm/rse/common/unittests/common/nv_counters/test_nv_counters.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-09-06T15:20:34Z",
+      "side": 1,
+      "message": "This function is called a lot, it\u0027d probably be better not to inline",
+      "range": {
+        "startLine": 22,
+        "startChar": 7,
+        "endLine": 22,
+        "endChar": 13
+      },
+      "revId": "2fe4c4e03b96d7890bb6ce4ed5511494d5721b12",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
