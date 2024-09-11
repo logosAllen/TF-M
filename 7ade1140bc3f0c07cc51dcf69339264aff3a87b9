@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f87b6ae_6bef234d",
+        "filename": "platform/ext/target/arm/rse/common/unittests/bl1/rse_kmu_keys/test_rse_kmu_keys.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1001187
+      },
+      "writtenOn": "2024-09-11T08:27:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e86454d6_9d4a18b9",
+      "range": {
+        "startLine": 783,
+        "startChar": 0,
+        "endLine": 784,
+        "endChar": 26
+      },
+      "revId": "7ade1140bc3f0c07cc51dcf69339264aff3a87b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31362a3c_211df6ff",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-09-10T16:41:56Z",
       "side": 1,
       "message": "void",
+      "range": {
+        "startLine": 1144,
+        "startChar": 42,
+        "endLine": 1144,
+        "endChar": 44
+      },
+      "revId": "7ade1140bc3f0c07cc51dcf69339264aff3a87b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a2dff82_9d455670",
+        "filename": "platform/ext/target/arm/rse/common/unittests/bl1/rse_kmu_keys/test_rse_kmu_keys.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 1144,
+      "author": {
+        "id": 1001187
+      },
+      "writtenOn": "2024-09-11T08:27:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "31362a3c_211df6ff",
       "range": {
         "startLine": 1144,
         "startChar": 42,
