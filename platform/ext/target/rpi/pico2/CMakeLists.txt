@@ -143,6 +143,7 @@ target_include_directories(platform_s
         cmsis_drivers
         partition
         device/config
+        ${PLATFORM_DIR}/..
 )
 
 target_link_libraries(platform_s
@@ -172,6 +173,7 @@ target_sources(platform_s
 
         $<$<OR:$<BOOL:${TFM_S_REG_TEST}>,$<BOOL:${TFM_NS_REG_TEST}>>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
+        $<$<AND:$<BOOL:${ITS_ENCRYPTION}>,$<BOOL:${TFM_PARTITION_INTERNAL_TRUSTED_STORAGE}>>:${PLATFORM_DIR}/ext/common/template/tfm_hal_its_encryption.c>
 )
 
 target_compile_options(platform_s
@@ -185,6 +187,7 @@ target_compile_definitions(platform_s
         PICO_UART_DEFAULT_CRLF=1
         $<$<BOOL:${TEST_NS_FPU}>:TEST_NS_FPU>
         $<$<BOOL:${TEST_S_FPU}>:TEST_S_FPU>
+        $<$<BOOL:${ITS_ENCRYPTION}>:ITS_ENCRYPTION>
 )
 
 target_link_options(platform_s INTERFACE "LINKER:--no-warn-rwx-segments")
