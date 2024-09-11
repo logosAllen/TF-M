@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf72222e_82cd37eb",
+        "filename": "platform/ext/target/arm/drivers/ppc/ppc_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-09-11T16:19:39Z",
+      "side": 1,
+      "message": "I think the idea is that the header is generic enough that other PPC implementations (i.e. SIE-300) can use the same one.",
+      "parentUuid": "50fe9d8c_0ada95f5",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "03895acf749ea03e0c5ea2f02b6a34ecc2e0b8da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7161da52_a13f504e",
         "filename": "platform/ext/target/arm/drivers/ppc/ppc_drv.h",
         "patchSetId": 1
@@ -42,6 +66,144 @@
         "startChar": 45,
         "endLine": 41,
         "endChar": 56
+      },
+      "revId": "03895acf749ea03e0c5ea2f02b6a34ecc2e0b8da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3745eebf_0226fa73",
+        "filename": "platform/ext/target/arm/drivers/ppc/ppc_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-09-11T16:19:39Z",
+      "side": 1,
+      "message": "I think these are leftovers from the previous implementation, replaced by the types below, and can be removed.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 0
+      },
+      "revId": "03895acf749ea03e0c5ea2f02b6a34ecc2e0b8da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b7b09b4_2e6d5a07",
+        "filename": "platform/ext/target/arm/drivers/ppc/ppc_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-09-11T16:19:39Z",
+      "side": 1,
+      "message": "These are now unused",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 79
+      },
+      "revId": "03895acf749ea03e0c5ea2f02b6a34ecc2e0b8da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e1bd1ec_aaa732e7",
+        "filename": "platform/ext/target/arm/drivers/ppc/ppc_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-09-11T16:19:39Z",
+      "side": 1,
+      "message": "These are initialized statically, so they can move to cfg (and data is probably not needed any longer).",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 66
+      },
+      "revId": "03895acf749ea03e0c5ea2f02b6a34ecc2e0b8da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0137c022_f004d98f",
+        "filename": "platform/ext/target/arm/drivers/ppc/ppc_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-09-11T16:19:39Z",
+      "side": 1,
+      "message": "const volatile",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 5
+      },
+      "revId": "03895acf749ea03e0c5ea2f02b6a34ecc2e0b8da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ba8f87d_cf9b4876",
+        "filename": "platform/ext/target/arm/drivers/ppc/ppc_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-09-11T16:19:39Z",
+      "side": 1,
+      "message": "volatile",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 5
+      },
+      "revId": "03895acf749ea03e0c5ea2f02b6a34ecc2e0b8da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "408c69d6_7a32e56a",
+        "filename": "platform/ext/target/arm/drivers/ppc/ppc_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-09-11T16:19:39Z",
+      "side": 1,
+      "message": "volatile",
+      "range": {
+        "startLine": 74,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 5
       },
       "revId": "03895acf749ea03e0c5ea2f02b6a34ecc2e0b8da",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
@@ -72,6 +234,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3d95dc2_e3b23b10",
+        "filename": "platform/ext/target/arm/drivers/ppc/ppc_drv_sie200.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-09-11T16:19:39Z",
+      "side": 1,
+      "message": "Conceptually the device definition is an instantiation of the device structures for a particular platform, so the generic driver code should avoid including it.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 30
+      },
+      "revId": "03895acf749ea03e0c5ea2f02b6a34ecc2e0b8da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e606fe16_350193ed",
+        "filename": "platform/ext/target/arm/drivers/ppc/ppc_drv_sie200.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-09-11T16:19:39Z",
+      "side": 1,
+      "message": "These are unused",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 0
+      },
+      "revId": "03895acf749ea03e0c5ea2f02b6a34ecc2e0b8da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd79e915_1855d038",
+        "filename": "platform/ext/target/arm/drivers/ppc/ppc_drv_sie200.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-09-11T16:19:39Z",
+      "side": 1,
+      "message": "Since there is no initialization to be done, I think it would be better to remove the init function and the \"is_initialized\" state tracking",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 0
+      },
+      "revId": "03895acf749ea03e0c5ea2f02b6a34ecc2e0b8da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe275b30_dcb3763a",
+        "filename": "platform/ext/target/arm/drivers/ppc/ppc_drv_sie200.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-09-11T16:19:39Z",
+      "side": 1,
+      "message": "We should avoid relying on globals in drivers, it should rely on the parameters passed to it. What you could do is add a pointer to `struct ppc_int_regs_t` from `struct ppc_dev_t`, so that this function can access it through the dev pointer. All the different ppc_dev_t instances could share a pointer to the same ppc_int_regs_t.",
+      "range": {
+        "startLine": 128,
+        "startChar": 6,
+        "endLine": 128,
+        "endChar": 18
+      },
+      "revId": "03895acf749ea03e0c5ea2f02b6a34ecc2e0b8da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8785f909_1016b37b",
         "filename": "platform/ext/target/arm/rse/common/device/config/device_cfg.h",
         "patchSetId": 1
@@ -88,6 +342,167 @@
         "startChar": 8,
         "endLine": 48,
         "endChar": 17
+      },
+      "revId": "03895acf749ea03e0c5ea2f02b6a34ecc2e0b8da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27d68292_95793dd7",
+        "filename": "platform/ext/target/arm/rse/common/target_cfg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-09-11T16:19:39Z",
+      "side": 1,
+      "message": "It should be kept as `*const` so that this table is not modifiable and gets placed in ROM.",
+      "range": {
+        "startLine": 134,
+        "startChar": 23,
+        "endLine": 134,
+        "endChar": 24
+      },
+      "revId": "03895acf749ea03e0c5ea2f02b6a34ecc2e0b8da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9f77003_fd819296",
+        "filename": "platform/ext/target/arm/rse/common/target_cfg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-09-11T16:19:39Z",
+      "side": 1,
+      "message": "This needs to be changed to a `enum ppc_error_t` variable (though would be even better if ppc_irq_enable() was changed not to return errors).",
+      "range": {
+        "startLine": 235,
+        "startChar": 8,
+        "endLine": 235,
+        "endChar": 11
+      },
+      "revId": "03895acf749ea03e0c5ea2f02b6a34ecc2e0b8da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7c8135c_033e34b1",
+        "filename": "platform/ext/target/arm/rse/common/target_cfg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-09-11T16:19:39Z",
+      "side": 1,
+      "message": "enum ppc_error_t",
+      "range": {
+        "startLine": 464,
+        "startChar": 4,
+        "endLine": 464,
+        "endChar": 12
+      },
+      "revId": "03895acf749ea03e0c5ea2f02b6a34ecc2e0b8da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3586197_c8c15ce0",
+        "filename": "platform/ext/target/arm/rse/common/target_cfg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-09-11T16:19:39Z",
+      "side": 1,
+      "message": "missing space",
+      "range": {
+        "startLine": 499,
+        "startChar": 46,
+        "endLine": 499,
+        "endChar": 48
+      },
+      "revId": "03895acf749ea03e0c5ea2f02b6a34ecc2e0b8da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faac05dc_4f624a30",
+        "filename": "platform/ext/target/arm/rse/common/target_cfg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-09-11T16:19:39Z",
+      "side": 1,
+      "message": "It should use the `enum ppc_rse_sec_attr_t` values that the driver function expects",
+      "range": {
+        "startLine": 499,
+        "startChar": 52,
+        "endLine": 499,
+        "endChar": 69
+      },
+      "revId": "03895acf749ea03e0c5ea2f02b6a34ecc2e0b8da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "596924b0_34736625",
+        "filename": "platform/ext/target/arm/rse/common/target_cfg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-09-11T16:19:39Z",
+      "side": 1,
+      "message": "missing space",
+      "range": {
+        "startLine": 546,
+        "startChar": 9,
+        "endLine": 546,
+        "endChar": 11
+      },
+      "revId": "03895acf749ea03e0c5ea2f02b6a34ecc2e0b8da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a04314d7_0b4949d8",
+        "filename": "platform/ext/target/arm/rse/common/target_cfg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-09-11T16:19:39Z",
+      "side": 1,
+      "message": "missing space",
+      "range": {
+        "startLine": 546,
+        "startChar": 26,
+        "endLine": 546,
+        "endChar": 28
       },
       "revId": "03895acf749ea03e0c5ea2f02b6a34ecc2e0b8da",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
