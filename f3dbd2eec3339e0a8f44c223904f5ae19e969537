@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e56b77c_218f33ef",
+        "filename": "platform/ext/target/arm/rse/common/unittests/fip_parser/test_fip_parser.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001187
+      },
+      "writtenOn": "2024-09-11T08:27:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "85bc0d22_9850a7b5",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 1
+      },
+      "revId": "f3dbd2eec3339e0a8f44c223904f5ae19e969537",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a21aa675_89d968b5",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-09-10T16:59:26Z",
       "side": 1,
       "message": "Put it on the next line for readability",
+      "range": {
+        "startLine": 70,
+        "startChar": 39,
+        "endLine": 70,
+        "endChar": 41
+      },
+      "revId": "f3dbd2eec3339e0a8f44c223904f5ae19e969537",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b107cd7_5ea0d9d9",
+        "filename": "platform/ext/target/arm/rse/common/unittests/fip_parser/test_fip_parser.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1001187
+      },
+      "writtenOn": "2024-09-11T08:27:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a21aa675_89d968b5",
       "range": {
         "startLine": 70,
         "startChar": 39,
