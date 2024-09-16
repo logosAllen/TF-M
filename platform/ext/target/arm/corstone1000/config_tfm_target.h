@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2022-2024, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -10,6 +10,9 @@
 
 /* Use stored NV seed to provide entropy */
 #define CRYPTO_NV_SEED                         0
+
+/* Use external RNG */
+#define CRYPTO_EXT_RNG                         1
 
 /* Size of output buffer in platform service. */
 #define PLATFORM_SERVICE_OUTPUT_BUFFER_SIZE    256
