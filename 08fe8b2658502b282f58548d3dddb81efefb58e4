@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "556087ba_4040945d",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2024-09-16T17:09:26Z",
+      "side": 1,
+      "message": "Thanks. Fixed.",
+      "parentUuid": "a46dcb29_2da3723b",
+      "range": {
+        "startLine": 257,
+        "startChar": 30,
+        "endLine": 257,
+        "endChar": 41
+      },
+      "revId": "08fe8b2658502b282f58548d3dddb81efefb58e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "738ce056_3a2f0bb5",
         "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
         "patchSetId": 1
@@ -108,6 +132,30 @@
       "writtenOn": "2024-08-21T16:03:27Z",
       "side": 1,
       "message": "I am bit worried this would conflict with the reset value.\n\nI think we need to make a distinction between enable/disable and restoring to its initial values.\nWith this change we would force all platforms to disable FP support, even if it was provided after reset (being unchanged).\n\nSo IMO \"CONFIG_TFM_ENABLE_CP10CP11\u003dOFF\" does not necessarily mean disable to me, given also the fact that you can choose for unprivileged or full-access.\n\nPlease let me know if I\u0027m missing something.",
+      "range": {
+        "startLine": 306,
+        "startChar": 9,
+        "endLine": 306,
+        "endChar": 14
+      },
+      "revId": "08fe8b2658502b282f58548d3dddb81efefb58e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "add4dd64_b51ab70c",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2024-09-16T17:09:26Z",
+      "side": 1,
+      "message": "You are right that it\u0027s possible to setup CP10/CP11 to be accessible by privileged code or privileged/unprivileged code. It means that TF-M requires more fine-tuning of FPU configuration.\n\nOn the other hand TF-M should update settings to the state that is safe from secure point of view because bootloader can leave FPU settings in a state that differs from reset. It means that \"CONFIG_TFM_ENABLE_CP10CP11\u003dOFF\" should be handled by TF-M too.\n\nFor now I can say that we have following states:\n- CONFIG_TFM_ENABLE_CP10CP11\u003dON - enables access to FPU by unprivileged/privileged secure and non-secure code.\n- CONFIG_TFM_ENABLE_CP10CP11\u003dOFF - leaves CPU10/CP11 settings in undefined state which means that it\u0027s not safe from secure point of view because there are vulnerabilities that can be used to access sensitive data via FPU.\n\nThe intention of this patch is to handle undefined state.",
+      "parentUuid": "738ce056_3a2f0bb5",
       "range": {
         "startLine": 306,
         "startChar": 9,
