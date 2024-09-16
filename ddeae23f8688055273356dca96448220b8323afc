@@ -16,6 +16,24 @@
       "message": "Now that this is removed the `PPC_RSE_MAIN0_DEV` etc. definitions can be removed from `cmsis_drivers/config/cmsis_driver_config.h` and the `RTE_PPC_RSE_MAIN0` etc. definitions can be removed from `cmsis_drivers/config/RTE_Device.h`",
       "revId": "ddeae23f8688055273356dca96448220b8323afc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c309922_9d5f353c",
+        "filename": "platform/ext/target/arm/rse/common/cmsis_drivers/Driver_PPC.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001383
+      },
+      "writtenOn": "2024-09-16T18:21:17Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "bcc4fdaf_7cc71a1b",
+      "revId": "ddeae23f8688055273356dca96448220b8323afc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
