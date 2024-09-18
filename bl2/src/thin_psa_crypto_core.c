@@ -187,9 +187,7 @@ psa_status_t psa_hash_setup(psa_hash_operation_t *operation,
 
     status = psa_driver_wrapper_hash_setup(operation, alg);
 
-    if (status != PSA_SUCCESS) {
-        psa_hash_abort(operation);
-    }
+    assert(status == PSA_SUCCESS);
 
     return status;
 }
@@ -211,9 +209,7 @@ psa_status_t psa_hash_update(psa_hash_operation_t *operation,
 
     status = psa_driver_wrapper_hash_update(operation, input, input_length);
 
-    if (status != PSA_SUCCESS) {
-        psa_hash_abort(operation);
-    }
+    assert(status == PSA_SUCCESS);
 
     return status;
 }
