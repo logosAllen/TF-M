@@ -22,8 +22,17 @@
 
 #include "hardware/clocks.h"
 
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+#include "hardware/structs/sio.h"
+#include "hardware/structs/scb.h"
+#include "tfm_multi_core_api.h"
+#endif
+
 #include "stdint.h"
-#include "system_RP2350.h"
+
+/* Do not use __cmsis_start */
+#define __PROGRAM_START
+#include "tfm_hal_device_header.h"
 
 void copy_zero_tables(void) {
     typedef struct {
@@ -59,9 +68,18 @@ void __weak hard_assertion_failure(void) {
     panic("Hard assert");
 }
 
+extern void runtime_init_install_ram_vector_table(void);
+extern uint32_t ram_vector_table[PICO_RAM_VECTOR_TABLE_SIZE];
 
 void runtime_init(void) {
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+    if(sio_hw->cpuid == 0) {
+        scb_hw->vtor = (uintptr_t) ram_vector_table;
+        return;
+    }
+#endif
     copy_zero_tables();
+    runtime_init_install_ram_vector_table();
 
     /* These are already configured by the Secure side, just fill the array */
     clock_set_reported_hz(clk_ref, XOSC_KHZ * KHZ);
@@ -73,3 +91,10 @@ void runtime_init(void) {
 
     SystemInit();
 }
+
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+int32_t tfm_ns_wait_for_s_cpu_ready(void)
+{
+    return tfm_platform_ns_wait_for_s_cpu_ready();
+}
+#endif

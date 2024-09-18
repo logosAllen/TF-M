@@ -378,7 +378,7 @@ SECTIONS
 #endif /* defined(__ARM_ARCH_8M_MAIN__) || defined(__ARM_ARCH_8M_BASE__) || \
         * defined(__ARM_ARCH_8_1M_MAIN__) */
 
-   .ram_vector_table (NOLOAD): {
+   .ram_vector_table (NOLOAD): ALIGN(256) {
         *(.ram_vector_table)
     } > RAM
 
@@ -583,6 +583,8 @@ SECTIONS
 
     PROVIDE(__StackBottom = Image$$ARM_LIB_STACK$$ZI$$Base);
     PROVIDE(__StackTop = Image$$ARM_LIB_STACK$$ZI$$Limit);
+    __StackOneTop = ORIGIN(SCRATCH_X) + LENGTH(SCRATCH_X);
+    __StackOneBottom = __StackOneTop - SIZEOF(.stack1_dummy);
 #endif
 
     ASSERT( __binary_info_header_end - __logical_binary_start <= 1024, "Binary info must be in first 1024 bytes of the binary")

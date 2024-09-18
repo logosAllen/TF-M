@@ -15,6 +15,10 @@
 #include "pico/bootrom.h"
 
 #include "hardware/structs/psm.h"
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+#include "platform_multicore.h"
+#include "hardware/structs/sio.h"
+#endif
 
 #if defined(TFM_PARTITION_SLIH_TEST) || defined(TFM_PARTITION_FLIH_TEST)
 #include "hardware/irq.h"
@@ -57,8 +61,18 @@ const struct memory_region_limits memory_regions = {
 #endif /* BL2 */
 };
 
+extern __NO_RETURN void MemManage_Handler(void);
+extern __NO_RETURN void BusFault_Handler(void);
+extern __NO_RETURN void UsageFault_Handler(void);
+extern __NO_RETURN void SecureFault_Handler(void);
+
 enum tfm_hal_status_t tfm_hal_platform_init(void)
 {
+    NVIC_SetVector(MemoryManagement_IRQn, (uint32_t) MemManage_Handler);
+    NVIC_SetVector(BusFault_IRQn, (uint32_t) BusFault_Handler);
+    NVIC_SetVector(UsageFault_IRQn, (uint32_t) UsageFault_Handler);
+    NVIC_SetVector(SecureFault_IRQn, (uint32_t) SecureFault_Handler);
+
     stdio_init();
 
 #if defined(TFM_PARTITION_SLIH_TEST) || defined(TFM_PARTITION_FLIH_TEST)
@@ -102,10 +116,13 @@ void tfm_hal_system_halt(void)
 {
     __disable_irq();
 
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+    /* Signal Core1 to wait for flash */
+    sio_hw->doorbell_out_set = HALT_DOORBELL_MASK;
+#endif
+
     while (1) {
         __WFE();
     }
-
-    /* TODO halt core1 as well */
 
 }

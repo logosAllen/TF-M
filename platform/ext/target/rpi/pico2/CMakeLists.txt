@@ -161,6 +161,7 @@ target_link_libraries(platform_s
     PRIVATE
         pico_crt0
         pico_rand
+        pico_multicore
         hardware_regs
         hardware_flash
         hardware_uart
@@ -183,6 +184,8 @@ target_sources(platform_s
         $<$<AND:$<BOOL:${ITS_ENCRYPTION}>,$<BOOL:${TFM_PARTITION_INTERNAL_TRUSTED_STORAGE}>>:${PLATFORM_DIR}/ext/common/template/tfm_hal_its_encryption.c>
         $<$<NOT:$<BOOL:${PLATFORM_DEFAULT_OTP}>>:${CMAKE_CURRENT_SOURCE_DIR}/pico2_otp.c>
         $<$<NOT:$<BOOL:${PLATFORM_DEFAULT_NV_COUNTERS}>>:${CMAKE_CURRENT_SOURCE_DIR}/nv_counters.c>
+        $<$<BOOL:${TFM_MULTI_CORE_TOPOLOGY}>:${CMAKE_CURRENT_SOURCE_DIR}/tfm_hal_multi_core.c>
+        $<$<BOOL:${TFM_NS_MAILBOX_API}>:${CMAKE_CURRENT_SOURCE_DIR}/tfm_hal_mailbox.c>
 )
 
 target_compile_options(platform_s
@@ -197,6 +200,7 @@ target_compile_definitions(platform_s
         $<$<BOOL:${TEST_NS_FPU}>:TEST_NS_FPU>
         $<$<BOOL:${TEST_S_FPU}>:TEST_S_FPU>
         $<$<BOOL:${ITS_ENCRYPTION}>:ITS_ENCRYPTION>
+        $<$<BOOL:${TFM_MULTI_CORE_TOPOLOGY}>:TFM_MULTI_CORE_TOPOLOGY>
 )
 
 target_link_options(platform_s INTERFACE "LINKER:--no-warn-rwx-segments")
@@ -265,11 +269,24 @@ target_link_libraries(tfm_spm
         pico_bootrom_headers
 )
 
+#========================= Platform Crypto Keys ===============================#
+
+if (TFM_PARTITION_CRYPTO)
+    target_sources(platform_crypto_keys
+        PRIVATE
+            crypto_keys.c
+    )
+    target_link_libraries(platform_crypto_keys
+        PRIVATE
+            platform_s
+    )
+endif()
+
 #========================= Files for building NS platform =====================#
 
 install(FILES       ${PLATFORM_DIR}/ext/common/test_interrupt.c
                     ${TARGET_PLATFORM_PATH}/cmsis_drivers/Driver_USART_RPI.c
-                    ${TARGET_PLATFORM_PATH}/extra_init.c
+                    ${TARGET_PLATFORM_PATH}/pico-sdk.patch
         DESTINATION ${INSTALL_PLATFORM_NS_DIR})
 
 install(DIRECTORY   ${TARGET_PLATFORM_PATH}/device
@@ -287,6 +304,8 @@ install(FILES       ${TARGET_PLATFORM_PATH}/partition/region_defs.h
                     ${TARGET_PLATFORM_PATH}/partition/flash_layout.h
                     ${TARGET_PLATFORM_PATH}/target_cfg.h
                     ${TARGET_PLATFORM_PATH}/tfm_peripherals_def.h
+                    ${TARGET_PLATFORM_PATH}/platform_multicore.h
+                    ${TARGET_PLATFORM_PATH}/tfm_builtin_key_ids.h
                     ${PLATFORM_DIR}/include/tfm_plat_defs.h
                     ${CMAKE_SOURCE_DIR}/lib/fih/inc/fih.h
         DESTINATION ${INSTALL_PLATFORM_NS_DIR}/include)

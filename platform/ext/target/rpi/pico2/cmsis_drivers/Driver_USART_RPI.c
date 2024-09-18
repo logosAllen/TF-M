@@ -8,6 +8,7 @@
 #include "Driver_USART_RPI.h"
 #include "RTE_Device.h"
 
+
 #if (defined (RTE_USART0) && (RTE_USART0 == 1))
 #define UART_TX_PIN 0
 #define UART_RX_PIN 1

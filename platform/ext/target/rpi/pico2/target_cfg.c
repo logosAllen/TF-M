@@ -33,6 +33,14 @@
                               ACCESSCTRL_NSP)
 #define ACCESSCTRL_S_UNPRIV_C0 (ACCESSCTRL_DBG | ACCESSCTRL_CORE0 |\
                                 ACCESSCTRL_SP | ACCESSCTRL_SU)
+/* Only grant access to Core0 when Multi-core topology is not in use */
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+#define ACCESSCTRL_S_UNPRIV_C0_C1 (ACCESSCTRL_DBG | ACCESSCTRL_CORE0 |\
+                                   ACCESSCTRL_CORE1 | ACCESSCTRL_SP |\
+                                   ACCESSCTRL_SU)
+#else
+#define ACCESSCTRL_S_UNPRIV_C0_C1 ACCESSCTRL_S_UNPRIV_C0
+#endif
 #define ACCESSCTRL_S_PRIV_C0 (ACCESSCTRL_DBG | ACCESSCTRL_CORE0 |\
                               ACCESSCTRL_SP)
 
@@ -178,8 +186,10 @@ void sau_and_idau_cfg(void)
 enum tfm_plat_err_t bus_filter_cfg(void)
 {
     enum tfm_plat_err_t err = TFM_PLAT_ERR_SUCCESS;
-    uint32_t c0_unpriv_periph_offsets[] = {AC_SRAM0,
-                AC_SRAM1, AC_SRAM2, AC_SRAM3, AC_SYSCFG, AC_CLOCKS_BANK_DEFAULT,
+    uint32_t c0_c1_unpriv_periph_offsets[] = {AC_SRAM0,
+                AC_SRAM1, AC_SRAM2, AC_SRAM3};
+    uint8_t nbr_of_c0_c1_unpriv_periphs;
+    uint32_t c0_unpriv_periph_offsets[] = {AC_SYSCFG, AC_CLOCKS_BANK_DEFAULT,
                 AC_RSM, AC_BUSCTRL, AC_OTP, AC_POWMAN, AC_TRNG, AC_XOSC,
                 AC_ROSC, AC_PLL_SYS, AC_PLL_USB, AC_TICKS, AC_XIP_CTRL,
                 AC_XIP_QMI};
@@ -195,6 +205,8 @@ enum tfm_plat_err_t bus_filter_cfg(void)
     uint8_t nbr_of_ns_periphs;
     uint32_t temp_addr;
 
+    nbr_of_c0_c1_unpriv_periphs = sizeof(c0_c1_unpriv_periph_offsets) /
+        sizeof(c0_c1_unpriv_periph_offsets[0]);
     nbr_of_c0_unpriv_periphs = sizeof(c0_unpriv_periph_offsets) /
         sizeof(c0_unpriv_periph_offsets[0]);
     nbr_of_ns_periphs = sizeof(ns_priv_periph_offsets) /
@@ -205,6 +217,16 @@ enum tfm_plat_err_t bus_filter_cfg(void)
 
     accessctrl_hw->gpio_nsmask[0] = 0xFFFFFFFC;
     accessctrl_hw->gpio_nsmask[1] = 0xFF00FFFF;
+
+    /* Peripherals controlled by Secure Core0 and Core1 */
+    for (uint8_t i = 0; i < nbr_of_c0_c1_unpriv_periphs; i++){
+        temp_addr = ACCESSCTRL_BASE + c0_c1_unpriv_periph_offsets[i];
+         REG_RW(temp_addr) = ACCESSCTRL_S_UNPRIV_C0_C1 |
+            ACCESSCTRL_PASSWORD_BITS;
+        if (REG_RW(temp_addr) != ACCESSCTRL_S_UNPRIV_C0_C1) {
+            err = TFM_PLAT_ERR_SYSTEM_ERR;
+        }
+    }
 
     /* Peripherals controlled by Secure Core0 */
     for (uint8_t i = 0; i < nbr_of_c0_unpriv_periphs; i++){

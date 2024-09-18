@@ -17,10 +17,18 @@ else()
 endif()
 
 # Platform-specific configurations
+set(TFM_MULTI_CORE_TOPOLOGY           OFF  CACHE BOOL "Enable Multicore topology")
+if (TFM_MULTI_CORE_TOPOLOGY)
+    set(TFM_NS_MAILBOX_API                ON)
+    set(TFM_PARTITION_NS_AGENT_MAILBOX    ON)
+    set(TFM_NS_CUSTOM_API                 ON)
+else()
+    set(TFM_NS_MAILBOX_API                OFF)
+    set(TFM_PARTITION_NS_AGENT_MAILBOX    OFF)
+    set(TFM_NS_CUSTOM_API                 OFF)
+endif()
 
 set(CONFIG_TFM_USE_TRUSTZONE          ON)
-set(TFM_MULTI_CORE_TOPOLOGY           OFF)
-
 set(MCUBOOT_USE_PSA_CRYPTO            ON               CACHE BOOL      "Enable the cryptographic abstraction layer to use PSA Crypto APIs")
 set(MCUBOOT_SIGNATURE_TYPE            "EC-P256"        CACHE STRING    "Algorithm to use for signature validation [RSA-2048, RSA-3072, EC-P256, EC-P384]")
 set(MCUBOOT_HW_KEY                    OFF              CACHE BOOL      "Whether to embed the entire public key in the image metadata instead of the hash only")
@@ -37,3 +45,5 @@ set(ITS_ENCRYPTION                      ON           CACHE BOOL      "Enable aut
 set(PLATFORM_DEFAULT_NV_SEED            OFF          CACHE BOOL      "Use default NV seed implementation.")
 set(PLATFORM_DEFAULT_OTP                OFF          CACHE BOOL      "Use trusted on-chip flash to implement OTP memory")
 set(PLATFORM_DEFAULT_NV_COUNTERS        OFF          CACHE BOOL      "Use default nv counter implementation.")
+
+set(PLATFORM_DEFAULT_CRYPTO_KEYS        OFF          CACHE BOOL      "Use default crypto keys implementation.")

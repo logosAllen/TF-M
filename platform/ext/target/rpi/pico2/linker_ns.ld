@@ -47,6 +47,16 @@ SECTIONS
         __end__ = .;
     } > FLASH
 
+#if defined(NS_VECTOR_ALLOCATED_SIZE)
+    ASSERT(. <= ADDR(.vectors) + NS_VECTOR_ALLOCATED_SIZE, ".vectors section size overflow.")
+    . = ADDR(.vectors) + NS_VECTOR_ALLOCATED_SIZE;
+#endif
+
+    .CORE1_ENTRY : ALIGN(4)
+    {
+        KEEP (*(.core1_ns_entry*))
+    }
+
     .PICO_RESET : ALIGN(4)
     {
         KEEP (*(.binary_info_header))
@@ -94,9 +104,9 @@ SECTIONS
         LONG (__etext)
         LONG (__data_start__)
         LONG ((__data_end__ - __data_start__) / 4)
-        LONG (DEFINED(__etext2) ? __etext2 : 0)
-        LONG (DEFINED(__data2_start__) ? __data2_start__ : 0)
-        LONG (DEFINED(__data2_start__) ? ((__data2_end__ - __data2_start__) / 4) : 0)
+        LONG (__etext2)
+        LONG (__data2_start__)
+        LONG ((__data2_end__ - __data2_start__) / 4)
         __copy_table_end__ = .;
 
         /* .zero.table */
@@ -104,8 +114,8 @@ SECTIONS
         __zero_table_start__ = .;
         LONG (__bss_start__)
         LONG ((__bss_end__ - __bss_start__) / 4)
-        LONG (DEFINED(__bss2_start__) ? __bss2_start__ : 0)
-        LONG (DEFINED(__bss2_start__) ? ((__bss2_end__ - __bss2_start__) / 4) : 0)
+        LONG (__bss2_start__)
+        LONG ((__bss2_end__ - __bss2_start__) / 4)
         __zero_table_end__ = .;
 
         KEEP(*(.init))
@@ -152,32 +162,46 @@ SECTIONS
     } > FLASH
     __binary_info_end = .;
 
-    __etext = ALIGN(4);
+    __etext2 = ALIGN(4);
 
-    .data : AT (__etext)
+    .data : AT (__etext2)
     {
-        __data_start__ = .;
+        __data2_start__ = .;
         *(vtable)
         *(.data*)
 
         KEEP(*(.jcr*))
         . = ALIGN(4);
         /* All data end */
-        __data_end__ = .;
+        __data2_end__ = .;
+    } > RAM
 
+    /* Pico crt0.S copies the __data_start__-__data_end__ region, but we handle
+     * that in our runtime_init */
+     __etext = 0;
+     __data_start__ = 0;
+     __data_end__ = 0;
+
+    .ram_vector_table (NOLOAD): ALIGN(256)  {
+        *(.ram_vector_table)
     } > RAM
 
     .bss :
     {
         . = ALIGN(4);
-        __bss_start__ = .;
+        __bss2_start__ = .;
         *(.bss*)
         *(COMMON)
         . = ALIGN(4);
-        __bss_end__ = .;
+        __bss2_end__ = .;
     } > RAM
 
-    bss_size = __bss_end__ - __bss_start__;
+    /* Pico crt0.S zeros the __bss_start__-__bss_end__ region, but we handle
+     * that in our runtime_init */
+     __bss_start__ = 0;
+     __bss_end__ = 0;
+
+    bss_size = __bss2_end__ - __bss2_start__;
 
     .heap : ALIGN(8)
     {

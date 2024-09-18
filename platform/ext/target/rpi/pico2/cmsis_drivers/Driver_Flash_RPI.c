@@ -11,6 +11,11 @@
 
 #include "armv8m_mpu.h"
 
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+#include "platform_multicore.h"
+#include "hardware/structs/sio.h"
+#endif
+
 #if (RTE_FLASH0)
 
 #define PICO_FLASH_PAGE_SIZE        0x100        /* 256B */
@@ -46,13 +51,30 @@ static inline uint32_t __save_disable_irq(void)
 {
     uint32_t result = 0;
 
+    /* Claim lock of Flash */
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+    while(!*FLASH_SPINLOCK);
+#endif
     __ASM volatile ("mrs %0, primask \n cpsid i" : "=r" (result) :: "memory");
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+    /* Signal Core1 to wait for flash */
+    sio_hw->doorbell_out_set = FLASH_DOORBELL_MASK;
+    if (CORE1_RUNNING)
+    {
+        /* Wait for Core1 to clear doorbell */
+        while(sio_hw->doorbell_out_set & FLASH_DOORBELL_MASK);
+    }
+#endif
     return result;
 }
 
 static inline void __restore_irq(uint32_t status)
 {
     __ASM volatile ("msr primask, %0" :: "r" (status) : "memory");
+    /* Release lock of Flash */
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+    *FLASH_SPINLOCK = 0x1;
+#endif
 }
 
 /* This function must be placed in RAM, so when MPU configuration is saved and

@@ -11,6 +11,7 @@
 
 #include "hardware/irq.h"
 #include "common_target_cfg.h"
+#include "tfm_hal_device_header.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -18,12 +19,13 @@ extern "C" {
 
 /*
  * Quantized default IRQ priority, the value is:
- * (Number of configurable priority) / 4: (1UL << __NVIC_PRIO_BITS) / 4
+ * (Number of configurable priority) / 2: (1UL << __NVIC_PRIO_BITS) / 4
  */
-// TODO: Check
-#define DEFAULT_IRQ_PRIORITY    (1UL << (__NVIC_PRIO_BITS - 2))
 
-#define TFM_TIMER0_IRQ           (TIMER0_IRQ_0)
+#define DEFAULT_IRQ_PRIORITY     (1UL << (__NVIC_PRIO_BITS - 2))
+
+#define TFM_TIMER0_IRQ           (TIMER0_IRQ_0_IRQn)
+#define MAILBOX_IRQ               SIO_IRQ_FIFO_NS_IRQn
 
 #define FF_TEST_UART_IRQ         (UART0_IRQ)
 extern void FF_TEST_UART_IRQ_Handler(void);

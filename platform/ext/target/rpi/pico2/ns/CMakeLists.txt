@@ -49,6 +49,11 @@ target_link_libraries(platform_ns_init
         hardware_clocks
 )
 
+target_compile_definitions(platform_ns_init
+    INTERFACE
+        $<$<BOOL:${TFM_MULTI_CORE_TOPOLOGY}>:TFM_MULTI_CORE_TOPOLOGY>
+)
+
 # Note: This should be Private and in tfm_ns_scatter
 target_compile_definitions(platform_region_defs
     INTERFACE
@@ -104,6 +109,7 @@ target_include_directories(device_definition
 
 target_sources(platform_ns
     PRIVATE
+        $<$<BOOL:${TFM_NS_MAILBOX_API}>:platform_ns_mailbox.c>
         cmsis_drivers/Driver_USART_RPI.c
         ${PLATFORM_DIR}/ext/target/arm/drivers/usart/cmsdk/uart_cmsdk_drv.c
 )
@@ -125,6 +131,7 @@ target_link_libraries(platform_ns
     PRIVATE
         device_definition
         pico_crt0
+        $<$<BOOL:${TFM_MULTI_CORE_TOPOLOGY}>:pico_multicore>
         hardware_regs
         hardware_flash
         hardware_uart
@@ -136,4 +143,38 @@ target_compile_definitions(platform_ns
         PICO_UART_DEFAULT_CRLF=1
         CMSIS_device_header=<RP2350.h>
         PICO_DEFAULT_TIMER=1
+        $<$<BOOL:${TFM_MULTI_CORE_TOPOLOGY}>:TFM_MULTI_CORE_TOPOLOGY>
 )
+
+if (TFM_NS_CUSTOM_API)
+    target_sources(tfm_api_ns PRIVATE
+        ${INTERFACE_SRC_DIR}/os_wrapper/tfm_ns_interface_rtos.c
+    )
+
+    add_library(tfm_api_ns_custom INTERFACE)
+
+    target_sources(tfm_api_ns_custom
+        INTERFACE
+            tfm_custom_psa_ns_api.c
+    )
+
+    target_link_libraries(tfm_api_ns_custom
+        INTERFACE
+            ${INTERFACE_SRC_DIR}/../lib/s_veneers.o
+    )
+
+    target_link_libraries(tfm_api_ns
+        PRIVATE
+            tfm_api_ns_custom
+            os_wrapper
+    )
+
+    # lib parth
+    set(APP_LIB_DIR                  ${CMAKE_CURRENT_LIST_DIR}/../../../../../lib)
+
+    target_sources(RTX_OS
+        INTERFACE
+            # Provide TZ context management stub to RTOS if protected by Trustzone
+            ${APP_LIB_DIR}/nsid_manager/tz_shim_layer.c
+    )
+endif()

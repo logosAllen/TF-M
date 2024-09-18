@@ -12,6 +12,11 @@
 #include "hardware/gpio.h"
 #include "hardware/uart.h"
 
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+#include "platform_multicore.h"
+#include "hardware/structs/sio.h"
+#endif
+
 #ifndef ARG_UNUSED
 #define ARG_UNUSED(arg)  (void)arg
 #endif
@@ -64,6 +69,21 @@ typedef struct {
 //   Functions
 //
 
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+static inline void spinlock_claim()
+{
+    /* Reading a spinlock register attempts to claim it, returning nonzero
+        * if the claim was successful and 0 if unsuccessful */
+    while(!*UART_SPINLOCK);
+}
+
+static inline void spinlock_release()
+{
+    /* Writing to a spinlock register releases it */
+    *UART_SPINLOCK = 0x1u;
+}
+#endif
+
 static ARM_DRIVER_VERSION ARM_USART_GetVersion(void)
 {
   return DriverVersion;
@@ -111,12 +131,18 @@ static inline int32_t ARM_USARTx_Send(UARTx_Resources *uart_dev,
                                       const void *data,
                                       uint32_t num)
 {
-    const uint8_t *p_data = (const uint8_t *)data;
+    const uint8_t *p_data;
 
     if ((data == NULL) || (num == 0U)) {
         /* Invalid parameters */
         return ARM_DRIVER_ERROR_PARAMETER;
     }
+
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+    spinlock_claim();
+#endif
+
+    p_data = (const uint8_t *)data;
 
     /* Resets previous TX counter */
     uart_dev->tx_nbr_bytes = 0;
@@ -137,6 +163,9 @@ static inline int32_t ARM_USARTx_Send(UARTx_Resources *uart_dev,
     if (uart_dev->cb_event != NULL) {
         uart_dev->cb_event(ARM_USART_EVENT_SEND_COMPLETE);
     }
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+    spinlock_release();
+#endif
 
     return ARM_DRIVER_OK;
 }
@@ -144,12 +173,17 @@ static inline int32_t ARM_USARTx_Send(UARTx_Resources *uart_dev,
 static inline int32_t ARM_USARTx_Receive(UARTx_Resources *uart_dev,
                                          void *data, uint32_t num)
 {
-    uint8_t *p_data = (uint8_t *)data;
+    uint8_t *p_data;
 
     if ((data == NULL) || (num == 0U)) {
         // Invalid parameters
         return ARM_DRIVER_ERROR_PARAMETER;
     }
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+    spinlock_claim();
+#endif
+
+    p_data = (uint8_t *)data;
 
     /* Resets previous RX counter */
     uart_dev->rx_nbr_bytes = 0;
@@ -167,7 +201,9 @@ static inline int32_t ARM_USARTx_Receive(UARTx_Resources *uart_dev,
     if (uart_dev->cb_event != NULL) {
         uart_dev->cb_event(ARM_USART_EVENT_RECEIVE_COMPLETE);
     }
-
+#ifdef TFM_MULTI_CORE_TOPOLOGY
+    spinlock_release();
+#endif
     return ARM_DRIVER_OK;
 }
 

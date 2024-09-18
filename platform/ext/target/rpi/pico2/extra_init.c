@@ -70,6 +70,23 @@ void runtime_run_initializers(void) {
     runtime_run_initializers_from(&__preinit_array_start);
 }
 
+// We keep the per-core initializers in the standard __preinit_array so a standard C library
+// initialization will fo the core 0 initialization, however we also want to be able to find
+// them after the fact so that we can run them on core 1. Per core initializers have sections
+// __preinit_array.ZZZZZ.nnnnn i.e. the ZZZZZ sorts below all the standard __preinit_array.nnnnn
+// values, and then we sort within the ZZZZZ.
+//
+// We create a dummy initializer in __preinit_array.YYYYY (between the standard initializers
+// and the per core initializers), so we find the first per core initializer. Whilst we could
+// have done this via an entry in the linker script, we want to preserve backwards compatibility
+// with RP2040 custom linker scripts.
+static void first_per_core_initializer(void) {}
+PICO_RUNTIME_INIT_FUNC(first_per_core_initializer, "YYYYY");
+
+void runtime_run_per_core_initializers(void) {
+    runtime_run_initializers_from(&__pre_init_first_per_core_initializer);
+}
+
 extern uint32_t __vectors_start__;
 extern uint32_t __INITIAL_SP;
 extern uint32_t __STACK_LIMIT;

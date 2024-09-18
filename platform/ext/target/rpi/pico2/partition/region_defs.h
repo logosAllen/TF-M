@@ -89,6 +89,8 @@
    well, which increases the standard size, resulting a failed check in linker
    script */
 //#define S_CODE_VECTOR_TABLE_SIZE    (0x110)
+/* This is used instead of the above */
+#define NS_VECTOR_ALLOCATED_SIZE 0x124
 
 /* Non-secure regions */
 #define NS_IMAGE_PRIMARY_AREA_OFFSET \
@@ -97,6 +99,9 @@
 #define NS_CODE_START   ((XIP_BASE) + (NS_IMAGE_PRIMARY_AREA_OFFSET))
 #define NS_CODE_SIZE    (IMAGE_NS_CODE_SIZE)
 #define NS_CODE_LIMIT   (NS_CODE_START + NS_CODE_SIZE - 1)
+
+/* Entry point of Core1 */
+#define NS_CODE_CORE1_START (NS_CODE_START + NS_VECTOR_ALLOCATED_SIZE)
 
 #define NS_DATA_OVERALL_SIZE         (0x40000)
 
