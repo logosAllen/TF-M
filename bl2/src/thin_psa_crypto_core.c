@@ -187,9 +187,7 @@ psa_status_t psa_hash_setup(psa_hash_operation_t *operation,
 
     status = psa_driver_wrapper_hash_setup(operation, alg);
 
-    if (status != PSA_SUCCESS) {
-        psa_hash_abort(operation);
-    }
+    assert(status == PSA_SUCCESS);
 
     return status;
 }
@@ -211,9 +209,7 @@ psa_status_t psa_hash_update(psa_hash_operation_t *operation,
 
     status = psa_driver_wrapper_hash_update(operation, input, input_length);
 
-    if (status != PSA_SUCCESS) {
-        psa_hash_abort(operation);
-    }
+    assert(status == PSA_SUCCESS);
 
     return status;
 }
@@ -368,7 +364,7 @@ psa_status_t mbedtls_to_psa_error(int ret)
     }
 }
 
-#if defined(MBEDTLS_PSA_CRYPTO_EXTERNAL_RNG)
+#if 0//defined(MBEDTLS_PSA_CRYPTO_EXTERNAL_RNG)
 int mbedtls_psa_get_random(void *p_rng,
                            unsigned char *output,
                            size_t output_size)
@@ -465,6 +461,7 @@ psa_status_t psa_verify_hash_builtin(
     return PSA_ERROR_NOT_SUPPORTED;
 }
 
+#if 0
 /* Required when Mbed TLS backend converts from PSA to Mbed TLS native */
 mbedtls_ecp_group_id mbedtls_ecc_group_from_psa(psa_ecc_family_t family,
                                                 size_t bits)
@@ -544,6 +541,7 @@ mbedtls_ecp_group_id mbedtls_ecc_group_from_psa(psa_ecc_family_t family,
 
     return MBEDTLS_ECP_DP_NONE;
 }
+#endif
 
 /* We don't need the full driver wrapper, we know the key is already a public key */
 psa_status_t psa_driver_wrapper_export_public_key(
