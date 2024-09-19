@@ -260,6 +260,30 @@
       },
       "revId": "08fe8b2658502b282f58548d3dddb81efefb58e4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b265b1e3_5ab4e2f3",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-09-19T15:36:13Z",
+      "side": 1,
+      "message": "True.\nI am not questioning the security aspects.\n\nAll I\u0027m saying is that if a platform option is set to CONFIG_TFM_ENABLE_CP10CP11\u003dOFF, currently that means - implicitly or not - that their default values in those register are ok.\n\nWith your patch, we explicitly turn them off, which is a change in functionality we cannot assume correct for all platforms.\nIf we add a CONFIG_TFM_DISABLE_CP10CP11 (or whatever we want to call it), then we give platform owners a choice to leave their settings as-is or to arbitrarily turn off the FPU.\n\nHope that makes sense..",
+      "parentUuid": "81b5f0f6_5e65d5ca",
+      "range": {
+        "startLine": 306,
+        "startChar": 9,
+        "endLine": 306,
+        "endChar": 14
+      },
+      "revId": "08fe8b2658502b282f58548d3dddb81efefb58e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
