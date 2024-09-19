@@ -236,6 +236,30 @@
       },
       "revId": "08fe8b2658502b282f58548d3dddb81efefb58e4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81b5f0f6_5e65d5ca",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2024-09-19T12:07:54Z",
+      "side": 1,
+      "message": "But on the other hand it will be much easier assume that \"do nothing\" by default is ok, because it means that I don\u0027t need to take care of other platforms. :)",
+      "parentUuid": "efde2a00_7e7659dc",
+      "range": {
+        "startLine": 306,
+        "startChar": 9,
+        "endLine": 306,
+        "endChar": 14
+      },
+      "revId": "08fe8b2658502b282f58548d3dddb81efefb58e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
