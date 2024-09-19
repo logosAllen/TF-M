@@ -119,6 +119,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ce60031_213a5d7b",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v6m_v7m.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-09-19T10:15:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "556087ba_4040945d",
+      "range": {
+        "startLine": 257,
+        "startChar": 30,
+        "endLine": 257,
+        "endChar": 41
+      },
+      "revId": "08fe8b2658502b282f58548d3dddb81efefb58e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "738ce056_3a2f0bb5",
@@ -156,6 +180,30 @@
       "side": 1,
       "message": "You are right that it\u0027s possible to setup CP10/CP11 to be accessible by privileged code or privileged/unprivileged code. It means that TF-M requires more fine-tuning of FPU configuration.\n\nOn the other hand TF-M should update settings to the state that is safe from secure point of view because bootloader can leave FPU settings in a state that differs from reset. It means that \"CONFIG_TFM_ENABLE_CP10CP11\u003dOFF\" should be handled by TF-M too.\n\nFor now I can say that we have following states:\n- CONFIG_TFM_ENABLE_CP10CP11\u003dON - enables access to FPU by unprivileged/privileged secure and non-secure code.\n- CONFIG_TFM_ENABLE_CP10CP11\u003dOFF - leaves CPU10/CP11 settings in undefined state which means that it\u0027s not safe from secure point of view because there are vulnerabilities that can be used to access sensitive data via FPU.\n\nThe intention of this patch is to handle undefined state.",
       "parentUuid": "738ce056_3a2f0bb5",
+      "range": {
+        "startLine": 306,
+        "startChar": 9,
+        "endLine": 306,
+        "endChar": 14
+      },
+      "revId": "08fe8b2658502b282f58548d3dddb81efefb58e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86ed4c0d_11f1c2db",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-09-19T10:15:28Z",
+      "side": 1,
+      "message": "Agree.\nLet me try to rephrase my main concern though.\n\nCurrently we have two options, \u0027enable\u0027 or \u0027don\u0027t touch\u0027:\nCONFIG_TFM_ENABLE_CP10CP11\u003dON \u003d\u003e enables access to FPU by unprivileged/privileged secure and non-secure code.\nCONFIG_TFM_ENABLE_CP10CP11\u003dOFF \u003d\u003e FPU state is left untouched\n\nWith your change, we remove the \u0027don\u0027t touch\u0027 option which, in some platform it may be the desired condition, where the FPU state is well known/controlled and there are no security implications.\n\nIf we want to forcibly \u0027turn off\u0027 CP10CP11 then it should come through another build option. Whether we want to add a new ON/OFF option or extend the current one to a variable I don\u0027t have a strong opinion.\n\nThe way I see it is along the lines below:\n\n```\nvoid tfm_arch_config_extensions(void)\n{\n#if defined(CONFIG_TFM_ENABLE_CP10CP11)\n    /*\n     * Enable SPE privileged and unprivileged access to the FP Extension.\n     * Note: On Armv8-M, if Non-secure access to the FPU is needed, Secure\n     * access to the FPU must be enabled first in order to avoid No Coprocessor\n     * (NOCP) usage fault when a Non-secure to Secure service call is\n     * interrupted while CONTROL.FPCA\u003d1 is set by Non-secure. This is needed\n     * even if SPE will not use the FPU directly.\n     */\n    SCB-\u003eCPACR |\u003d (3U \u003c\u003c 10U*2U)     /* enable CP10 full access */\n                  | (3U \u003c\u003c 11U*2U);  /* enable CP11 full access */\n    __DSB();\n    __ISB();\n    /*\n     * Permit Non-secure access to the Floating-point Extension.\n     * Note: It is still necessary to set CPACR_NS to enable the FP Extension\n     * in the NSPE. This configuration is left to NS privileged software.\n     */\n    SCB-\u003eNSACR |\u003d SCB_NSACR_CP10_Msk | SCB_NSACR_CP11_Msk;\n#else\n    /* CP10CP11 status left untouched */\n#endif /* defined(CONFIG_TFM_ENABLE_CP10CP11) */\n\n#if defined(CONFIG_TFM_DISABLE_CP10CP11)\n    /*\n     * Disable privileged and unprivileged access to the FP Extension for SPE and\n     * NSPE located on the same core.\n     */\n    SCB-\u003eCPACR    \u0026\u003d ~((3U \u003c\u003c 10U*2U)     /* disable CP10 full access for SPE */\n                     | (3U \u003c\u003c 11U*2U));   /* disable CP11 full access for SPE */\n    SCB_NS-\u003eCPACR \u0026\u003d ~((3U \u003c\u003c 10U*2U)     /* disable CP10 full access for NSPE */\n                     | (3U \u003c\u003c 11U*2U));   /* disable CP11 full access for NSPE */\n    __DSB();\n    __ISB();\n    /* Disable Non-secure access to the Floating-point Extension. */\n    SCB-\u003eNSACR \u0026\u003d ~(SCB_NSACR_CP10_Msk | SCB_NSACR_CP11_Msk);\n#else\n    /* CP10CP11 status left untouched */\n#endif /* defined(CONFIG_TFM_DISABLE_CP10CP11) */\n}\n```\n\nThat is, in your platform you can set CONFIG_TFM_DISABLE_CP10CP11\u003dON while other platforms do not need to change anything and their behavior is unchanged.\n\nEssentially, with the above, there will be three valid options to choose from:\n - enable\n - don\u0027t touch, default\n - disable\n Clearly there\u0027s a combination that\u0027s not valid and will need to be ruled out at build time.\n \nHope that helps.",
+      "parentUuid": "add4dd64_b51ab70c",
       "range": {
         "startLine": 306,
         "startChar": 9,
