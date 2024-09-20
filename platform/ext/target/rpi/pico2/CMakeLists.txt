@@ -94,6 +94,13 @@ if(NOT PLATFORM_DEFAULT_PROVISIONING)
     endif()
 endif()
 
+if(TFM_PARTITION_CRYPTO)
+    target_include_directories(platform_crypto_keys
+        PRIVATE
+            ${CMAKE_CURRENT_LIST_DIR}
+    )
+endif()
+
 #========================= Platform common defs ===============================#
 
 # Specify the location of platform specific build dependencies.
@@ -174,6 +181,8 @@ target_sources(platform_s
         $<$<OR:$<BOOL:${TFM_S_REG_TEST}>,$<BOOL:${TFM_NS_REG_TEST}>>:${CMAKE_CURRENT_SOURCE_DIR}/plat_test.c>
         $<$<BOOL:${TFM_PARTITION_PLATFORM}>:${CMAKE_CURRENT_SOURCE_DIR}/services/src/tfm_platform_system.c>
         $<$<AND:$<BOOL:${ITS_ENCRYPTION}>,$<BOOL:${TFM_PARTITION_INTERNAL_TRUSTED_STORAGE}>>:${PLATFORM_DIR}/ext/common/template/tfm_hal_its_encryption.c>
+        $<$<NOT:$<BOOL:${PLATFORM_DEFAULT_OTP}>>:${CMAKE_CURRENT_SOURCE_DIR}/pico2_otp.c>
+        $<$<NOT:$<BOOL:${PLATFORM_DEFAULT_NV_COUNTERS}>>:${CMAKE_CURRENT_SOURCE_DIR}/nv_counters.c>
 )
 
 target_compile_options(platform_s
@@ -199,6 +208,8 @@ if(BL2)
         PRIVATE
             cmsis_drivers/Driver_Flash_RPI_bl2.c
             cmsis_drivers/Driver_USART_RPI.c
+            $<$<NOT:$<BOOL:${PLATFORM_DEFAULT_OTP}>>:${CMAKE_CURRENT_SOURCE_DIR}/pico2_otp.c>
+            $<$<NOT:$<BOOL:${PLATFORM_DEFAULT_NV_COUNTERS}>>:${CMAKE_CURRENT_SOURCE_DIR}/nv_counters.c>
     )
 
     target_link_libraries(platform_bl2
@@ -231,6 +242,12 @@ if(BL2)
             PICO_UART_DEFAULT_CRLF=1
             CMSIS_device_header=<RP2350.h>
     )
+
+    target_include_directories(bl2
+        PRIVATE
+            ${CMAKE_CURRENT_LIST_DIR}
+)
+
 endif()
 
 #========================= tfm_spm ============================================#
