@@ -42,6 +42,7 @@ struct tfm_ns_mailbox_client_id_info {
     {% if partition.manifest.ns_agent %}
         {% set irq_count = partition.manifest.irqs|count %}
 extern const struct tfm_ns_mailbox_client_id_info ns_mailbox_client_id_info[{{irq_count}}];
+extern void *ns_mailbox_client_id_range_owner[{{irq_count}}];
     {% endif %}
 {% endfor %}
 
