@@ -661,6 +661,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e228830c_f8d19426",
+        "filename": "platform/ext/target/arm/rse/common/device/config/device_cfg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001383
+      },
+      "writtenOn": "2024-09-23T14:05:07Z",
+      "side": 1,
+      "message": "The following defines are to show if a given PPC is being used in the platform. This one would be to show if PPCs at all are being used, to enable the compilation of the Interrupt Register pointers, which are shared among all the PPCs.",
+      "parentUuid": "8785f909_1016b37b",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 17
+      },
+      "revId": "03895acf749ea03e0c5ea2f02b6a34ecc2e0b8da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27d68292_95793dd7",
         "filename": "platform/ext/target/arm/rse/common/target_cfg.c",
         "patchSetId": 1
