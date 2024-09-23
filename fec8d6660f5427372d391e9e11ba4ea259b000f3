@@ -89,6 +89,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b814d81b_47e1b7e8",
+        "filename": "interface/include/ns_mailbox_client_id.h.template",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2024-09-23T11:56:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7a3c967e_81538780",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 12
+      },
+      "revId": "fec8d6660f5427372d391e9e11ba4ea259b000f3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0798163e_5a1cc48a",
@@ -244,6 +268,30 @@
       "side": 1,
       "message": "it\u0027s a good practice to initialize vars when you need them.\nno big deal but if we initialize and the fail we wasted cycles and it would be easier to follow IMO.\nnothing wrong with the functionality :)",
       "parentUuid": "a4e449ba_5a580f66",
+      "range": {
+        "startLine": 42,
+        "startChar": 11,
+        "endLine": 42,
+        "endChar": 68
+      },
+      "revId": "fec8d6660f5427372d391e9e11ba4ea259b000f3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac543917_f64bf43e",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/tfm_multi_core_client_id.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2024-09-23T11:56:48Z",
+      "side": 1,
+      "message": "I got your point.\nWell, imo, it could be a very little overhead. ARRAY_SIZE() is completed by sizeof()s. The the value is actually calculated in compile time and stored in a data section.\nIn assemble code, when the nr_ranges is used, the value is loaded into a register from the data section. IIUC, there is actually no \"initialization step\".",
+      "parentUuid": "38721d4d_e210bbdb",
       "range": {
         "startLine": 42,
         "startChar": 11,
