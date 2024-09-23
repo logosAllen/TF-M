@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32181b1d_c0dd96d3",
+        "filename": "platform/ext/target/arm/rse/tc/tc2/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-09-23T13:56:26Z",
+      "side": 1,
+      "message": "Does this imply that seeing this option to OFF, must mean that RSE_SUPPORT_ROM_LIB_RELOCATION is ON? Are there checks on this two options somewhere, or can they have indepedent values? from the description, it seems the values depend on each other",
+      "range": {
+        "startLine": 13,
+        "startChar": 62,
+        "endLine": 13,
+        "endChar": 147
+      },
+      "revId": "0dade258302decc01af18c11e1e015fa63543d97",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
