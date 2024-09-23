@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bb3e8d0_034c4b80",
+        "filename": "platform/ext/target/arm/drivers/ppc/ppc_drv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001383
+      },
+      "writtenOn": "2024-09-23T14:02:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3151531c_87f0b2c5",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 1
+      },
+      "revId": "3cb5635383b187fc281966fd45dc06b18faa7ab1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47004ee2_4fa42f6b",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-09-17T16:07:02Z",
       "side": 1,
       "message": "I noticed that for some platforms these register blocks are called something different to `sacfg` and `nsacfg`, so to make it more platform-agnostic, it\u0027d be better to rename these to just `p_ns_ppc` etc. (See e.g. platform/ext/target/arm/musca_b1/Native_Driver/ppc_sse200_drv.h where this is the case).",
+      "range": {
+        "startLine": 41,
+        "startChar": 23,
+        "endLine": 41,
+        "endChar": 28
+      },
+      "revId": "3cb5635383b187fc281966fd45dc06b18faa7ab1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7755f77f_818356a5",
+        "filename": "platform/ext/target/arm/drivers/ppc/ppc_drv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001383
+      },
+      "writtenOn": "2024-09-23T14:02:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47004ee2_4fa42f6b",
       "range": {
         "startLine": 41,
         "startChar": 23,
@@ -64,6 +112,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69bc43da_b421b948",
+        "filename": "platform/ext/target/arm/drivers/ppc/ppc_drv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001383
+      },
+      "writtenOn": "2024-09-23T14:02:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1f19028_53ca0295",
+      "revId": "3cb5635383b187fc281966fd45dc06b18faa7ab1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3a62f6f_5ee1075b",
@@ -77,6 +143,30 @@
       "writtenOn": "2024-09-17T16:07:02Z",
       "side": 1,
       "message": "const",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 5
+      },
+      "revId": "3cb5635383b187fc281966fd45dc06b18faa7ab1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55d994d6_bd1dce9d",
+        "filename": "platform/ext/target/arm/drivers/ppc/ppc_drv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001383
+      },
+      "writtenOn": "2024-09-23T14:02:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3a62f6f_5ee1075b",
       "range": {
         "startLine": 51,
         "startChar": 4,
@@ -110,6 +200,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "449223ec_d54a0dc4",
+        "filename": "platform/ext/target/arm/drivers/ppc/ppc_drv.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1001383
+      },
+      "writtenOn": "2024-09-23T14:02:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f32b2243_ff1171a9",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 54
+      },
+      "revId": "3cb5635383b187fc281966fd45dc06b18faa7ab1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acceaebe_d3a86729",
@@ -123,6 +237,30 @@
       "writtenOn": "2024-09-17T16:07:02Z",
       "side": 1,
       "message": "Add `static` as it no longer needs to be extern",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 1
+      },
+      "revId": "3cb5635383b187fc281966fd45dc06b18faa7ab1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5644d7ca_bf78323f",
+        "filename": "platform/ext/target/arm/rse/common/device/source/device_definition.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001383
+      },
+      "writtenOn": "2024-09-23T14:02:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acceaebe_d3a86729",
       "range": {
         "startLine": 84,
         "startChar": 0,
@@ -156,6 +294,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49f6fade_f6167a70",
+        "filename": "platform/ext/target/arm/rse/common/target_cfg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1001383
+      },
+      "writtenOn": "2024-09-23T14:02:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64128ac9_f5be87ee",
+      "range": {
+        "startLine": 477,
+        "startChar": 46,
+        "endLine": 477,
+        "endChar": 48
+      },
+      "revId": "3cb5635383b187fc281966fd45dc06b18faa7ab1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "877f6697_670b4c8b",
@@ -169,6 +331,30 @@
       "writtenOn": "2024-09-17T16:07:02Z",
       "side": 1,
       "message": "Align the function parameters with the one on the line above",
+      "range": {
+        "startLine": 499,
+        "startChar": 36,
+        "endLine": 499,
+        "endChar": 40
+      },
+      "revId": "3cb5635383b187fc281966fd45dc06b18faa7ab1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d80b5025_cabcdf56",
+        "filename": "platform/ext/target/arm/rse/common/target_cfg.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1001383
+      },
+      "writtenOn": "2024-09-23T14:02:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "877f6697_670b4c8b",
       "range": {
         "startLine": 499,
         "startChar": 36,
