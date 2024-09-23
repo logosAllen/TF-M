@@ -105,6 +105,9 @@ static uint32_t query_state(const struct thread_t *p_thrd, uint32_t *p_retval)
              */
             *p_retval = (uint32_t)p_pt->p_replied->replied_value;
             if (p_pt->p_replied->status == TFM_HANDLE_STATUS_TO_FREE) {
+                if (spm_validate_connection(p_pt->p_replied) != PSA_SUCCESS) {
+                    tfm_core_panic();
+                }
                 spm_free_connection(p_pt->p_replied);
             }
             p_pt->p_replied = NULL;

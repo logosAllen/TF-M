@@ -305,8 +305,6 @@ psa_status_t tfm_spm_partition_psa_reply(psa_handle_t msg_handle,
      * the connection handle immediately.
      */
     if (delete_connection) {
-        handle->status = TFM_HANDLE_STATUS_IDLE;
-
         spm_free_connection(handle);
     }
 
