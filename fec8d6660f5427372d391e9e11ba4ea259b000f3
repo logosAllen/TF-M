@@ -304,6 +304,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f2c38847_140b04c4",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/tfm_multi_core_client_id.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-09-23T13:47:27Z",
+      "side": 1,
+      "message": "Even better reason for having it next to where it\u0027s used :)\nThanks",
+      "parentUuid": "ac543917_f64bf43e",
+      "range": {
+        "startLine": 42,
+        "startChar": 11,
+        "endLine": 42,
+        "endChar": 68
+      },
+      "revId": "fec8d6660f5427372d391e9e11ba4ea259b000f3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f36c433_663ec910",
         "filename": "secure_fw/partitions/ns_agent_mailbox/tfm_multi_core_client_id.c",
         "patchSetId": 3
