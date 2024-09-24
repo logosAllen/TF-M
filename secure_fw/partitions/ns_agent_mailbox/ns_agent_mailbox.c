@@ -9,6 +9,11 @@
 
 #include "async.h"
 #include "config_tfm.h"
+/*
+ * ns_agent_mailbox_signal_utils.h shall be included after config_tfm.h,
+ * to make sure platform specific signal handling overrides the general one.
+ */
+#include "ns_agent_mailbox_signal_utils.h"
 #include "psa/service.h"
 #include "psa_manifest/ns_agent_mailbox.h"
 #include "tfm_hal_mailbox.h"
