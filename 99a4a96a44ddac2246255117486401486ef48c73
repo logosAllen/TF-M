@@ -94,6 +94,30 @@
       },
       "revId": "99a4a96a44ddac2246255117486401486ef48c73",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bf99cc0_7451eecb",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/tfm_multi_core_client_id.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-09-24T15:48:52Z",
+      "side": 1,
+      "message": "hmm.. that would be for a different reason I guess",
+      "parentUuid": "32a88d4b_2be03252",
+      "range": {
+        "startLine": 42,
+        "startChar": 21,
+        "endLine": 42,
+        "endChar": 68
+      },
+      "revId": "99a4a96a44ddac2246255117486401486ef48c73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
