@@ -1,0 +1,95 @@
+/*
+ * Copyright (c) 2024, Arm Limited. All rights reserved.
+ *
+ * SPDX-License-Identifier: BSD-3-Clause
+ *
+ */
+/***********{{utilities.donotedit_warning}}***********/
+#ifndef __NS_MAILBOX_SIGNAL_UTILS_H__
+#define __NS_MAILBOX_SIGNAL_UTILS_H__
+
+#include <stdbool.h>
+#include <stdint.h>
+#include "psa_manifest/ns_agent_mailbox.h"
+#include "psa/service.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+/**********************************************************************/
+/* Defines the handling of NS Mailbox signals                         */
+/**********************************************************************/
+{% for partition in partitions %}
+    {% if partition.manifest.ns_agent %}
+        {% if partition.manifest.irqs %}
+static void mailbox_enable_interrupts(void)
+{
+            {% for irq in partition.manifest.irqs %}
+                {% if partition.manifest.psa_framework_version == 1.0 %}
+    psa_irq_enable({{"%s"|format(irq.signal)}});
+                {% else %}
+    psa_irq_enable({{"%s"|format(irq.name + "_SIGNAL")}});
+                {% endif %}
+            {% endfor %}
+}
+
+static bool mailbox_signal_is_active(psa_signal_t signals)
+{
+    psa_signal_t mailbox_signals = (psa_signal_t)0x0;
+    psa_signal_t fake_signal = (psa_signal_t)0x0;
+
+    mailbox_signals = \
+            {% for irq in partition.manifest.irqs %}
+                {% if partition.manifest.psa_framework_version == 1.0 %}
+                    {{"%s"|format(irq.signal)}} | \
+                {% else %}
+                    {{"%s"|format(irq.name + "_SIGNAL")}} | \
+                {% endif %}
+            {% endfor %}
+                    fake_signal;
+
+    if (signals & mailbox_signals) {
+        return true;
+    }
+
+    return false;
+}
+
+static psa_signal_t mailbox_signal_get_active(psa_signal_t signals)
+{
+            {% for irq in partition.manifest.irqs %}
+                {% if partition.manifest.psa_framework_version == 1.0 %}
+    if (signals & {{"%s"|format(irq.signal)}}) {
+        return {{"%s"|format(irq.signal)}};
+                {% else %}
+    if (signals & {{"%s"|format(irq.name + "_SIGNAL")}}) {
+        return {{"%s"|format(irq.name + "_SIGNAL")}};
+                {% endif %}
+    }
+            {% endfor %}
+
+    return (psa_signal_t)0x0;
+}
+        {% endif %}
+    {% endif %}
+{% endfor %}
+
+#ifndef MAILBOX_ENABLE_INTERRUPTS
+#define MAILBOX_ENABLE_INTERRUPTS() \
+            mailbox_enable_interrupts()
+#endif
+#ifndef MAILBOX_SIGNAL_IS_ACTIVE
+#define MAILBOX_SIGNAL_IS_ACTIVE(signals) \
+            mailbox_signal_is_active(signals)
+#endif
+#ifndef MAILBOX_SIGNAL_GET_ACTIVE
+#define MAILBOX_SIGNAL_GET_ACTIVE(signals) \
+            mailbox_signal_get_active(signals)
+#endif
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* NS_MAILBOX_SIGNAL_UTILS_H__ */
