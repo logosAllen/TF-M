@@ -189,6 +189,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3457e02e_8e1c2f6c",
+        "filename": "secure_fw/partitions/protected_storage/ps_object_system.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-09-24T20:43:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0c126c28_4c68b037",
+      "range": {
+        "startLine": 277,
+        "startChar": 12,
+        "endLine": 277,
+        "endChar": 34
+      },
+      "revId": "e95197aa8b16137b01e438ca89a0dd67c84952d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58cb1708_13d1bea5",
@@ -283,6 +307,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29d3afb4_ead5076c",
+        "filename": "secure_fw/partitions/protected_storage/ps_object_system.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-09-24T20:43:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c2e9a05c_fb719c58",
+      "range": {
+        "startLine": 315,
+        "startChar": 13,
+        "endLine": 315,
+        "endChar": 29
+      },
+      "revId": "e95197aa8b16137b01e438ca89a0dd67c84952d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c57b0a04_a0a33bcc",
@@ -320,6 +368,30 @@
       "side": 1,
       "message": "I\u0027ve done a fair amount of refactoring in this version, including pulling some common code from this function and ps_object_create() into a new function. I also fixed up some of the error paths. My whole patch set keeps this function at 109 lines (including comments, blank lines, etc). It does add some complexity.\n\nI tried to identify other blocks that could be factored out into stand-alone functions, but it\u0027s pretty difficult to do that and avoid repeating code that is needed to handle (some) errors as well as the success path.",
       "parentUuid": "c57b0a04_a0a33bcc",
+      "range": {
+        "startLine": 461,
+        "startChar": 13,
+        "endLine": 461,
+        "endChar": 28
+      },
+      "revId": "e95197aa8b16137b01e438ca89a0dd67c84952d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad2a71c8_7fe84134",
+        "filename": "secure_fw/partitions/protected_storage/ps_object_system.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-09-24T20:43:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "48bd8a12_9f2d3087",
       "range": {
         "startLine": 461,
         "startChar": 13,
