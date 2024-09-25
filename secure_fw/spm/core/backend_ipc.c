@@ -8,6 +8,7 @@
  *
  */
 
+#include <stdbool.h>
 #include <stdint.h>
 #include "aapcs_local.h"
 #include "async.h"
@@ -225,7 +226,7 @@ psa_status_t backend_messaging(struct connection_t *p_connection)
     return ret;
 }
 
-psa_status_t backend_replying(struct connection_t *handle, int32_t status)
+psa_status_t backend_replying(struct connection_t *handle, int32_t status, bool *reference_retained)
 {
     struct partition_t *client = handle->p_client;
 
@@ -240,6 +241,8 @@ psa_status_t backend_replying(struct connection_t *handle, int32_t status)
      *    - Currently, this is used for mailbox multi-core technology.
      */
     UNI_LIST_INSERT_AFTER(client, handle, p_replied);
+
+    *reference_retained = true;
 
     return backend_assert_signal(handle->p_client, ASYNC_MSG_REPLY);
 }
