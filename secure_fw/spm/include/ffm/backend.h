@@ -1,5 +1,8 @@
 /*
  * Copyright (c) 2021-2023, Arm Limited. All rights reserved.
+ * Copyright (c) 2024 Cypress Semiconductor Corporation (an Infineon
+ * company) or an affiliate of Cypress Semiconductor Corporation. All rights
+ * reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -8,6 +11,7 @@
 #ifndef __BACKEND_H__
 #define __BACKEND_H__
 
+#include <stdbool.h>
 #include <stdint.h>
 #include "spm.h"
 #include "tfm_arch.h"
@@ -42,8 +46,13 @@ psa_status_t backend_messaging(struct connection_t *p_connection);
 /*
  * Runtime model-specific message replying.
  * Return the connection handle or the acked status code.
+ * *reference_retained is set to true if the function retains
+ * a reference to the connection, in which case the caller must not
+ * free it. In this case, if the caller has no further use for the connection,
+ * it should set the status to TFM_HANDLE_STATUS_TO_FREE and the
+ * backend will free the connection when the backend no longer needs it.
  */
-psa_status_t backend_replying(struct connection_t *handle, int32_t status);
+psa_status_t backend_replying(struct connection_t *handle, int32_t status, bool *reference_retained);
 
 /**
  * \brief Set the wait signal pattern in current partition.
