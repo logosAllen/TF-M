@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2021-2024, Arm Limited. All rights reserved.
- * Copyright (c) 2022-2023 Cypress Semiconductor Corporation (an Infineon
+ * Copyright (c) 2022-2024 Cypress Semiconductor Corporation (an Infineon
  * company) or an affiliate of Cypress Semiconductor Corporation. All rights
  * reserved.
  *
@@ -8,6 +8,7 @@
  *
  */
 
+#include <stdbool.h>
 #include <stdint.h>
 #include "compiler_ext_defs.h"
 #include "current.h"
@@ -71,9 +72,11 @@ psa_status_t backend_messaging(struct connection_t *p_connection)
     return status;
 }
 
-psa_status_t backend_replying(struct connection_t *handle, int32_t status)
+psa_status_t backend_replying(struct connection_t *handle, int32_t status bool *reference_retained)
 {
     SET_CURRENT_COMPONENT(handle->p_client);
+
+    *reference_retained = false;
 
     /*
      * Returning a value here is necessary, because 'psa_reply' is absent
