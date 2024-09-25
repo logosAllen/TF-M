@@ -8,6 +8,7 @@
  *
  */
 
+#include <stdbool.h>
 #include <stdint.h>
 #include "async.h"
 #include "bitops.h"
@@ -188,6 +189,7 @@ psa_status_t tfm_spm_partition_psa_reply(psa_handle_t msg_handle,
     psa_status_t ret = PSA_SUCCESS;
     struct critical_section_t cs_assert = CRITICAL_SECTION_STATIC_INIT;
     bool delete_connection = false;
+    bool defer_delete = false;
 
     /* It is a fatal error if message handle is invalid */
     handle = spm_msg_handle_to_connection(msg_handle);
@@ -258,10 +260,7 @@ psa_status_t tfm_spm_partition_psa_reply(psa_handle_t msg_handle,
              */
             update_caller_outvec_len(handle);
             if (SERVICE_IS_STATELESS(service->p_ldinf->flags)) {
-                handle->status = TFM_HANDLE_STATUS_TO_FREE;
-#if CONFIG_TFM_SPM_BACKEND_SFN == 1
                 delete_connection = true;
-#endif /* CONFIG_TFM_SPM_BACKEND_SFN == 1 */
             }
         } else {
             tfm_core_panic();
@@ -284,29 +283,33 @@ psa_status_t tfm_spm_partition_psa_reply(psa_handle_t msg_handle,
      * involved.
      */
     CRITICAL_SECTION_ENTER(cs_assert);
-    ret = backend_replying(handle, ret);
+    ret = backend_replying(handle, ret, &defer_delete);
     CRITICAL_SECTION_LEAVE(cs_assert);
 
-    /*
-     * When IPC model is using the asynchronous agent API, retain the handle
-     * until the response has been collected by the agent.
-     */
-#if CONFIG_TFM_SPM_BACKEND_IPC == 1
-    if (IS_NS_AGENT_MAILBOX(handle->p_client->p_ldinf)) {
-        return ret;
+    if (defer_delete) {
+        /* Flag the connection as needing deletion when the backend is done with it */
+        if (delete_connection) {
+            handle->status = TFM_HANDLE_STATUS_TO_FREE;
+	}
+
+        /*
+         * When IPC model is using the asynchronous agent API, retain the handle
+         * until the response has been collected by the agent.
+         */
+        if (IS_NS_AGENT_MAILBOX(handle->p_client->p_ldinf)) {
+            return ret;
+        }
     }
-#endif
 
     if (handle->status != TFM_HANDLE_STATUS_TO_FREE) {
         handle->status = TFM_HANDLE_STATUS_IDLE;
     }
+
     /*
      * When the asynchronous agent API is not used or when in SFN model, free
      * the connection handle immediately.
      */
-    if (delete_connection) {
-        handle->status = TFM_HANDLE_STATUS_IDLE;
-
+    if (delete_connection && !defer_delete) {
         spm_free_connection(handle);
     }
 
