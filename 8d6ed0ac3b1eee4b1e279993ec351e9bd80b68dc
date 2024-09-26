@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eaa4da1_943de140",
+        "filename": "platform/ext/target/arm/corstone1000/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-09-26T09:32:08Z",
+      "side": 1,
+      "message": "I believe this should be done for all targets, not just for corstone1000. This means it shouldn\u0027t be fixed here but in the CMakeLists.txt file of libpsaadac.\n\nPlus, if you manually specify the config files, then I don\u0027t think there is a need to link against psa_crypto_library_config target which is just the same:\n\nadd_library(psa_crypto_library_config INTERFACE)\ntarget_compile_definitions(psa_crypto_library_config\n    INTERFACE\n        MBEDTLS_PSA_CRYPTO_CONFIG_FILE\u003d\"${TFM_MBEDCRYPTO_PSA_CRYPTO_CONFIG_PATH}\"\n        MBEDTLS_CONFIG_FILE\u003d\"${TFM_MBEDCRYPTO_CONFIG_PATH}\"\n)\n\nAlso note that, as far as I understand, psa runs in the context of BL2, hence it should link against whatever PSA config is done for the BL2 stage rather than runtime config.",
+      "range": {
+        "startLine": 416,
+        "startChar": 0,
+        "endLine": 425,
+        "endChar": 5
+      },
+      "revId": "8d6ed0ac3b1eee4b1e279993ec351e9bd80b68dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
