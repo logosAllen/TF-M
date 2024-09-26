@@ -57,9 +57,18 @@
 #endif
 #endif /* MCUBOOT_USE_PSA_CRYPTO */
 
-#if defined(MCUBOOT_SIGN_RSA)
+#if defined(PLATFORM_PSA_ADAC_SECURE_DEBUG)
 #define MBEDTLS_RSA_C
 #define MBEDTLS_PKCS1_V21
+#endif
+
+#if defined(MCUBOOT_SIGN_RSA)
+#ifndef MBEDTLS_RSA_C
+#define MBEDTLS_RSA_C
+#endif
+#ifndef MBEDTLS_PKCS1_V21
+#define MBEDTLS_PKCS1_V21
+#endif
 /* Save RAM by adjusting to our exact needs */
 #if MCUBOOT_SIGN_RSA_LEN == 3072
 #define MBEDTLS_MPI_MAX_SIZE 384
