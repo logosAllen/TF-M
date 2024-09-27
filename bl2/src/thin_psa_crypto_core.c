@@ -66,10 +66,10 @@ struct thin_key_slot_s {
     uint8_t *buf;              /*!< Pointer to the buffer holding the key material */
     size_t len;                /*!< Size in bytes of the \a buf buffer */
     psa_key_attributes_t attr; /*!< Attributes of the key */
-#if !defined(BLX_BUILTIN_KEY_LOADER)
+#if !defined(BLX_BUILTIN_KEY_LOADER) || defined(PLATFORM_PSA_ADAC_SECURE_DEBUG)
     psa_key_id_t key_id;       /*!< Key ID assigned to the key */
     bool is_valid;             /*!< Boolean value, true if the key material is valid */
-#endif
+#endif /* !BLX_BUILTIN_KEY_LOADER || PLATFORM_PSA_ADAC_SECURE_DEBUG */
 };
 
 /**
@@ -78,7 +78,7 @@ struct thin_key_slot_s {
  *        new key will just cause the existing key to be forgotten
  */
 static struct thin_key_slot_s g_key_slot =  {
-#if !defined(BLX_BUILTIN_KEY_LOADER)
+#if !defined(BLX_BUILTIN_KEY_LOADER) || defined(PLATFORM_PSA_ADAC_SECURE_DEBUG)
     .buf = NULL,
     .len = 0,
     .attr = PSA_KEY_ATTRIBUTES_INIT,
@@ -88,7 +88,7 @@ static struct thin_key_slot_s g_key_slot =  {
     .buf  = (uint8_t *)g_pubkey_data,
     .len  = sizeof(g_pubkey_data),
     .attr = PSA_KEY_ATTRIBUTES_INIT,
-#endif /* !BLX_BUILTIN_KEY_LOADER */
+#endif /* !BLX_BUILTIN_KEY_LOADER || PLATFORM_PSA_ADAC_SECURE_DEBUG */
 };
 
 /**
@@ -139,6 +139,23 @@ static psa_status_t get_builtin_key(psa_key_id_t key_id)
     return PSA_SUCCESS;
 }
 #endif /* BLX_BUILTIN_KEY_LOADER */
+
+#if defined(PLATFORM_PSA_ADAC_SECURE_DEBUG)
+static psa_status_t hash_check(const uint8_t *a, size_t la, const uint8_t *b,
+        size_t lb)
+{
+    uint8_t chk = 1;
+
+    if (la == lb) {
+        chk = 0;
+        for (size_t i = 0; i < la; i++) {
+            chk |= (uint8_t) (a[i] ^ b[i]);
+        }
+    }
+
+    return chk == 0 ? PSA_SUCCESS : PSA_ERROR_INVALID_SIGNATURE;
+}
+#endif /* PLATFORM_PSA_ADAC_SECURE_DEBUG */
 
 /*!
  * \defgroup thin_psa_crypto Set of functions implementing a thin PSA Crypto core
@@ -198,13 +215,7 @@ psa_status_t psa_hash_update(psa_hash_operation_t *operation,
     psa_status_t status;
 
     assert(operation->id != 0);
-
-    /* Don't require hash implementations to behave correctly on a
-     * zero-length input, which may have an invalid pointer.
-     */
-    if (input_length == 0) {
-        return PSA_SUCCESS;
-    }
+    assert(input_length != 0);
 
     status = psa_driver_wrapper_hash_update(operation, input, input_length);
 
@@ -227,7 +238,109 @@ psa_status_t psa_hash_finish(psa_hash_operation_t *operation,
     return status;
 }
 
-#if !defined(BLX_BUILTIN_KEY_LOADER)
+#if defined(PLATFORM_PSA_ADAC_SECURE_DEBUG)
+psa_status_t psa_hash_verify(psa_hash_operation_t *operation,
+                             const uint8_t *hash,
+                             size_t hash_length)
+{
+    uint32_t hash_produced[PSA_HASH_LENGTH(PSA_ALG_SHA_256) / sizeof(uint32_t)];
+    size_t hash_produced_length;
+    psa_status_t status;
+
+    status = psa_hash_finish(operation,
+                             (uint8_t *)hash_produced,
+                             sizeof(hash_produced),
+                             &hash_produced_length);
+    if (status != PSA_SUCCESS) {
+        return status;
+    }
+
+    return hash_check(hash, hash_length, (uint8_t *)hash_produced, hash_produced_length);
+}
+
+/* FixMe: psa_adac_mac_verify() and psa_adac_derive_key() for BL2 based ADAC flow with CC312
+ *        are not implemented yet, hence the APIs below are just stubbed to emulate
+ *        the same behaviour, i.e. PSA_ERROR_NOT_SUPPORTED
+ */
+psa_status_t psa_mac_sign_setup(psa_mac_operation_t *operation,
+                                psa_key_id_t key,
+                                psa_algorithm_t alg)
+{
+    return PSA_ERROR_NOT_SUPPORTED;
+}
+
+psa_status_t psa_mac_verify_setup(psa_mac_operation_t *operation,
+                                  psa_key_id_t key,
+                                  psa_algorithm_t alg)
+{
+    return PSA_ERROR_NOT_SUPPORTED;
+}
+
+psa_status_t psa_mac_update(psa_mac_operation_t *operation,
+                            const uint8_t *input,
+                            size_t input_length)
+{
+    return PSA_ERROR_NOT_SUPPORTED;
+}
+
+psa_status_t psa_mac_verify_finish(psa_mac_operation_t *operation,
+                                   const uint8_t *mac,
+                                   size_t mac_length)
+{
+    return PSA_ERROR_NOT_SUPPORTED;
+}
+
+psa_status_t psa_mac_sign_finish(psa_mac_operation_t *operation,
+                                 uint8_t *mac,
+                                 size_t mac_size,
+                                 size_t *mac_length)
+{
+    return PSA_ERROR_NOT_SUPPORTED;
+}
+
+psa_status_t psa_mac_abort(psa_mac_operation_t *operation)
+{
+    return PSA_ERROR_NOT_SUPPORTED;
+}
+
+psa_status_t psa_key_derivation_setup(psa_key_derivation_operation_t *operation,
+                                      psa_algorithm_t alg)
+{
+    return PSA_ERROR_NOT_SUPPORTED;
+}
+
+psa_status_t psa_key_derivation_input_key(
+    psa_key_derivation_operation_t *operation,
+    psa_key_derivation_step_t step,
+    psa_key_id_t key)
+{
+    return PSA_ERROR_NOT_SUPPORTED;
+}
+
+psa_status_t psa_key_derivation_input_bytes(
+    psa_key_derivation_operation_t *operation,
+    psa_key_derivation_step_t step,
+    const uint8_t *data,
+    size_t data_length)
+{
+    return PSA_ERROR_NOT_SUPPORTED;
+}
+
+psa_status_t psa_key_derivation_output_bytes(
+    psa_key_derivation_operation_t *operation,
+    uint8_t *output,
+    size_t output_length)
+{
+    return PSA_ERROR_NOT_SUPPORTED;
+}
+
+psa_status_t psa_key_derivation_abort(psa_key_derivation_operation_t *operation)
+{
+    return PSA_ERROR_NOT_SUPPORTED;
+}
+#endif /* PLATFORM_PSA_ADAC_SECURE_DEBUG */
+
+#if !defined(BLX_BUILTIN_KEY_LOADER) || defined(PLATFORM_PSA_ADAC_SECURE_DEBUG)
 /**
  * The key management subsystem is simplified to support only the key encodings
  * as expected by MCUboot. MCUboot key bundles can be encoded in the
