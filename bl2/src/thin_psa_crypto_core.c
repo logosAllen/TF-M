@@ -66,10 +66,10 @@ struct thin_key_slot_s {
     uint8_t *buf;              /*!< Pointer to the buffer holding the key material */
     size_t len;                /*!< Size in bytes of the \a buf buffer */
     psa_key_attributes_t attr; /*!< Attributes of the key */
-#if !defined(BLX_BUILTIN_KEY_LOADER)
+#if !defined(BLX_BUILTIN_KEY_LOADER) || defined(PLATFORM_PSA_ADAC_SECURE_DEBUG)
     psa_key_id_t key_id;       /*!< Key ID assigned to the key */
     bool is_valid;             /*!< Boolean value, true if the key material is valid */
-#endif
+#endif /* !BLX_BUILTIN_KEY_LOADER || PLATFORM_PSA_ADAC_SECURE_DEBUG */
 };
 
 /**
@@ -78,7 +78,7 @@ struct thin_key_slot_s {
  *        new key will just cause the existing key to be forgotten
  */
 static struct thin_key_slot_s g_key_slot =  {
-#if !defined(BLX_BUILTIN_KEY_LOADER)
+#if !defined(BLX_BUILTIN_KEY_LOADER) || defined(PLATFORM_PSA_ADAC_SECURE_DEBUG)
     .buf = NULL,
     .len = 0,
     .attr = PSA_KEY_ATTRIBUTES_INIT,
@@ -88,7 +88,7 @@ static struct thin_key_slot_s g_key_slot =  {
     .buf  = (uint8_t *)g_pubkey_data,
     .len  = sizeof(g_pubkey_data),
     .attr = PSA_KEY_ATTRIBUTES_INIT,
-#endif /* !BLX_BUILTIN_KEY_LOADER */
+#endif /* !BLX_BUILTIN_KEY_LOADER || PLATFORM_PSA_ADAC_SECURE_DEBUG */
 };
 
 /**
@@ -227,7 +227,28 @@ psa_status_t psa_hash_finish(psa_hash_operation_t *operation,
     return status;
 }
 
-#if !defined(BLX_BUILTIN_KEY_LOADER)
+#if defined(PLATFORM_PSA_ADAC_SECURE_DEBUG)
+psa_status_t psa_hash_verify(psa_hash_operation_t *operation,
+                             const uint8_t *hash,
+                             size_t hash_length)
+{
+    uint32_t hash_produced[PSA_HASH_LENGTH(PSA_ALG_SHA_256) / sizeof(uint32_t)];
+    size_t hash_produced_length;
+    psa_status_t status;
+
+    status = psa_hash_finish(operation,
+                             (uint8_t *)hash_produced,
+                             sizeof(hash_produced),
+                             &hash_produced_length);
+    if (status != PSA_SUCCESS) {
+        return status;
+    }
+
+    return PSA_SUCCESS;
+}
+#endif /* PLATFORM_PSA_ADAC_SECURE_DEBUG */
+
+#if !defined(BLX_BUILTIN_KEY_LOADER) || defined(PLATFORM_PSA_ADAC_SECURE_DEBUG)
 /**
  * The key management subsystem is simplified to support only the key encodings
  * as expected by MCUboot. MCUboot key bundles can be encoded in the
