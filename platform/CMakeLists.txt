@@ -243,9 +243,13 @@ if(BL2)
             $<$<BOOL:${BL2_SANITIZE}>:-fsanitize=${BL2_SANITIZE}>
     )
 
+    # If BL2 uses PSA Crypto, the thin_psa_crypto_core will require support
+    # for builtin key related APIs from the platform even if it configured
+    # to not use builtin keys. This is because the thin_psa_crypto_core has
+    # runtime support for both imported keys and builtin keys
     target_link_libraries(bl2_crypto
         PRIVATE
-        $<$<BOOL:${MCUBOOT_BUILTIN_KEY}>:platform_bl2>
+            $<$<BOOL:${MCUBOOT_USE_PSA_CRYPTO}>:platform_bl2>
     )
 endif()
 
