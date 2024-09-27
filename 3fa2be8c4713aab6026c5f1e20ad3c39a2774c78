@@ -16,6 +16,24 @@
       "message": "The MCUBOOT_USE_PSA_CRYPTO is no longer OFF by default so this commit is no longer needed.",
       "revId": "3fa2be8c4713aab6026c5f1e20ad3c39a2774c78",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42fc0218_ab8d82f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-09-27T08:53:02Z",
+      "side": 1,
+      "message": "Should we change it to:\n\n$\u003c$\u003cNOT:$\u003cBOOL:${MCUBOOT_USE_PSA_CRYPTO}\u003e\u003e:-DPSA_WANT_ALG_SHA_256\u003e\n\nnote that the utility of this is limited as we\u0027re trying to move away from non PSA Crypto use cases in BL2, especially when Mbed TLS 4.0 gets released.\n\nWorth noting that this whole block should be done through target_compile_definitions() rather than target_compile_options() as all the options being set are compile definitions 😊",
+      "parentUuid": "2fbdcbfc_6f8d0fc0",
+      "revId": "3fa2be8c4713aab6026c5f1e20ad3c39a2774c78",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
