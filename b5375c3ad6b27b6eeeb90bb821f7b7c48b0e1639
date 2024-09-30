@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "855d082b_a69bfe85",
+        "filename": "bl2/src/thin_psa_crypto_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-09-30T16:09:06Z",
+      "side": 1,
+      "message": "Isn\u0027t it still a valid call to the API though, even if useless?",
+      "range": {
+        "startLine": 218,
+        "startChar": 4,
+        "endLine": 218,
+        "endChar": 30
+      },
+      "revId": "b5375c3ad6b27b6eeeb90bb821f7b7c48b0e1639",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
