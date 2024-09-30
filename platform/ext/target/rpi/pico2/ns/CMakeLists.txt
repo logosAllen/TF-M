@@ -115,6 +115,7 @@ target_include_directories(platform_ns
         ${PLATFORM_DIR}/ext/cmsis/Include/m-profile
         ${PLATFORM_DIR}/include
         ${PLATFORM_DIR}/ext/common
+        ${PLATFORM_DIR}/ext/driver
 )
 
 target_link_libraries(platform_ns

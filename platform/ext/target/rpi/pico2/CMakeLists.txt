@@ -242,6 +242,10 @@ install(DIRECTORY   ${TARGET_PLATFORM_PATH}/device
 install(DIRECTORY   ${PLATFORM_DIR}/ext/target/arm/drivers
         DESTINATION ${INSTALL_PLATFORM_NS_DIR}/ext/target/arm)
 
+install(FILES       ${PLATFORM_DIR}/ext/driver/Driver_USART.h
+            ${PLATFORM_DIR}/ext/driver/Driver_Common.h
+DESTINATION ${INSTALL_PLATFORM_NS_DIR}/ext/driver)
+
 install(FILES       ${TARGET_PLATFORM_PATH}/partition/region_defs.h
                     ${TARGET_PLATFORM_PATH}/partition/flash_layout.h
                     ${TARGET_PLATFORM_PATH}/target_cfg.h
