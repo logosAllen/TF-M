@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fd26750_39c0ca59",
+        "filename": "platform/ext/target/arm/drivers/sam/sam_drv.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-09-30T15:16:19Z",
+      "side": 1,
+      "message": "I still think this is unnecessary. The DMA should write the entire config including the ICV, and after that (and only if the config was valid) the regs will update so that reads reflect that config. So all this can do is apply the last successful config a second time.",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 30
+      },
+      "revId": "e5f5630f86336e231ec95e0ebd909fb2930c12f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d553456_b2058b57",
+        "filename": "platform/ext/target/arm/drivers/sam/sam_drv.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-09-30T15:16:19Z",
+      "side": 1,
+      "message": "You can use the ARRAY_LEN macro already defined in this file",
+      "range": {
+        "startLine": 209,
+        "startChar": 33,
+        "endLine": 209,
+        "endChar": 72
+      },
+      "revId": "e5f5630f86336e231ec95e0ebd909fb2930c12f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8e0aa06_8b725bfa",
+        "filename": "platform/ext/target/arm/rse/common/CMakeLists.txt",
+        "patchSetId": 36
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-09-30T15:16:19Z",
+      "side": 1,
+      "message": "On line 551, the same is done for fault handlers with a comment explaining why, it would be good to combine them",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 244,
+        "endChar": 0
+      },
+      "revId": "e5f5630f86336e231ec95e0ebd909fb2930c12f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "027e1c26_1a88a7bf",
+        "filename": "platform/ext/target/arm/rse/common/CMakeLists.txt",
+        "patchSetId": 36
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-09-30T15:16:19Z",
+      "side": 1,
+      "message": "This might not be necessary. It is done in tfm_s to force the weak handlers to be overridden, but in the BL startup files we avoid having all those weak functions, so it may not be needed. Same for bl1_1 and bl1_2",
+      "range": {
+        "startLine": 354,
+        "startChar": 0,
+        "endLine": 359,
+        "endChar": 0
+      },
+      "revId": "e5f5630f86336e231ec95e0ebd909fb2930c12f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaa5e6c9_2f6c2c85",
+        "filename": "platform/ext/target/arm/rse/common/device/source/startup_rse_bl.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-09-30T15:16:19Z",
+      "side": 1,
+      "message": "I think only \"sam_interrupts.h\" needs to be added",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 27
+      },
+      "revId": "e5f5630f86336e231ec95e0ebd909fb2930c12f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad58b99f_43060110",
+        "filename": "platform/ext/target/arm/rse/common/device/source/startup_rse_bl.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-09-30T15:16:19Z",
+      "side": 1,
+      "message": "Looks unnecessary, it should use the one in sam_interrupts.c",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 0
+      },
+      "revId": "e5f5630f86336e231ec95e0ebd909fb2930c12f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6821839_0e043a09",
+        "filename": "platform/ext/target/arm/rse/common/rse_sam_config.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-09-30T15:16:19Z",
+      "side": 1,
+      "message": "It does return",
+      "range": {
+        "startLine": 101,
+        "startChar": 7,
+        "endLine": 101,
+        "endChar": 18
+      },
+      "revId": "e5f5630f86336e231ec95e0ebd909fb2930c12f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64ff1a1f_21d91042",
+        "filename": "platform/ext/target/arm/rse/common/rse_sam_config.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-09-30T15:16:19Z",
+      "side": 1,
+      "message": "Is it intentionally defined in addition to the one in the base driver, to mean something like max implemented vs max possible? If so, I would rename it to MAX_IMPLEMENTED. Otherwise it could be removed.",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 20
+      },
+      "revId": "e5f5630f86336e231ec95e0ebd909fb2930c12f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeaa8565_cfac1d6e",
+        "filename": "platform/ext/target/arm/rse/common/sam_interrupts.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-09-30T15:16:19Z",
+      "side": 1,
+      "message": "These are unused",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "e5f5630f86336e231ec95e0ebd909fb2930c12f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d26edc9c_de381733",
+        "filename": "platform/ext/target/arm/rse/common/target_cfg.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-09-30T15:16:19Z",
+      "side": 1,
+      "message": "Would be better to call this directly from tfm_hal_platform_init() now that it\u0027s a separate function.",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 5
+      },
+      "revId": "e5f5630f86336e231ec95e0ebd909fb2930c12f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aa2d204_3f9640eb",
+        "filename": "platform/ext/target/arm/rse/kronos/bl2/boot_hal_bl2.c",
+        "patchSetId": 36
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-09-30T15:16:19Z",
+      "side": 1,
+      "message": "Need to relocate this to rd1ae",
+      "revId": "e5f5630f86336e231ec95e0ebd909fb2930c12f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}

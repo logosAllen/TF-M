@@ -16,6 +16,24 @@
       "message": "When BL1_1 regression tests are enabled, there are a few missing symbols during linking:\n\n12:05:00  /home/buildslave/compiler/gcc-10-3/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/bin/ld: platform/target/common/rse_test_executable/CMakeFiles/rse_bl1_tests.dir/__/__/device/source/startup_rse_bl.o:(.vectors+0xc0): undefined reference to `SAM_Critical_Sec_Fault_S_Handler\u0027\n12:05:00  /home/buildslave/compiler/gcc-10-3/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/bin/ld: platform/target/common/rse_test_executable/CMakeFiles/rse_bl1_tests.dir/__/__/device/source/startup_rse_bl.o:(.vectors+0xc4): undefined reference to `SAM_Sec_Fault_S_Handler\u0027\n12:05:00  /home/buildslave/compiler/gcc-10-3/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/bin/ld: platform/target/common/rse_test_executable/CMakeFiles/rse_bl1_tests.dir/__/__/device/source/startup_rse_bl.o:(.vectors+0xd4): undefined reference to `SRAM_TRAM_ECC_Err_S_Handler\u0027\n12:05:00  /home/buildslave/compiler/gcc-10-3/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/bin/ld: platform/target/common/rse_test_executable/CMakeFiles/rse_bl1_tests.dir/__/__/device/source/startup_rse_bl.o:(.vectors+0x134): undefined reference to `SRAM_ECC_Partial_Write_S_Handler`",
       "revId": "ed4e3ff11bcb472ca775f3ca8f2fd976848e21aa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a932ee60_67455ef6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 33
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-09-30T15:16:19Z",
+      "side": 1,
+      "message": "`sam_interrupts.c` needs to be added in `platform/ext/target/arm/rse/common/tests/rse_test_executable/CMakeLists.txt`",
+      "parentUuid": "3c3e6ab8_040cdfc5",
+      "revId": "ed4e3ff11bcb472ca775f3ca8f2fd976848e21aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
