@@ -8,6 +8,10 @@
 #include "pico/runtime.h"
 #include "pico/runtime_init.h"
 #include "hardware/structs/scb.h"
+#ifdef PSA_API_TEST_CRYPTO
+#include "hardware/ticks.h"
+#include "hardware/clocks.h"
+#endif
 
 #include "stdint.h"
 
@@ -105,6 +109,12 @@ void runtime_init(void) {
     __TZ_set_STACKSEAL_S((uint32_t *)(&__STACK_SEAL));
 
     runtime_run_initializers();
+
+#ifdef PSA_API_TEST_CRYPTO
+    /* RSA Key generation test takes very long. Use 4 times slower WD
+       reference tick when it is enabled. */
+    tick_start(TICK_WATCHDOG, 4 * clock_get_hz(clk_ref) / MHZ);
+#endif
 
     SystemInit();
 }
