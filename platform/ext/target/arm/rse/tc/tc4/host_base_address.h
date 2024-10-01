@@ -29,6 +29,8 @@
 #define SCP_BOOT_SRAM_BASE  0x1000000000000 /* SCP initial boot SRAM base address */
 #define SCP_BOOT_SRAM_SIZE  0x20000U        /* 128KB */
 
+#define SCP_SHARED_MEMORY_PHYS_BASE 0x2F000000U /* SCP shared memory for SCMI transport */
+
 #define HOST_UART_BASE     0x7FF80000UL /* Host UART base address */
 #define HOST_UART_SIZE     0x2000U      /* 8KB */
 
