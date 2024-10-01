@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b0983f5_90d41a6a",
+        "filename": "bl2/src/thin_psa_crypto_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-01T14:40:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e08dfc54_7a15f458",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 2
+      },
+      "revId": "b5375c3ad6b27b6eeeb90bb821f7b7c48b0e1639",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "855d082b_a69bfe85",
@@ -95,6 +119,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d62f184_57b9aed0",
+        "filename": "bl2/src/thin_psa_crypto_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-01T14:40:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99013341_542cc00e",
+      "range": {
+        "startLine": 218,
+        "startChar": 4,
+        "endLine": 218,
+        "endChar": 30
+      },
+      "revId": "b5375c3ad6b27b6eeeb90bb821f7b7c48b0e1639",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87cf507c_d57cae64",
@@ -118,6 +166,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcf5b85e_621aa23d",
+        "filename": "bl2/src/thin_psa_crypto_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-01T14:40:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87cf507c_d57cae64",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 2
+      },
+      "revId": "b5375c3ad6b27b6eeeb90bb821f7b7c48b0e1639",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "048ba54e_fd945477",
@@ -131,6 +203,30 @@
       "writtenOn": "2024-10-01T10:38:52Z",
       "side": 1,
       "message": "This should probably be a thin core configuration parameter in case we want to use SHA384 etc",
+      "range": {
+        "startLine": 246,
+        "startChar": 43,
+        "endLine": 246,
+        "endChar": 58
+      },
+      "revId": "b5375c3ad6b27b6eeeb90bb821f7b7c48b0e1639",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db135be3_4082dbf4",
+        "filename": "bl2/src/thin_psa_crypto_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-01T14:40:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "048ba54e_fd945477",
       "range": {
         "startLine": 246,
         "startChar": 43,
