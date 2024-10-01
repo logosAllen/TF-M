@@ -237,6 +237,22 @@ target_compile_options(platform_s
         ${COMPILER_CMSE_FLAG}
 )
 
+#========================= SCMI Agent platform layer ==========================#
+
+if (TFM_PARTITION_SCMI_AGENT)
+    add_library(scmi_agent_plat INTERFACE)
+
+    target_include_directories(scmi_agent_plat
+        INTERFACE
+            scmi
+    )
+
+    target_sources(scmi_agent_plat
+        INTERFACE
+            scmi/scmi_agent_plat.c
+    )
+endif()
+
 #========================= Platform Crypto Keys ===============================#
 
 if (TFM_PARTITION_CRYPTO)

@@ -133,6 +133,28 @@ enum tfm_hal_status_t mailbox_irq_1_init(void *p_pt,
 #endif /* MHU_AP_NS_TO_RSE */
 #endif /* TFM_MULTI_CORE_TOPOLOGY */
 
+#ifdef TFM_PARTITION_SCMI_AGENT
+static struct irq_t scp_doorbell_irq = {0};
+
+void CMU_MHU2_Receiver_Handler(void)
+{
+    spm_handle_interrupt(scp_doorbell_irq.p_pt, scp_doorbell_irq.p_ildi);
+}
+
+enum tfm_hal_status_t scp_doorbell_irq_init(void *p_pt,
+                                            const struct irq_load_info_t *p_ildi)
+{
+    scp_doorbell_irq.p_pt = p_pt;
+    scp_doorbell_irq.p_ildi = p_ildi;
+
+    NVIC_SetPriority(SCP_DOORBELL_IRQ, DEFAULT_IRQ_PRIORITY);
+    NVIC_ClearTargetState(SCP_DOORBELL_IRQ);
+    NVIC_DisableIRQ(SCP_DOORBELL_IRQ);
+
+    return TFM_HAL_SUCCESS;
+}
+#endif /* TFM_PARTITION_SCMI_AGENT */
+
 static struct irq_t dma0_ch0_irq = {0};
 
 void DMA_Combined_S_Handler(void)
