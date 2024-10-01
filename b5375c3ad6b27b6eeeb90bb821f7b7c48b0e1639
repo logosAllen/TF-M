@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e08dfc54_7a15f458",
+        "filename": "bl2/src/thin_psa_crypto_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-10-01T10:38:52Z",
+      "side": 1,
+      "message": "Probably we should just leave these always enabled, since otherwise this ifdef is going to get very unwieldy.",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 2
+      },
+      "revId": "b5375c3ad6b27b6eeeb90bb821f7b7c48b0e1639",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "855d082b_a69bfe85",
         "filename": "bl2/src/thin_psa_crypto_core.c",
         "patchSetId": 3
@@ -43,6 +66,76 @@
         "startChar": 4,
         "endLine": 218,
         "endChar": 30
+      },
+      "revId": "b5375c3ad6b27b6eeeb90bb821f7b7c48b0e1639",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99013341_542cc00e",
+        "filename": "bl2/src/thin_psa_crypto_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-10-01T10:38:52Z",
+      "side": 1,
+      "message": "I think we should aim to match the semantics of the full PSA API as much as possible (returning NOT_SUPPORTED wherever we can\u0027t), else we\u0027ll end up with terrible porting issues sometime down the line.\n\nI think our backends also handle this case correctly already, so likely this check can just be removed",
+      "parentUuid": "565d6753_a338c650",
+      "range": {
+        "startLine": 218,
+        "startChar": 4,
+        "endLine": 218,
+        "endChar": 30
+      },
+      "revId": "b5375c3ad6b27b6eeeb90bb821f7b7c48b0e1639",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87cf507c_d57cae64",
+        "filename": "bl2/src/thin_psa_crypto_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-10-01T10:38:52Z",
+      "side": 1,
+      "message": "Again I think we can do without these ifdefs - the linker pruning should remove unused function here",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 2
+      },
+      "revId": "b5375c3ad6b27b6eeeb90bb821f7b7c48b0e1639",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "048ba54e_fd945477",
+        "filename": "bl2/src/thin_psa_crypto_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-10-01T10:38:52Z",
+      "side": 1,
+      "message": "This should probably be a thin core configuration parameter in case we want to use SHA384 etc",
+      "range": {
+        "startLine": 246,
+        "startChar": 43,
+        "endLine": 246,
+        "endChar": 58
       },
       "revId": "b5375c3ad6b27b6eeeb90bb821f7b7c48b0e1639",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
