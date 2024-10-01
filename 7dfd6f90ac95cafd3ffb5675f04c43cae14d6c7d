@@ -39,6 +39,30 @@
       },
       "revId": "7dfd6f90ac95cafd3ffb5675f04c43cae14d6c7d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f360a7b_1b1052fb",
+        "filename": "secure_fw/spm/core/psa_call_api.c",
+        "patchSetId": 27
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2024-10-01T16:34:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a232845e_63efcb8e",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 16
+      },
+      "revId": "7dfd6f90ac95cafd3ffb5675f04c43cae14d6c7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
