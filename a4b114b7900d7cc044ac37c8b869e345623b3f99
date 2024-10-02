@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "106d6347_4ea18155",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-02T16:18:12Z",
+      "side": 1,
+      "message": "Hi Bohdan, this was on purpose, I fixed only the write accesses, I left the read accesses because they are not degrading the security of the solution. Please feel free to ping me if you believe otherwise",
+      "revId": "a4b114b7900d7cc044ac37c8b869e345623b3f99",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
