@@ -34,6 +34,69 @@
       "parentUuid": "106d6347_4ea18155",
       "revId": "a4b114b7900d7cc044ac37c8b869e345623b3f99",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e8fb86b_e89b3e01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-02T16:23:29Z",
+      "side": 1,
+      "message": "I will double check why the CI failures",
+      "revId": "a4b114b7900d7cc044ac37c8b869e345623b3f99",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61476df2_ef68c64b",
+        "filename": "secure_fw/partitions/crypto/crypto_hash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-02T16:23:29Z",
+      "side": 1,
+      "message": "I\u0027ll keep this as it\u0027s fairly low on overhead",
+      "range": {
+        "startLine": 160,
+        "startChar": 12,
+        "endLine": 160,
+        "endChar": 73
+      },
+      "revId": "a4b114b7900d7cc044ac37c8b869e345623b3f99",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5d7c205_c6989fcd",
+        "filename": "secure_fw/partitions/crypto/crypto_key_derivation.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-02T16:23:29Z",
+      "side": 1,
+      "message": "This is left to the API to verify, i.e. the API will validate the capacity pointer",
+      "range": {
+        "startLine": 88,
+        "startChar": 8,
+        "endLine": 90,
+        "endChar": 9
+      },
+      "revId": "a4b114b7900d7cc044ac37c8b869e345623b3f99",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
