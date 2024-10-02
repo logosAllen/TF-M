@@ -39,7 +39,7 @@ psa_status_t tfm_crypto_key_management_interface(psa_invec in_vec[],
     case TFM_CRYPTO_IMPORT_KEY_SID:
     case TFM_CRYPTO_COPY_KEY_SID:
     case TFM_CRYPTO_GENERATE_KEY_SID:
-        if (in_vec[1].base == NULL || in_vec[1].len > sizeof(psa_key_attributes_t)) {
+        if (in_vec[1].base == NULL || in_vec[1].len != sizeof(psa_key_attributes_t)) {
             return PSA_ERROR_PROGRAMMER_ERROR;
         }
         memcpy(&srv_key_attr, in_vec[1].base, in_vec[1].len);

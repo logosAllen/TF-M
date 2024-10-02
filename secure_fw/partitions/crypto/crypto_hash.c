@@ -156,7 +156,8 @@ psa_status_t tfm_crypto_hash_interface(psa_invec in_vec[],
     {
         psa_hash_operation_t *target_operation = NULL;
         p_handle = out_vec[0].base;
-        if (out_vec[0].base == NULL || out_vec[0].len < sizeof(uint32_t) || in_vec[1].base == NULL) {
+        if (out_vec[0].base == NULL || out_vec[0].len < sizeof(uint32_t) ||
+            in_vec[1].base == NULL || in_vec[1].len < sizeof(uint32_t)) {
             return PSA_ERROR_PROGRAMMER_ERROR;
         }
         *p_handle = *((uint32_t *)in_vec[1].base);
