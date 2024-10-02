@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61f2368b_e2a7da86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-10-02T08:11:32Z",
+      "side": 1,
+      "message": "We may want to be explicit right away about the role for this `agent`. In SCMI the role is either \u0027agent\u0027 or \u0027platform\u0027 (caller or receiver).\nHere \"agent\" could be confusing.. We have TZ, MBOX Agents..\n\nBy looking at the implementation, the role is \"receiver\" and I would suggest to make it clear in the file with a brief description.\n\nIf in the future we need an SCMI-Agent implementation, would we call it scmi_agent_agent.c? Just to say that we may need to think (and probably easier) about this now that we are introducing it.\nThanks",
+      "revId": "b309c43b36dc058885d28cc7d42f2b8746f1a771",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f58fd231_e3b64b17",
+        "filename": "platform/ext/target/arm/rse/common/scmi/scmi_agent_plat.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-10-02T08:11:32Z",
+      "side": 1,
+      "message": "I would suggest to associate these values to an enum.\nSCMI_AGENT_SUCCESS \u003d 0\nSCMI_AGENT_ERR_GENERIC \u003d1\nand so on",
+      "range": {
+        "startLine": 32,
+        "startChar": 15,
+        "endLine": 32,
+        "endChar": 17
+      },
+      "revId": "b309c43b36dc058885d28cc7d42f2b8746f1a771",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
