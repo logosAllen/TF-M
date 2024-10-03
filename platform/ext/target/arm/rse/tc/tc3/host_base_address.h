@@ -45,4 +45,7 @@
                                + PLAT_SCP_SCMI_S_PAYLOAD_SIZE)
 #define PLAT_RSE_AP_SDS_SIZE  (64U)
 
+#define RSE_ATU_AP_BASE             (0x00000000000000UL)
+#define HOST_STAGING_MEM_BASE       (RSE_ATU_AP_BASE + 0x80000000UL)
+
 #endif  /* __HOST_BASE_ADDRESS_H__ */
