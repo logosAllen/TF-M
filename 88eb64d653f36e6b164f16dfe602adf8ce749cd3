@@ -34,6 +34,24 @@
       "parentUuid": "5357a263_0b600d92",
       "revId": "88eb64d653f36e6b164f16dfe602adf8ce749cd3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0880310_fb1e7c05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-03T22:23:49Z",
+      "side": 1,
+      "message": "This patch is going to be abandoned: Candidate for upstreaming is at:\n\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/31489\n\nPlease note that the candidate patch needs to be amended in terms of:\n\n1. Platform maintainers in maintainer.rst\n2. Change the Signed-off-by: \u003c\u003e messages to RPI contributors only, i.e. whoever is going to upstream the patch on the release/2.1.x branch",
+      "parentUuid": "167dbd34_580cb531",
+      "revId": "88eb64d653f36e6b164f16dfe602adf8ce749cd3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
