@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b91b190a_040ba2aa",
+        "filename": "platform/ext/target/arm/rse/automotive_rd/rd1ae/config_tfm_target.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-10-03T17:30:30Z",
+      "side": 1,
+      "message": "stray whitespace",
+      "range": {
+        "startLine": 44,
+        "startChar": 3,
+        "endLine": 44,
+        "endChar": 4
+      },
+      "revId": "bd0b952b16472e52fbcbcd7332128db470c4bd76",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af102406_ebbb184b",
+        "filename": "platform/ext/target/arm/rse/automotive_rd/rd1ae/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-10-03T17:30:30Z",
+      "side": 1,
+      "message": "ITS is not suitable for SPI flashes because it writes everything without any encryption, authentication or rollback protection on the assumption that the flash itself is physically protected. With a SPI flash, its easy for someone with physical access to read/modify the data as it passes over the external serial link.",
+      "range": {
+        "startLine": 268,
+        "startChar": 33,
+        "endLine": 268,
+        "endChar": 63
+      },
+      "revId": "bd0b952b16472e52fbcbcd7332128db470c4bd76",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
