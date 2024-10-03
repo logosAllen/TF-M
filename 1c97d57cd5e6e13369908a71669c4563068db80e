@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ea9ed7b_e66be6fc",
+        "filename": "platform/ext/target/arm/rse/automotive_rd/rd1ae/config_tfm_target.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-10-03T16:44:56Z",
+      "side": 1,
+      "message": "Since https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/31292 this is no longer needed as it is generated from the manifest.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 0
+      },
+      "revId": "1c97d57cd5e6e13369908a71669c4563068db80e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb9c34aa_7f8efb00",
+        "filename": "platform/ext/target/arm/rse/automotive_rd/rd1ae/manifest/ns_agent_mailbox.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-10-03T16:44:56Z",
+      "side": 1,
+      "message": "You have this new manifest, and also added MAILBOX_IRQ_2 to the common RSE one, but I think only one or the other is needed. I would just add the extra interrupt to the common RSE manifest, since it\u0027s only a small overhead for the partition to check an extra signal value even if it\u0027s unused and it saves maintaining another manifest + manifest list.",
+      "revId": "1c97d57cd5e6e13369908a71669c4563068db80e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8d29359_22eeadee",
+        "filename": "platform/ext/target/arm/rse/common/platform_locality.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-10-03T16:44:56Z",
+      "side": 1,
+      "message": "This mapping should be specific to the sub-platform. I guess it works for now, but looks very strange to be mapping both MHU 0 and 2 to LOCALITY_AP_S.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 5
+      },
+      "revId": "1c97d57cd5e6e13369908a71669c4563068db80e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
