@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "411a3ed2_b64348ba",
+        "filename": "platform/ext/target/arm/rse/automotive_rd/rd1ae/manifest/tfm_manifest_list.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-10-03T17:12:30Z",
+      "side": 1,
+      "message": "Rather than duplicating you can point it at the standard one in secure_fw/partitions/protected_storage/tfm_protected_storage.yaml",
+      "range": {
+        "startLine": 42,
+        "startChar": 19,
+        "endLine": 42,
+        "endChar": 102
+      },
+      "revId": "66cbc130c158557d0897c47d1078bcfd622a7567",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
