@@ -34,6 +34,10 @@
 #include "flash_map/flash_map.h"
 #include "mhu.h"
 
+#ifdef RSE_BL2_ENABLE_IMAGE_STAGING
+#include "staged_boot.h"
+#endif /* RSE_BL2_ENABLE_IMAGE_STAGING */
+
 #ifdef FLASH_DEV_NAME
 extern ARM_DRIVER_FLASH FLASH_DEV_NAME;
 #endif /* FLASH_DEV_NAME */
@@ -132,6 +136,13 @@ int32_t boot_platform_post_init(void)
     }
 #endif /* RSE_XIP */
 
+#ifdef RSE_BL2_ENABLE_IMAGE_STAGING
+    result = staged_boot_init();
+    if (result) {
+        BOOT_LOG_ERR("Staged boot init failed: %d", result);
+        return result;
+    }
+#endif /* RSE_BL2_ENABLE_IMAGE_STAGING */
     return 0;
 }
 
