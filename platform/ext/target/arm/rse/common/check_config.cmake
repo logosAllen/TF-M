@@ -19,6 +19,9 @@ tfm_invalid_config(RSE_USE_ROM_LIB_FROM_SRAM AND NOT RSE_SUPPORT_ROM_LIB_RELOCAT
 tfm_invalid_config(NOT BL1)
 tfm_invalid_config(NOT BL2)
 
+# Image Staging by BL2 and XIP are not supported together
+tfm_invalid_config(RSE_BL2_ENABLE_IMAGE_STAGING AND RSE_XIP)
+
 ########################## Attestation #########################################
 
 get_property(TFM_ATTESTATION_SCHEME_LIST CACHE TFM_ATTESTATION_SCHEME PROPERTY STRINGS)
