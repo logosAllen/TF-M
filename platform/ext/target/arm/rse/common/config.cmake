@@ -82,6 +82,8 @@ set(TFM_PXN_ENABLE                      ON         CACHE BOOL     "Use Privilege
 
 set(TFM_MANIFEST_LIST                   "${CMAKE_CURRENT_LIST_DIR}/manifest/tfm_manifest_list.yaml" CACHE PATH "Platform specific Secure Partition manifests file")
 
+set(RSE_BL2_ENABLE_IMAGE_STAGING        OFF        CACHE BOOL     "Whether to enable staging of the images to be loaded by BL2")
+
 # Platform-specific configurations
 if (RSE_LOAD_NS_IMAGE)
     set(CONFIG_TFM_USE_TRUSTZONE            ON)
