@@ -45,6 +45,30 @@
       },
       "revId": "bd0b952b16472e52fbcbcd7332128db470c4bd76",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "019f9c19_36166b3f",
+        "filename": "platform/ext/target/arm/rse/automotive_rd/rd1ae/flash_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1001244
+      },
+      "writtenOn": "2024-10-04T08:27:06Z",
+      "side": 1,
+      "message": "Yes I understand, but unfortunately the platform does not have an actual Internal Trusted Storage Flash. There is a requirement to use Internal Trusted Storage and unfortunately at this point this can not be changed.\n\nIn RD-1 AE the Internal Trusted Storage is not used for any application, we just have it for PSA-Arch-Tests ITS TestSuite. We use the Protected Storage for storing any sensitive data.\n\nAnyway, It\u0027s a Reference Design platform which does not have any real hardware (Just an FVP)\n\nYet, I will make sure to mention this point in the team for any future platforms.",
+      "parentUuid": "af102406_ebbb184b",
+      "range": {
+        "startLine": 268,
+        "startChar": 33,
+        "endLine": 268,
+        "endChar": 63
+      },
+      "revId": "bd0b952b16472e52fbcbcd7332128db470c4bd76",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
