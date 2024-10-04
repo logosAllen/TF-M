@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f951349_46064b37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001407
+      },
+      "writtenOn": "2024-10-04T15:04:35Z",
+      "side": 1,
+      "message": "I\u0027m having trouble compiling the TF-M tests (following the instructions in the docs/platform/rpi/pico2/readme.rst, using the TF-M tests version specified in lib/ext/tf-m-tests/version.txt) and was wondering if there were additional steps needed to compile them, or a specific toolchain needed? I\u0027m using the 13.2.Rel1 GNU toolchain from https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads but am getting linking errors when linking the provisioning bundle - there seems to be no \"end\" provided by the `linker_provisioning.ld` linker script, and the data is overflowing the data region.\n\n```\n/13_2_Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld: ../../../bin/provisioning_bundle.axf section `BSS_DATA\u0027 will not fit in region `DATA\u0027\n/13_2_Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld: region `DATA\u0027 overflowed by 288 bytes\n/13_2_Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld: /13_2_Rel1/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/lib/thumb/v8-m.main/nofp/libnosys.a(sbrk.o): in function `_sbrk\u0027:\nsbrk.c:(.text._sbrk+0x1c): undefined reference to `end\u0027\nMemory region         Used Size  Region Size  %age Used\n            CODE:        5696 B         8 KB     69.53%\n            DATA:        1312 B         1 KB    128.12%\n          VALUES:         360 B         1 KB     35.16%\n```",
+      "revId": "2b2caf7d1c11e3533a00a12987f993c4a376f0f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
