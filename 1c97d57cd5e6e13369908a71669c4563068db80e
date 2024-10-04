@@ -61,6 +61,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a52e4b23_90427e57",
+        "filename": "platform/ext/target/arm/rse/automotive_rd/rd1ae/manifest/ns_agent_mailbox.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001244
+      },
+      "writtenOn": "2024-10-04T08:17:43Z",
+      "side": 1,
+      "message": "So just removing the `MAILBOX_IRQ_2` from the common manifest should fix the problem for TC3, right ? or would fail too ?",
+      "parentUuid": "e5b59427_4d0c235d",
+      "revId": "1c97d57cd5e6e13369908a71669c4563068db80e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b8d29359_22eeadee",
         "filename": "platform/ext/target/arm/rse/common/platform_locality.c",
         "patchSetId": 1
@@ -72,6 +90,30 @@
       "writtenOn": "2024-10-03T16:44:56Z",
       "side": 1,
       "message": "This mapping should be specific to the sub-platform. I guess it works for now, but looks very strange to be mapping both MHU 0 and 2 to LOCALITY_AP_S.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 5
+      },
+      "revId": "1c97d57cd5e6e13369908a71669c4563068db80e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa011af8_92af9f9e",
+        "filename": "platform/ext/target/arm/rse/common/platform_locality.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001244
+      },
+      "writtenOn": "2024-10-04T08:17:43Z",
+      "side": 1,
+      "message": "Yes sure I agree, but how can I override in the platform ?",
+      "parentUuid": "b8d29359_22eeadee",
       "range": {
         "startLine": 16,
         "startChar": 0,
