@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efc41422_aba67159",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/psa_driver_api/src/cc3xx_psa_key_agreement.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-04T11:58:18Z",
+      "side": 1,
+      "message": "This should have been sizeof(priv_key_local)",
+      "range": {
+        "startLine": 92,
+        "startChar": 41,
+        "endLine": 92,
+        "endChar": 55
+      },
+      "revId": "62d8135c6b28c0caa6716d26bae918f8e0f91793",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
