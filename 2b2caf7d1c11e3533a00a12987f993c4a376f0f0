@@ -52,6 +52,24 @@
       "parentUuid": "6845e22b_b008e8fd",
       "revId": "2b2caf7d1c11e3533a00a12987f993c4a376f0f0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69abd201_c1c2ba96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-05T19:44:38Z",
+      "side": 1,
+      "message": "It was suggested to me by @david.hazi@arm.com to replace a call to panic() in hard_assertion_failure() to a simpler SPM_ASSERT(), i.e. the panic() call was bringing it a lot of other functions like malloc() and so on hence the missing sbrk() reference, etc. Can you give it another try at your earliest convenience? Apparently the last time this was tested the linking was different, for some reason not clear at the moment.",
+      "parentUuid": "96a2192f_df73b23c",
+      "revId": "2b2caf7d1c11e3533a00a12987f993c4a376f0f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
