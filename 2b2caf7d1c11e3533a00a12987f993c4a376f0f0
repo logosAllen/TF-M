@@ -106,6 +106,24 @@
       "parentUuid": "7ef04a69_ecff6590",
       "revId": "2b2caf7d1c11e3533a00a12987f993c4a376f0f0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56dbf7a2_80652120",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001407
+      },
+      "writtenOn": "2024-10-07T11:14:36Z",
+      "side": 1,
+      "message": "Yes, I reconnected the board before each new copy, and also confirmed the flash contents to ensure the UF2 files had been downloaded correctly.",
+      "parentUuid": "d481c5d9_209579d1",
+      "revId": "2b2caf7d1c11e3533a00a12987f993c4a376f0f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
