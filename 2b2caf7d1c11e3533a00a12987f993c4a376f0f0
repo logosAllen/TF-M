@@ -70,6 +70,24 @@
       "parentUuid": "96a2192f_df73b23c",
       "revId": "2b2caf7d1c11e3533a00a12987f993c4a376f0f0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ef04a69_ecff6590",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001407
+      },
+      "writtenOn": "2024-10-07T11:00:21Z",
+      "side": 1,
+      "message": "Thank you, that has fixed the compilation and linking - however when I copy the UF2s produced to the device I\u0027m getting no UART output. Could I confirm I have everything set up correctly - I have copied the bl2.uf2 and tfm_s_ns_signed.uf2 files onto the device, and connected to UART pins 0 \u0026 1 with baudrate 115200 in the same way I normally would for a Pico SDK binary. I also tried copying the provisioning_bundle.uf2 file as well, but still got no output from the device.",
+      "parentUuid": "69abd201_c1c2ba96",
+      "revId": "2b2caf7d1c11e3533a00a12987f993c4a376f0f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
