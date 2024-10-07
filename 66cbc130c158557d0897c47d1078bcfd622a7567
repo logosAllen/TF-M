@@ -46,6 +46,30 @@
       },
       "revId": "66cbc130c158557d0897c47d1078bcfd622a7567",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c14770af_2cb53aa3",
+        "filename": "platform/ext/target/arm/rse/automotive_rd/rd1ae/manifest/tfm_manifest_list.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-10-07T13:02:02Z",
+      "side": 1,
+      "message": "But that update, adding ITS, is making it the same as the standard one, so I think if you have all of Crypto, ITS, PS you can use the standard manifests unmodified.",
+      "parentUuid": "501433b2_ed1823cb",
+      "range": {
+        "startLine": 42,
+        "startChar": 19,
+        "endLine": 42,
+        "endChar": 102
+      },
+      "revId": "66cbc130c158557d0897c47d1078bcfd622a7567",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
