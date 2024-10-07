@@ -142,6 +142,24 @@
       "parentUuid": "56dbf7a2_80652120",
       "revId": "2b2caf7d1c11e3533a00a12987f993c4a376f0f0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d32ff0a_b09e19f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000812
+      },
+      "writtenOn": "2024-10-07T15:30:55Z",
+      "side": 1,
+      "message": "If you want to avoid it (try without OTP usage), you can build with these additional flags: -DPLATFORM_DEFAULT_OTP\u003dON -DPLATFORM_DEFAULT_NV_COUNTERS\u003dON",
+      "parentUuid": "afc9fff1_226ba69f",
+      "revId": "2b2caf7d1c11e3533a00a12987f993c4a376f0f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
