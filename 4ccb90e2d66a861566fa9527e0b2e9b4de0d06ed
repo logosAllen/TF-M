@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c556fded_7309ce7a",
+        "filename": "secure_fw/partitions/crypto/crypto_key_derivation.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-07T10:33:36Z",
+      "side": 1,
+      "message": "Note that this particular line originally had a bug (i.e. I was considering out_vec[0].len, as a typo) but the other occurrence of this check is what I was meaning to do 😊",
+      "parentUuid": "7070440a_8fee39a6",
+      "revId": "4ccb90e2d66a861566fa9527e0b2e9b4de0d06ed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee1bd96f_4e36a74d",
         "filename": "secure_fw/partitions/crypto/crypto_key_management.c",
         "patchSetId": 7
