@@ -16,6 +16,24 @@
       "message": "Running test on CI for this:\nhttps://ci.trustedfirmware.org/view/TF-M/job/tf-m-build-and-test/11266/",
       "revId": "c7ddfb5a08c3aa0e9351ea140309edb29a14620b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee4cc63a_416b224e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000941
+      },
+      "writtenOn": "2024-10-07T15:14:34Z",
+      "side": 1,
+      "message": "This has failed on the CI run with the following confgs:\n- AN521_ARMCLANG_2_RegBL2_RegS_RegNS_Minsizerel_BL2_MEDIUM_PSOFF**\n- AN521_GCC_2_RegBL2_RegS_RegNS_Minsizerel_BL2_MEDIUM_PSOFF\n- AN521_GCC_2_RegBL2_RegS_RegNS_Release_BL2_MEDIUM_PSOFF**\n- AN521_ARMCLANG_2_RegBL2_RegS_RegNS_Minsizerel_BL2_MEDIUM\n- AN521_GCC_2_RegBL2_RegS_RegNS_Minsizerel_BL2_MEDIUM**\n\n** new failures which did not happen on the nightly",
+      "parentUuid": "2f2b3566_9c33c53f",
+      "revId": "c7ddfb5a08c3aa0e9351ea140309edb29a14620b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
