@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "609b8493_f9a44397",
+        "filename": "secure_fw/partitions/crypto/crypto_key_derivation.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2024-10-07T12:17:19Z",
+      "side": 1,
+      "message": "I would suggest to use sizeof(mbedtls_key_owner_id_t) instead of sizeof(uint32_t) and add comment that it\u0027s expected owner at the end of the key attributes.",
+      "parentUuid": "ca620f73_c3861672",
+      "revId": "4ccb90e2d66a861566fa9527e0b2e9b4de0d06ed",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee1bd96f_4e36a74d",
         "filename": "secure_fw/partitions/crypto/crypto_key_management.c",
         "patchSetId": 7
