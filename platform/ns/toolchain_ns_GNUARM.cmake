@@ -201,6 +201,11 @@ add_compile_options(
     $<$<AND:$<COMPILE_LANGUAGE:CXX>,$<BOOL:${TFM_DEBUG_SYMBOLS}>>:-g>
 )
 
+if (NOT DEFINED NS_TARGET_NAME)
+    set(NS_TARGET_NAME "tfm_ns")
+    message(WARNING "NS_TARGET_NAME is not defined. Using default value: ${NS_TARGET_NAME}")
+endif()
+
 add_link_options(
     --entry=Reset_Handler
     -specs=nano.specs
@@ -210,7 +215,7 @@ add_link_options(
     LINKER:--gc-sections
     LINKER:--no-wchar-size-warning
     LINKER:--print-memory-usage
-    LINKER:-Map=tfm_ns.map
+    LINKER:-Map=${NS_TARGET_NAME}.map
 )
 
 # Specify the linker script used to link `target`.
