@@ -45,7 +45,11 @@ Contributions to the TF-M project need to follow the process below.
         Copyright (c) XXXX[-YYYY], <OWNER>. All rights reserved.
 
     where XXXX is the year of first contribution and YYYY is the optional year
-    of most recent contribution. <OWNER> is your or your company name.
+    of most recent contribution. <OWNER> is the developer or the developer's company
+    name. For new files, it is recommended to use **The TrustedFirmware-M Contributors**
+    to reflect the community ownership of the project. Individual copyrights
+    can be traced back through the corresponding commits. For more details please refer
+    to `Linux Foundation guidelines on copyright notices`_ for OSS projects.
 
   - Add a `Change-Id <https://review.trustedfirmware.org/Documentation/user-changeid.html>`_
     to the commit message, which can be generated any way you like (e.g. from
@@ -75,6 +79,7 @@ Contributions to the TF-M project need to follow the process below.
   maintainer.
 
 .. _mailing_list: tf-m@lists.trustedfirmware.org
+.. _Linux Foundation guidelines on copyright notices: https://www.linuxfoundation.org/blog/blog/copyright-notices-in-open-source-software-projects
 
 --------------
 
