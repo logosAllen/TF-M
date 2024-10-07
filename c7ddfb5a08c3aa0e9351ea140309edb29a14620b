@@ -34,6 +34,24 @@
       "parentUuid": "2f2b3566_9c33c53f",
       "revId": "c7ddfb5a08c3aa0e9351ea140309edb29a14620b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcf92a7d_168f85ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-07T15:57:29Z",
+      "side": 1,
+      "message": "Thanks. I guess we can just merge this patch and keep investigating these regressions. They seem all related to profile medium somehow.",
+      "parentUuid": "ee4cc63a_416b224e",
+      "revId": "c7ddfb5a08c3aa0e9351ea140309edb29a14620b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
