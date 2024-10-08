@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49377545_70f1fb33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-08T12:52:32Z",
+      "side": 1,
+      "message": "Thanks for the contribution!",
+      "revId": "9268650a0910a7581467b72f7dca27dfdd6923a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "780f18c3_7222ead4",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_aes.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-08T12:52:32Z",
+      "side": 1,
+      "message": "you would need to replicate explicitly this line also for the case CC3XX_AES_MODE_CMAC",
+      "range": {
+        "startLine": 737,
+        "startChar": 8,
+        "endLine": 737,
+        "endChar": 52
+      },
+      "revId": "9268650a0910a7581467b72f7dca27dfdd6923a9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
