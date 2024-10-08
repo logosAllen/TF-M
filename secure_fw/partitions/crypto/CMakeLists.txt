@@ -206,6 +206,7 @@ if(MBEDTLS_P256M_ENABLED)
         PRIVATE
             MBEDTLS_PSA_P256M_DRIVER_ENABLED
             MBEDTLS_PSA_CRYPTO_SPM
+            MUL64_IS_CONSTANT_TIME
     )
 
     # The crypto_spe.h to be passed to p256m is here
