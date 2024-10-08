@@ -178,6 +178,24 @@
       "parentUuid": "afc9fff1_226ba69f",
       "revId": "2b2caf7d1c11e3533a00a12987f993c4a376f0f0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c26352c0_e45e09e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001407
+      },
+      "writtenOn": "2024-10-08T11:13:04Z",
+      "side": 1,
+      "message": "Thanks - I\u0027ve tried with a new chip and the new patchsets, and can now run the regressions tests successfully. I initially only got a `Non-Secure system starting...` printout over UART, but after adding `-DTEST_S\u003dON -DTEST_NS\u003dON` to my spe CMake command I was able to run all the tests and get printout over UART.",
+      "parentUuid": "3111fc7b_c44a5204",
+      "revId": "2b2caf7d1c11e3533a00a12987f993c4a376f0f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
