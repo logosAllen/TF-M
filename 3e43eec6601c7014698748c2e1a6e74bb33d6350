@@ -22,6 +22,30 @@
       },
       "revId": "3e43eec6601c7014698748c2e1a6e74bb33d6350",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf45c5e6_092ee1ad",
+        "filename": "platform/ext/target/arm/rse/automotive_rd/rd1ae/device/host_device_cfg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-10-08T15:16:32Z",
+      "side": 1,
+      "message": "True, it is unnecessary, I\u0027ve removed the unused ones in this PS",
+      "parentUuid": "242f8a8f_11ef8cce",
+      "range": {
+        "startLine": 28,
+        "startChar": 9,
+        "endLine": 33,
+        "endChar": 14
+      },
+      "revId": "3e43eec6601c7014698748c2e1a6e74bb33d6350",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
