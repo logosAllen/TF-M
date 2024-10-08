@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d41b663_f2932643",
+        "filename": "docs/platform/rpi/pico2/readme.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001407
+      },
+      "writtenOn": "2024-10-08T12:33:29Z",
+      "side": 1,
+      "message": "It might be worth adding `-DTEST_S\u003dON -DTEST_NS\u003dON` to this command, else it doesn\u0027t actually build and run the tests?",
+      "revId": "b55d50ad67bb6689a1cc4dd42cb6c1e21a07ed29",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b98925ea_b30ce81c",
+        "filename": "platform/ext/target/rpi/pico2/pico2_otp.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1001407
+      },
+      "writtenOn": "2024-10-08T12:33:29Z",
+      "side": 1,
+      "message": "If storing secrets in OTP, it\u0027s probably worth locking down these pages for BL accesses too (ie when in BOOTSEL mode), else someone could connect it to USB and read out all the secrets - just OR this `lock_config` with the same stuff for `..._LOCK1_LOCK_BL_...`.",
+      "revId": "b55d50ad67bb6689a1cc4dd42cb6c1e21a07ed29",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
