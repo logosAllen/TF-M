@@ -34,6 +34,24 @@
       "parentUuid": "ea0df1c7_e5b77b77",
       "revId": "cde7d0b2d08f644c546e336f8930498970e74204",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4fb8a57_ccbbf772",
+        "filename": "platform/ext/target/arm/rse/automotive_rd/rd1ae/manifest/tfm_crypto.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001244
+      },
+      "writtenOn": "2024-10-08T07:48:27Z",
+      "side": 1,
+      "message": "It\u0027s a bit tricky due to the dependencies. If I use the standard manifests from the beginning then each commit will not compile correctly.\n\nThe easiest solution I can find is introduce custom manifests at first then delete them and use the standard manifests when the Internal Trusted Storage is introduced.\n\nHopefully this solution would be acceptable.",
+      "parentUuid": "c9fe9115_db48e1bf",
+      "revId": "cde7d0b2d08f644c546e336f8930498970e74204",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
