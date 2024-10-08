@@ -200,12 +200,20 @@ target_compile_options(${MBEDTLS_TARGET_PREFIX}mbedcrypto
 )
 
 if(MBEDTLS_P256M_ENABLED)
+    set(is_v8.1m    "$<STREQUAL:${TFM_SYSTEM_ARCHITECTURE},armv8.1-m.main>")
+    set(is_v8m_base "$<STREQUAL:${TFM_SYSTEM_ARCHITECTURE},armv8-m.base>")
+    set(is_v8m_main "$<STREQUAL:${TFM_SYSTEM_ARCHITECTURE},armv8-m.main>")
+    set(is_v8.0m    "$<OR:${is_v8m_main},${is_v8m_base}>")
+    set(is_v8.xm    "$<OR:${is_v8.1m},${is_v8.0m}>")
+
     # FixMe: The p256m CmakeLists.txt in version 3.5.0 has an issue with target
     # names and for this reason we need to force those defines at this stage
     target_compile_definitions(${MBEDTLS_TARGET_PREFIX}p256m
         PRIVATE
             MBEDTLS_PSA_P256M_DRIVER_ENABLED
             MBEDTLS_PSA_CRYPTO_SPM
+            $<${is_v8.xm}:MUL64_IS_CONSTANT_TIME>
+            $<${is_v8.xm}:MULADD64_IGNORE_ASM>
     )
 
     # The crypto_spe.h to be passed to p256m is here
