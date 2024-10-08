@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "242f8a8f_11ef8cce",
+        "filename": "platform/ext/target/arm/rse/automotive_rd/rd1ae/device/host_device_cfg.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001244
+      },
+      "writtenOn": "2024-10-08T14:55:34Z",
+      "side": 1,
+      "message": "Why do we need to define all of the MHUs from 0-\u003e4 when we only use 2 and 4 (As far as I remember) ?\n\nI know that 0 is mandatory currently due to the design.\n\nBut what about 1 and 3 ?",
+      "range": {
+        "startLine": 28,
+        "startChar": 9,
+        "endLine": 33,
+        "endChar": 14
+      },
+      "revId": "3e43eec6601c7014698748c2e1a6e74bb33d6350",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
