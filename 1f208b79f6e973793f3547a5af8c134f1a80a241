@@ -22,6 +22,74 @@
       },
       "revId": "1f208b79f6e973793f3547a5af8c134f1a80a241",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2d14d83_2ab0c47b",
+        "filename": "docs/platform/rpi/index.rst",
+        "patchSetId": 13
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001407
+      },
+      "writtenOn": "2024-10-09T14:47:46Z",
+      "side": 1,
+      "message": "Missed pico2 -\u003e rp2350 rename",
+      "revId": "1f208b79f6e973793f3547a5af8c134f1a80a241",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f59156b_2f263927",
+        "filename": "docs/platform/rpi/rp2350/readme.rst",
+        "patchSetId": 13
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001407
+      },
+      "writtenOn": "2024-10-09T14:47:46Z",
+      "side": 1,
+      "message": "`rpi/pico2` needs changing to `rpi/rp2350` in this readme",
+      "revId": "1f208b79f6e973793f3547a5af8c134f1a80a241",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7925eb0_d8f89348",
+        "filename": "platform/ext/target/rpi/rp2350/CMakeLists.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001407
+      },
+      "writtenOn": "2024-10-09T14:47:46Z",
+      "side": 1,
+      "message": "This PICO_BOARD setting can be removed - the SDK will default the PICO_BOARD based on the PICO_PLATFORM if no board is specified, and this would allow users to specify a custom PICO_BOARD on the command line\n\nDitto for ns/CMakeLists.txt",
+      "revId": "1f208b79f6e973793f3547a5af8c134f1a80a241",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79b42979_65a938eb",
+        "filename": "platform/ext/target/rpi/rp2350/cmsis_drivers/Driver_Flash_RPI.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001407
+      },
+      "writtenOn": "2024-10-09T14:47:46Z",
+      "side": 1,
+      "message": "The `PICO_FLASH_SIZE_BYTES` value could be used here instead, which will then change based on the `PICO_BOARD` selected.\n\nDitto for Driver_Flash_RPI_bl2.c",
+      "revId": "1f208b79f6e973793f3547a5af8c134f1a80a241",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
