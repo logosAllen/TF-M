@@ -22,3 +22,4 @@ set(RSE_TP_MODE                             @RSE_TP_MODE@ CACHE STRING "Whether 
 set(RSE_ENABLE_TRAM                         @RSE_ENABLE_TRAM@ CACHE BOOL "Whether TRAM encryption is enabled")
 set(PLAT_MHU_VERSION                        @PLAT_MHU_VERSION@ CACHE BOOL "Supported MHU version by platform")
 set(RSE_MHU_SCP_DEVICE                      @RSE_MHU_SCP_DEVICE@ CACHE STRING  "MHU device index to use for communications with the SCP")
+set(MEASURED_BOOT_HASH_ALG                  @MEASURED_BOOT_HASH_ALG@ CACHE STRING "Hash algorithm used by Measured boot services")
