@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcb02d4d_155c2c78",
+        "filename": "cmake/spe-CMakeLists.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-09T14:40:08Z",
+      "side": 1,
+      "message": "Not setting the target name will likely be the default for most build flows. I would avoid printing a message each time. I would print a STATUS message in the other way round, i.e. when somebody is setting the NS_TARGET_NAME explicitly",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 25,
+        "endChar": 92
+      },
+      "revId": "364e141e653a1c390ab03a2300c69f44ccab3b24",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f73eda4_39c7a3fb",
+        "filename": "platform/ns/toolchain_ns_GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-09T14:40:08Z",
+      "side": 1,
+      "message": "do we need to do the same for other toolchain files?",
+      "revId": "364e141e653a1c390ab03a2300c69f44ccab3b24",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a98d5662_dc63d571",
+        "filename": "platform/ns/toolchain_ns_GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-09T14:40:08Z",
+      "side": 1,
+      "message": "Same considerations apply here",
+      "range": {
+        "startLine": 206,
+        "startChar": 4,
+        "endLine": 206,
+        "endChar": 92
+      },
+      "revId": "364e141e653a1c390ab03a2300c69f44ccab3b24",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
