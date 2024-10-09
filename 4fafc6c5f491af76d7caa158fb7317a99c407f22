@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd51620e_120a9655",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-09T20:06:36Z",
+      "side": 1,
+      "message": "Can you please add your Signed-off-by: \u003cyour email\u003e here",
+      "revId": "4fafc6c5f491af76d7caa158fb7317a99c407f22",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ccc05c0_1d3728be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-09T20:06:36Z",
+      "side": 1,
+      "message": "Just two minor comments. Please add the signed-off-by: otherwise this can\u0027t be merged as per DCO. Thanks for spotting this!",
+      "revId": "4fafc6c5f491af76d7caa158fb7317a99c407f22",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86186c63_3bb9f6b9",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_pka.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-09T20:06:36Z",
+      "side": 1,
+      "message": "Thanks for this. Can you please add a comment before this wait saying something along the lines of:\n\n\"Wait for SW reset to complete before proceeding\"",
+      "range": {
+        "startLine": 169,
+        "startChar": 4,
+        "endLine": 169,
+        "endChar": 36
+      },
+      "revId": "4fafc6c5f491af76d7caa158fb7317a99c407f22",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
