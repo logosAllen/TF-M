@@ -16,6 +16,24 @@
       "message": "Does this still work when the TF-M repo is just a source code drop? i.e. no git information at all underlying in the repo",
       "revId": "6be962bc3a6b9eb7c47405732df0bee71d18b9a3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "195e0d1d_c8ddd76b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-10-10T10:47:07Z",
+      "side": 1,
+      "message": "Good question. The change replicates a similar `git` command already in use, so I don\u0027t expect that to change the existing results for that case.",
+      "parentUuid": "4c54de94_ee7a2200",
+      "revId": "6be962bc3a6b9eb7c47405732df0bee71d18b9a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
