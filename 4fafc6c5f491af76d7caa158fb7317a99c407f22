@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "587ce4ac_cde1d476",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-10T08:48:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd51620e_120a9655",
+      "revId": "4fafc6c5f491af76d7caa158fb7317a99c407f22",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3ccc05c0_1d3728be",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -48,6 +66,30 @@
       "writtenOn": "2024-10-09T20:06:36Z",
       "side": 1,
       "message": "Thanks for this. Can you please add a comment before this wait saying something along the lines of:\n\n\"Wait for SW reset to complete before proceeding\"",
+      "range": {
+        "startLine": 169,
+        "startChar": 4,
+        "endLine": 169,
+        "endChar": 36
+      },
+      "revId": "4fafc6c5f491af76d7caa158fb7317a99c407f22",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33aff931_5c49e809",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_pka.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-10T08:48:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86186c63_3bb9f6b9",
       "range": {
         "startLine": 169,
         "startChar": 4,
