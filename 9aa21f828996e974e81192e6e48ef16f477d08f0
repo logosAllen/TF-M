@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "521beb1d_a90b3517",
+        "filename": "platform/ext/target/arm/rse/common/bl2/staged_boot.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2024-10-10T17:31:06Z",
+      "side": 1,
+      "message": "So IIUC, when GPT support is enabled, a single GPT Image will have 2 FIPs (FIP_A and FIP_B) and without GPT support, we can insert both FIPs separately. So this patch supports both cases.",
+      "parentUuid": "2363019a_f1b042b1",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 47
+      },
+      "revId": "9aa21f828996e974e81192e6e48ef16f477d08f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "926b13a2_58ed4640",
         "filename": "platform/ext/target/arm/rse/common/bl2/staged_boot.c",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2024-10-10T08:26:43Z",
       "side": 1,
       "message": "Does this driver work without FIP support? I think it would be good if we could have this work in the generic case, since I can foresee an RSE implementation which needs this feature",
+      "range": {
+        "startLine": 33,
+        "startChar": 16,
+        "endLine": 33,
+        "endChar": 30
+      },
+      "revId": "9aa21f828996e974e81192e6e48ef16f477d08f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7453890b_c9bf6153",
+        "filename": "platform/ext/target/arm/rse/common/bl2/staged_boot.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2024-10-10T17:31:06Z",
+      "side": 1,
+      "message": "No, it won\u0027t work without FIP. I previously created patch to parse and stage each image within FIP separately, but it was not required for task, hence I updated to stage full FIP instead. I think we may have to update as requirement comes along.",
+      "parentUuid": "926b13a2_58ed4640",
       "range": {
         "startLine": 33,
         "startChar": 16,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a06df913_d79276ae",
+        "filename": "platform/ext/target/arm/rse/common/check_config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2024-10-10T17:31:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a540060d_c408ea67",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 2
+      },
+      "revId": "9aa21f828996e974e81192e6e48ef16f477d08f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be632017_ba1e2a1f",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-10-10T08:26:43Z",
       "side": 1,
       "message": "I think this file might be better named to note the fact that this is a flash driver. Maybe Driver_Flash_memcpy.c or similar",
+      "range": {
+        "startLine": 9,
+        "startChar": 12,
+        "endLine": 9,
+        "endChar": 21
+      },
+      "revId": "9aa21f828996e974e81192e6e48ef16f477d08f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "544babee_ffa63899",
+        "filename": "platform/ext/target/arm/rse/common/cmsis_drivers/ram_driver.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2024-10-10T17:31:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "be632017_ba1e2a1f",
       "range": {
         "startLine": 9,
         "startChar": 12,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7aa33b28_86df282d",
+        "filename": "platform/ext/target/arm/rse/tc/common/bl2/boot_hal_bl2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2024-10-10T17:31:06Z",
+      "side": 1,
+      "message": "Actually, no post step is required here as once image is staged, we do cleanup (tear ATU slots immediate), so will rename the function accordingly.",
+      "parentUuid": "04218900_894cea17",
+      "range": {
+        "startLine": 140,
+        "startChar": 13,
+        "endLine": 140,
+        "endChar": 29
+      },
+      "revId": "9aa21f828996e974e81192e6e48ef16f477d08f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0d3456b2_87e8c593",
         "filename": "platform/ext/target/arm/rse/tc/common/bl2/staging_config.h",
         "patchSetId": 2
@@ -129,6 +249,30 @@
       "writtenOn": "2024-10-10T08:26:43Z",
       "side": 1,
       "message": "Isn\u0027t this just the base of the expansion region? Also this seems unused.",
+      "range": {
+        "startLine": 17,
+        "startChar": 33,
+        "endLine": 17,
+        "endChar": 51
+      },
+      "revId": "9aa21f828996e974e81192e6e48ef16f477d08f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d8fd5a3_cca6bd7b",
+        "filename": "platform/ext/target/arm/rse/tc/common/bl2/staging_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2024-10-10T17:31:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0d3456b2_87e8c593",
       "range": {
         "startLine": 17,
         "startChar": 33,
@@ -152,6 +296,30 @@
       "writtenOn": "2024-10-10T08:26:43Z",
       "side": 1,
       "message": "I think this should be configurable by the subplatform (and probably have a more generic name) - probably in `host_base_address.h`, since a lot of platforms won\u0027t use the DRAM",
+      "range": {
+        "startLine": 39,
+        "startChar": 45,
+        "endLine": 39,
+        "endChar": 54
+      },
+      "revId": "9aa21f828996e974e81192e6e48ef16f477d08f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de05972f_55bbfaba",
+        "filename": "platform/ext/target/arm/rse/tc/common/bl2/staging_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2024-10-10T17:31:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9bdedf1b_8fe8ce7e",
       "range": {
         "startLine": 39,
         "startChar": 45,
