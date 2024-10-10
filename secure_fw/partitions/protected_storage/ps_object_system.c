@@ -290,6 +290,11 @@ psa_status_t ps_system_prepare(void)
         LOG_ERRFMT("Config error: PS_AES_KEY_USAGE_LIMIT prevents storing largest allowable PS object\r\n");
         return PSA_ERROR_GENERIC_ERROR;
     }
+    /* Ensure that we can never overflow a uint32_t block counter */
+    if (ps_encrypted_object_blocks(PS_MAX_ASSET_SIZE) > UINT32_MAX - PS_AES_KEY_USAGE_LIMIT) {
+        LOG_ERRFMT("Config error: PS_AES_KEY_USAGE_LIMIT too large to safely count key usage\r\n");
+        return PSA_ERROR_GENERIC_ERROR;
+    }
 #endif
     g_obj_tbl_info.tag = g_ps_object.header.crypto.ref.tag;
 #endif
