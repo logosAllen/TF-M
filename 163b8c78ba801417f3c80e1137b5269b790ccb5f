@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dee0dfa6_63f9a561",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001451
+      },
+      "writtenOn": "2024-10-10T17:54:59Z",
+      "side": 1,
+      "message": "This patch has been tested on FreeRTOS MPU, non-MPU PACBTI examples using IAR toolchain on Cortex-M85 (Corstone-320) platform, where the behavior was as expected.",
+      "revId": "163b8c78ba801417f3c80e1137b5269b790ccb5f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
