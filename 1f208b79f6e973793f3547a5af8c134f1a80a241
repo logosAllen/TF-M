@@ -65,6 +65,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22921bfb_436b2930",
+        "filename": "docs/platform/rpi/index.rst",
+        "patchSetId": 13
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2024-10-10T11:34:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2d14d83_2ab0c47b",
+      "revId": "1f208b79f6e973793f3547a5af8c134f1a80a241",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f59156b_2f263927",
@@ -78,6 +96,24 @@
       "writtenOn": "2024-10-09T14:47:46Z",
       "side": 1,
       "message": "`rpi/pico2` needs changing to `rpi/rp2350` in this readme",
+      "revId": "1f208b79f6e973793f3547a5af8c134f1a80a241",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98aab8dc_0d336bf8",
+        "filename": "docs/platform/rpi/rp2350/readme.rst",
+        "patchSetId": 13
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2024-10-10T11:34:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f59156b_2f263927",
       "revId": "1f208b79f6e973793f3547a5af8c134f1a80a241",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -99,6 +135,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41c895ae_4dc817aa",
+        "filename": "platform/ext/target/rpi/rp2350/CMakeLists.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2024-10-10T11:34:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7925eb0_d8f89348",
+      "revId": "1f208b79f6e973793f3547a5af8c134f1a80a241",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79b42979_65a938eb",
@@ -112,6 +166,24 @@
       "writtenOn": "2024-10-09T14:47:46Z",
       "side": 1,
       "message": "The `PICO_FLASH_SIZE_BYTES` value could be used here instead, which will then change based on the `PICO_BOARD` selected.\n\nDitto for Driver_Flash_RPI_bl2.c",
+      "revId": "1f208b79f6e973793f3547a5af8c134f1a80a241",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b6de1ca_3659f05d",
+        "filename": "platform/ext/target/rpi/rp2350/cmsis_drivers/Driver_Flash_RPI.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2024-10-10T11:34:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79b42979_65a938eb",
       "revId": "1f208b79f6e973793f3547a5af8c134f1a80a241",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
