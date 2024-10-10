@@ -1,0 +1,140 @@
+/*
+ * Copyright (c) 2024, Arm Limited. All rights reserved.
+ *
+ * SPDX-License-Identifier: BSD-3-Clause
+ *
+ */
+
+#ifndef __RSE_OTP_LAYOUT_H__
+#define __RSE_OTP_LAYOUT_H__
+
+#include "rse_otp_config.h"
+#include "lcm_otp_layout.h"
+
+#include <stdint.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#ifndef __PACKED_STRUCT
+#define __PACKED_STRUCT struct __attribute__((packed))
+#endif
+
+#ifndef __PACKED_UNION
+#define __PACKED_UNION union __attribute__((packed))
+#endif
+
+#define ROUND_UP(x, bound) ((((x) + bound - 1) / bound) * bound)
+#define ALIGN(x, bound) ROUND_UP(x, bound)
+
+#define COUNTER_BYTES(x) (ROUND_UP((x), 8) / 8)
+
+__PACKED_STRUCT rse_otp_area_info_t {
+    __PACKED_UNION {
+        __PACKED_STRUCT {
+            uint16_t offset;
+            uint16_t size;
+        };
+        uint32_t raw_data;
+    };
+};
+
+__PACKED_STRUCT rse_otp_header_area_t {
+    struct lcm_otp_layout_t lcm_controlled;
+
+    struct rse_otp_area_info_t cm_area_info;
+    uint32_t cm_area_info_zero_count;
+    struct rse_otp_area_info_t bl1_2_area_info;
+    uint32_t bl1_2_area_info_zero_count;
+    struct rse_otp_area_info_t dm_area_info;
+    uint32_t dm_area_info_zero_count;
+    struct rse_otp_area_info_t dynamic_area_info;
+    uint32_t dynamic_area_info_zero_count;
+    struct rse_otp_area_info_t soc_area_info;
+    uint32_t soc_area_info_zero_count;
+
+#ifdef RSE_OTP_HAS_KRTL_USAGE_COUNTER
+    uint8_t krtl_usage_counter[ALIGN(COUNTER_BYTES(RSE_OTP_KRTL_COUNTER_MAX_VALUE), 4)];
+#endif
+#ifdef RSE_OTP_HAS_LFT_COUNTER
+    uint8_t lft_counter[COUNTER_BYTES(RSE_OTP_LFT_COUNTER_MAX_VALUE)];
+#endif
+
+    uint32_t dma_ics_size;
+    uint8_t dma_ics[RSE_OTP_DMA_ICS_SIZE];
+};
+
+__PACKED_STRUCT rse_otp_cm_area_t {
+    uint64_t zero_count;
+    uint16_t provisioning_blob_version;
+    uint32_t config_flags;
+#ifdef RSE_OTP_HAS_CCA_ITEMS
+    uint32_t cca_system_properties;
+#endif
+#ifdef RSE_OTP_HAS_RSE_ID
+    uint32_t rse_id;
+#endif
+#ifdef RSE_OTP_HAS_ROUTING_TABLES
+    uint32_t rse_to_rse_sender_routing_table[RSE_ROUTING_TABLES_SIZE];
+    uint32_t rse_to_rse_receiver_routing_table[RSE_ROUTING_TABLES_SIZE];
+#endif
+    uint32_t rotpk_policies;
+    uint8_t rotpk[RSE_OTP_CM_ROTPK_AMOUNT][RSE_OTP_CM_ROTPK_MAX_REVOCATIONS + 1][RSE_OTP_CM_ROTPK_SIZE];
+
+    uint8_t reserved[RSE_OTP_CM_RESERVED_SIZE];
+};
+
+__PACKED_STRUCT rse_otp_bl1_2_area_t {
+    uint64_t zero_count;
+    uint32_t size;
+    uint32_t version;
+    uint8_t bl1_2[RSE_OTP_BL1_2_MAX_SIZE];
+};
+
+__PACKED_STRUCT rse_otp_dm_area_t {
+    uint64_t zero_count;
+    uint32_t provisioning_blob_version;
+    uint32_t config_flags;
+    uint32_t rotpk_policies;
+    uint8_t rotpk[RSE_OTP_DM_ROTPK_AMOUNT][RSE_OTP_DM_ROTPK_MAX_REVOCATIONS + 1][RSE_OTP_DM_ROTPK_SIZE];
+
+    uint8_t reserved[RSE_OTP_DM_RESERVED_SIZE];
+};
+
+__PACKED_STRUCT rse_otp_dynamic_area_t {
+    __PACKED_STRUCT _rse_otp_dynamic_auto_pad_0 {
+        uint8_t reprovisioning;
+        uint8_t cm_rotpk_revocation[RSE_OTP_CM_ROTPK_AMOUNT][COUNTER_BYTES(RSE_OTP_CM_ROTPK_MAX_REVOCATIONS)];
+        uint8_t dm_rotpk_revocation[RSE_OTP_DM_ROTPK_AMOUNT][COUNTER_BYTES(RSE_OTP_DM_ROTPK_MAX_REVOCATIONS)];
+    } counters;
+
+    uint8_t reserved_counters[sizeof(uint32_t) - (sizeof(struct _rse_otp_dynamic_auto_pad_0) % sizeof(uint32_t))];
+
+    /* 4 banks of NV counters are provided. Each bank must be a fixed size, so
+     * there can be up to 4 different sizes of NV counters in the unlocked area,
+     * but with unlimited amounts of each size of counter.
+     */
+    uint8_t security_version_counters_bank_0[RSE_OTP_NV_COUNTERS_BANK_0_AMOUNT][COUNTER_BYTES(RSE_OTP_NV_COUNTERS_BANK_0_MAX_VALUE)];
+    uint8_t security_version_counters_bank_1[RSE_OTP_NV_COUNTERS_BANK_1_AMOUNT][COUNTER_BYTES(RSE_OTP_NV_COUNTERS_BANK_1_MAX_VALUE)];
+    uint8_t security_version_counters_bank_2[RSE_OTP_NV_COUNTERS_BANK_2_AMOUNT][COUNTER_BYTES(RSE_OTP_NV_COUNTERS_BANK_2_MAX_VALUE)];
+    uint8_t security_version_counters_bank_3[RSE_OTP_NV_COUNTERS_BANK_3_AMOUNT][COUNTER_BYTES(RSE_OTP_NV_COUNTERS_BANK_3_MAX_VALUE)];
+
+    uint32_t device_status;
+};
+
+__PACKED_STRUCT rse_otp_soc_area_t {
+    uint64_t zero_count;
+    uint32_t size;
+    uint64_t unique_id;
+    uint64_t family_id;
+    uint64_t serial_number;
+
+    uint8_t reserved[RSE_OTP_SOC_RESERVED_SIZE];
+};
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* __RSE_OTP_LAYOUT_H__ */
