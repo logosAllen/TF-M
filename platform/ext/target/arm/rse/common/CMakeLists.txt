@@ -159,6 +159,7 @@ target_include_directories(platform_s
         ./runtime/cc3xx
         ${PLATFORM_DIR}/ext/target/arm/drivers/cc3xx/low_level_driver/include
         ${PLATFORM_DIR}/ext/target/arm/drivers/cc3xx/common
+        ${RSE_SUBPLATFORM_PAL_CONFIG_DIR}
 )
 
 target_sources(platform_s
@@ -250,6 +251,7 @@ if (TFM_PARTITION_CRYPTO)
             ./native_drivers
             ./device/include
             ./device/config
+            ${RSE_SUBPLATFORM_PAL_CONFIG_DIR}
     )
 endif()
 
@@ -321,6 +323,7 @@ target_include_directories(platform_bl2
         ./bringup_helpers
         ./cc3xx
         bl2/cc3xx
+        ${RSE_SUBPLATFORM_PAL_CONFIG_DIR}
     PRIVATE
         ${PLATFORM_DIR}/..
 )
@@ -404,6 +407,7 @@ target_include_directories(platform_bl1_1_interface
         ./bringup_helpers
         ./cc3xx
         ./bl1/cc3xx
+        ${RSE_SUBPLATFORM_PAL_CONFIG_DIR}
 )
 
 target_compile_definitions(platform_bl1_1_interface
