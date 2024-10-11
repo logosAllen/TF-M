@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f126ab50_9e9780e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-10-11T12:47:28Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "d7eb91219ef3bf3d111cf1eb42270afb10581d32",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5c0abd7_33dd5776",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_base.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-10-11T12:47:28Z",
+      "side": 1,
+      "message": "SCB_AIRCR_DIT_Pos ?\nsame for _main",
+      "range": {
+        "startLine": 308,
+        "startChar": 26,
+        "endLine": 308,
+        "endChar": 27
+      },
+      "revId": "d7eb91219ef3bf3d111cf1eb42270afb10581d32",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
