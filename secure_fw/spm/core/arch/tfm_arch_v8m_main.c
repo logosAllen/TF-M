@@ -348,6 +348,17 @@ void tfm_arch_config_extensions(void)
 #if defined(__ARM_ARCH_8_1M_MAIN__) && (__ARM_ARCH_8_1M_MAIN__ == 1)
     SCB->CCR |= SCB_CCR_TRD_Msk;
 #endif
+
+    /*
+     * \note Set Data Indepedent Timing (DIT) bit in AIRCR_S. This makes sure
+     *       that instructions which might have variable duration based on the
+     *       value of their operands, are always taking the same amount of
+     *       cycles to complete, for example UMLAL instruction used by
+     *       P256M ECDSA driver.
+     *       If the implementation is not capable of guaranteeing this, the
+     *       write is ignored
+     */
+    SCB->AIRCR |= (1UL << 4);
 }
 
 #if (CONFIG_TFM_FLOAT_ABI > 0)
