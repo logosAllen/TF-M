@@ -17,12 +17,14 @@
 #include "device_definition.h"
 #include "tfm_plat_otp.h"
 #include "rse_kmu_slot_ids.h"
+#include "rse_rotpk_mapping.h"
 
 #define NUMBER_OF_ELEMENTS_OF(x) sizeof(x)/sizeof(*x)
 #define MAPPED_RSE_MBOX_NS_AGENT_DEFAULT_CLIENT_ID -0x04000000
 #define TFM_NS_PARTITION_ID                        MAPPED_RSE_MBOX_NS_AGENT_DEFAULT_CLIENT_ID
 
-static enum tfm_plat_err_t tfm_plat_get_huk(uint8_t *buf, size_t buf_len,
+static enum tfm_plat_err_t tfm_plat_get_huk(void *ctx,
+                                            uint8_t *buf, size_t buf_len,
                                             size_t *key_len,
                                             psa_key_bits_t *key_bits,
                                             psa_algorithm_t *algorithm,
@@ -47,7 +49,8 @@ static enum tfm_plat_err_t tfm_plat_get_huk(uint8_t *buf, size_t buf_len,
     return TFM_PLAT_ERR_SUCCESS;
 }
 
-static enum tfm_plat_err_t tfm_plat_get_iak(uint8_t *buf, size_t buf_len,
+static enum tfm_plat_err_t tfm_plat_get_iak(void *ctx,
+                                     uint8_t *buf, size_t buf_len,
                                      size_t *key_len,
                                      psa_key_bits_t *key_bits,
                                      psa_algorithm_t *algorithm,
@@ -152,7 +155,8 @@ err_release_seed_key:
 }
 
 #ifdef TFM_PARTITION_DELEGATED_ATTESTATION
-static enum tfm_plat_err_t tfm_plat_get_dak_seed(uint8_t *buf, size_t buf_len,
+static enum tfm_plat_err_t tfm_plat_get_dak_seed(void *ctx,
+                                                 uint8_t *buf, size_t buf_len,
                                                  size_t *key_len,
                                                  psa_key_bits_t *key_bits,
                                                  psa_algorithm_t *algorithm,
@@ -179,7 +183,8 @@ static enum tfm_plat_err_t tfm_plat_get_dak_seed(uint8_t *buf, size_t buf_len,
 #endif /* TFM_PARTITION_DELEGATED_ATTESTATION */
 
 #ifdef TFM_PARTITION_DPE
-static enum tfm_plat_err_t tfm_plat_get_rot_cdi(uint8_t *buf, size_t buf_len,
+static enum tfm_plat_err_t tfm_plat_get_rot_cdi(void *ctx,
+                                                uint8_t *buf, size_t buf_len,
                                                 size_t *key_len,
                                                 psa_key_bits_t *key_bits,
                                                 psa_algorithm_t *algorithm,
@@ -205,7 +210,8 @@ static enum tfm_plat_err_t tfm_plat_get_rot_cdi(uint8_t *buf, size_t buf_len,
 }
 #endif /* TFM_PARTITION_DPE */
 
-static enum tfm_plat_err_t tfm_plat_get_host_s_rotpk(uint8_t *buf, size_t buf_len,
+static enum tfm_plat_err_t tfm_plat_get_host_s_rotpk(void *ctx,
+                                                     uint8_t *buf, size_t buf_len,
                                                      size_t *key_len,
                                                      psa_key_bits_t *key_bits,
                                                      psa_algorithm_t *algorithm,
@@ -224,7 +230,8 @@ static enum tfm_plat_err_t tfm_plat_get_host_s_rotpk(uint8_t *buf, size_t buf_le
     return tfm_plat_otp_read(PLAT_OTP_ID_HOST_ROTPK_S, buf_len, buf);
 }
 
-static enum tfm_plat_err_t tfm_plat_get_host_ns_rotpk(uint8_t *buf, size_t buf_len,
+static enum tfm_plat_err_t tfm_plat_get_host_ns_rotpk(void *ctx,
+                                                      uint8_t *buf, size_t buf_len,
                                                       size_t *key_len,
                                                       psa_key_bits_t *key_bits,
                                                       psa_algorithm_t *algorithm,
@@ -243,7 +250,8 @@ static enum tfm_plat_err_t tfm_plat_get_host_ns_rotpk(uint8_t *buf, size_t buf_l
     return tfm_plat_otp_read(PLAT_OTP_ID_HOST_ROTPK_NS, buf_len, buf);
 }
 
-static enum tfm_plat_err_t tfm_plat_get_host_cca_rotpk(uint8_t *buf, size_t buf_len,
+static enum tfm_plat_err_t tfm_plat_get_host_cca_rotpk(void *ctx,
+                                                       uint8_t *buf, size_t buf_len,
                                                        size_t *key_len,
                                                        psa_key_bits_t *key_bits,
                                                        psa_algorithm_t *algorithm,
