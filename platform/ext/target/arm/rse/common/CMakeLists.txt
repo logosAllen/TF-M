@@ -198,6 +198,7 @@ target_sources(platform_s
         nv_counters.c
         $<$<BOOL:${RSE_SUBPLATFORM_PAL_DEFAULT_ROTPK}>:${CMAKE_CURRENT_SOURCE_DIR}/rse_rotpk_mapping.c>
         $<$<BOOL:${RSE_SUBPLATFORM_PAL_DEFAULT_NV_COUNTERS}>:${CMAKE_CURRENT_SOURCE_DIR}/rse_nv_counter_mapping.c>
+        ./tfm_plat_platform_sp_nv_counter_permissions.c
         attest_hal.c
         sam_interrupts.c
         tfm_hal_platform_reset.c
