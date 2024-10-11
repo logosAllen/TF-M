@@ -296,4 +296,14 @@ FIH_RET_TYPE(int32_t) tfm_arch_verify_secure_exception_priorities(void)
 /* There are no coprocessors in Armv8-M Baseline implementations */
 void tfm_arch_config_extensions(void)
 {
+    /*
+     * \note Set Data Indepedent Timing (DIT) bit in AIRCR_S. This makes sure
+     *       that instructions which might have variable duration based on the
+     *       value of their operands, are always taking the same amout of
+     *       cycles to complete, for example UMLAL instruction used by
+     *       P256M ECDSA driver.
+     *       If the implementation is not capable of guaranteeing this, the
+     *       write is ignored
+     */
+    SCB->AIRCR |= (1UL << 4);
 }
