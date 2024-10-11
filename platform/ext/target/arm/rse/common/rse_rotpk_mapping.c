@@ -8,6 +8,7 @@
 
 #include "rse_rotpk_mapping.h"
 #include "rse_otp_dev.h"
+#include "fatal_error.h"
 
 #include "rse_rotpk_config.h"
 
@@ -26,6 +27,7 @@ enum tfm_plat_err_t rse_rotpk_get_type(enum tfm_otp_element_id_t otp_id,
         rotpk_base = PLAT_OTP_ID_DM_ROTPK;
         policy_word = P_RSE_OTP_DM->rotpk_policies;
     } else {
+        FATAL_ERR(TFM_PLAT_ERR_ROTPK_GET_TYPE_INVALID_ID);
         return TFM_PLAT_ERR_ROTPK_GET_TYPE_INVALID_ID;
     }
 
@@ -49,6 +51,7 @@ enum tfm_plat_err_t rse_rotpk_get_policy(enum tfm_otp_element_id_t otp_id,
         rotpk_base = PLAT_OTP_ID_DM_ROTPK;
         policy_word = P_RSE_OTP_DM->rotpk_policies;
     } else {
+        FATAL_ERR(TFM_PLAT_ERR_ROTPK_GET_POLICY_INVALID_ID)
         return TFM_PLAT_ERR_ROTPK_GET_POLICY_INVALID_ID;
     }
 
