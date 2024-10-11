@@ -63,6 +63,30 @@
       },
       "revId": "d7eb91219ef3bf3d111cf1eb42270afb10581d32",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1192e954_563dc45f",
+        "filename": "secure_fw/spm/core/arch/tfm_arch_v8m_base.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-11T13:22:46Z",
+      "side": 1,
+      "message": "Indeed after careful re-read of the manual, DIT is only available on v8.1-M hence make it specific for that arch",
+      "parentUuid": "0a9913f8_e9b4877e",
+      "range": {
+        "startLine": 308,
+        "startChar": 26,
+        "endLine": 308,
+        "endChar": 27
+      },
+      "revId": "d7eb91219ef3bf3d111cf1eb42270afb10581d32",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
