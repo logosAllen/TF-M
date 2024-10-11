@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "329947b2_12e806e2",
+        "filename": "secure_fw/partitions/protected_storage/ps_object_system.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-10-11T17:24:03Z",
+      "side": 1,
+      "message": "While we are here, this one has been triggering some unused variable warnings -- please can you move it inside the ifdef?",
+      "range": {
+        "startLine": 243,
+        "startChar": 4,
+        "endLine": 243,
+        "endChar": 23
+      },
+      "revId": "62681f7f3f13cd382990536866983440bf3c7bd4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
