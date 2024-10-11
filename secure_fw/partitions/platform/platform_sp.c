@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2024, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -15,6 +15,10 @@
 #if !PLATFORM_NV_COUNTER_MODULE_DISABLED
 #include "tfm_plat_nv_counters.h"
 #endif /* !PLATFORM_NV_COUNTER_MODULE_DISABLED */
+
+#ifndef PLATFORM_DEFAULT_NV_COUNTERS
+#include "tfm_plat_platform_sp_nv_counter_permissions.h"
+#endif /* PLATFORM_DEFAULT_NV_COUNTERS */
 
 #include "psa/client.h"
 #include "psa/service.h"
@@ -47,6 +51,8 @@ static psa_status_t platform_sp_system_reset_psa_api(const psa_msg_t *msg)
 }
 
 #if !PLATFORM_NV_COUNTER_MODULE_DISABLED
+
+#ifdef PLATFORM_DEFAULT_NV_COUNTERS
 static enum tfm_platform_err_t nv_counter_permissions_check(
         int32_t client_id,
         enum tfm_nv_counter_t nv_counter_no,
@@ -65,7 +71,7 @@ static enum tfm_platform_err_t nv_counter_permissions_check(
         } else {
             return TFM_PLATFORM_ERR_NOT_SUPPORTED;
         }
-#endif
+#endif /* TFM_PARTITION_PROTECTED_STORAGE */
     case PLAT_NV_COUNTER_NS_0:
     case PLAT_NV_COUNTER_NS_1:
     case PLAT_NV_COUNTER_NS_2:
@@ -79,6 +85,19 @@ static enum tfm_platform_err_t nv_counter_permissions_check(
         return TFM_PLATFORM_ERR_NOT_SUPPORTED;
     }
 }
+
+static enum tfm_plat_err_t ns_counter_idx_to_counter_id(uint32_t ns_counter_idx,
+                                                        enum tfm_nv_counter_t *counter_id)
+{
+    if (ns_counter_idx > 2) {
+        return TFM_PLAT_ERR_INVALID_INPUT;
+    }
+
+    *counter_id = PLAT_NV_COUNTER_NS_0 + ns_counter_idx;
+
+    return TFM_PLAT_ERR_SUCCESS;
+}
+#endif /* PLATFORM_DEFAULT_NV_COUNTERS */
 
 static psa_status_t platform_sp_nv_read_psa_api(const psa_msg_t *msg)
 {
@@ -110,7 +129,10 @@ static psa_status_t platform_sp_nv_read_psa_api(const psa_msg_t *msg)
     }
 
     if (msg->client_id < 0) {
-        counter_id += PLAT_NV_COUNTER_NS_0;
+        err = ns_counter_idx_to_counter_id(counter_id, &counter_id);
+        if (err != TFM_PLAT_ERR_SUCCESS) {
+            return TFM_PLATFORM_ERR_NOT_SUPPORTED;
+        }
     }
 
     if (nv_counter_permissions_check(msg->client_id, counter_id, true)
@@ -158,7 +180,10 @@ static psa_status_t platform_sp_nv_increment_psa_api(const psa_msg_t *msg)
     }
 
     if (msg->client_id < 0) {
-        counter_id += PLAT_NV_COUNTER_NS_0;
+        err = ns_counter_idx_to_counter_id(counter_id, &counter_id);
+        if (err != TFM_PLAT_ERR_SUCCESS) {
+            return TFM_PLATFORM_ERR_NOT_SUPPORTED;
+        }
     }
 
     if (nv_counter_permissions_check(msg->client_id, counter_id, false)
