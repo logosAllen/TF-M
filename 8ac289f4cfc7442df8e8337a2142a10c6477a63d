@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c24bcb23_082ae239",
+        "filename": "platform/ext/target/arm/rse/tc/tc2/config.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-10-11T14:25:30Z",
+      "side": 1,
+      "message": "The CI only tests TC3 now, so it needs to be relocated",
+      "revId": "8ac289f4cfc7442df8e8337a2142a10c6477a63d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
