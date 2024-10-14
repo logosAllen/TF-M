@@ -191,6 +191,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f3a0f867_874f2c99",
+        "filename": "platform/ns/toolchain_ns_GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001447
+      },
+      "writtenOn": "2024-10-14T12:12:14Z",
+      "side": 1,
+      "message": "The map file generation option: -Map\u003dtfm_ns.map (line 213 in Base).",
+      "parentUuid": "6fc073bf_1003587f",
+      "revId": "364e141e653a1c390ab03a2300c69f44ccab3b24",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a98d5662_dc63d571",
         "filename": "platform/ns/toolchain_ns_GNUARM.cmake",
         "patchSetId": 1
