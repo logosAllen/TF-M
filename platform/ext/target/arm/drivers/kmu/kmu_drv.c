@@ -413,8 +413,13 @@ enum kmu_error_t kmu_get_key_buffer_ptr(struct kmu_dev_t *dev, uint32_t slot,
         return err;
     }
 
-    *key_slot = p_kmu->kmuksk[slot];
-    *slot_size = sizeof(p_kmu->kmuksk[slot]);
+    if (key_slot != NULL) {
+        *key_slot = p_kmu->kmuksk[slot];
+    }
+
+    if (slot_size != NULL) {
+        *slot_size = sizeof(p_kmu->kmuksk[slot]);
+    }
 
     return KMU_ERROR_NONE;
 }
