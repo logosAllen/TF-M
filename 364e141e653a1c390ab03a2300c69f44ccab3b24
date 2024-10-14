@@ -209,6 +209,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2ccf7827_4e4734c0",
+        "filename": "platform/ns/toolchain_ns_GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-14T12:25:40Z",
+      "side": 1,
+      "message": "I agree, it should be left to the project to set its own specific options if they want to produce a memory map with a particular name or not as well",
+      "parentUuid": "f3a0f867_874f2c99",
+      "revId": "364e141e653a1c390ab03a2300c69f44ccab3b24",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a98d5662_dc63d571",
         "filename": "platform/ns/toolchain_ns_GNUARM.cmake",
         "patchSetId": 1
