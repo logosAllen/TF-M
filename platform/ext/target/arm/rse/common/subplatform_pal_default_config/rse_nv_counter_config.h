@@ -1,0 +1,19 @@
+/*
+ * Copyright (c) 2024, Arm Limited. All rights reserved.
+ *
+ * SPDX-License-Identifier: BSD-3-Clause
+ *
+ */
+
+#ifndef __RSE_NV_COUNTER_CONFIG_H__
+#define __RSE_NV_COUNTER_CONFIG_H__
+
+#define RSE_NV_COUNTER_BL1_AMOUNT 1
+
+#define RSE_NV_COUNTER_BL2_AMOUNT MCUBOOT_IMAGE_NUMBER
+
+#define RSE_NV_COUNTER_HOST_AMOUNT 3
+
+#define RSE_NV_COUNTER_SUBPLATFORM_AMOUNT 0
+
+#endif /* __RSE_NV_COUNTER_CONFIG_H__ */
