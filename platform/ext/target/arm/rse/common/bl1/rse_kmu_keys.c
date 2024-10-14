@@ -128,6 +128,15 @@ static enum tfm_plat_err_t duplicate_into_next_slot(enum rse_kmu_slot_id_t slot,
     return TFM_PLAT_ERR_SUCCESS;
 }
 
+static size_t key_size_from_export_config(const struct kmu_key_export_config_t *cfg)
+{
+    static uint32_t size_from_data_width_t[3] = {1, 2, 4};
+    static uint32_t writes_from_data_writes_t[4] = {4, 8, 16, 32};
+
+    return size_from_data_width_t[cfg->destination_port_data_width_code] *
+           writes_from_data_writes_t[cfg->destination_port_data_writes_code];
+}
+
 enum tfm_plat_err_t setup_key_from_derivation(enum kmu_hardware_keyslot_t input_key_id,
                                               uint32_t *key_buf, const uint8_t *label,
                                               size_t label_len, enum rse_kmu_slot_id_t slot,
@@ -140,6 +149,7 @@ enum tfm_plat_err_t setup_key_from_derivation(enum kmu_hardware_keyslot_t input_
     size_t context_len;
     enum kmu_error_t kmu_err;
     volatile uint32_t *p_kmu_slot_buf;
+    size_t key_size = key_size_from_export_config(export_config);
     size_t kmu_slot_size;
 
     plat_err = rse_get_boot_state(context, sizeof(context), &context_len, mask);
@@ -152,10 +162,14 @@ enum tfm_plat_err_t setup_key_from_derivation(enum kmu_hardware_keyslot_t input_
         return (enum tfm_plat_err_t) kmu_err;
     }
 
+    if (key_size > kmu_slot_size) {
+        return TFM_PLAT_ERR_KEY_DERIVATION_DERIVATION_SLOT_TOO_SMALL;
+    }
+
     plat_err = cc3xx_lowlevel_kdf_cmac((cc3xx_aes_key_id_t)input_key_id,
                                  key_buf, CC3XX_AES_KEYSIZE_256, label,
                                  label_len, context, context_len,
-                                 (uint32_t *)p_kmu_slot_buf, 32);
+                                 (uint32_t *)p_kmu_slot_buf, key_size);
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {
         return plat_err;
     }
@@ -184,6 +198,7 @@ enum tfm_plat_err_t setup_key_from_otp(enum rse_kmu_slot_id_t slot,
     enum tfm_plat_err_t plat_err;
     enum kmu_error_t kmu_err;
     volatile uint32_t *p_kmu_slot_buf;
+    size_t key_size = key_size_from_export_config(export_config);
     size_t kmu_slot_size;
 
     kmu_err = kmu_get_key_buffer_ptr(&KMU_DEV_S, slot, &p_kmu_slot_buf, &kmu_slot_size);
@@ -191,7 +206,11 @@ enum tfm_plat_err_t setup_key_from_otp(enum rse_kmu_slot_id_t slot,
         return (enum tfm_plat_err_t)kmu_err;
     }
 
-    plat_err = tfm_plat_otp_read(otp_id, kmu_slot_size, (uint8_t *)p_kmu_slot_buf);
+    if (key_size > kmu_slot_size) {
+        return TFM_PLAT_ERR_KEY_DERIVATION_OTP_SLOT_TOO_SMALL;
+    }
+
+    plat_err = tfm_plat_otp_read(otp_id, key_size, (uint8_t *)p_kmu_slot_buf);
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {
         return plat_err;
     }
@@ -219,6 +238,7 @@ enum tfm_plat_err_t setup_key_from_rng(enum rse_kmu_slot_id_t slot,
     enum tfm_plat_err_t plat_err;
     enum kmu_error_t kmu_err;
     volatile uint32_t *p_kmu_slot_buf;
+    size_t key_size = key_size_from_export_config(export_config);
     size_t kmu_slot_size;
 
     kmu_err = kmu_get_key_buffer_ptr(&KMU_DEV_S, slot, &p_kmu_slot_buf, &kmu_slot_size);
@@ -226,7 +246,11 @@ enum tfm_plat_err_t setup_key_from_rng(enum rse_kmu_slot_id_t slot,
         return (enum tfm_plat_err_t)kmu_err;
     }
 
-    bl1_trng_generate_random((uint8_t *)p_kmu_slot_buf, kmu_slot_size);
+    if (key_size > kmu_slot_size) {
+        return TFM_PLAT_ERR_KEY_DERIVATION_RNG_SLOT_TOO_SMALL;
+    }
+
+    bl1_trng_generate_random((uint8_t *)p_kmu_slot_buf, key_size);
 
     /* Due to limitations in CryptoCell, any key that needs to be used for
      * AES-CCM needs to be duplicated into a second slot.
