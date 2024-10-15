@@ -129,22 +129,36 @@ static enum tfm_plat_err_t duplicate_into_next_slot(enum rse_kmu_slot_id_t slot,
 }
 
 enum tfm_plat_err_t setup_key_from_derivation(enum kmu_hardware_keyslot_t input_key_id,
-                                              uint32_t *key_buf, const uint8_t *label,
-                                              size_t label_len, enum rse_kmu_slot_id_t slot,
+                                              uint32_t *key_buf,
+                                              const uint8_t *label, size_t label_len,
+                                              const uint8_t *context, size_t context_len,
+                                              enum rse_kmu_slot_id_t slot,
                                               const struct kmu_key_export_config_t *export_config,
                                               const struct kmu_key_export_config_t *aead_export_config,
                                               bool setup_aes_aead_key, boot_state_include_mask mask)
 {
     enum tfm_plat_err_t plat_err;
-    uint8_t context[32] = {0};
-    size_t context_len;
+    uint8_t boot_state_context[32] = {0};
     enum kmu_error_t kmu_err;
     volatile uint32_t *p_kmu_slot_buf;
     size_t kmu_slot_size;
+    uint8_t *context_ptr =  NULL;
+    size_t context_ptr_len = 0;
 
-    plat_err = rse_get_boot_state(context, sizeof(context), &context_len, mask);
-    if (plat_err != TFM_PLAT_ERR_SUCCESS) {
-        return plat_err;
+    if (context != NULL && mask != RSE_BOOT_STATE_INCLUDE_NONE) {
+        return TFM_PLAT_ERR_KEY_DERIVATION_INVALID_BOOT_STATE_WITH_CONTEXT;
+    }
+
+    if (context != NULL) {
+        context_ptr = (uint8_t *)context;
+        context_ptr_len = context_len;
+    } else {
+        plat_err = rse_get_boot_state(boot_state_context, sizeof(boot_state_context), &context_ptr_len, mask);
+        if (plat_err != TFM_PLAT_ERR_SUCCESS) {
+            return plat_err;
+        }
+
+        context_ptr = (uint8_t *)boot_state_context;
     }
 
     kmu_err = kmu_get_key_buffer_ptr(&KMU_DEV_S, slot, &p_kmu_slot_buf, &kmu_slot_size);
@@ -154,7 +168,7 @@ enum tfm_plat_err_t setup_key_from_derivation(enum kmu_hardware_keyslot_t input_
 
     plat_err = cc3xx_lowlevel_kdf_cmac((cc3xx_aes_key_id_t)input_key_id,
                                  key_buf, CC3XX_AES_KEYSIZE_256, label,
-                                 label_len, context, context_len,
+                                 label_len, context_ptr, context_ptr_len,
                                  (uint32_t *)p_kmu_slot_buf, 32);
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {
         return plat_err;
@@ -251,7 +265,7 @@ enum tfm_plat_err_t rse_setup_cpak_seed(void)
         RSE_BOOT_STATE_INCLUDE_BL1_2_HASH | RSE_BOOT_STATE_INCLUDE_REPROVISIONING_BITS;
 
     return setup_key_from_derivation(KMU_HW_SLOT_GUK, NULL, cpak_seed_label,
-                                     sizeof(cpak_seed_label),
+                                     sizeof(cpak_seed_label), NULL, 0,
                                      RSE_KMU_SLOT_CPAK_SEED,
                                      &aes_key0_export_config, NULL, false,
                                      boot_state_config);
@@ -266,7 +280,7 @@ enum tfm_plat_err_t rse_setup_dak_seed(void)
         RSE_BOOT_STATE_INCLUDE_BL1_2_HASH | RSE_BOOT_STATE_INCLUDE_REPROVISIONING_BITS;
 
     return setup_key_from_derivation(KMU_HW_SLOT_GUK, NULL, dak_seed_label,
-                                     sizeof(dak_seed_label),
+                                     sizeof(dak_seed_label), NULL, 0,
                                      RSE_KMU_SLOT_DAK_SEED,
                                      &aes_key0_export_config, NULL, false,
                                      boot_state_config);
@@ -282,7 +296,7 @@ enum tfm_plat_err_t rse_setup_rot_cdi(void)
         RSE_BOOT_STATE_INCLUDE_BL1_2_HASH | RSE_BOOT_STATE_INCLUDE_REPROVISIONING_BITS;
 
     return setup_key_from_derivation(KMU_HW_SLOT_HUK, NULL, rot_cdi_label,
-                                     sizeof(rot_cdi_label), RSE_KMU_SLOT_ROT_CDI,
+                                     sizeof(rot_cdi_label), NULL, 0, RSE_KMU_SLOT_ROT_CDI,
                                      &aes_key0_export_config, NULL, false,
                                      boot_state_config);
 }
@@ -317,7 +331,7 @@ enum tfm_plat_err_t rse_setup_vhuk(const uint8_t *vhuk_seeds, size_t vhuk_seeds_
         RSE_BOOT_STATE_INCLUDE_BL1_2_HASH | RSE_BOOT_STATE_INCLUDE_REPROVISIONING_BITS;
 
     return setup_key_from_derivation(KMU_HW_SLOT_GUK, NULL, vhuk_seeds,
-                                     vhuk_seeds_len, RSE_KMU_SLOT_VHUK,
+                                     vhuk_seeds_len, NULL, 0, RSE_KMU_SLOT_VHUK,
                                      &aes_key0_export_config, NULL, false,
                                      boot_state_config);
 }
@@ -331,7 +345,7 @@ enum tfm_plat_err_t rse_setup_session_key(const uint8_t *ivs, size_t ivs_len)
         RSE_BOOT_STATE_INCLUDE_BL1_2_HASH | RSE_BOOT_STATE_INCLUDE_REPROVISIONING_BITS;
 
 
-    plat_err = setup_key_from_derivation(KMU_HW_SLOT_GUK, NULL, ivs, ivs_len,
+    plat_err = setup_key_from_derivation(KMU_HW_SLOT_GUK, NULL, ivs, ivs_len, NULL, 0,
                                    RSE_KMU_SLOT_SESSION_KEY_0,
                                      &aes_key0_export_config,
                                      &aes_key1_export_config, true,
@@ -389,9 +403,8 @@ static enum tfm_plat_err_t derive_using_krtl_or_zero_key(const uint8_t *label,
     }
 
     plat_err = setup_key_from_derivation((enum kmu_hardware_keyslot_t)input_slot,
-                                   key_buf, label, label_len, output_slot,
-                                   &aes_key0_export_config,
-                                   &aes_key1_export_config, true, mask);
+                                   key_buf, label, label_len, NULL, 0, output_slot,
+                                   &aes_key0_export_config, NULL, false, mask);
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {
         return plat_err;
     }
@@ -404,7 +417,44 @@ static enum tfm_plat_err_t derive_using_krtl_or_zero_key(const uint8_t *label,
         return (enum tfm_plat_err_t) kmu_err;
     }
 
-    kmu_err = kmu_set_key_locked(&KMU_DEV_S, output_slot + 1);
+    return TFM_PLAT_ERR_SUCCESS;
+}
+
+enum tfm_plat_err_t rse_setup_cm_provisioning_key(uint8_t *context, size_t context_len)
+{
+    enum tfm_plat_err_t err;
+    const uint8_t kmaster_label[] = "KMASTER_CM";
+    const uint8_t kprov_label[] = "KPROV_CM";
+    enum kmu_error_t kmu_err;
+
+    err = derive_using_krtl_or_zero_key(kmaster_label,
+                                         sizeof(kmaster_label),
+                                         RSE_KMU_SLOT_MASTER_KEY,
+                                         RSE_BOOT_STATE_INCLUDE_NONE);
+    if (err != TFM_PLAT_ERR_SUCCESS) {
+        return err;
+    }
+
+    err = setup_key_from_derivation((enum kmu_hardware_keyslot_t)RSE_KMU_SLOT_MASTER_KEY,
+                                     NULL, kprov_label, sizeof(kprov_label),
+                                     context, context_len,
+                                     RSE_KMU_SLOT_PROVISIONING_KEY,
+                                     &aes_key0_export_config,
+                                     &aes_key1_export_config,
+                                     true, RSE_BOOT_STATE_INCLUDE_NONE);
+    if (err != TFM_PLAT_ERR_SUCCESS) {
+        return err;
+    }
+
+    /* Until we can lock all the keys, just lock the ones only used in
+     * BL1/provisioning.
+     */
+    kmu_err = kmu_set_key_locked(&KMU_DEV_S, RSE_KMU_SLOT_PROVISIONING_KEY);
+    if (kmu_err != KMU_ERROR_NONE) {
+        return (enum tfm_plat_err_t) kmu_err;
+    }
+
+    kmu_err = kmu_set_key_locked(&KMU_DEV_S, RSE_KMU_SLOT_PROVISIONING_KEY + 1);
     if (kmu_err != KMU_ERROR_NONE) {
         return (enum tfm_plat_err_t) kmu_err;
     }
@@ -412,30 +462,46 @@ static enum tfm_plat_err_t derive_using_krtl_or_zero_key(const uint8_t *label,
     return TFM_PLAT_ERR_SUCCESS;
 }
 
-enum tfm_plat_err_t rse_setup_cm_provisioning_key(void)
+enum tfm_plat_err_t rse_setup_dm_provisioning_key(uint8_t *context, size_t context_len)
 {
-    const uint8_t cm_provisioning_label[] = "CM_PROVISIONING";
-    const boot_state_include_mask boot_state_config =
-        RSE_BOOT_STATE_INCLUDE_LCS | RSE_BOOT_STATE_INCLUDE_TP_MODE |
-        RSE_BOOT_STATE_INCLUDE_BL1_2_HASH | RSE_BOOT_STATE_INCLUDE_REPROVISIONING_BITS;
+    enum tfm_plat_err_t err;
+    const uint8_t kmaster_label[] = "KMASTER_DM";
+    const uint8_t kprov_label[] = "KPROV_DM";
+    enum kmu_error_t kmu_err;
 
-    return derive_using_krtl_or_zero_key(cm_provisioning_label,
-                                         sizeof(cm_provisioning_label),
-                                         RSE_KMU_SLOT_CM_PROVISIONING_KEY,
-                                         boot_state_config);
-}
+    err = derive_using_krtl_or_zero_key(kmaster_label,
+                                         sizeof(kmaster_label),
+                                         RSE_KMU_SLOT_MASTER_KEY,
+                                         RSE_BOOT_STATE_INCLUDE_NONE);
+    if (err != TFM_PLAT_ERR_SUCCESS) {
+        return err;
+    }
 
-enum tfm_plat_err_t rse_setup_dm_provisioning_key(void)
-{
-    const uint8_t dm_provisioning_label[] = "DM_PROVISIONING";
-    const boot_state_include_mask boot_state_config =
-        RSE_BOOT_STATE_INCLUDE_LCS | RSE_BOOT_STATE_INCLUDE_TP_MODE |
-        RSE_BOOT_STATE_INCLUDE_BL1_2_HASH | RSE_BOOT_STATE_INCLUDE_REPROVISIONING_BITS;
+    err = setup_key_from_derivation((enum kmu_hardware_keyslot_t)RSE_KMU_SLOT_MASTER_KEY,
+                                     NULL, kprov_label, sizeof(kprov_label),
+                                     context, context_len,
+                                     RSE_KMU_SLOT_PROVISIONING_KEY,
+                                     &aes_key0_export_config,
+                                     &aes_key1_export_config,
+                                     true, RSE_BOOT_STATE_INCLUDE_NONE);
+    if (err != TFM_PLAT_ERR_SUCCESS) {
+        return err;
+    }
 
-    return derive_using_krtl_or_zero_key(dm_provisioning_label,
-                                         sizeof(dm_provisioning_label),
-                                         RSE_KMU_SLOT_DM_PROVISIONING_KEY,
-                                         boot_state_config);
+    /* Until we can lock all the keys, just lock the ones only used in
+     * BL1/provisioning.
+     */
+    kmu_err = kmu_set_key_locked(&KMU_DEV_S, RSE_KMU_SLOT_PROVISIONING_KEY);
+    if (kmu_err != KMU_ERROR_NONE) {
+        return (enum tfm_plat_err_t) kmu_err;
+    }
+
+    kmu_err = kmu_set_key_locked(&KMU_DEV_S, RSE_KMU_SLOT_PROVISIONING_KEY + 1);
+    if (kmu_err != KMU_ERROR_NONE) {
+        return (enum tfm_plat_err_t) kmu_err;
+    }
+
+    return TFM_PLAT_ERR_SUCCESS;
 }
 
 
@@ -450,7 +516,7 @@ enum tfm_plat_err_t rse_setup_runtime_secure_image_encryption_key(void)
         RSE_BOOT_STATE_INCLUDE_BL1_2_HASH | RSE_BOOT_STATE_INCLUDE_REPROVISIONING_BITS;
 
     plat_err = setup_key_from_derivation(KMU_HW_SLOT_KCE_CM, NULL,
-                                         label, sizeof(label),
+                                         label, sizeof(label), NULL, 0,
                                          RSE_KMU_SLOT_SECURE_ENCRYPTION_KEY,
                                          &sic_dr1_export_config, NULL, false,
                                          boot_state_config);
@@ -479,7 +545,7 @@ enum tfm_plat_err_t rse_setup_runtime_non_secure_image_encryption_key(void)
         RSE_BOOT_STATE_INCLUDE_BL1_2_HASH | RSE_BOOT_STATE_INCLUDE_REPROVISIONING_BITS;
 
     plat_err = setup_key_from_derivation(KMU_HW_SLOT_KCE_DM, NULL,
-                                         label, sizeof(label),
+                                         label, sizeof(label), NULL, 0,
                                          RSE_KMU_SLOT_NON_SECURE_ENCRYPTION_KEY,
                                          &sic_dr1_export_config, NULL, false,
                                          boot_state_config);
