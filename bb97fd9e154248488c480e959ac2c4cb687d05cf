@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18d148ae_3f9ca155",
+        "filename": "secure_fw/partitions/crypto/psa_driver_api/tfm_builtin_key_loader.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-15T13:11:47Z",
+      "side": 1,
+      "message": "Similar change needs to be into the thin_psa_crypto_core.c for when MCUBOOT_BUILTIN_KEY is enabled it will have to load keys using the same loader/APIs",
+      "revId": "bb97fd9e154248488c480e959ac2c4cb687d05cf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
