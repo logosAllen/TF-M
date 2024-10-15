@@ -7,8 +7,7 @@
 
 find_package(Python3)
 
-add_subdirectory(bundle_cm)
-add_subdirectory(bundle_dm)
+add_subdirectory(bundle)
 
 target_sources(platform_s
     PRIVATE
