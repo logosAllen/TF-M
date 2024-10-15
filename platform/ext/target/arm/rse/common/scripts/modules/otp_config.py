@@ -1,0 +1,124 @@
+import c_struct
+import c_macro
+import c_include
+import pickle
+import sys
+from arg_pre_parser import pre_parse_args
+
+def parse_otp_config_from_args(parser):
+    otp_config_file_path = pre_parse_args("--otp_config_file", "Path to otp config file",
+                                          parser)
+    return OTP_config.from_config_file(otp_config_file_path)
+
+class OTP_config:
+    def __init__(self, header, cm, bl1_2, dm, dynamic, soc, config):
+        self.header = header
+        self.cm = cm
+        self.bl1_2 = bl1_2
+        self.dm = dm
+        self.dynamic = dynamic
+        self.soc = soc
+        self.config = config
+        self.config._definitions = {k:v for k,v in self.config._definitions.items() if not callable(v)}
+        self.config.__dict__ = {k:v for k,v in self.config.__dict__.items() if not callable(v)}
+
+    @staticmethod
+    def from_h_file(h_file_path, includes, defines):
+        region_names = ['header', 'cm', 'bl1_2', 'dm', 'dynamic', 'soc']
+
+        make_region = lambda x: c_struct.C_struct.from_h_file(h_file_path,
+                                                              "rse_otp_{}_area_t".format(x),
+                                                              includes, defines)
+        regions = [make_region(x) for x in region_names]
+
+        for r,n in zip(regions, region_names):
+            r.name = n
+
+        config = c_macro.C_macro.from_h_file(h_file_path, includes, defines)
+
+        return OTP_config(*regions, config)
+
+    @staticmethod
+    def from_config_file(file_path):
+        with open(file_path, "rb") as f:
+            return pickle.load(f)
+
+    def set_cm_offsets_automatically(self, dm_sets_dm_and_dynamic_area_size):
+        offset_counter = 0
+
+        offset_counter += self.header.get_size()
+        assert (offset_counter % 8) == 0, "Header area size {} not aligned to 8 byte boundary".format(offset_counter)
+        self.header.cm_area_info.offset.set_value(offset_counter)
+        self.header.cm_area_info.size.set_value(self.cm.get_size())
+
+        offset_counter += self.cm.get_size()
+        assert (offset_counter % 8) == 0, "CM area size {} not aligned to 8 byte boundary".format(offset_counter)
+        self.header.bl1_2_area_info.offset.set_value(offset_counter)
+        self.header.bl1_2_area_info.size.set_value(self.bl1_2.get_size())
+
+        soc_area_size = self.soc.get_size()
+        otp_size = int(self.config.RSE_OTP_SIZE)
+        assert (soc_area_size % 8) == 0, "SOC area size {} not aligned to 8 byte boundary".format(soc_area_size)
+        self.header.soc_area_info.offset.set_value(otp_size - soc_area_size)
+        self.header.soc_area_info.size.set_value(soc_area_size)
+
+        if not dm_sets_dm_and_dynamic_area_size:
+            offset_counter += self.bl1_2.get_size()
+            assert (offset_counter % 8) == 0, "DM area size {} not aligned to 8 byte boundary".format(offset_counter)
+            self.header.dm_area_info.offset.set_value(offset_counter)
+            self.header.dm_area_info.size.set_value(self.dm.get_size())
+
+            assert (offset_counter % 8) == 0, "DM area size {} not aligned to 8 byte boundary".format(offset_counter)
+            soc_area_offset = self.header.soc_area_info.offset.get_value()
+            self.header.dynamic_area_info.offset.set_value(offset_counter)
+            assert offset_counter + self.dynamic.get_size() <= soc_area_offset, "Memory layout overflows OTP size {} > {}, shortfall is {}".format(hex(offset_counter), hex(soc_area_offset), hex(offset_counter - soc_area_offset))
+            self.header.dynamic_area_info.size.set_value(soc_area_offset - offset_counter)
+
+    def set_dm_offsets_automatically(self):
+        self.set_cm_offsets_automatically(False)
+
+    def to_config_file(self, file_path):
+        with open(file_path, "wb") as f:
+            pickle.dump(self, f)
+
+    def set_value_from_bytes(self, b):
+        self.header.set_value_from_bytes(b[:self.header._size])
+
+        for r in self_regions[1:]:
+            offset = getattr(self.header, "{}_area_info".format(r)).offset.get_value()
+            size = getattr(self.header, "{}_area_info".format(r)).size.get_value()
+
+            if (offset and size):
+                getattr(self, x).set_value_from_bytes(b[offset:offset + size])
+
+    def to_bytes(self):
+        b = self.header.to_bytes()
+        b += bytes(16384 - len(b))
+        b = bytearray(b)
+
+        for r in self_regions[1:]:
+            offset = getattr(self.header, "{}_area_info".format(r)).offset.get_value()
+            size = getattr(self.header, "{}_area_info".format(r)).size.get_value()
+
+            if (offset and size):
+                b[offset:offset + size] = getattr(self, x).to_bytes()
+
+        return b
+
+if __name__ == "__main__":
+    import argparse
+    import c_include
+
+    parser = argparse.ArgumentParser(allow_abbrev=False)
+    parser.add_argument("--rse_otp_layout_h_file", help="path to rse_otp_layout.h", required=True)
+    parser.add_argument("--compile_commands_file", help="path to compile_commands.json", required=True)
+    parser.add_argument("--otp_lcm_c_file", help="path to otp_lcm.c", required=True)
+    parser.add_argument("--otp_config_output_file", help="file to output otp config to", required=True)
+    args = parser.parse_args()
+
+    includes = c_include.get_includes(args.compile_commands_file, args.otp_lcm_c_file)
+    defines = c_include.get_defines(args.compile_commands_file, args.otp_lcm_c_file)
+
+    otp_config = OTP_config.from_h_file(args.rse_otp_layout_h_file, includes, defines)
+
+    otp_config.to_config_file(args.otp_config_output_file)
