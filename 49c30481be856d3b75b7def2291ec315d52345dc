@@ -16,6 +16,24 @@
       "message": "Make sense to me. Could you also describe the usage scenario for PLATFORM_CUSTOM_NS_FILES. From change its unclear is it a boolean variable or list of files.",
       "revId": "49c30481be856d3b75b7def2291ec315d52345dc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9dc8679_03ba56fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001447
+      },
+      "writtenOn": "2024-10-16T09:36:29Z",
+      "side": 1,
+      "message": "It is a boolean. It disables the use of the default files from platform_ns and the platform CMakeLists should link their own version to tfm_ns.",
+      "parentUuid": "040438e5_8b68c41e",
+      "revId": "49c30481be856d3b75b7def2291ec315d52345dc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
