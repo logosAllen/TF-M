@@ -66,6 +66,11 @@
 
 #endif /* CONFIG_TFM_SPM_BACKEND_IPC == 1 */
 
+/* Stack size must be aligned to satisfy platform alignment requirements */
+#define TFM_NS_AGENT_TZ_STACK_SIZE_ALIGNED \
+    ROUND_UP_TO_MULTIPLE(CONFIG_TFM_NS_AGENT_TZ_STACK_SIZE,\
+                         TFM_LINKER_NS_AGENT_TZ_STACK_ALIGNMENT)
+
 {% set arot = namespace(CONFIG_TFM_AROT_PRESENT="0") %}
 {% for partition in partitions %}
     {% if partition.manifest.type == 'APPLICATION-ROT' %}
