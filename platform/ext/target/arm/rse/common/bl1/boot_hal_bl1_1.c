@@ -148,6 +148,12 @@ int32_t boot_platform_init(void)
     }
 
 #if defined(LOGGING_ENABLED) && defined(RSE_USE_HOST_UART)
+    /* Initialize ATU driver */
+    err = atu_drv_init(&ATU_DEV_S);
+    if (err != 0) {
+            return err;
+    }
+
     /**
      * If we are using the ATU to map the host UART into the RSE memory
      * map then we also need to configure the MPU to ensure that the
