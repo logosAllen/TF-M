@@ -131,6 +131,12 @@ int32_t boot_platform_init(void)
         return plat_err;
     }
 
+    /* Initialize ATU driver */
+    err = atu_drv_init(&ATU_DEV_S);
+    if (err != 0) {
+        return err;
+    }
+
 #ifdef RSE_ENABLE_BRINGUP_HELPERS
     lcm_err = lcm_get_tp_mode(&LCM_DEV_S, &tp_mode);
     if (lcm_err != LCM_ERROR_NONE) {
