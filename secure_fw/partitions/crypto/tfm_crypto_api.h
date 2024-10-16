@@ -37,6 +37,19 @@ enum tfm_crypto_operation_type {
 };
 
 /**
+ * @brief Some integration might decide to enforce the same ABI on client and
+ *        service interfaces to PSA Crypto defining the \a CONFIG_TFM_CRYPTO_ABI_COMPAT
+ *        In this case the size of the structure describing the key attributes
+ *        is the same both in client and server views. The semantics remain
+ *        unchanged
+ */
+#if defined(CONFIG_TFM_CRYPTO_ABI_COMPAT) && (CONFIG_TFM_CRYPTO_ABI_COMPAT == 1)
+#define TFM_CRYPTO_KEY_ATTR_OFFSET_CLIENT_SERVER (0)
+#else
+#define TFM_CRYPTO_KEY_ATTR_OFFSET_CLIENT_SERVER (sizeof(mbedtls_key_owner_id_t))
+#endif /* TFM_CRYPTO_MAINTAIN_CLIENT_SERVER_ABI */
+
+/**
  * \brief Initialise the service
  *
  * \return Return values as described in \ref psa_status_t
