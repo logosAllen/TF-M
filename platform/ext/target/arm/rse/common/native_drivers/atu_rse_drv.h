@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021-2024 Arm Limited. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -46,6 +46,21 @@ enum atu_error_t {
     ATU_ERR_INIT_REGION_INVALID_ADDRESS,
     ATU_ERR_INIT_REGION_INVALID_ARG,
     ATU_ERR_UNINIT_REGION_INVALID_ARG,
+    /* Slot allocation related error */
+    ATU_ERR_SLOT_NOT_AVAIL,
+    /* Memory allocation related error */
+    ATU_ERR_MEM_INIT,
+    ATU_ERR_MEM_SEC_TYPE,
+    ATU_ERR_MEM_SIZE_NOT_AVAILABLE,
+    ATU_ERR_MEM_LOG_ADDR,
+    ATU_ERR_MEM_INVALID_ARG,
+    ATU_ERR_DYN_CFG_SAVE,
+    ATU_ERR_DYN_CFG_CLEAR,
+    /* Static configuration */
+    ATU_ERR_STAT_CFG_OVRLP,
+    ATU_ERR_STAT_CFG_COUNT,
+    /* Unknown Error scenario */
+    ATU_ERR_UNKNWON,
     ATU_ERR_FORCE_UINT_SIZE = UINT_MAX,
 };
 
@@ -60,6 +75,155 @@ enum atu_roba_t {
 };
 
 /**
+ * \brief ATU dynamic mapping error codes
+ */
+enum atu_map_sts_t {
+    ATU_MAPPING_AVAIL = 0x0u,
+    ATU_MAPPING_NOT_AVAIL,
+};
+
+/*
+ * ATU Hardware Macro
+*/
+#define ATU_ATUBC_PS_OFF                4u
+    /*!< ATU Build Configuration Register Page Size bit field offset */
+#define ATU_ATUBC_PS_MASK               (0xFu << ATU_ATUBC_PS_OFF)
+    /*!< ATU Build Configuration Register Page Size bit field mask */
+#define ATU_ATUBC_RC_OFF                0u
+    /*!< ATU Build Configuration Register Region Count bit field offset */
+#define ATU_ATUBC_RC_MASK               (0x7u << ATU_ATUBC_RC_OFF)
+    /*!< ATU Build Configuration Register Region Count bit field mask */
+#define ATU_ATUIS_ME_OFF                0u
+    /*!< ATU Interrupt Status Register Mismatch Error bit field offset */
+#define ATU_ATUIS_ME_MASK               (0x1u << ATU_ATUIS_ME_OFF)
+    /*!< ATU Interrupt Status Register Mismatch Error bit field mask */
+#define ATU_ATUIE_ME_OFF                0u
+    /*!< ATU Interrupt Enable Register Mismatch Error bit field offset */
+#define ATU_ATUIE_ME_MASK               (0x1u << ATU_ATUIE_ME_OFF)
+    /*!< ATU Interrupt Enable Register Mismatch Error bit field mask */
+#define ATU_ATUIC_ME_OFF                0u
+    /*!< ATU Interrupt Clear Register Mismatch Error bit field offset */
+#define ATU_ATUIC_ME_MASK               (0x1u << ATU_ATUIC_ME_OFF)
+    /*!< ATU Interrupt Clear Register Mismatch Error bit field mask */
+#define ATU_ATUROBA_AXNSE_OFF           14u
+    /*!< ATU ROBA Register AxNSE bit field offset */
+#define ATU_ATUROBA_AXNSE_MASK          (0x3u << ATU_ATUROBA_AXNSE_OFF)
+    /*!< ATU ROBA Register AxNSE bit field mask */
+#define ATU_ATUROBA_AXCACHE3_OFF        12u
+    /*!< ATU ROBA Register AxCACHE3 bit field offset */
+#define ATU_ATUROBA_AXCACHE3_MASK       (0x3u << ATU_ATUROBA_AXCACHE3_OFF)
+    /*!< ATU ROBA Register AxCACHE3 bit field mask */
+#define ATU_ATUROBA_AXCACHE2_OFF        10u
+    /*!< ATU ROBA Register AxCACHE2 bit field offset */
+#define ATU_ATUROBA_AXCACHE2_MASK       (0x3u << ATU_ATUROBA_AXCACHE2_OFF)
+    /*!< ATU ROBA Register AxCACHE2 bit field mask */
+#define ATU_ATUROBA_AXCACHE1_OFF        8u
+    /*!< ATU ROBA Register AxCACHE1 bit field offset */
+#define ATU_ATUROBA_AXCACHE1_MASK       (0x3u << ATU_ATUROBA_AXCACHE1_OFF)
+    /*!< ATU ROBA Register AxCACHE1 bit field mask */
+#define ATU_ATUROBA_AXCACHE0_OFF        6u
+    /*!< ATU ROBA Register AxCACHE0 bit field offset */
+#define ATU_ATUROBA_AXCACHE0_MASK       (0x3u << ATU_ATUROBA_AXCACHE0_OFF)
+    /*!< ATU ROBA Register AxCACHE0 bit field mask */
+#define ATU_ATUROBA_AXPROT2_OFF         4u
+    /*!< ATU ROBA Register AxPROT2 bit field offset */
+#define ATU_ATUROBA_AXPROT2_MASK        (0x3u << ATU_ATUROBA_AXPROT2_OFF)
+    /*!< ATU ROBA Register AxPROT2 bit field mask */
+#define ATU_ATUROBA_AXPROT1_OFF         2u
+    /*!< ATU ROBA Register AxPROT1 bit field offset */
+#define ATU_ATUROBA_AXPROT1_MASK        (0x3u << ATU_ATUROBA_AXPROT1_OFF)
+    /*!< ATU ROBA Register AxPROT1 bit field mask */
+#define ATU_ATUROBA_AXPROT0_OFF         0u
+    /*!< ATU ROBA Register AxPROT0 bit field offset */
+#define ATU_ATUROBA_AXPROT0_MASK        (0x3u << ATU_ATUROBA_AXPROT0_OFF)
+    /*!< ATU ROBA Register AxPROT0 bit field mask */
+
+/*
+ * Mask for entire output bus attributes to be configured for the ATU
+ * region.
+ */
+#define ATU_REGION_ROBA_MASK (0xFFFFu)
+
+/*! Macro to encode the output bus attributes */
+#define ATU_ENCODE_ATTRIBUTES( \
+    AXNSE_VAL, \
+    AXCACHE3_VAL, \
+    AXCACHE2_VAL, \
+    AXCACHE1_VAL, \
+    AXCACHE0_VAL, \
+    AXPROT2_VAL, \
+    AXPROT1_VAL, \
+    AXPROT0_VAL) \
+    (AXPROT0_VAL | (AXPROT1_VAL << ATU_ATUROBA_AXPROT1_OFF) | \
+     (AXPROT2_VAL << ATU_ATUROBA_AXPROT2_OFF) | \
+     (AXCACHE0_VAL << ATU_ATUROBA_AXCACHE0_OFF) | \
+     (AXCACHE1_VAL << ATU_ATUROBA_AXCACHE1_OFF) | \
+     (AXCACHE2_VAL << ATU_ATUROBA_AXCACHE2_OFF) | \
+     (AXCACHE3_VAL << ATU_ATUROBA_AXCACHE3_OFF) | \
+     (AXNSE_VAL << ATU_ATUROBA_AXNSE_OFF))
+
+/*
+ * Encode ATU region output bus attributes for accessing Root PAS
+ */
+#define ATU_ENCODE_ATTRIBUTES_ROOT_PAS \
+    (ATU_ENCODE_ATTRIBUTES( \
+        ATU_ROBA_SET_1, \
+        ATU_ROBA_SET_0, \
+        ATU_ROBA_SET_0, \
+        ATU_ROBA_SET_0, \
+        ATU_ROBA_SET_0, \
+        ATU_ROBA_SET_0, \
+        ATU_ROBA_SET_0, \
+        ATU_ROBA_SET_0))
+
+/*
+ * Encode ATU region output bus attributes for accessing Secure PAS
+ */
+#define ATU_ENCODE_ATTRIBUTES_SECURE_PAS \
+    (ATU_ENCODE_ATTRIBUTES( \
+        ATU_ROBA_SET_0, \
+        ATU_ROBA_SET_0, \
+        ATU_ROBA_SET_0, \
+        ATU_ROBA_SET_0, \
+        ATU_ROBA_SET_0, \
+        ATU_ROBA_SET_0, \
+        ATU_ROBA_SET_0, \
+        ATU_ROBA_SET_0))
+
+/*
+ * Encode ATU region output bus attributes for accessing Non-Secure PAS
+ */
+#define ATU_ENCODE_ATTRIBUTES_NON_SECURE_PAS \
+    (ATU_ENCODE_ATTRIBUTES( \
+        ATU_ROBA_SET_0, \
+        ATU_ROBA_SET_0, \
+        ATU_ROBA_SET_0, \
+        ATU_ROBA_SET_0, \
+        ATU_ROBA_SET_0, \
+        ATU_ROBA_SET_0, \
+        ATU_ROBA_SET_1, \
+        ATU_ROBA_SET_0))
+
+/*
+ * Encode ATU region output bus attributes for accessing Realm PAS
+ */
+#define ATU_ENCODE_ATTRIBUTES_REALM_PAS \
+    (ATU_ENCODE_ATTRIBUTES( \
+        ATU_ROBA_SET_1, \
+        ATU_ROBA_SET_0, \
+        ATU_ROBA_SET_0, \
+        ATU_ROBA_SET_0, \
+        ATU_ROBA_SET_0, \
+        ATU_ROBA_SET_0, \
+        ATU_ROBA_SET_1, \
+        ATU_ROBA_SET_0))
+
+/*
+ * Calculates the Array count
+ */
+#define MAX_ARRAY_COUNT(x) (sizeof(x)/sizeof(x[0]))
+
+/**
  * \brief Arm ATU device configuration structure
  */
 struct atu_dev_cfg_t {
@@ -70,7 +234,18 @@ struct atu_dev_cfg_t {
  * \brief Arm ATU device structure
  */
 struct atu_dev_t {
-    const struct atu_dev_cfg_t* const cfg;       /*!< ATU configuration */
+    const struct atu_dev_cfg_t* const cfg;      /*!< ATU configuration */
+};
+
+/**
+ * \brief ATU configuration request structure
+ */
+struct atu_region_map_t {
+    uint64_t phys_addr;                         /*!< Physical address */
+    uint32_t log_addr;                          /*!< Logical address */
+    uint32_t size;                              /*!< Size to request */
+    uint32_t out_bus_attr;                      /*!< Output bus attributes */
+    uint8_t region_idx;                         /*!< ATU slot index */
 };
 
 /**
@@ -363,6 +538,56 @@ enum atu_error_t atu_initialize_region(struct atu_dev_t *dev, uint8_t region,
  * \return Returns error code as specified in \ref atu_error_t
  */
 enum atu_error_t atu_uninitialize_region(struct atu_dev_t *dev, uint8_t region);
+
+/********************************************************************************
+ * @brief API to initialize the ATU driver. Function to be called before any ATU operations
+ *          in the hardware. Performs both static and dynamic initialization based on platform configuration
+ *
+ * @param[in] dev                 Pointer to the ATU hardware base register address
+ * @param[in] atu_static_cfg      Static configuration array of the driver
+ * @param[in] atu_static_cfg_cnt  Number of static configuration entries of the driver
+ *
+ * @return atu_error_t            On success ATU_ERR_NONE is returned, On failure
+ *                                appropriate error code is returned
+ */
+enum atu_error_t atu_drv_init(struct atu_dev_t *dev, const struct atu_region_map_t atu_static_cfg[], const uint8_t atu_stat_cfg_cnt);
+
+/********************************************************************************
+ * @brief API to create a new dynamic mapping based on the address request
+ *
+ * @param[in] dev       Pointer to the ATU hardware base register address
+ * @param[in] addr_req  Pointer with address request info
+ *
+ * @return atu_error_t  On success, ATU_ERR_NONE is returned.
+ *                      On failure, appropriate error code is returned.
+ */
+enum atu_error_t atu_map_addr(struct atu_dev_t* dev, struct atu_region_map_t* addr_req);
+
+/********************************************************************************
+ * @brief API to free the ATU region which has already been mapped dynamically
+ *
+ * @param[in] dev       Pointer to the ATU hardware base register address
+ * @param[in] log_addr  corresponding Logical address to release the mapping
+ *
+ * @return atu_error_t  On success, ATU_ERR_NONE is returned.
+ *                      On failure, appropriate error code is returned.
+ */
+enum atu_error_t atu_free_addr(struct atu_dev_t* dev, uint32_t log_addr);
+
+/********************************************************************************
+ * @brief API to De-initialize the ATU driver
+ *
+ * @param[in] dev                 Pointer to the ATU hardware base register address
+ * @param[in] atu_static_cfg_cnt  Number of static configuration entries of the driver
+ *
+ * @return atu_error_t  On success, ATU_ERR_NONE is returned.
+ *                      On failure, appropriate error code is returned.
+ */
+enum atu_error_t atu_drv_deinit(struct atu_dev_t* dev, const uint8_t atu_static_cfg_cnt);
+
+#ifdef UNIT_TEST
+enum atu_error_t atu_static_cfg_init(struct atu_dev_t *dev, const struct atu_region_map_t *ptr_reg, const uint8_t stat_count);
+#endif
 
 #ifdef __cplusplus
 }
