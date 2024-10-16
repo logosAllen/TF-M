@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "649bf68d_4a5c756b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-10-16T09:25:55Z",
+      "side": 1,
+      "message": "No harm in this change but I wonder where else it would be useful to know/use that definition. From what I see it\u0027s consumed for `ns_agent_tz_stack` only.",
+      "revId": "c5f6e247d551d846b681f43902f00ed2de406fdd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
