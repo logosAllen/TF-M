@@ -51,6 +51,24 @@
       "parentUuid": "b47a6390_4f3cd34f",
       "revId": "bb6f711abd96a83c1adf20b9478bb4e07cd5e229",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "649cd4c3_0fd429e1",
+        "filename": "secure_fw/partitions/crypto/Kconfig.comp",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-17T12:47:58Z",
+      "side": 1,
+      "message": "FOr the time being, I will leave it like this as the option follows the same pattern of the others, even if they don\u0027t work. We will have a separate patch to investigate if they actually work or not and make the fixes required to enable them.",
+      "parentUuid": "cd3afda6_e505ebe7",
+      "revId": "bb6f711abd96a83c1adf20b9478bb4e07cd5e229",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
