@@ -34,6 +34,24 @@
       "parentUuid": "b1d372a1_b6bfa968",
       "revId": "8b807c6e22adcd21d2bd6fd4d743e6a925b3b2b0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72a44b0c_1b9bf786",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000812
+      },
+      "writtenOn": "2024-10-17T10:50:51Z",
+      "side": 1,
+      "message": "Ahh wrong comment, sorry.\n\nI would like to leave the CXX support there, because now every compiler using the same style.\nWhenever we remove the CXX support it would not make confusion in this case.",
+      "parentUuid": "2588d16f_7253bd36",
+      "revId": "8b807c6e22adcd21d2bd6fd4d743e6a925b3b2b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
