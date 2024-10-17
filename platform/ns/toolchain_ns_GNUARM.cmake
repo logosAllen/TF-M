@@ -174,36 +174,44 @@ string(APPEND CMAKE_ASM_LINK_FLAGS " " ${LINKER_CP_OPTION})
 # For GNU Arm Embedded Toolchain doesn't emit __ARM_ARCH_8_1M_MAIN__, adding this macro manually.
 add_compile_definitions($<$<STREQUAL:${TFM_SYSTEM_ARCHITECTURE},armv8.1-m.main>:__ARM_ARCH_8_1M_MAIN__=1>)
 
-add_compile_options(
-    -specs=nano.specs
-    -specs=nosys.specs
-    -Wall
-    -Wno-format
-    -Wno-return-type
-    -Wno-unused-but-set-variable
-    -c
-    -fdata-sections
-    -ffunction-sections
-    -fno-builtin
-    -fshort-enums
-    -funsigned-char
-    -mthumb
-    $<$<COMPILE_LANGUAGE:C>:-std=c99>
-    $<$<COMPILE_LANGUAGE:CXX>:-std=c++11>
-    $<$<AND:$<COMPILE_LANGUAGE:C>,$<BOOL:${TFM_DEBUG_SYMBOLS}>>:-g>
-    $<$<AND:$<COMPILE_LANGUAGE:CXX>,$<BOOL:${TFM_DEBUG_SYMBOLS}>>:-g>
-)
+if (DEFINED PLATFORM_CUSTOM_FLAGS)
+    message(STATUS "Using PLATFORM_CUSTOM_FLAGS: ${PLATFORM_CUSTOM_FLAGS}")
+else()
+    set(PLATFORM_CUSTOM_FLAGS FALSE)
+endif()
 
-add_link_options(
-    --entry=Reset_Handler
-    -specs=nano.specs
-    -specs=nosys.specs
-    LINKER:-check-sections
-    LINKER:-fatal-warnings
-    LINKER:--gc-sections
-    LINKER:--no-wchar-size-warning
-    LINKER:--print-memory-usage
-)
+if (NOT PLATFORM_CUSTOM_FLAGS)
+    add_compile_options(
+        -specs=nano.specs
+        -specs=nosys.specs
+        -Wall
+        -Wno-format
+        -Wno-return-type
+        -Wno-unused-but-set-variable
+        -c
+        -fdata-sections
+        -ffunction-sections
+        -fno-builtin
+        -fshort-enums
+        -funsigned-char
+        -mthumb
+        $<$<COMPILE_LANGUAGE:C>:-std=c99>
+        $<$<COMPILE_LANGUAGE:CXX>:-std=c++11>
+        $<$<AND:$<COMPILE_LANGUAGE:C>,$<BOOL:${TFM_DEBUG_SYMBOLS}>>:-g>
+        $<$<AND:$<COMPILE_LANGUAGE:CXX>,$<BOOL:${TFM_DEBUG_SYMBOLS}>>:-g>
+    )
+
+    add_link_options(
+        --entry=Reset_Handler
+        -specs=nano.specs
+        -specs=nosys.specs
+        LINKER:-check-sections
+        LINKER:-fatal-warnings
+        LINKER:--gc-sections
+        LINKER:--no-wchar-size-warning
+        LINKER:--print-memory-usage
+    )
+endif()
 
 # Specify the linker script used to link `target`.
 # Behaviour for handling linker scripts is so wildly divergent between compilers

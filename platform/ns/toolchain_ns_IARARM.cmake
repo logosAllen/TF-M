@@ -99,23 +99,31 @@ add_compile_definitions(
     $<$<STREQUAL:${TFM_SYSTEM_ARCHITECTURE},armv8.1-m.main>:__ARM_ARCH_8_1M_MAIN__=1>
 )
 
-add_compile_options(
-    $<$<COMPILE_LANGUAGE:C,CXX>:-e>
-    $<$<COMPILE_LANGUAGE:C,CXX>:--dlib_config=full>
-    $<$<COMPILE_LANGUAGE:C,CXX>:--silent>
-    $<$<COMPILE_LANGUAGE:C,CXX>:-DNO_TYPEOF>
-    $<$<COMPILE_LANGUAGE:C,CXX>:-D_NO_DEFINITIONS_IN_HEADER_FILES>
-    $<$<COMPILE_LANGUAGE:C,CXX>:--diag_suppress=Pe546,Pe940,Pa082,Pa084>
-    $<$<COMPILE_LANGUAGE:C,CXX>:--no_path_in_file_macros>
-    $<$<AND:$<COMPILE_LANGUAGE:C,CXX,ASM>,$<BOOL:${TFM_DEBUG_SYMBOLS}>,$<CONFIG:Release,MinSizeRel>>:-r>
-)
+if (DEFINED PLATFORM_CUSTOM_FLAGS)
+    message(STATUS "Using PLATFORM_CUSTOM_FLAGS: ${PLATFORM_CUSTOM_FLAGS}")
+else()
+    set(PLATFORM_CUSTOM_FLAGS FALSE)
+endif()
 
-add_link_options(
-    --silent
-    --semihosting
-    --redirect __write=__write_buffered
-    --diag_suppress=lp005
-)
+if (NOT PLATFORM_CUSTOM_FLAGS)
+    add_compile_options(
+        $<$<COMPILE_LANGUAGE:C,CXX>:-e>
+        $<$<COMPILE_LANGUAGE:C,CXX>:--dlib_config=full>
+        $<$<COMPILE_LANGUAGE:C,CXX>:--silent>
+        $<$<COMPILE_LANGUAGE:C,CXX>:-DNO_TYPEOF>
+        $<$<COMPILE_LANGUAGE:C,CXX>:-D_NO_DEFINITIONS_IN_HEADER_FILES>
+        $<$<COMPILE_LANGUAGE:C,CXX>:--diag_suppress=Pe546,Pe940,Pa082,Pa084>
+        $<$<COMPILE_LANGUAGE:C,CXX>:--no_path_in_file_macros>
+        $<$<AND:$<COMPILE_LANGUAGE:C,CXX,ASM>,$<BOOL:${TFM_DEBUG_SYMBOLS}>,$<CONFIG:Release,MinSizeRel>>:-r>
+    )
+
+    add_link_options(
+        --silent
+        --semihosting
+        --redirect __write=__write_buffered
+        --diag_suppress=lp005
+    )
+endif()
 
 # Specify the scatter file used to link `target`.
 # Behaviour for handling scatter files is so wildly divergent between compilers
