@@ -16,6 +16,24 @@
       "message": "Do we want to support C++ compiler? Working on LLVM toolchain I plan to explicitly remove CXX support to avoid possible issues on building on never testing C++ configuration.",
       "revId": "8b807c6e22adcd21d2bd6fd4d743e6a925b3b2b0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2588d16f_7253bd36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000812
+      },
+      "writtenOn": "2024-10-17T10:47:10Z",
+      "side": 1,
+      "message": "I\u0027ll can change the generator to C+CXX to follow the TF-M style/template.",
+      "parentUuid": "b1d372a1_b6bfa968",
+      "revId": "8b807c6e22adcd21d2bd6fd4d743e6a925b3b2b0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
