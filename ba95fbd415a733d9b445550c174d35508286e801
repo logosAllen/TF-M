@@ -72,6 +72,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b411918c_9208e274",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000812
+      },
+      "writtenOn": "2024-10-18T16:33:18Z",
+      "side": 1,
+      "message": "Or maybe I don\u0027t understand this comment:\n\"It\u0027s expected that data in this structure is not modified by the secure side.\"\nIf this struct is only modified by the NS side, why we have to maintain cache? And once again, this struct is only for initialization!",
+      "parentUuid": "c7fe6c66_748716b4",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 12
+      },
+      "revId": "ba95fbd415a733d9b445550c174d35508286e801",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "fa5f3121_6875d574",
