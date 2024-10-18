@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2021, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2024, Arm Limited. All rights reserved.
  * Copyright (c) 2022-2024 Cypress Semiconductor Corporation (an Infineon company)
  * or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
  *
@@ -156,7 +156,7 @@ struct mailbox_status_t {
  */
 struct mailbox_init_t {
     /* Shared data with fixed size */
-    struct mailbox_status_t *status MAILBOX_ALIGN;
+    struct mailbox_status_t *status;
 
     /* Number of slots allocated by NS. */
     uint32_t slot_count;
