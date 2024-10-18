@@ -34,6 +34,24 @@
       "parentUuid": "c183e6a0_8566bd07",
       "revId": "0e92690c35650fa9251aacdb69cb0e05064458ef",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bce460e_31597707",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-10-18T16:01:18Z",
+      "side": 1,
+      "message": "Right. And those cmXY.h headers are from the CMSIS library.\n\nWithout the explicit inclusion of cmsis.h, I don\u0027t how we can be sure that we are including the appropriate cmXY.h header in this file.",
+      "parentUuid": "3c2b4e50_829eb8ec",
+      "revId": "0e92690c35650fa9251aacdb69cb0e05064458ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ],
   "submitRequirementResults": []
