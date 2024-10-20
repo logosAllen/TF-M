@@ -33,23 +33,30 @@ extern ARM_DRIVER_USART TFM_DRIVER_STDIO;
 #define STDIO_DRIVER    TFM_DRIVER_STDIO
 #endif
 
-int stdio_output_string(const unsigned char *str, uint32_t len)
+static int stdio_output_string(const unsigned char *str, uint32_t len)
 {
     int32_t ret;
 
     /* Add a busy wait before sending. */
     while (STDIO_DRIVER.GetStatus().tx_busy);
+
     ret = STDIO_DRIVER.Send(str, len);
     if (ret != ARM_DRIVER_OK) {
         return 0;
     }
+
     /* Add a busy wait after sending. */
     while (STDIO_DRIVER.GetStatus().tx_busy);
 
     return STDIO_DRIVER.GetTxCount();
 }
 
-uint32_t stdio_is_initialized = 0;
+void uart_putch(const char ch)
+{
+    (void)stdio_output_string(&ch, sizeof(ch));
+}
+
+static uint32_t stdio_is_initialized = 0;
 
 /* Redirects printf to STDIO_DRIVER in case of ARMCLANG*/
 #if defined(__ARMCC_VERSION)
