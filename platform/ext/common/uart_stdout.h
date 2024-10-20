@@ -35,4 +35,14 @@ void stdio_uninit(void);
  */
 int stdio_output_string(const unsigned char *str, uint32_t len);
 
+/**
+ * \brief Returns the initialization status of the stdio
+ */
+void stdio_is_initialized(void);
+
+/**
+ * \brief Reset the initialization status of the stdio to false
+ */
+bool stdio_is_initialized_reset(void);
+
 #endif /* __UART_STDOUT_H__ */
