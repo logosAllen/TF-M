@@ -114,6 +114,9 @@ int main(void)
 
 #if (MCUBOOT_LOG_LEVEL > MCUBOOT_LOG_LEVEL_OFF) || TEST_BL2
     stdio_init();
+#if TEST_BL2 && (MCUBOOT_LOG_LEVEL <= MCUBOOT_LOG_LEVEL_OFF)
+    printf("[TEST] stdio initialised before testing output starts");
+#endif
 #endif
 
     /* Perform platform specific initialization */
