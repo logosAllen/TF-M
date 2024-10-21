@@ -52,6 +52,24 @@
       "parentUuid": "3c2b4e50_829eb8ec",
       "revId": "0e92690c35650fa9251aacdb69cb0e05064458ef",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "801c5d26_1c83ae70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-10-21T08:47:35Z",
+      "side": 1,
+      "message": "True. The issue here, and everywhere, is that the headers inclusion is messy and would need a comprehensive clear of headers.\n\nLet me know if you come across some issues and we can easily revert this.\nthanks",
+      "parentUuid": "1bce460e_31597707",
+      "revId": "0e92690c35650fa9251aacdb69cb0e05064458ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ],
   "submitRequirementResults": []
