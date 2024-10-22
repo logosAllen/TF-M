@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f78b7f4_ce443ed8",
+        "filename": "platform/ext/target/arm/rse/common/scmi/scmi_hal.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-10-22T16:02:41Z",
+      "side": 1,
+      "message": "this and the others may need to comply with the latest for copyright I am afraid",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "a11cc80537c92dfd562f07984f61f409aeee6c8a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68f69af4_30495e56",
+        "filename": "platform/ext/target/arm/rse/common/scmi/scmi_hal.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-10-22T16:02:41Z",
+      "side": 1,
+      "message": "do we make the assumption that this hal works with MHUv3 only? Technically they are not coupled, so \"any\" MHU would work.\nnot asking to change anything, just trying to understand the presumptions :)",
+      "range": {
+        "startLine": 44,
+        "startChar": 10,
+        "endLine": 44,
+        "endChar": 30
+      },
+      "revId": "a11cc80537c92dfd562f07984f61f409aeee6c8a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54dcc5b4_f352e01e",
+        "filename": "platform/ext/target/arm/rse/common/scmi/scmi_hal.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-10-22T16:02:41Z",
+      "side": 1,
+      "message": "() || ()",
+      "range": {
+        "startLine": 59,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 33
+      },
+      "revId": "a11cc80537c92dfd562f07984f61f409aeee6c8a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
