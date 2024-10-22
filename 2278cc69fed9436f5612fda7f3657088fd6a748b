@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b64e5f9_7d4616cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000812
+      },
+      "writtenOn": "2024-10-22T07:26:55Z",
+      "side": 1,
+      "message": "IAR doesn\u0027t compile this code with the original alignment, because auto variable alignment cannot be stricter than the stack alignment.\n\nauto variable (this struct on stack) requires 32byte alignment.\nthe stack is 8 byte aligned.\n\nBut after a short review it turns out this alignment is not required in this case, because cache is not maintained during this transaction and this is only a simple NS-\u003eS mailbox transaction with 12 bytes which happens only once.",
+      "parentUuid": "49a68b3c_0e6134bf",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "2278cc69fed9436f5612fda7f3657088fd6a748b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "eb00e755_2f464914",
