@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49a68b3c_0e6134bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-10-22T07:17:51Z",
+      "side": 1,
+      "message": "This does not look a \u0027iar\u0027 fix but rather mailbox, as I don\u0027t see this change being limited to such compiler.\n\nWe need some time to perform some tests that are not covered by the CI.\n\nWhat is the issue you have seen and tried to fix exactly?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "2278cc69fed9436f5612fda7f3657088fd6a748b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb00e755_2f464914",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-10-22T07:17:51Z",
+      "side": 1,
+      "message": "-1 to allow some time for review and testing",
+      "revId": "2278cc69fed9436f5612fda7f3657088fd6a748b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
