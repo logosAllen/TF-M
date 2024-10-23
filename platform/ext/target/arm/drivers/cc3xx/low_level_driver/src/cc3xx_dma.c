@@ -121,6 +121,27 @@ static void process_data(const void* buf, size_t length)
     /* Writing the length triggers the DMA */
     P_CC3XX->din.src_lli_word1 = length;
 
+#if defined(ARCH_IS_CC310)
+    if (dma_state.block_buf_needs_output)
+        /* Wait for DOUT_TO_MEM_INT */
+        while (!(P_CC3XX->host_rgf.host_rgf_irr & 0x80U)) {
+#ifdef CC3XX_CONFIG_DMA_WFI_WAIT_ENABLE
+            __asm("WFI");
+#endif /* CC3XX_CONFIG_WFI_WAIT_ENABLE */
+        }
+    else {
+        /* Wait for MEM_TO_DIN_INT */
+        while (!(P_CC3XX->host_rgf.host_rgf_irr & 0x40U)) {
+#ifdef CC3XX_CONFIG_DMA_WFI_WAIT_ENABLE
+            __asm("WFI");
+#endif /* CC3XX_CONFIG_WFI_WAIT_ENABLE */
+        }
+    }
+
+    /* Reset the DOUT_TO_MEM_INT and MEM_TO_DIN_INT interrupts */
+    P_CC3XX->host_rgf.host_rgf_icr = 0xC0U;
+
+#else
     /* Wait for the DMA to complete (The SYM_DMA_COMPLETED interrupt to be
      * asserted)
      */
@@ -132,6 +153,7 @@ static void process_data(const void* buf, size_t length)
 
     /* Reset the SYM_DMA_COMPLETED interrupt */
     P_CC3XX->host_rgf.host_rgf_icr = 0x800U;
+#endif /* ARCH_IS_CC310 */
 
     /* Disable the DMA clock */
     P_CC3XX->misc.dma_clk_enable = 0x0U;
