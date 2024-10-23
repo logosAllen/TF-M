@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea9636be_274e8aa9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000709
+      },
+      "writtenOn": "2024-10-23T05:46:49Z",
+      "side": 1,
+      "message": "Confirming that patchrev 10 fixes the issue, example LAVA output: https://tf.validation.linaro.org/scheduler/job/2572089 ,  more comments in https://linaro.atlassian.net/browse/TFC-663?focusedCommentId\u003d277667\n\nGiving +1 to let others decide whether delays params should be configurable or hardcoding is ok.\n\nYou also could output \u0027\\n\u0027 after the final \u0027U\u0027.",
+      "revId": "c6d33b646dbbb9f49491a7c3f93007efaa080972",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
