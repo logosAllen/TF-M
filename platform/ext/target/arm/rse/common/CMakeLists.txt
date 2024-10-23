@@ -321,6 +321,7 @@ target_include_directories(platform_bl2
         ./bringup_helpers
         ./cc3xx
         bl2/cc3xx
+
     PRIVATE
         ${PLATFORM_DIR}/..
 )
