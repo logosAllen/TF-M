@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfc3aecf_fc3a2e72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-10-23T10:31:13Z",
+      "side": 1,
+      "message": "Nice catch! These updates for the CC310 are very useful",
+      "revId": "741f47520fde2a2d24c6f709115c130dd087f71b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d4420cf_cccb2440",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_dma.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-10-23T10:31:13Z",
+      "side": 1,
+      "message": "I think this might be more clear as `CC3XX_CONFIG_HW_VERSION_CC310`\n\nWe should also add a check to the init if this is set to match the PIDR/CIDR for the CC310. It should probably be added to the config headers with a commend (not set by default) as well so people know it is a config option",
+      "range": {
+        "startLine": 124,
+        "startChar": 12,
+        "endLine": 124,
+        "endChar": 25
+      },
+      "revId": "741f47520fde2a2d24c6f709115c130dd087f71b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eca9549_67386855",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_dma.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-10-23T10:31:13Z",
+      "side": 1,
+      "message": "It might be generally neater to abstract this into a static inline function - maybe `wait_for_dma_complete()`?",
+      "range": {
+        "startLine": 144,
+        "startChar": 1,
+        "endLine": 144,
+        "endChar": 5
+      },
+      "revId": "741f47520fde2a2d24c6f709115c130dd087f71b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
