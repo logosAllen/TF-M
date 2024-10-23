@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99bafc27_ec114af5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-23T11:12:29Z",
+      "side": 1,
+      "message": "@nicola.mazzucato@arm.com do you have any idea why PSOC64 platform started to fail now on CI?\n\n/home/buildslave/compiler/gcc-10-3/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/bin/ld: cannot find -ltfm_api_ns_mailbox\n\nThis patch seems completely unrelated.",
+      "revId": "6e0b521304d076d17d5f175105021fd0d54fc1ca",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a43cbf91_761149f1",
