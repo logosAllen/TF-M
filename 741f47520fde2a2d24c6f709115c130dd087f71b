@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9ed8ac8_ae3b1530",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_dma.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1001446
+      },
+      "writtenOn": "2024-10-23T15:40:09Z",
+      "side": 1,
+      "message": "So just for clarification, because I don\u0027t think I really understand what these periph IDs are: Will these be the same for all CC310 devices? On the nrf9160dk that I have, the content of this register is `0x7`. Will this be the same on all other nrf9160 devices? \nWill this also be the same on the nrf52840, which also has a CC310 peripheral?",
+      "parentUuid": "b3ce2369_8562a450",
+      "range": {
+        "startLine": 124,
+        "startChar": 12,
+        "endLine": 124,
+        "endChar": 25
+      },
+      "revId": "741f47520fde2a2d24c6f709115c130dd087f71b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6eca9549_67386855",
         "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_dma.c",
         "patchSetId": 4
@@ -95,6 +119,30 @@
       "writtenOn": "2024-10-23T10:31:13Z",
       "side": 1,
       "message": "It might be generally neater to abstract this into a static inline function - maybe `wait_for_dma_complete()`?",
+      "range": {
+        "startLine": 144,
+        "startChar": 1,
+        "endLine": 144,
+        "endChar": 5
+      },
+      "revId": "741f47520fde2a2d24c6f709115c130dd087f71b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bf7138c_9ed457e5",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_dma.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1001446
+      },
+      "writtenOn": "2024-10-23T15:40:09Z",
+      "side": 1,
+      "message": "Yes, I can add that",
+      "parentUuid": "6eca9549_67386855",
       "range": {
         "startLine": 144,
         "startChar": 1,
