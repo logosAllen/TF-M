@@ -59,7 +59,7 @@ if (CONFIG_TFM_USE_TRUSTZONE)
     )
 endif()
 
-if (TFM_PARTITION_NS_AGENT_MAILBOX)
+if (TFM_NS_MAILBOX_API)
     add_library(tfm_api_ns_mailbox INTERFACE)
 
     target_sources(tfm_api_ns_mailbox
