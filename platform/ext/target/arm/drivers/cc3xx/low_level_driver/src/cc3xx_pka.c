@@ -23,7 +23,12 @@
 
 #define PKA_WORD_SIZE  8
 #define PKA_WORD_BIT_SIZE  (PKA_WORD_SIZE * 8)
+
+#ifdef ARCH_IS_CC310
+#define PKA_SRAM_SIZE 0x1000 /* 4KiB */
+#else
 #define PKA_SRAM_SIZE 0x1800 /* 6KiB */
+#endif /* ARCH_IS_CC310 */
 
 /* The hardware requires and extra word and byte to deal with carries etc
  * (which would then later be removed by a reduction operation). The TRM
