@@ -16,6 +16,24 @@
       "message": "This should be updated to use the same define as https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/32950, once a decision has been taken there.",
       "revId": "29f0fc1e795ada7b0084af957dd8f639285bdcae",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "664c4e33_b4e6602f",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_pka.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-23T11:00:35Z",
+      "side": 1,
+      "message": "Thanks for this, yes please go ahead with Raef suggestion and if possible push a patch where the PIDR/CIDR registers are checked at runtime when CC3XX_CONFIG_HW_VERSION_CC310 is defined.",
+      "parentUuid": "8c1e76fe_f623855a",
+      "revId": "29f0fc1e795ada7b0084af957dd8f639285bdcae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
