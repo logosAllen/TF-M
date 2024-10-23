@@ -288,6 +288,7 @@ target_sources(platform_bl2
         ${PLATFORM_DIR}/ext/target/arm/drivers/gpio/pl061/gpio_pl061_drv.c
         ./platform_fatal_error.c
         ./rse_attack_tracking_counter.c
+        $<$<BOOL:${RSE_GPT_SUPPORT}>:${CMAKE_CURRENT_SOURCE_DIR}/soft_crc/soft_crc.c>
 )
 
 target_include_directories(platform_bl2
@@ -321,6 +322,8 @@ target_include_directories(platform_bl2
         ./bringup_helpers
         ./cc3xx
         bl2/cc3xx
+        $<$<BOOL:${RSE_GPT_SUPPORT}>:${CMAKE_CURRENT_SOURCE_DIR}/soft_crc>
+
     PRIVATE
         ${PLATFORM_DIR}/..
 )
