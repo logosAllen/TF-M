@@ -180,6 +180,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "69d4c703_7e4ea7fb",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_dma.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1001446
+      },
+      "writtenOn": "2024-10-24T12:15:56Z",
+      "side": 1,
+      "message": "At least this is the closest thing I could find, I now see that they are at a different base address, though",
+      "parentUuid": "9a6cc6b3_d19057a9",
+      "range": {
+        "startLine": 124,
+        "startChar": 12,
+        "endLine": 124,
+        "endChar": 25
+      },
+      "revId": "741f47520fde2a2d24c6f709115c130dd087f71b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6eca9549_67386855",
         "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_dma.c",
         "patchSetId": 4
