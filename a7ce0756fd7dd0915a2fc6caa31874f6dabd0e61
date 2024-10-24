@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a75d371b_e42758ed",
+        "filename": "cmake/spe-CMakeLists.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2024-10-24T08:11:39Z",
+      "side": 1,
+      "message": "In the final version TFM_NS_MAILBOX_API, TFM_PARTITION_NS_AGENT_MAILBOX, and TFM_MULTI_CORE_TOPOLOGY are always all ON or all OFF, so removing this change should be fine.",
+      "parentUuid": "be70dcca_b937cdb0",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 22
+      },
+      "revId": "a7ce0756fd7dd0915a2fc6caa31874f6dabd0e61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "898764d4_8f636789",
         "filename": "platform/ext/target/rpi/rp2350/crypto_keys.c",
         "patchSetId": 3
@@ -131,6 +155,30 @@
       "side": 1,
       "message": "Also, for reference this was previously discussed at  https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/21212/comment/58e64422_4135647f/ (not saying this change isn\u0027t reasonable, just ensuring that people are aware of the history)",
       "parentUuid": "8636689f_0b1a7426",
+      "range": {
+        "startLine": 58,
+        "startChar": 19,
+        "endLine": 58,
+        "endChar": 49
+      },
+      "revId": "a7ce0756fd7dd0915a2fc6caa31874f6dabd0e61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4cd7522_d0635f33",
+        "filename": "secure_fw/spm/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2024-10-24T08:11:39Z",
+      "side": 1,
+      "message": "I understand the concerns.\nIn the final version TFM_NS_MAILBOX_API, TFM_PARTITION_NS_AGENT_MAILBOX, and TFM_MULTI_CORE_TOPOLOGY are always all ON or all OFF, so removing this change should be fine.",
+      "parentUuid": "dbb40d33_f25fe8af",
       "range": {
         "startLine": 58,
         "startChar": 19,
