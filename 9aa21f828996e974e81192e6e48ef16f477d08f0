@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83e3903b_7acf7105",
+        "filename": "platform/ext/target/arm/rse/common/bl2/staged_boot.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-24T14:59:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "521beb1d_a90b3517",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 47
+      },
+      "revId": "9aa21f828996e974e81192e6e48ef16f477d08f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "926b13a2_58ed4640",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "No, it won\u0027t work without FIP. I previously created patch to parse and stage each image within FIP separately, but it was not required for task, hence I updated to stage full FIP instead. I think we may have to update as requirement comes along.",
       "parentUuid": "926b13a2_58ed4640",
+      "range": {
+        "startLine": 33,
+        "startChar": 16,
+        "endLine": 33,
+        "endChar": 30
+      },
+      "revId": "9aa21f828996e974e81192e6e48ef16f477d08f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5362828d_d172869b",
+        "filename": "platform/ext/target/arm/rse/common/bl2/staged_boot.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-24T14:59:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7453890b_c9bf6153",
       "range": {
         "startLine": 33,
         "startChar": 16,
@@ -226,6 +274,30 @@
       "side": 1,
       "message": "Actually, no post step is required here as once image is staged, we do cleanup (tear ATU slots immediate), so will rename the function accordingly.",
       "parentUuid": "04218900_894cea17",
+      "range": {
+        "startLine": 140,
+        "startChar": 13,
+        "endLine": 140,
+        "endChar": 29
+      },
+      "revId": "9aa21f828996e974e81192e6e48ef16f477d08f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fa40763_df54b5c2",
+        "filename": "platform/ext/target/arm/rse/tc/common/bl2/boot_hal_bl2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-24T14:59:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7aa33b28_86df282d",
       "range": {
         "startLine": 140,
         "startChar": 13,
