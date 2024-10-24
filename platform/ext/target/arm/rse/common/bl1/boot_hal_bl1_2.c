@@ -209,6 +209,7 @@ int32_t boot_platform_init(void)
 {
     int32_t result;
     enum tfm_plat_err_t plat_err;
+    uint8_t bootable_fip_index;
 
 #ifdef RSE_SUPPORT_ROM_LIB_RELOCATION
     setup_got_register();
@@ -250,7 +251,8 @@ int32_t boot_platform_init(void)
     }
 
 #ifdef RSE_USE_HOST_FLASH
-    result = host_flash_atu_init_regions_for_image(UUID_RSE_FIRMWARE_BL2, image_offsets);
+    result = host_flash_atu_init_regions_for_image(UUID_RSE_FIRMWARE_BL2, image_offsets,
+                                                   &bootable_fip_index);
     if (result != 0) {
         return result;
     }

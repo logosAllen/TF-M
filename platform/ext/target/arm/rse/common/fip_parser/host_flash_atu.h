@@ -82,9 +82,12 @@ int host_flash_atu_setup_image_input_slots_from_fip(uint64_t fip_offset,
  *                                    mapped at (offset from their expected
  *                                    logical addresses).
  *
+ * \param[out] bootable_fip_index     The index of the bank/fip to boot from.
+ *
  * \return                            0 on success, non-zero on failure.
  */
-int host_flash_atu_init_regions_for_image(uuid_t image_uuid, uint32_t offsets[2]);
+int host_flash_atu_init_regions_for_image(uuid_t image_uuid, uint32_t offsets[2],
+                                          uint8_t * bootable_fip_index);
 
 /**
  * \brief                             Teardown all image input and output slots.
