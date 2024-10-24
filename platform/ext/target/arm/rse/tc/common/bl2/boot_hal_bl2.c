@@ -135,6 +135,28 @@ int32_t boot_platform_post_init(void)
     return 0;
 }
 
+#ifdef RSE_GPT_SUPPORT
+static int update_flash_map(uint8_t boot_index,
+                            struct flash_area *fa_primary,
+                            struct flash_area *fa_secondary)
+{
+    switch(boot_index) {
+    case 0:
+        /* Boot from primary slot */
+        fa_secondary->fa_off = fa_primary->fa_off;
+        break;
+    case 1:
+        /* Boot from secondary slot */
+        fa_primary->fa_off = fa_secondary->fa_off;
+        break;
+    default:
+        return -1;
+    }
+
+    return 0;
+}
+#endif /* RSE_GPT_SUPPORT */
+
 static struct flash_area *flash_map_slot_from_flash_area_id(uint32_t area_id)
 {
     uint32_t idx;
@@ -150,6 +172,8 @@ int boot_platform_pre_load(uint32_t image_id)
 {
     uuid_t uuid;
     uint32_t offsets[2];
+    uint8_t bootable_fip_index;
+
     struct flash_area *flash_area_primary =
         flash_map_slot_from_flash_area_id(FLASH_AREA_IMAGE_PRIMARY(image_id));
     struct flash_area *flash_area_secondary =
@@ -187,13 +211,23 @@ int boot_platform_pre_load(uint32_t image_id)
         return 1;
     }
 
-    rc = host_flash_atu_init_regions_for_image(uuid, offsets);
+    rc = host_flash_atu_init_regions_for_image(uuid, offsets, &bootable_fip_index);
     if (rc) {
         return rc;
     }
 
     flash_area_primary->fa_off += offsets[0];
     flash_area_secondary->fa_off += offsets[1];
+
+#ifdef RSE_GPT_SUPPORT
+    /* Update flash map to point to correct FIP index */
+     rc = update_flash_map(bootable_fip_index,
+                           flash_area_primary,
+                           flash_area_secondary);
+     if (rc) {
+         return rc;
+     }
+#endif /* RSE_GPT_SUPPORT */
 
     return 0;
 }

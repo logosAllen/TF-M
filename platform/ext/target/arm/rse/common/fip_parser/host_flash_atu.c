@@ -258,7 +258,8 @@ int host_flash_atu_get_fip_and_metadata_offsets(bool fip_found[2],
 }
 #endif /* RSE_GPT_SUPPORT */
 
-static int setup_image_input_slots(uuid_t image_uuid, uint32_t offsets[2])
+static int setup_image_input_slots(uuid_t image_uuid, uint32_t offsets[2],
+                                   uint8_t *bootable_fip_index)
 {
     int rc;
     bool fip_found[2];
@@ -340,14 +341,14 @@ static int setup_image_input_slots(uuid_t image_uuid, uint32_t offsets[2])
 #ifdef RSE_GPT_SUPPORT
     if (metadata_found[0]) {
         /* FWU-Metadata found */
-        rc = parse_fwu_metadata(metadata_offsets[0]);
+        rc = parse_fwu_metadata(metadata_offsets[0], bootable_fip_index);
         if (rc) {
             return rc;
         }
     } else {
         /* Parse Bkup-FWU-Metadata */
         if (metadata_found[1]) {
-            rc = parse_fwu_metadata(metadata_offsets[1]);
+            rc = parse_fwu_metadata(metadata_offsets[1], bootable_fip_index);
             if (rc) {
                 return rc;
             }
@@ -417,11 +418,12 @@ static int setup_image_output_slots(uuid_t image_uuid)
     return 0;
 }
 
-int host_flash_atu_init_regions_for_image(uuid_t image_uuid, uint32_t offsets[2])
+int host_flash_atu_init_regions_for_image(uuid_t image_uuid, uint32_t offsets[2],
+                                          uint8_t *bootable_fip_index)
 {
     int rc;
 
-    rc = setup_image_input_slots(image_uuid, offsets);
+    rc = setup_image_input_slots(image_uuid, offsets, bootable_fip_index);
     if (rc) {
         return rc;
     }
