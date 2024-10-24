@@ -108,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82370822_3f9262bd",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_dma.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1001448
+      },
+      "writtenOn": "2024-10-24T09:25:17Z",
+      "side": 1,
+      "message": "I\u0027ve just tried with nrf52840, and here `id.peripheral_id_0 \u003d 0x0`, same as all the other PIDR/CIDR. Those registers are unfortunately not documented by Nordic, neither for the nrf52840 nor for the nrf9160, so maybe they are not available or at a different address?",
+      "parentUuid": "b9ed8ac8_ae3b1530",
+      "range": {
+        "startLine": 124,
+        "startChar": 12,
+        "endLine": 124,
+        "endChar": 25
+      },
+      "revId": "741f47520fde2a2d24c6f709115c130dd087f71b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6eca9549_67386855",
         "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_dma.c",
         "patchSetId": 4
