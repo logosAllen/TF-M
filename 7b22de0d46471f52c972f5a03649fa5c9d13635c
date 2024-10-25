@@ -46,6 +46,30 @@
       },
       "revId": "7b22de0d46471f52c972f5a03649fa5c9d13635c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "209a563a_3f790631",
+        "filename": "platform/ext/target/rpi/rp2350/ns/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-25T08:42:26Z",
+      "side": 1,
+      "message": "Got it about why this is platform specific.\n\nAbout which variable to check: my only worry is that this check could be triggered even if we are not building with GNUARM _somehow_, but if you think that is impossible or extremely unlikely, let\u0027s just keep it as is.",
+      "parentUuid": "9e5f117e_05be94e3",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 28
+      },
+      "revId": "7b22de0d46471f52c972f5a03649fa5c9d13635c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
