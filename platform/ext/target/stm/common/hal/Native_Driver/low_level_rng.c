@@ -57,6 +57,10 @@ int RNG_Init(void)
     users=0;
     return -1;
   }
+
+#elif defined (STM32WBA)
+  /* Select RNG clock source for STM32WBAxx */
+  __HAL_RCC_RNG_CONFIG(RCC_RNGCLKSOURCE_HSI);
 #else
   /* Select RNG clock source */
   __HAL_RCC_RNG_CONFIG(RCC_RNGCLKSOURCE_HSI48);
