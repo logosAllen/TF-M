@@ -569,7 +569,13 @@ static int32_t Flash_EraseSector(uint32_t addr)
 #endif /* defined (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U) */
   /*  fix me assume dual bank, reading DBANK in OPTR in Flash init is better */
   /*  flash size in  DB256K in OPTR */
+#if defined (STM32WBA)
+  /*  erase 1 page because we declare that we have 8192 bytes per page */
+  EraseInit.NbPages = 1;
+  EraseInit.Page = page_number(&ARM_FLASH0_DEV, addr);
+#else
   EraseInit.Banks = bank_number(&ARM_FLASH0_DEV, addr);
+#endif
 
 #if defined(STM32H573xx)
     EraseInit.NbSectors = FLASH0_SECTOR_SIZE / FLASH_SECTOR_SIZE;
