@@ -102,6 +102,7 @@ uint8_t ImageValidEnable = 0;
 #endif /* MCUBOOT_DOUBLE_SIGN_VERIF */
 
 #if defined(FLOW_CONTROL)
+#define FLOW_CTRL_INIT_VALUE        0x00005776U        /*!< Init value definition */
 /* Global variable for Flow Control state */
 volatile uint32_t uFlowProtectValue = FLOW_CTRL_INIT_VALUE;
 #endif /* FLOW_CONTROL */
