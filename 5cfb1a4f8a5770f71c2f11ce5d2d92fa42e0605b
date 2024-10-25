@@ -34,6 +34,24 @@
       "parentUuid": "6d2ece61_e486d244",
       "revId": "5cfb1a4f8a5770f71c2f11ce5d2d92fa42e0605b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45fee9dc_dbca0e01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-25T10:53:16Z",
+      "side": 1,
+      "message": "Actually, more than test itself rebooting, it looks like TF-M can\u0027t boot (i.e. it fails early and reboot). Interestingly both are isolation level 3 cases.",
+      "parentUuid": "134bfd3e_e4eb62da",
+      "revId": "5cfb1a4f8a5770f71c2f11ce5d2d92fa42e0605b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
