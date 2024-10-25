@@ -34,6 +34,24 @@
       "parentUuid": "5b06f6e2_ff520362",
       "revId": "a3da66600d416b9b8171c437d575235ff87342f4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38266e9c_17acdcca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-25T08:00:00Z",
+      "side": 1,
+      "message": "I have rebased and retriggered CI, will post here the failures explicitly when they happen in lava-test step.",
+      "parentUuid": "445c7bea_ff5d0d2f",
+      "revId": "a3da66600d416b9b8171c437d575235ff87342f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
