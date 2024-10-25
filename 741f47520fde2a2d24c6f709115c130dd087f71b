@@ -226,6 +226,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "351f084b_27114e91",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_dma.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-25T08:07:39Z",
+      "side": 1,
+      "message": "Just confirmed PIDR/CIDR are not in the register map for CC310 so we can\u0027t rely on it to check at runtime.",
+      "parentUuid": "22031061_53271df6",
+      "range": {
+        "startLine": 124,
+        "startChar": 12,
+        "endLine": 124,
+        "endChar": 25
+      },
+      "revId": "741f47520fde2a2d24c6f709115c130dd087f71b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6eca9549_67386855",
