@@ -12,9 +12,10 @@
 
 #include "tfm_hal_device_header.h"
 
-#define PRIVILEGED_DEFAULT_ENABLE 1
+#define PRIVILEGED_DEFAULT_ENABLE  1
 #define PRIVILEGED_DEFAULT_DISABLE 0
-#define HARDFAULT_NMI_ENABLE      1
+#define HARDFAULT_NMI_ENABLE       1
+#define FLOW_CONTROL               1
 
 /* MAIR_ATTR */
 #define MPU_ARMV8M_MAIR_ATTR_DEVICE_VAL      0x04
