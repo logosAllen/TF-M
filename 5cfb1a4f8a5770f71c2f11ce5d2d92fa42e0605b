@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d2ece61_e486d244",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-25T09:45:58Z",
+      "side": 1,
+      "message": "09:42:26  LAVA Test Config:\n09:42:26  Config Name: AN521_ARMCLANG_3_RegBL2_RegS_RegNS_Minsizerel_BL2\n09:42:26  Test Result: FAILURE\n09:42:26  Device Type: fvp\n09:42:26  Build link: http://ci.trustedfirmware.org/job/tf-m-build-config/1698747/\n09:42:26  LAVA link: https://tuxapi.tuxsuite.com/v1/groups/tfc/projects/ci/tests/2nvDYqNCXzH84YC9CCq1rHZOHP5\n09:42:26  TFM LOG: http://ci.trustedfirmware.org/job/tf-m-build-and-test/11484/artifact/cfgs/2nvDYqNCXzH84YC9CCq1rHZOHP5_2nvBRhExxYTkIAP9Pkvbz7Zuc5U_definition/target_log.txt\n09:42:26  \n09:42:26  LAVA Test Config:\n09:42:26  Config Name: AN521_GCC_3_RegBL2_RegS_RegNS_Minsizerel_BL2\n09:42:26  Test Result: FAILURE\n09:42:26  Device Type: fvp\n09:42:26  Build link: http://ci.trustedfirmware.org/job/tf-m-build-config/1698741/\n09:42:26  LAVA link: https://tuxapi.tuxsuite.com/v1/groups/tfc/projects/ci/tests/2nvDYy3P6vflYnA0Lqsa2lSQGOG\n09:42:26  TFM LOG: http://ci.trustedfirmware.org/job/tf-m-build-and-test/11484/artifact/cfgs/2nvDYy3P6vflYnA0Lqsa2lSQGOG_2nvBLeFsXUmqWZ7WeVvTp1lGSez_definition/target_log.txt",
+      "revId": "5cfb1a4f8a5770f71c2f11ce5d2d92fa42e0605b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
