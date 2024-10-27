@@ -9,6 +9,7 @@
 
 #include "async.h"
 #include "config_impl.h"
+#include "current.h"
 #include "spm.h"
 #include "ffm/mailbox_agent_api.h"
 #include "ffm/psa_api.h"
@@ -18,8 +19,9 @@
 #include "load/partition_defs.h"
 #include "tfm_psa_call_pack.h"
 
-static void default_handle_req(void)
+static void default_handle_req(void *base_addr)
 {
+    (void)base_addr;
 }
 
 static void default_mailbox_reply(const void *owner, int32_t ret)
@@ -101,9 +103,19 @@ void tfm_rpc_unregister_ops(void)
     rpc_ops.reply = default_mailbox_reply;
 }
 
-void tfm_rpc_client_call_handler(void)
+void tfm_rpc_client_call_handler(psa_signal_t signal)
 {
-    rpc_ops.handle_req();
+    const struct partition_t *partition;
+    const struct irq_load_info_t *irq_info;
+
+    partition = GET_CURRENT_COMPONENT();
+
+    irq_info = get_irq_info_for_signal(partition->p_ldinf, signal);
+    if (!irq_info) {
+        return;
+    }
+
+    rpc_ops.handle_req(irq_info->mailbox_base_addr);
 }
 
 #if CONFIG_TFM_SPM_BACKEND_IPC == 1

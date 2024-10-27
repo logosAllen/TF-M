@@ -111,11 +111,13 @@ static void rse_comms_reply(const void *owner, int32_t ret)
     }
 }
 
-static void rse_comms_handle_req(void)
+static void rse_comms_handle_req(void *base_addr)
 {
     psa_status_t status;
     void *queue_entry;
     struct client_request_t *req;
+
+    (void)base_addr;
 
     /* FIXME: consider memory limitations that may prevent dispatching all
      * messages in one go.

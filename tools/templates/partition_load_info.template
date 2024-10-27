@@ -13,6 +13,9 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "config_tfm.h"
+{% if manifest.ns_agent is sameas true %}
+#include "device_definition.h"
+{% endif %}
 #include "region.h"
 #include "region_defs.h"
 #include "spm.h"
@@ -60,7 +63,7 @@ extern psa_status_t {{manifest.entry_init}}(void);
 /* Interrupt init functions */
 {% if counter.irq_counter > 0 %}
     {% for irq in manifest.irqs %}
-        {% if irq.source is number %}}
+        {% if irq.source is number %}
 extern enum tfm_hal_status_t {{"irq_" + irq.source|string + "_init"}}(void *p_pt,
                                                                       const struct irq_load_info_t *p_ildi);
         {% else %}
@@ -276,6 +279,11 @@ const struct partition_{{manifest.name|lower}}_load_info_t {{manifest.name|lower
         {% if manifest.ns_agent is sameas true %}
             {% set irq_info.client_id_base = irq.source + "_CLIENT_ID_BASE" %}
             {% set irq_info.client_id_limit = irq.source + "_CLIENT_ID_LIMIT" %}
+            {% if irq.mailbox_base_addr is defined %}
+                {% set irq_info.mailbox_base_addr = irq.mailbox_base_addr %}
+            {% else %}
+                {% set irq_info.mailbox_base_addr = "NULL" %}
+            {% endif %}
         {% endif %}
         {
             .init = {{irq_info.source_symbol + "_init"}},
@@ -286,6 +294,7 @@ const struct partition_{{manifest.name|lower}}_load_info_t {{manifest.name|lower
         {% if manifest.ns_agent is sameas true %}
             .client_id_base = {{irq_info.client_id_base}},
             .client_id_limit = {{irq_info.client_id_limit}},
+            .mailbox_base_addr = (void *){{irq_info.mailbox_base_addr}},
         {% endif %}
         },
     {% endfor %}

@@ -52,7 +52,7 @@ ffm_manifest_mmio_regions_attributes = ['name', 'base', 'size', 'permission']
 # Manifest attributes defined by FF-M within "irqs" attribute
 ffm_manifest_irqs_attributes = ['source', 'signal', 'name', 'handling', 'description',\
      # TF-M extension of PSA attributes for mailbox client support.
-     'client_id_base', 'client_id_limit']
+     'client_id_base', 'client_id_limit', 'mailbox_base_addr']
 
 class TemplateLoader(BaseLoader):
     """

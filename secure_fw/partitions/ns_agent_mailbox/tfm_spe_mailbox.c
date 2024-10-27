@@ -469,8 +469,10 @@ int32_t tfm_mailbox_reply_msg(mailbox_msg_handle_t handle, int32_t reply)
 }
 
 /* RPC handle_req() callback */
-static void mailbox_handle_req(void)
+static void mailbox_handle_req(void *base_addr)
 {
+    (void)base_addr;
+
     (void)tfm_mailbox_handle_msg();
 }
 

@@ -34,12 +34,14 @@
  * the specific operations to complete the RPC functionalities.
  *
  * It includes the following operations:
- * handle_req() - Handle PSA client call request from NSPE
+ * handle_req() - Handle PSA client call request from NSPE. If mailbox_base_addr
+ *                is not NULL, it indicates the base address of the mailbox
+ *                device register or shared memory related to this request.
  * reply()      - Reply PSA client call return result to NSPE. The parameter
  *                owner identifies the owner of the PSA client call.
  */
 struct tfm_rpc_ops_t {
-    void (*handle_req)(void);
+    void (*handle_req)(void *mailbox_base_addr);
     void (*reply)(const void *owner, int32_t ret);
 };
 
@@ -149,9 +151,9 @@ void tfm_rpc_unregister_ops(void);
 /**
  * \brief Handling PSA client call request
  *
- * \param void
+ * \param[in] signal          The active mailbox signal received.
  */
-void tfm_rpc_client_call_handler(void);
+void tfm_rpc_client_call_handler(psa_signal_t signal);
 
 #if CONFIG_TFM_SPM_BACKEND_IPC == 1
 /**

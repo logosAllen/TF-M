@@ -28,6 +28,9 @@ struct irq_load_info_t {
     psa_signal_t signal;                      /* The signal assigned for IRQ  */
     int32_t     client_id_base;               /* The min translated client ID */
     int32_t     client_id_limit;              /* The max translated client ID */
+    void        *mailbox_base_addr;           /* Base address of mailbox device
+                                               * register set or shared memory
+                                               */
 };
 
 /* IRQ runtime data */
