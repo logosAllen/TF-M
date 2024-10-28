@@ -52,6 +52,24 @@
       "parentUuid": "134bfd3e_e4eb62da",
       "revId": "5cfb1a4f8a5770f71c2f11ce5d2d92fa42e0605b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aef2668_a9c554da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-10-28T18:44:55Z",
+      "side": 1,
+      "message": "I suspect that the problem is https://git.trustedfirmware.org/plugins/gitiles/TF-M/trusted-firmware-m.git/+/refs/heads/main/platform/ext/target/arm/mps2/an521/tfm_hal_isolation.c#547 where it tests for ASSET_ATTR_MMIO, which is changed by this patch.\n\nSo this patch is wrong as it stands.\n\nHaving said that, this code is a bit weird. If you look at https://git.trustedfirmware.org/plugins/gitiles/TF-M/trusted-firmware-m.git/+/refs/heads/main/secure_fw/spm/include/load/asset_defs.h there\u0027s a union plus the attr element, so the only way to decide which part of the union to use is to look at attr. The AN521 code, though, implies that we should access dev if attr is ASSET_ATTR_NAMED_MMIO, and mem if attr is either ASSET_ATTR_NUMBERED_MMIO or neither of those two. That\u0027s a little odd (most C code with a union uses the value to the element outside the union to determine which of the elements of the union is valid).\n\nI guess the big question is whether there should be a distinction between the \"numbered MMIO\" and \"memory\" cases here or not. It\u0027s also worth noting that docs/integration_guide/services/tfm_secure_partition_addition.rst states that \"TF-M only supports the named_region current[ly]\".",
+      "parentUuid": "45fee9dc_dbca0e01",
+      "revId": "5cfb1a4f8a5770f71c2f11ce5d2d92fa42e0605b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
