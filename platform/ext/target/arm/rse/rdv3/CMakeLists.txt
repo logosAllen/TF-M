@@ -109,6 +109,13 @@ target_compile_definitions(platform_bl2
         PLAT_LCP_COUNT=${PLAT_LCP_COUNT}
 )
 
+if(CMAKE_BUILD_TYPE STREQUAL "Debug")
+    target_compile_definitions(platform_bl2
+        PRIVATE
+            NI_TOWER_PRETTY_PRINT_LOG_ENABLED
+    )
+endif()
+
 target_link_libraries(platform_bl2
     PUBLIC
         bl2_crypto_config
