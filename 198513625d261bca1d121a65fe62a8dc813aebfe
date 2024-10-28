@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bdd34a3_f0066c01",
+        "filename": "platform/ext/common/template/nv_counters.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-28T22:21:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a7204f3_befe33a9",
+      "range": {
+        "startLine": 335,
+        "startChar": 4,
+        "endLine": 335,
+        "endChar": 28
+      },
+      "revId": "198513625d261bca1d121a65fe62a8dc813aebfe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2322cd4_9446b3d2",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-10-28T15:55:49Z",
       "side": 1,
       "message": "should we cast this (enum tfm_nv_counter_t)?",
+      "range": {
+        "startLine": 371,
+        "startChar": 40,
+        "endLine": 371,
+        "endChar": 41
+      },
+      "revId": "198513625d261bca1d121a65fe62a8dc813aebfe",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "128dd30e_06bf65bc",
+        "filename": "platform/ext/common/template/nv_counters.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-28T22:21:35Z",
+      "side": 1,
+      "message": "I prefer to keep it as is, as the cast is redundant and is apparent from the operation itself anyway.",
+      "parentUuid": "e2322cd4_9446b3d2",
       "range": {
         "startLine": 371,
         "startChar": 40,
