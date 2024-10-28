@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db05aedf_235ec98b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-10-28T16:13:52Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 10,
+        "startChar": 16,
+        "endLine": 10,
+        "endChar": 20
+      },
+      "revId": "9a37af00a2124721b92591cddc74b96e1f4a0d96",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d75d694f_7f28bda9",
+        "filename": "platform/ext/target/arm/rse/tc/tc3/tc_scp_release_reset.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-10-28T16:13:52Z",
+      "side": 1,
+      "message": "no big deal but this is a \u0027enum atu_error_t\u0027",
+      "range": {
+        "startLine": 35,
+        "startChar": 15,
+        "endLine": 35,
+        "endChar": 18
+      },
+      "revId": "9a37af00a2124721b92591cddc74b96e1f4a0d96",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81588c37_82f57c7d",
+        "filename": "platform/ext/target/arm/rse/tc/tc3/tc_scp_release_reset.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-10-28T16:13:52Z",
+      "side": 1,
+      "message": "indentation",
+      "range": {
+        "startLine": 46,
+        "startChar": 32,
+        "endLine": 46,
+        "endChar": 34
+      },
+      "revId": "9a37af00a2124721b92591cddc74b96e1f4a0d96",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
