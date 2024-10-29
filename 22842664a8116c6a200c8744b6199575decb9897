@@ -22,6 +22,30 @@
       },
       "revId": "22842664a8116c6a200c8744b6199575decb9897",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feeb8a5e_35043400",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-29T10:53:57Z",
+      "side": 1,
+      "message": "I\u0027d rephrase it to:\n\nBuild: Fix patch formatting for 0001-iar-Add-missing-v8.1m-check.patch\n\nOn Windows setups, builds might fail due to wrong formatting of a patch\nfile applies on the CMSIS repo dependency. This patch modifies the\nformatting of that patch to allow a clean apply and build.",
+      "parentUuid": "e8b2b22c_0cf6761e",
+      "range": {
+        "startLine": 7,
+        "startChar": 26,
+        "endLine": 7,
+        "endChar": 33
+      },
+      "revId": "22842664a8116c6a200c8744b6199575decb9897",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
