@@ -20,6 +20,7 @@
 #include "tfm_hal_multi_core.h"
 #include "tfm_psa_call_pack.h"
 #include "tfm_spm_log.h"
+#include "tfm_sp_log.h"
 #include "rse_comms_permissions_hal.h"
 
 static psa_status_t message_dispatch(struct client_request_t *req)
@@ -117,7 +118,7 @@ static void rse_comms_handle_req(uint32_t source)
     void *queue_entry;
     struct client_request_t *req;
 
-    (void)source;
+    LOG_INFFMT("mailbox source: %d\n\r", source);
 
     /* FIXME: consider memory limitations that may prevent dispatching all
      * messages in one go.

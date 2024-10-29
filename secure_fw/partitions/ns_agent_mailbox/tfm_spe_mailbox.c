@@ -23,6 +23,7 @@
 #include "thread.h"
 #include "tfm_psa_call_pack.h"
 #include "tfm_spe_mailbox.h"
+#include "tfm_sp_log.h"
 #include "tfm_rpc.h"
 #include "tfm_hal_multi_core.h"
 #include "tfm_multi_core.h"
@@ -471,7 +472,7 @@ int32_t tfm_mailbox_reply_msg(mailbox_msg_handle_t handle, int32_t reply)
 /* RPC handle_req() callback */
 static void mailbox_handle_req(uint32_t source)
 {
-    (void)source;
+    LOG_INFFMT("mailbox source: %d\n\r", source);
 
     (void)tfm_mailbox_handle_msg();
 }
