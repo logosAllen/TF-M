@@ -140,6 +140,23 @@
       },
       "revId": "a11cc80537c92dfd562f07984f61f409aeee6c8a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5ec8be1_7939684b",
+        "filename": "platform/ext/target/arm/rse/common/scmi/scmi_hal.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-10-29T23:11:13Z",
+      "side": 1,
+      "message": "The implementation of this function looks pretty generic - it may be worth putting it under platform/etx/common with the other generic implementations of HAL functions",
+      "revId": "a11cc80537c92dfd562f07984f61f409aeee6c8a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
