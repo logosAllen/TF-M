@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "668c0977_159d00fb",
+        "filename": "platform/ext/target/arm/rse/tc/common/bl2/boot_hal_bl2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-10-29T18:18:37Z",
+      "side": 1,
+      "message": "We miss the fallback logic here. i.e. if any of the images from the FIP fail, then we still need to try the other FIP.",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 50
+      },
+      "revId": "cab0427f509a4ba0548010350b885ad8a01bb377",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
