@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ebec2f1_557b1d4c",
+        "filename": "platform/ext/target/arm/rse/common/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-10-29T18:18:28Z",
+      "side": 1,
+      "message": "This should probably be added in fip_parser/CMakeLists.txt instead (as already done for platform_bl1_1)",
+      "range": {
+        "startLine": 291,
+        "startChar": 8,
+        "endLine": 291,
+        "endChar": 85
+      },
+      "revId": "4795b0fb6b0dc092b1b1f9d154eb9bcb10823d3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93f6ea63_5e7dce5a",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/gpt.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-10-29T18:18:28Z",
+      "side": 1,
+      "message": "GPT",
+      "range": {
+        "startLine": 23,
+        "startChar": 21,
+        "endLine": 23,
+        "endChar": 24
+      },
+      "revId": "4795b0fb6b0dc092b1b1f9d154eb9bcb10823d3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "145e63be_b77dda65",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/host_flash_atu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-10-29T18:18:28Z",
+      "side": 1,
+      "message": "This function is largely the same as host_flash_atu_get_fip_offsets(), just the GPT partition names are different. It would be good to avoid duplication, and to avoid setting up and uninitializing the TEMP slot multiple times. Perhaps the `host_flash_atu_get_gpt_header()` and `setup_aligned_atu_slot()` steps can be moved to a gpt setup function and the `atu_uninitialize_region()` step to a gpt teardown function that are called at the beginning and end of `setup_image_input_slots()`.",
+      "range": {
+        "startLine": 274,
+        "startChar": 53,
+        "endLine": 274,
+        "endChar": 74
+      },
+      "revId": "4795b0fb6b0dc092b1b1f9d154eb9bcb10823d3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2b40df1_a7dc6d00",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/metadata.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-10-29T18:18:28Z",
+      "side": 1,
+      "message": "Just reading from the same address again?",
+      "range": {
+        "startLine": 66,
+        "startChar": 33,
+        "endLine": 66,
+        "endChar": 62
+      },
+      "revId": "4795b0fb6b0dc092b1b1f9d154eb9bcb10823d3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1305c0bd_9f02a7dc",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/metadata.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-10-29T18:18:28Z",
+      "side": 1,
+      "message": "sizeof(metadata_header.crc_32)?",
+      "range": {
+        "startLine": 97,
+        "startChar": 53,
+        "endLine": 97,
+        "endChar": 69
+      },
+      "revId": "4795b0fb6b0dc092b1b1f9d154eb9bcb10823d3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fefd99ab_46c0b203",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/metadata.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-10-29T18:18:28Z",
+      "side": 1,
+      "message": "I would rename to fwu_metadata.h/c and the function to parse_fwu_metadata() as \"metadata\" is very generic and could apply to a lot of things.",
+      "range": {
+        "startLine": 9,
+        "startChar": 12,
+        "endLine": 9,
+        "endChar": 22
+      },
+      "revId": "4795b0fb6b0dc092b1b1f9d154eb9bcb10823d3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1af594c4_4e85d719",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/metadata.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-10-29T18:18:28Z",
+      "side": 1,
+      "message": "These should move to the .c as they are only used internally.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 11
+      },
+      "revId": "4795b0fb6b0dc092b1b1f9d154eb9bcb10823d3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
