@@ -7,6 +7,13 @@
 #include "tfm_plat_nv_counters.h"
 #include "tfm_plat_otp.h"
 
+<<<<<<< HEAD   (799a00 Platform: Musca-S1: Use common isolation HAL and linker scri)
+=======
+#if (PS_NS_NV_COUNTER_IN_ITS == 1)
+#include "psa/internal_trusted_storage.h"
+#endif
+
+>>>>>>> CHANGE (8fe944 Platform: RP2350: Fix NV counters in ITS)
 #include <limits.h>
 #include <string.h>
 
@@ -57,6 +64,32 @@ static enum tfm_plat_err_t read_otp_counter(enum tfm_otp_element_id_t id,
     return TFM_PLAT_ERR_SUCCESS;
 }
 
+<<<<<<< HEAD   (799a00 Platform: Musca-S1: Use common isolation HAL and linker scri)
+=======
+#if (PS_NS_NV_COUNTER_IN_ITS == 1)
+static enum tfm_plat_err_t read_its_nv_counter(enum tfm_otp_element_id_t id,
+                                            uint8_t *val)
+{
+    psa_storage_uid_t uid = (ITS_NV_COUNTER_UID_BASE + id);
+    psa_status_t status;
+    size_t data_length = 0;
+
+    status = psa_its_get(uid, 0, NV_COUNTER_SIZE, val, &data_length);
+
+    if (status == PSA_ERROR_DOES_NOT_EXIST) {
+        memset(val, 0, NV_COUNTER_SIZE);
+    }
+
+    if (((status == PSA_SUCCESS) && (data_length == NV_COUNTER_SIZE)) ||
+        (status == PSA_ERROR_DOES_NOT_EXIST)) {
+        return TFM_PLAT_ERR_SUCCESS;
+    } else {
+        return TFM_PLAT_ERR_SYSTEM_ERR;
+    }
+}
+#endif /* (PS_NS_NV_COUNTER_IN_ITS == 1) */
+
+>>>>>>> CHANGE (8fe944 Platform: RP2350: Fix NV counters in ITS)
 enum tfm_plat_err_t tfm_plat_read_nv_counter(enum tfm_nv_counter_t counter_id,
                                              uint32_t size, uint8_t *val)
 {
@@ -73,6 +106,10 @@ enum tfm_plat_err_t tfm_plat_read_nv_counter(enum tfm_nv_counter_t counter_id,
     }
 
     switch (counter_id) {
+<<<<<<< HEAD   (799a00 Platform: Musca-S1: Use common isolation HAL and linker scri)
+=======
+#if (PS_NS_NV_COUNTER_IN_ITS == 0)
+>>>>>>> CHANGE (8fe944 Platform: RP2350: Fix NV counters in ITS)
     case (PLAT_NV_COUNTER_NS_0):
         return read_otp_counter(PLAT_OTP_ID_NV_COUNTER_NS_0, val);
     case (PLAT_NV_COUNTER_NS_1):
@@ -84,7 +121,25 @@ enum tfm_plat_err_t tfm_plat_read_nv_counter(enum tfm_nv_counter_t counter_id,
     case (PLAT_NV_COUNTER_PS_1):
         return read_otp_counter(PLAT_OTP_ID_NV_COUNTER_NS_1, val);
     case (PLAT_NV_COUNTER_PS_2):
+<<<<<<< HEAD   (799a00 Platform: Musca-S1: Use common isolation HAL and linker scri)
         return read_otp_counter(PLAT_OTP_ID_NV_COUNTER_NS_2, val);
+=======
+        return read_otp_counter(PLAT_OTP_ID_NV_COUNTER_PS_2, val);
+#else
+    case (PLAT_NV_COUNTER_NS_0):
+        return read_its_nv_counter(PLAT_OTP_ID_NV_COUNTER_NS_0, val);
+    case (PLAT_NV_COUNTER_NS_1):
+        return read_its_nv_counter(PLAT_OTP_ID_NV_COUNTER_NS_1, val);
+    case (PLAT_NV_COUNTER_NS_2):
+        return read_its_nv_counter(PLAT_OTP_ID_NV_COUNTER_NS_2, val);
+    case (PLAT_NV_COUNTER_PS_0):
+        return read_its_nv_counter(PLAT_OTP_ID_NV_COUNTER_PS_0, val);
+    case (PLAT_NV_COUNTER_PS_1):
+        return read_its_nv_counter(PLAT_OTP_ID_NV_COUNTER_PS_1, val);
+    case (PLAT_NV_COUNTER_PS_2):
+        return read_its_nv_counter(PLAT_OTP_ID_NV_COUNTER_PS_2, val);
+#endif /* (PS_NS_NV_COUNTER_IN_ITS == 0) */
+>>>>>>> CHANGE (8fe944 Platform: RP2350: Fix NV counters in ITS)
 
     default:
         return TFM_PLAT_ERR_UNSUPPORTED;
@@ -121,6 +176,26 @@ static enum tfm_plat_err_t set_otp_counter(enum tfm_otp_element_id_t id,
     return err;
 }
 
+<<<<<<< HEAD   (799a00 Platform: Musca-S1: Use common isolation HAL and linker scri)
+=======
+#if (PS_NS_NV_COUNTER_IN_ITS == 1)
+static enum tfm_plat_err_t set_its_nv_counter(enum tfm_otp_element_id_t id,
+                                           uint32_t val)
+{
+    psa_storage_uid_t uid = (ITS_NV_COUNTER_UID_BASE + id);
+    psa_status_t status;
+
+    status = psa_its_set(uid, NV_COUNTER_SIZE, &val, PSA_STORAGE_FLAG_NONE);
+
+    if (status == PSA_SUCCESS) {
+        return TFM_PLAT_ERR_SUCCESS;
+    } else {
+        return TFM_PLAT_ERR_SYSTEM_ERR;
+    }
+}
+#endif /* (PS_NS_NV_COUNTER_IN_ITS == 1) */
+
+>>>>>>> CHANGE (8fe944 Platform: RP2350: Fix NV counters in ITS)
 enum tfm_plat_err_t tfm_plat_set_nv_counter(enum tfm_nv_counter_t counter_id,
                                             uint32_t value)
 {
@@ -133,6 +208,10 @@ enum tfm_plat_err_t tfm_plat_set_nv_counter(enum tfm_nv_counter_t counter_id,
     }
 
     switch (counter_id) {
+<<<<<<< HEAD   (799a00 Platform: Musca-S1: Use common isolation HAL and linker scri)
+=======
+#if (PS_NS_NV_COUNTER_IN_ITS == 0)
+>>>>>>> CHANGE (8fe944 Platform: RP2350: Fix NV counters in ITS)
     case (PLAT_NV_COUNTER_NS_0):
         return set_otp_counter(PLAT_OTP_ID_NV_COUNTER_NS_0, value);
     case (PLAT_NV_COUNTER_NS_1):
@@ -144,7 +223,25 @@ enum tfm_plat_err_t tfm_plat_set_nv_counter(enum tfm_nv_counter_t counter_id,
     case (PLAT_NV_COUNTER_PS_1):
         return set_otp_counter(PLAT_OTP_ID_NV_COUNTER_NS_1, value);
     case (PLAT_NV_COUNTER_PS_2):
+<<<<<<< HEAD   (799a00 Platform: Musca-S1: Use common isolation HAL and linker scri)
         return set_otp_counter(PLAT_OTP_ID_NV_COUNTER_NS_2, value);
+=======
+        return set_otp_counter(PLAT_OTP_ID_NV_COUNTER_PS_2, value);
+#else
+    case (PLAT_NV_COUNTER_NS_0):
+        return set_its_nv_counter(PLAT_OTP_ID_NV_COUNTER_NS_0, value);
+    case (PLAT_NV_COUNTER_NS_1):
+        return set_its_nv_counter(PLAT_OTP_ID_NV_COUNTER_NS_1, value);
+    case (PLAT_NV_COUNTER_NS_2):
+        return set_its_nv_counter(PLAT_OTP_ID_NV_COUNTER_NS_2, value);
+    case (PLAT_NV_COUNTER_PS_0):
+        return set_its_nv_counter(PLAT_OTP_ID_NV_COUNTER_PS_0, value);
+    case (PLAT_NV_COUNTER_PS_1):
+        return set_its_nv_counter(PLAT_OTP_ID_NV_COUNTER_PS_1, value);
+    case (PLAT_NV_COUNTER_PS_2):
+        return set_its_nv_counter(PLAT_OTP_ID_NV_COUNTER_PS_2, value);
+#endif /* (PS_NS_NV_COUNTER_IN_ITS == 0) */
+>>>>>>> CHANGE (8fe944 Platform: RP2350: Fix NV counters in ITS)
 
     default:
         return TFM_PLAT_ERR_UNSUPPORTED;
