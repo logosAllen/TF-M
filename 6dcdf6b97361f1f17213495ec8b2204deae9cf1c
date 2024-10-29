@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c473c92b_480a82d4",
+        "filename": "platform/ext/target/arm/rse/common/platform_error_codes.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-10-29T13:15:01Z",
+      "side": 1,
+      "message": "Should we drop the PLAT_OTP from this and the one below as well to make it less verbose?",
+      "range": {
+        "startLine": 34,
+        "startChar": 17,
+        "endLine": 34,
+        "endChar": 26
+      },
+      "revId": "6dcdf6b97361f1f17213495ec8b2204deae9cf1c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
