@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dff16283_8c306ad2",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_dma.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001448
+      },
+      "writtenOn": "2024-10-30T09:27:59Z",
+      "side": 1,
+      "message": "We now have `CC3XX_CONFIG_HW_VERSION_CC310` since https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/32998, would you mind updating to that one?",
+      "revId": "d4c35bea633f56d7cdd20744c70ff7bc24f0a7a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ad91a98_43fad91e",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_dma.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1001448
+      },
+      "writtenOn": "2024-10-30T09:27:59Z",
+      "side": 1,
+      "message": "Not sure, but do we maybe just want to reset either DOUT_TO_MEM_INT or MEM_TO_DIN_INT depending on the if above?",
+      "revId": "d4c35bea633f56d7cdd20744c70ff7bc24f0a7a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
