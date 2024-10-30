@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b1e0185_b2da130f",
+        "filename": "platform/ext/target/arm/rse/tc/tc2/CMakeLists.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-10-30T18:03:03Z",
+      "side": 1,
+      "message": "I\u0027d prefer not to add this automatically, since it may be desirable to test with boot enabled sometimes.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 0
+      },
+      "revId": "10c0822c59ceff7644530b7bf7ea838a53b0514e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
