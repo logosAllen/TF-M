@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65f2f2c4_24df45cc",
+        "filename": "platform/ext/target/arm/rse/tc/common/bl2/boot_hal_bl2.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-10-30T14:52:50Z",
+      "side": 1,
+      "message": "enum atu_error_t",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 7
+      },
+      "revId": "4ece7d1f6152e81683d9769771e98d35cb008cff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a42cad55_53c502e6",
+        "filename": "platform/ext/target/arm/rse/tc/common/host_base_address_common.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-10-30T14:52:50Z",
+      "side": 1,
+      "message": "This logic will break if the SDS area straddles a page boundary. In that case, it will map only the first page that has part of the SDS area at the end of it, but not the next page that has the rest of the SDS area. I think instead you should do `ALIGN_UP(PLAT_RSE_AP_SDS_BASE + PLAT_RSE_AP_SDS_SIZE, RSE_ATU_PAGE_SIZE)` to get an aligned limit address. And then the aligned size is the aligned limit - aligned base.",
+      "range": {
+        "startLine": 53,
+        "startChar": 8,
+        "endLine": 54,
+        "endChar": 67
+      },
+      "revId": "4ece7d1f6152e81683d9769771e98d35cb008cff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
