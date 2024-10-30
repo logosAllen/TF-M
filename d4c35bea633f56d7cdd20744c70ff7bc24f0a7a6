@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09659772_06d77e85",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_dma.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001446
+      },
+      "writtenOn": "2024-10-30T12:12:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dff16283_8c306ad2",
+      "revId": "d4c35bea633f56d7cdd20744c70ff7bc24f0a7a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ad91a98_43fad91e",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-10-30T09:27:59Z",
       "side": 1,
       "message": "Not sure, but do we maybe just want to reset either DOUT_TO_MEM_INT or MEM_TO_DIN_INT depending on the if above?",
+      "revId": "d4c35bea633f56d7cdd20744c70ff7bc24f0a7a6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b752e85_2cb807e7",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_dma.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1001446
+      },
+      "writtenOn": "2024-10-30T12:12:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ad91a98_43fad91e",
       "revId": "d4c35bea633f56d7cdd20744c70ff7bc24f0a7a6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
