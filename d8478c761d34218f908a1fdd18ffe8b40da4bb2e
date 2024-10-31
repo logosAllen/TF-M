@@ -34,6 +34,24 @@
       "parentUuid": "65f2596d_ecee0f2c",
       "revId": "d8478c761d34218f908a1fdd18ffe8b40da4bb2e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6148e8e1_d30aeb05",
+        "filename": "platform/ext/target/arm/rse/tc/tc3/flash_layout.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-10-31T10:43:38Z",
+      "side": 1,
+      "message": "I was looking at the BL2 layout:\n```\n * RSE memory layout is as follows during BL2\n *      |----------------------------------------|\n * DTCM | BOOT_SHARED |                          |\n *      |----------------------------------------|\n *\n *      |---------------------------------------------------------\n * VM0  | BL2_CODE                                               |\n *      |---------------------------------------------------------\n *      |---------------------------------------------------------\n * VM1  |  XIP tables  | BL2_DATA                                |\n *      |---------------------------------------------------------\n ```\nBut looking again, it is defined as `#define BL2_XIP_TABLES_START (BL2_IMAGE_START + FLASH_BL2_PARTITION_SIZE)`, so it isn\u0027t fixed to the start of VM1 and would shift along to account for a bigger BL2 code, so it would be okay.",
+      "parentUuid": "67178133_8727010d",
+      "revId": "d8478c761d34218f908a1fdd18ffe8b40da4bb2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ],
   "submitRequirementResults": []
