@@ -16,6 +16,24 @@
       "message": "This does mean that the end of the BL2 code is in VM1, but that is also where BL2 is loading the XIP tables for the runtime. I\u0027m a bit concerned that it may result in some the BL2 code being overwritten when the XIP table is loaded.\n\nWe have also reduced the size of BL2 a fair bit in the latest upstream by introducing the new crypto driver. It may be that this change is no longer required anyway?",
       "revId": "d8478c761d34218f908a1fdd18ffe8b40da4bb2e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67178133_8727010d",
+        "filename": "platform/ext/target/arm/rse/tc/tc3/flash_layout.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-10-31T09:39:45Z",
+      "side": 1,
+      "message": "Just tested it again based on latest upstream and yes, it seems to build ok without this change so I will drop it...\nJust for my understanding, can you point me towards where the XIP tables are loaded for the runtime? This diagram implies that it\u0027s the S_DATA which ends up in VM1\n```\n *      |----------------------------------------|\n * DTCM | BOOT_SHARED |                          |\n *      |----------------------------------------|\n *\n *      |---------------------------------------------------------\n * VM0  | S_DATA                                                 |\n *      |---------------------------------------------------------\n *      |---------------------------------------------------------\n * VM1  | S_DATA                     | NS_DATA                   |\n *      |---------------------------------------------------------\n ```",
+      "parentUuid": "65f2596d_ecee0f2c",
+      "revId": "d8478c761d34218f908a1fdd18ffe8b40da4bb2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
