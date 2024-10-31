@@ -101,7 +101,7 @@ uint8_t ImageValidIndex = 0;
 uint8_t ImageValidEnable = 0;
 #endif /* MCUBOOT_DOUBLE_SIGN_VERIF */
 
-#if defined(FLOW_CONTROL)
+#if defined(BL2_FLOW_CONTROL)
 /* Global variable for Flow Control state */
 volatile uint32_t uFlowProtectValue = FLOW_CTRL_INIT_VALUE;
 #endif /* FLOW_CONTROL */

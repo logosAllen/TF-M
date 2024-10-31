@@ -34,7 +34,7 @@
 #include "low_level_rng.h"
 #include "target_cfg.h"
 //#include "bootutil_priv.h"
-#if defined(FLOW_CONTROL)
+#if defined(BL2_FLOW_CONTROL)
 #include "boot_hal_flowcontrol.h"
 #else
 /* dummy definitions */
@@ -73,12 +73,12 @@ const struct mpu_armv8m_region_cfg_t region_cfg_init_s[] = {
     MPU_ARMV8M_XN_EXEC_OK,
     MPU_ARMV8M_AP_RO_PRIV_ONLY,
     MPU_ARMV8M_SH_NONE,
-#ifdef FLOW_CONTROL
+#ifdef BL2_FLOW_CONTROL
     FLOW_STEP_MPU_I_EN_R0,
     FLOW_CTRL_MPU_I_EN_R0,
     FLOW_STEP_MPU_I_CH_R0,
     FLOW_CTRL_MPU_I_CH_R0,
-#endif /* FLOW_CONTROL */
+#endif /* BL2_FLOW_CONTROL */
   },
 #if  (!defined(MCUBOOT_PRIMARY_ONLY) && !defined(MCUBOOT_OVERWRITE_ONLY))
   /* Region 1: Allows RW access for scratch area */
@@ -90,12 +90,12 @@ const struct mpu_armv8m_region_cfg_t region_cfg_init_s[] = {
     MPU_ARMV8M_XN_EXEC_NEVER,
     MPU_ARMV8M_AP_RW_PRIV_ONLY,
     MPU_ARMV8M_SH_NONE,
-#ifdef FLOW_CONTROL
+#ifdef BL2_FLOW_CONTROL
     FLOW_STEP_MPU_I_EN_R1,
     FLOW_CTRL_MPU_I_EN_R1,
     FLOW_STEP_MPU_I_CH_R1,
     FLOW_CTRL_MPU_I_CH_R1,
-#endif /* FLOW_CONTROL */
+#endif /* BL2_FLOW_CONTROL */
   },
 #endif
   /* Region 2: Allows RW access to all slots areas */
@@ -107,12 +107,12 @@ const struct mpu_armv8m_region_cfg_t region_cfg_init_s[] = {
     MPU_ARMV8M_XN_EXEC_NEVER,
     MPU_ARMV8M_AP_RW_PRIV_ONLY,
     MPU_ARMV8M_SH_NONE,
-#ifdef FLOW_CONTROL
+#ifdef BL2_FLOW_CONTROL
     FLOW_STEP_MPU_I_EN_R2,
     FLOW_CTRL_MPU_I_EN_R2,
     FLOW_STEP_MPU_I_CH_R2,
     FLOW_CTRL_MPU_I_CH_R2,
-#endif /* FLOW_CONTROL */
+#endif /* BL2_FLOW_CONTROL */
   },
   /* Region 4: Allows RW access to BL2 SRAM */
   {
@@ -123,12 +123,12 @@ const struct mpu_armv8m_region_cfg_t region_cfg_init_s[] = {
     MPU_ARMV8M_XN_EXEC_NEVER,
     MPU_ARMV8M_AP_RW_PRIV_ONLY,
     MPU_ARMV8M_SH_NONE,
-#ifdef FLOW_CONTROL
+#ifdef BL2_FLOW_CONTROL
     FLOW_STEP_MPU_I_EN_R4,
     FLOW_CTRL_MPU_I_EN_R4,
     FLOW_STEP_MPU_I_CH_R4,
     FLOW_CTRL_MPU_I_CH_R4,
-#endif /* FLOW_CONTROL */
+#endif /* BL2_FLOW_CONTROL */
   },
   /* Region 5: Allows RW access to peripherals */
   {
@@ -139,12 +139,12 @@ const struct mpu_armv8m_region_cfg_t region_cfg_init_s[] = {
     MPU_ARMV8M_XN_EXEC_NEVER,
     MPU_ARMV8M_AP_RW_PRIV_ONLY,
     MPU_ARMV8M_SH_NONE,
-#ifdef FLOW_CONTROL
+#ifdef BL2_FLOW_CONTROL
     FLOW_STEP_MPU_I_EN_R5,
     FLOW_CTRL_MPU_I_EN_R5,
     FLOW_STEP_MPU_I_CH_R5,
     FLOW_CTRL_MPU_I_CH_R5,
-#endif /* FLOW_CONTROL */
+#endif /* BL2_FLOW_CONTROL */
   },
   /* Region 6: Allows execution of RSSLIB */
   {
@@ -155,12 +155,12 @@ const struct mpu_armv8m_region_cfg_t region_cfg_init_s[] = {
     MPU_ARMV8M_XN_EXEC_OK,
     MPU_ARMV8M_AP_RO_PRIV_ONLY,
     MPU_ARMV8M_SH_NONE,
-#ifdef FLOW_CONTROL
+#ifdef BL2_FLOW_CONTROL
     FLOW_STEP_MPU_I_EN_R6,
     FLOW_CTRL_MPU_I_EN_R6,
     FLOW_STEP_MPU_I_CH_R6,
     FLOW_CTRL_MPU_I_CH_R6,
-#endif /* FLOW_CONTROL */
+#endif /* BL2_FLOW_CONTROL */
   },
 
   /* Region 7: Allows read access to STM32 descriptors */
@@ -174,12 +174,12 @@ const struct mpu_armv8m_region_cfg_t region_cfg_init_s[] = {
     MPU_ARMV8M_XN_EXEC_NEVER,
     MPU_ARMV8M_AP_RO_PRIV_ONLY,
     MPU_ARMV8M_SH_NONE,
-#ifdef FLOW_CONTROL
+#ifdef BL2_FLOW_CONTROL
     FLOW_STEP_MPU_I_EN_R7,
     FLOW_CTRL_MPU_I_EN_R7,
     FLOW_STEP_MPU_I_CH_R7,
     FLOW_CTRL_MPU_I_CH_R7,
-#endif /* FLOW_CONTROL */
+#endif /* BL2_FLOW_CONTROL */
   },
   /* Region 8: Allows read access to Engi bytes */
   {
@@ -190,12 +190,12 @@ const struct mpu_armv8m_region_cfg_t region_cfg_init_s[] = {
     MPU_ARMV8M_XN_EXEC_NEVER,
     MPU_ARMV8M_AP_RO_PRIV_ONLY,
     MPU_ARMV8M_SH_NONE,
-#ifdef FLOW_CONTROL
+#ifdef BL2_FLOW_CONTROL
     FLOW_STEP_MPU_I_EN_R8,
     FLOW_CTRL_MPU_I_EN_R8,
     FLOW_STEP_MPU_I_CH_R8,
     FLOW_CTRL_MPU_I_CH_R8,
-#endif /* FLOW_CONTROL */
+#endif /* BL2_FLOW_CONTROL */
   },
   /* Region 9: Allows RW access to OBKeys HDPL1&2&3 area */
   {
@@ -206,12 +206,12 @@ const struct mpu_armv8m_region_cfg_t region_cfg_init_s[] = {
     MPU_ARMV8M_XN_EXEC_NEVER,
     MPU_ARMV8M_AP_RW_PRIV_ONLY,
     MPU_ARMV8M_SH_NONE,
-#ifdef FLOW_CONTROL
+#ifdef BL2_FLOW_CONTROL
     FLOW_STEP_MPU_I_EN_R9,
     FLOW_CTRL_MPU_I_EN_R9,
     FLOW_STEP_MPU_I_CH_R9,
     FLOW_CTRL_MPU_I_CH_R9,
-#endif /* FLOW_CONTROL */
+#endif /* BL2_FLOW_CONTROL */
   },
   /* Region 10: Allows RW access to NS slot areas */
   /* Secure HAL flash driver uses non secure flash address to perform access to non secure flash area */
@@ -223,12 +223,12 @@ const struct mpu_armv8m_region_cfg_t region_cfg_init_s[] = {
     MPU_ARMV8M_XN_EXEC_NEVER,
     MPU_ARMV8M_AP_RW_PRIV_ONLY,
     MPU_ARMV8M_SH_NONE,
-#ifdef FLOW_CONTROL
+#ifdef BL2_FLOW_CONTROL
     FLOW_STEP_MPU_I_EN_R10,
     FLOW_CTRL_MPU_I_EN_R10,
     FLOW_STEP_MPU_I_CH_R10,
     FLOW_CTRL_MPU_I_CH_R10,
-#endif /* FLOW_CONTROL */
+#endif /* BL2_FLOW_CONTROL */
   },
 };
 
@@ -246,12 +246,12 @@ const struct mpu_armv8m_region_cfg_t region_cfg_appli_s[] = {
     MPU_ARMV8M_XN_EXEC_OK,
     MPU_ARMV8M_AP_RO_PRIV_ONLY,
     MPU_ARMV8M_SH_NONE,
-#ifdef FLOW_CONTROL
+#ifdef BL2_FLOW_CONTROL
     FLOW_STEP_MPU_A_EN_R1,
     FLOW_CTRL_MPU_A_EN_R1,
     FLOW_STEP_MPU_A_CH_R1,
     FLOW_CTRL_MPU_A_CH_R1,
-#endif /* FLOW_CONTROL */
+#endif /* BL2_FLOW_CONTROL */
   },
   /* Region 2: Allows RW access to end of area 0 for image confirmation (swap mode) */
   {
@@ -262,12 +262,12 @@ const struct mpu_armv8m_region_cfg_t region_cfg_appli_s[] = {
     MPU_ARMV8M_XN_EXEC_NEVER,
     MPU_ARMV8M_AP_RW_PRIV_ONLY,
     MPU_ARMV8M_SH_NONE,
-#ifdef FLOW_CONTROL
+#ifdef BL2_FLOW_CONTROL
     FLOW_STEP_MPU_A_EN_R2,
     FLOW_CTRL_MPU_A_EN_R2,
     FLOW_STEP_MPU_A_CH_R2,
     FLOW_CTRL_MPU_A_CH_R2,
-#endif /* FLOW_CONTROL */
+#endif /* BL2_FLOW_CONTROL */
   },
 #if  MCUBOOT_S_DATA_IMAGE_NUMBER == 1
   /* Region 3: Allows RW access to end of data image for image confirmation (swap mode) */
@@ -279,12 +279,12 @@ const struct mpu_armv8m_region_cfg_t region_cfg_appli_s[] = {
     MPU_ARMV8M_XN_EXEC_NEVER,
     MPU_ARMV8M_AP_RW_PRIV_ONLY,
     MPU_ARMV8M_SH_NONE,
-#ifdef FLOW_CONTROL
+#ifdef BL2_FLOW_CONTROL
     FLOW_STEP_MPU_A_EN_R3,
     FLOW_CTRL_MPU_A_EN_R3,
     FLOW_STEP_MPU_A_CH_R3,
     FLOW_CTRL_MPU_A_CH_R3,
-#endif /* FLOW_CONTROL */
+#endif /* BL2_FLOW_CONTROL */
   },
 #endif /* (MCUBOOT_DATA_IMAGE_NUMBER == 1) */
 };
@@ -297,12 +297,12 @@ const struct sau_cfg_t region_sau_init_cfg[] = {
     (uint32_t)FLASH_NS,
     ((uint32_t)FLASH_NS + 0xffff),
     TFM_FALSE,
-#ifdef FLOW_CONTROL
+#ifdef BL2_FLOW_CONTROL
     FLOW_STEP_SAU_I_EN_R0,
     FLOW_CTRL_SAU_I_EN_R0,
     FLOW_STEP_SAU_I_CH_R0,
     FLOW_CTRL_SAU_I_CH_R0,
-#endif /* FLOW_CONTROL */
+#endif /* BL2_FLOW_CONTROL */
   },
   /* Region 1: Allows non secure access to flash NS images slots for secure flash driver */
   /* Secure HAL flash driver uses non secure flash address to perform access to non secure flash area */
@@ -311,12 +311,12 @@ const struct sau_cfg_t region_sau_init_cfg[] = {
     ((uint32_t)FLASH_BASE_NS + NS_IMAGE_PRIMARY_PARTITION_OFFSET),
     ((uint32_t)FLASH_BASE_NS + FLASH_AREA_END_OFFSET - 1),
     TFM_FALSE,
-#ifdef FLOW_CONTROL
+#ifdef BL2_FLOW_CONTROL
     FLOW_STEP_SAU_I_EN_R1,
     FLOW_CTRL_SAU_I_EN_R1,
     FLOW_STEP_SAU_I_CH_R1,
     FLOW_CTRL_SAU_I_CH_R1,
-#endif /* FLOW_CONTROL */
+#endif /* BL2_FLOW_CONTROL */
   },
   /* Region 2: Allows non secure access to Engi bits for RSS */
   {
@@ -324,12 +324,12 @@ const struct sau_cfg_t region_sau_init_cfg[] = {
     ENGI_BASE_NS,
     (ENGI_BASE_NS + ENGI_SIZE - 1U),
     TFM_FALSE,
-#ifdef FLOW_CONTROL
+#ifdef BL2_FLOW_CONTROL
     FLOW_STEP_SAU_I_EN_R2,
     FLOW_CTRL_SAU_I_EN_R2,
     FLOW_STEP_SAU_I_CH_R2,
     FLOW_CTRL_SAU_I_CH_R2,
-#endif /* FLOW_CONTROL */
+#endif /* BL2_FLOW_CONTROL */
   },
   /* Region 3: Allows non secure access to RSS lib descriptors */
   /* start = the start of the new descriptor address and the
@@ -339,12 +339,12 @@ const struct sau_cfg_t region_sau_init_cfg[] = {
     STM32_DESCRIPTOR_BASE_NS,
     STM32_DESCRIPTOR_END_NS,
     TFM_FALSE,
-#ifdef FLOW_CONTROL
+#ifdef BL2_FLOW_CONTROL
     FLOW_STEP_SAU_I_EN_R3,
     FLOW_CTRL_SAU_I_EN_R3,
     FLOW_STEP_SAU_I_CH_R3,
     FLOW_CTRL_SAU_I_CH_R3,
-#endif /* FLOW_CONTROL */
+#endif /* BL2_FLOW_CONTROL */
   },
 };
 
@@ -446,12 +446,12 @@ static const struct sau_cfg_t region_sau_load_cfg[] =
     (uint32_t)SRAM1_BASE_NS,
     ((uint32_t)SRAM1_BASE_NS + _SRAM1_SIZE_MAX - 1U),
     TFM_FALSE,
-#ifdef FLOW_CONTROL
+#ifdef BL2_FLOW_CONTROL
     FLOW_STEP_SAU_L_EN_R0,
     FLOW_CTRL_SAU_L_EN_R0,
     FLOW_STEP_SAU_L_CH_R0,
     FLOW_CTRL_SAU_L_CH_R0,
-#endif /* FLOW_CONTROL */
+#endif /* BL2_FLOW_CONTROL */
   },
   /* allow non secure access to periph */
   {
@@ -459,12 +459,12 @@ static const struct sau_cfg_t region_sau_load_cfg[] =
     (uint32_t)PERIPH_BASE_NS,
     ((uint32_t)PERIPH_BASE_NS + 0xFFFFFFFUL),
     TFM_FALSE,
-#ifdef FLOW_CONTROL
+#ifdef BL2_FLOW_CONTROL
     FLOW_STEP_SAU_L_EN_R1,
     FLOW_CTRL_SAU_L_EN_R1,
     FLOW_STEP_SAU_L_CH_R1,
     FLOW_CTRL_SAU_L_CH_R1,
-#endif /* FLOW_CONTROL */
+#endif /* BL2_FLOW_CONTROL */
   },
   /* allow non secure access to all user flash except secure part and area covered by HDP extension */
   {
@@ -472,12 +472,12 @@ static const struct sau_cfg_t region_sau_load_cfg[] =
     (uint32_t)_FLASH_BASE_NS,
     (uint32_t)(_FLASH_BASE_NS + FLASH_SIZE_DEFAULT - 1U),
     TFM_FALSE,
-#ifdef FLOW_CONTROL
+#ifdef BL2_FLOW_CONTROL
     FLOW_STEP_SAU_L_EN_R2,
     FLOW_CTRL_SAU_L_EN_R2,
     FLOW_STEP_SAU_L_CH_R2,
     FLOW_CTRL_SAU_L_CH_R2,
-#endif /* FLOW_CONTROL */
+#endif /* BL2_FLOW_CONTROL */
   },
   /* allow non secure access to bootloader code and STM32 descriptors */
   {
@@ -485,12 +485,12 @@ static const struct sau_cfg_t region_sau_load_cfg[] =
     (uint32_t)BOOTLOADER_BASE_NS,
     ((uint32_t)BOOTLOADER_BASE_NS + BOOTLOADER_SIZE - 1U),
     TFM_FALSE,
-#ifdef FLOW_CONTROL
+#ifdef BL2_FLOW_CONTROL
     FLOW_STEP_SAU_L_EN_R3,
     FLOW_CTRL_SAU_L_EN_R3,
     FLOW_STEP_SAU_L_CH_R3,
     FLOW_CTRL_SAU_L_CH_R3,
-#endif /* FLOW_CONTROL */
+#endif /* BL2_FLOW_CONTROL */
   },
   /* allow non secure access to Engi bits */
   {
@@ -498,12 +498,12 @@ static const struct sau_cfg_t region_sau_load_cfg[] =
     (uint32_t)ENGI_BASE_NS,
     ((uint32_t)ENGI_BASE_NS + ENGI_SIZE - 1U),
     TFM_FALSE,
-#ifdef FLOW_CONTROL
+#ifdef BL2_FLOW_CONTROL
     FLOW_STEP_SAU_L_EN_R4,
     FLOW_CTRL_SAU_L_EN_R4,
     FLOW_STEP_SAU_L_CH_R4,
     FLOW_CTRL_SAU_L_CH_R4,
-#endif /* FLOW_CONTROL */
+#endif /* BL2_FLOW_CONTROL */
   },
   /* allow non secure access to SRAM3 */
   {
@@ -511,12 +511,12 @@ static const struct sau_cfg_t region_sau_load_cfg[] =
     (uint32_t)SRAM3_BASE_NS,
     ((uint32_t)SRAM3_BASE_NS + _SRAM3_SIZE_MAX - 1U),
     TFM_FALSE,
-#ifdef FLOW_CONTROL
+#ifdef BL2_FLOW_CONTROL
     FLOW_STEP_SAU_L_EN_R5,
     FLOW_CTRL_SAU_L_EN_R5,
     FLOW_STEP_SAU_L_CH_R5,
     FLOW_CTRL_SAU_L_CH_R5,
-#endif /* FLOW_CONTROL */
+#endif /* BL2_FLOW_CONTROL */
   }
 };
 
@@ -565,12 +565,12 @@ static const struct mpu_armv8m_region_cfg_t region_cfg_loader_s[] =
     MPU_ARMV8M_XN_EXEC_NEVER,
     MPU_ARMV8M_AP_RO_PRIV_ONLY,
     MPU_ARMV8M_SH_NONE,
-#ifdef FLOW_CONTROL
+#ifdef BL2_FLOW_CONTROL
     FLOW_STEP_MPU_L_EN_R7,
     FLOW_CTRL_MPU_L_EN_R7,
     FLOW_STEP_MPU_L_CH_R7,
     FLOW_CTRL_MPU_L_CH_R7,
-#endif /* FLOW_CONTROL */
+#endif /* BL2_FLOW_CONTROL */
   },
 };
 #endif /* MCUBOOT_EXT_LOADER */
