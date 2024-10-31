@@ -152,6 +152,7 @@ install(FILES
     ${CMAKE_CURRENT_SOURCE_DIR}/boards/cmsis.h
     ${CMAKE_CURRENT_SOURCE_DIR}/boards/target_cfg.h
     ${CMAKE_CURRENT_SOURCE_DIR}/boards/tfm_peripherals_def.h
+    $<$<BOOL:${FLOW_CONTROL}>:${CMAKE_CURRENT_SOURCE_DIR}/boards/target_flowcontrol.h>
     DESTINATION ${INSTALL_PLATFORM_NS_DIR}/include
 )
 
