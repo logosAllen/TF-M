@@ -20,7 +20,12 @@ localrepos.cmake
 *.pyc
 
 .clang-format
+<<<<<<< PATCH SET (ccb008 Add .DS_Store to .gitignore)
+
+**/.DS_Store
+=======
 .DS_Store
 
 # Python venv
 venv
+>>>>>>> BASE      (0e68ba Platform: RP2350: Remove unused define)
