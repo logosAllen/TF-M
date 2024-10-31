@@ -22,6 +22,30 @@
       },
       "revId": "de1655d35afd09aecc2e5e355bcfda8b7d90016a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93202199_2866d300",
+        "filename": "platform/ext/target/rpi/rp2350/config_tfm_target.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2024-10-31T17:48:44Z",
+      "side": 1,
+      "message": "On the LTS branch, this commit was already submitted, so there was a fix commit. I didn\u0027t squash the two together on main to have better trackability. I can squash it if you like",
+      "parentUuid": "56d7709b_becb1f27",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 27
+      },
+      "revId": "de1655d35afd09aecc2e5e355bcfda8b7d90016a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
