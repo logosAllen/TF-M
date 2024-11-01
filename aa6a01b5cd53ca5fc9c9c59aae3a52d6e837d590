@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2afee7bf_a492c2ac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-11-01T13:46:47Z",
+      "side": 1,
+      "message": "commit msg should be within 80 chars\n\nSomething like:\n\ntitle:\ncc3xx/low_level: skip conditional setup_dfa_countermeasures\n\nmessage:\nskip explicit disabling of DFA countermeasures for CC310 since AO interface seems not to be available for that hardware version\n\nthanks",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 149
+      },
+      "revId": "aa6a01b5cd53ca5fc9c9c59aae3a52d6e837d590",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
