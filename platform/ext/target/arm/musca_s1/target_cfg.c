@@ -21,6 +21,7 @@
 #include "device_definition.h"
 #include "region_defs.h"
 #include "tfm_plat_defs.h"
+#include "tfm_peripheral_def.h"
 #include "region.h"
 #include "cmsis_driver_config.h"
 
