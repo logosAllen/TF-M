@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee9b4bdd_a520c5e9",
+        "filename": "platform/ext/target/arm/rse/common/bl2/staged_boot.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2024-11-04T20:30:25Z",
+      "side": 1,
+      "message": "Done. Thanks for spotting this leftover comment",
+      "parentUuid": "1344b118_f21c6e00",
+      "range": {
+        "startLine": 52,
+        "startChar": 68,
+        "endLine": 52,
+        "endChar": 72
+      },
+      "revId": "d47bf3b7c01252023aca06609a0658b818c373ff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f1983b5_5dc15abc",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-11-04T17:24:41Z",
       "side": 1,
       "message": "what is fap?",
+      "range": {
+        "startLine": 152,
+        "startChar": 23,
+        "endLine": 152,
+        "endChar": 26
+      },
+      "revId": "d47bf3b7c01252023aca06609a0658b818c373ff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a179fbc_61571321",
+        "filename": "platform/ext/target/arm/rse/common/bl2/staged_boot.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2024-11-04T20:30:25Z",
+      "side": 1,
+      "message": "flash area pointer",
+      "parentUuid": "3f1983b5_5dc15abc",
       "range": {
         "startLine": 152,
         "startChar": 23,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "36d78033_0b9c596b",
+        "filename": "platform/ext/target/arm/rse/common/bl2/staged_boot.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2024-11-04T20:30:25Z",
+      "side": 1,
+      "message": "Any particular rule we are violating here? Since we have used this style in many places in current codebase.",
+      "parentUuid": "761a46ed_a2f77ec2",
+      "range": {
+        "startLine": 155,
+        "startChar": 8,
+        "endLine": 155,
+        "endChar": 10
+      },
+      "revId": "d47bf3b7c01252023aca06609a0658b818c373ff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd89ee28_3211625e",
         "filename": "platform/ext/target/arm/rse/common/bl2/staged_boot.c",
         "patchSetId": 6
@@ -112,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a04fdcc_146d4da3",
+        "filename": "platform/ext/target/arm/rse/common/bl2/staged_boot.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2024-11-04T20:30:25Z",
+      "side": 1,
+      "message": "yes, the allocated areas will remain but the BL2 will fail with error as expected. I don\u0027t think we need to erase the already staged area as it is internal to RSE.",
+      "parentUuid": "cd89ee28_3211625e",
+      "range": {
+        "startLine": 175,
+        "startChar": 12,
+        "endLine": 175,
+        "endChar": 22
+      },
+      "revId": "d47bf3b7c01252023aca06609a0658b818c373ff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7094f8b3_fbec5aec",
         "filename": "platform/ext/target/arm/rse/common/config.cmake",
         "patchSetId": 6
@@ -123,6 +219,30 @@
       "writtenOn": "2024-11-04T17:24:41Z",
       "side": 1,
       "message": "is there a place where we could add a small description of this newly added option?\n\nwould it be too much to have a RSE staging rst file under platform/arm/rse?",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 85,
+        "endChar": 32
+      },
+      "revId": "d47bf3b7c01252023aca06609a0658b818c373ff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebc5d7c2_ea2ed571",
+        "filename": "platform/ext/target/arm/rse/common/config.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2024-11-04T20:30:25Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7094f8b3_fbec5aec",
       "range": {
         "startLine": 85,
         "startChar": 4,
