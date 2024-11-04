@@ -16,6 +16,121 @@
       "message": "Any more comments please?",
       "revId": "d47bf3b7c01252023aca06609a0658b818c373ff",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1344b118_f21c6e00",
+        "filename": "platform/ext/target/arm/rse/common/bl2/staged_boot.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-11-04T17:24:41Z",
+      "side": 1,
+      "message": "can this not be done right away or in a subsequent patch?",
+      "range": {
+        "startLine": 52,
+        "startChar": 68,
+        "endLine": 52,
+        "endChar": 72
+      },
+      "revId": "d47bf3b7c01252023aca06609a0658b818c373ff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f1983b5_5dc15abc",
+        "filename": "platform/ext/target/arm/rse/common/bl2/staged_boot.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-11-04T17:24:41Z",
+      "side": 1,
+      "message": "what is fap?",
+      "range": {
+        "startLine": 152,
+        "startChar": 23,
+        "endLine": 152,
+        "endChar": 26
+      },
+      "revId": "d47bf3b7c01252023aca06609a0658b818c373ff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "761a46ed_a2f77ec2",
+        "filename": "platform/ext/target/arm/rse/common/bl2/staged_boot.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-11-04T17:24:41Z",
+      "side": 1,
+      "message": "usually more misra-oriented by (rc !\u003d 0)",
+      "range": {
+        "startLine": 155,
+        "startChar": 8,
+        "endLine": 155,
+        "endChar": 10
+      },
+      "revId": "d47bf3b7c01252023aca06609a0658b818c373ff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd89ee28_3211625e",
+        "filename": "platform/ext/target/arm/rse/common/bl2/staged_boot.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-11-04T17:24:41Z",
+      "side": 1,
+      "message": "in case we fail here, all the allocated areas remain?",
+      "range": {
+        "startLine": 175,
+        "startChar": 12,
+        "endLine": 175,
+        "endChar": 22
+      },
+      "revId": "d47bf3b7c01252023aca06609a0658b818c373ff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7094f8b3_fbec5aec",
+        "filename": "platform/ext/target/arm/rse/common/config.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-11-04T17:24:41Z",
+      "side": 1,
+      "message": "is there a place where we could add a small description of this newly added option?\n\nwould it be too much to have a RSE staging rst file under platform/arm/rse?",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 85,
+        "endChar": 32
+      },
+      "revId": "d47bf3b7c01252023aca06609a0658b818c373ff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
