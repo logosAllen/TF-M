@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baeb861c_2fbae3e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-11-04T14:20:14Z",
+      "side": 1,
+      "message": "I see that this introduces an option in CMake to provide your own platform specific build flags, but which part of the CMake scripts is actually applying those custom flags?",
+      "revId": "008537fc527abcb278ee1f14eb40996c1108ecd6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
