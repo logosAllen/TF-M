@@ -311,6 +311,7 @@ if(BL1 AND PLATFORM_DEFAULT_BL1)
     target_link_libraries(platform_bl1_1
         PUBLIC
             platform_bl1_1_interface
+            bl1_1_shared_lib_interface
             platform_region_defs
         PRIVATE
             tfm_fih
