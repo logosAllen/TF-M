@@ -23,7 +23,7 @@
 
 #include <string.h>
 
-#define PROVISIONING_MESSAGE_START (VM0_BASE_S + 0x400)
+#define PROVISIONING_MESSAGE_START (VM0_BASE_S + OTP_DMA_ICS_SIZE)
 #define RSE_PROVISIONING_MESSAGE_MAX_SIZE (VM1_BASE_S - PROVISIONING_MESSAGE_START)
 
 static const struct rse_provisioning_message_t *provisioning_message =
@@ -113,6 +113,7 @@ enum tfm_plat_err_t tfm_plat_provisioning_perform(void)
     enum tfm_plat_err_t err;
     size_t msg_len;
 
+<<<<<<< HEAD
 #ifdef RSE_PROVISIONING_AUTO_GENERATE_SOC_UID
     err = rse_generate_soc_uid();
     if (err != TFM_PLAT_ERR_SUCCESS) {
@@ -120,6 +121,8 @@ enum tfm_plat_err_t tfm_plat_provisioning_perform(void)
     }
 #endif
 
+=======
+>>>>>>> f1376a917 (RSE: remove sizes from RSE memory sizes)
     struct provisioning_message_handler_config config = {
         .blob_handler = &default_blob_handler,
     };
@@ -129,10 +132,24 @@ enum tfm_plat_err_t tfm_plat_provisioning_perform(void)
 #ifdef RSE_PROVISIONING_ENABLE_ECDSA_SIGNATURES
         .get_rotpk = provisioning_rotpk_get,
 #endif
+<<<<<<< HEAD
         .blob_is_chainloaded = false,
     };
 
     if (provisioning_message->header.data_length == 0) {
+=======
+    };
+
+    if (provisioning_message->header.data_length != 0)
+    {
+        err = handle_provisioning_message(provisioning_message,
+                                          RSE_PROVISIONING_MESSAGE_MAX_SIZE,
+                                          &config, (void *)&ctx);
+        if (err != TFM_PLAT_ERR_SUCCESS) {
+            return err;
+        }
+    } else {
+>>>>>>> f1376a917 (RSE: remove sizes from RSE memory sizes)
         err = provisioning_comms_receive(provisioning_message,
                                          RSE_PROVISIONING_MESSAGE_MAX_SIZE,
                                          &msg_len);
@@ -141,6 +158,7 @@ enum tfm_plat_err_t tfm_plat_provisioning_perform(void)
         }
     }
 
+<<<<<<< HEAD
     err = handle_provisioning_message(provisioning_message,
                                       RSE_PROVISIONING_MESSAGE_MAX_SIZE,
                                       &config, (void *)&ctx);
@@ -148,6 +166,14 @@ enum tfm_plat_err_t tfm_plat_provisioning_perform(void)
         provisioning_comms_return_status(err);
         memset((void *)provisioning_message, 0, RSE_PROVISIONING_MESSAGE_MAX_SIZE);
         return err;
+=======
+        err = handle_provisioning_message(provisioning_message,
+                                          RSE_PROVISIONING_MESSAGE_MAX_SIZE,
+                                          &config, (void *)&ctx);
+        if (err != TFM_PLAT_ERR_SUCCESS) {
+            return err;
+        }
+>>>>>>> f1376a917 (RSE: remove sizes from RSE memory sizes)
     }
 
     tfm_hal_system_reset();
