@@ -14,7 +14,7 @@
 #include "tfm_log.h"
 #include "tfm_hal_platform.h"
 
-#define PROVISIONING_MESSAGE_START (VM0_BASE_S + 0x400)
+#define PROVISIONING_MESSAGE_START (VM0_BASE_S + OTP_DMA_ICS_SIZE)
 #define RSE_PROVISIONING_MESSAGE_MAX_SIZE (VM1_BASE_S - PROVISIONING_MESSAGE_START)
 
 static const struct rse_provisioning_message_t *provisioning_message =
