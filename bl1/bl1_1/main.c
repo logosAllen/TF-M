@@ -5,20 +5,18 @@
  *
  */
 
-#include "crypto.h"
-#include "otp.h"
 #include "tfm_plat_provisioning.h"
 #include "tfm_plat_otp.h"
 #include "boot_hal.h"
-#ifdef TFM_MEASURED_BOOT_API
-#include "boot_measurement.h"
-#endif /* TFM_MEASURED_BOOT_API */
 #include "psa/crypto.h"
 #include "region_defs.h"
 #include "tfm_log.h"
-#include "util.h"
-#include "image.h"
-#include "fih.h"
+
+#ifdef TFM_MEASURED_BOOT_API
+#include "boot_measurement.h"
+#endif /* TFM_MEASURED_BOOT_API */
+
+#include <string.h>
 
 #if defined(TEST_BL1_1) && defined(PLATFORM_DEFAULT_BL1_TEST_EXECUTION)
 #include "bl1_1_suites.h"
@@ -29,23 +27,17 @@
 __asm("  .global __ARM_use_no_argv\n");
 #endif
 
+#define BL1_2_HASH_SIZE (PSA_HASH_SIZE(BL1_1_CONFIG_HASH_ALG))
+
 uint8_t computed_bl1_2_hash[BL1_2_HASH_SIZE];
 
 #ifdef TFM_MEASURED_BOOT_API
-#if (BL1_2_HASH_SIZE == 32)
-#define BL1_2_HASH_ALG  PSA_ALG_SHA_256
-#elif (BL1_2_HASH_SIZE == 64)
-#define BL1_2_HASH_ALG  PSA_ALG_SHA_512
-#else
-#error "The specified BL1_2_HASH_SIZE is not supported with measured boot."
-#endif /* BL1_2_HASH_SIZE */
-
 static void collect_boot_measurement(void)
 {
     struct boot_measurement_metadata bl1_2_metadata = {
-        .measurement_type = BL1_2_HASH_ALG,
+        .measurement_type = BL1_1_CONFIG_HASH_ALG,
         .signer_id = { 0 },
-        .signer_id_size = BL1_2_HASH_SIZE,
+        .signer_id_size = 0,
         .sw_type = "BL1_2",
         .sw_version = { 0 },
     };
@@ -64,42 +56,43 @@ static void collect_boot_measurement(void)
 #ifndef TEST_BL1_1
 static
 #endif
-fih_int bl1_1_validate_image_at_addr(const uint8_t *image)
+psa_status_t bl1_1_validate_image_at_addr(const uint8_t *image, size_t image_len)
 {
     enum tfm_plat_err_t plat_err;
-    uint8_t stored_bl1_2_hash[BL1_2_HASH_SIZE];
-    fih_int fih_rc = FIH_FAILURE;
+    psa_status_t status;
+    uint8_t stored_bl1_2_hash[PSA_HASH_LENGTH(BL1_1_CONFIG_HASH_ALG)];
+    size_t computed_hash_len;
 
-    FIH_CALL(bl1_sha256_compute, fih_rc, image, BL1_2_CODE_SIZE,
-                                         computed_bl1_2_hash);
-    if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
-        FIH_RET(fih_rc);
+    status = psa_hash_compute(BL1_1_CONFIG_HASH_ALG,
+                              image, image_len,
+                              computed_bl1_2_hash, sizeof(computed_bl1_2_hash),
+                              &computed_hash_len);
+    if (status != PSA_SUCCESS) {
+        return status;
     }
 
     plat_err = tfm_plat_otp_read(PLAT_OTP_ID_BL1_2_IMAGE_HASH, BL1_2_HASH_SIZE,
                                  stored_bl1_2_hash);
-    fih_rc = fih_int_encode_zero_equality(plat_err);
-    if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
-        FIH_RET(fih_rc);
+    if (plat_err != TFM_PLAT_ERR_SUCCESS) {
+        return (psa_status_t)plat_err;
     }
 
-    FIH_CALL(bl_fih_memeql, fih_rc, computed_bl1_2_hash,
-                                    stored_bl1_2_hash, BL1_2_HASH_SIZE);
-    if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
-        FIH_RET(fih_rc);
+    if (memcmp(stored_bl1_2_hash, computed_bl1_2_hash, computed_hash_len) == 0) {
+        return PSA_SUCCESS;
+    } else {
+        return PSA_ERROR_INVALID_SIGNATURE;
     }
-
-    FIH_RET(FIH_SUCCESS);
 }
 
 int main(void)
 {
-    fih_int fih_rc = FIH_FAILURE;
-    fih_int recovery_succeeded = FIH_FAILURE;
+    size_t bl1_2_image_size;
+    psa_status_t status;
+    psa_status_t recovery_status;
 
-    fih_rc = fih_int_encode_zero_equality(boot_platform_init());
-    if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
-        FIH_PANIC;
+    status = boot_platform_init();
+    if (status != PSA_SUCCESS) {
+        boot_platform_error_state(status);
     }
 
     INFO("Starting TF-M BL1_1\n");
@@ -109,46 +102,54 @@ int main(void)
 #endif /* defined(TEST_BL1_1) && defined(PLATFORM_DEFAULT_BL1_TEST_EXECUTION) */
 
     if (tfm_plat_provisioning_is_required()) {
-        if (tfm_plat_provisioning_perform()) {
+        status = tfm_plat_provisioning_perform();
+        if (status != PSA_SUCCESS) {
             ERROR("BL1 provisioning failed\n");
-            FIH_PANIC;
+            boot_platform_error_state(status);
         }
     }
 
     tfm_plat_provisioning_check_for_dummy_keys();
 
-    fih_rc = fih_int_encode_zero_equality(boot_platform_post_init());
-    if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
-        FIH_PANIC;
+    status = boot_platform_post_init();
+    if (status != PSA_SUCCESS) {
+        boot_platform_error_state(status);
     }
 
-    fih_rc = fih_int_encode_zero_equality(boot_platform_pre_load(0));
-    if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
-        FIH_PANIC;
+    status = boot_platform_pre_load(0);
+    if (status != PSA_SUCCESS) {
+        boot_platform_error_state(status);
     }
 
     do {
-        /* Copy BL1_2 from OTP into SRAM*/
-        FIH_CALL(bl1_read_bl1_2_image, fih_rc, (uint8_t *)BL1_2_CODE_START);
-        if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
-            FIH_PANIC;
+        status = tfm_plat_otp_read(PLAT_OTP_ID_BL1_2_IMAGE_LEN,
+                                   sizeof(bl1_2_image_size),
+                                   (uint8_t *)&bl1_2_image_size);
+        if (status != PSA_SUCCESS) {
+            boot_platform_error_state(status);
         }
 
-        FIH_CALL(bl1_1_validate_image_at_addr, fih_rc, (uint8_t *)BL1_2_CODE_START);
+        status = tfm_plat_otp_read(PLAT_OTP_ID_BL1_2_IMAGE, bl1_2_image_size, (uint8_t *)BL1_2_CODE_START);
+        if (status != PSA_SUCCESS) {
+            boot_platform_error_state(status);
+        }
 
-        if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
+        status = bl1_1_validate_image_at_addr((uint8_t *)BL1_2_CODE_START,
+                                              bl1_2_image_size);
+
+        if (status != PSA_SUCCESS) {
             ERROR("BL1_2 image failed to validate\n");
 
-            recovery_succeeded = fih_int_encode_zero_equality(boot_initiate_recovery_mode(0));
-            if (fih_not_eq(recovery_succeeded, FIH_SUCCESS)) {
-                FIH_PANIC;
+            recovery_status = boot_initiate_recovery_mode(0);
+            if (recovery_status != PSA_SUCCESS) {
+                boot_platform_error_state(recovery_status);
             }
         }
-    } while (fih_not_eq(fih_rc, FIH_SUCCESS));
+    } while (status != PSA_SUCCESS);
 
-    fih_rc = fih_int_encode_zero_equality(boot_platform_post_load(0));
-    if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
-        FIH_PANIC;
+    status = boot_platform_post_load(0);
+    if (status != PSA_SUCCESS) {
+        boot_platform_error_state(status);
     }
 
 #ifdef TFM_MEASURED_BOOT_API
@@ -160,5 +161,5 @@ int main(void)
     boot_platform_start_next_image((struct boot_arm_vector_table *)BL1_2_CODE_START);
 
     /* This should never happen */
-    FIH_PANIC;
+    boot_platform_error_state(0);
 }
