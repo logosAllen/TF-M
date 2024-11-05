@@ -19,8 +19,8 @@
 #include "platform_regs.h"
 #include <string.h>
 #include "sam_reg_map.h"
-#include "trng.h"
 #include "tfm_log.h"
+#include "tfm_plat_rng.h"
 
 REGION_DECLARE(Image$$, ARM_LIB_STACK, $$ZI$$Base);
 
@@ -65,7 +65,7 @@ int32_t boot_platform_init(void)
     }
 
     /* Init KMU */
-    result = bl1_trng_generate_random(prbg_seed, sizeof(prbg_seed));
+    plat_err = tfm_plat_rng_get_random(prbg_seed, sizeof(prbg_seed), TFM_RNG_FAST);
     if (result != 0) {
         return result;
     }
