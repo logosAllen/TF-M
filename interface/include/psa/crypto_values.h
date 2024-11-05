@@ -27,6 +27,7 @@
 #ifndef PSA_CRYPTO_VALUES_H
 #define PSA_CRYPTO_VALUES_H
 #include "mbedtls/private_access.h"
+#include "psa_crypto_lms.h"
 
 /** \defgroup error Error codes
  * @{
@@ -1664,7 +1665,10 @@
 /* Default definition, to be overridden if the library is extended with
  * more hash-and-sign algorithms that we want to keep out of this header
  * file. */
-#define PSA_ALG_IS_VENDOR_HASH_AND_SIGN(alg) 0
+#define PSA_ALG_IS_VENDOR_HASH_AND_SIGN(alg) ( \
+        (PSA_ALG_IS_LMS(alg)) || \
+        (PSA_ALG_IS_HSS(alg)) \
+        )
 
 /** Whether the specified algorithm is a signature algorithm that can be used
  * with psa_sign_hash() and psa_verify_hash().
