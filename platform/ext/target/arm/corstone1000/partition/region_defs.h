@@ -22,6 +22,7 @@
 #define __REGION_DEFS_H__
 
 #include "flash_layout.h"
+#include "bl1_2_config.h"
 
 /* BL1_1 */
 #define BL1_1_HEAP_SIZE         (0x0001000) /* 4KiB */
