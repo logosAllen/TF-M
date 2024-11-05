@@ -19,6 +19,7 @@
 
 #include "flash_layout.h"
 #include "platform_base_address.h"
+#include "bl1_2_config.h"
 
 #define BL1_1_HEAP_SIZE         (0x0001000)
 #define BL1_1_MSP_STACK_SIZE    (0x0001800)
