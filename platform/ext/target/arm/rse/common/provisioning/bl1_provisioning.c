@@ -13,14 +13,73 @@
 #include "device_definition.h"
 #include "tfm_log.h"
 #include "tfm_hal_platform.h"
+#include "rse_otp_dev.h"
+#include "tfm_plat_otp.h"
+#include "rse_kmu_slot_ids.h"
+#include "rse_kmu_keys.h"
+#include "rse_provisioning_rotpk.h"
 
-#define PROVISIONING_MESSAGE_START (VM0_BASE_S + 0x400)
+#define PROVISIONING_MESSAGE_START (VM0_BASE_S + OTP_DMA_ICS_SIZE)
 #define RSE_PROVISIONING_MESSAGE_MAX_SIZE (VM1_BASE_S - PROVISIONING_MESSAGE_START)
 
 static const struct rse_provisioning_message_t *provisioning_message =
 (const struct rse_provisioning_message_t *)PROVISIONING_MESSAGE_START;
 
+static inline bool blob_is_personalized(const struct rse_provisioning_message_blob_t *blob)
+{
+    return (((blob->metadata >> 30) & 0b11) == RSE_PROVISIONING_BLOB_TYPE_PERSONALIZED);
+}
 
+static enum tfm_plat_err_t aes_setup_key(const struct rse_provisioning_message_blob_t *blob,
+                                         uint32_t *key_id)
+{
+    enum tfm_plat_err_t err;
+    uint8_t *context;
+    size_t context_len;
+
+    err = tfm_plat_otp_secure_provisioning_start();
+    if (err != TFM_PLAT_ERR_SUCCESS) {
+        return err;
+    }
+
+    if (blob_is_personalized(blob)) {
+        context     = (uint8_t *)&P_RSE_OTP_SOC->unique_id;
+        context_len = sizeof(P_RSE_OTP_SOC->unique_id);
+    } else {
+        context     = NULL;
+        context_len = 0;
+    }
+
+    *key_id = RSE_KMU_SLOT_PROVISIONING_KEY;
+
+    switch(blob->purpose) {
+    case RSE_PROVISIONING_MESSAGE_PURPOSE_CM_PROVISIONING:
+    case RSE_PROVISIONING_MESSAGE_PURPOSE_TCI_CM_PROVISIONING:
+    case RSE_PROVISIONING_MESSAGE_PURPOSE_COMBINED_PROVISIONING:
+    case RSE_PROVISIONING_MESSAGE_PURPOSE_TCI_COMBINED_PROVISIONING:
+    case RSE_PROVISIONING_MESSAGE_PURPOSE_ENABLE_DEBUG:
+    case RSE_PROVISIONING_MESSAGE_PURPOSE_ENTER_TCI_MODE_TEMPORARILY:
+    case RSE_PROVISIONING_MESSAGE_PURPOSE_SET_TCI_MODE_PERMANENTLY:
+#ifdef RSE_CM_REQUIRES_PERSONALIZED_BLOBS
+        if (context == NULL) {
+            FATAL_ERR(TFM_PLAT_ERR_PROVISIONING_DERIVATION_CM_NOT_PERSONALIZED);
+            return TFM_PLAT_ERR_PROVISIONING_DERIVATION_CM_NOT_PERSONALIZED;
+        }
+#endif
+        return rse_setup_cm_provisioning_key(context, context_len);
+    case RSE_PROVISIONING_MESSAGE_PURPOSE_DM_PROVISIONING:
+    case RSE_PROVISIONING_MESSAGE_PURPOSE_TCI_DM_PROVISIONING:
+#ifdef RSE_DM_REQUIRES_PERSONALIZED_BLOBS
+        if (context == NULL) {
+            FATAL_ERR(TFM_PLAT_ERR_PROVISIONING_DERIVATION_DM_NOT_PERSONALIZED);
+            return TFM_PLAT_ERR_PROVISIONING_DERIVATION_DM_NOT_PERSONALIZED;
+        }
+#endif
+        return rse_setup_dm_provisioning_key(context, context_len);
+    default:
+        return TFM_PLAT_ERR_PROVISIONING_BLOB_INVALID_PURPOSE;
+    }
+}
 
 void tfm_plat_provisioning_check_for_dummy_keys(void)
 {
@@ -48,11 +107,22 @@ enum tfm_plat_err_t tfm_plat_provisioning_perform(void)
     enum tfm_plat_err_t err;
     size_t msg_len;
 
-    if (provisioning_message->data_length != 0 &&
-        provisioning_message->type == RSE_PROVISIONING_MESSAGE_TYPE_BLOB)
+    struct provisioning_message_handler_config config = {
+        .blob_handler = &default_blob_handler,
+    };
+
+    struct default_blob_handler_ctx_t ctx = {
+        .setup_aes_key = aes_setup_key,
+#ifdef RSE_PROVISIONING_ENABLE_ECDSA_SIGNATURES
+        .get_rotpk = provisioning_rotpk_get,
+#endif
+    };
+
+    if (provisioning_message->header.data_length != 0)
     {
         err = handle_provisioning_message(provisioning_message,
-                                          RSE_PROVISIONING_MESSAGE_MAX_SIZE);
+                                          RSE_PROVISIONING_MESSAGE_MAX_SIZE,
+                                          &config, (void *)&ctx);
         if (err != TFM_PLAT_ERR_SUCCESS) {
             return err;
         }
@@ -64,7 +134,9 @@ enum tfm_plat_err_t tfm_plat_provisioning_perform(void)
             return err;
         }
 
-        err = handle_provisioning_message(provisioning_message, msg_len);
+        err = handle_provisioning_message(provisioning_message,
+                                          RSE_PROVISIONING_MESSAGE_MAX_SIZE,
+                                          &config, (void *)&ctx);
         if (err != TFM_PLAT_ERR_SUCCESS) {
             return err;
         }
