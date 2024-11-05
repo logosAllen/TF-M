@@ -8,18 +8,14 @@
 #ifndef __RSE_PROVISIONING_MESSAGE_H__
 #define __RSE_PROVISIONING_MESSAGE_H__
 
-#include "region_defs.h"
 #include "rse_otp_layout.h"
+#include "rse_provisioning_config.h"
 
 #include <stdint.h>
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-
-#define RSE_PROVISIONING_BLOB_MAX_SIZE 0x2000
-#define RSE_PROVISIONING_PLAIN_MAX_SIZE 0x2000
-#define RSE_PROVISIONING_CERT_MAX_SIZE 0x2000
 
 enum rse_provisioning_message_type_t {
     RSE_PROVISIONING_MESSAGE_TYPE_BLOB        = 0x1111B10B,
@@ -38,29 +34,22 @@ enum rse_provisioning_reply_type_t {
 };
 
 enum rse_provisioning_blob_purpose_t {
-    RSE_PROVISIONING_MESSAGE_PURPOSE_CM_PROVISIONING            = 0x2222CE57,
-    RSE_PROVISIONING_MESSAGE_PURPOSE_DM_PROVISIONING            = 0x2222CE57,
-    RSE_PROVISIONING_MESSAGE_PURPOSE_TCI_CM_PROVISIONING        = 0x2222CE57,
-    RSE_PROVISIONING_MESSAGE_PURPOSE_TCI_DM_PROVISIONING        = 0x2222CE57,
-    RSE_PROVISIONING_MESSAGE_PURPOSE_SET_PCI_MODE_PERMANENTLY   = 0x2222CE57,
-    RSE_PROVISIONING_MESSAGE_PURPOSE_ENABLE_DEBUG               = 0x2222CE57,
-    RSE_PROVISIONING_MESSAGE_PURPOSE_ENTER_TCI_MODE_TEMPORARILY = 0x2222CE57,
+    RSE_PROVISIONING_MESSAGE_PURPOSE_CM_PROVISIONING            = 0x00010001,
+    RSE_PROVISIONING_MESSAGE_PURPOSE_DM_PROVISIONING            = 0x00010002,
+    RSE_PROVISIONING_MESSAGE_PURPOSE_COMBINED_PROVISIONING      = 0x00010003,
+    RSE_PROVISIONING_MESSAGE_PURPOSE_SET_TCI_MODE_PERMANENTLY   = 0x00020001,
+    RSE_PROVISIONING_MESSAGE_PURPOSE_TCI_CM_PROVISIONING        = 0x00020002,
+    RSE_PROVISIONING_MESSAGE_PURPOSE_TCI_DM_PROVISIONING        = 0x00020003,
+    RSE_PROVISIONING_MESSAGE_PURPOSE_TCI_COMBINED_PROVISIONING  = 0x00020004,
+    RSE_PROVISIONING_MESSAGE_PURPOSE_ENABLE_DEBUG               = 0x00030001,
+    RSE_PROVISIONING_MESSAGE_PURPOSE_ENTER_TCI_MODE_TEMPORARILY = 0x00030002,
 
     _RSE_PROVISIONING_MESSAGE_PURPOSE_MAX_VAL = UINT32_MAX,
 };
 
-struct __attribute__((__packed__)) rse_cm_provisioning_values_t {
-    struct __attribute__((__packed__)) {
-        struct rse_otp_area_info_t cm_area_info;
-        struct rse_otp_area_info_t bl1_2_area_info;
-#ifdef RSE_OTP_DM_SETS_DM_AND_DYNAMIC_AREA_SIZE
-        struct rse_otp_area_info_t dm_area_info;
-        struct rse_otp_area_info_t dynamic_area_info;
-#endif
-    };
-
-    struct rse_otp_cm_area_t cm;
-    struct rse_otp_bl1_2_area_t bl1_2;
+enum rse_provisioning_blob_type_config_t {
+    RSE_PROVISIONING_BLOB_TYPE_STATIC        = 0b00,
+    RSE_PROVISIONING_BLOB_TYPE_PERSONALIZED  = 0b01,
 };
 
 enum rse_provisioning_blob_signature_config_t {
@@ -86,7 +75,6 @@ struct __attribute__((__packed__)) rse_provisioning_message_blob_t {
     enum rse_provisioning_blob_purpose_t purpose;
 
     uint32_t version;
-    uint8_t soc_id[8];
 
     uint8_t iv[16];
     uint8_t soc_uid[8];
@@ -95,24 +83,26 @@ struct __attribute__((__packed__)) rse_provisioning_message_blob_t {
     uint32_t data_size;
     uint32_t secret_values_size;
 
-    uint8_t code_and_data_and_secret_values[RSE_PROVISIONING_BLOB_MAX_SIZE];
+    uint8_t code_and_data_and_secret_values[];
 };
 
 struct __attribute__((__packed__)) rse_provisioning_message_plain_t {
     uint32_t plain_metadata;
 
-    uint8_t data[RSE_PROVISIONING_PLAIN_MAX_SIZE];
+    uint8_t data[];
 };
 
 struct __attribute__((__packed__)) rse_provisioning_message_cert_t {
     uint32_t cert_metadata;
 
-    uint8_t data[RSE_PROVISIONING_CERT_MAX_SIZE];
+    uint8_t data[];
 };
 
 struct __attribute__((__packed__)) rse_provisioning_message_t {
-    enum rse_provisioning_message_type_t type;
-    uint32_t data_length;
+    struct __attribute__((__packed__)) {
+        enum rse_provisioning_message_type_t type;
+        uint32_t data_length;
+    } header;
 
     union __attribute__((__packed__)) {
         struct rse_provisioning_message_blob_t blob;
