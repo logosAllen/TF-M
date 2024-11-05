@@ -30,7 +30,7 @@
 #ifdef RSE_BRINGUP_OTP_EMULATION
 #include "rse_otp_emulation.h"
 #endif /* RSE_BRINGUP_OTP_EMULATION */
-#include "trng.h"
+#include "tfm_plat_rng.h"
 #include "tfm_log.h"
 
 /* Flash device name must be specified by target */
@@ -131,7 +131,7 @@ int32_t boot_platform_init(void)
 #endif /* CRYPTO_HW_ACCELERATOR */
 
     /* Init KMU */
-    err = bl1_trng_generate_random(prbg_seed, sizeof(prbg_seed));
+    err = tfm_plat_rng_get_random(prbg_seed, sizeof(prbg_seed), TFM_RNG_FAST);
     if (err != TFM_PLAT_ERR_SUCCESS) {
         return err;
     }

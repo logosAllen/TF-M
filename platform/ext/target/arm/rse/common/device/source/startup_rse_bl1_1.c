@@ -25,10 +25,10 @@
 #include "device_definition.h"
 #include "region_defs.h"
 #include "rse_kmu_slot_ids.h"
-#include "trng.h"
 #if defined(RSE_ENABLE_TRAM)
 #include "uart_stdout.h"
 #endif
+#include "tfm_plat_rng.h"
 
 /*----------------------------------------------------------------------------
   External References
@@ -243,7 +243,7 @@ static void __attribute__ ((noinline)) setup_tram_encryption(void) {
     lcm_get_sp_enabled(&lcm_dev_s, &sp_enabled);
     lcm_get_lcs(&lcm_dev_s, &lcs);
 
-    bl1_trng_generate_random(prbg_seed, sizeof(prbg_seed));
+    tfm_plat_rng_get_random(prbg_seed, sizeof(prbg_seed), TFM_RNG_FAST);
     kmu_init(&kmu_dev_s, prbg_seed);
 
     /* The secure provisioning reset resets the KMU which wipes the keyslots,
@@ -251,7 +251,7 @@ static void __attribute__ ((noinline)) setup_tram_encryption(void) {
      * we need to generate a new TRAM key.
      */
     if (sp_enabled == LCM_TRUE && (lcs == LCM_LCS_CM || lcs == LCM_LCS_DM)) {
-        bl1_trng_generate_random(tram_key, sizeof(tram_key));
+        tfm_plat_rng_get_random(tram_key, sizeof(tram_key), TFM_RNG_CRYPTOGRAPHICALLY_SECURE);
 
         kmu_set_key(&kmu_dev_s, RSE_KMU_SLOT_TRAM_KEY, tram_key, sizeof(tram_key));
     }
@@ -264,7 +264,7 @@ static void __attribute__ ((noinline)) setup_tram_encryption(void) {
     tram_enable_encryption(&tram_dev_s);
 
     if (sp_enabled == LCM_TRUE && (lcs == LCM_LCS_CM || lcs == LCM_LCS_DM)) {
-        bl1_trng_generate_random((uint8_t *)&random_word, sizeof(random_word));
+        tfm_plat_rng_get_random((uint8_t *)&random_word, sizeof(random_word), TFM_RNG_FAST);
 
         for (idx = 0; idx < DTCM_SIZE / sizeof(uint32_t); idx++) {
             ((uint32_t *)DTCM_BASE_S)[idx] = random_word;

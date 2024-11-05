@@ -13,7 +13,7 @@
 #include "device_definition.h"
 #include "dpa_hardened_word_copy.h"
 #include "cc3xx_drv.h"
-#include "trng.h"
+#include "tfm_plat_rng.h"
 
 static const struct kmu_key_export_config_t aes_key0_export_config = {
     CC3XX_BASE_S + 0x400, /* CC3XX AES_KEY_0 register */
@@ -240,7 +240,8 @@ enum tfm_plat_err_t setup_key_from_rng(enum rse_kmu_slot_id_t slot,
         return (enum tfm_plat_err_t)kmu_err;
     }
 
-    bl1_trng_generate_random((uint8_t *)p_kmu_slot_buf, kmu_slot_size);
+    tfm_plat_rng_get_random((uint8_t *)p_kmu_slot_buf, kmu_slot_size,
+                            TFM_RNG_CRYPTOGRAPHICALLY_SECURE);
 
     /* Due to limitations in CryptoCell, any key that needs to be used for
      * AES-CCM needs to be duplicated into a second slot.
