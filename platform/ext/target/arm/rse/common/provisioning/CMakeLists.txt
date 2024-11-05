@@ -19,15 +19,24 @@ target_sources(platform_bl2
         ./bl2_stub_provisioning.c
 )
 
-target_sources(bl1_1_lib
-    INTERFACE
+target_sources(platform_bl1_1
+    PRIVATE
         ./bl1_provisioning.c
+        ./rse_provisioning_comms.c
+        ./rse_provisioning_message_handler.c
+        ./rse_provisioning_rotpk.c
+)
+
+target_link_libraries(platform_bl1_1
+    PUBLIC
+        tfm_log
 )
 
 target_include_directories(platform_bl1_1_interface
     INTERFACE
         ./bundle_common
         ../bl1
+        .
 )
 
 add_custom_target(cm_provisioning_key
@@ -48,13 +57,15 @@ add_custom_command(
     OUTPUT ${CMAKE_BINARY_DIR}/bin/keys/kprov_cm.bin
     OUTPUT ${CMAKE_BINARY_DIR}/bin/keys/kmaster_cm.bin
     DEPENDS ${RSE_RTL_KEY_PATH}
-    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/../scripts/derive_provisioning_master_key.py
+    COMMAND ${CMAKE_COMMAND} -E env PYTHONPATH=${CMAKE_SOURCE_DIR}/tools/modules
+            ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/../scripts/derive_provisioning_master_key.py
         --krtl_file=${RSE_RTL_KEY_PATH}
         --root_ca_hash_file=${RSE_CM_CA_ROOT_HASH_PATH}
         --key_owner=CM
         --kmaster_file=${CMAKE_BINARY_DIR}/bin/keys/kmaster_cm.bin
 
-    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/../scripts/derive_provisioning_key.py
+    COMMAND ${CMAKE_COMMAND} -E env PYTHONPATH=${CMAKE_SOURCE_DIR}/tools/modules
+            ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/../scripts/derive_provisioning_key.py
         --kmaster_file=${CMAKE_BINARY_DIR}/bin/keys/kmaster_cm.bin
         --key_owner=CM
         --kprov_file=${CMAKE_BINARY_DIR}/bin/keys/kprov_cm.bin
@@ -64,13 +75,15 @@ add_custom_command(
     OUTPUT ${CMAKE_BINARY_DIR}/bin/keys/kprov_dm.bin
     OUTPUT ${CMAKE_BINARY_DIR}/bin/keys/kmaster_dm.bin
     DEPENDS ${RSE_RTL_KEY_PATH}
-    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/../scripts/derive_provisioning_master_key.py
+    COMMAND ${CMAKE_COMMAND} -E env PYTHONPATH=${CMAKE_SOURCE_DIR}/tools/modules
+            ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/../scripts/derive_provisioning_master_key.py
         --krtl_file=${RSE_RTL_KEY_PATH}
         --root_ca_hash_file=${RSE_CM_CA_ROOT_HASH_PATH}
         --key_owner=CM
         --kmaster_file=${CMAKE_BINARY_DIR}/bin/keys/kmaster_dm.bin
 
-    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/../scripts/derive_provisioning_key.py
+    COMMAND ${CMAKE_COMMAND} -E env PYTHONPATH=${CMAKE_SOURCE_DIR}/tools/modules
+            ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/../scripts/derive_provisioning_key.py
         --kmaster_file=${CMAKE_BINARY_DIR}/bin/keys/kmaster_dm.bin
         --key_owner=CM
         --kprov_file=${CMAKE_BINARY_DIR}/bin/keys/kprov_dm.bin
