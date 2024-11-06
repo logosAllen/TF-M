@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af1b4dc4_d767df6e",
+        "filename": "platform/ext/target/arm/rse/common/bl1/cc3xx/cc3xx_rom_crypto.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-11-06T13:54:20Z",
+      "side": 1,
+      "message": "This is equivalent to setting it to a valid value (i.e. KMU_HW_SLOT_KRTL). I was wonderin if it is not just better to set it to an invalid value as well (like KMU_HW_SLOT_MAX, or add a specific KMU_HW_SLOT_INVALID enum)",
+      "range": {
+        "startLine": 108,
+        "startChar": 26,
+        "endLine": 108,
+        "endChar": 27
+      },
+      "revId": "8cf1cb78ddbf32a8a94ef5895edaf6fbf0ae021c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
