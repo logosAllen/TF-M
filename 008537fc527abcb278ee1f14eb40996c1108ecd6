@@ -51,6 +51,24 @@
       "message": "I see the idea in letting NS application use custom build parameters as an alternative to what S side exports. In my opinion, this is an unnecessary option, as the NS toolchain is rather a helper or reference that is not mandated to be used in the target app. A User is free to modify the exported toolchain file if necessary. The toolchains are already complicated and this option makes it worse.\nI block this patch for further discussion.",
       "revId": "008537fc527abcb278ee1f14eb40996c1108ecd6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "675bf434_430d1805",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000812
+      },
+      "writtenOn": "2024-11-06T08:54:08Z",
+      "side": 1,
+      "message": "I agree, it is complicated!\n\nhttps://tf-m-user-guide.trustedfirmware.org/integration_guide/tfm_fpu_support.html\n\nBut I think, because of the FPU options, we still have to force some options for the NS application with the TFM NS toolchain file. So in the end we will have a combined solution where tfm provides the cpu/arch+fpu compiler options and the NS app can defines its own (if the new cmake option is set).\n\nOr we can say that taking care of the right compiler flags on the NS side is not the TFM\u0027s responsibility. In this case we can abandon this change.",
+      "parentUuid": "327757ee_e01cdacd",
+      "revId": "008537fc527abcb278ee1f14eb40996c1108ecd6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
