@@ -22,8 +22,6 @@
 #include "target_cfg.h"
 #include "device_cfg.h"
 
-#define ASSERT_HIGH(X)  assert(X == ARM_DRIVER_OK)
-
 /* Imports USART driver */
 #if DOMAIN_NS == 1U
 extern ARM_DRIVER_USART NS_DRIVER_STDIO;
@@ -105,15 +103,14 @@ void stdio_init(void)
 {
     int32_t ret;
     ret = STDIO_DRIVER.Initialize(NULL);
-    ASSERT_HIGH(ret);
+    assert(ret == ARM_DRIVER_OK);
 
     ret = STDIO_DRIVER.PowerControl(ARM_POWER_FULL);
-    ASSERT_HIGH(ret);
+    assert(ret == ARM_DRIVER_OK);
 
     ret = STDIO_DRIVER.Control(DEFAULT_UART_CONTROL | ARM_USART_MODE_ASYNCHRONOUS,
                                DEFAULT_UART_BAUDRATE);
-    ASSERT_HIGH(ret);
-    (void)ret;
+    assert(ret == ARM_DRIVER_OK);
 
     (void)STDIO_DRIVER.Control(ARM_USART_CONTROL_TX, 1);
 
@@ -127,8 +124,7 @@ void stdio_uninit(void)
     (void)STDIO_DRIVER.PowerControl(ARM_POWER_OFF);
 
     ret = STDIO_DRIVER.Uninitialize();
-    ASSERT_HIGH(ret);
-    (void)ret;
+    assert(ret == ARM_DRIVER_OK);
 
     is_initialized = false;
 }
