@@ -33,6 +33,24 @@
       "message": "Do you mean MCUBoot BL2? It should be supported by LPC55S69.",
       "revId": "a7ca40c54377dda50ec52a69e7a7479cf86c8c6a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d670673_cee1b5e6",
+        "filename": "platform/ext/target/nxp/common/tfm_hal_platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-11-07T14:00:54Z",
+      "side": 1,
+      "message": "I think the particular configs that we have in CI don\u0027t build with BL2 for LPC55S69, hence it fails the attestation test because it is not able to retrieve some boot measurements that would be done by the MCUboot BL2. In general TF-M should support not building with BL2, so we need to provide a proper architected solution for this. The change in this patch is just a workaround to unblock the nightly CI.",
+      "parentUuid": "aae99bc4_bb0438ac",
+      "revId": "a7ca40c54377dda50ec52a69e7a7479cf86c8c6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
