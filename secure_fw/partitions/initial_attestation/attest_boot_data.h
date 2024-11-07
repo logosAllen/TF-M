@@ -12,6 +12,7 @@
 #include "attest.h"
 #include "psa/initial_attestation.h"
 #include "qcbor/qcbor.h"
+#include "tfm_sp_log.h"
 
 #ifdef __cplusplus
 extern "C" {

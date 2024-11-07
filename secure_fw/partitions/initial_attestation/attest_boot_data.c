@@ -313,6 +313,7 @@ attest_encode_sw_components_array(QCBOREncodeContext *encode_ctx,
                                          &tlv_len, &tlv_ptr);
         if (found == -1) {
             /* Boot status area is malformed. */
+            LOG_DBGFMT("Boot status area is malformed\r\n");
             return PSA_ATTEST_ERR_CLAIM_UNAVAILABLE;
         } else if ((found == 1) && (tlv_id == SW_BOOT_RECORD)) {
             (*cnt)++;
@@ -340,6 +341,26 @@ attest_encode_sw_components_array(QCBOREncodeContext *encode_ctx,
     return PSA_ATTEST_ERR_SUCCESS;
 }
 
+static void print_byte_array(const uint8_t *array, size_t len)
+{
+    size_t i;
+
+    if (array != NULL) {
+        for (i = 0; i < len; ++i) {
+            if ((i & 0xF) == 0) {
+                LOG_DBGFMT("\r\n   ");
+            }
+            if (array[i] < 0x10) {
+                LOG_DBGFMT(" 0%x", array[i]);
+            } else {
+                LOG_DBGFMT(" %x", array[i]);
+            }
+        }
+    }
+
+    LOG_DBGFMT("\r\n");
+}
+
 enum psa_attest_err_t attest_boot_data_init(void)
 {
 #ifdef TFM_PARTITION_MEASURED_BOOT
@@ -350,8 +371,14 @@ enum psa_attest_err_t attest_boot_data_init(void)
      */
     return PSA_ATTEST_ERR_SUCCESS;
 #else
-    return attest_get_boot_data(TLV_MAJOR_IAS,
-                                (struct tfm_boot_data *)&boot_data,
-                                MAX_BOOT_STATUS);
+    enum psa_attest_err_t ret;
+
+    ret = attest_get_boot_data(TLV_MAJOR_IAS,
+                              (struct tfm_boot_data *)&boot_data,
+                              MAX_BOOT_STATUS);
+
+    print_byte_array((const uint8_t *)boot_data, MAX_BOOT_STATUS);
+
+    return ret;
 #endif
 }
