@@ -26,6 +26,7 @@
 #define METADATA_SIZE   FLASH_LBA_SIZE
 
 extern ARM_DRIVER_FLASH FLASH_DEV_NAME;
+extern uint8_t failed_boot_count;
 
 /* DEN0118 Metadata version 2 */
 struct metadata_header_t {
@@ -102,7 +103,7 @@ int parse_fwu_metadata(uint64_t md_offset, uint8_t *boot_index)
     int rc;
     struct metadata_header_t metadata_header;
     static uint8_t metadata[METADATA_SIZE];
-    uint32_t calc_crc, active_index;
+    uint32_t calc_crc, active_index, previous_active_index;
 
     rc = read_fwu_metadadata(&metadata_header,
                              metadata,
@@ -124,14 +125,27 @@ int parse_fwu_metadata(uint64_t md_offset, uint8_t *boot_index)
         return -1;
     }
 
-    if ((metadata_header.bank_state[active_index] == BANK_VALID) ||
-        (metadata_header.bank_state[active_index] == BANK_ACCEPTED)) {
-        /* Images should load from current bank */
-        *boot_index = active_index;
-        return 0;
-    } else {
-        //TODO: One or more images corrupted or partially written
+    previous_active_index = metadata_header.active_index;
+    if (previous_active_index >= FWU_BANK_COUNT) {
+        return -1;
     }
 
-    return -1;
+    if ((failed_boot_count < FWU_MAX_FAILED_BOOT) &&
+        ((metadata_header.bank_state[active_index] == BANK_VALID) ||
+         (metadata_header.bank_state[active_index] == BANK_ACCEPTED))) {
+        /* Images should load from current bank */
+        *boot_index = active_index;
+
+    } else if ((active_index != previous_active_index) &&
+               ((metadata_header.bank_state[previous_active_index] == BANK_VALID) ||
+                (metadata_header.bank_state[previous_active_index] == BANK_ACCEPTED))) {
+        /* Boot from previous active bank */
+        *boot_index = previous_active_index;
+
+    } else {
+        //TODO: One or more images corrupted or partially written
+        return -1;
+    }
+
+    return 0;
 }

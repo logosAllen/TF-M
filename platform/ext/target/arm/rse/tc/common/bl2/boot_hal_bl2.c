@@ -33,6 +33,9 @@
 #include "plat_def_fip_uuid.h"
 #include "flash_map/flash_map.h"
 #include "mhu.h"
+#ifdef RSE_GPT_SUPPORT
+#include "plat_def_boot.h"
+#endif /* RSE_GPT_SUPPORT */
 
 #ifdef FLASH_DEV_NAME
 extern ARM_DRIVER_FLASH FLASH_DEV_NAME;
@@ -267,6 +270,40 @@ bool boot_platform_should_load_image(uint32_t image_id)
 
     return true;
 }
+
+#ifdef RSE_GPT_SUPPORT
+/* Register boot failure by setting bit 24 (SWSYN) of SWRESET register.
+ * On reset, the SWSYN value propagates to the RESET_SYNDROME register
+ * which will be read to understand cause of reset.
+ */
+static void boot_platform_register_failed_boot(void)
+{
+    volatile uint32_t reg_value;
+    struct rse_sysctrl_t *rse_sysctrl = (struct rse_sysctrl_t *)RSE_SYSCTRL_BASE_S;
+
+    reg_value = rse_sysctrl->swreset;
+
+    /* Clear bits 24:31 (SWSYN)in SWRESET reg */
+    reg_value = reg_value & 0x00FFFFFF;
+    /* The SWSYN shall be written along with SWRESETREQ (bit position 5)
+     * otherwise it is ignored
+     */
+    reg_value = reg_value | ((1 & 0xff) << FAILED_BOOT_BIT_POS) | (1 << 5);
+
+    /* Raise reset request for new attempt */
+    __DSB();
+    rse_sysctrl->swreset = reg_value;
+    __DSB();
+}
+
+int boot_initiate_recovery_mode(uint32_t image_id)
+{
+    /* Mark as failed boot attempt */
+    boot_platform_register_failed_boot();
+
+    return 0;
+}
+#endif /* RSE_GPT_SUPPORT */
 
 void boot_platform_quit(struct boot_arm_vector_table *vt)
 {
