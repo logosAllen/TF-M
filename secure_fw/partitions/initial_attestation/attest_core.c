@@ -128,6 +128,7 @@ attest_add_all_sw_components(struct attest_token_encode_ctx *token_ctx)
                                         (int64_t)NO_SW_COMPONENT_FIXED_VALUE);
 #else
         /* Mandatory to have SW components claim in the token */
+        LOG_DBGFMT("ERROR: Boot records not available\r\n");
         return PSA_ATTEST_ERR_CLAIM_UNAVAILABLE;
 #endif
     }
@@ -724,7 +725,7 @@ initial_attest_get_token(const void *challenge_buf, size_t challenge_size,
     challenge.len = challenge_size;
     token.ptr = token_buf;
     token.len = token_buf_size;
-
+    LOG_DBGFMT("%d:%s Get token query\r\n", __func__, __LINE__);
     attest_err = attest_verify_challenge_size(challenge.len);
     if (attest_err != PSA_ATTEST_ERR_SUCCESS) {
         goto error;
