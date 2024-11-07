@@ -104,6 +104,24 @@
       "parentUuid": "6b381409_4f8763ce",
       "revId": "a7ca40c54377dda50ec52a69e7a7479cf86c8c6a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a465aea5_139d8edb",
+        "filename": "platform/ext/target/nxp/common/tfm_hal_platform.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2024-11-07T15:10:22Z",
+      "side": 1,
+      "message": "Here I add more debug logs to dump the boot_data array on the LPC board with the workaround:\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/33389/1\n\nThe service does not receive the fake data. It might overwritten during the boot. You can see the dumped data here:\nhttps://ci-builds.trustedfirmware.org/static-files/OUIbtGZ8WXFUJoMscTKWDBXFUXtshaSaYoM93PgrfycxNzMwOTkxNTUzODQ4Ojg6dGFtYXNiYW46am9iL3RmLW0tYnVpbGQtYW5kLXRlc3QvMTE2MzgvYXJ0aWZhY3Q\u003d/cfgs/2584812_lpcxpresso55s69_GCC_2_RegS_RegNS_Relwithdebinfo_MEDIUM_LPC_DEBUG_CONFIG_1717518_lpcxpresso55s69/target_log.txt\n\nDebugging requires more time to figure out why the workaround does not work, having a proper solution might even more.\n\nI suggest to revert the PSA_2_0_0 change for the time being.\n\n@Andrej:  Could you look into supporting the creation of the boot record on the LPC board?",
+      "parentUuid": "90d37171_6fb4005f",
+      "revId": "a7ca40c54377dda50ec52a69e7a7479cf86c8c6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
