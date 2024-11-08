@@ -216,6 +216,7 @@ enum kmu_hardware_keyslot_t {
     KMU_HW_SLOT_KCE_DM,
     KMU_USER_SLOT_MIN = (7u),
     KMU_USER_SLOT_MAX = (31u),
+    KMU_INVALID_SLOT = UINT_MAX,
 };
 
 enum kmu_destination_port_data_width_t {
