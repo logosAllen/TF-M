@@ -95,7 +95,7 @@ const struct mpu_armv8m_region_cfg_t region_cfg[] = {
 #endif /* FLOW_CONTROL */
     },
     {
-      0, /* will be updated before using */
+        0, /* will be updated before using */
         (uint32_t)&REGION_NAME(Image$$, TFM_APP_RW_STACK_START, $$Base),
         (uint32_t)&REGION_NAME(Image$$, TFM_APP_RW_STACK_END, $$Base),
         MPU_ARMV8M_MAIR_ATTR_DATA_IDX,

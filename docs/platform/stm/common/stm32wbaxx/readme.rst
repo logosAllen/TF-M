@@ -41,10 +41,17 @@ Write software on target
 ^^^^^^^^^^^^^^^^^^^^^^^^
 In build folder (api_ns):
 
+for nucleo_wba52cg:
+
   - ``postbuild.sh``: Updates regression.sh and TFM_UPDATE.sh scripts according to flash_layout.h
   - ``regression.sh``: Sets platform option bytes config and erase platform
   - ``TFM_UPDATE.sh``: secure, non secure image and otp.bin (otp provisionning) in target
 
+for stm32wba65i-dk:
+
+  - ``postbuild_wba6.sh``: Updates regression.sh and TFM_UPDATE.sh scripts according to flash_layout.h
+  - ``regression_wba6.sh``: Sets platform option bytes config and erase platform
+  - ``TFM_UPDATE_wba6.sh``: secure, non secure image and otp.bin (otp provisionning) in target
 
 Connect board to USB and Execute the 3 scripts in following order to update platform:
 postbuild.sh, regression.sh, TFM_UPDATE.sh

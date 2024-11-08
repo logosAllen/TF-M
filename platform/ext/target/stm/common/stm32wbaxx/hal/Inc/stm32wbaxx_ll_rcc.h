@@ -9,10 +9,9 @@
   * Copyright (c) 2022 STMicroelectronics.
   * All rights reserved.
   *
-  * This software component is licensed by ST under BSD 3-Clause license,
-  * the "License"; You may not use this file except in compliance with the
-  * License. You may obtain a copy of the License at:
-  *                        opensource.org/licenses/BSD-3-Clause
+  * This software is licensed under terms that can be found in the LICENSE file
+  * in the root directory of this software component.
+  * If no LICENSE file comes with this software, it is provided AS-IS.
   *
   ******************************************************************************
   */
@@ -160,7 +159,9 @@ typedef struct
 #define LL_RCC_CSR_BORRSTF                 RCC_CSR_BORRSTF      /*!< BOR reset flag */
 #define LL_RCC_CSR_SFTRSTF                 RCC_CSR_SFTRSTF      /*!< Software reset flag */
 #define LL_RCC_CSR_IWDGRSTF                RCC_CSR_IWDGRSTF     /*!< Independent watchdog reset flag */
+#if defined(WWDG)
 #define LL_RCC_CSR_WWDGRSTF                RCC_CSR_WWDGRSTF     /*!< Window watchdog reset flag */
+#endif /* defined(WWDG) */
 #define LL_RCC_CSR_LPWRRSTF                RCC_CSR_LPWRRSTF     /*!< Low-power reset flag */
 /**
   * @}
@@ -411,6 +412,12 @@ typedef struct
 #define LL_RCC_USART2_CLKSOURCE_HSI     ((RCC_CCIPR1_USART2SEL << 16U) | RCC_CCIPR1_USART2SEL_1) /*!< HSI clock used as USART2 clock source */
 #define LL_RCC_USART2_CLKSOURCE_LSE     ((RCC_CCIPR1_USART2SEL << 16U) | RCC_CCIPR1_USART2SEL)   /*!< LSE clock used as USART2 clock source */
 #endif /* USART2 */
+#if defined(USART3)
+#define LL_RCC_USART3_CLKSOURCE_PCLK1   (RCC_CCIPR1_USART3SEL << 16U)                            /*!< PCLK1 clock used as USART3 clock source */
+#define LL_RCC_USART3_CLKSOURCE_SYSCLK  ((RCC_CCIPR1_USART3SEL << 16U) | RCC_CCIPR1_USART3SEL_0) /*!< SYSCLK clock used as USART3 clock source */
+#define LL_RCC_USART3_CLKSOURCE_HSI     ((RCC_CCIPR1_USART3SEL << 16U) | RCC_CCIPR1_USART3SEL_1) /*!< HSI clock used as USART3 clock source */
+#define LL_RCC_USART3_CLKSOURCE_LSE     ((RCC_CCIPR1_USART3SEL << 16U) | RCC_CCIPR1_USART3SEL)   /*!< LSE clock used as USART3 clock source */
+#endif /* USART3 */
 /**
   * @}
   */
@@ -432,9 +439,19 @@ typedef struct
 #define LL_RCC_I2C1_CLKSOURCE_PCLK1     ((RCC_OFFSET_CCIPR1 << 24U) | (RCC_CCIPR1_I2C1SEL_Pos << 16U))                                                    /*!< PCLK1 clock used as I2C1 clock source */
 #define LL_RCC_I2C1_CLKSOURCE_SYSCLK    ((RCC_OFFSET_CCIPR1 << 24U) | (RCC_CCIPR1_I2C1SEL_Pos << 16U) | (RCC_CCIPR1_I2C1SEL_0 >> RCC_CCIPR1_I2C1SEL_Pos)) /*!< SYSCLK clock used as I2C1 clock source */
 #define LL_RCC_I2C1_CLKSOURCE_HSI       ((RCC_OFFSET_CCIPR1 << 24U) | (RCC_CCIPR1_I2C1SEL_Pos << 16U) | (RCC_CCIPR1_I2C1SEL_1 >> RCC_CCIPR1_I2C1SEL_Pos)) /*!< HSI clock used as I2C1 clock source */
+#if defined(I2C2)
+#define LL_RCC_I2C2_CLKSOURCE_PCLK1     ((RCC_OFFSET_CCIPR1 << 24U) | (RCC_CCIPR1_I2C2SEL_Pos << 16U))                                                    /*!< PCLK1 clock used as I2C2 clock source */
+#define LL_RCC_I2C2_CLKSOURCE_SYSCLK    ((RCC_OFFSET_CCIPR1 << 24U) | (RCC_CCIPR1_I2C2SEL_Pos << 16U) | (RCC_CCIPR1_I2C2SEL_0 >> RCC_CCIPR1_I2C2SEL_Pos)) /*!< SYSCLK clock used as I2C2 clock source */
+#define LL_RCC_I2C2_CLKSOURCE_HSI       ((RCC_OFFSET_CCIPR1 << 24U) | (RCC_CCIPR1_I2C2SEL_Pos << 16U) | (RCC_CCIPR1_I2C2SEL_1 >> RCC_CCIPR1_I2C2SEL_Pos)) /*!< HSI clock used as I2C2 clock source */
+#endif /* I2C2 */
 #define LL_RCC_I2C3_CLKSOURCE_PCLK7     ((RCC_OFFSET_CCIPR3 << 24U) | (RCC_CCIPR3_I2C3SEL_Pos << 16U))                                                    /*!< PCLK7 clock used as I2C3 clock source */
 #define LL_RCC_I2C3_CLKSOURCE_SYSCLK    ((RCC_OFFSET_CCIPR3 << 24U) | (RCC_CCIPR3_I2C3SEL_Pos << 16U) | (RCC_CCIPR3_I2C3SEL_0 >> RCC_CCIPR3_I2C3SEL_Pos)) /*!< SYSCLK clock used as I2C3 clock source */
 #define LL_RCC_I2C3_CLKSOURCE_HSI       ((RCC_OFFSET_CCIPR3 << 24U) | (RCC_CCIPR3_I2C3SEL_Pos << 16U) | (RCC_CCIPR3_I2C3SEL_1 >> RCC_CCIPR3_I2C3SEL_Pos)) /*!< HSI clock used as I2C3 clock source */
+#if defined(I2C4)
+#define LL_RCC_I2C4_CLKSOURCE_PCLK1     ((RCC_OFFSET_CCIPR1 << 24U) | (RCC_CCIPR1_I2C4SEL_Pos << 16U))                                                    /*!< PCLK1 clock used as I2C4 clock source */
+#define LL_RCC_I2C4_CLKSOURCE_SYSCLK    ((RCC_OFFSET_CCIPR1 << 24U) | (RCC_CCIPR1_I2C4SEL_Pos << 16U) | (RCC_CCIPR1_I2C4SEL_0 >> RCC_CCIPR1_I2C4SEL_Pos)) /*!< SYSCLK clock used as I2C4 clock source */
+#define LL_RCC_I2C4_CLKSOURCE_HSI       ((RCC_OFFSET_CCIPR1 << 24U) | (RCC_CCIPR1_I2C4SEL_Pos << 16U) | (RCC_CCIPR1_I2C4SEL_1 >> RCC_CCIPR1_I2C4SEL_Pos)) /*!< HSI clock used as I2C4 clock source */
+#endif /* I2C4 */
 /**
   * @}
   */
@@ -447,7 +464,12 @@ typedef struct
 #define LL_RCC_SPI1_CLKSOURCE_SYSCLK    ((RCC_OFFSET_CCIPR1 << 24U) | (RCC_CCIPR1_SPI1SEL_Pos << 16U) | (RCC_CCIPR1_SPI1SEL_0 >> RCC_CCIPR1_SPI1SEL_Pos)) /*!< SYSCLK clock used as SPI1 clock source */
 #define LL_RCC_SPI1_CLKSOURCE_HSI       ((RCC_OFFSET_CCIPR1 << 24U) | (RCC_CCIPR1_SPI1SEL_Pos << 16U) | (RCC_CCIPR1_SPI1SEL_1 >> RCC_CCIPR1_SPI1SEL_Pos)) /*!< HSI clock used as SPI1 clock source */
 #endif /* SPI1 */
-#define LL_RCC_SPI3_CLKSOURCE_PCLK7     ((RCC_OFFSET_CCIPR3 << 24U) | (RCC_CCIPR3_SPI3SEL_Pos << 16U))                                                    /*!< PCLK3 clock used as SPI3 clock source */
+#if defined(SPI2)
+#define LL_RCC_SPI2_CLKSOURCE_PCLK1     ((RCC_OFFSET_CCIPR1 << 24U) | (RCC_CCIPR1_SPI2SEL_Pos << 16U))                                                    /*!< PCLK1 clock used as SPI2 clock source */
+#define LL_RCC_SPI2_CLKSOURCE_SYSCLK    ((RCC_OFFSET_CCIPR1 << 24U) | (RCC_CCIPR1_SPI2SEL_Pos << 16U) | (RCC_CCIPR1_SPI2SEL_0 >> RCC_CCIPR1_SPI2SEL_Pos)) /*!< SYSCLK clock used as SPI2 clock source */
+#define LL_RCC_SPI2_CLKSOURCE_HSI       ((RCC_OFFSET_CCIPR1 << 24U) | (RCC_CCIPR1_SPI2SEL_Pos << 16U) | (RCC_CCIPR1_SPI2SEL_1 >> RCC_CCIPR1_SPI2SEL_Pos)) /*!< HSI clock used as SPI2 clock source */
+#endif /* SPI2 */
+#define LL_RCC_SPI3_CLKSOURCE_PCLK7     ((RCC_OFFSET_CCIPR3 << 24U) | (RCC_CCIPR3_SPI3SEL_Pos << 16U))                                                    /*!< PCLK7 clock used as SPI3 clock source */
 #define LL_RCC_SPI3_CLKSOURCE_SYSCLK    ((RCC_OFFSET_CCIPR3 << 24U) | (RCC_CCIPR3_SPI3SEL_Pos << 16U) | (RCC_CCIPR3_SPI3SEL_0 >> RCC_CCIPR3_SPI3SEL_Pos)) /*!< SYSCLK clock used as SPI3 clock source */
 #define LL_RCC_SPI3_CLKSOURCE_HSI       ((RCC_OFFSET_CCIPR3 << 24U) | (RCC_CCIPR3_SPI3SEL_Pos << 16U) | (RCC_CCIPR3_SPI3SEL_1 >> RCC_CCIPR3_SPI3SEL_Pos)) /*!< HSI clock used as SPI3 clock source */
 /**
@@ -492,15 +514,22 @@ typedef struct
 #define LL_RCC_RNG_CLKSOURCE_LSE        0U                     /*!< LSE clock used as RNG clock source */
 #define LL_RCC_RNG_CLKSOURCE_LSI        RCC_CCIPR2_RNGSEL_0    /*!< LSI clock used as RNG clock source */
 #define LL_RCC_RNG_CLKSOURCE_HSI        RCC_CCIPR2_RNGSEL_1    /*!< HSI clock used as RNG clock source */
-#define LL_RCC_RNG_CLKSOURCE_PLL1Q      (RCC_CCIPR2_RNGSEL_1 | RCC_CCIPR2_RNGSEL_0)    /*!< PLL1Q clock used as RNG clock source */
+#define LL_RCC_RNG_CLKSOURCE_PLL1Q_DIV2 (RCC_CCIPR2_RNGSEL_1 | RCC_CCIPR2_RNGSEL_0)    /*!< PLL1Q/2 clock used as RNG clock source */
 /**
   * @}
+  */
+/** Legacy definitions for compatibility purpose
+@cond 0
+  */
+#define LL_RCC_RNG_CLKSOURCE_PLL1Q      LL_RCC_RNG_CLKSOURCE_PLL1Q_DIV2
+/**
+@endcond
   */
 
 /** @defgroup RCC_LL_EC_ADC_CLKSOURCE  Peripheral ADC4 clock source selection
   * @{
   */
-#define LL_RCC_ADC_CLKSOURCE_HCLK       0U                                    /*!< HCLK1 clock used as ADC4 clock source */
+#define LL_RCC_ADC_CLKSOURCE_HCLK       0U                                             /*!< HCLK1 clock used as ADC4 clock source */
 #define LL_RCC_ADC_CLKSOURCE_SYSCLK     RCC_CCIPR3_ADCSEL_0                            /*!< SYSCLK clock used as ADC4 clock source */
 #define LL_RCC_ADC_CLKSOURCE_PLL1P      RCC_CCIPR3_ADCSEL_1                            /*!< PLL1P clock used as ADC4 clock source */
 #define LL_RCC_ADC_CLKSOURCE_HSI        RCC_CCIPR3_ADCSEL_2                            /*!< HSI clock used as ADC4 clock source */
@@ -509,12 +538,25 @@ typedef struct
   * @}
   */
 
+#if defined(USB_OTG_HS)
+/** @defgroup RCC_LL_EC_SAI_CLKSOURCE  Peripheral OTG_HS PHY clock source selection
+  * @{
+  */
+#define LL_RCC_OTG_HS_CLKSOURCE_HSE        0U                                               /*!< HSE clock used as OTGHS clock source */
+#define LL_RCC_OTG_HS_CLKSOURCE_PLL1P      RCC_CCIPR2_OTGHSSEL_0                            /*!< PLL1P clock used as OTGHS clock source */
+#define LL_RCC_OTG_HS_CLKSOURCE_HSE_DIV2   RCC_CCIPR2_OTGHSSEL_1                            /*!< HSE/2 clock used as OTGHS clock source */
+#define LL_RCC_OTG_HS_CLKSOURCE_PLL1P_DIV2 (RCC_CCIPR2_OTGHSSEL_1 | RCC_CCIPR2_OTGHSSEL_0)  /*!< PLL1P/2 clock used as OTGHS clock source */
+/**
+  * @}
+  */
+#endif /* USB_OTG_HS */
+
 
 /** @defgroup RCC_LL_EC_TIM_INPUT_CAPTURE_CLOCKSource TIM Input capture clock source selection
   * @{
   */
-#define LL_RCC_TIMIC_CLKSOURCE_NONE       0U                     /*!< No clock available for TIM16/TIM17 and LPTIM2 input capture */
-#define LL_RCC_TIMIC_CLKSOURCE_HSI_DIV256 RCC_CCIPR1_TIMICSEL             /*!< HSI/256 selected for TIM16/TIM17 and LPTIM2 input capture */
+#define LL_RCC_TIMIC_CLKSOURCE_NONE       0U                       /*!< No clock available for TIM16/TIM17 and LPTIM2 input capture */
+#define LL_RCC_TIMIC_CLKSOURCE_HSI_DIV256 RCC_CCIPR1_TIMICSEL      /*!< HSI/256 selected for TIM16/TIM17 and LPTIM2 input capture */
 /**
   * @}
   */
@@ -526,6 +568,9 @@ typedef struct
 #if defined(USART2)
 #define LL_RCC_USART2_CLKSOURCE         RCC_CCIPR1_USART2SEL /*!< USART2 Clock source selection */
 #endif /* USART2 */
+#if defined(USART3)
+#define LL_RCC_USART3_CLKSOURCE         RCC_CCIPR1_USART3SEL /*!< USART3 Clock source selection */
+#endif /* USART3 */
 /**
   * @}
   */
@@ -536,6 +581,9 @@ typedef struct
 #if defined(SPI1)
 #define LL_RCC_SPI1_CLKSOURCE           ((RCC_OFFSET_CCIPR1 << 24U) | (RCC_CCIPR1_SPI1SEL_Pos << 16U) | (RCC_CCIPR1_SPI1SEL >> RCC_CCIPR1_SPI1SEL_Pos)) /*!< SPI1 Clock source selection */
 #endif /* SPI1 */
+#if defined(SPI2)
+#define LL_RCC_SPI2_CLKSOURCE           ((RCC_OFFSET_CCIPR1 << 24U) | (RCC_CCIPR1_SPI2SEL_Pos << 16U) | (RCC_CCIPR1_SPI2SEL >> RCC_CCIPR1_SPI2SEL_Pos)) /*!< SPI2 Clock source selection */
+#endif /* SPI2 */
 #define LL_RCC_SPI3_CLKSOURCE           ((RCC_OFFSET_CCIPR3 << 24U) | (RCC_CCIPR3_SPI3SEL_Pos << 16U) | (RCC_CCIPR3_SPI3SEL >> RCC_CCIPR3_SPI3SEL_Pos)) /*!< SPI3 Clock source selection */
 /**
   * @}
@@ -555,7 +603,13 @@ typedef struct
 #if defined(I2C1)
 #define LL_RCC_I2C1_CLKSOURCE           ((RCC_OFFSET_CCIPR1 << 24U) | (RCC_CCIPR1_I2C1SEL_Pos << 16U) | (RCC_CCIPR1_I2C1SEL >> RCC_CCIPR1_I2C1SEL_Pos)) /*!< I2C1 Clock source selection */
 #endif /* I2C1 */
+#if defined(I2C2)
+#define LL_RCC_I2C2_CLKSOURCE           ((RCC_OFFSET_CCIPR1 << 24U) | (RCC_CCIPR1_I2C2SEL_Pos << 16U) | (RCC_CCIPR1_I2C2SEL >> RCC_CCIPR1_I2C2SEL_Pos)) /*!< I2C2 Clock source selection */
+#endif /* I2C2 */
 #define LL_RCC_I2C3_CLKSOURCE           ((RCC_OFFSET_CCIPR3 << 24U) | (RCC_CCIPR3_I2C3SEL_Pos << 16U) | (RCC_CCIPR3_I2C3SEL >> RCC_CCIPR3_I2C3SEL_Pos)) /*!< I2C3 Clock source selection */
+#if defined(I2C4)
+#define LL_RCC_I2C4_CLKSOURCE           ((RCC_OFFSET_CCIPR1 << 24U) | (RCC_CCIPR1_I2C4SEL_Pos << 16U) | (RCC_CCIPR1_I2C4SEL >> RCC_CCIPR1_I2C4SEL_Pos)) /*!< I2C4 Clock source selection */
+#endif /* I2C4 */
 
 /**
   * @}
@@ -597,6 +651,16 @@ typedef struct
 /**
   * @}
   */
+
+#if defined(USB_OTG_HS)
+/** @defgroup RCC_LL_EC_OTG_HS  Peripheral OTG_HS PHY get clock source
+  * @{
+  */
+#define LL_RCC_OTG_HS_CLKSOURCE         RCC_CCIPR2_OTGHSSEL /*!< OTG_HS Clock source selection */
+/**
+  * @}
+  */
+#endif /* USB_OTG_HS */
 
 /** @defgroup RCC_LL_EC_PLL1SOURCE  PLL1 entry clock source
   * @{
@@ -1803,6 +1867,9 @@ __STATIC_INLINE void LL_RCC_ConfigMCO(uint32_t MCOxSource, uint32_t MCOxPrescale
   * @brief  Configure USARTx clock source
   * @rmtoll CCIPR1       USART1SEL     LL_RCC_SetUSARTClockSource\n
   *         CCIPR1       USART2SEL     LL_RCC_SetUSARTClockSource\n
+#if defined(USART3)
+  *         CCIPR1       USART3SEL     LL_RCC_SetUSARTClockSource
+#endif
   * @param  USARTxSource This parameter can be one of the following values:
   *         @arg @ref LL_RCC_USART1_CLKSOURCE_PCLK2
   *         @arg @ref LL_RCC_USART1_CLKSOURCE_SYSCLK
@@ -1812,6 +1879,14 @@ __STATIC_INLINE void LL_RCC_ConfigMCO(uint32_t MCOxSource, uint32_t MCOxPrescale
   *         @arg @ref LL_RCC_USART2_CLKSOURCE_SYSCLK
   *         @arg @ref LL_RCC_USART2_CLKSOURCE_HSI
   *         @arg @ref LL_RCC_USART2_CLKSOURCE_LSE
+#if defined(USART3)
+  *         @arg @ref LL_RCC_USART3_CLKSOURCE_PCLK1 (*)
+  *         @arg @ref LL_RCC_USART3_CLKSOURCE_SYSCLK (*)
+  *         @arg @ref LL_RCC_USART3_CLKSOURCE_HSI (*)
+  *         @arg @ref LL_RCC_USART3_CLKSOURCE_LSE (*)
+  *
+  *         (*) value not defined in all devices.
+#endif
   * @retval None
   */
 __STATIC_INLINE void LL_RCC_SetUSARTClockSource(uint32_t USARTxSource)
@@ -1837,14 +1912,32 @@ __STATIC_INLINE void LL_RCC_SetLPUARTClockSource(uint32_t LPUARTxSource)
 /**
   * @brief  Configure I2Cx clock source
   * @rmtoll CCIPR1       I2C1SEL       LL_RCC_SetI2CClockSource\n
+#if defined(I2C2)
+  *         CCIPR1       I2C2SEL       LL_RCC_SetI2CClockSource\n
+#endif
   *         CCIPR3       I2C3SEL       LL_RCC_SetI2CClockSource\n
+#if defined(I2C4)
+  *         CCIPR1       I2C4SEL       LL_RCC_SetI2CClockSource
+#endif
   * @param  I2CxSource This parameter can be one of the following values:
   *         @arg @ref LL_RCC_I2C1_CLKSOURCE_PCLK1
   *         @arg @ref LL_RCC_I2C1_CLKSOURCE_SYSCLK
   *         @arg @ref LL_RCC_I2C1_CLKSOURCE_HSI
+#if defined(I2C2)
+  *         @arg @ref LL_RCC_I2C2_CLKSOURCE_PCLK1 (*)
+  *         @arg @ref LL_RCC_I2C2_CLKSOURCE_SYSCLK (*)
+  *         @arg @ref LL_RCC_I2C2_CLKSOURCE_HSI (*)
+#endif
   *         @arg @ref LL_RCC_I2C3_CLKSOURCE_PCLK7
   *         @arg @ref LL_RCC_I2C3_CLKSOURCE_SYSCLK
   *         @arg @ref LL_RCC_I2C3_CLKSOURCE_HSI
+#if defined(I2C4)
+  *         @arg @ref LL_RCC_I2C4_CLKSOURCE_PCLK1 (*)
+  *         @arg @ref LL_RCC_I2C4_CLKSOURCE_SYSCLK (*)
+  *         @arg @ref LL_RCC_I2C4_CLKSOURCE_HSI (*)
+  *
+  *         (*) value not defined in all devices.
+#endif
   * @retval None
   */
 __STATIC_INLINE void LL_RCC_SetI2CClockSource(uint32_t I2CxSource)
@@ -1856,14 +1949,26 @@ __STATIC_INLINE void LL_RCC_SetI2CClockSource(uint32_t I2CxSource)
 /**
   * @brief  Configure SPIx clock source
   * @rmtoll CCIPR1       SPI1SEL       LL_RCC_SetSPIClockSource\n
+#if defined(SPI2)
+  *         CCIPR1       SPI2SEL       LL_RCC_SetSPIClockSource
+#endif
   *         CCIPR3       SPI3SEL       LL_RCC_SetSPIClockSource\n
   * @param  SPIxSource This parameter can be one of the following values:
   *         @arg @ref LL_RCC_SPI1_CLKSOURCE_PCLK2
   *         @arg @ref LL_RCC_SPI1_CLKSOURCE_SYSCLK
   *         @arg @ref LL_RCC_SPI1_CLKSOURCE_HSI
+#if defined(SPI2)
+  *         @arg @ref LL_RCC_SPI2_CLKSOURCE_PCLK1 (*)
+  *         @arg @ref LL_RCC_SPI2_CLKSOURCE_SYSCLK (*)
+  *         @arg @ref LL_RCC_SPI2_CLKSOURCE_HSI (*)
+#endif
   *         @arg @ref LL_RCC_SPI3_CLKSOURCE_PCLK7
   *         @arg @ref LL_RCC_SPI3_CLKSOURCE_SYSCLK
   *         @arg @ref LL_RCC_SPI3_CLKSOURCE_HSI
+#if defined(SPI2)
+  *
+  *         (*) value not defined in all devices.
+#endif
   * @retval None
   */
 __STATIC_INLINE void LL_RCC_SetSPIClockSource(uint32_t SPIxSource)
@@ -1913,12 +2018,12 @@ __STATIC_INLINE void LL_RCC_SetSAIClockSource(uint32_t SAIxSource)
 
 /**
   * @brief  Configure RNG clock source
-  * @rmtoll CCIPR2       RNGSEL      LL_RCC_SetRNGClockSource
+  * @rmtoll CCIPR2       RNGSEL        LL_RCC_SetRNGClockSource
   * @param  RNGxSource This parameter can be one of the following values:
   *         @arg @ref LL_RCC_RNG_CLKSOURCE_LSE
   *         @arg @ref LL_RCC_RNG_CLKSOURCE_LSI
   *         @arg @ref LL_RCC_RNG_CLKSOURCE_HSI
-  *         @arg @ref LL_RCC_RNG_CLKSOURCE_PLL1Q
+  *         @arg @ref LL_RCC_RNG_CLKSOURCE_PLL1Q_DIV2
   * @retval None
   */
 __STATIC_INLINE void LL_RCC_SetRNGClockSource(uint32_t RNGxSource)
@@ -1942,15 +2047,36 @@ __STATIC_INLINE void LL_RCC_SetADCClockSource(uint32_t ADC4Source)
   MODIFY_REG(RCC->CCIPR3, RCC_CCIPR3_ADCSEL, ADC4Source);
 }
 
-
+#if defined(USB_OTG_HS)
+/**
+  * @brief  Configure OTG_HS PHYx clock source
+  * @rmtoll CCIPR2       OTGHSSEL      LL_RCC_SetOTGHSClockSource
+  * @param  OTGHSxSource This parameter can be one of the following values:
+  *         @arg @ref LL_RCC_OTG_HS_CLKSOURCE_HSE
+  *         @arg @ref LL_RCC_OTG_HS_CLKSOURCE_PLL1P
+  *         @arg @ref LL_RCC_OTG_HS_CLKSOURCE_HSE_DIV2
+  *         @arg @ref LL_RCC_OTG_HS_CLKSOURCE_PLL1P_DIV2
+  * @retval None
+  */
+__STATIC_INLINE void LL_RCC_SetOTGHSClockSource(uint32_t OTGHSxSource)
+{
+  MODIFY_REG(RCC->CCIPR2, RCC_CCIPR2_OTGHSSEL, OTGHSxSource);
+}
+#endif /* USB_OTG_HS */
 
 /**
   * @brief  Get USARTx clock source
   * @rmtoll CCIPR1       USART1SEL     LL_RCC_GetUSARTClockSource\n
   *         CCIPR1       USART2SEL     LL_RCC_GetUSARTClockSource\n
+#if defined(USART3)
+  *         CCIPR1       USART3SEL     LL_RCC_GetUSARTClockSource\n
+#endif
   * @param  USARTx This parameter can be one of the following values:
   *         @arg @ref LL_RCC_USART1_CLKSOURCE
   *         @arg @ref LL_RCC_USART2_CLKSOURCE
+#if defined(USART3)
+  *         @arg @ref LL_RCC_USART3_CLKSOURCE
+#endif
   * @retval Returned value can be one of the following values:
   *         @arg @ref LL_RCC_USART1_CLKSOURCE_PCLK2
   *         @arg @ref LL_RCC_USART1_CLKSOURCE_SYSCLK
@@ -1960,6 +2086,14 @@ __STATIC_INLINE void LL_RCC_SetADCClockSource(uint32_t ADC4Source)
   *         @arg @ref LL_RCC_USART2_CLKSOURCE_SYSCLK
   *         @arg @ref LL_RCC_USART2_CLKSOURCE_HSI
   *         @arg @ref LL_RCC_USART2_CLKSOURCE_LSE
+#if defined(USART3)
+  *         @arg @ref LL_RCC_USART3_CLKSOURCE_PCLK1 (*)
+  *         @arg @ref LL_RCC_USART3_CLKSOURCE_SYSCLK (*)
+  *         @arg @ref LL_RCC_USART3_CLKSOURCE_HSI (*)
+  *         @arg @ref LL_RCC_USART3_CLKSOURCE_LSE (*)
+  *
+  *         (*) value not defined in all devices.
+#endif
   */
 __STATIC_INLINE uint32_t LL_RCC_GetUSARTClockSource(uint32_t USARTx)
 {
@@ -1985,17 +2119,41 @@ __STATIC_INLINE uint32_t LL_RCC_GetLPUARTClockSource(uint32_t LPUARTx)
 /**
   * @brief  Get I2Cx clock source
   * @rmtoll CCIPR1       I2C1SEL       LL_RCC_GetI2CClockSource\n
+#if defined(I2C2)
+  *         CCIPR1       I2C2SEL       LL_RCC_GetI2CClockSource\n
+#endif
   *         CCIPR3       I2C3SEL       LL_RCC_GetI2CClockSource\n
+#if defined(I2C4)
+  *         CCIPR1       I2C4SEL       LL_RCC_GetI2CClockSource\n
+#endif
   * @param  I2Cx This parameter can be one of the following values:
   *         @arg @ref LL_RCC_I2C1_CLKSOURCE
+#if defined(I2C2)
+  *         @arg @ref LL_RCC_I2C2_CLKSOURCE
+#endif
   *         @arg @ref LL_RCC_I2C3_CLKSOURCE
+#if defined(I2C4)
+  *         @arg @ref LL_RCC_I2C4_CLKSOURCE
+#endif
   * @retval Returned value can be one of the following values:
   *         @arg @ref LL_RCC_I2C1_CLKSOURCE_PCLK1
   *         @arg @ref LL_RCC_I2C1_CLKSOURCE_SYSCLK
   *         @arg @ref LL_RCC_I2C1_CLKSOURCE_HSI
+#if defined(I2C2)
+  *         @arg @ref LL_RCC_I2C2_CLKSOURCE_PCLK1 (*)
+  *         @arg @ref LL_RCC_I2C2_CLKSOURCE_SYSCLK (*)
+  *         @arg @ref LL_RCC_I2C2_CLKSOURCE_HSI (*)
+#endif
   *         @arg @ref LL_RCC_I2C3_CLKSOURCE_PCLK7
   *         @arg @ref LL_RCC_I2C3_CLKSOURCE_SYSCLK
   *         @arg @ref LL_RCC_I2C3_CLKSOURCE_HSI
+#if defined(I2C4)
+  *         @arg @ref LL_RCC_I2C4_CLKSOURCE_PCLK1 (*)
+  *         @arg @ref LL_RCC_I2C4_CLKSOURCE_SYSCLK (*)
+  *         @arg @ref LL_RCC_I2C4_CLKSOURCE_HSI (*)
+  *
+  *         (*) value not defined in all devices.
+#endif
  */
 __STATIC_INLINE uint32_t LL_RCC_GetI2CClockSource(uint32_t I2Cx)
 {
@@ -2006,17 +2164,32 @@ __STATIC_INLINE uint32_t LL_RCC_GetI2CClockSource(uint32_t I2Cx)
 /**
   * @brief  Get SPIx clock source
   * @rmtoll CCIPR1       SPI1SEL       LL_RCC_GetSPIClockSource\n
+#if defined(SPI2)
+  *         CCIPR1       SPI2SEL       LL_RCC_GetSPIClockSource
+#endif
   *         CCIPR3       SPI3SEL       LL_RCC_GetSPIClockSource
   * @param  SPIx This parameter can be one of the following values:
   *         @arg @ref LL_RCC_SPI1_CLKSOURCE
+#if defined(SPI2)
+  *         @arg @ref LL_RCC_SPI2_CLKSOURCE
+#endif
   *         @arg @ref LL_RCC_SPI3_CLKSOURCE
   * @retval Returned value can be one of the following values:
   *         @arg @ref LL_RCC_SPI1_CLKSOURCE_PCLK2
   *         @arg @ref LL_RCC_SPI1_CLKSOURCE_SYSCLK
   *         @arg @ref LL_RCC_SPI1_CLKSOURCE_HSI
+#if defined(SPI2)
+  *         @arg @ref LL_RCC_SPI2_CLKSOURCE_PCLK1 (*)
+  *         @arg @ref LL_RCC_SPI2_CLKSOURCE_SYSCLK (*)
+  *         @arg @ref LL_RCC_SPI2_CLKSOURCE_HSI (*)
+#endif
   *         @arg @ref LL_RCC_SPI3_CLKSOURCE_PCLK7
   *         @arg @ref LL_RCC_SPI3_CLKSOURCE_SYSCLK
   *         @arg @ref LL_RCC_SPI3_CLKSOURCE_HSI
+#if defined(SPI2)
+  *
+  *         (*) value not defined in all devices.
+#endif
  */
 __STATIC_INLINE uint32_t LL_RCC_GetSPIClockSource(uint32_t SPIx)
 {
@@ -2100,7 +2273,7 @@ __STATIC_INLINE uint32_t LL_RCC_GetSAIClockSource(uint32_t SAIx)
   *         @arg @ref LL_RCC_RNG_CLKSOURCE_LSE
   *         @arg @ref LL_RCC_RNG_CLKSOURCE_LSI
   *         @arg @ref LL_RCC_RNG_CLKSOURCE_HSI
-  *         @arg @ref LL_RCC_RNG_CLKSOURCE_PLL1Q
+  *         @arg @ref LL_RCC_RNG_CLKSOURCE_PLL1Q_DIV2
   */
 __STATIC_INLINE uint32_t LL_RCC_GetRNGClockSource(uint32_t RNGx)
 {
@@ -2123,6 +2296,24 @@ __STATIC_INLINE uint32_t LL_RCC_GetADCClockSource(uint32_t ADCx)
 {
   return (uint32_t)(READ_BIT(RCC->CCIPR3, ADCx));
 }
+
+#if defined(USB_OTG_HS)
+/**
+  * @brief  Get OTG_HS PHYx clock source
+  * @rmtoll CCIPR2       OTGHSSEL      LL_RCC_GetOTGHSClockSource
+  * @param  OTGHSx This parameter can be one of the following values:
+  *         @arg @ref LL_RCC_OTG_HS_CLKSOURCE
+  * @retval Returned value can be one of the following values:
+  *         @arg @ref LL_RCC_OTG_HS_CLKSOURCE_HSE
+  *         @arg @ref LL_RCC_OTG_HS_CLKSOURCE_PLL1P
+  *         @arg @ref LL_RCC_OTG_HS_CLKSOURCE_HSE_DIV2
+  *         @arg @ref LL_RCC_OTG_HS_CLKSOURCE_PLL1P_DIV2
+  */
+__STATIC_INLINE uint32_t LL_RCC_GetOTGHSClockSource(uint32_t OTGHSx)
+{
+  return (uint32_t)(READ_BIT(RCC->CCIPR2, OTGHSx));
+}
+#endif /* USB_OTG_HS */
 
 /**
   * @}
@@ -2919,6 +3110,7 @@ __STATIC_INLINE uint32_t LL_RCC_IsActiveFlag_SFTRST(void)
   return ((READ_BIT(RCC->CSR, RCC_CSR_SFTRSTF) == RCC_CSR_SFTRSTF) ? 1UL : 0UL);
 }
 
+#if defined(WWDG)
 /**
   * @brief  Check if RCC flag Window Watchdog reset is set or not.
   * @rmtoll CSR          WWDGRSTF      LL_RCC_IsActiveFlag_WWDGRST
@@ -2928,6 +3120,7 @@ __STATIC_INLINE uint32_t LL_RCC_IsActiveFlag_WWDGRST(void)
 {
   return ((READ_BIT(RCC->CSR, RCC_CSR_WWDGRSTF) == RCC_CSR_WWDGRSTF) ? 1UL : 0UL);
 }
+#endif /* WWDG */
 
 /**
   * @brief  Check if RCC flag BOR reset is set or not.
@@ -3238,6 +3431,9 @@ uint32_t    LL_RCC_GetRNGClockFreq(uint32_t RNGxSource);
 uint32_t    LL_RCC_GetSAIClockFreq(uint32_t SAIxSource);
 uint32_t    LL_RCC_GetSPIClockFreq(uint32_t SPIxSource);
 uint32_t    LL_RCC_GetUSARTClockFreq(uint32_t USARTxSource);
+#if defined(USB_OTG_HS)
+uint32_t    LL_RCC_GetOTGHSClockFreq(uint32_t OTGHSxSource);
+#endif /* USB_OTG_HS */
 /**
   * @}
   */

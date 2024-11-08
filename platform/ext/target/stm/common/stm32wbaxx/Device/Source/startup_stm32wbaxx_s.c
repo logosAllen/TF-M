@@ -82,7 +82,7 @@ DEFAULT_IRQ_HANDLER(RTC_IRQHandler_S)
 DEFAULT_IRQ_HANDLER(TAMP_IRQHandler)
 DEFAULT_IRQ_HANDLER(RAMCFG_IRQHandler)
 DEFAULT_IRQ_HANDLER(FLASH_IRQHandler)
-#if defined(STM32WBA52xx) || defined(STM32WBA54xx) || defined(STM32WBA55xx)
+#if defined(STM32WBA52xx) || defined(STM32WBA54xx) || defined(STM32WBA55xx) || defined(STM32WBA65xx)
 DEFAULT_IRQ_HANDLER(FLASH_IRQHandler_S)
 DEFAULT_IRQ_HANDLER(GTZC_IRQHandler)
 #endif
@@ -107,7 +107,7 @@ DEFAULT_IRQ_HANDLER(EXTI13_IRQHandler)
 DEFAULT_IRQ_HANDLER(EXTI14_IRQHandler)
 DEFAULT_IRQ_HANDLER(EXTI15_IRQHandler)
 DEFAULT_IRQ_HANDLER(IWDG_IRQHandler)
-#if defined(STM32WBA52xx) || defined(STM32WBA54xx) || defined(STM32WBA55xx)
+#if defined(STM32WBA52xx) || defined(STM32WBA54xx) || defined(STM32WBA55xx) || defined(STM32WBA65xx)
 DEFAULT_IRQ_HANDLER(SAES_IRQHandler)
 #endif
 DEFAULT_IRQ_HANDLER(GPDMA1_Channel0_IRQHandler)
@@ -123,31 +123,31 @@ DEFAULT_IRQ_HANDLER(TIM1_UP_IRQHandler)
 DEFAULT_IRQ_HANDLER(TIM1_TRG_COM_IRQHandler)
 DEFAULT_IRQ_HANDLER(TIM1_CC_IRQHandler)
 DEFAULT_IRQ_HANDLER(TIM2_IRQHandler)
-#if defined(STM32WBA52xx) || defined(STM32WBA54xx) || defined(STM32WBA55xx)
+#if defined(STM32WBA52xx) || defined(STM32WBA54xx) || defined(STM32WBA55xx) || defined(STM32WBA65xx)
 DEFAULT_IRQ_HANDLER(TIM3_IRQHandler)
 DEFAULT_IRQ_HANDLER(I2C1_EV_IRQHandler)
 DEFAULT_IRQ_HANDLER(I2C1_ER_IRQHandler)
 DEFAULT_IRQ_HANDLER(SPI1_IRQHandler)
 #endif
 DEFAULT_IRQ_HANDLER(USART1_IRQHandler)
-#if defined(STM32WBA52xx) || defined(STM32WBA54xx) || defined(STM32WBA55xx)
+#if defined(STM32WBA52xx) || defined(STM32WBA54xx) || defined(STM32WBA55xx) || defined(STM32WBA65xx)
 DEFAULT_IRQ_HANDLER(USART2_IRQHandler)
 #endif
 DEFAULT_IRQ_HANDLER(LPUART1_IRQHandler)
 DEFAULT_IRQ_HANDLER(LPTIM1_IRQHandler)
-#if defined(STM32WBA52xx) || defined(STM32WBA54xx) || defined(STM32WBA55xx)
+#if defined(STM32WBA52xx) || defined(STM32WBA54xx) || defined(STM32WBA55xx) || defined(STM32WBA65xx)
 DEFAULT_IRQ_HANDLER(LPTIM2_IRQHandler)
 #endif
 DEFAULT_IRQ_HANDLER(TIM16_IRQHandler)
-#if defined(STM32WBA52xx) || defined(STM32WBA54xx) || defined(STM32WBA55xx)
+#if defined(STM32WBA52xx) || defined(STM32WBA54xx) || defined(STM32WBA55xx) || defined(STM32WBA65xx)
 DEFAULT_IRQ_HANDLER(TIM17_IRQHandler)
 #endif
-#if defined(STM32WBA54xx) || defined(STM32WBA55xx)
+#if defined(STM32WBA54xx) || defined(STM32WBA55xx) || defined(STM32WBA65xx)
 DEFAULT_IRQ_HANDLER(COMP_IRQHandler)
 #endif
 DEFAULT_IRQ_HANDLER(I2C3_EV_IRQHandler)
 DEFAULT_IRQ_HANDLER(I2C3_ER_IRQHandler)
-#if defined(STM32WBA54xx) || defined(STM32WBA55xx)
+#if defined(STM32WBA54xx) || defined(STM32WBA55xx) || defined(STM32WBA65xx)
 DEFAULT_IRQ_HANDLER(SAI1_IRQHandler)
 #endif
 DEFAULT_IRQ_HANDLER(TSC_IRQHandler)
@@ -204,7 +204,7 @@ extern const pFunc __VECTOR_TABLE[];
   Error_Handler,                  /*   4: Tamper non-secure interrupt  */
   RAMCFG_IRQHandler,                /*   5: RAMCFG global */
   FLASH_IRQHandler,                 /*   6: FLASH non-secure global interrupt */
-#if defined(STM32WBA52xx) || defined(STM32WBA54xx) || defined(STM32WBA55xx)
+#if defined(STM32WBA52xx) || defined(STM32WBA54xx) || defined(STM32WBA55xx) || defined(STM32WBA65xx)
   FLASH_IRQHandler_S,               /*   7: FLASH secure global interrupt */
   GTZC_IRQHandler,                  /*   8: Global TrustZone Controller interrupt */
 #else
@@ -234,7 +234,7 @@ extern const pFunc __VECTOR_TABLE[];
   EXTI14_IRQHandler,                /*  25: EXTI Line14 interrupt */
   EXTI15_IRQHandler,                /*  26: EXTI Line15 interrupt */
   IWDG_IRQHandler,                  /*  27: IWDG global interrupt */
-#if defined(STM32WBA52xx) || defined(STM32WBA54xx) || defined(STM32WBA55xx)
+#if defined(STM32WBA52xx) || defined(STM32WBA54xx) || defined(STM32WBA55xx) || defined(STM32WBA65xx)
   SAES_IRQHandler,                  /*  28: Secure AES global interrupt */
 #else
   0,                                /*  28: Reserved */
@@ -252,7 +252,7 @@ extern const pFunc __VECTOR_TABLE[];
   TIM1_TRG_COM_IRQHandler,          /*  39: TIM1 Trigger and Commutation interrupt */
   TIM1_CC_IRQHandler,               /*  40: TIM1 Capture Compare interrupt */
   TIM2_IRQHandler,                  /*  41: TIM2 global interrupt */
-#if defined(STM32WBA52xx) || defined(STM32WBA54xx) || defined(STM32WBA55xx)
+#if defined(STM32WBA52xx) || defined(STM32WBA54xx) || defined(STM32WBA55xx) || defined(STM32WBA65xx)
   TIM3_IRQHandler,                  /*  42: TIM3 global interrupt */
   I2C1_EV_IRQHandler,               /*  43: I2C1 Event interrupt */
   I2C1_ER_IRQHandler,               /*  44: I2C1 Error interrupt */
@@ -264,32 +264,32 @@ extern const pFunc __VECTOR_TABLE[];
   0,                                /*  45: Reserved */
 #endif
   USART1_IRQHandler,                /*  46: USART1 global interrupt */
-#if defined(STM32WBA52xx) || defined(STM32WBA54xx) || defined(STM32WBA55xx)  
+#if defined(STM32WBA52xx) || defined(STM32WBA54xx) || defined(STM32WBA55xx) || defined(STM32WBA65xx)
   USART2_IRQHandler,                /*  47: USART2 global interrupt */
 #else
   0,                                /*  47: Reserved */
 #endif
   LPUART1_IRQHandler,               /*  48: LPUART1 global interrupt */
   LPTIM1_IRQHandler,                /*  49: LPTIM1 global interrupt */
-#if defined(STM32WBA52xx) || defined(STM32WBA54xx) || defined(STM32WBA55xx)
+#if defined(STM32WBA52xx) || defined(STM32WBA54xx) || defined(STM32WBA55xx) || defined(STM32WBA65xx)
   LPTIM2_IRQHandler,                /*  50: LPTIM2 global interrupt */
 #else
   0,                                /*  50: Reserved */
 #endif
   TIM16_IRQHandler,                 /*  51: TIM16 global interrupt */
-#if defined(STM32WBA52xx) || defined(STM32WBA54xx) || defined(STM32WBA55xx)
+#if defined(STM32WBA52xx) || defined(STM32WBA54xx) || defined(STM32WBA55xx) || defined(STM32WBA65xx)
   TIM17_IRQHandler,                 /*  52: TIM17 global interrupt */
 #else
   0,                                /*  52: Reserved */
 #endif
-#if defined(STM32WBA54xx) || defined(STM32WBA55xx)
+#if defined(STM32WBA54xx) || defined(STM32WBA55xx) || defined(STM32WBA65xx)
   COMP_IRQHandler,                  /*  53: COMP1 and COMP2 through EXTI Lines interrupt */
 #else
   0,                                /*  53: Reserved */
 #endif
   I2C3_EV_IRQHandler,               /*  54: I2C3 event */
   I2C3_ER_IRQHandler,               /*  55: I2C3 error */
-#if defined(STM32WBA54xx) || defined(STM32WBA55xx)
+#if defined(STM32WBA54xx) || defined(STM32WBA55xx) || defined(STM32WBA65xx)
   SAI1_IRQHandler,                  /*  56: Serial Audio Interface 1 global interrupt */
 #else
   0,                                /*  56: Reserved */

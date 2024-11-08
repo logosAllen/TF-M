@@ -272,16 +272,28 @@ else()
     set(PREPROCESSOR_FILE ${STM_COMMON_DIR}/scripts/iar/preprocess.sh)
 endif()
 
-install(FILES ${STM_COMMON_DIR}/stm32wbaxx/scripts/regression.sh
-         ${PREPROCESSOR_FILE}
-         ${STM_COMMON_DIR}/stm32wbaxx/scripts/TFM_UPDATE.sh
-         ${STM_COMMON_DIR}/scripts/TFM_BIN2HEX.sh
-         ${STM_COMMON_DIR}/stm32wbaxx/scripts/postbuild.sh
+#================script to program the binary generated=============================""
+if(PLATFORM STREQUAL "STM32WBA52xx")
+        install(FILES ${STM_COMMON_DIR}/stm32wbaxx/scripts/regression.sh
+        ${PREPROCESSOR_FILE}
+        ${STM_COMMON_DIR}/stm32wbaxx/scripts/TFM_UPDATE.sh
+        ${STM_COMMON_DIR}/scripts/TFM_BIN2HEX.sh
+        ${STM_COMMON_DIR}/stm32wbaxx/scripts/postbuild.sh
+        PERMISSIONS OWNER_EXECUTE OWNER_WRITE OWNER_READ
+        DESTINATION ${CMAKE_INSTALL_PREFIX} )
+elseif(PLATFORM STREQUAL "STM32WBA65xx")
+        install(FILES ${STM_COMMON_DIR}/stm32wbaxx/scripts/regression_wba6.sh
+        ${PREPROCESSOR_FILE}
+        ${STM_COMMON_DIR}/stm32wbaxx/scripts/TFM_UPDATE_wba6.sh
+        ${STM_COMMON_DIR}/scripts/TFM_BIN2HEX.sh
+        ${STM_COMMON_DIR}/stm32wbaxx/scripts/postbuild_wba6.sh
+        PERMISSIONS OWNER_EXECUTE OWNER_WRITE OWNER_READ
+        DESTINATION ${CMAKE_INSTALL_PREFIX} )
+else()
+        message(FATAL_ERROR "platform no selection in 'config.cmake'")
+endif()
 
-         PERMISSIONS OWNER_EXECUTE OWNER_WRITE OWNER_READ
-         DESTINATION ${CMAKE_INSTALL_PREFIX} )
-
-         install(FILES       ${CMAKE_CURRENT_LIST_DIR}/Device/Source/startup_stm32wbaxx_ns.c
+install(FILES       ${CMAKE_CURRENT_LIST_DIR}/Device/Source/startup_stm32wbaxx_ns.c
                     ${CMAKE_CURRENT_LIST_DIR}/Device/Source/Templates/system_stm32wbaxx.c
         DESTINATION ${INSTALL_PLATFORM_NS_DIR}/Device/Source)
 

@@ -9,10 +9,9 @@
   * Copyright (c) 2022 STMicroelectronics.
   * All rights reserved.
   *
-  * This software component is licensed by ST under BSD 3-Clause license,
-  * the "License"; You may not use this file except in compliance with the
-  * License. You may obtain a copy of the License at:
-  *                        opensource.org/licenses/BSD-3-Clause
+  * This software is licensed under terms that can be found in the LICENSE file
+  * in the root directory of this software component.
+  * If no LICENSE file comes with this software, it is provided AS-IS.
   *
   ******************************************************************************
   */
@@ -32,7 +31,7 @@ extern "C" {
   * @{
   */
 
-#if defined(SPI1) || defined(SPI3)
+#if defined(SPI1) || defined(SPI2) || defined(SPI3)
 
 /** @defgroup SPI_LL SPI
   * @{
@@ -1237,7 +1236,8 @@ __STATIC_INLINE uint32_t LL_SPI_GetNSSPolarity(const SPI_TypeDef *SPIx)
   * @brief  Set Baudrate Prescaler
   * @note   This configuration can not be changed when SPI is enabled.
   *         SPI BaudRate = fPCLK/Pescaler.
-  * @rmtoll CFG1         MBR BPASS    LL_SPI_SetBaudRatePrescaler
+  * @rmtoll CFG1         MBR            LL_SPI_SetBaudRatePrescaler\n
+  *         CFG1         BPASS          LL_SPI_SetBaudRatePrescaler
   * @param  SPIx SPI Instance
   * @param  Baudrate This parameter can be one of the following values:
   *         @arg @ref LL_SPI_BAUDRATEPRESCALER_BYPASS
@@ -1258,7 +1258,8 @@ __STATIC_INLINE void LL_SPI_SetBaudRatePrescaler(SPI_TypeDef *SPIx, uint32_t Bau
 
 /**
   * @brief  Get Baudrate Prescaler
-  * @rmtoll CFG1         MBR BPASS    LL_SPI_GetBaudRatePrescaler
+  * @rmtoll CFG1         MBR           LL_SPI_GetBaudRatePrescaler\n
+  *         CFG1         BPASS         LL_SPI_GetBaudRatePrescaler
   * @param  SPIx SPI Instance
   * @retval Returned value can be one of the following values:
   *         @arg @ref LL_SPI_BAUDRATEPRESCALER_BYPASS
@@ -2721,7 +2722,7 @@ void        LL_SPI_StructInit(LL_SPI_InitTypeDef *SPI_InitStruct);
   */
 
 
-#endif /* defined(SPI1) || defined(SPI3) */
+#endif /* defined(SPI1) || defined(SPI2) || defined(SPI3) */
 
 /**
   * @}

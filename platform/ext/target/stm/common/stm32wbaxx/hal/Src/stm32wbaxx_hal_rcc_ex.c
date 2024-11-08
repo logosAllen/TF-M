@@ -15,10 +15,9 @@
   * Copyright (c) 2022 STMicroelectronics.
   * All rights reserved.
   *
-  * This software component is licensed by ST under BSD 3-Clause license,
-  * the "License"; You may not use this file except in compliance with the
-  * License. You may obtain a copy of the License at:
-  *                        opensource.org/licenses/BSD-3-Clause
+  * This software is licensed under terms that can be found in the LICENSE file
+  * in the root directory of this software component.
+  * If no LICENSE file comes with this software, it is provided AS-IS.
   *
   ******************************************************************************
   */
@@ -75,13 +74,28 @@
   *         contains a field PeriphClockSelection which can be a combination of the following values:
   *            @arg @ref RCC_PERIPHCLK_USART1 USART1 peripheral clock
   *            @arg @ref RCC_PERIPHCLK_USART2 USART2 peripheral clock (*)
+#if defined (USART3)
+  *            @arg @ref RCC_PERIPHCLK_USART3 USART3 peripheral clock (*)
+#endif
   *            @arg @ref RCC_PERIPHCLK_I2C1 I2C1 peripheral clock (*)
+#if defined (I2C2)
+  *            @arg @ref RCC_PERIPHCLK_I2C2 I2C2 peripheral clock (*)
+#endif
+#if defined (I2C4)
+  *            @arg @ref RCC_PERIPHCLK_I2C4 I2C4 peripheral clock (*)
+#endif
+#if defined (SPI2)
+  *            @arg @ref RCC_PERIPHCLK_SPI2 SPI2 peripheral clock (*)
+#endif
   *            @arg @ref RCC_PERIPHCLK_LPTIM2 LPTIM2 peripheral clock (*)
   *            @arg @ref RCC_PERIPHCLK_SPI1 SPI1 peripheral clock (*)
   *            @arg @ref RCC_PERIPHCLK_SYSTICK SYSTICK peripheral clock
   *            @arg @ref RCC_PERIPHCLK_TIMIC TIMIC peripheral clock
   *            @arg @ref RCC_PERIPHCLK_SAI1 SAI1 peripheral clock (*)
   *            @arg @ref RCC_PERIPHCLK_RNG RNG peripheral clock
+#if defined (USB_OTG_HS)
+  *            @arg @ref RCC_PERIPHCLK_USBOTGHSPHY USBOTGHSPHY peripheral clock (*)
+#endif
   *            @arg @ref RCC_PERIPHCLK_AUDIOSYNC AUDIOSYNC peripheral clock (*)
   *            @arg @ref RCC_PERIPHCLK_LPUART1 LPUART1 peripheral clock
   *            @arg @ref RCC_PERIPHCLK_SPI3 SPI3 peripheral clock
@@ -89,7 +103,9 @@
   *            @arg @ref RCC_PERIPHCLK_LPTIM1 LPTIM1 peripheral clock
   *            @arg @ref RCC_PERIPHCLK_ADC ADC4 peripheral clock
   *            @arg @ref RCC_PERIPHCLK_RTC RTC peripheral clock
+  *            @arg @ref RCC_PERIPHCLK_RADIOST RADIO sleep timer clock (**)
   * @note   (*) Peripherals are not available on all devices
+  * @note   (**) This requires the Backup domain access to be enabled
   * @note   Care must be taken when HAL_RCCEx_PeriphCLKConfig() is used to select
   *         the RTC clock source: in this case the access to Backup domain is enabled.
   * @retval HAL status
@@ -125,6 +141,17 @@ HAL_StatusTypeDef HAL_RCCEx_PeriphCLKConfig(const RCC_PeriphCLKInitTypeDef *Peri
   }
 #endif
 
+#if defined (USART3)
+  /*-------------------------- USART3 clock source configuration -------------------*/
+  if (((PeriphClkInit->PeriphClockSelection) & RCC_PERIPHCLK_USART3) == RCC_PERIPHCLK_USART3)
+  {
+    /* Check the parameters */
+    assert_param(IS_RCC_USART3CLKSOURCE(PeriphClkInit->Usart3ClockSelection));
+
+    /* Configure the USART3 clock source */
+    __HAL_RCC_USART3_CONFIG(PeriphClkInit->Usart3ClockSelection);
+  }
+#endif
 
 #if defined (I2C1)
   /*-------------------------- I2C1 clock source configuration ---------------------*/
@@ -138,8 +165,41 @@ HAL_StatusTypeDef HAL_RCCEx_PeriphCLKConfig(const RCC_PeriphCLKInitTypeDef *Peri
   }
 #endif
 
+#if defined (I2C2)
+  /*-------------------------- I2C2 clock source configuration -------------------*/
+  if (((PeriphClkInit->PeriphClockSelection) & RCC_PERIPHCLK_I2C2) == RCC_PERIPHCLK_I2C2)
+  {
+    /* Check the parameters */
+    assert_param(IS_RCC_I2C2CLKSOURCE(PeriphClkInit->I2c2ClockSelection));
 
+    /* Configure the I2C2 clock source */
+    __HAL_RCC_I2C2_CONFIG(PeriphClkInit->I2c2ClockSelection);
+  }
+#endif
 
+#if defined (I2C4)
+  /*-------------------------- I2C4 clock source configuration -------------------*/
+  if (((PeriphClkInit->PeriphClockSelection) & RCC_PERIPHCLK_I2C4) == RCC_PERIPHCLK_I2C4)
+  {
+    /* Check the parameters */
+    assert_param(IS_RCC_I2C4CLKSOURCE(PeriphClkInit->I2c4ClockSelection));
+
+    /* Configure the I2C4 clock source */
+    __HAL_RCC_I2C4_CONFIG(PeriphClkInit->I2c4ClockSelection);
+  }
+#endif
+
+#if defined (SPI2)
+  /*-------------------------- SPI2 clock source configuration -------------------*/
+  if (((PeriphClkInit->PeriphClockSelection) & RCC_PERIPHCLK_SPI2) == RCC_PERIPHCLK_SPI2)
+  {
+    /* Check the parameters */
+    assert_param(IS_RCC_SPI2CLKSOURCE(PeriphClkInit->Spi2ClockSelection));
+
+    /* Configure the SPI2 clock source */
+    __HAL_RCC_SPI2_CONFIG(PeriphClkInit->Spi2ClockSelection);
+  }
+#endif
 
 #if defined (LPTIM2)
   /*-------------------------- LPTIM2 clock source configuration -------------------*/
@@ -228,6 +288,28 @@ HAL_StatusTypeDef HAL_RCCEx_PeriphCLKConfig(const RCC_PeriphCLKInitTypeDef *Peri
     }
   }
 
+#if defined (USB_OTG_HS)
+  /*-------------------------- USB OTG HS PHY clock source configuration ---------*/
+  if (((PeriphClkInit->PeriphClockSelection) & RCC_PERIPHCLK_USBOTGHSPHY) == RCC_PERIPHCLK_USBOTGHSPHY)
+  {
+    /* Check the parameters */
+    assert_param(IS_RCC_USBOTGHSPHYCLKSOURCE(PeriphClkInit->UsbOtgHsPhyClockSelection));
+
+    /* Configure the OTG_HS clock source */
+    __HAL_RCC_USB_OTG_HS_PHY_CONFIG(PeriphClkInit->UsbOtgHsPhyClockSelection);
+
+    if ((PeriphClkInit->UsbOtgHsPhyClockSelection == RCC_USBOTGHSPHYCLKSOURCE_PLL1P) ||
+        (PeriphClkInit->UsbOtgHsPhyClockSelection == RCC_USBOTGHSPHYCLKSOURCE_PLL1P_DIV2))
+    {
+      /* Enable PLL1 PCLK output */
+      __HAL_RCC_PLL1CLKOUT_ENABLE(RCC_PLL1_PCLK);
+    }
+    else
+    {
+      /* Do nothing ; for misra 15.7 error only */
+    }
+  }
+#endif
 
 #if defined (RCC_CCIPR2_ASSEL)
   /*-------------------------- AS clock source configuration -------------------*/
@@ -238,6 +320,20 @@ HAL_StatusTypeDef HAL_RCCEx_PeriphCLKConfig(const RCC_PeriphCLKInitTypeDef *Peri
 
     /* Configure the AS clock source */
     __HAL_RCC_AUDIOSYNC_CONFIG(PeriphClkInit->AudioSyncClockSelection);
+
+    if (PeriphClkInit->AudioSyncClockSelection == RCC_ASCLKSOURCE_PLL1P)
+    {
+      /* Enable PLL1 PCLK output */
+      __HAL_RCC_PLL1CLKOUT_ENABLE(RCC_PLL1_PCLK);
+    }
+    else if (PeriphClkInit->AudioSyncClockSelection == RCC_ASCLKSOURCE_PLL1Q)
+    {
+      __HAL_RCC_PLL1CLKOUT_ENABLE(RCC_PLL1_QCLK);
+    }
+    else
+    {
+      /* Do nothing ; for misra 15.7 error only */
+    }
   }
 #endif
 
@@ -339,15 +435,17 @@ HAL_StatusTypeDef HAL_RCCEx_PeriphCLKConfig(const RCC_PeriphCLKInitTypeDef *Peri
       /* Check if a backup domain reset is required */
       if (tmpreg2 != RCC_RTCCLKSOURCE_DISABLE)
       {
+#if defined(RCC_LSI2_SUPPORT)
         /* Save BDCR2 content */
         tmpreg2 = RCC->BDCR2;
-
+#endif /* RCC_LSI2_SUPPORT */
         /* RTC Clock selection can be changed only if the Backup Domain is reset */
         __HAL_RCC_BACKUPRESET_FORCE();
         __HAL_RCC_BACKUPRESET_RELEASE();
-
+#if defined(RCC_LSI2_SUPPORT)
         /* Restore previously saved BDCR2 */
         RCC->BDCR2 = tmpreg2;
+#endif /* RCC_LSI2_SUPPORT */
       }
 
       /* Apply new RTC clock source selection */
@@ -392,6 +490,12 @@ HAL_StatusTypeDef HAL_RCCEx_PeriphCLKConfig(const RCC_PeriphCLKInitTypeDef *Peri
 
     /* Configure the RADIO Sleep Timer clock source */
     __HAL_RCC_RADIOSLPTIM_CONFIG(PeriphClkInit->RadioSlpTimClockSelection);
+
+    /* Check configuration validity as under Backup domain access control */
+    if (__HAL_RCC_GET_RADIOSLPTIM_SOURCE() != PeriphClkInit->RadioSlpTimClockSelection)
+    {
+      return HAL_ERROR;
+    }
   }
 
   return HAL_OK;
@@ -426,9 +530,25 @@ void HAL_RCCEx_GetPeriphCLKConfig(RCC_PeriphCLKInitTypeDef  *PeriphClkInit)
   PeriphClkInit->Usart2ClockSelection = (tmpreg & RCC_CCIPR1_USART2SEL);
 #endif
 
+#if defined (USART3)
+  /* Get the USART3 clock source ---------------------------------------------*/
+  PeriphClkInit->Usart2ClockSelection = (tmpreg & RCC_CCIPR1_USART3SEL);
+#endif
 
+#if defined (I2C2)
+  /* Get the I2C2 clock source ---------------------------------------------*/
+  PeriphClkInit->I2c2ClockSelection = (tmpreg & RCC_CCIPR1_I2C2SEL);
+#endif
 
+#if defined (I2C4)
+  /* Get the I2C4 clock source ---------------------------------------------*/
+  PeriphClkInit->I2c4ClockSelection = (tmpreg & RCC_CCIPR1_I2C4SEL);
+#endif
 
+#if defined (SPI2)
+  /* Get the SPI2 clock source ---------------------------------------------*/
+  PeriphClkInit->Spi2ClockSelection = (tmpreg & RCC_CCIPR1_SPI2SEL);
+#endif
 
 #if defined (I2C1)
   /* Get the I2C1 clock source -----------------------------------------------*/
@@ -462,6 +582,10 @@ void HAL_RCCEx_GetPeriphCLKConfig(RCC_PeriphCLKInitTypeDef  *PeriphClkInit)
   /* Get the RNG clock source ------------------------------------------------*/
   PeriphClkInit->RngClockSelection = (tmpreg & RCC_CCIPR2_RNGSEL);
 
+#if defined (USB_OTG_HS)
+  /* Get the USB OTG HS PHY clock source -------------------------------------*/
+  PeriphClkInit->UsbOtgHsPhyClockSelection = (tmpreg & RCC_CCIPR2_OTGHSSEL);
+#endif
 
 #if defined (RCC_CCIPR2_ASSEL)
   /* Get the Audio sync clock source -----------------------------------------*/
@@ -504,13 +628,28 @@ void HAL_RCCEx_GetPeriphCLKConfig(RCC_PeriphCLKInitTypeDef  *PeriphClkInit)
   *         This parameter can be one of the following values:
   *            @arg @ref RCC_PERIPHCLK_USART1 USART1 peripheral clock
   *            @arg @ref RCC_PERIPHCLK_USART2 USART2 peripheral clock (*)
+#if defined (USART3)
+  *            @arg @ref RCC_PERIPHCLK_USART3 USART3 peripheral clock (*)
+#endif
   *            @arg @ref RCC_PERIPHCLK_I2C1 I2C1 peripheral clock (*)
+#if defined (I2C2)
+  *            @arg @ref RCC_PERIPHCLK_I2C2 I2C2 peripheral clock (*)
+#endif
+#if defined (I2C4)
+  *            @arg @ref RCC_PERIPHCLK_I2C4 I2C4 peripheral clock (*)
+#endif
+#if defined (SPI2)
+  *            @arg @ref RCC_PERIPHCLK_SPI2 SPI2 peripheral clock (*)
+#endif
   *            @arg @ref RCC_PERIPHCLK_LPTIM2 LPTIM2 peripheral clock (*)
   *            @arg @ref RCC_PERIPHCLK_SPI1 SPI1 peripheral clock (*)
   *            @arg @ref RCC_PERIPHCLK_SYSTICK SYSTICK peripheral clock
   *            @arg @ref RCC_PERIPHCLK_TIMIC TIMIC peripheral clock
   *            @arg @ref RCC_PERIPHCLK_SAI1 SAI1 peripheral clock (*)
   *            @arg @ref RCC_PERIPHCLK_RNG RNG peripheral clock
+#if defined (USB_OTG_HS)
+  *            @arg @ref RCC_PERIPHCLK_USBOTGHSPHY USBOTGHSPHY peripheral clock (*)
+#endif
   *            @arg @ref RCC_PERIPHCLK_AUDIOSYNC AUDIOSYNC peripheral clock (*)
   *            @arg @ref RCC_PERIPHCLK_LPUART1 LPUART1 peripheral clock
   *            @arg @ref RCC_PERIPHCLK_SPI3 SPI3 peripheral clock
@@ -518,6 +657,7 @@ void HAL_RCCEx_GetPeriphCLKConfig(RCC_PeriphCLKInitTypeDef  *PeriphClkInit)
   *            @arg @ref RCC_PERIPHCLK_LPTIM1 LPTIM1 peripheral clock
   *            @arg @ref RCC_PERIPHCLK_ADC ADC4 peripheral clock
   *            @arg @ref RCC_PERIPHCLK_RTC RTC peripheral clock
+  *            @arg @ref RCC_PERIPHCLK_RADIOST RADIO sleep timer clock
   * @note   (*) Peripherals are not available on all devices
   * @retval Frequency in Hz
   */
@@ -589,6 +729,35 @@ uint32_t HAL_RCCEx_GetPeriphCLKFreq(uint32_t PeriphClk)
       break;
 #endif
 
+#if defined (USART3)
+    case RCC_PERIPHCLK_USART3:
+      /* Get the current USART3 source */
+      srcclk = __HAL_RCC_GET_USART3_SOURCE();
+
+      if (srcclk == RCC_USART3CLKSOURCE_PCLK1)
+      {
+        frequency = HAL_RCC_GetPCLK1Freq();
+      }
+      else if (srcclk == RCC_USART3CLKSOURCE_SYSCLK)
+      {
+        frequency = HAL_RCC_GetSysClockFreq();
+      }
+      else if (srcclk == RCC_USART3CLKSOURCE_HSI)
+      {
+        if (HAL_IS_BIT_SET(RCC->CR, RCC_CR_HSIRDY))
+        {
+          frequency = HSI_VALUE;
+        }
+      }
+      else
+      {
+        if (HAL_IS_BIT_SET(RCC->BDCR1, RCC_BDCR1_LSERDY))
+        {
+          frequency = LSE_VALUE;
+        }
+      }
+      break;
+#endif
 
 #if defined(I2C1)
     case RCC_PERIPHCLK_I2C1:
@@ -617,7 +786,86 @@ uint32_t HAL_RCCEx_GetPeriphCLKFreq(uint32_t PeriphClk)
       break;
 #endif
 
+#if defined(I2C2)
+    case RCC_PERIPHCLK_I2C2:
+      /* Get the current I2C2 source */
+      srcclk = __HAL_RCC_GET_I2C2_SOURCE();
 
+      if (srcclk == RCC_I2C2CLKSOURCE_PCLK1)
+      {
+        frequency = HAL_RCC_GetPCLK1Freq();
+      }
+      else if (srcclk == RCC_I2C2CLKSOURCE_SYSCLK)
+      {
+        frequency = HAL_RCC_GetSysClockFreq();
+      }
+      else if (srcclk == RCC_I2C2CLKSOURCE_HSI)
+      {
+        if (HAL_IS_BIT_SET(RCC->CR, RCC_CR_HSIRDY))
+        {
+          frequency = HSI_VALUE;
+        }
+      }
+      else
+      {
+        /* Do nothing ; for misra 15.7 error only */
+      }
+      break;
+#endif
+
+#if defined(I2C4)
+    case RCC_PERIPHCLK_I2C4:
+      /* Get the current I2C4 source */
+      srcclk = __HAL_RCC_GET_I2C4_SOURCE();
+
+      if (srcclk == RCC_I2C4CLKSOURCE_PCLK1)
+      {
+        frequency = HAL_RCC_GetPCLK1Freq();
+      }
+      else if (srcclk == RCC_I2C4CLKSOURCE_SYSCLK)
+      {
+        frequency = HAL_RCC_GetSysClockFreq();
+      }
+      else if (srcclk == RCC_I2C4CLKSOURCE_HSI)
+      {
+        if (HAL_IS_BIT_SET(RCC->CR, RCC_CR_HSIRDY))
+        {
+          frequency = HSI_VALUE;
+        }
+      }
+      else
+      {
+        /* Do nothing ; for misra 15.7 error only */
+      }
+      break;
+#endif
+
+#if defined(SPI2)
+    case RCC_PERIPHCLK_SPI2:
+      /* Get the current SPI1 kernel source */
+      srcclk = __HAL_RCC_GET_SPI2_SOURCE();
+
+      if (srcclk == RCC_SPI2CLKSOURCE_PCLK1)
+      {
+        frequency = HAL_RCC_GetPCLK1Freq();
+      }
+      else if (srcclk == RCC_SPI2CLKSOURCE_SYSCLK)
+      {
+        frequency = HAL_RCC_GetSysClockFreq();
+      }
+      else if (srcclk == RCC_SPI2CLKSOURCE_HSI)
+      {
+        if (HAL_IS_BIT_SET(RCC->CR, RCC_CR_HSIRDY))
+        {
+          frequency = HSI_VALUE;
+        }
+      }
+      else
+      {
+        /* Do nothing ; for misra 15.7 error only */
+      }
+      break;
+#endif
 
 #if defined(LPTIM2)
     case RCC_PERIPHCLK_LPTIM2:
@@ -738,7 +986,14 @@ uint32_t HAL_RCCEx_GetPeriphCLKFreq(uint32_t PeriphClk)
       }
       else
       {
+#if defined (STM32WBA62xx) || defined (STM32WBA63xx) || defined (STM32WBA64xx) || defined (STM32WBA65xx)
+        if (HAL_IS_BIT_SET(RCC->CR, RCC_CR_HSIRDY))
+        {
+          frequency = HSI_VALUE/4U;
+        }
+#else
         /* Do nothing ; for misra 15.7 error only */
+#endif
       }
       break;
 
@@ -839,6 +1094,35 @@ uint32_t HAL_RCCEx_GetPeriphCLKFreq(uint32_t PeriphClk)
       }
       break;
 
+#if defined (USB_OTG_HS)
+    case RCC_PERIPHCLK_USBOTGHSPHY:
+      /* Get the current USBOTGHSPHY source */
+      srcclk = __HAL_RCC_GET_USB_OTG_HS_PHY_SOURCE();
+
+      if (srcclk == RCC_USBOTGHSPHYCLKSOURCE_HSE)
+      {
+        if (HAL_IS_BIT_SET(RCC->CR, RCC_CR_HSERDY))
+        {
+          frequency = HSE_VALUE;
+        }
+      }
+      else if (srcclk == RCC_USBOTGHSPHYCLKSOURCE_PLL1P)
+      {
+        frequency = HAL_RCC_GetPLL1PFreq();
+      }
+      else if (srcclk == RCC_USBOTGHSPHYCLKSOURCE_HSE_DIV2)
+      {
+        if (HAL_IS_BIT_SET(RCC->CR, RCC_CR_HSERDY))
+        {
+          frequency = (HSE_VALUE >> 1);
+        }
+      }
+      else
+      {
+        frequency = (HAL_RCC_GetPLL1PFreq() >> 1);
+      }
+      break;
+#endif
 
 #if defined (RCC_CCIPR2_ASSEL)
     case RCC_PERIPHCLK_AUDIOSYNC:
@@ -1191,7 +1475,7 @@ void HAL_RCCEx_DisableLSCO(void)
 
 /**
   * @brief  Set HSE trimming value
-  * @param  Trimming  specifies the HSE trimmign value.
+  * @param  Trimming  specifies the HSE trimming value.
   *          This parameter should be below 0x3F.
   * @retval None
   */
@@ -1205,7 +1489,7 @@ void HAL_RCCEx_HSESetTrimming(uint32_t Trimming)
 
 /**
   * @brief  Get HSE trimming value
-  * @retval The programmed HSE trimmign value
+  * @retval The programmed HSE trimming value
   */
 uint32_t HAL_RCCEx_HSEGetTrimming(void)
 {
@@ -1232,7 +1516,7 @@ void HAL_RCCEx_LSESetTrimming(uint32_t Trimming)
 
 /**
   * @brief  Get LSE trimming value
-  * @retval The programmed LSE trimmign value
+  * @retval The programmed LSE trimming value
   */
 uint32_t HAL_RCCEx_LSEGetTrimming(void)
 {
@@ -1347,6 +1631,120 @@ uint32_t HAL_RCCEx_GetRadioBusClockReadiness(void)
 /**
   * @}
   */
+
+#if defined(RCC_CCIPR2_ASSEL)
+/** @defgroup RCCEx_Exported_Functions_Group4 Radio clock management functions
+  *  @brief  Radio clock management functions
+  *
+@verbatim
+ ===============================================================================
+                ##### Extended radio clock management functions  #####
+ ===============================================================================
+    [..]
+    This subsection provides a set of functions allowing to control the
+    audio-synchronization-related parameters.
+@endverbatim
+  * @{
+  */
+
+/**
+  * @brief  Enable the Audio Synchronization counter and kernel clock
+  * @retval None
+  */
+void HAL_RCCEx_EnableAudioSyncClock(void)
+{
+  SET_BIT(RCC->ASCR, RCC_ASCR_CEN);
+}
+
+/**
+  * @brief  Disable the Audio Synchronization counter and kernel clock
+  * @retval None
+  */
+void HAL_RCCEx_DisableAudioSyncClock(void)
+{
+  CLEAR_BIT(RCC->ASCR, RCC_ASCR_CEN);
+}
+
+/**
+  * @brief  Set Audio Synchronization Configuration
+  * @param  pConf pointer to an RCC_AudioSyncConfigTypeDef structure that
+  *         contains the configuration information for the Audio Synchronization
+  * @retval None
+  */
+HAL_StatusTypeDef HAL_RCCEx_SetConfigAudioSync(const RCC_AudioSyncConfigTypeDef *pConf)
+{
+  /* Check the parameters */
+  assert_param(pConf != (void *)NULL);
+  assert_param(IS_RCC_AUDIOSYNC_CAPTUREPRESCALER(pConf->CapturePrescaler));
+  assert_param(IS_RCC_AUDIOSYNC_CLOCKPRESCALER(pConf->ClockPrescaler));
+  assert_param(IS_RCC_AUDIOSYNC_AUTORELOAD(pConf->AutoReloadValue));
+  assert_param(IS_RCC_AUDIOSYNC_COMPARE(pConf->CompareValue));
+
+  /* Set ASCR register value */
+  RCC->ASCR = (((pConf->CapturePrescaler) << RCC_ASCR_CPS_Pos) & \
+               ((pConf->ClockPrescaler) << RCC_ASCR_PSC_Pos));
+
+  /* Set Auto Reload value */
+  RCC->ASARR = ((pConf->AutoReloadValue) << RCC_ASARR_AR_Pos);
+
+  /* Set Compare value */
+  RCC->ASCOR = ((pConf->CompareValue) << RCC_ASCOR_CO_Pos);
+
+  return HAL_OK;
+}
+
+/**
+  * @brief  Configure the pConf according to the internal
+  *         RCC configuration registers.
+  * @param  pConf pointer to an RCC_AudioSyncConfigTypeDef
+  *         structure that will be configured.
+  * @retval None
+  */
+void HAL_RCCEx_GetConfigAudioSync(RCC_AudioSyncConfigTypeDef *pConf)
+{
+  uint32_t regvalue;
+
+  /* Check the parameters */
+  assert_param(pConf != (void *)NULL);
+
+  /* Get Audio ASCR register */
+  regvalue = RCC->ASCR;
+
+  /* Get Capture prescaler value */
+  pConf->CapturePrescaler = ((regvalue & RCC_ASCR_CPS) >> RCC_ASCR_CPS_Pos);
+
+  /* Get Clock prescaler value */
+  pConf->ClockPrescaler = ((regvalue & RCC_ASCR_PSC) >> RCC_ASCR_PSC_Pos);
+
+  /* Get Auto Reload value */
+  pConf->AutoReloadValue = ((RCC->ASARR & RCC_ASCAR_CA) >> RCC_ASCAR_CA_Pos);
+
+  /* Get Compare value */
+  pConf->CompareValue = ((RCC->ASCOR & RCC_ASCOR_CO) >> RCC_ASCOR_CO_Pos);
+}
+
+/**
+  * @brief  Get AudioSync Counter value
+  * @retval The Counter value
+  */
+uint32_t HAL_RCCEx_GetAudioSyncCounterValue(void)
+{
+  return ((RCC->ASCNTR & RCC_ASCNTR_CNT) >> RCC_ASCNTR_CNT_Pos);
+}
+
+/**
+  * @brief  Get AudioSync Capture value
+  * @retval The programmed Capture value
+  */
+uint32_t HAL_RCCEx_GetAudioSyncCaptureValue(void)
+{
+  return ((RCC->ASCAR & RCC_ASCAR_CA) >> RCC_ASCAR_CA_Pos);
+}
+
+/**
+  * @}
+  */
+#endif /* RCC_CCIPR2_ASSEL */
 
 /**
   * @}

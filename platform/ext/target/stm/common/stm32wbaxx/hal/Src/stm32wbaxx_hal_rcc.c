@@ -14,10 +14,9 @@
   * Copyright (c) 2022 STMicroelectronics.
   * All rights reserved.
   *
-  * This software component is licensed by ST under BSD 3-Clause license,
-  * the "License"; You may not use this file except in compliance with the
-  * License. You may obtain a copy of the License at:
-  *                        opensource.org/licenses/BSD-3-Clause
+  * This software is licensed under terms that can be found in the LICENSE file
+  * in the root directory of this software component.
+  * If no LICENSE file comes with this software, it is provided AS-IS.
   *
   ******************************************************************************
   @verbatim
@@ -1579,11 +1578,11 @@ void HAL_RCC_NMI_IRQHandler(void)
   /* Check RCC CSSF interrupt flag  */
   if (__HAL_RCC_GET_IT(RCC_IT_CSS))
   {
-    /* RCC Clock Security System interrupt user callback */
-    HAL_RCC_CSSCallback();
-
     /* Clear RCC CSS pending bit */
     __HAL_RCC_CLEAR_IT(RCC_IT_CSS);
+
+    /* RCC Clock Security System interrupt user callback */
+    HAL_RCC_CSSCallback();
   }
 }
 
@@ -1635,6 +1634,14 @@ uint32_t HAL_RCC_GetResetSource(void)
 /**
   * @brief  Configure the RCC item attribute(s).
   * @note   Available attributes are to secure items and set RCC as privileged.
+  * @note   As the privileged attributes concern either all secure or all
+  *         non-secure RCC resources accesses and not each RCC individual items
+  *         access attribute, the application must ensure that the privilege
+  *         access attribute configurations are coherent amongst the security
+  *         level set on RCC individual items so not to overwrite a previous
+  *         more restricted access rule (consider either all secure and/or all
+  *         non-secure RCC resources accesses by privileged-only transactions or
+  *         privileged and unprivileged transactions).
   * @param  Item Item(s) to set attributes on.
   *         This parameter can be a one or a combination of @ref RCC_items
   * @param  Attributes specifies the RCC secure/privilege attributes.

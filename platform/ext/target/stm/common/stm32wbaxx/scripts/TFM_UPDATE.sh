@@ -31,8 +31,8 @@ BINPATH_NSPE="$SCRIPTPATH/image_signing/scripts"
 PATH="/C/Program Files/STMicroelectronics/STM32Cube/STM32CubeProgrammer/bin/":$PATH
 stm32programmercli="STM32_Programmer_CLI"
 # part ot be updated according to flash_layout.h
-slot0=0xc00c400
-slot1=0xc038400
+slot0=
+slot1=
 its=
 sst=
 nvcounter=
