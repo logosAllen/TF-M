@@ -18,10 +18,9 @@
   * Copyright (c) 2022 STMicroelectronics.
   * All rights reserved.
   *
-  * This software component is licensed by ST under BSD 3-Clause license,
-  * the "License"; You may not use this file except in compliance with the
-  * License. You may obtain a copy of the License at:
-  *                        opensource.org/licenses/BSD-3-Clause
+  * This software is licensed under terms that can be found in the LICENSE file
+  * in the root directory of this software component.
+  * If no LICENSE file comes with this software, it is provided AS-IS.
   *
   **********************************************************************************************************************
   @verbatim
@@ -581,10 +580,12 @@ HAL_StatusTypeDef HAL_DMAEx_List_Init(DMA_HandleTypeDef *const hdma)
   assert_param(IS_DMA_TCEM_LINKEDLIST_EVENT_MODE(hdma->InitLinkedList.TransferEventMode));
   assert_param(IS_DMA_LINKEDLIST_MODE(hdma->InitLinkedList.LinkedListMode));
   /* Check DMA channel instance */
+#if defined(GPDMA1)
   if (IS_GPDMA_INSTANCE(hdma->Instance) != 0U)
   {
     assert_param(IS_DMA_LINK_ALLOCATED_PORT(hdma->InitLinkedList.LinkAllocatedPort));
   }
+#endif /* GPDMA1 */
 
   /* Allocate lock resource */
   __HAL_UNLOCK(hdma);
@@ -637,8 +638,7 @@ HAL_StatusTypeDef HAL_DMAEx_List_DeInit(DMA_HandleTypeDef *const hdma)
 #if defined (DMA_PRIVCFGR_PRIV0)
   /* Get DMA instance */
   DMA_TypeDef *p_dma_instance;
-#endif /* defined (DMA_PRIVCFGR_PRIV0) */
-
+#endif /* DMA_PRIVCFGR_PRIV0 */
   /* Get tick number */
   uint32_t tickstart = HAL_GetTick();
 
@@ -654,8 +654,7 @@ HAL_StatusTypeDef HAL_DMAEx_List_DeInit(DMA_HandleTypeDef *const hdma)
 #if defined (DMA_PRIVCFGR_PRIV0)
   /* Get DMA instance */
   p_dma_instance = GET_DMA_INSTANCE(hdma);
-#endif /* defined (DMA_PRIVCFGR_PRIV0) */
-
+#endif /* DMA_PRIVCFGR_PRIV0 */
   /* Disable the selected DMA Channel */
   __HAL_DMA_DISABLE(hdma);
 
@@ -688,12 +687,12 @@ HAL_StatusTypeDef HAL_DMAEx_List_DeInit(DMA_HandleTypeDef *const hdma)
 #if defined (DMA_PRIVCFGR_PRIV0)
   /* Clear privilege attribute */
   CLEAR_BIT(p_dma_instance->PRIVCFGR, (1UL << (GET_DMA_CHANNEL(hdma) & 0x1FU)));
-#endif /* defined (DMA_PRIVCFGR_PRIV0) */
+#endif /* DMA_PRIVCFGR_PRIV0 */
 
 #if defined (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U)
   /* Clear secure attribute */
   CLEAR_BIT(p_dma_instance->SECCFGR, (1UL << (GET_DMA_CHANNEL(hdma) & 0x1FU)));
-#endif /* defined (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U) */
+#endif /* (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U) */
 
   /* Clear all flags */
   __HAL_DMA_CLEAR_FLAG(hdma, (DMA_FLAG_TC | DMA_FLAG_HT | DMA_FLAG_DTE | DMA_FLAG_ULE | DMA_FLAG_USE | DMA_FLAG_SUSP |
@@ -1024,6 +1023,7 @@ HAL_StatusTypeDef HAL_DMAEx_List_BuildNode(DMA_NodeConfTypeDef const *const pNod
   assert_param(IS_DMA_MODE(pNodeConfig->Init.Mode));
 
   /* Check DMA channel parameters */
+#if defined(GPDMA1)
   if ((pNodeConfig->NodeType & DMA_CHANNEL_TYPE_GPDMA) == DMA_CHANNEL_TYPE_GPDMA)
   {
     assert_param(IS_DMA_BURST_LENGTH(pNodeConfig->Init.SrcBurstLength));
@@ -1031,6 +1031,7 @@ HAL_StatusTypeDef HAL_DMAEx_List_BuildNode(DMA_NodeConfTypeDef const *const pNod
     assert_param(IS_DMA_DATA_EXCHANGE(pNodeConfig->DataHandlingConfig.DataExchange));
     assert_param(IS_DMA_TRANSFER_ALLOCATED_PORT(pNodeConfig->Init.TransferAllocatedPort));
   }
+#endif /* GPDMA1 */
 
   /* Check DMA channel trigger parameters */
   assert_param(IS_DMA_TRIGGER_POLARITY(pNodeConfig->TriggerConfig.TriggerPolarity));
@@ -1044,7 +1045,7 @@ HAL_StatusTypeDef HAL_DMAEx_List_BuildNode(DMA_NodeConfTypeDef const *const pNod
 #if defined (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U)
   assert_param(IS_DMA_ATTRIBUTES(pNodeConfig->SrcSecure));
   assert_param(IS_DMA_ATTRIBUTES(pNodeConfig->DestSecure));
-#endif /* defined (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U) */
+#endif /* (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U) */
 
   /* Build the DMA channel node */
   DMA_List_BuildNode(pNodeConfig, pNode);
@@ -3166,6 +3167,7 @@ HAL_StatusTypeDef HAL_DMAEx_List_UnLinkQ(DMA_HandleTypeDef *const hdma)
       (+) The HAL_DMAEx_ConfigDataHandling() function allows to configure DMA channel data handling.
               (++) GPDMA data handling : byte-based reordering, packing/unpacking, padding/truncation, sign extension
                                          and left/right alignment.
+              (++) LPDMA data handling : byte-based padding/truncation, sign extension and left/right alignment.
 
       (+) The HAL_DMAEx_ConfigTrigger() function allows to configure DMA channel HW triggers.
 
@@ -3193,13 +3195,21 @@ HAL_StatusTypeDef HAL_DMAEx_ConfigDataHandling(DMA_HandleTypeDef *const hdma,
 
   /* Check the parameters */
   assert_param(IS_DMA_DATA_ALIGNMENT(pConfigDataHandling->DataAlignment));
+#if defined(GPDMA1)
   assert_param(IS_DMA_DATA_EXCHANGE(pConfigDataHandling->DataExchange));
+#endif /* GPDMA1 */
 
   /* Check DMA channel state */
   if (hdma->State == HAL_DMA_STATE_READY)
   {
+#if defined(GPDMA1)
     MODIFY_REG(hdma->Instance->CTR1, (DMA_CTR1_DHX | DMA_CTR1_DBX | DMA_CTR1_SBX | DMA_CTR1_PAM),
                (pConfigDataHandling->DataAlignment | pConfigDataHandling->DataExchange));
+#endif /* GPDMA1 */
+#if defined(LPDMA1)
+    MODIFY_REG(hdma->Instance->CTR1, DMA_CTR1_PAM_0, pConfigDataHandling->DataAlignment);
+#endif /* LPDMA1 */
+
   }
   else
   {
@@ -3443,6 +3453,7 @@ HAL_StatusTypeDef HAL_DMAEx_Resume(DMA_HandleTypeDef *const hdma)
   * @{
   */
 
+#if defined(GPDMA1)
 /**
   * @brief  Get and returns the DMA channel FIFO level.
   * @param  hdma : Pointer to a DMA_HandleTypeDef structure that contains the configuration information for the
@@ -3453,6 +3464,8 @@ uint32_t HAL_DMAEx_GetFifoLevel(DMA_HandleTypeDef const *const hdma)
 {
   return ((hdma->Instance->CSR & DMA_CSR_FIFOL) >> DMA_CSR_FIFOL_Pos);
 }
+#endif /* GPDMA1 */
+
 /**
   * @}
   */
@@ -3481,13 +3494,20 @@ static void DMA_List_Init(DMA_HandleTypeDef const *const hdma)
   tmpreg = hdma->InitLinkedList.Priority | hdma->InitLinkedList.LinkStepMode;
 
   /* Check DMA channel instance */
+#if defined(GPDMA1)
   if (IS_GPDMA_INSTANCE(hdma->Instance) != 0U)
   {
     tmpreg |= hdma->InitLinkedList.LinkAllocatedPort;
   }
+#endif /* GPDMA1 */
 
   /* Write DMA Channel Control Register (CCR) */
+#if defined(GPDMA1)
   MODIFY_REG(hdma->Instance->CCR, DMA_CCR_PRIO | DMA_CCR_LAP | DMA_CCR_LSM, tmpreg);
+#endif /* GPDMA1 */
+#if defined(LPDMA1)
+  MODIFY_REG(hdma->Instance->CCR, DMA_CCR_PRIO | DMA_CCR_LSM, tmpreg);
+#endif /* LPDMA1 */
 
   /* Write DMA Channel Control Register (CTR1) */
   WRITE_REG(hdma->Instance->CTR1, 0U);
@@ -3539,9 +3559,10 @@ static void DMA_List_BuildNode(DMA_NodeConfTypeDef const *const pNodeConfig,
   {
     pNode->LinkRegisters[NODE_CTR1_DEFAULT_OFFSET] |= DMA_CTR1_DSEC;
   }
-#endif /* defined (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U) */
+#endif /* (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U) */
 
   /* Add parameters related to DMA configuration */
+#if defined(GPDMA1)
   if ((pNodeConfig->NodeType & DMA_CHANNEL_TYPE_GPDMA) == DMA_CHANNEL_TYPE_GPDMA)
   {
     /* Prepare DMA channel transfer register (CTR1) value */
@@ -3550,6 +3571,7 @@ static void DMA_List_BuildNode(DMA_NodeConfTypeDef const *const pNodeConfig,
        (((pNodeConfig->Init.DestBurstLength - 1U) << DMA_CTR1_DBL_1_Pos) & DMA_CTR1_DBL_1)    |
        (((pNodeConfig->Init.SrcBurstLength - 1U) << DMA_CTR1_SBL_1_Pos) & DMA_CTR1_SBL_1));
   }
+#endif /* GPDMA1 */
   /*********************************************************************************** CTR1 register value is updated */
 
 
@@ -3561,11 +3583,14 @@ static void DMA_List_BuildNode(DMA_NodeConfTypeDef const *const pNodeConfig,
   /* Check for memory to peripheral transfer */
   if ((pNodeConfig->Init.Direction) == DMA_MEMORY_TO_PERIPH)
   {
-    /* Check for GPDMA */
+#if defined(GPDMA1)
     if ((pNodeConfig->NodeType & DMA_CHANNEL_TYPE_GPDMA) == DMA_CHANNEL_TYPE_GPDMA)
     {
+#endif /* GPDMA1 */
+#if defined(GPDMA1)
       pNode->LinkRegisters[NODE_CTR2_DEFAULT_OFFSET] |= DMA_CTR2_DREQ;
     }
+#endif /* GPDMA1 */
   }
   /* Memory to memory transfer */
   else if ((pNodeConfig->Init.Direction) == DMA_MEMORY_TO_MEMORY)
@@ -3604,6 +3629,10 @@ static void DMA_List_BuildNode(DMA_NodeConfTypeDef const *const pNodeConfig,
   pNode->LinkRegisters[NODE_CDAR_DEFAULT_OFFSET] = pNodeConfig->DstAddress;
   /*********************************************************************************** CDAR register value is updated */
 
+  /* Update CLLR register value *************************************************************************************/
+  /* Reset CLLR Register value : channel linked-list address register offset */
+  pNode->LinkRegisters[NODE_CLLR_LINEAR_DEFAULT_OFFSET] = 0U;
+  /********************************************************************************* CLLR register value is cleared */
 
   /* Update node information value ************************************************************************************/
   /* Set node information */
@@ -3634,6 +3663,7 @@ static void DMA_List_GetNodeConfig(DMA_NodeConfTypeDef *const pNodeConfig,
   pNodeConfig->Init.DestInc                     = pNode->LinkRegisters[NODE_CTR1_DEFAULT_OFFSET]   & DMA_CTR1_DINC;
   pNodeConfig->Init.SrcDataWidth                = pNode->LinkRegisters[NODE_CTR1_DEFAULT_OFFSET]   & DMA_CTR1_SDW_LOG2;
   pNodeConfig->Init.DestDataWidth               = pNode->LinkRegisters[NODE_CTR1_DEFAULT_OFFSET]   & DMA_CTR1_DDW_LOG2;
+#if defined(GPDMA1)
   pNodeConfig->Init.SrcBurstLength              = ((pNode->LinkRegisters[NODE_CTR1_DEFAULT_OFFSET] &
                                                     DMA_CTR1_SBL_1) >> DMA_CTR1_SBL_1_Pos) + 1U;
   pNodeConfig->Init.DestBurstLength             = ((pNode->LinkRegisters[NODE_CTR1_DEFAULT_OFFSET] &
@@ -3642,6 +3672,8 @@ static void DMA_List_GetNodeConfig(DMA_NodeConfTypeDef *const pNodeConfig,
                                                   (DMA_CTR1_SAP | DMA_CTR1_DAP);
   pNodeConfig->DataHandlingConfig.DataExchange  = pNode->LinkRegisters[NODE_CTR1_DEFAULT_OFFSET]   &
                                                   (DMA_CTR1_SBX | DMA_CTR1_DBX | DMA_CTR1_DHX);
+#endif /* GPDMA1 */
+
   pNodeConfig->DataHandlingConfig.DataAlignment = pNode->LinkRegisters[NODE_CTR1_DEFAULT_OFFSET]   & DMA_CTR1_PAM;
 #if defined (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U)
   if ((pNode->LinkRegisters[NODE_CTR1_DEFAULT_OFFSET] & DMA_CTR1_SSEC) != 0U)
@@ -3661,7 +3693,7 @@ static void DMA_List_GetNodeConfig(DMA_NodeConfTypeDef *const pNodeConfig,
   {
     pNodeConfig->DestSecure = DMA_CHANNEL_DEST_NSEC;
   }
-#endif /* defined (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U) */
+#endif /* (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U) */
   /*********************************************************************************** CTR1 fields values are updated */
 
 
@@ -3675,6 +3707,7 @@ static void DMA_List_GetNodeConfig(DMA_NodeConfTypeDef *const pNodeConfig,
   {
     pNodeConfig->Init.Request   = pNode->LinkRegisters[NODE_CTR2_DEFAULT_OFFSET] & DMA_CTR2_REQSEL;
 
+#if defined(GPDMA1)
     if ((pNode->LinkRegisters[NODE_CTR2_DEFAULT_OFFSET] & DMA_CTR2_DREQ) != 0U)
     {
       pNodeConfig->Init.Direction = DMA_MEMORY_TO_PERIPH;
@@ -3683,6 +3716,10 @@ static void DMA_List_GetNodeConfig(DMA_NodeConfTypeDef *const pNodeConfig,
     {
       pNodeConfig->Init.Direction = DMA_PERIPH_TO_MEMORY;
     }
+#endif /* GPDMA1 */
+#if defined(LPDMA1)
+    pNodeConfig->Init.Direction = DMA_MEMORY_TO_PERIPH;
+#endif /* LPDMA1 */
   }
 
   pNodeConfig->Init.BlkHWRequest              = (pNode->LinkRegisters[NODE_CTR2_DEFAULT_OFFSET] & DMA_CTR2_BREQ);
@@ -4072,7 +4109,7 @@ static void DMA_List_ConvertNodeToStatic(uint32_t ContextNodeAddr,
   uint32_t contextnode_reg_counter = 0U;
   uint32_t cllr_idx;
   uint32_t cllr_mask;
-  DMA_NodeTypeDef *context_node = (DMA_NodeTypeDef *)ContextNodeAddr;
+  const DMA_NodeTypeDef *context_node = (DMA_NodeTypeDef *)ContextNodeAddr;
   DMA_NodeTypeDef *current_node = (DMA_NodeTypeDef *)CurrentNodeAddr;
   uint32_t update_link[NODE_MAXIMUM_SIZE] = {DMA_CLLR_UT1, DMA_CLLR_UT2, DMA_CLLR_UB1, DMA_CLLR_USA,
                                              DMA_CLLR_UDA, DMA_CLLR_ULL

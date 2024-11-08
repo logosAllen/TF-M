@@ -9,10 +9,9 @@
   * Copyright (c) 2022 STMicroelectronics.
   * All rights reserved.
   *
-  * This software component is licensed by ST under BSD 3-Clause license,
-  * the "License"; You may not use this file except in compliance with the
-  * License. You may obtain a copy of the License at:
-  *                        opensource.org/licenses/BSD-3-Clause
+  * This software is licensed under terms that can be found in the LICENSE file
+  * in the root directory of this software component.
+  * If no LICENSE file comes with this software, it is provided AS-IS.
   *
   ******************************************************************************
   */
@@ -134,7 +133,7 @@ static ErrorStatus UTILS_PLL_IsBusy(void);
   */
 
 /**
-  * @brief  This function configures the Cortex-M SysTick source to have 1ms time base.
+  * @brief  This function configures the Cortex-M SysTick source to have 1ms time base with HCLK as SysTick clock source.
   * @note   When a RTOS is used, it is recommended to avoid changing the Systick
   *         configuration by calling this function, for a delay use rather osDelay RTOS service.
   * @param  HCLKFrequency HCLK frequency in Hz
@@ -148,16 +147,58 @@ void LL_Init1msTick(uint32_t HCLKFrequency)
 }
 
 /**
-  * @brief  This function provides accurate delay (in milliseconds) based
+  * @brief  This function configures the Cortex-M SysTick source to have 1ms time base with HCLK/8 as SysTick clock source.
+  * @note   When a RTOS is used, it is recommended to avoid changing the Systick
+  *         configuration by calling this function, for a delay use rather osDelay RTOS service.
+  * @param  HCLKFrequency HCLK frequency in Hz
+  * @retval None
+  */
+void LL_Init1msTick_HCLK_Div8(uint32_t HCLKFrequency)
+{
+  /* Configure the SysTick to have  1ms time base with HCLK/8 as SysTick clock source */
+  SysTick->LOAD = (uint32_t)((HCLKFrequency / 8000U) - 1UL);
+  SysTick->VAL = 0UL;
+  SysTick->CTRL = SysTick_CTRL_ENABLE_Msk;
+}
+
+/**
+  * @brief  This function configures the Cortex-M SysTick source to have 1ms time base with LSE as SysTick clock source.
+  * @note   When a RTOS is used, it is recommended to avoid changing the Systick
+  *         configuration by calling this function, for a delay use rather osDelay RTOS service.
+  * @retval None
+  */
+void LL_Init1msTick_LSE(void)
+{
+  /* Configure the SysTick to have  1ms time base with LSE as SysTick clock source */
+  SysTick->LOAD = (uint32_t)((LSE_VALUE / 1000U) - 1UL);
+  SysTick->VAL = 0UL;
+  SysTick->CTRL = SysTick_CTRL_ENABLE_Msk;
+}
+
+/**
+  * @brief  This function configures the Cortex-M SysTick source to have 1ms time base with LSI as SysTick clock source.
+  * @note   When a RTOS is used, it is recommended to avoid changing the Systick
+  *         configuration by calling this function, for a delay use rather osDelay RTOS service.
+  * @retval None
+  */
+void LL_Init1msTick_LSI(void)
+{
+  /* Configure the SysTick to have  1ms time base with LSI as SysTick clock source */
+  SysTick->LOAD = (uint32_t)((LSI_VALUE / 1000U) - 1UL);
+  SysTick->VAL = 0UL;
+  SysTick->CTRL = SysTick_CTRL_ENABLE_Msk;
+}
+
+/**
+  * @brief  This function provides minimum delay (in milliseconds) based
   *         on SysTick counter flag
   * @note   When a RTOS is used, it is recommended to avoid using blocking delay
   *         and use rather osDelay service.
   * @note   To respect 1ms timebase, user should call @ref LL_Init1msTick function which
   *         will configure Systick to 1ms
-  * @param  Delay specifies the delay time length, in milliseconds.
+  * @param  Delay specifies the minimum delay time length, in milliseconds.
   * @retval None
   */
-
 void LL_mDelay(uint32_t Delay)
 {
   __IO uint32_t  tmp = SysTick->CTRL;  /* Clear the COUNTFLAG first */

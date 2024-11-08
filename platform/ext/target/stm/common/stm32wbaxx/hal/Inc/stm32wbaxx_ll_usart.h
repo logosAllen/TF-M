@@ -9,10 +9,9 @@
   * Copyright (c) 2022 STMicroelectronics.
   * All rights reserved.
   *
-  * This software component is licensed by ST under BSD 3-Clause license,
-  * the "License"; You may not use this file except in compliance with the
-  * License. You may obtain a copy of the License at:
-  *                        opensource.org/licenses/BSD-3-Clause
+  * This software is licensed under terms that can be found in the LICENSE file
+  * in the root directory of this software component.
+  * If no LICENSE file comes with this software, it is provided AS-IS.
   *
   ******************************************************************************
   */
@@ -32,7 +31,7 @@ extern "C" {
   * @{
   */
 
-#if defined(USART1) || defined(USART2)
+#if defined(USART1) || defined(USART2) || defined(USART3)
 
 /** @defgroup USART_LL USART
   * @{
@@ -57,6 +56,10 @@ static const uint32_t USART_PRESCALER_TAB[] =
   32UL,
   64UL,
   128UL,
+  256UL,
+  256UL,
+  256UL,
+  256UL,
   256UL
 };
 /**
@@ -4418,9 +4421,9 @@ __STATIC_INLINE uint32_t LL_USART_GetTriggerPolarity(const USART_TypeDef *USARTx
   *         @arg @ref  LL_USART_EXTI_LINE6_TRG
   *         @arg @ref  LL_USART_EXTI_LINE9_TRG
   *         @arg @ref  LL_USART_LPTIM1_OUT_TRG
-  *         @arg @ref  LL_USART_LPTIM2_OUT_TRG (only available of STM32WBA52xx, STM32WBA54xx and STM32WBA55xx)
-  *         @arg @ref  LL_USART_COMP1_OUT_TRG (only available of STM32WBA54xx and STM32WBA55xx)
-  *         @arg @ref  LL_USART_COMP2_OUT_TRG (only available of STM32WBA54xx and STM32WBA55xx)
+  *         @arg @ref  LL_USART_LPTIM2_OUT_TRG (not available on all devices)
+  *         @arg @ref  LL_USART_COMP1_OUT_TRG (not available on all devices)
+  *         @arg @ref  LL_USART_COMP2_OUT_TRG (not available on all devices)
   *         @arg @ref  LL_USART_RTC_ALRA_TRG
   *         @arg @ref  LL_USART_RTC_WUT_TRG
   * @retval None
@@ -4442,9 +4445,9 @@ __STATIC_INLINE void LL_USART_SetSelectedTrigger(USART_TypeDef *USARTx, uint32_t
   *         @arg @ref  LL_USART_EXTI_LINE6_TRG
   *         @arg @ref  LL_USART_EXTI_LINE9_TRG
   *         @arg @ref  LL_USART_LPTIM1_OUT_TRG
-  *         @arg @ref  LL_USART_LPTIM2_OUT_TRG (only available of STM32WBA52xx, STM32WBA54xx and STM32WBA55xx)
-  *         @arg @ref  LL_USART_COMP1_OUT_TRG (only available of STM32WBA54xx and STM32WBA55xx)
-  *         @arg @ref  LL_USART_COMP2_OUT_TRG (only available of STM32WBA54xx and STM32WBA55xx)
+  *         @arg @ref  LL_USART_LPTIM2_OUT_TRG (not available on all devices)
+  *         @arg @ref  LL_USART_COMP1_OUT_TRG (not available on all devices)
+  *         @arg @ref  LL_USART_COMP2_OUT_TRG (not available on all devices)
   *         @arg @ref  LL_USART_RTC_ALRA_TRG
   *         @arg @ref  LL_USART_RTC_WUT_TRG
   */
@@ -4479,7 +4482,7 @@ void        LL_USART_ClockStructInit(LL_USART_ClockInitTypeDef *USART_ClockInitS
   * @}
   */
 
-#endif /* USART1 || USART2 */
+#endif /* USART1 || USART2 || USART3 */
 
 /**
   * @}

@@ -11,10 +11,9 @@
   * Copyright (c) 2022 STMicroelectronics.
   * All rights reserved.
   *
-  * This software component is licensed by ST under BSD 3-Clause license,
-  * the "License"; You may not use this file except in compliance with the
-  * License. You may obtain a copy of the License at:
-  *                        opensource.org/licenses/BSD-3-Clause
+  * This software is licensed under terms that can be found in the LICENSE file
+  * in the root directory of this software component.
+  * If no LICENSE file comes with this software, it is provided AS-IS.
   *
   ******************************************************************************
   @verbatim
@@ -26,8 +25,8 @@
     used by the PPP peripheral drivers and the user to start using the HAL.
     [..]
     The HAL contains two APIs' categories:
-         (+) Common HAL APIs
-         (+) Services HAL APIs
+         (+) Common HAL APIs (Version, Init, Tick)
+         (+) Services HAL APIs (DBGMCU, SYSCFG)
 
   @endverbatim
   ******************************************************************************
@@ -49,21 +48,26 @@
 
 /* Private typedef -----------------------------------------------------------*/
 /* Private define ------------------------------------------------------------*/
+#if defined(VREFBUF)
+#define VREFBUF_TIMEOUT_VALUE   10U   /* 10 ms (to be confirmed) */
+#endif /* VREFBUF */
+
 /* Private macros ------------------------------------------------------------*/
 /* Private variables ---------------------------------------------------------*/
+/* Private function prototypes -----------------------------------------------*/
+
 /* Exported variables --------------------------------------------------------*/
 
 /** @defgroup HAL_Exported_Variables HAL Exported Variables
   * @{
   */
 __IO uint32_t uwTick;
-uint32_t uwTickPrio   = (1UL << __NVIC_PRIO_BITS); /* Invalid PRIO */
+uint32_t uwTickPrio            = (1UL << __NVIC_PRIO_BITS); /* Invalid priority */
 HAL_TickFreqTypeDef uwTickFreq = HAL_TICK_FREQ_DEFAULT;  /* 1KHz */
 /**
   * @}
   */
 
-/* Private function prototypes -----------------------------------------------*/
 /* Exported functions --------------------------------------------------------*/
 
 /** @defgroup HAL_Exported_Functions HAL Exported Functions
@@ -78,11 +82,10 @@ HAL_TickFreqTypeDef uwTickFreq = HAL_TICK_FREQ_DEFAULT;  /* 1KHz */
               ##### Initialization and de-initialization functions #####
  ===============================================================================
     [..]  This section provides functions allowing to:
-      (+) Initializes the Flash interface the NVIC allocation and initial clock
-          configuration. It initializes the systick also when timeout is needed
-          and the backup domain when enabled.
-      (+) De-Initializes common part of the HAL.
-      (+) Configure The time base source to have 1ms time base with a dedicated
+      (+) Initialize the Flash interface the NVIC allocation and initial time base
+          clock configuration.
+      (+) De-initialize common part of the HAL.
+      (+) Configure the time base source to have 1ms time base with a dedicated
           Tick interrupt priority.
         (++) SysTick timer is used by default as source of time base, but user
              can eventually implement his proper time base source (a general purpose
@@ -111,8 +114,8 @@ HAL_TickFreqTypeDef uwTickFreq = HAL_TICK_FREQ_DEFAULT;  /* 1KHz */
   * @note   HAL_Init() function is called at the beginning of program after reset and before
   *         the clock configuration.
   *
-  * @note   In the default implementation the System Timer (Systick) is used as source of time base.
-  *         The Systick configuration is based on HSI clock, as HSI is the clock
+  * @note   In the default implementation the System Timer (SysTick) is used as source of time base.
+  *         The SysTick configuration is based on HSI clock, as HSI is the clock
   *         used after a system Reset and the NVIC configuration is set to Priority group 4.
   *         Once done, time base tick starts incrementing: the tick variable counter is incremented
   *         each 1ms in the SysTick_Handler() interrupt handler.
@@ -132,6 +135,9 @@ HAL_StatusTypeDef HAL_Init(void)
   /* Ensure time base clock coherency */
   SystemCoreClockUpdate();
 
+  /* Select HCLK as SysTick clock source */
+  HAL_SYSTICK_CLKSourceConfig(SYSTICK_CLKSOURCE_HCLK);
+
   /* Initialize 1ms tick time base (default SysTick based on HSI clock after Reset) */
   if (HAL_InitTick(TICK_INT_PRIORITY) != HAL_OK)
   {
@@ -146,8 +152,8 @@ HAL_StatusTypeDef HAL_Init(void)
 }
 
 /**
-  * @brief  This function de-Initializes common part of the HAL and stops the systick.
-  *         This function is optional.
+  * @brief De-initialize common part of the HAL and stop the source of time base.
+  * @note This function is optional.
   * @retval HAL status
   */
 HAL_StatusTypeDef HAL_DeInit(void)
@@ -182,29 +188,29 @@ HAL_StatusTypeDef HAL_DeInit(void)
 }
 
 /**
-  * @brief  Initializes the MSP.
+  * @brief  Initialize the MSP.
   * @retval None
   */
 __weak void HAL_MspInit(void)
 {
-  /* NOTE : This function Should not be modified, when the callback is needed,
+  /* NOTE : This function should not be modified, when the callback is needed,
             the HAL_MspInit could be implemented in the user file
    */
 }
 
 /**
-  * @brief  DeInitializes the MSP.
+  * @brief  DeInitialize the MSP.
   * @retval None
   */
 __weak void HAL_MspDeInit(void)
 {
-  /* NOTE : This function Should not be modified, when the callback is needed,
+  /* NOTE : This function should not be modified, when the callback is needed,
             the HAL_MspDeInit could be implemented in the user file
    */
 }
 
 /**
-  * @brief This function configures the source of the time base.
+  * @brief This function configures the source of the time base:
   *        The time source is configured to have 1ms time base with a dedicated
   *        Tick interrupt priority.
   * @note This function is called  automatically at the beginning of program after
@@ -216,33 +222,64 @@ __weak void HAL_MspDeInit(void)
   *       than the peripheral interrupt. Otherwise the caller ISR process will be blocked.
   *       The function is declared as __weak  to be overwritten  in case of other
   *       implementation  in user file.
-  * @param TickPriority: Tick interrupt priority.
+  * @param TickPriority  Tick interrupt priority.
   * @retval HAL status
   */
 __weak HAL_StatusTypeDef HAL_InitTick(uint32_t TickPriority)
 {
+  uint32_t ticknumber = 0U;
+  uint32_t systicksel;
+
   /* Check uwTickFreq for MisraC 2012 (even if uwTickFreq is a enum type that don't take the value zero)*/
   if ((uint32_t)uwTickFreq == 0UL)
   {
     return HAL_ERROR;
   }
 
-  /* Configure the SysTick to have interrupt in 1ms time basis*/
-  if (HAL_SYSTICK_Config(SystemCoreClock / (1000UL / (uint32_t)uwTickFreq)) > 0U)
+  /* Check Clock source to calculate the tickNumber */
+  if(READ_BIT(SysTick->CTRL, SysTick_CTRL_CLKSOURCE_Msk) == SysTick_CTRL_CLKSOURCE_Msk)
+  {
+    /* HCLK selected as SysTick clock source */
+    ticknumber = SystemCoreClock / (1000UL / (uint32_t)uwTickFreq);
+  }
+  else
+  {
+    systicksel = __HAL_RCC_GET_SYSTICK_SOURCE();
+    switch (systicksel)
+    {
+      /* HCLK_DIV8 selected as SysTick clock source */
+      case RCC_SYSTICKCLKSOURCE_HCLK_DIV8:
+        /* Calculate tick value */
+        ticknumber = (SystemCoreClock / (8000UL / (uint32_t)uwTickFreq));
+        break;
+
+      /* LSI selected as SysTick clock source */
+      case RCC_SYSTICKCLKSOURCE_LSI:
+        /* Calculate tick value */
+        ticknumber = (LSI_VALUE / (1000UL / (uint32_t)uwTickFreq));
+        break;
+
+      /* LSE selected as SysTick clock source */
+      case RCC_SYSTICKCLKSOURCE_LSE:
+        /* Calculate tick value */
+        ticknumber = (LSE_VALUE / (1000UL / (uint32_t)uwTickFreq));
+        break;
+
+      default:
+        /* Nothing to do */
+        break;
+    }
+  }
+
+  /* Configure the SysTick */
+  if (HAL_SYSTICK_Config(ticknumber) > 0U)
   {
     return HAL_ERROR;
   }
 
   /* Configure the SysTick IRQ priority */
-  if (TickPriority < (1UL << __NVIC_PRIO_BITS))
-  {
-    HAL_NVIC_SetPriority(SysTick_IRQn, TickPriority, 0U);
-    uwTickPrio = TickPriority;
-  }
-  else
-  {
-    return HAL_ERROR;
-  }
+  HAL_NVIC_SetPriority(SysTick_IRQn, TickPriority, 0U);
+  uwTickPrio = TickPriority;
 
   /* Return function status */
   return HAL_OK;
@@ -252,7 +289,7 @@ __weak HAL_StatusTypeDef HAL_InitTick(uint32_t TickPriority)
   * @}
   */
 
-/** @defgroup HAL_Group2 HAL Control functions
+/** @defgroup HAL_Exported_Functions_Group2 HAL Control functions
   *  @brief    HAL Control functions
   *
 @verbatim
@@ -267,9 +304,6 @@ __weak HAL_StatusTypeDef HAL_InitTick(uint32_t TickPriority)
       (+) Get the HAL API driver version
       (+) Get the device identifier
       (+) Get the device revision identifier
-      (+) Enable/Disable Debug module during SLEEP mode
-      (+) Enable/Disable Debug module during STOP mode
-      (+) Enable/Disable Debug module during STANDBY mode
 
 @endverbatim
   * @{
@@ -279,7 +313,7 @@ __weak HAL_StatusTypeDef HAL_InitTick(uint32_t TickPriority)
   * @brief This function is called to increment a global variable "uwTick"
   *        used as application time base.
   * @note In the default implementation, this variable is incremented each 1ms
-  *       in Systick ISR.
+  *       in SysTick ISR.
   * @note This function is declared as __weak to be overwritten in case of other
   *      implementations in user file.
   * @retval None
@@ -290,7 +324,7 @@ __weak void HAL_IncTick(void)
 }
 
 /**
-  * @brief Provides a tick value in millisecond.
+  * @brief Provide a tick value in millisecond.
   * @note This function is declared as __weak to be overwritten in case of other
   *       implementations in user file.
   * @retval tick value
@@ -310,22 +344,29 @@ uint32_t HAL_GetTickPrio(void)
 }
 
 /**
-  * @brief Set new tick Freq.
-  * @retval Status
+  * @brief Set new tick frequency.
+  * @param Freq tick frequency
+  * @retval HAL status
   */
 HAL_StatusTypeDef HAL_SetTickFreq(HAL_TickFreqTypeDef Freq)
 {
   HAL_StatusTypeDef status  = HAL_OK;
-  assert_param(IS_TICKFREQ(Freq));
+  HAL_TickFreqTypeDef prevTickFreq;
 
   if (uwTickFreq != Freq)
   {
+    /* Back up uwTickFreq frequency */
+    prevTickFreq = uwTickFreq;
+
+    /* Update uwTickFreq global variable used by HAL_InitTick() */
+    uwTickFreq = Freq;
+
     /* Apply the new tick Freq  */
     status = HAL_InitTick(uwTickPrio);
-
-    if (status == HAL_OK)
+    if (status != HAL_OK)
     {
-      uwTickFreq = Freq;
+      /* Restore previous tick frequency */
+      uwTickFreq = prevTickFreq;
     }
   }
 
@@ -402,7 +443,7 @@ __weak void HAL_ResumeTick(void)
 }
 
 /**
-  * @brief  Returns the HAL revision
+  * @brief  Return the HAL revision.
   * @retval version : 0xXYZR (8bits for each decimal, R for RC)
   */
 uint32_t HAL_GetHalVersion(void)
@@ -411,16 +452,16 @@ uint32_t HAL_GetHalVersion(void)
 }
 
 /**
-  * @brief  Returns the device revision identifier.
+  * @brief  Return the device revision identifier.
   * @retval Device revision identifier
   */
 uint32_t HAL_GetREVID(void)
 {
-  return ((DBGMCU->IDCODE & DBGMCU_IDCODE_REV_ID) >> 16);
+  return ((DBGMCU->IDCODE & DBGMCU_IDCODE_REV_ID) >> DBGMCU_IDCODE_REV_ID_Pos);
 }
 
 /**
-  * @brief  Returns the device identifier.
+  * @brief  Return the device identifier.
   * @retval Device identifier
   */
 uint32_t HAL_GetDEVID(void)
@@ -457,7 +498,6 @@ uint32_t HAL_GetUIDw2(void)
 /**
   * @}
   */
-
 
 /** @defgroup HAL_Exported_Functions_Group3 HAL Debug functions
   *  @brief    HAL Debug functions
@@ -523,6 +563,16 @@ void HAL_DBGMCU_DisableDBGStandbyMode(void)
  ===============================================================================
     [..]  This section provides functions allowing to:
       (+) Enable/Disable the I/O analog switch voltage booster
+      (+) Configure the Voltage reference buffer
+      (+) Enable/Disable the Voltage reference buffer
+      (+) Enable/Disbale the OTG PHY
+      (+) Configure the OTG PHY power down
+      (+) Select the OTG PHY reference clock
+      (+) Configure the OTG PHY disconnect/squelch threshold
+      (+) Configure the OTG PHY transmitter pre-emphasis current
+      (+) Enable/Disable the compensation cell
+      (+) Get the compensation cell ready status
+      (+) Configure/Get the code selection for the compensation cell
 
 @endverbatim
   * @{
@@ -535,7 +585,7 @@ void HAL_DBGMCU_DisableDBGStandbyMode(void)
   */
 void HAL_SYSCFG_EnableIOAnalogSwitchBooster(void)
 {
-  SET_BIT(SYSCFG->CFGR1, SYSCFG_CFGR1_BOOSTEN);
+  MODIFY_REG(SYSCFG->CFGR1, (SYSCFG_CFGR1_BOOSTEN | SYSCFG_CFGR1_ANASWVDD), SYSCFG_CFGR1_BOOSTEN);
 }
 
 /**
@@ -546,6 +596,327 @@ void HAL_SYSCFG_EnableIOAnalogSwitchBooster(void)
 void HAL_SYSCFG_DisableIOAnalogSwitchBooster(void)
 {
   CLEAR_BIT(SYSCFG->CFGR1, SYSCFG_CFGR1_BOOSTEN);
+}
+
+/**
+  * @brief  Enable the I/O analog switch supplied by VDD
+  * @note   To be used when I/O analog switch voltage booster is not enabled
+  * @retval None
+  */
+void HAL_SYSCFG_EnableIOAnalogSwitchVdd(void)
+{
+  MODIFY_REG(SYSCFG->CFGR1, (SYSCFG_CFGR1_BOOSTEN | SYSCFG_CFGR1_ANASWVDD), SYSCFG_CFGR1_ANASWVDD);
+}
+
+/**
+  * @brief  Disable the I/O analog switch supplied by VDD
+  * @retval None
+  */
+void HAL_SYSCFG_DisableIOAnalogSwitchVdd(void)
+{
+  CLEAR_BIT(SYSCFG->CFGR1, SYSCFG_CFGR1_ANASWVDD);
+}
+
+#ifdef VREFBUF
+/**
+  * @brief Configure the internal voltage reference buffer voltage scale.
+  * @param  VoltageScaling: specifies the output voltage to achieve
+  *          This parameter can be one of the following values:
+  *            @arg SYSCFG_VREFBUF_VOLTAGE_SCALE0: VREF_OUT1 around 1.5 V.
+  *                                                This requires VDDA equal to or higher than 1.8 V.
+  *            @arg SYSCFG_VREFBUF_VOLTAGE_SCALE1: VREF_OUT1 around 1.8 V.
+  *                                                This requires VDDA equal to or higher than 2.1 V.
+  *            @arg SYSCFG_VREFBUF_VOLTAGE_SCALE2: VREF_OUT1 around 2.048 V.
+  *                                                This requires VDDA equal to or higher than 2.4 V.
+  *            @arg SYSCFG_VREFBUF_VOLTAGE_SCALE3: VREF_OUT1 around 2.5 V.
+  *                                                This requires VDDA equal to or higher than 2.8 V.
+  * @retval None
+  */
+void HAL_SYSCFG_VREFBUF_VoltageScalingConfig(uint32_t VoltageScaling)
+{
+  /* Check the parameters */
+  assert_param(IS_SYSCFG_VREFBUF_VOLTAGE_SCALE(VoltageScaling));
+
+  MODIFY_REG(VREFBUF->CSR, VREFBUF_CSR_VRS, VoltageScaling);
+}
+
+/**
+  * @brief Configure the internal voltage reference buffer high impedance mode.
+  * @param  Mode: specifies the high impedance mode
+  *          This parameter can be one of the following values:
+  *            @arg SYSCFG_VREFBUF_HIGH_IMPEDANCE_DISABLE: VREF+ pin is internally connect to VREFINT output.
+  *            @arg SYSCFG_VREFBUF_HIGH_IMPEDANCE_ENABLE: VREF+ pin is high impedance.
+  * @retval None
+  */
+void HAL_SYSCFG_VREFBUF_HighImpedanceConfig(uint32_t Mode)
+{
+  /* Check the parameters */
+  assert_param(IS_SYSCFG_VREFBUF_HIGH_IMPEDANCE(Mode));
+
+  MODIFY_REG(VREFBUF->CSR, VREFBUF_CSR_HIZ, Mode);
+}
+
+/**
+  * @brief  Tune the Internal Voltage Reference buffer (VREFBUF).
+  * @retval None
+  */
+void HAL_SYSCFG_VREFBUF_TrimmingConfig(uint32_t TrimmingValue)
+{
+  /* Check the parameters */
+  assert_param(IS_SYSCFG_VREFBUF_TRIMMING(TrimmingValue));
+
+  MODIFY_REG(VREFBUF->CCR, VREFBUF_CCR_TRIM, TrimmingValue);
+}
+
+/**
+  * @brief  Enable the Internal Voltage Reference buffer (VREFBUF).
+  * @retval HAL_OK/HAL_TIMEOUT
+  */
+HAL_StatusTypeDef HAL_SYSCFG_EnableVREFBUF(void)
+{
+  uint32_t  tickstart;
+
+  SET_BIT(VREFBUF->CSR, VREFBUF_CSR_ENVR);
+
+  /* Get Start Tick*/
+  tickstart = HAL_GetTick();
+
+  /* VRR detection is only available when bit HIZ is cleared */
+  if (READ_BIT(VREFBUF->CSR, VREFBUF_CSR_HIZ) == 0UL)
+  {
+    /* Wait for VRR bit  */
+    while (READ_BIT(VREFBUF->CSR, VREFBUF_CSR_VRR) == 0UL)
+    {
+      if ((HAL_GetTick() - tickstart) > VREFBUF_TIMEOUT_VALUE)
+      {
+        return HAL_TIMEOUT;
+      }
+    }
+  }
+
+  return HAL_OK;
+}
+
+/**
+  * @brief  Disable the Internal Voltage Reference buffer (VREFBUF).
+  *
+  * @retval None
+  */
+void HAL_SYSCFG_DisableVREFBUF(void)
+{
+  CLEAR_BIT(VREFBUF->CSR, VREFBUF_CSR_ENVR);
+}
+#endif /* VREFBUF */
+
+#ifdef SYSCFG_OTGHSPHYCR_EN
+/**
+  * @brief  Enable the OTG PHY .
+  * @param  OTGPHYConfig Defines the OTG PHY configuration.
+            This parameter can be one of @ref SYSCFG_OTG_PHY_Enable
+  * @retval None
+  */
+void HAL_SYSCFG_EnableOTGPHY(uint32_t OTGPHYConfig)
+{
+  /* Check the parameter */
+  assert_param(IS_SYSCFG_OTGPHY_CONFIG(OTGPHYConfig));
+
+  MODIFY_REG(SYSCFG->OTGHSPHYCR, SYSCFG_OTGHSPHYCR_EN, OTGPHYConfig);
+}
+
+/**
+  * @brief  Set the OTG PHY Power Down config.
+  * @param  PowerDownConfig Defines the OTG PHY Power down configuration.
+            This parameter can be one of @ref SYSCFG_OTG_PHY_PowerDown
+  * @retval None
+  */
+void HAL_SYSCFG_SetOTGPHYPowerDownConfig(uint32_t PowerDownConfig)
+{
+  /* Check the parameter */
+  assert_param(IS_SYSCFG_OTGPHY_POWERDOWN_CONFIG(PowerDownConfig));
+
+  MODIFY_REG(SYSCFG->OTGHSPHYCR, SYSCFG_OTGHSPHYCR_PDCTRL, PowerDownConfig);
+}
+
+/**
+  * @brief  Set the OTG PHY reference clock selection.
+  * @param  RefClkSelection Defines the OTG PHY reference clock selection.
+            This parameter can be one of the @ref SYSCFG_OTG_PHY_RefenceClockSelection
+  * @retval None
+  */
+void HAL_SYSCFG_SetOTGPHYReferenceClockSelection(uint32_t RefClkSelection)
+{
+  /* Check the parameter */
+  assert_param(IS_SYSCFG_OTGPHY_REFERENCE_CLOCK(RefClkSelection));
+
+  MODIFY_REG(SYSCFG->OTGHSPHYCR, SYSCFG_OTGHSPHYCR_CLKSEL, RefClkSelection);
+}
+
+/**
+  * @brief  Set the OTG PHY Disconnect Threshold.
+  * @param  DisconnectThreshold Defines the voltage level for the threshold used to detect a disconnect event.
+            This parameter can be one of the @ref SYSCFG_OTG_PHYTUNER_DisconnectThreshold
+  * @retval None
+  */
+void HAL_SYSCFG_SetOTGPHYDisconnectThreshold(uint32_t DisconnectThreshold)
+{
+  /* Check the parameter */
+  assert_param(IS_SYSCFG_OTGPHY_DISCONNECT(DisconnectThreshold));
+
+  MODIFY_REG(SYSCFG->OTGHSPHYTUNER2, SYSCFG_OTGHSPHYTUNER2_COMPDISTUNE, DisconnectThreshold);
+}
+
+/**
+  * @brief  Set the OTG PHY Squelch Threshold.
+  * @param  SquelchThreshold Defines the voltage level.
+            This parameter can be onez of the @ref SYSCFG_OTG_PHYTUNER_SquelchThreshold
+
+  * @retval None
+  */
+void HAL_SYSCFG_SetOTGPHYSquelchThreshold(uint32_t SquelchThreshold)
+{
+  /* Check the parameter */
+  assert_param(IS_SYSCFG_OTGPHY_SQUELCH(SquelchThreshold));
+
+  MODIFY_REG(SYSCFG->OTGHSPHYTUNER2, SYSCFG_OTGHSPHYTUNER2_SQRXTUNE, SquelchThreshold);
+}
+
+/**
+  * @brief  Set the OTG PHY transmitter pre-emphasis current.
+  * @param  PreemphasisCurrent Defines the current configuration.
+            This parameter can be one of the @ref SYSCFG_OTG_PHYTUNER_PreemphasisCurrent
+
+  * @retval None
+  */
+void HAL_SYSCFG_SetOTGPHYPreemphasisCurrent(uint32_t PreemphasisCurrent)
+{
+  /* Check the parameter */
+  assert_param(IS_SYSCFG_OTGPHY_PREEMPHASIS(PreemphasisCurrent));
+
+  MODIFY_REG(SYSCFG->OTGHSPHYTUNER2, SYSCFG_OTGHSPHYTUNER2_TXPREEMPAMPTUNE, PreemphasisCurrent);
+}
+#endif /* SYSCFG_OTGHSPHYCR_EN */
+
+/**
+  * @brief  Enable the compensation cell
+  * @param  Selection specifies the concerned compensation cell
+  *         This parameter can the combination of the following values:
+  *            @arg SYSCFG_IO_CELL Compensation cell for the VDD I/O power rail
+  *            @arg SYSCFG_IO2_CELL Compensation cell for the VDDIO2 I/O power rail
+  * @retval None
+  */
+void HAL_SYSCFG_EnableCompensationCell(uint32_t Selection)
+{
+  /* Check the parameter */
+  assert_param(IS_SYSCFG_COMPENSATION_CELL(Selection));
+
+  SET_BIT(SYSCFG->CCCSR, Selection);
+}
+
+/**
+  * @brief  Disable the compensation cell
+  * @param  Selection specifies the concerned compensation cell
+  *         This parameter can the combination of the following values:
+  *            @arg SYSCFG_IO_CELL Compensation cell for the VDD I/O power rail
+  *            @arg SYSCFG_IO2_CELL Compensation cell for the VDDIO2 I/O power rail
+  * @retval None
+  */
+void HAL_SYSCFG_DisableCompensationCell(uint32_t Selection)
+{
+  /* Check the parameter */
+  assert_param(IS_SYSCFG_COMPENSATION_CELL(Selection));
+
+  MODIFY_REG(SYSCFG->CCCSR, Selection, 0U);
+}
+
+/**
+  * @brief  Get the compensation cell ready status
+  * @param  Selection specifies the concerned compensation cell
+  *         This parameter can one of the following values:
+  *            @arg SYSCFG_IO_CELL_READY Compensation cell for the VDD I/O power rail
+  *            @arg SYSCFG_IO2_CELL_READY Compensation cell for the VDDIO2 I/O power rail
+  * @retval Ready status (1 or 0)
+  */
+uint32_t HAL_SYSCFG_GetCompensationCellReadyStatus(uint32_t Selection)
+{
+  /* Check the parameter */
+  assert_param(IS_SYSCFG_COMPENSATION_CELL_READY(Selection));
+
+  return (((SYSCFG->CCCSR & Selection) == 0U) ? 0UL : 1UL);
+}
+
+/**
+  * @brief  Configure the code selection for the compensation cell
+  * @param  Selection specifies the concerned compensation cell
+  *         This parameter can one of the following values:
+  *            @arg SYSCFG_IO_CELL Compensation cell for the VDD I/O power rail
+  *            @arg SYSCFG_IO2_CELL Compensation cell for the VDDIO2 I/O power rail
+  * @param  Code code selection to be applied for the I/O compensation cell
+  *         This parameter can be one of the following values:
+  *            @arg SYSCFG_IO_CELL_CODE  Code from the cell (available in the SYSCFG_CCVR)
+  *            @arg SYSCFG_IO_REGISTER_CODE Code from the compensation cell code register (SYSCFG_CCCR)
+  * @param  NmosValue In case SYSCFG_IO_REGISTER_CODE is selected, it  provides the Nmos value
+  *                   to apply in range 0 to 15 else this parameter is not used
+  * @param  PmosValue In case SYSCFG_IO_REGISTER_CODE is selected, it  provides the Pmos value
+  *                   to apply in range 0 to 15 else this parameter is not used
+  * @retval None
+  */
+void HAL_SYSCFG_ConfigCompensationCell(uint32_t Selection, uint32_t Code, uint32_t NmosValue, uint32_t PmosValue)
+{
+  uint32_t offset;
+
+  /* Check the parameters */
+  assert_param(IS_SYSCFG_COMPENSATION_CELL(Selection));
+  assert_param(IS_SYSCFG_COMPENSATION_CELL_CODE(Code));
+
+  if (Code == SYSCFG_IO_REGISTER_CODE)
+  {
+    /* Check the parameters */
+    assert_param(IS_SYSCFG_COMPENSATION_CELL_NMOS_VALUE(NmosValue));
+    assert_param(IS_SYSCFG_COMPENSATION_CELL_PMOS_VALUE(PmosValue));
+
+    offset = ((Selection == SYSCFG_IO_CELL) ? 0U : 8U);
+
+    MODIFY_REG(SYSCFG->CCCR, (0xFFU << offset), ((NmosValue << offset) | (PmosValue << (offset + 4U))));
+  }
+
+  MODIFY_REG(SYSCFG->CCCSR, (Selection << 1U), (Code << (POSITION_VAL(Selection) + 1U)));
+}
+
+/**
+  * @brief  Get the code selection for the compensation cell
+  * @param  Selection specifies the concerned compensation cell
+  *         This parameter can one of the following values:
+  *            @arg SYSCFG_IO_CELL Compensation cell for the VDD I/O power rail
+  *            @arg SYSCFG_IO2_CELL Compensation cell for the VDDIO2 I/O power rail
+  * @param  pCode pointer code selection
+  *         This parameter can be one of the following values:
+  *            @arg SYSCFG_IO_CELL_CODE  Code from the cell (available in the SYSCFG_CCVR)
+  *            @arg SYSCFG_IO_REGISTER_CODE Code from the compensation cell code register (SYSCFG_CCCR)
+  * @param  pNmosValue pointer to the Nmos value in range 0 to 15
+  * @param  pPmosValue pointer to the Pmos value in range 0 to 15
+  * @retval  HAL_OK (all values available) or HAL_ERROR (check parameters)
+  */
+HAL_StatusTypeDef HAL_SYSCFG_GetCompensationCell(uint32_t Selection, uint32_t *pCode, uint32_t *pNmosValue,
+                                              uint32_t *pPmosValue)
+{
+  uint32_t reg;
+  uint32_t offset;
+  HAL_StatusTypeDef status = HAL_ERROR;
+
+  /* Check parameters */
+  if ((pCode != NULL) && (pNmosValue != NULL) && (pPmosValue != NULL))
+  {
+    *pCode = ((SYSCFG->CCCSR & (Selection << 1U)) == 0U) ? SYSCFG_IO_CELL_CODE : SYSCFG_IO_REGISTER_CODE;
+
+    reg = (*pCode == SYSCFG_IO_CELL_CODE) ? (SYSCFG->CCVR) : (SYSCFG->CCCR);
+    offset = ((Selection == SYSCFG_IO_CELL) ? 0U : 8U);
+
+    *pNmosValue = ((reg >> offset) & 0xFU);
+    *pPmosValue = ((reg >> (offset + 4U)) & 0xFU);
+
+    status = HAL_OK;
+  }
+  return status;
 }
 
 /**
@@ -621,9 +992,8 @@ HAL_StatusTypeDef HAL_SYSCFG_GetLock(uint32_t *pItem)
   * @}
   */
 
-#if defined (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U)
 
-
+#if defined(SYSCFG_SECCFGR_SYSCFGSEC)
 /** @defgroup HAL_Exported_Functions_Group6 HAL SYSCFG attributes management functions
   *  @brief SYSCFG attributes management functions.
   *
@@ -636,6 +1006,7 @@ HAL_StatusTypeDef HAL_SYSCFG_GetLock(uint32_t *pItem)
   * @{
   */
 
+#if defined (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U)
 /**
   * @brief  Configure the SYSCFG item attribute(s).
   * @note   Available attributes are to secure SYSCFG items, so this function is
@@ -669,6 +1040,8 @@ void HAL_SYSCFG_ConfigAttributes(uint32_t Item, uint32_t Attributes)
   SYSCFG_S->SECCFGR = tmp;
 }
 
+#endif /* __ARM_FEATURE_CMSE */
+
 /**
   * @brief  Get the attribute of a SYSCFG item.
   * @note   Available attributes are to secure SYSCFG items, so this function is
@@ -686,10 +1059,10 @@ HAL_StatusTypeDef HAL_SYSCFG_GetConfigAttributes(uint32_t Item, uint32_t *pAttri
   }
 
   /* Check the parameters */
-  assert_param(IS_SYSCFG_ITEMS_ATTRIBUTES(Item));
+  assert_param(IS_SYSCFG_SINGLE_ITEMS_ATTRIBUTES(Item));
 
   /* Get the secure attribute state */
-  if ((SYSCFG_S->SECCFGR & Item) != 0U)
+  if ((SYSCFG->SECCFGR & Item) != 0U)
   {
     *pAttributes = SYSCFG_SEC;
   }
@@ -705,18 +1078,18 @@ HAL_StatusTypeDef HAL_SYSCFG_GetConfigAttributes(uint32_t Item, uint32_t *pAttri
   * @}
   */
 
-#endif /* __ARM_FEATURE_CMSE */
+#endif /* SYSCFG_SECCFGR_SYSCFGSEC */
 
 /**
   * @}
   */
 
 #endif /* HAL_MODULE_ENABLED */
-/**
-  * @}
-  */
 
 /**
   * @}
   */
 
+/**
+  * @}
+  */

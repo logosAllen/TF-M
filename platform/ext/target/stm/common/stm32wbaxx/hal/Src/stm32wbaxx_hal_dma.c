@@ -15,10 +15,9 @@
   * Copyright (c) 2022 STMicroelectronics.
   * All rights reserved.
   *
-  * This software component is licensed by ST under BSD 3-Clause license,
-  * the "License"; You may not use this file except in compliance with the
-  * License. You may obtain a copy of the License at:
-  *                        opensource.org/licenses/BSD-3-Clause
+  * This software is licensed under terms that can be found in the LICENSE file
+  * in the root directory of this software component.
+  * If no LICENSE file comes with this software, it is provided AS-IS.
   *
   **********************************************************************************************************************
   @verbatim
@@ -96,8 +95,7 @@
               (++) can be a value of DMA_Transfer_Event_Mode
 
           (+) Mode                  : Specifies the transfer mode for the DMA channel
-              (++) can be a value of DMA_Transfer_Mode
-
+              (++) can be DMA_NORMAL
 
     *** Polling mode IO operation ***
     =================================
@@ -240,6 +238,7 @@ static void DMA_Init(DMA_HandleTypeDef const *const hdma);
   */
 HAL_StatusTypeDef HAL_DMA_Init(DMA_HandleTypeDef *const hdma)
 {
+
   /* Get tick number */
   uint32_t tickstart = HAL_GetTick();
 
@@ -265,12 +264,17 @@ HAL_StatusTypeDef HAL_DMA_Init(DMA_HandleTypeDef *const hdma)
   assert_param(IS_DMA_TCEM_EVENT_MODE(hdma->Init.TransferEventMode));
   assert_param(IS_DMA_MODE(hdma->Init.Mode));
   /* Check DMA channel instance */
+#if defined(GPDMA1)
   if (IS_GPDMA_INSTANCE(hdma->Instance) != 0U)
+#endif /* GPDMA1 */
+#if defined(GPDMA1)
   {
     assert_param(IS_DMA_BURST_LENGTH(hdma->Init.SrcBurstLength));
     assert_param(IS_DMA_BURST_LENGTH(hdma->Init.DestBurstLength));
     assert_param(IS_DMA_TRANSFER_ALLOCATED_PORT(hdma->Init.TransferAllocatedPort));
   }
+#endif /* GPDMA1 */
+
 
   /* Allocate lock resource */
   __HAL_UNLOCK(hdma);
@@ -322,7 +326,7 @@ HAL_StatusTypeDef HAL_DMA_DeInit(DMA_HandleTypeDef *const hdma)
 {
 #if defined (DMA_PRIVCFGR_PRIV0)
   DMA_TypeDef *p_dma_instance;
-#endif /* defined (DMA_PRIVCFGR_PRIV0) */
+#endif /* DMA_PRIVCFGR_PRIV0 */
   uint32_t tickstart = HAL_GetTick();
 
   /* Check the DMA peripheral handle parameter */
@@ -336,7 +340,7 @@ HAL_StatusTypeDef HAL_DMA_DeInit(DMA_HandleTypeDef *const hdma)
 #if defined (DMA_PRIVCFGR_PRIV0)
   /* Get DMA instance */
   p_dma_instance = GET_DMA_INSTANCE(hdma);
-#endif /* defined (DMA_PRIVCFGR_PRIV0) */
+#endif /* DMA_PRIVCFGR_PRIV0 */
   /* Disable the selected DMA Channel */
   __HAL_DMA_DISABLE(hdma);
 
@@ -368,11 +372,11 @@ HAL_StatusTypeDef HAL_DMA_DeInit(DMA_HandleTypeDef *const hdma)
 #if defined (DMA_PRIVCFGR_PRIV0)
   /* Clear privilege attribute */
   CLEAR_BIT(p_dma_instance->PRIVCFGR, (1UL << (GET_DMA_CHANNEL(hdma) & 0x1FU)));
-#endif /* defined (DMA_PRIVCFGR_PRIV0) */
+#endif /* DMA_PRIVCFGR_PRIV0 */
 #if defined (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U)
   /* Clear secure attribute */
   CLEAR_BIT(p_dma_instance->SECCFGR, (1UL << (GET_DMA_CHANNEL(hdma) & 0x1FU)));
-#endif /* defined (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U) */
+#endif /* (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U) */
 
   /* Clear all flags */
   __HAL_DMA_CLEAR_FLAG(hdma, (DMA_FLAG_TC | DMA_FLAG_HT | DMA_FLAG_DTE | DMA_FLAG_ULE | DMA_FLAG_USE | DMA_FLAG_SUSP |
@@ -885,14 +889,14 @@ void HAL_DMA_IRQHandler(DMA_HandleTypeDef *const hdma)
   uint32_t global_active_flag_ns = IS_DMA_GLOBAL_ACTIVE_FLAG_NS(p_dma_instance, global_it_flag);
 #if defined (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U)
   uint32_t global_active_flag_s = IS_DMA_GLOBAL_ACTIVE_FLAG_S(p_dma_instance, global_it_flag);
-#endif /* defined (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U) */
+#endif /* (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U) */
 
   /* Global Interrupt Flag management *********************************************************************************/
 #if defined (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U)
   if ((global_active_flag_s == 0U) && (global_active_flag_ns == 0U))
 #else
   if (global_active_flag_ns == 0U)
-#endif /* defined (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U) */
+#endif /* (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U) */
   {
     return; /* the global interrupt flag for the current channel is down , nothing to do */
   }
@@ -989,16 +993,8 @@ void HAL_DMA_IRQHandler(DMA_HandleTypeDef *const hdma)
         /* Reset the channel internal state and reset the FIFO */
         hdma->Instance->CCR |= DMA_CCR_RESET;
 
-        if ((hdma->Instance->CCR & DMA_CCR_EN) != 0U)
-        {
-          /* Update the DMA channel state */
-          hdma->State = HAL_DMA_STATE_ERROR;
-        }
-        else
-        {
-          /* Update the DMA channel state */
-          hdma->State = HAL_DMA_STATE_READY;
-        }
+        /* Update the DMA channel state */
+        hdma->State = HAL_DMA_STATE_READY;
 
         /* Check DMA channel transfer mode */
         if ((hdma->Mode & DMA_LINKEDLIST) == DMA_LINKEDLIST)
@@ -1090,16 +1086,8 @@ void HAL_DMA_IRQHandler(DMA_HandleTypeDef *const hdma)
     /* Reset the channel internal state and reset the FIFO */
     hdma->Instance->CCR |= DMA_CCR_RESET;
 
-    if ((hdma->Instance->CCR & DMA_CCR_EN) != 0U)
-    {
-      /* Update the DMA channel state */
-      hdma->State = HAL_DMA_STATE_ERROR;
-    }
-    else
-    {
-      /* Update the DMA channel state */
-      hdma->State = HAL_DMA_STATE_READY;
-    }
+    /* Update the DMA channel state */
+    hdma->State = HAL_DMA_STATE_READY;
 
     /* Check DMA channel transfer mode */
     if ((hdma->Mode & DMA_LINKEDLIST) == DMA_LINKEDLIST)
@@ -1449,7 +1437,7 @@ HAL_StatusTypeDef HAL_DMA_ConfigChannelAttributes(DMA_HandleTypeDef *const hdma,
       hdma->Instance->CTR1 &= (~DMA_CTR1_DSEC);
     }
   }
-#endif /* defined (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U) */
+#endif /* (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U) */
 
   return HAL_OK;
 }
@@ -1483,7 +1471,7 @@ HAL_StatusTypeDef HAL_DMA_GetConfigChannelAttributes(DMA_HandleTypeDef const *co
   /* Get DMA channel privilege attribute */
   attributes = ((p_dma_instance->PRIVCFGR & channel_idx) == 0U) ? DMA_CHANNEL_NPRIV : DMA_CHANNEL_PRIV;
 
-#if defined (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U)
+#if defined (DMA_SECCFGR_SEC0)
   /* Get DMA channel security attribute */
   attributes |= ((p_dma_instance->SECCFGR & channel_idx) == 0U) ? DMA_CHANNEL_NSEC : DMA_CHANNEL_SEC;
 
@@ -1492,14 +1480,14 @@ HAL_StatusTypeDef HAL_DMA_GetConfigChannelAttributes(DMA_HandleTypeDef const *co
 
   /* Get DMA channel destination security attribute */
   attributes |= ((hdma->Instance->CTR1 & DMA_CTR1_DSEC) == 0U) ? DMA_CHANNEL_DEST_NSEC : DMA_CHANNEL_DEST_SEC;
+#endif /* DMA_SECCFGR_SEC0 */
 
-#endif /* defined (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U) */
   /* return value */
   *pChannelAttributes = attributes;
 
   return HAL_OK;
 }
-#endif /* defined (DMA_PRIVCFGR_PRIV0) */
+#endif /* DMA_PRIVCFGR_PRIV0 */
 #if defined (DMA_RCFGLOCKR_LOCK0)
 #if defined (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U)
 /**
@@ -1530,7 +1518,7 @@ HAL_StatusTypeDef HAL_DMA_LockChannelAttributes(DMA_HandleTypeDef const *const h
 
   return HAL_OK;
 }
-#endif /* defined (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U) */
+#endif /* (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U) */
 
 /**
   * @brief  Get the security and privilege attribute lock state of a DMA channel.
@@ -1542,7 +1530,7 @@ HAL_StatusTypeDef HAL_DMA_LockChannelAttributes(DMA_HandleTypeDef const *const h
   */
 HAL_StatusTypeDef HAL_DMA_GetLockChannelAttributes(DMA_HandleTypeDef const *const hdma, uint32_t *const pLockState)
 {
-  DMA_TypeDef *p_dma_instance;
+  const DMA_TypeDef *p_dma_instance;
   uint32_t channel_idx;
 
   /* Check the DMA peripheral handle and lock state parameters */
@@ -1563,7 +1551,7 @@ HAL_StatusTypeDef HAL_DMA_GetLockChannelAttributes(DMA_HandleTypeDef const *cons
 
   return HAL_OK;
 }
-#endif /* defined (DMA_RCFGLOCKR_LOCK0) */
+#endif /* DMA_RCFGLOCKR_LOCK0 */
 /**
   * @}
   */
@@ -1621,25 +1609,34 @@ static void DMA_Init(DMA_HandleTypeDef const *const hdma)
   tmpreg = hdma->Init.Priority;
 
   /* Write DMA Channel Control Register (CCR) */
+#if defined(GPDMA1)
   MODIFY_REG(hdma->Instance->CCR, DMA_CCR_PRIO | DMA_CCR_LAP | DMA_CCR_LSM, tmpreg);
+#endif /* GPDMA1 */
+#if defined(LPDMA1)
+  MODIFY_REG(hdma->Instance->CCR, DMA_CCR_PRIO | DMA_CCR_LSM, tmpreg);
+#endif /* LPDMA1 */
 
   /* Prepare DMA Channel Transfer Register (CTR1) value ***************************************************************/
   tmpreg = hdma->Init.DestInc | hdma->Init.DestDataWidth | hdma->Init.SrcInc | hdma->Init.SrcDataWidth;
 
+#if defined(GPDMA1)
   /* Add parameters specific to GPDMA */
   if (IS_GPDMA_INSTANCE(hdma->Instance) != 0U)
+#endif /* GPDMA1 */
+#if defined(GPDMA1)
   {
     tmpreg |= (hdma->Init.TransferAllocatedPort                                             |
                (((hdma->Init.DestBurstLength - 1U) << DMA_CTR1_DBL_1_Pos) & DMA_CTR1_DBL_1) |
                (((hdma->Init.SrcBurstLength - 1U) << DMA_CTR1_SBL_1_Pos) & DMA_CTR1_SBL_1));
   }
 
+#endif /* GPDMA1 */
   /* Write DMA Channel Transfer Register 1 (CTR1) */
 #if defined (DMA_CTR1_SSEC)
   MODIFY_REG(hdma->Instance->CTR1, ~(DMA_CTR1_SSEC | DMA_CTR1_DSEC), tmpreg);
 #else
   WRITE_REG(hdma->Instance->CTR1, tmpreg);
-#endif /* defined (DMA_CTR1_SSEC) */
+#endif /* DMA_CTR1_SSEC */
 
   /* Prepare DMA Channel Transfer Register 2 (CTR2) value *************************************************************/
   tmpreg = hdma->Init.BlkHWRequest | (hdma->Init.Request & DMA_CTR2_REQSEL) | hdma->Init.TransferEventMode;
@@ -1647,10 +1644,14 @@ static void DMA_Init(DMA_HandleTypeDef const *const hdma)
   /* Memory to Peripheral Transfer */
   if ((hdma->Init.Direction) == DMA_MEMORY_TO_PERIPH)
   {
+#if defined(GPDMA1)
     if (IS_GPDMA_INSTANCE(hdma->Instance) != 0U)
+#endif /* GPDMA1 */
+#if defined(GPDMA1)
     {
       tmpreg |= DMA_CTR2_DREQ;
     }
+#endif /* GPDMA1 */
   }
   /* Memory to Memory Transfer */
   else if ((hdma->Init.Direction) == DMA_MEMORY_TO_MEMORY)
@@ -1663,9 +1664,14 @@ static void DMA_Init(DMA_HandleTypeDef const *const hdma)
   }
 
   /* Write DMA Channel Transfer Register 2 (CTR2) */
+#if defined(GPDMA1)
   MODIFY_REG(hdma->Instance->CTR2, (DMA_CTR2_TCEM  | DMA_CTR2_TRIGPOL | DMA_CTR2_TRIGSEL | DMA_CTR2_TRIGM |
                                     DMA_CTR2_BREQ  | DMA_CTR2_DREQ    | DMA_CTR2_SWREQ   | DMA_CTR2_REQSEL), tmpreg);
-
+#endif /* GPDMA1 */
+#if defined(LPDMA1)
+  MODIFY_REG(hdma->Instance->CTR2, (DMA_CTR2_TCEM  | DMA_CTR2_TRIGPOL | DMA_CTR2_TRIGSEL | DMA_CTR2_TRIGM |
+                                    DMA_CTR2_BREQ  | DMA_CTR2_SWREQ   | DMA_CTR2_REQSEL), tmpreg);
+#endif /* LPDMA1 */
 
   /* Write DMA Channel Block Register 1 (CBR1) ************************************************************************/
   WRITE_REG(hdma->Instance->CBR1, 0U);

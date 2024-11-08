@@ -16,5 +16,5 @@
 
 #ifndef __PLATFORM_IRQ_H__
 #define __PLATFORM_IRQ_H__
-#include "stm32wba5xx.h"
+#include "stm32wbaxx.h"
 #endif  /*  ___PLATFORM_IRQ_H__*/
