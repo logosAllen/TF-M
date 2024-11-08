@@ -25,6 +25,7 @@ set(BL2                                    OFF          CACHE BOOL      "Whether
 set(CONFIG_TFM_USE_TRUSTZONE               ON           CACHE BOOL      "Use TrustZone")
 set(TFM_MULTI_CORE_TOPOLOGY                OFF          CACHE BOOL      "Platform has multi core")
 set(PLATFORM_HAS_FIRMWARE_UPDATE_SUPPORT   ON           CACHE BOOL      "Wheter the platform has firmware update support")
+set(PLATFORM                            "STM32WBA52xx"  CACHE STRING    "Platform selection")
 ##################################LOG LEVEL#############################################################
 set(TFM_SPM_LOG_LEVEL                      TFM_SPM_LOG_LEVEL_INFO         CACHE STRING    "Set default SPM log level as INFO level")
 set(TFM_PARTITION_LOG_LEVEL                TFM_PARTITION_LOG_LEVEL_INFO   CACHE STRING    "Set default Secure Partition log level as INFO level")

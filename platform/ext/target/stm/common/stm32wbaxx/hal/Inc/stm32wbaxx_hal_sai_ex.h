@@ -9,10 +9,9 @@
   * Copyright (c) 2022 STMicroelectronics.
   * All rights reserved.
   *
-  * This software component is licensed by ST under BSD 3-Clause license,
-  * the "License"; You may not use this file except in compliance with the
-  * License. You may obtain a copy of the License at:
-  *                        opensource.org/licenses/BSD-3-Clause
+  * This software is licensed under terms that can be found in the LICENSE file
+  * in the root directory of this software component.
+  * If no LICENSE file comes with this software, it is provided AS-IS.
   *
   ******************************************************************************
   */
@@ -46,8 +45,14 @@ extern "C" {
   */
 typedef struct
 {
+#if defined(STM32WBA62xx) || defined(STM32WBA63xx) || defined(STM32WBA64xx) || defined(STM32WBA65xx)
+  uint32_t MicPair;     /*!< Specifies which pair of microphones is selected.
+                             This parameter must be a number between Min_Data = 1 and
+                             Max_Data = 3 for STM32WBA6xxx devices, Max_Data = 2 for other devices. */
+#else /* defined(STM32WBA62xx) || defined(STM32WBA63xx) || defined(STM32WBA64xx) || defined(STM32WBA65xx) */
   uint32_t MicPair;     /*!< Specifies which pair of microphones is selected.
                              This parameter must be a number between Min_Data = 1 and Max_Data = 2. */
+#endif /* defined(STM32WBA62xx) || defined(STM32WBA63xx) || defined(STM32WBA64xx) || defined(STM32WBA65xx) */
 
   uint32_t LeftDelay;   /*!< Specifies the delay in PDM clock unit to apply on left microphone.
                              This parameter must be a number between Min_Data = 0 and Max_Data = 7. */

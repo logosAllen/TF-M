@@ -444,7 +444,11 @@ static void  gtzc_config_sram(uint32_t base, uint32_t max_size, uint32_t off_sta
 
 static void gtzc_internal_flash_priv(uint32_t offset_start, uint32_t offset_end)
 {
+#ifdef STM32WBA52xx_H
   __IO uint32_t *PrivBB[4] = {&FLASH_S->PRIVBBR1, &FLASH_S->PRIVBBR2, &FLASH_S->PRIVBBR3, &FLASH_S->PRIVBBR4};
+#else /* STM32WBA65xx_H */
+  __IO uint32_t *PrivBB[4] = {&FLASH_S->PRIVBB1R1, &FLASH_S->PRIVBB1R2, &FLASH_S->PRIVBB1R3, &FLASH_S->PRIVBB1R4};
+#endif
   __IO uint32_t *ptr;
   uint32_t regwrite = 0x0;
   uint32_t index;

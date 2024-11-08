@@ -9,10 +9,9 @@
   * Copyright (c) 2022 STMicroelectronics.
   * All rights reserved.
   *
-  * This software component is licensed by ST under BSD 3-Clause license,
-  * the "License"; You may not use this file except in compliance with the
-  * License. You may obtain a copy of the License at:
-  *                        opensource.org/licenses/BSD-3-Clause
+  * This software is licensed under terms that can be found in the LICENSE file
+  * in the root directory of this software component.
+  * If no LICENSE file comes with this software, it is provided AS-IS.
   *
   ******************************************************************************
   */
@@ -92,14 +91,6 @@ ErrorStatus LL_EXTI_DeInit(void)
   /* Pending register set to default reset values */
   LL_EXTI_WriteReg(RPR1,   0xFFFFFFFFU);
   LL_EXTI_WriteReg(FPR1,   0xFFFFFFFFU);
-#if defined(EXTI_PRIVCFGR1_PRIV0)
-  /* Privilege register set to default reset values */
-  LL_EXTI_WriteReg(PRIVCFGR1,  0x00000000U);
-#endif /* EXTI_PRIVCFGR1_PRIV0 */
-#if defined (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U)
-  /* Secure register set to default reset values */
-  LL_EXTI_WriteReg(SECCFGR1,  0x00000000U);
-#endif /* __ARM_FEATURE_CMSE */
   return SUCCESS;
 }
 

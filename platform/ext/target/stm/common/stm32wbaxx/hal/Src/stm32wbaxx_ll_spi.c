@@ -9,10 +9,9 @@
   * Copyright (c) 2022 STMicroelectronics.
   * All rights reserved.
   *
-  * This software component is licensed by ST under BSD 3-Clause license,
-  * the "License"; You may not use this file except in compliance with the
-  * License. You may obtain a copy of the License at:
-  *                        opensource.org/licenses/BSD-3-Clause
+  * This software is licensed under terms that can be found in the LICENSE file
+  * in the root directory of this software component.
+  * If no LICENSE file comes with this software, it is provided AS-IS.
   *
   ******************************************************************************
   */
@@ -31,7 +30,7 @@
   * @{
   */
 
-#if defined(SPI1) || defined(SPI3)
+#if defined(SPI1) || defined(SPI2) || defined(SPI3)
 
 /** @addtogroup SPI_LL
   * @{
@@ -257,6 +256,19 @@ ErrorStatus LL_SPI_DeInit(const SPI_TypeDef *SPIx)
     status = SUCCESS;
   }
 #endif /* SPI1 */
+#if defined(SPI2)
+  if (SPIx == SPI2)
+  {
+    /* Force reset of SPI clock */
+    LL_APB1_GRP1_ForceReset(LL_APB1_GRP1_PERIPH_SPI2);
+
+    /* Release reset of SPI clock */
+    LL_APB1_GRP1_ReleaseReset(LL_APB1_GRP1_PERIPH_SPI2);
+
+    /* Update the return status */
+    status = SUCCESS;
+  }
+#endif /* SPI2 */
 #if defined(SPI3)
   if (SPIx == SPI3)
   {
@@ -401,7 +413,7 @@ void LL_SPI_StructInit(LL_SPI_InitTypeDef *SPI_InitStruct)
   * @}
   */
 
-#endif /* defined(SPI1) || defined(SPI3) */
+#endif /* defined(SPI1) || defined(SPI2) || defined(SPI3) */
 
 /**
   * @}

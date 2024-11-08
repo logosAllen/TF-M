@@ -16,10 +16,9 @@
   * Copyright (c) 2022 STMicroelectronics.
   * All rights reserved.
   *
-  * This software component is licensed by ST under BSD 3-Clause license,
-  * the "License"; You may not use this file except in compliance with the
-  * License. You may obtain a copy of the License at:
-  *                        opensource.org/licenses/BSD-3-Clause
+  * This software is licensed under terms that can be found in the LICENSE file
+  * in the root directory of this software component.
+  * If no LICENSE file comes with this software, it is provided AS-IS.
   *
   ******************************************************************************
   @verbatim
@@ -114,44 +113,43 @@
 
 /* Definitions for GTZC TZSC & TZIC ALL register values */
 /* TZSC1 / TZIC1 instances */
+#if defined (STM32WBA54xx) || defined (STM32WBA55xx) || defined(STM32WBA5Mxx)
 #define TZSC1_SECCFGR1_ALL       (0x000222C3UL)
-#if defined (STM32WBA54xx) || defined (STM32WBA55xx)
 #define TZSC1_SECCFGR2_ALL       (0x018F00EBUL)
 #define TZSC1_SECCFGR3_ALL       (0x01C17858UL)
+#define TZIC1_IER4_ALL           (0xC3C0EF87UL)
+#elif defined (STM32WBA63xx)
+#define TZSC1_SECCFGR1_ALL       (0x000222C3UL)
+#define TZSC1_SECCFGR2_ALL       (0x018F00EBUL)
+#define TZSC1_SECCFGR3_ALL       (0x01C17858UL)
+#define TZIC1_IER4_ALL           (0xC3C0EF87UL)
+#elif defined (STM32WBA62xx) || defined (STM32WBA65xx)
+#define TZSC1_SECCFGR1_ALL       (0x000367C7UL)
+#define TZSC1_SECCFGR2_ALL       (0x038F00EBUL)
+#define TZSC1_SECCFGR3_ALL       (0x01C17C58UL)
+#define TZIC1_IER4_ALL           (0xC3C0EF87UL)
+#elif defined (STM32WBA64xx)
+#define TZSC1_SECCFGR1_ALL       (0x000367C7UL)
+#define TZSC1_SECCFGR2_ALL       (0x018F00EBUL)
+#define TZSC1_SECCFGR3_ALL       (0x01C17C58UL)
+#define TZIC1_IER4_ALL           (0xC3C0EF87UL)
 #else
+#define TZSC1_SECCFGR1_ALL       (0x000222C3UL)
 #define TZSC1_SECCFGR2_ALL       (0x010F006BUL)
 #define TZSC1_SECCFGR3_ALL       (0x00C17858UL)
-#endif /* STM32WBA54xx || STM32WBA55xx */
-
-#define TZSC1_PRIVCFGR1_ALL      (0x000222C3UL)
-#if defined (STM32WBA54xx) || defined (STM32WBA55xx)
-#define TZSC1_PRIVCFGR2_ALL      (0x018F00EBUL)
-#define TZSC1_PRIVCFGR3_ALL      (0x01C17858UL)
-#else
-#define TZSC1_PRIVCFGR2_ALL      (0x010F006BUL)
-#define TZSC1_PRIVCFGR3_ALL      (0x00C17858UL)
-#endif /* STM32WBA54xx || STM32WBA55xx */
-
-#define TZIC1_IER1_ALL           (0x000222C3UL)
-#if defined (STM32WBA54xx) || defined (STM32WBA55xx)
-#define TZIC1_IER2_ALL           (0x018F00EBUL)
-#define TZIC1_IER3_ALL           (0x01C1F858UL)
-#else
-#define TZIC1_IER2_ALL           (0x010F006BUL)
-#define TZIC1_IER3_ALL           (0x00C1F858UL)
-#endif /* STM32WBA54xx || STM32WBA55xx */
 #define TZIC1_IER4_ALL           (0xC3C0EF87UL)
+#endif /* STM32WBA54xx || STM32WBA55xx || STM32WBA5Mxx */
 
-#define TZIC1_FCR1_ALL           (0x000222C3UL)
-#if defined (STM32WBA54xx) || defined (STM32WBA55xx)
-#define TZIC1_FCR2_ALL           (0x018F00EBUL)
-#define TZIC1_FCR3_ALL           (0x01C1F858UL)
-#else
-#define TZIC1_FCR2_ALL           (0x010F006BUL)
-#define TZIC1_FCR3_ALL           (0x00C1F858UL)
-#endif /* STM32WBA54xx || STM32WBA55xx */
-#define TZIC1_FCR4_ALL           (0xC3C0EF87UL)
-
+#define TZSC1_PRIVCFGR1_ALL      TZSC1_SECCFGR1_ALL
+#define TZSC1_PRIVCFGR2_ALL      TZSC1_SECCFGR2_ALL
+#define TZSC1_PRIVCFGR3_ALL      TZSC1_SECCFGR3_ALL
+#define TZIC1_IER1_ALL           TZSC1_SECCFGR1_ALL
+#define TZIC1_IER2_ALL           TZSC1_SECCFGR2_ALL
+#define TZIC1_IER3_ALL           TZSC1_SECCFGR3_ALL
+#define TZIC1_FCR1_ALL           TZIC1_IER1_ALL
+#define TZIC1_FCR2_ALL           TZIC1_IER2_ALL
+#define TZIC1_FCR3_ALL           TZIC1_IER3_ALL
+#define TZIC1_FCR4_ALL           TZIC1_IER4_ALL
 /**
   * @}
   */
@@ -577,12 +575,14 @@ HAL_StatusTypeDef HAL_GTZC_MPCBB_ConfigMem(uint32_t MemBaseAddress,
     mpcbb_ptr = GTZC_MPCBB2;
     mem_size = GTZC_MEM_SIZE(SRAM2);
   }
+#if defined(GTZC_MPCBB6)
   else
   {
     /* Here MemBaseAddress is inside SRAM6 (parameter already checked) */
     mpcbb_ptr = GTZC_MPCBB6;
     mem_size = GTZC_MEM_SIZE(SRAM6);
   }
+#endif /* GTZC_MPCBB6 */
 
   /* translate mem_size in number of super-blocks  */
   size_in_superblocks = (mem_size / GTZC_MPCBB_SUPERBLOCK_SIZE);
@@ -648,11 +648,13 @@ HAL_StatusTypeDef HAL_GTZC_MPCBB_GetConfigMem(uint32_t MemBaseAddress,
     mpcbb_ptr = GTZC_MPCBB2;
     mem_size = GTZC_MEM_SIZE(SRAM2);
   }
+#if defined(GTZC_MPCBB6)
   else
   {
     mpcbb_ptr = GTZC_MPCBB6;
     mem_size = GTZC_MEM_SIZE(SRAM6);
   }
+#endif /* GTZC_MPCBB6 */
 
   /* translate mem_size in number of super-blocks  */
   size_in_superblocks = (mem_size / GTZC_MPCBB_SUPERBLOCK_SIZE);
@@ -742,6 +744,7 @@ HAL_StatusTypeDef HAL_GTZC_MPCBB_ConfigMemAttributes(uint32_t MemAddress,
     base_address = SRAM2_BASE_S;
   }
 #endif /* #if defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U) */
+#if defined(GTZC_MPCBB6)
   else if (((IS_ADDRESS_IN_NS(SRAM6, MemAddress))
             && (IS_ADDRESS_IN_NS(SRAM6, end_address))) != 0U)
   {
@@ -756,6 +759,7 @@ HAL_StatusTypeDef HAL_GTZC_MPCBB_ConfigMemAttributes(uint32_t MemAddress,
     base_address = SRAM6_BASE_S;
   }
 #endif /* #if defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U) */
+#endif /* GTZC_MPCBB6 */
   else
   {
     return HAL_ERROR;
@@ -887,6 +891,7 @@ HAL_StatusTypeDef HAL_GTZC_MPCBB_GetConfigMemAttributes(uint32_t MemAddress,
     base_address = SRAM2_BASE_S;
   }
 #endif /* #if defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U) */
+#if defined(GTZC_MPCBB6)
   else if ((IS_ADDRESS_IN_NS(SRAM6, MemAddress))
            && (IS_ADDRESS_IN_NS(SRAM6, end_address)))
   {
@@ -901,6 +906,7 @@ HAL_StatusTypeDef HAL_GTZC_MPCBB_GetConfigMemAttributes(uint32_t MemAddress,
     base_address = SRAM6_BASE_S;
   }
 #endif /* #if defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U) */
+#endif /* GTZC_MPCBB6 */
   else
   {
     return HAL_ERROR;
@@ -980,6 +986,7 @@ HAL_StatusTypeDef HAL_GTZC_MPCBB_LockConfig(uint32_t MemAddress,
     reg_mpcbb = (__IO uint32_t *)&GTZC_MPCBB2_S->CFGLOCK;
   }
 
+#if defined(GTZC_MPCBB6)
   else if ((IS_ADDRESS_IN(SRAM6, MemAddress))
            && (IS_ADDRESS_IN(SRAM6, (MemAddress
                                      + (NbSuperBlocks * GTZC_MPCBB_SUPERBLOCK_SIZE)
@@ -989,6 +996,7 @@ HAL_StatusTypeDef HAL_GTZC_MPCBB_LockConfig(uint32_t MemAddress,
     /* limitation: code not portable with memory > 512K */
     reg_mpcbb = (__IO uint32_t *)&GTZC_MPCBB6_S->CFGLOCK;
   }
+#endif /* GTZC_MPCBB6 */
   else
   {
     return HAL_ERROR;
@@ -1073,6 +1081,7 @@ HAL_StatusTypeDef HAL_GTZC_MPCBB_GetLockConfig(uint32_t MemAddress,
     /* limitation: code not portable with memory > 512K */
     reg_mpcbb = GTZC_MPCBB2_S->CFGLOCK;
   }
+#if defined(GTZC_MPCBB6)
   else if ((IS_ADDRESS_IN(SRAM6, MemAddress))
            && (IS_ADDRESS_IN(SRAM6, (MemAddress
                                      + (NbSuperBlocks
@@ -1083,6 +1092,7 @@ HAL_StatusTypeDef HAL_GTZC_MPCBB_GetLockConfig(uint32_t MemAddress,
     /* limitation: code not portable with memory > 512K */
     reg_mpcbb = GTZC_MPCBB6_S->CFGLOCK;
   }
+#endif /* GTZC_MPCBB6 */
   else
   {
     return HAL_ERROR;
@@ -1119,10 +1129,12 @@ HAL_StatusTypeDef HAL_GTZC_MPCBB_Lock(uint32_t MemBaseAddress)
   {
     SET_BIT(GTZC_MPCBB2_S->CR, GTZC_MPCBB_CR_GLOCK_Msk);
   }
+#if defined(GTZC_MPCBB6)
   else if (IS_GTZC_BASE_ADDRESS(SRAM6, MemBaseAddress))
   {
     SET_BIT(GTZC_MPCBB6_S->CR, GTZC_MPCBB_CR_GLOCK_Msk);
   }
+#endif /* GTZC_MPCBB6 */
   else
   {
     return HAL_ERROR;
@@ -1149,10 +1161,12 @@ HAL_StatusTypeDef HAL_GTZC_MPCBB_GetLock(uint32_t MemBaseAddress,
   {
     *pLockState = READ_BIT(GTZC_MPCBB2_S->CR, GTZC_MPCBB_CR_GLOCK_Msk);
   }
+#if defined(GTZC_MPCBB6)
   else if (IS_GTZC_BASE_ADDRESS(SRAM6, MemBaseAddress))
   {
     *pLockState = READ_BIT(GTZC_MPCBB6_S->CR, GTZC_MPCBB_CR_GLOCK_Msk);
   }
+#endif /* GTZC_MPCBB6 */
   else
   {
     return HAL_ERROR;
@@ -1304,7 +1318,7 @@ HAL_StatusTypeDef HAL_GTZC_TZIC_GetFlag(uint32_t PeriphId, uint32_t *pFlag)
     }
 
     reg_value = READ_REG(GTZC_TZIC->SR4);
-    for (i = 96U; i < 128U; i++)
+    for (i = 96U; i < GTZC_TZIC_PERIPH_NUMBER; i++)
     {
       pFlag[i] = (reg_value & (1UL << (i - 96U))) >> (i - 96U);
     }

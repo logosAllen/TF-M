@@ -9,10 +9,9 @@
   * Copyright (c) 2022 STMicroelectronics.
   * All rights reserved.
   *
-  * This software component is licensed by ST under BSD 3-Clause license,
-  * the "License"; You may not use this file except in compliance with the
-  * License. You may obtain a copy of the License at:
-  *                        opensource.org/licenses/BSD-3-Clause
+  * This software is licensed under terms that can be found in the LICENSE file
+  * in the root directory of this software component.
+  * If no LICENSE file comes with this software, it is provided AS-IS.
   *
   ******************************************************************************
   */
@@ -100,9 +99,9 @@ typedef struct
 /** @defgroup I2CEx_AutonomousMode_TriggerSelection I2C Extended Autonomous Mode Trigger Selection
   * @{
   */
-#if defined(I2C1)
-#define I2C_TRIG_GRP1                   (0x10000000U)         /*!< Trigger Group for I2C1 */
-#endif /* I2C1 */
+#if (defined(I2C1) || defined(I2C2) || defined(I2C4))
+#define I2C_TRIG_GRP1                   (0x10000000U)         /*!< Trigger Group for I2C1, I2C2, I2C4 */
+#endif /* I2C1, I2C2, I2C4 */
 #define I2C_TRIG_GRP2                   (0x20000000U)         /*!< Trigger Group for I2C3 */
 
 #if defined(I2C_TRIG_GRP1)

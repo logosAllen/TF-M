@@ -19,10 +19,9 @@
   * Copyright (c) 2022 STMicroelectronics.
   * All rights reserved.
   *
-  * This software component is licensed by ST under BSD 3-Clause license,
-  * the "License"; You may not use this file except in compliance with the
-  * License. You may obtain a copy of the License at:
-  *                        opensource.org/licenses/BSD-3-Clause
+  * This software is licensed under terms that can be found in the LICENSE file
+  * in the root directory of this software component.
+  * If no LICENSE file comes with this software, it is provided AS-IS.
   *
   ******************************************************************************
   @verbatim
@@ -32,12 +31,12 @@
   [..]
     (+) Each SRAM is managed by a RAMCFG instance.
         (++) SRAM1 placed in Core Domain.
-             (+++) Size         = 64 kB (STM32WBA54xx, STM32WBA55xx)
+             (+++) Size         = 64 kB (STM32WBA54xx, STM32WBA55xx, STM32WBA5Mxx)
              (+++) Size         = 16 kB (STM32WBA50xx)
              (+++) Base Address = 0x20000000.
 
         (++) SRAM2 placed in Core Domain.
-             (+++) Size         = 64 kB (STM32WBA54xx, STM32WBA55xx)
+             (+++) Size         = 64 kB (STM32WBA54xx, STM32WBA55xx, STM32WBA5Mxx)
              (+++) Size         = 48 kB (STM32WBA50xx)
              (+++) Base Address = 0x20010000.
 

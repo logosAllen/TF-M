@@ -16,10 +16,9 @@
   * Copyright (c) 2022 STMicroelectronics.
   * All rights reserved.
   *
-  * This software component is licensed by ST under BSD 3-Clause license,
-  * the "License"; You may not use this file except in compliance with the
-  * License. You may obtain a copy of the License at:
-  *                        opensource.org/licenses/BSD-3-Clause
+  * This software is licensed under terms that can be found in the LICENSE file
+  * in the root directory of this software component.
+  * If no LICENSE file comes with this software, it is provided AS-IS.
   *
   ******************************************************************************
   @verbatim
@@ -177,8 +176,15 @@
     |   PB14 (AF9) |   TSC_G6_IO1    |
     |   PB13 (AF9) |   TSC_G6_IO2    |
     |--------------|-----------------|
+    |(*) PE3 (AF9) |   TSC_G7_IO1    |
+    |(*) PE2 (AF9) |   TSC_G7_IO2    |
+    |(*) PE1 (AF9) |   TSC_G7_IO3    |
+    |(*) PE0 (AF9) |   TSC_G7_IO4    |
+    |--------------|-----------------|
     |   PB12 (AF9) |   TSC_SYNC      |
     +--------------------------------+
+
+    (*) not usable for all devices.
 
   */
 

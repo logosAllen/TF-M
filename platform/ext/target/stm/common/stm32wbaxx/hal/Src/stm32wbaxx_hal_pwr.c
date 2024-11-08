@@ -8,17 +8,15 @@
   *           + Initialization/De-Initialization Functions.
   *           + Peripheral Control Functions.
   *           + PWR Attributes Functions.
-  *
   ******************************************************************************
   * @attention
   *
   * Copyright (c) 2022 STMicroelectronics.
   * All rights reserved.
   *
-  * This software component is licensed by ST under BSD 3-Clause license,
-  * the "License"; You may not use this file except in compliance with the
-  * License. You may obtain a copy of the License at:
-  *                        opensource.org/licenses/BSD-3-Clause
+  * This software is licensed under terms that can be found in the LICENSE file
+  * in the root directory of this software component.
+  * If no LICENSE file comes with this software, it is provided AS-IS.
   *
   ******************************************************************************
   @verbatim
@@ -39,6 +37,9 @@
       (+) Run.
       (+) Stop 0.
       (+) Stop 1.
+#if defined(PWR_STOP2_SUPPORT)
+      (+) Stop 2.
+#endif
       (+) Standby with retention
       (+) Standby.
 
@@ -130,7 +131,7 @@
   * @{
   */
 
-#if defined (HAL_PWR_MODULE_ENABLED)
+#if defined(HAL_PWR_MODULE_ENABLED)
 
 /* Private typedef -----------------------------------------------------------*/
 /* Private define ------------------------------------------------------------*/
@@ -453,8 +454,13 @@ void HAL_PWR_DisablePVD(void)
 
 /**
   * @brief  Enable the wake up line functionality.
+#if defined(PWR_STOP2_SUPPORT)
+  * @note   Wake up lines are used to wake up the system from Sleep, Stop 0-1-2 and
+  *         Standby modes.
+#else
   * @note   Wake up lines are used to wake up the system from Sleep, Stop 0-1 and
   *         Standby modes.
+#endif
   * @param  WakeUpPin : Specifies which wake up line to enable. This parameter
   *                     can be one of PWR_WakeUp_Pins_High_Polarity define
   *                     group where every param select the wake up line, the
@@ -493,8 +499,10 @@ void HAL_PWR_EnableWakeUpPin(uint32_t WakeUpPin)
   *                     @arg @ref PWR_WAKEUP_PIN2
   *                     @arg @ref PWR_WAKEUP_PIN3
   *                     @arg @ref PWR_WAKEUP_PIN4
-  *                     @arg @ref PWR_WAKEUP_PIN6
+#if !defined(PWR_STOP3_SUPPORT)
   *                     @arg @ref PWR_WAKEUP_PIN5
+#endif
+  *                     @arg @ref PWR_WAKEUP_PIN6
   *                     @arg @ref PWR_WAKEUP_PIN7
   *                     @arg @ref PWR_WAKEUP_PIN8
   * @retval None
@@ -516,8 +524,10 @@ void HAL_PWR_DisableWakeUpPin(uint32_t WakeUpPin)
   *                     @arg @ref PWR_WAKEUP_PIN2
   *                     @arg @ref PWR_WAKEUP_PIN3
   *                     @arg @ref PWR_WAKEUP_PIN4
-  *                     @arg @ref PWR_WAKEUP_PIN6
+#if !defined(PWR_STOP3_SUPPORT)
   *                     @arg @ref PWR_WAKEUP_PIN5
+#endif
+  *                     @arg @ref PWR_WAKEUP_PIN6
   *                     @arg @ref PWR_WAKEUP_PIN7
   *                     @arg @ref PWR_WAKEUP_PIN8
   */
@@ -595,7 +605,19 @@ void HAL_PWR_EnterSLEEPMode(uint32_t Regulator, uint8_t SLEEPEntry)
   *         the content of SRAM and registers. All clocks in the VCORE domain
   *         are stopped. The PLL, HSI16 and HSE32 oscillators are disabled.
   *         The LSE or LSI is still running.
-  * @note   When exiting Stop 0 or Stop 1 mode by issuing an interrupt or a
+#if defined(PWR_STOP2_SUPPORT)
+  * @note   Stop 2 mode is the same as Stop 1 mode except that part of the
+            peripherals is powered down.
+#endif
+#if defined(PWR_STOP3_SUPPORT)
+  * @note   Stop 3 mode is the same as Stop 2 mode except that there is no wakeup
+            from autonomous peripherals. When entering Stop 3 mode the HSI16
+            oscillator and all clocks in the Vcore domain are stopped. Stop 3 mode
+            is only entered when the 2.4 GHz RADIO is in Deepsleep mode. Whenever
+            the 2.4 GHz RADIO is in Active or Sleep mode Stop 0 or Stop 1 mode
+            is entered instead.
+#endif
+  * @note   When exiting Stop mode by issuing an interrupt or a
   *         wakeup event, the HSI16 oscillator is selected as system clock
   *         The MCU is in Run mode same range as before entering Stop mode.
   * @note   On STM32WBAXX_SI_CUT1_0 :
@@ -613,8 +635,14 @@ void HAL_PWR_EnterSLEEPMode(uint32_t Regulator, uint8_t SLEEPEntry)
   *         HSEON, HSION and SYSCLK selection.
   * @param  Regulator : Specifies the regulator state in Stop mode
   *         This parameter can be one of the following values:
-  *            @arg @ref PWR_MAINREGULATOR_ON  Stop 0 mode (main regulator ON)
-  *            @arg @ref PWR_LOWPOWERREGULATOR_ON  Stop 1 mode (low power regulator ON)
+  *            @arg @ref PWR_LOWPOWERMODE_STOP0  Stop 0 mode (main regulator ON)
+  *            @arg @ref PWR_LOWPOWERMODE_STOP1  Stop 1 mode (low power regulator ON)
+#if defined(PWR_STOP2_SUPPORT)
+  *            @arg @ref PWR_LOWPOWERMODE_STOP2  Stop 2 mode (low power regulator ON)
+#endif
+#if defined(PWR_STOP3_SUPPORT)
+  *            @arg @ref PWR_LOWPOWERMODE_STOP3  Stop 3 mode (low power regulator ON)
+#endif
   * @param  STOPEntry : Specifies if Stop mode is entered with WFI or WFE
   *                     instruction.
   *                     This parameter can be one of the following values :
@@ -811,13 +839,13 @@ void HAL_PWR_WKUP_IRQHandler(void)
     /* PWR WKUP1 interrupt user callback */
     HAL_PWR_WKUP1_Callback();
   }
-#if defined (PWR_WUCR1_WUPEN2)
+#if defined(PWR_WUCR1_WUPEN2)
   if ((wakeuppin & PWR_WUSR_WUF2) != 0U)
   {
     /* PWR WKUP2 interrupt user callback */
     HAL_PWR_WKUP2_Callback();
   }
-#endif /* defined (PWR_WUCR1_WUPEN2) */
+#endif /* defined(PWR_WUCR1_WUPEN2) */
   if ((wakeuppin & PWR_WUSR_WUF3) != 0U)
   {
     /* PWR WKUP3 interrupt user callback */
@@ -829,13 +857,13 @@ void HAL_PWR_WKUP_IRQHandler(void)
     /* PWR WKUP4 interrupt user callback */
     HAL_PWR_WKUP4_Callback();
   }
-#if defined (PWR_WUCR1_WUPEN5)
+#if defined(PWR_WUCR1_WUPEN5)
   if ((wakeuppin & PWR_WUSR_WUF5) != 0U)
   {
     /* PWR WKUP5 interrupt user callback */
     HAL_PWR_WKUP5_Callback();
   }
-#endif /* defined (PWR_WUCR1_WUPEN5) */
+#endif /* defined(PWR_WUCR1_WUPEN5) */
   if ((wakeuppin & PWR_WUSR_WUF6) != 0U)
   {
     /* PWR WKUP6 interrupt user callback */
@@ -864,7 +892,7 @@ __weak void HAL_PWR_WKUP1_Callback(void)
   */
 }
 
-#if defined (PWR_WUCR1_WUPEN2)
+#if defined(PWR_WUCR1_WUPEN2)
 /**
   * @brief PWR WKUP2 interrupt callback.
   * @retval None.
@@ -875,7 +903,7 @@ __weak void HAL_PWR_WKUP2_Callback(void)
             the HAL_PWR_WKUP2Callback can be implemented in the user file
   */
 }
-#endif /* defined (PWR_WUCR1_WUPEN2) */
+#endif /* defined(PWR_WUCR1_WUPEN2) */
 
 /**
   * @brief PWR WKUP3 interrupt callback.
@@ -899,7 +927,7 @@ __weak void HAL_PWR_WKUP4_Callback(void)
   */
 }
 
-#if defined (PWR_WUCR1_WUPEN5)
+#if defined(PWR_WUCR1_WUPEN5)
 /**
   * @brief PWR WKUP5 interrupt callback.
   * @retval None.
@@ -910,7 +938,7 @@ __weak void HAL_PWR_WKUP5_Callback(void)
             the HAL_PWR_WKUP5Callback can be implemented in the user file
   */
 }
-#endif /* defined (PWR_WUCR1_WUPEN5) */
+#endif /* defined(PWR_WUCR1_WUPEN5) */
 
 /**
   * @brief PWR WKUP6 interrupt callback.
@@ -1028,6 +1056,13 @@ __weak void HAL_PWR_WKUP8_Callback(void)
   *         privileged access.
   * @note   Privilege attribute for nsecure items can be managed  by a secure
   *         privileged access or by a nsecure privileged access.
+  * @note As the privileged attributes concern either all secure or all non-secure
+  *  PWR resources accesses and not each PWR individual items access attribute,
+  *  the application must ensure that the privilege access attribute configurations
+  *  are coherent amongst the security level set on PWR individual items so not to
+  *  overwrite a previous more restricted access rule (consider either all secure
+  *  and/or all non-secure PWR resources accesses by privileged-only transactions
+  *  or privileged and unprivileged transactions).
   * @param  Item       : Specifies the item(s) to set attributes on.
   *                      This parameter can be a combination of PWR_ITEMS.
   * @param  Attributes : Specifies the available attribute(s).
@@ -1040,7 +1075,7 @@ void HAL_PWR_ConfigAttributes(uint32_t Item, uint32_t Attributes)
   assert_param(IS_PWR_ITEMS_ATTRIBUTES(Item));
   assert_param(IS_PWR_ATTRIBUTES(Attributes));
 
-#if defined (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U)
+#if defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U)
   /* Secure item management (TZEN = 1) */
   if ((Attributes & PWR_ITEM_ATTR_SEC_PRIV_MASK) == PWR_ITEM_ATTR_SEC_PRIV_MASK)
   {
@@ -1110,7 +1145,7 @@ HAL_StatusTypeDef HAL_PWR_GetConfigAttributes(uint32_t Item, uint32_t *pAttribut
   /* Check the parameter */
   assert_param(IS_PWR_ITEMS_ATTRIBUTES(Item));
 
-#if defined (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U)
+#if defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U)
   /* Check item security */
   if ((PWR->SECCFGR & Item) == Item)
   {
@@ -1141,7 +1176,7 @@ HAL_StatusTypeDef HAL_PWR_GetConfigAttributes(uint32_t Item, uint32_t *pAttribut
   * @}
   */
 
-#endif /* defined (HAL_PWR_MODULE_ENABLED) */
+#endif /* defined(HAL_PWR_MODULE_ENABLED) */
 /**
   * @}
   */

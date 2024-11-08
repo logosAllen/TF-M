@@ -9,10 +9,9 @@
   * Copyright (c) 2022 STMicroelectronics.
   * All rights reserved.
   *
-  * This software component is licensed by ST under BSD 3-Clause license,
-  * the "License"; You may not use this file except in compliance with the
-  * License. You may obtain a copy of the License at:
-  *                        opensource.org/licenses/BSD-3-Clause
+  * This software is licensed under terms that can be found in the LICENSE file
+  * in the root directory of this software component.
+  * If no LICENSE file comes with this software, it is provided AS-IS.
   *
   ******************************************************************************
   */
@@ -47,7 +46,7 @@ extern "C" {
 typedef struct
 {
   uint32_t TriggerState;        /*!< Specifies the trigger state. This parameter can be a value
-                                     of @ref FunctionalState */
+                                     of @ref SPI_AutonomousMode_State */
 
   uint32_t TriggerSelection;    /*!< Specifies the autonomous mode trigger signal selection. This parameter
                                      can be a value of @ref SPI_AutonomousMode_TriggerSelection */
@@ -67,7 +66,7 @@ typedef struct
   * @{
   */
 
-/** @defgroup FunctionalState SPI Autonomous Mode State
+/** @defgroup SPI_AutonomousMode_State SPI Autonomous Mode State
   * @{
   */
 #define SPI_AUTO_MODE_DISABLE           (0x00000000UL)
@@ -173,8 +172,8 @@ typedef struct
 
 #if defined (SPI_TRIG_GRP1)
 #define IS_SPI_TRIG_SOURCE(__INSTANCE__, __SOURCE__)  ((IS_SPI_GRP2_INSTANCE(__INSTANCE__)) ? \
-                                                        IS_SPI_GRP2_TRIG_SOURCE(__SOURCE__) : \
-                                                        IS_SPI_GRP1_TRIG_SOURCE(__SOURCE__))
+                                                       IS_SPI_GRP2_TRIG_SOURCE(__SOURCE__) : \
+                                                       IS_SPI_GRP1_TRIG_SOURCE(__SOURCE__))
 #else
 #define IS_SPI_TRIG_SOURCE(__INSTANCE__, __SOURCE__)  (IS_SPI_GRP2_TRIG_SOURCE(__SOURCE__))
 #endif /* SPI_TRIG_GRP1 */
