@@ -25,7 +25,6 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include <stddef.h>
-#include <limits.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -203,7 +202,7 @@ enum kmu_error_t {
     KMU_ERROR_EXPORT_KEY_INVALID_ADDR,
     KMU_ERROR_EXPORT_KEY_INTERNAL_ERROR,
     KMU_ERROR_INVALID_DELAY_LENGTH,
-    KMU_ERROR_FORCE_UINT_SIZE = UINT_MAX,
+    KMU_ERROR_FORCE_UINT_SIZE = UINT32_MAX,
 };
 
 enum kmu_hardware_keyslot_t {
@@ -216,12 +215,14 @@ enum kmu_hardware_keyslot_t {
     KMU_HW_SLOT_KCE_DM,
     KMU_USER_SLOT_MIN = (7u),
     KMU_USER_SLOT_MAX = (31u),
+    KMU_INVALID_SLOT = UINT32_MAX,
 };
 
 enum kmu_destination_port_data_width_t {
     KMU_DESTINATION_PORT_WIDTH_8_BITS = (0x0u),
     KMU_DESTINATION_PORT_WIDTH_16_BITS,
     KMU_DESTINATION_PORT_WIDTH_32_BITS,
+    KMU_DESTINATION_PORT_WIDTH_FORCE_UINT_SIZE = UINT32_MAX,
 };
 
 enum kmu_destination_port_data_writes_t {
@@ -229,12 +230,14 @@ enum kmu_destination_port_data_writes_t {
     KMU_DESTINATION_PORT_WIDTH_8_WRITES,
     KMU_DESTINATION_PORT_WIDTH_16_WRITES,
     KMU_DESTINATION_PORT_WIDTH_32_WRITES,
+    KMU_DESTINATION_PORT_WIDTH_WRITE_FORCE_UINT_SIZE = UINT32_MAX,
 };
 
 enum kmu_delay_limit_t {
     KMU_DELAY_LIMIT_8_CYCLES,
     KMU_DELAY_LIMIT_16_CYCLES,
     KMU_DELAY_LIMIT_32_CYCLES,
+    KMU_DELAY_LIMIT_FORCE_UINT_SIZE = UINT32_MAX,
 };
 
 /**
