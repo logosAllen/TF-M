@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4e61895_f3710595",
+        "filename": "bl2/ext/mcuboot/bl2_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-11-09T14:15:32Z",
+      "side": 1,
+      "message": "This needs to be brought outside explicitly and collect the return value",
+      "range": {
+        "startLine": 166,
+        "startChar": 8,
+        "endLine": 166,
+        "endChar": 33
+      },
+      "revId": "b961a6fdbc1154f823c5787288479e31c413b900",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38830d27_7407ec25",
+        "filename": "bl2/ext/mcuboot/bl2_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-11-09T14:15:32Z",
+      "side": 1,
+      "message": "err",
+      "range": {
+        "startLine": 200,
+        "startChar": 38,
+        "endLine": 200,
+        "endChar": 44
+      },
+      "revId": "b961a6fdbc1154f823c5787288479e31c413b900",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
