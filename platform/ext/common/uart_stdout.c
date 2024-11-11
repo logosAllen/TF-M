@@ -134,6 +134,11 @@ void stdio_uninit(void)
 {
     int32_t ret = ARM_DRIVER_ERROR;
 
+    fflush();
+
+    /* Add a busy wait before shutting down. */
+    while (STDIO_DRIVER.GetStatus().tx_busy);
+
     ret = STDIO_DRIVER.Uninitialize();
     if (ret != ARM_DRIVER_OK) {
         assert(0);
