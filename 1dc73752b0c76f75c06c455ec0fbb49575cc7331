@@ -16,6 +16,24 @@
       "message": "We need to consider the error case where the bootable_fip_index \u003d\u003d 0 but fip_found[0] \u003d\u003d false. And also the same for 1.",
       "revId": "1dc73752b0c76f75c06c455ec0fbb49575cc7331",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c3b476c_b8453bc2",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/host_flash_atu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2024-11-11T12:28:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b16307ad_567b2c34",
+      "revId": "1dc73752b0c76f75c06c455ec0fbb49575cc7331",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
