@@ -134,6 +134,8 @@ void stdio_uninit(void)
 {
     int32_t ret = ARM_DRIVER_ERROR;
 
+    stdio_output_string("\r\n", 2);
+
     ret = STDIO_DRIVER.Uninitialize();
     if (ret != ARM_DRIVER_OK) {
         assert(0);
