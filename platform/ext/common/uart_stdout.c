@@ -37,16 +37,10 @@ int stdio_output_string(const char *str, uint32_t len)
 {
     int32_t ret;
 
-    /* Add a busy wait before sending. */
-    while (STDIO_DRIVER.GetStatus().tx_busy);
-
     ret = STDIO_DRIVER.Send(str, len);
     if (ret != ARM_DRIVER_OK) {
         return 0;
     }
-
-    /* Add a busy wait after sending. */
-    while (STDIO_DRIVER.GetStatus().tx_busy);
 
     return STDIO_DRIVER.GetTxCount();
 }
