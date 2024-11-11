@@ -35,6 +35,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20bd61af_e757b97a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001146
+      },
+      "writtenOn": "2024-11-11T11:06:27Z",
+      "side": 1,
+      "message": "It should be optional, \nas it can be used a ROM Security boot without BL2.",
+      "revId": "a7ca40c54377dda50ec52a69e7a7479cf86c8c6a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aae99bc4_bb0438ac",
