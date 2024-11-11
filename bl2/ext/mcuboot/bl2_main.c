@@ -198,7 +198,10 @@ int main(void)
         err = boot_platform_pre_load(image_id);
         if (err != 0) {
             BOOT_LOG_ERR("Pre-load step for image %d failed", image_id);
-            boot_platform_error_state(err);
+            recovery_succeeded = fih_ret_encode_zero_equality(boot_initiate_recovery_mode(image_id));
+            if (FIH_NOT_EQ(recovery_succeeded, FIH_SUCCESS)) {
+                boot_platform_error_state(recovery_succeeded);
+            }
         }
 
         do {
@@ -223,7 +226,10 @@ int main(void)
         err = boot_platform_post_load(image_id);
         if (err != 0) {
             BOOT_LOG_ERR("Post-load step for image %d failed", image_id);
-            boot_platform_error_state(err);
+            recovery_succeeded = fih_ret_encode_zero_equality(boot_initiate_recovery_mode(image_id));
+            if (FIH_NOT_EQ(recovery_succeeded, FIH_SUCCESS)) {
+                boot_platform_error_state(recovery_succeeded);
+            }
         }
     }
 
