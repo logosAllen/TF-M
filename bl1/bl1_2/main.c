@@ -460,6 +460,7 @@ int main(void)
 
     fih_rc = fih_int_encode_zero_equality(boot_platform_init());
     if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
+        boot_platform_error_state(fih_rc);
         FIH_PANIC;
     }
     INFO("Starting TF-M bl1_2\n");
@@ -470,11 +471,13 @@ int main(void)
 
     fih_rc = fih_int_encode_zero_equality(boot_platform_post_init());
     if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
+        boot_platform_error_state(fih_rc);
         FIH_PANIC;
     }
 
     fih_rc = fih_int_encode_zero_equality(boot_platform_pre_load(0));
     if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
+        boot_platform_error_state(fih_rc);
         FIH_PANIC;
     }
 
@@ -490,6 +493,7 @@ int main(void)
         if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
             recovery_succeeded = fih_int_encode_zero_equality(boot_initiate_recovery_mode(0));
             if (fih_not_eq(recovery_succeeded, FIH_SUCCESS)) {
+                boot_platform_error_state(recovery_succeeded);
                 FIH_PANIC;
             }
         }
@@ -497,11 +501,13 @@ int main(void)
 
     fih_rc = fih_int_encode_zero_equality(boot_platform_post_load(0));
     if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
+        boot_platform_error_state(fih_rc);
         FIH_PANIC;
     }
 
     INFO("Jumping to BL2\n");
     boot_platform_start_next_image((struct boot_arm_vector_table *)BL2_CODE_START);
 
+    boot_platform_error_state(0);
     FIH_PANIC;
 }
