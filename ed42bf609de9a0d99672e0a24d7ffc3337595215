@@ -16,6 +16,24 @@
       "message": "I\u0027m not convinced by this one.\n\nThe function prototype declares it to return void anyway.\nLooks like we have two different ways to define it away when it isn\u0027t needed. My guess is that one of those is wrong, and if we fix that we can get rid of all the typecasts to void for this function.",
       "revId": "ed42bf609de9a0d99672e0a24d7ffc3337595215",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c7a4e31_aaf84d7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000830
+      },
+      "writtenOn": "2024-11-12T19:01:28Z",
+      "side": 1,
+      "message": "Agree but that is separate problem - I have created https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/33478 to fix it",
+      "parentUuid": "61626bda_b431b72e",
+      "revId": "ed42bf609de9a0d99672e0a24d7ffc3337595215",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
