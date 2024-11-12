@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61626bda_b431b72e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-11-12T17:58:04Z",
+      "side": 1,
+      "message": "I\u0027m not convinced by this one.\n\nThe function prototype declares it to return void anyway.\nLooks like we have two different ways to define it away when it isn\u0027t needed. My guess is that one of those is wrong, and if we fix that we can get rid of all the typecasts to void for this function.",
+      "revId": "ed42bf609de9a0d99672e0a24d7ffc3337595215",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
