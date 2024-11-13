@@ -52,6 +52,24 @@
       "parentUuid": "6c7a4e31_aaf84d7f",
       "revId": "ed42bf609de9a0d99672e0a24d7ffc3337595215",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9d34166_91249ab7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-11-13T17:20:13Z",
+      "side": 1,
+      "message": "For clarity - the cause of this warning is that in some builds we end up with a statement \"(0);\", which gives a warning. This patch changes that to \"(void)(0);\" whereas the other patch changes it to nothing.\n\nThe root cause is \"#define fih_delay_init (0)\".",
+      "parentUuid": "7b5eb88e_9fa9a7b6",
+      "revId": "ed42bf609de9a0d99672e0a24d7ffc3337595215",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
