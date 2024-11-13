@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7281f50a_600279d6",
+        "filename": "platform/ext/target/arm/musca_b1/bl2/boot_hal_bl2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-11-13T14:28:57Z",
+      "side": 1,
+      "message": "should this call be protected by an ifdef with some build option?",
+      "range": {
+        "startLine": 43,
+        "startChar": 13,
+        "endLine": 43,
+        "endChar": 50
+      },
+      "revId": "9396537260fcacbdc025d5f552de3f767ad0b583",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
