@@ -70,6 +70,24 @@
       "parentUuid": "7b5eb88e_9fa9a7b6",
       "revId": "ed42bf609de9a0d99672e0a24d7ffc3337595215",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29fa4745_9e16d994",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000830
+      },
+      "writtenOn": "2024-11-13T19:15:01Z",
+      "side": 1,
+      "message": "Yeah, I just did this as 2 commits:\n1. this one - align main.c with other code\n2. fix the problem in all the places\n\nWe will just merge both of them and you will have result you want.\nPropose to keep as is not to mess up already reviewed/approved commits",
+      "parentUuid": "c9d34166_91249ab7",
+      "revId": "ed42bf609de9a0d99672e0a24d7ffc3337595215",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
