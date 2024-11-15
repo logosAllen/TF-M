@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e4aaebb_8a89cc05",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-11-15T13:58:18Z",
+      "side": 1,
+      "message": "secure_fw is a bit misleading IMO\nI would suggest \"Platform\" in this case\nThanks",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "df26ec34a2cab7675b74c4a9cb4d93d65a208fbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8c44bfc4_a7d2726e",
