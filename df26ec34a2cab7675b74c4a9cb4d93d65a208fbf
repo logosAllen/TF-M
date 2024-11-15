@@ -39,6 +39,29 @@
       "message": "This is just a rebase of the following change:\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/25905\n\nThis was abandoned and I don\u0027t seem to have permission to push on it so I am opening another PR.",
       "revId": "df26ec34a2cab7675b74c4a9cb4d93d65a208fbf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3762afd1_21f96560",
+        "filename": "config/config_base.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2024-11-15T14:49:32Z",
+      "side": 1,
+      "message": "it looks like a component option. Could you move it to config/config_base.h? This will not require modification of platform/CMakeLists.txt.",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 347
+      },
+      "revId": "df26ec34a2cab7675b74c4a9cb4d93d65a208fbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
