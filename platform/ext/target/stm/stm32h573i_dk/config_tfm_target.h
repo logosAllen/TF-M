@@ -15,4 +15,11 @@
 /* Use external RNG to provide entropy */
 #define CRYPTO_EXT_RNG                         1
 
+/* The default values increased to accomodate the RSA-2048
+ * test in the Mbed TLS case, overflows the available RAM
+ * for the Secure world, so reduce it to be able to fit in
+ * 63 KB of total RAM
+ */
+#define CRYPTO_ENGINE_BUF_SIZE 0x2980
+
 #endif /* __CONFIG_TFM_TARGET_H__ */
