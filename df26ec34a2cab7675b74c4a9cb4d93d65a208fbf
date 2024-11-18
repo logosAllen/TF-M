@@ -24,6 +24,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9f318ba_be815be1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2024-11-18T08:33:00Z",
+      "side": 1,
+      "message": "You are right, I will update it.",
+      "parentUuid": "6e4aaebb_8a89cc05",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "df26ec34a2cab7675b74c4a9cb4d93d65a208fbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec3bf593_2fe7b331",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2024-11-18T08:33:00Z",
+      "side": 1,
+      "message": "Yes, I will do that.",
+      "parentUuid": "6e4aaebb_8a89cc05",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "df26ec34a2cab7675b74c4a9cb4d93d65a208fbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8c44bfc4_a7d2726e",
@@ -54,6 +102,54 @@
       "writtenOn": "2024-11-15T14:49:32Z",
       "side": 1,
       "message": "it looks like a component option. Could you move it to config/config_base.h? This will not require modification of platform/CMakeLists.txt.",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 347
+      },
+      "revId": "df26ec34a2cab7675b74c4a9cb4d93d65a208fbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52601109_2ed76d0e",
+        "filename": "config/config_base.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2024-11-18T08:33:00Z",
+      "side": 1,
+      "message": "hm, setting the secure_uart1 option is also in this file. Does that not make sense to have these two options together?",
+      "parentUuid": "3762afd1_21f96560",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 347
+      },
+      "revId": "df26ec34a2cab7675b74c4a9cb4d93d65a208fbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b29cdc4b_6178ce77",
+        "filename": "config/config_base.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2024-11-18T08:33:00Z",
+      "side": 1,
+      "message": "But if I do that it will loose the ability to be configured through the build system, right?",
+      "parentUuid": "3762afd1_21f96560",
       "range": {
         "startLine": 99,
         "startChar": 0,
