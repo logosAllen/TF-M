@@ -46,6 +46,30 @@
       },
       "revId": "10c0822c59ceff7644530b7bf7ea838a53b0514e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf6e887d_d31f4f2f",
+        "filename": "platform/ext/target/arm/rse/tc/tc2/CMakeLists.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-11-18T17:07:44Z",
+      "side": 1,
+      "message": "Sure, but it seems a bit heavy-handed to always block host boot when tests are enabled. There are configs where it does work, e.g. the CI currently boots host images with TEST_S enabled. With this change, it could only be tested by modifying the CMake code to comment out this line. I still think it would be better to have TC_NO_RELEASE_RESET as a top-level user-facing option so that it can be set or not as desired.",
+      "parentUuid": "38684442_1f2ed537",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 0
+      },
+      "revId": "10c0822c59ceff7644530b7bf7ea838a53b0514e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
