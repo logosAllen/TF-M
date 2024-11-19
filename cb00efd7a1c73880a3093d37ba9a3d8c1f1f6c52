@@ -94,6 +94,30 @@
       },
       "revId": "cb00efd7a1c73880a3093d37ba9a3d8c1f1f6c52",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "490608f8_28a44378",
+        "filename": "bl2/ext/mcuboot/bl2_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-11-19T15:01:09Z",
+      "side": 1,
+      "message": "I think the prototype was designed this way: boot_platform_error_state(uint32_t error); so that each platform can implement different strategies based on the error being passed. i.e. it can have something, like, internally, in its RSE implementation as :\n\nif (is_recoverable(error)) {\n  boot_initiate_recoery_mode();\n}",
+      "parentUuid": "bb588a80_afec880f",
+      "range": {
+        "startLine": 198,
+        "startChar": 12,
+        "endLine": 201,
+        "endChar": 13
+      },
+      "revId": "cb00efd7a1c73880a3093d37ba9a3d8c1f1f6c52",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
