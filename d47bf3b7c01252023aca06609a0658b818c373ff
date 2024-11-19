@@ -112,6 +112,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "808ed560_765f9da4",
+        "filename": "platform/ext/target/arm/rse/common/bl2/staged_boot.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-11-19T12:31:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3a179fbc_61571321",
+      "range": {
+        "startLine": 152,
+        "startChar": 23,
+        "endLine": 152,
+        "endChar": 26
+      },
+      "revId": "d47bf3b7c01252023aca06609a0658b818c373ff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "761a46ed_a2f77ec2",
@@ -159,6 +183,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cca508e6_585cb769",
+        "filename": "platform/ext/target/arm/rse/common/bl2/staged_boot.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-11-19T12:31:46Z",
+      "side": 1,
+      "message": "true, there are other places but it\u0027s never too late to follow guidelines and will simplify fixes for the future :)\n\nThe rule around this is about ensuring that the expression within an if statement should have boolean type.\n\nI\u0027ll leave this up to you",
+      "parentUuid": "36d78033_0b9c596b",
+      "range": {
+        "startLine": 155,
+        "startChar": 8,
+        "endLine": 155,
+        "endChar": 10
+      },
+      "revId": "d47bf3b7c01252023aca06609a0658b818c373ff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd89ee28_3211625e",
@@ -196,6 +244,30 @@
       "side": 1,
       "message": "yes, the allocated areas will remain but the BL2 will fail with error as expected. I don\u0027t think we need to erase the already staged area as it is internal to RSE.",
       "parentUuid": "cd89ee28_3211625e",
+      "range": {
+        "startLine": 175,
+        "startChar": 12,
+        "endLine": 175,
+        "endChar": 22
+      },
+      "revId": "d47bf3b7c01252023aca06609a0658b818c373ff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f90cadd_a1c4627a",
+        "filename": "platform/ext/target/arm/rse/common/bl2/staged_boot.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-11-19T12:31:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0a04fdcc_146d4da3",
       "range": {
         "startLine": 175,
         "startChar": 12,
