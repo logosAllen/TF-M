@@ -70,6 +70,30 @@
       },
       "revId": "cb00efd7a1c73880a3093d37ba9a3d8c1f1f6c52",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb588a80_afec880f",
+        "filename": "bl2/ext/mcuboot/bl2_main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2024-11-19T14:36:01Z",
+      "side": 1,
+      "message": "Hmm. I am not sure here. \u0027\u0027boot_platform_error_state()\u0027\u0027 represents the error state which is called at many fail situations. for e.g   boot_platform_init(), tfm_plat_otp_init(), etc. while  boot_initiate_recovery_mode() is to mark failure (especially for situation where we fail to load image as pointed by metadata and hence we want to revert back to previous known image after reset), do we want to trigger reset for all failures?",
+      "parentUuid": "c363e39c_ff199371",
+      "range": {
+        "startLine": 198,
+        "startChar": 12,
+        "endLine": 201,
+        "endChar": 13
+      },
+      "revId": "cb00efd7a1c73880a3093d37ba9a3d8c1f1f6c52",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
