@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "965a5d4e_fe5cbbc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-11-19T21:24:33Z",
+      "side": 1,
+      "message": "do we want this upstream? Is so, I guess it\u0027s worth to prepend debug strings with something like [DBG][Attest] which make it easier for prepping a log (prints so far are not consistent but I am trying to get there with the new prints)",
+      "revId": "276c34e18bff3be735418874013a405027796c82",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
