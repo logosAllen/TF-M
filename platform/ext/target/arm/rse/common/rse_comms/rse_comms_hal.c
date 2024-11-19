@@ -135,7 +135,10 @@ out_return_err:
                                      PSA_ERROR_CONNECTION_BUSY,
                                      &reply, &reply_size)
         == TFM_PLAT_ERR_SUCCESS) {
-        mhu_send_data(mhu_sender_dev, (uint8_t *)&reply, reply_size);
+        mhu_err = mhu_send_data(mhu_sender_dev, (uint8_t *)&reply, reply_size);
+        if (mhu_err != MHU_ERR_NONE) {
+            SPMLOG_ERRMSG("[COMMS] Cannot send failure message");
+        }
     }
 
     if (req) {
