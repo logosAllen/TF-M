@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c86d418d_c7021921",
+        "filename": "platform/ext/target/arm/rse/tc/tc2/CMakeLists.txt",
+        "patchSetId": 13
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-11-19T13:55:09Z",
+      "side": 1,
+      "message": "Will this still work if this is set to PRIVATE? To minimize the quantity of options that get linked between targets, I would normally prefer this to be limited to the narrower scope which fulfills the requirement (applies to TC3/TC4 as well).",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 10
+      },
+      "revId": "337266b34575bb408fd70badc0d7007b9e240ad1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
