@@ -231,6 +231,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e4296d0_d079e8c0",
+        "filename": "platform/ext/target/arm/rse/common/bl2/staged_boot.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-11-19T14:18:10Z",
+      "side": 1,
+      "message": "sure, the are some links online and I believe it\u0027s 14.4: \"The controlling expression of an if statement and the controlling expression of an iteration-statement shall have essentially Boolean type\"\nHTH",
+      "parentUuid": "ba93322f_1439719d",
+      "range": {
+        "startLine": 155,
+        "startChar": 8,
+        "endLine": 155,
+        "endChar": 10
+      },
+      "revId": "d47bf3b7c01252023aca06609a0658b818c373ff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd89ee28_3211625e",
