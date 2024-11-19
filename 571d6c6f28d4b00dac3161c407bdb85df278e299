@@ -146,6 +146,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77650ce2_dcbbabaf",
+        "filename": "platform/ext/target/arm/drivers/usart/common/uart.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-11-19T15:45:39Z",
+      "side": 1,
+      "message": "Have reworked to now add a top level API which is used within TF-M itself. Note the implementation is still rough and will require lots of platform changes to make it work, but it shows the rough idea",
+      "parentUuid": "e3413a22_80ff9117",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 2
+      },
+      "revId": "571d6c6f28d4b00dac3161c407bdb85df278e299",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f2ae5df7_32b6d5b7",
         "filename": "platform/ext/target/arm/drivers/usart/common/uart_internal.h",
         "patchSetId": 1
@@ -301,6 +325,30 @@
       "side": 1,
       "message": "For flash, there are a few platforms that have two different flash devices attached to them.",
       "parentUuid": "0294170e_7b527eee",
+      "range": {
+        "startLine": 27,
+        "startChar": 7,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "571d6c6f28d4b00dac3161c407bdb85df278e299",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85127e6b_0a231219",
+        "filename": "platform/ext/target/arm/drivers/usart/common/uart_internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-11-19T15:45:39Z",
+      "side": 1,
+      "message": "Have now updated to use the flow we described above. Note still rough, but still take a look",
+      "parentUuid": "bf7919f6_739ee7d7",
       "range": {
         "startLine": 27,
         "startChar": 7,
