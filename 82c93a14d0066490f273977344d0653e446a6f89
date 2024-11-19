@@ -22,6 +22,30 @@
       },
       "revId": "82c93a14d0066490f273977344d0653e446a6f89",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60e87c7b_4ff295a5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-11-19T11:30:20Z",
+      "side": 1,
+      "message": "TF-A fails when doing DPE authentication of subsequent boot images - I believe because the DPE service in the RSE adds a counter to DPE messages with a specific client and the test causes that to increment. Thus when TF-A comes along it complains about the messages being out-of-order.\n\nIt\u0027s something along those lines at least - either way, the DPE service seems to be in a state that TF-A isn\u0027t happy with after running the RSE unit tests.",
+      "parentUuid": "993babdf_8a44a79a",
+      "range": {
+        "startLine": 12,
+        "startChar": 56,
+        "endLine": 13,
+        "endChar": 20
+      },
+      "revId": "82c93a14d0066490f273977344d0653e446a6f89",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
