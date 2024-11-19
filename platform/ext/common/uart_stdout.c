@@ -22,6 +22,10 @@
 #include "target_cfg.h"
 #include "device_cfg.h"
 
+#include "uart.h"
+#include "uart_internal.h"
+
+#if 0
 /* Imports USART driver */
 #if DOMAIN_NS == 1U
 extern ARM_DRIVER_USART NS_DRIVER_STDIO;
@@ -30,27 +34,28 @@ extern ARM_DRIVER_USART NS_DRIVER_STDIO;
 extern ARM_DRIVER_USART TFM_DRIVER_STDIO;
 #define STDIO_DRIVER    TFM_DRIVER_STDIO
 #endif
+#endif
 
 static bool is_initialized = false;
+
+/* TODO: Will be defined in platform file */
+extern struct uart_pl011_dev_t UART0_LOCAL_PL011_DEV_NS;
+static struct uart_dev_s uart_device = {
+    .type = UART_TYPE_PL011,
+    .drv_data = &UART0_LOCAL_PL011_DEV_NS,
+};
+extern uint32_t PeripheralClock;     /*!< Peripheral Clock Frequency */
 
 int stdio_output_string(const char *str, uint32_t len)
 {
     int32_t ret;
 
-    ret = STDIO_DRIVER.Send(str, len);
+    ret = uart_send_bytes(&uart_device, (const uint8_t *)str, len);
     if (ret != ARM_DRIVER_OK) {
         return 0;
     }
 
-    /* Busy wait after Send(). CMSIS mandates the Send() to be non-blocking,
-     * while TF-M's current implementation expects to block on Send(), i.e.
-     * polling the tx_busy itself in driver code. For this reason the below
-     * busy wait does not have any practical effect, but we keep it in place
-     * for those platforms which might decide to implement IRQ-based UART
-     */
-    while (STDIO_DRIVER.GetStatus().tx_busy);
-
-    return STDIO_DRIVER.GetTxCount();
+    return len;
 }
 
 void stdio_is_initialized_reset(void)
@@ -104,26 +109,20 @@ int putchar(int ch)
 void stdio_init(void)
 {
     int32_t ret = ARM_DRIVER_ERROR;
+    uart_control_t uart_control;
 
-    ret = STDIO_DRIVER.Initialize(NULL);
+    ret = uart_initialize(&uart_device, PeripheralClock);
     if (ret != ARM_DRIVER_OK) {
         assert(0);
         return;
     }
 
-    ret = STDIO_DRIVER.PowerControl(ARM_POWER_FULL);
-    if (ret != ARM_DRIVER_OK) {
-        assert(0);
-        return;
-    }
-
-    ret = STDIO_DRIVER.Control(DEFAULT_UART_CONTROL | ARM_USART_MODE_ASYNCHRONOUS, DEFAULT_UART_BAUDRATE);
-    if (ret != ARM_DRIVER_OK) {
-        assert(0);
-        return;
-    }
-
-    ret = STDIO_DRIVER.Control(ARM_USART_CONTROL_TX, 1);
+    uart_control = (uart_control_t) {
+        .asynchronous = 1,
+        .baudrate = DEFAULT_UART_BAUDRATE,
+        .tx_enabled = 1,
+    };
+    ret = uart_set_control(&uart_device, &uart_control);
     if (ret != ARM_DRIVER_OK) {
         assert(0);
         return;
@@ -134,22 +133,7 @@ void stdio_init(void)
 
 void stdio_uninit(void)
 {
-    int32_t ret = ARM_DRIVER_ERROR;
-
-    ret = STDIO_DRIVER.PowerControl(ARM_POWER_OFF);
-    /* FixMe: Still allow this function not to be implemented as in blocking
-     *        mode there is not much that needs to be done when powering off
-     */
-    if ((ret != ARM_DRIVER_OK) && (ret != ARM_DRIVER_ERROR_UNSUPPORTED)) {
-        assert(0);
-        return;
-    }
-
-    ret = STDIO_DRIVER.Uninitialize();
-    if (ret != ARM_DRIVER_OK) {
-        assert(0);
-        return;
-    }
+    uart_uninitialize(&uart_device);
 
     is_initialized = false;
 }

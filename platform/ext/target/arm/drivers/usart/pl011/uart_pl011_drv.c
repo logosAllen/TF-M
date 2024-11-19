@@ -352,7 +352,7 @@ static void _uart_pl011_reset_regs(struct _uart_pl011_reg_map_t* p_uart)
     p_uart->uartdmacr   = UART_PL011_DMACR_REG_RESET_VALUE;
 }
 
-enum uart_pl011_error_t uart_pl011_init(struct uart_pl011_dev_t* dev,
+int32_t _uart_initialize(struct uart_pl011_dev_t* dev,
                     uint32_t uart_clk)
 {
     enum uart_pl011_error_t err;
@@ -393,7 +393,7 @@ enum uart_pl011_error_t uart_pl011_init(struct uart_pl011_dev_t* dev,
     return UART_PL011_ERR_NONE;
 }
 
-void uart_pl011_uninit(struct uart_pl011_dev_t* dev)
+void _uart_uninitialize(struct uart_pl011_dev_t* dev)
 {
     struct _uart_pl011_reg_map_t* p_uart =
         (struct _uart_pl011_reg_map_t*)dev->cfg->base;
@@ -413,7 +413,7 @@ enum uart_pl011_state_t uart_pl011_get_state(struct uart_pl011_dev_t* dev)
     return dev->data->state;
 }
 
-enum uart_pl011_error_t uart_pl011_set_baudrate(
+int32_t _uart_set_baudrate(
                     struct uart_pl011_dev_t* dev, uint32_t baudrate)
 {
     enum uart_pl011_error_t err = UART_PL011_ERR_NONE;
@@ -450,7 +450,7 @@ enum uart_pl011_error_t uart_pl011_set_baudrate(
     return err;
 }
 
-uint32_t uart_pl011_get_baudrate(struct uart_pl011_dev_t* dev)
+uint32_t _uart_get_baudrate(struct uart_pl011_dev_t* dev)
 {
     return dev->data->baudrate;
 }
@@ -579,7 +579,7 @@ void uart_pl011_set_rx_dma(struct uart_pl011_dev_t* dev,
     return;
 }
 
-bool uart_pl011_is_readable(struct uart_pl011_dev_t* dev)
+bool _uart_is_readable(struct uart_pl011_dev_t* dev)
 {
     struct _uart_pl011_reg_map_t* p_uart =
         (struct _uart_pl011_reg_map_t*)dev->cfg->base;
@@ -599,7 +599,7 @@ bool uart_pl011_is_readable(struct uart_pl011_dev_t* dev)
 
 }
 
-enum uart_pl011_error_t uart_pl011_read(
+enum uart_pl011_error_t _uart_read(
                     struct uart_pl011_dev_t* dev, uint8_t* byte)
 {
     struct _uart_pl011_reg_map_t* p_uart =
@@ -611,7 +611,7 @@ enum uart_pl011_error_t uart_pl011_read(
                                          & UART_PL011_RX_ERR_MASK);
 }
 
-bool uart_pl011_is_writable(struct uart_pl011_dev_t* dev)
+bool _uart_is_writable(struct uart_pl011_dev_t* dev)
 {
     struct _uart_pl011_reg_map_t* p_uart =
         (struct _uart_pl011_reg_map_t*)dev->cfg->base;
@@ -630,7 +630,7 @@ bool uart_pl011_is_writable(struct uart_pl011_dev_t* dev)
 
 }
 
-void uart_pl011_write(struct uart_pl011_dev_t* dev, uint8_t byte)
+void _uart_write(struct uart_pl011_dev_t* dev, uint8_t byte)
 {
     struct _uart_pl011_reg_map_t* p_uart =
         (struct _uart_pl011_reg_map_t*)dev->cfg->base;
@@ -828,7 +828,7 @@ void uart_pl011_clear_dtr(struct uart_pl011_dev_t* dev)
     return;
 }
 
-void uart_pl011_enable_receive(struct uart_pl011_dev_t* dev)
+void _uart_enable_rx(struct uart_pl011_dev_t* dev)
 {
     struct _uart_pl011_reg_map_t* p_uart =
         (struct _uart_pl011_reg_map_t*)dev->cfg->base;
@@ -838,7 +838,7 @@ void uart_pl011_enable_receive(struct uart_pl011_dev_t* dev)
     return;
 }
 
-void uart_pl011_disable_receive(struct uart_pl011_dev_t* dev)
+void _uart_disable_rx(struct uart_pl011_dev_t* dev)
 {
     struct _uart_pl011_reg_map_t* p_uart =
         (struct _uart_pl011_reg_map_t*)dev->cfg->base;
@@ -848,7 +848,7 @@ void uart_pl011_disable_receive(struct uart_pl011_dev_t* dev)
     return;
 }
 
-void uart_pl011_enable_transmit(struct uart_pl011_dev_t* dev)
+void _uart_enable_tx(struct uart_pl011_dev_t* dev)
 {
     struct _uart_pl011_reg_map_t* p_uart =
         (struct _uart_pl011_reg_map_t*)dev->cfg->base;
@@ -858,7 +858,7 @@ void uart_pl011_enable_transmit(struct uart_pl011_dev_t* dev)
     return;
 }
 
-void uart_pl011_disable_transmit(struct uart_pl011_dev_t* dev)
+void _uart_disable_tx(struct uart_pl011_dev_t* dev)
 {
     struct _uart_pl011_reg_map_t* p_uart =
         (struct _uart_pl011_reg_map_t*)dev->cfg->base;
