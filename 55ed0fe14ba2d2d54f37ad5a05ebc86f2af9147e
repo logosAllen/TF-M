@@ -18,6 +18,23 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fac9202e_672d07aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-11-20T21:45:51Z",
+      "side": 1,
+      "message": "Some dependency still missing in CmakeLists.txt:\n\n17:23:02  /home/buildslave/workspace/tf-m-build-config/trusted-firmware-m/config/../platform/ext/target/arm/rse/tc/tc3/config_tfm_target.h:11:10: fatal error: config_tfm_target_common.h: No such file or directory\n17:23:02     11 | #include \"config_tfm_target_common.h\"",
+      "revId": "55ed0fe14ba2d2d54f37ad5a05ebc86f2af9147e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "184b22f9_f4999670",
