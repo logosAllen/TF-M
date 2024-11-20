@@ -255,6 +255,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0df7ae76_2eeef951",
+        "filename": "platform/ext/target/arm/rse/common/bl2/staged_boot.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2024-11-20T18:23:21Z",
+      "side": 1,
+      "message": "Updated for misra guideline 😊",
+      "parentUuid": "6e4296d0_d079e8c0",
+      "range": {
+        "startLine": 155,
+        "startChar": 8,
+        "endLine": 155,
+        "endChar": 10
+      },
+      "revId": "d47bf3b7c01252023aca06609a0658b818c373ff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd89ee28_3211625e",
