@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21d62cbe_988bcd3b",
+        "filename": "platform/ext/target/arm/rse/tc/common/bl2/boot_hal_bl2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-11-20T12:33:27Z",
+      "side": 1,
+      "message": "any reason in particular why this is not call through fih_call() like in the previous patch set?",
+      "range": {
+        "startLine": 348,
+        "startChar": 8,
+        "endLine": 348,
+        "endChar": 35
+      },
+      "revId": "5329a1d69a9e2822d2ce831f54af156fa98eb9ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
