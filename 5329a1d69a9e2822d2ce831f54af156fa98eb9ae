@@ -93,6 +93,54 @@
       },
       "revId": "5329a1d69a9e2822d2ce831f54af156fa98eb9ae",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5411689_87d41406",
+        "filename": "platform/ext/target/arm/rse/tc/common/bl2/boot_hal_bl2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-11-20T14:16:56Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "073ac2a3_0c32ba1f",
+      "range": {
+        "startLine": 348,
+        "startChar": 8,
+        "endLine": 348,
+        "endChar": 35
+      },
+      "revId": "5329a1d69a9e2822d2ce831f54af156fa98eb9ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06cc9bf7_9deb7949",
+        "filename": "platform/ext/target/arm/rse/tc/common/bl2/boot_hal_bl2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-11-20T14:16:56Z",
+      "side": 1,
+      "message": "I think it\u0027s worth to add a comment before the call in there saying the image_id parameter is not used as it is a bit confusing since the rdfremont uses the image_id to do something (you realize that the common implementation does nothing only if you actively go and look for it 😊)",
+      "parentUuid": "6600ded5_8412325c",
+      "range": {
+        "startLine": 348,
+        "startChar": 36,
+        "endLine": 348,
+        "endChar": 37
+      },
+      "revId": "5329a1d69a9e2822d2ce831f54af156fa98eb9ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
