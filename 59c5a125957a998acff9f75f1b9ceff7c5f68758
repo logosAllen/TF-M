@@ -70,6 +70,24 @@
       "parentUuid": "c6fc72aa_564e8787",
       "revId": "59c5a125957a998acff9f75f1b9ceff7c5f68758",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfa98a0a_4b16393b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-11-21T17:17:04Z",
+      "side": 1,
+      "message": "Yes,I am referring to that. In general normally for simplicity UARTs are already shared between S and NS on several platforms (AN512 is an example that shares printing on UART0). If you look at the uart_stdout.c abstraction in tf-m platform, the driver device is defined through a preprocessor define, but you can normally have the same device being used both in S and NS, provided that the HW device itself is configured correctly to be accessible by both worlds)",
+      "parentUuid": "fc7c07c3_1c233a40",
+      "revId": "59c5a125957a998acff9f75f1b9ceff7c5f68758",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
