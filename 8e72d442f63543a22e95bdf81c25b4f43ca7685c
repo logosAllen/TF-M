@@ -46,6 +46,30 @@
       },
       "revId": "8e72d442f63543a22e95bdf81c25b4f43ca7685c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adf17d81_9227d7a5",
+        "filename": "platform/ext/target/arm/rse/tc/common/config_tfm_target_common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-11-21T10:37:29Z",
+      "side": 1,
+      "message": "/*\n * Copyright (c) 2024, Arm Limited. All rights reserved.\n *\n * SPDX-License-Identifier: BSD-3-Clause\n * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors\n *\n */\n \n 2024 as it looks a new file. We now place only the first year",
+      "parentUuid": "2ad970eb_d8fda8f3",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 3
+      },
+      "revId": "8e72d442f63543a22e95bdf81c25b4f43ca7685c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
