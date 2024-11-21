@@ -46,6 +46,30 @@
       },
       "revId": "c12e3a9f43932ba46495a31db9478aad69595550",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a00bf85_5d07df37",
+        "filename": "platform/ext/target/arm/rse/tc/common/bl2/boot_hal_bl2.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2024-11-21T13:37:23Z",
+      "side": 1,
+      "message": "Addressed in https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/33635",
+      "parentUuid": "2aa02403_62ad47d1",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 28
+      },
+      "revId": "c12e3a9f43932ba46495a31db9478aad69595550",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
