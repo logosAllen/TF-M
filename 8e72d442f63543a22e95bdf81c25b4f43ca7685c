@@ -22,6 +22,30 @@
       },
       "revId": "8e72d442f63543a22e95bdf81c25b4f43ca7685c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ad970eb_d8fda8f3",
+        "filename": "platform/ext/target/arm/rse/tc/common/config_tfm_target_common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-11-21T10:26:20Z",
+      "side": 1,
+      "message": "Ah I see, that wasn\u0027t entirely clear to me as I was looking at an olders docs page. So the new copyright should be...\n```\n/*\n * Copyright (c) 2022-2024, Arm Limited. All rights reserved.\n *\n * SPDX-License-Identifier: BSD-3-Clause\n * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors\n *\n */\n```\nIs that right?",
+      "parentUuid": "aa0a9847_c7db7591",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 3
+      },
+      "revId": "8e72d442f63543a22e95bdf81c25b4f43ca7685c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
