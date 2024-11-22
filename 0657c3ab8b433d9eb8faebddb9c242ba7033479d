@@ -16,6 +16,23 @@
       "message": "hello Francois, \n\nI would like to send this patch to the HAL team for review before we proceed with merging it. It is preferable that the HAL team conducts the review prior to our assessment.\n\nThanks,",
       "revId": "0657c3ab8b433d9eb8faebddb9c242ba7033479d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebd6f557_6aafc879",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2024-11-22T08:51:20Z",
+      "side": 1,
+      "message": "Francois, \n\nThe HAL teams is working on it, and when they merge the code into new version I will be able to merge it into TF-M repo, because I don\u0027t have authorization to change the HAL driver in TF-M.\n\nIn addition, I don\u0027t know when exactly the new version of HAL will be released, but at least 3-4 months.\n\nSo, we can\u0027t merge this patch into TF-M repo at the moment, waiting for the new version of HAL.\n\nThanks,",
+      "revId": "0657c3ab8b433d9eb8faebddb9c242ba7033479d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
