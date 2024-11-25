@@ -30,6 +30,12 @@ void cc3xx_secure_erase_buffer(uint32_t *buf, size_t word_count)
     }
 }
 
+/* The CC3XX driver uses the hardened, word-aligned copy function implementation
+ * if DPA is required, or even if DPA is not required but the hardware  platform
+ * does not allow for non-aligned copies, i.e. if the driver interacts with a
+ * Key Management Unit subsystem that supports only word-aligned copies
+ */
+#if defined(CC3XX_CONFIG_DPA_MITIGATIONS_ENABLE) || !defined(CC3XX_CONFIG_ALLOW_NON_WORD_ACCESS)
 #ifndef CC3XX_CONFIG_STDLIB_EXTERNAL_DPA_HARDENED_WORD_COPY
 void cc3xx_dpa_hardened_word_copy(volatile uint32_t *dst,
                                   volatile const uint32_t *src, size_t word_count)
@@ -51,6 +57,14 @@ void cc3xx_dpa_hardened_word_copy(volatile uint32_t *dst,
 void cc3xx_dpa_hardened_word_copy(volatile uint32_t *dst,
                                   volatile const uint32_t *src, size_t word_count)
 {
+    /* This is the externally provided implementation for hardened word copy */
     dpa_hardened_word_copy(dst, src, word_count);
 }
 #endif /* CC3XX_CONFIG_STDLIB_EXTERNAL_DPA_HARDENED_WORD_COPY */
+#else
+void cc3xx_dpa_hardened_word_copy(volatile uint32_t *dst,
+                                  volatile const uint32_t *src, size_t word_count)
+{
+    memcpy(dst, src, word_count * sizeof(uint32_t));
+}
+#endif /* CC3XX_CONFIG_DPA_MITIGATIONS_ENABLE || !CC3XX_CONFIG_ALLOW_NON_WORD_ACCESS */

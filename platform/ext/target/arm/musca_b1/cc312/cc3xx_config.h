@@ -13,6 +13,9 @@
 #define CC3XX_CONFIG_BASE_ADDRESS (CC3XX_BASE_S)
 #endif /* CC3XX_CONFIG_BASE_ADDRESS */
 
+/* Whether non-word aligned access on copy is supported */
+#define CC3XX_CONFIG_ALLOW_NON_WORD_ACCESS
+
 /* Whether the SHA256 hash support is enabled */
 #define CC3XX_CONFIG_HASH_SHA256_ENABLE
 
