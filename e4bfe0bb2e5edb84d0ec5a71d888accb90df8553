@@ -1,4 +1,22 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1259b88d_ee54c94c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2024-11-26T08:43:35Z",
+      "side": 1,
+      "message": "Question on this, could it be an alternative instead of reverting to  to have the ifdefs but use a simple word copy function for the non DPA enabled platforms?",
+      "revId": "e4bfe0bb2e5edb84d0ec5a71d888accb90df8553",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ],
   "submitRequirementResults": []
 }
