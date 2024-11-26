@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ae9c782_4770c489",
+        "filename": "platform/ext/target/arm/drivers/dcsu/default_config/dcsu_config.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-11-26T10:51:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34ea31a1_66517857",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 3
+      },
+      "revId": "62491c57ca97902ca5f2be8591e1dcdbbc7be8f5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "121038eb_e7eee9e6",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-17T20:47:51Z",
       "side": 1,
       "message": "Can you add some extensive comment before this section with a relevant description of the script and its purpose and usage. As it is now, all the new scripts read out as \"black boxes\"",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 26
+      },
+      "revId": "62491c57ca97902ca5f2be8591e1dcdbbc7be8f5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ae2bc8e_b9145a9e",
+        "filename": "platform/ext/target/arm/drivers/dcsu/scripts/dcsu.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-11-26T10:51:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "121038eb_e7eee9e6",
       "range": {
         "startLine": 175,
         "startChar": 0,
