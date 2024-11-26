@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ee55bb4_1ea7eb8f",
+        "filename": "secure_fw/partitions/firmware_update/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2024-11-26T16:18:11Z",
+      "side": 1,
+      "message": "Sorry I did not understand the reason for this change.\n\nWithout this change, if you add \"custom\" bootloader lib under ${CMAKE_CURRENT_SOURCE_DIR}/bootloader/, then it should still add that subdirectory. Isn\u0027t it?",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 101
+      },
+      "revId": "8c1a76686f11be4b2743f7c08fa61fec95aee24d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
