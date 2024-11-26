@@ -1,0 +1,544 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67a6cd51_34442a87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-26T15:54:13Z",
+      "side": 1,
+      "message": "Comments provided on readme only",
+      "revId": "7383b1b4fa439f338c315bc6228b7a53dd02c0bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f22d4df_bb32c077",
+        "filename": "docs/platform/stm/common/stm32wbaxx/readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-26T15:54:13Z",
+      "side": 1,
+      "message": "and WBA6?",
+      "range": {
+        "startLine": 20,
+        "startChar": 110,
+        "endLine": 20,
+        "endChar": 124
+      },
+      "revId": "7383b1b4fa439f338c315bc6228b7a53dd02c0bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3f05722_abf57bef",
+        "filename": "docs/platform/stm/common/stm32wbaxx/readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-26T15:54:13Z",
+      "side": 1,
+      "message": "Limitation to fix",
+      "range": {
+        "startLine": 38,
+        "startChar": 26,
+        "endLine": 38,
+        "endChar": 42
+      },
+      "revId": "7383b1b4fa439f338c315bc6228b7a53dd02c0bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "496dc079_6e360396",
+        "filename": "docs/platform/stm/common/stm32wbaxx/readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-26T15:54:13Z",
+      "side": 1,
+      "message": "be more precised on scripts location",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "7383b1b4fa439f338c315bc6228b7a53dd02c0bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8d65a7a_ece2470d",
+        "filename": "docs/platform/stm/common/stm32wbaxx/readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-26T15:54:13Z",
+      "side": 1,
+      "message": "Rephrase:\nErases flash and configures option bytes on target",
+      "range": {
+        "startLine": 47,
+        "startChar": 23,
+        "endLine": 47,
+        "endChar": 75
+      },
+      "revId": "7383b1b4fa439f338c315bc6228b7a53dd02c0bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e63fb579_e4a0cb27",
+        "filename": "docs/platform/stm/common/stm32wbaxx/readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-26T15:54:13Z",
+      "side": 1,
+      "message": "Rephrase:\nPrograms TFM secure and non-secure appli, and provisions target",
+      "range": {
+        "startLine": 48,
+        "startChar": 23,
+        "endLine": 48,
+        "endChar": 89
+      },
+      "revId": "7383b1b4fa439f338c315bc6228b7a53dd02c0bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08173280_ea3f0a55",
+        "filename": "docs/platform/stm/common/stm32wbaxx/readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-26T15:54:13Z",
+      "side": 1,
+      "message": "not very nice to have such name for wba6",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 52,
+        "endChar": 20
+      },
+      "revId": "7383b1b4fa439f338c315bc6228b7a53dd02c0bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93a989b0_3985c851",
+        "filename": "docs/platform/stm/common/stm32wbaxx/readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-26T15:54:13Z",
+      "side": 1,
+      "message": "Rephrase:\nConnects board to ST-Link USB, then executes the 3 scripts in following order, to program the target:",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 32
+      },
+      "revId": "7383b1b4fa439f338c315bc6228b7a53dd02c0bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "794b5c32_7e00824d",
+        "filename": "docs/platform/stm/common/stm32wbaxx/readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-26T15:54:13Z",
+      "side": 1,
+      "message": "TFM application logs",
+      "range": {
+        "startLine": 59,
+        "startChar": 45,
+        "endLine": 59,
+        "endChar": 52
+      },
+      "revId": "7383b1b4fa439f338c315bc6228b7a53dd02c0bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af6c3a6f_b9f72f6d",
+        "filename": "docs/platform/stm/common/stm32wbaxx/readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-26T15:54:13Z",
+      "side": 1,
+      "message": "2024",
+      "range": {
+        "startLine": 69,
+        "startChar": 15,
+        "endLine": 69,
+        "endChar": 20
+      },
+      "revId": "7383b1b4fa439f338c315bc6228b7a53dd02c0bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1d2e0e9_7323e570",
+        "filename": "docs/platform/stm/nucleo_wba52cg/readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-26T15:54:13Z",
+      "side": 1,
+      "message": "no, this formula is applicable to board U5 DK IOT only",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 26
+      },
+      "revId": "7383b1b4fa439f338c315bc6228b7a53dd02c0bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e69b6be1_26c9ed01",
+        "filename": "docs/platform/stm/nucleo_wba52cg/readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-26T15:54:13Z",
+      "side": 1,
+      "message": "Rephrase:\nGNUARM/ARMCLANG/IAR compilation toolchains are available for this target.\nBuild the selected configuration as follow.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 47
+      },
+      "revId": "7383b1b4fa439f338c315bc6228b7a53dd02c0bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdfb1e7e_e02f2767",
+        "filename": "docs/platform/stm/nucleo_wba52cg/readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-26T15:54:13Z",
+      "side": 1,
+      "message": "To be clarified, why not isolation level 2 or ...?\nhow to change it?",
+      "range": {
+        "startLine": 17,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 21
+      },
+      "revId": "7383b1b4fa439f338c315bc6228b7a53dd02c0bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5820fb8_1c64feed",
+        "filename": "docs/platform/stm/nucleo_wba52cg/readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-26T15:54:13Z",
+      "side": 1,
+      "message": "needed? default config?",
+      "range": {
+        "startLine": 30,
+        "startChar": 47,
+        "endLine": 30,
+        "endChar": 54
+      },
+      "revId": "7383b1b4fa439f338c315bc6228b7a53dd02c0bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee0edbb8_3e5e5e10",
+        "filename": "docs/platform/stm/nucleo_wba52cg/readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-26T15:54:13Z",
+      "side": 1,
+      "message": "space to remove",
+      "range": {
+        "startLine": 31,
+        "startChar": 30,
+        "endLine": 31,
+        "endChar": 31
+      },
+      "revId": "7383b1b4fa439f338c315bc6228b7a53dd02c0bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57475e03_88920bcf",
+        "filename": "docs/platform/stm/nucleo_wba52cg/readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-26T15:54:13Z",
+      "side": 1,
+      "message": "explain how to change the toolchain for GNU and IAR?",
+      "range": {
+        "startLine": 31,
+        "startChar": 35,
+        "endLine": 31,
+        "endChar": 53
+      },
+      "revId": "7383b1b4fa439f338c315bc6228b7a53dd02c0bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24956e9b_92d60038",
+        "filename": "docs/platform/stm/nucleo_wba52cg/readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-26T15:54:13Z",
+      "side": 1,
+      "message": "space to remove",
+      "range": {
+        "startLine": 32,
+        "startChar": 34,
+        "endLine": 32,
+        "endChar": 35
+      },
+      "revId": "7383b1b4fa439f338c315bc6228b7a53dd02c0bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ffd49bd_942b1896",
+        "filename": "docs/platform/stm/nucleo_wba52cg/readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-26T15:54:13Z",
+      "side": 1,
+      "message": "what are the default settings for TFM_PSA_API and ISOLATION_LEVEL ?\ncan we omit them?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 33
+      },
+      "revId": "7383b1b4fa439f338c315bc6228b7a53dd02c0bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c642f839_1712ad3d",
+        "filename": "docs/platform/stm/nucleo_wba52cg/readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-26T15:54:13Z",
+      "side": 1,
+      "message": "remove space",
+      "range": {
+        "startLine": 41,
+        "startChar": 68,
+        "endLine": 41,
+        "endChar": 69
+      },
+      "revId": "7383b1b4fa439f338c315bc6228b7a53dd02c0bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "198a4143_7731543a",
+        "filename": "docs/platform/stm/nucleo_wba52cg/readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-26T15:54:13Z",
+      "side": 1,
+      "message": "remove space",
+      "range": {
+        "startLine": 41,
+        "startChar": 27,
+        "endLine": 41,
+        "endChar": 28
+      },
+      "revId": "7383b1b4fa439f338c315bc6228b7a53dd02c0bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ce70f9b_0ca774a0",
+        "filename": "docs/platform/stm/nucleo_wba52cg/readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-26T15:54:13Z",
+      "side": 1,
+      "message": "remove carrier return in middle of cmake command (for copy/paste)",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 8
+      },
+      "revId": "7383b1b4fa439f338c315bc6228b7a53dd02c0bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "547b38c2_fa574a38",
+        "filename": "docs/platform/stm/nucleo_wba52cg/readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-26T15:54:13Z",
+      "side": 1,
+      "message": "what about other toolchain?",
+      "range": {
+        "startLine": 41,
+        "startChar": 94,
+        "endLine": 41,
+        "endChar": 115
+      },
+      "revId": "7383b1b4fa439f338c315bc6228b7a53dd02c0bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8823e97_8169ab7e",
+        "filename": "docs/platform/stm/nucleo_wba52cg/readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-26T15:54:13Z",
+      "side": 1,
+      "message": "2024",
+      "range": {
+        "startLine": 79,
+        "startChar": 15,
+        "endLine": 79,
+        "endChar": 19
+      },
+      "revId": "7383b1b4fa439f338c315bc6228b7a53dd02c0bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3139b604_cae56bba",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/hal/Inc/Legacy",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-26T15:54:13Z",
+      "side": 1,
+      "message": "Remove Gitlink",
+      "revId": "7383b1b4fa439f338c315bc6228b7a53dd02c0bc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
