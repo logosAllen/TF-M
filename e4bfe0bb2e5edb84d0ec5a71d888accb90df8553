@@ -16,6 +16,24 @@
       "message": "Question on this, could it be an alternative instead of reverting to  to have the ifdefs but use a simple word copy function for the non DPA enabled platforms?",
       "revId": "e4bfe0bb2e5edb84d0ec5a71d888accb90df8553",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81457b31_bbf0c76d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-11-26T12:29:03Z",
+      "side": 1,
+      "message": "if you see this patch on top: \n\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/33651/1\n\nwe will be trying to do something similar. It\u0027s not entirely straightforward as we might require the copies in the CC3XX driver to happen only on fully aligned addresses in case a particular hardware key management unit is involved, so I will likely have to add an additional config option in the CC3XX_CONFIG list to allow for such case",
+      "parentUuid": "1259b88d_ee54c94c",
+      "revId": "e4bfe0bb2e5edb84d0ec5a71d888accb90df8553",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ],
   "submitRequirementResults": []
