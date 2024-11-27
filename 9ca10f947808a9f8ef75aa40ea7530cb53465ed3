@@ -16,6 +16,24 @@
       "message": "Just to clarify, are the private_metdata structures defined in the Firmware Update spec? I can\u0027t find them there",
       "revId": "9ca10f947808a9f8ef75aa40ea7530cb53465ed3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e85ab6b_763b1ce4",
+        "filename": "docs/platform/arm/rse/rse_fwu_metadata.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2024-11-27T15:16:40Z",
+      "side": 1,
+      "message": "So private metadata format is not specified in the spec. \nBut as per section A1.1. Platform Boot *The\nmechanism to determine a failed boot attempt is IMPLEMENTATION DEFINED*   Since some other platforms have implemented this mechanism (e.g. kronos: https://arm-auto-solutions.docs.arm.com/en/v1.0/design/secure_firmware_update.html) , I have kept it the same to keep much alignment.  However, if there is other requirement, please let me know.",
+      "parentUuid": "ccbb2f0c_fa2b5e1c",
+      "revId": "9ca10f947808a9f8ef75aa40ea7530cb53465ed3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
