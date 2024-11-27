@@ -22,6 +22,30 @@
       },
       "revId": "8c1a76686f11be4b2743f7c08fa61fec95aee24d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23d6fbb3_16b91f80",
+        "filename": "secure_fw/partitions/firmware_update/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001250
+      },
+      "writtenOn": "2024-11-27T15:30:59Z",
+      "side": 1,
+      "message": "Yes, the custom bootloader library can be added to this subdirectory without any changes.\n\nHowever, I want to add my \u0027custom\u0027 bootloader library to the platform\u0027s subdirectory \u0027platform/ext/target/arm/corstone1000/\u0027. Because there will be parts dependent on the platform.",
+      "parentUuid": "8ee55bb4_1ea7eb8f",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 101
+      },
+      "revId": "8c1a76686f11be4b2743f7c08fa61fec95aee24d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
