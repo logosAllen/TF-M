@@ -1,0 +1,776 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27ba3eca_8e6dd7d2",
+        "filename": "platform/ext/target/stm/common/hal/CMSIS_Driver/low_level_flash.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-27T16:39:03Z",
+      "side": 1,
+      "message": "General : As the STM32 common code is impacted, you will have to test other STM32 platforms are still OK with this commit",
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67ffbb8e_f5c6d8e1",
+        "filename": "platform/ext/target/stm/common/hal/CMSIS_Driver/low_level_flash.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-27T16:39:03Z",
+      "side": 1,
+      "message": "where is this definition coming?",
+      "range": {
+        "startLine": 228,
+        "startChar": 13,
+        "endLine": 228,
+        "endChar": 32
+      },
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ed006ae_d087a4c8",
+        "filename": "platform/ext/target/stm/common/hal/CMSIS_Driver/low_level_flash.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-27T16:39:03Z",
+      "side": 1,
+      "message": "remove all such definition in common fils",
+      "range": {
+        "startLine": 564,
+        "startChar": 12,
+        "endLine": 564,
+        "endChar": 23
+      },
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec6a5e8b_a4a0cf32",
+        "filename": "platform/ext/target/stm/common/hal/Native_Driver/low_level_rng.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-27T16:39:03Z",
+      "side": 1,
+      "message": "remove all such def in common code",
+      "range": {
+        "startLine": 60,
+        "startChar": 15,
+        "endLine": 60,
+        "endChar": 23
+      },
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c607119_dfca85ed",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-27T16:39:03Z",
+      "side": 1,
+      "message": "ST copyright for the new files shall be 2024 (or 2025, depending when it will be integrated). Applicable to ALL new files, not yet published (ie, not yet published on TFM GitHub and/or CubeFw)",
+      "range": {
+        "startLine": 3,
+        "startChar": 16,
+        "endLine": 3,
+        "endChar": 21
+      },
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46384117_599f22d3",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/Device/Source/Templates/system_stm32wbaxx.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-27T16:39:03Z",
+      "side": 1,
+      "message": "Is this file really needed?\nAnother similar system file is present",
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe21ba53_abd08e9b",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/Device/Source/gcc/tfm_common_s.ld",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-27T16:39:03Z",
+      "side": 1,
+      "message": "missing copyright ST\nApplicable to ALL new files",
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2df9b8c_f9e4d546",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/Device/Source/startup_stm32wbaxx_bl2.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-27T16:39:03Z",
+      "side": 1,
+      "message": "remove this file (no BL2 support)",
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a0e6684_07072ea7",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/Device/Source/startup_stm32wbaxx_ns.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-27T16:39:03Z",
+      "side": 1,
+      "message": "remove trailer blanks\nApplicable to ALL files",
+      "range": {
+        "startLine": 21,
+        "startChar": 11,
+        "endLine": 21,
+        "endChar": 12
+      },
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d0bd3dc_baabd25d",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/Device/Source/startup_stm32wbaxx_ns.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-27T16:39:03Z",
+      "side": 1,
+      "message": "remove tabulations\nApplicable to ALL files",
+      "range": {
+        "startLine": 295,
+        "startChar": 25,
+        "endLine": 295,
+        "endChar": 26
+      },
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac41d6de_b60ca204",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/boards/mmio_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-27T16:39:03Z",
+      "side": 1,
+      "message": "c\u0027est quoi NMIO ? C\u0027est utilisé pour quoi?",
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a42a2802_fcfb2fd5",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/boards/mmio_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-27T16:39:03Z",
+      "side": 1,
+      "message": "FPGA to remove",
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84de03c1_9a2cd092",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/boards/mmio_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-27T16:39:03Z",
+      "side": 1,
+      "message": "Timer utilisé pour quoi?",
+      "range": {
+        "startLine": 39,
+        "startChar": 15,
+        "endLine": 39,
+        "endChar": 36
+      },
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "739aa082_ac899684",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/boards/tfm_peripherals_def.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-27T16:39:03Z",
+      "side": 1,
+      "message": "same remarks",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 39
+      },
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6b2d7bb_dc826111",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/hal/Inc/Legacy",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-27T16:39:03Z",
+      "side": 1,
+      "message": "Subproject/Gitlink not allowed",
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "545b5194_b78f51b8",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/hal/Inc/stm32wbaxx_hal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-27T16:39:03Z",
+      "side": 1,
+      "message": "What is the HAL driver version ? (official tag)\nThe information should be available somewhere here (where? release note? ...?)",
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "191c35cd_ef78f97c",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/scripts/TFM_UPDATE_wba6.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-27T16:39:03Z",
+      "side": 1,
+      "message": "idem",
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "014531a4_4d623b79",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/scripts/otp_provisioning/otp.bin",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-27T16:39:03Z",
+      "side": 1,
+      "message": "could you document somewhere what is the content / structure of this file?\nIs it dependent with some compile flag ? If yes, it has to be documented for user",
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bd6f243_82d2eebb",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/scripts/postbuild_wba6.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-27T16:39:03Z",
+      "side": 1,
+      "message": "I am not fond of this script name \nNeed to check if can be merged with postbuild.sh",
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8c56c96_c751434e",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/scripts/regression_wba6.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-27T16:39:03Z",
+      "side": 1,
+      "message": "idem",
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29ee0269_e8d18323",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/secure/target_cfg.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-27T16:39:03Z",
+      "side": 1,
+      "message": "to be avoided (replace with generic definition test, as for low_level_flash for ex)",
+      "range": {
+        "startLine": 447,
+        "startChar": 0,
+        "endLine": 447,
+        "endChar": 21
+      },
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7def06e6_ba5de1d9",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/secure/target_cfg.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-27T16:39:03Z",
+      "side": 1,
+      "message": "Is it relevant?\nWhat is this intended for?",
+      "range": {
+        "startLine": 507,
+        "startChar": 0,
+        "endLine": 507,
+        "endChar": 26
+      },
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7cdfec6_e1248ce8",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/secure/target_cfg.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-27T16:39:03Z",
+      "side": 1,
+      "message": "do we manage ALT crypto on this platform?",
+      "range": {
+        "startLine": 546,
+        "startChar": 44,
+        "endLine": 546,
+        "endChar": 62
+      },
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85bb8525_e0173ae4",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/secure/target_cfg.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-27T16:39:03Z",
+      "side": 1,
+      "message": "do you manager APP ROT ?",
+      "range": {
+        "startLine": 582,
+        "startChar": 0,
+        "endLine": 611,
+        "endChar": 43
+      },
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f554305_c1a3eaba",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/secure/tfm_hal_isolation.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-27T16:39:03Z",
+      "side": 1,
+      "message": "is it used / configurable ? how?",
+      "range": {
+        "startLine": 266,
+        "startChar": 8,
+        "endLine": 266,
+        "endChar": 20
+      },
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ccf9fb1_c7a214dd",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/secure/tfm_hal_isolation.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-27T16:39:03Z",
+      "side": 1,
+      "message": "is it used / configurable? How?",
+      "range": {
+        "startLine": 301,
+        "startChar": 7,
+        "endLine": 301,
+        "endChar": 39
+      },
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27a4eb1a_3e299b84",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/secure/tfm_hal_isolation.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-27T16:39:03Z",
+      "side": 1,
+      "message": "Is this config functional ? tested?",
+      "range": {
+        "startLine": 366,
+        "startChar": 4,
+        "endLine": 366,
+        "endChar": 24
+      },
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78b9fb99_f59afe67",
+        "filename": "platform/ext/target/stm/nucleo_wba52cg/accelerator/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-27T16:39:03Z",
+      "side": 1,
+      "message": "if BL2 is not supported, better to remove this code under BL2 condition",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 7
+      },
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37df86fb_33e33490",
+        "filename": "platform/ext/target/stm/nucleo_wba52cg/accelerator/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-27T16:39:03Z",
+      "side": 1,
+      "message": "is it functional ? what is the default config: SW or HW crypto? How to switch?",
+      "range": {
+        "startLine": 60,
+        "startChar": 19,
+        "endLine": 60,
+        "endChar": 43
+      },
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a62d4bd9_21c302a9",
+        "filename": "platform/ext/target/stm/nucleo_wba52cg/accelerator/mbedtls_accelerator_config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-27T16:39:03Z",
+      "side": 1,
+      "message": "duplication of crypto_accelerator_config.h? Or not?",
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2e023aa_36a4d5c8",
+        "filename": "platform/ext/target/stm/nucleo_wba52cg/include/boot_hal_cfg.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-27T16:39:03Z",
+      "side": 1,
+      "message": "remove this file, related to bl2 build",
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dc290ab_747d6c65",
+        "filename": "platform/ext/target/stm/nucleo_wba52cg/include/stm32wbaxx_hal_conf.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-27T16:39:03Z",
+      "side": 1,
+      "message": "what is it ? is it needed?",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 31
+      },
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c20aed8c_65891319",
+        "filename": "platform/ext/target/stm/nucleo_wba52cg/include/stm32wbaxx_hal_conf.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-27T16:39:03Z",
+      "side": 1,
+      "message": "idem",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 30
+      },
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17b53c5d_15d47021",
+        "filename": "platform/ext/target/stm/nucleo_wba52cg/partition/flash_layout.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-27T16:39:03Z",
+      "side": 1,
+      "message": "improve presentation for readability (alignement)",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 27
+      },
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03efa834_4dfea35d",
+        "filename": "platform/ext/target/stm/nucleo_wba52cg/partition/region_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-27T16:39:03Z",
+      "side": 1,
+      "message": "Could you confirm that these RAM exist on WBA5?",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 56
+      },
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e167183_76945400",
+        "filename": "platform/ext/target/stm/nucleo_wba52cg/tests/psa_arch_tests_config.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-27T16:39:03Z",
+      "side": 1,
+      "message": "is this file \u0027pas arch tests\u0027 expected in this repo? or shall it be moved in psa arch test repo?",
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f38f161_dc416619",
+        "filename": "platform/ext/target/stm/stm32wba65i-dk/accelerator/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-27T16:39:03Z",
+      "side": 1,
+      "message": "all comments on wba5 applies on wba6 as well",
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9453d5d7_0e0224d3",
+        "filename": "toolchain_ARMCLANG.7z",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2024-11-27T16:39:03Z",
+      "side": 1,
+      "message": "Should be removed (?)",
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
