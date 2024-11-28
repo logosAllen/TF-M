@@ -206,6 +206,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d257b787_8a6998f6",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2024-11-28T09:59:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c607119_dfca85ed",
+      "range": {
+        "startLine": 3,
+        "startChar": 16,
+        "endLine": 3,
+        "endChar": 21
+      },
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46384117_599f22d3",
@@ -240,6 +264,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4412c409_f405f70e",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/Device/Source/gcc/tfm_common_s.ld",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2024-11-28T09:59:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe21ba53_abd08e9b",
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2df9b8c_f9e4d546",
@@ -253,6 +295,24 @@
       "writtenOn": "2024-11-27T16:39:03Z",
       "side": 1,
       "message": "remove this file (no BL2 support)",
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8235d1e8_146355e0",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/Device/Source/startup_stm32wbaxx_bl2.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2024-11-28T09:59:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2df9b8c_f9e4d546",
       "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -280,6 +340,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c624a39_79fb6a55",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/Device/Source/startup_stm32wbaxx_ns.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2024-11-28T09:59:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a0e6684_07072ea7",
+      "range": {
+        "startLine": 21,
+        "startChar": 11,
+        "endLine": 21,
+        "endChar": 12
+      },
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d0bd3dc_baabd25d",
@@ -293,6 +377,30 @@
       "writtenOn": "2024-11-27T16:39:03Z",
       "side": 1,
       "message": "remove tabulations\nApplicable to ALL files",
+      "range": {
+        "startLine": 295,
+        "startChar": 25,
+        "endLine": 295,
+        "endChar": 26
+      },
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dfe9127_47e251c0",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/Device/Source/startup_stm32wbaxx_ns.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2024-11-28T09:59:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d0bd3dc_baabd25d",
       "range": {
         "startLine": 295,
         "startChar": 25,
@@ -400,6 +508,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0120badd_edebbcb5",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/hal/Inc/Legacy",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2024-11-28T09:59:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6b2d7bb_dc826111",
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "545b5194_b78f51b8",
@@ -430,6 +556,24 @@
       "writtenOn": "2024-11-27T16:39:03Z",
       "side": 1,
       "message": "idem",
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "201bd098_aa15ad50",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/scripts/TFM_UPDATE_wba6.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2024-11-28T09:59:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "191c35cd_ef78f97c",
       "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -468,6 +612,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb928a41_342a74ac",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/scripts/postbuild_wba6.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2024-11-28T09:59:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bd6f243_82d2eebb",
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8c56c96_c751434e",
@@ -481,6 +643,24 @@
       "writtenOn": "2024-11-27T16:39:03Z",
       "side": 1,
       "message": "idem",
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e67a6cf0_9e817622",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/scripts/regression_wba6.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2024-11-28T09:59:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8c56c96_c751434e",
       "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -669,6 +849,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf4e8c14_47404834",
+        "filename": "platform/ext/target/stm/nucleo_wba52cg/accelerator/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2024-11-28T09:59:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78b9fb99_f59afe67",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 7
+      },
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37df86fb_33e33490",
@@ -722,6 +926,24 @@
       "writtenOn": "2024-11-27T16:39:03Z",
       "side": 1,
       "message": "remove this file, related to bl2 build",
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4670d11a_db1f0b6f",
+        "filename": "platform/ext/target/stm/nucleo_wba52cg/include/boot_hal_cfg.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2024-11-28T09:59:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2e023aa_36a4d5c8",
       "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -865,6 +1087,24 @@
       "writtenOn": "2024-11-27T16:39:03Z",
       "side": 1,
       "message": "Should be removed (?)",
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b9d6eff_e9eac316",
+        "filename": "toolchain_ARMCLANG.7z",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2024-11-28T09:59:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9453d5d7_0e0224d3",
       "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
