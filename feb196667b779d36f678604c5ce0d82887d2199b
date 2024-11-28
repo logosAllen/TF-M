@@ -1239,6 +1239,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b144d47f_9a071e8e",
+        "filename": "platform/ext/target/stm/nucleo_wba52cg/tests/psa_arch_tests_config.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2024-11-28T14:12:49Z",
+      "side": 1,
+      "message": "no, it\u0027s expected in this repo. because when this flag is defined nucleo_wba52, that allows to fetch (tgt_dev_apis_tfm_nucleo_wba52cg) in psa_arch_tests-src repo.\nand then the PSA API can be launched.\n\nIn fact, for L5, U5 and H5 we were needed exactly the same repo (tgt_dev_apis_tfm_stm32l562e_dk), So, Micheal was defined PSA_API_TEST_TARGET\u003dstm32l562e_dk for 3 platforms. but in WBA case should some change to do in this repo.",
+      "parentUuid": "6e167183_76945400",
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f38f161_dc416619",
         "filename": "platform/ext/target/stm/stm32wba65i-dk/accelerator/CMakeLists.txt",
         "patchSetId": 4
