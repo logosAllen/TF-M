@@ -71,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5d02afa_30ffba25",
+        "filename": "docs/platform/arm/rse/rse_fwu_metadata.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2024-11-28T14:29:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7b3b2969_3a050cb6",
+      "range": {
+        "startLine": 8,
+        "startChar": 17,
+        "endLine": 8,
+        "endChar": 36
+      },
+      "revId": "9ca10f947808a9f8ef75aa40ea7530cb53465ed3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8c01cc7_57f9564f",
@@ -84,6 +108,30 @@
       "writtenOn": "2024-11-28T10:04:55Z",
       "side": 1,
       "message": "Can you add a reference of the section in the spec where version 2 is specified?",
+      "range": {
+        "startLine": 9,
+        "startChar": 57,
+        "endLine": 9,
+        "endChar": 66
+      },
+      "revId": "9ca10f947808a9f8ef75aa40ea7530cb53465ed3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c94d69fb_a2defd2d",
+        "filename": "docs/platform/arm/rse/rse_fwu_metadata.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2024-11-28T14:29:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e8c01cc7_57f9564f",
       "range": {
         "startLine": 9,
         "startChar": 57,
@@ -149,6 +197,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a82928ee_b27fa04a",
+        "filename": "docs/platform/arm/rse/rse_fwu_metadata.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2024-11-28T14:29:39Z",
+      "side": 1,
+      "message": "Agree. Only single private metadata is required. Will update the patch as well. Thanks",
+      "parentUuid": "c067e167_b22ff3b9",
+      "revId": "9ca10f947808a9f8ef75aa40ea7530cb53465ed3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0c74497a_60eab73f",
         "filename": "docs/platform/arm/rse/rse_fwu_metadata.rst",
         "patchSetId": 1
@@ -160,6 +226,30 @@
       "writtenOn": "2024-11-28T10:04:55Z",
       "side": 1,
       "message": "rephrase would sound better, something like:\n\n\"then an image si restored from the the last known bank which had a successful boot\"",
+      "range": {
+        "startLine": 53,
+        "startChar": 25,
+        "endLine": 54,
+        "endChar": 16
+      },
+      "revId": "9ca10f947808a9f8ef75aa40ea7530cb53465ed3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c73114f3_8530a867",
+        "filename": "docs/platform/arm/rse/rse_fwu_metadata.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2024-11-28T14:29:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0c74497a_60eab73f",
       "range": {
         "startLine": 53,
         "startChar": 25,
@@ -193,6 +283,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4515e3c6_a12462e0",
+        "filename": "docs/platform/arm/rse/rse_fwu_metadata.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2024-11-28T14:29:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7c58b99a_4d68f38c",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 77
+      },
+      "revId": "9ca10f947808a9f8ef75aa40ea7530cb53465ed3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d800fdca_79de4d01",
@@ -206,6 +320,30 @@
       "writtenOn": "2024-11-27T18:20:35Z",
       "side": 1,
       "message": "Should use the new copyright style",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 55
+      },
+      "revId": "9ca10f947808a9f8ef75aa40ea7530cb53465ed3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a3beaf5_96fc5dc9",
+        "filename": "docs/platform/arm/rse/rse_fwu_metadata.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2024-11-28T14:29:39Z",
+      "side": 1,
+      "message": "Is there another style other than mentioned here? https://tf-m-user-guide.trustedfirmware.org/contributing/contributing_process.html",
+      "parentUuid": "d800fdca_79de4d01",
       "range": {
         "startLine": 62,
         "startChar": 0,
