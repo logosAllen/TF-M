@@ -43,6 +43,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f1790250_2f51d847",
+        "filename": "platform/ext/target/stm/common/hal/CMSIS_Driver/low_level_flash.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2024-11-28T09:44:15Z",
+      "side": 1,
+      "message": "I change the to --\u003eFLASH_BANK_SIZE coming from stm32wbaxx_hal_flash.h",
+      "parentUuid": "67ffbb8e_f5c6d8e1",
+      "range": {
+        "startLine": 228,
+        "startChar": 13,
+        "endLine": 228,
+        "endChar": 32
+      },
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ddf73f1_9870590e",
+        "filename": "platform/ext/target/stm/common/hal/CMSIS_Driver/low_level_flash.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2024-11-28T09:44:15Z",
+      "side": 1,
+      "message": "from ...\\Device\\Include\\stm32wba65xx.h\n\n#define FLASH_DBANK_SUPPORT   /*!\u003c Flash feature available only on specific devices: dualbank */",
+      "parentUuid": "67ffbb8e_f5c6d8e1",
+      "range": {
+        "startLine": 228,
+        "startChar": 13,
+        "endLine": 228,
+        "endChar": 32
+      },
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ed006ae_d087a4c8",
         "filename": "platform/ext/target/stm/common/hal/CMSIS_Driver/low_level_flash.c",
         "patchSetId": 4
@@ -54,6 +102,30 @@
       "writtenOn": "2024-11-27T16:39:03Z",
       "side": 1,
       "message": "remove all such definition in common fils",
+      "range": {
+        "startLine": 564,
+        "startChar": 12,
+        "endLine": 564,
+        "endChar": 23
+      },
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24f332df_84d75f0a",
+        "filename": "platform/ext/target/stm/common/hal/CMSIS_Driver/low_level_flash.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2024-11-28T09:44:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ed006ae_d087a4c8",
       "range": {
         "startLine": 564,
         "startChar": 12,
@@ -77,6 +149,30 @@
       "writtenOn": "2024-11-27T16:39:03Z",
       "side": 1,
       "message": "remove all such def in common code",
+      "range": {
+        "startLine": 60,
+        "startChar": 15,
+        "endLine": 60,
+        "endChar": 23
+      },
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c43c4b32_e7361e74",
+        "filename": "platform/ext/target/stm/common/hal/Native_Driver/low_level_rng.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2024-11-28T09:44:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec6a5e8b_a4a0cf32",
       "range": {
         "startLine": 60,
         "startChar": 15,
