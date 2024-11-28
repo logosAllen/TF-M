@@ -89,6 +89,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d1c484d_37d1be73",
+        "filename": "platform/ext/target/stm/common/hal/CMSIS_Driver/low_level_flash.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2024-11-28T13:44:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1790250_2f51d847",
+      "range": {
+        "startLine": 228,
+        "startChar": 13,
+        "endLine": 228,
+        "endChar": 32
+      },
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ed006ae_d087a4c8",
@@ -898,6 +922,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3151404_c7658140",
+        "filename": "platform/ext/target/stm/nucleo_wba52cg/accelerator/CMakeLists.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2024-11-28T13:44:44Z",
+      "side": 1,
+      "message": "1- Yes, it\u0027s functional.\n2- The default config is SW.\n3- To switch to HW crypto should active TFM_PARTITION_CRYPTO [set (TFM_PARTITION_CRYPTO\u003dON)] in config.cmake",
+      "parentUuid": "37df86fb_33e33490",
+      "range": {
+        "startLine": 60,
+        "startChar": 19,
+        "endLine": 60,
+        "endChar": 43
+      },
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a62d4bd9_21c302a9",
         "filename": "platform/ext/target/stm/nucleo_wba52cg/accelerator/mbedtls_accelerator_config.h",
         "patchSetId": 4
@@ -909,6 +957,24 @@
       "writtenOn": "2024-11-27T16:39:03Z",
       "side": 1,
       "message": "duplication of crypto_accelerator_config.h? Or not?",
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1b9d3c9_a2a4411e",
+        "filename": "platform/ext/target/stm/nucleo_wba52cg/accelerator/mbedtls_accelerator_config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2024-11-28T13:44:44Z",
+      "side": 1,
+      "message": "no, I don\u0027t see duplication!!",
+      "parentUuid": "a62d4bd9_21c302a9",
       "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -1078,6 +1144,30 @@
       "side": 1,
       "message": "yes sir! It\u0027s exist.\n\n/* Internal SRAMs size */\n#define SRAM1_SIZE        /*!\u003c SRAM1 \u003d 64 Kbytes */\n#define SRAM2_SIZE        /*!\u003c SRAM2 \u003d 64 Kbytes */\n#define SRAM6_SIZE        /*!\u003c 2.4 GHz RADIO TXRX SRAM 16 Kbytes   */\n#define SEQSRAM_SIZE      /*!\u003c SRAM Sequence / retention 512 bytes */",
       "parentUuid": "03efa834_4dfea35d",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 56
+      },
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "591c5bd6_166b23da",
+        "filename": "platform/ext/target/stm/nucleo_wba52cg/partition/region_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2024-11-28T13:44:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98338bf7_2d68d4bd",
       "range": {
         "startLine": 52,
         "startChar": 0,
