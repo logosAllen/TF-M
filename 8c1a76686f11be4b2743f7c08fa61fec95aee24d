@@ -46,6 +46,30 @@
       },
       "revId": "8c1a76686f11be4b2743f7c08fa61fec95aee24d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1231993_05e70251",
+        "filename": "secure_fw/partitions/firmware_update/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2024-11-28T11:00:37Z",
+      "side": 1,
+      "message": "Okay, thank you for explaining. Could we make this block simpler like below?\n\n    if(TFM_FWU_BOOTLOADER_LIB STREQUAL \"mcuboot\")\n        add_subdirectory(bootloader/${TFM_FWU_BOOTLOADER_LIB})\n    else()\n        # Use platform specific bootloader configuration if present.\n        if ((NOT TFM_FWU_BOOTLOADER_LIB) OR (NOT EXISTS ${TFM_FWU_BOOTLOADER_LIB}))\n            message(FATAL_ERROR \"TFM_FWU_BOOTLOADER_LIB invalid\")\n        endif()\n        add_subdirectory(${TFM_FWU_BOOTLOADER_LIB} ${CMAKE_CURRENT_BINARY_DIR}/${TFM_FWU_BOOTLOADER_LIB})\n    endif()",
+      "parentUuid": "23d6fbb3_16b91f80",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 101
+      },
+      "revId": "8c1a76686f11be4b2743f7c08fa61fec95aee24d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
