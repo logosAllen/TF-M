@@ -496,6 +496,14 @@ struct t_cose_parameters {
  */
 #define T_COSE_OPT_DECODE_ONLY  0x00000008
 
+/**
+ * By default, the cose t_cose_sign1_sign will calculate the hash
+ * of the payload and sign the hash.
+ * Set T_COSE_OPT_SIGN_MESSAGE to instead sign the message(payload)
+ * directly instead.
+ */
+#define T_COSE_OPT_SIGN_MESSAGE 0x00000010
+
 
 #ifdef __cplusplus
 }
