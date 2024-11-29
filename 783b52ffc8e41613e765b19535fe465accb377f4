@@ -22,6 +22,30 @@
       },
       "revId": "783b52ffc8e41613e765b19535fe465accb377f4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68cd2e6d_d9a53f8f",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/host_flash_atu.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2024-11-29T12:57:58Z",
+      "side": 1,
+      "message": "Yes, I was updating to local vars, it but I deliberately kept it so that there is minimal change required if more private metadata sections are introduced for future platforms. Also code looks consistent with this approach.",
+      "parentUuid": "056d2822_84291609",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 86
+      },
+      "revId": "783b52ffc8e41613e765b19535fe465accb377f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
