@@ -813,6 +813,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8151c6a_17a23a77",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/scripts/otp_provisioning/otp.bin",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2024-11-29T10:29:47Z",
+      "side": 1,
+      "message": "we should discuss for this comment!",
+      "parentUuid": "014531a4_4d623b79",
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8bd6f243_82d2eebb",
         "filename": "platform/ext/target/stm/common/stm32wbaxx/scripts/postbuild_wba6.sh",
         "patchSetId": 4
