@@ -526,6 +526,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "863b4b69_4f2e70d2",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/boards/mmio_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2024-11-29T09:51:18Z",
+      "side": 1,
+      "message": "Granting Permissions to Devices for Secure Partitions.\n\nA secure partition shall be granted two parts of permissions to access a device.\n\n1- The Memory Mapped I/O (MMIO) region of the device.\n2- The driver codes to access the device.\n\nSo, should declare MMIO region in the mmio_list in the secure partition manifest, to enable the secure partition to access it.\n\nSo, it\u0027s used to enable access to TFM_PERIPHERAL_TIMER0",
+      "parentUuid": "ac41d6de_b60ca204",
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a42a2802_fcfb2fd5",
         "filename": "platform/ext/target/stm/common/stm32wbaxx/boards/mmio_defs.h",
         "patchSetId": 4
@@ -543,6 +561,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7bde37cf_6b9efc5b",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/boards/mmio_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2024-11-29T09:51:18Z",
+      "side": 1,
+      "message": "FPGA exist on all ST platforms! you think should remove it from the other also?",
+      "parentUuid": "a42a2802_fcfb2fd5",
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "84de03c1_9a2cd092",
         "filename": "platform/ext/target/stm/common/stm32wbaxx/boards/mmio_defs.h",
         "patchSetId": 4
@@ -554,6 +590,30 @@
       "writtenOn": "2024-11-27T16:39:03Z",
       "side": 1,
       "message": "Timer utilisé pour quoi?",
+      "range": {
+        "startLine": 39,
+        "startChar": 15,
+        "endLine": 39,
+        "endChar": 36
+      },
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a32a9216_81cdb054",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/boards/mmio_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2024-11-29T09:51:18Z",
+      "side": 1,
+      "message": "It\u0027s defined in mmio region to enable access to TFM_PERIPHERAL_TIMER0.\n\nIn addition, I see that TIMER0 egal 0, [#define TFM_PERIPHERAL_TIMER0    (0)]\nand I don\u0027t see that this flag used in projet.\n\nin fact, there\u0027s implementation API (tfm_hal_bind_boundary) in tfm_hal_isolation.c, and their attribut include isolation boundaries, privilege, and MMIO information.\n\n\nwe can discusse together depply in this subjet 😊.",
+      "parentUuid": "84de03c1_9a2cd092",
       "range": {
         "startLine": 39,
         "startChar": 15,
