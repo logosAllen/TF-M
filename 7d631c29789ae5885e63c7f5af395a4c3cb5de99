@@ -16,6 +16,24 @@
       "message": "This rather begs the question of whether we should change to using a single bit",
       "revId": "7d631c29789ae5885e63c7f5af395a4c3cb5de99",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "428420f3_1c37b47c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-11-29T16:58:29Z",
+      "side": 1,
+      "message": "True. However there\u0027s still value to have two bits. For example, having a bit that tells you whether it\u0027s (also) been unmapped, leaves a trace of the map -\u003e unmap sequence.\nSee: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/33781/1/secure_fw/spm/core/psa_api.c#193\nOtherwise you could not tell if something had happened \"before\".\n\nI think it\u0027s still a decent improvement - especially by removing some ambiguity - without having to go through more sophisticated solutions.",
+      "parentUuid": "8de9eeea_be25f573",
+      "revId": "7d631c29789ae5885e63c7f5af395a4c3cb5de99",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
