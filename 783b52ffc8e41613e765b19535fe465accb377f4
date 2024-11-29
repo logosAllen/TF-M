@@ -46,6 +46,30 @@
       },
       "revId": "783b52ffc8e41613e765b19535fe465accb377f4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54ac0705_2c996789",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/host_flash_atu.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-11-29T13:46:53Z",
+      "side": 1,
+      "message": "Fair enough, if it\u0027s more for documentation/consistency, then that makes sense",
+      "parentUuid": "68cd2e6d_d9a53f8f",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 86
+      },
+      "revId": "783b52ffc8e41613e765b19535fe465accb377f4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
