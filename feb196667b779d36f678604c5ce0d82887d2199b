@@ -761,6 +761,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a9702b6e_2f954b2a",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/hal/Inc/stm32wbaxx_hal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2024-11-29T14:14:10Z",
+      "side": 1,
+      "message": "file:///C:/git/wba_master/Firmware/Drivers/STM32WBAxx_HAL_Driver/Release_Notes.html\n\nofficial tag: v1.6.0.RC96\nHAL version: 1.5.0\n\nbut there\u0027s no link html official for this version, this link is in local !!\nwhat should I do?",
+      "parentUuid": "545b5194_b78f51b8",
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "191c35cd_ef78f97c",
         "filename": "platform/ext/target/stm/common/stm32wbaxx/scripts/TFM_UPDATE_wba6.sh",
         "patchSetId": 4
