@@ -929,6 +929,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "56e19b00_e6c2b2d1",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/secure/target_cfg.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2024-11-29T10:06:56Z",
+      "side": 1,
+      "message": "yes, it\u0027s relevant.\nbecause this flag check if size_ram1_secure \u003d 0 --\u003e config only SRAM2 is secure, \nelse if size_sram1_secure \u003d! 0 --\u003e configure SRAM 2 \u0026\u0026 partition of SRAM1 is secure.\nIn addition for H5 --\u003e SRAM1_size_secure \u003d 0.\nbut for U5 --\u003e SRAM1_size_secure \u003d 0x10000.\n\nSo, when it to config correctly SRAM.",
+      "parentUuid": "7def06e6_ba5de1d9",
+      "range": {
+        "startLine": 507,
+        "startChar": 0,
+        "endLine": 507,
+        "endChar": 26
+      },
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e7cdfec6_e1248ce8",
         "filename": "platform/ext/target/stm/common/stm32wbaxx/secure/target_cfg.c",
         "patchSetId": 4
@@ -952,6 +976,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7145ea44_713f25f6",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/secure/target_cfg.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2024-11-29T10:06:56Z",
+      "side": 1,
+      "message": "yes, we manage it.\nregardly HAL: hal\\Inc\\stm32wbaxx_hal_gtzc.h",
+      "parentUuid": "e7cdfec6_e1248ce8",
+      "range": {
+        "startLine": 546,
+        "startChar": 44,
+        "endLine": 546,
+        "endChar": 62
+      },
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "85bb8525_e0173ae4",
         "filename": "platform/ext/target/stm/common/stm32wbaxx/secure/target_cfg.c",
         "patchSetId": 4
@@ -963,6 +1011,30 @@
       "writtenOn": "2024-11-27T16:39:03Z",
       "side": 1,
       "message": "do you manager APP ROT ?",
+      "range": {
+        "startLine": 582,
+        "startChar": 0,
+        "endLine": 611,
+        "endChar": 43
+      },
+      "revId": "feb196667b779d36f678604c5ce0d82887d2199b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15f58c6e_c59df4c2",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/secure/target_cfg.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2024-11-29T10:06:56Z",
+      "side": 1,
+      "message": "no, I don\u0027t 😊",
+      "parentUuid": "85bb8525_e0173ae4",
       "range": {
         "startLine": 582,
         "startChar": 0,
