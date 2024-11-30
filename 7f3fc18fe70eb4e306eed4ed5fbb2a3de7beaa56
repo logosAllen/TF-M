@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae61a22b_e9a6d804",
+        "filename": "secure_fw/partitions/crypto/crypto_init.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-11-30T00:19:04Z",
+      "side": 1,
+      "message": "It is true that the first was read when parsing. But in the context of this comment it would read better something along the lines of:\n\n/* Unmap from the second element because the first element is read when parsing the message hence it is never mapped */",
+      "range": {
+        "startLine": 306,
+        "startChar": 37,
+        "endLine": 306,
+        "endChar": 77
+      },
+      "revId": "7f3fc18fe70eb4e306eed4ed5fbb2a3de7beaa56",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
