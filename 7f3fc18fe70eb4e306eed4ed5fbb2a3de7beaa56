@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cef80277_1a979e7b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000009
+      },
+      "writtenOn": "2024-12-02T18:17:30Z",
+      "side": 1,
+      "message": "The FF-M 1.1 section 5.2.4 says:\n\n\u003e The framework unmaps an input or output vector either in response to an unmapping call from the RoT Service, or automatically when message processing is completed.\n\u003eAn explicit unmapping call is required for output vectors when the RoT Service has written data into the output vector, to report the number of bytes written to the client. If no unmapping call is made, output vectors will report that no data has been written to the client.\n\nSo, if this change is necessary, then it means the SPM is not implementing FF-M correctly. It should unmap the invecs automatically anyway, so explicitly unmapping them shouldn\u0027t be able to make a noticeable difference.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 32
+      },
+      "revId": "7f3fc18fe70eb4e306eed4ed5fbb2a3de7beaa56",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ae61a22b_e9a6d804",
         "filename": "secure_fw/partitions/crypto/crypto_init.c",
         "patchSetId": 1
