@@ -16,6 +16,24 @@
       "message": "Just to reconfirm (as you already be aware). Once this patch is merged, the TC team will need to increase GPT size to accommodate private metadata partition by 16K (https://git.gitlab.arm.com/arm-reference-solutions/build-scripts/-/blob/totalcompute/build-flash-image.sh?ref_type\u003dheads#L96) as minimal change else the RSE build will fail when \u0027RSE_GPT_SUPPORT\u003dON\u0027",
       "revId": "b6b8801b0977b20bff7ba0a3a9c5c15f51b872e9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5c86c48_501cd597",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2024-12-02T10:40:29Z",
+      "side": 1,
+      "message": "Yes indeed, we don\u0027t actually need to populate this structure do we? We can just leave it as 0",
+      "parentUuid": "63d77a7f_3503846f",
+      "revId": "b6b8801b0977b20bff7ba0a3a9c5c15f51b872e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
