@@ -88,6 +88,24 @@
       "parentUuid": "fc7c07c3_1c233a40",
       "revId": "59c5a125957a998acff9f75f1b9ceff7c5f68758",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "973ec802_868511ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2024-12-02T12:29:20Z",
+      "side": 1,
+      "message": "Hey Antonio, sorry for the late reply. The main difference with this is that the stdio_init is happening on the fatal error stage again, this is something that needs to happen with our devices. Now that I see that this is only needed for nrf devices though, so  I will close this change and I will try to remove this requirement from nrf devices later. That will make nrf devices use the same methodology with the other TFM devices. \n\nThanks for the feedback!",
+      "parentUuid": "cfa98a0a_4b16393b",
+      "revId": "59c5a125957a998acff9f75f1b9ceff7c5f68758",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
