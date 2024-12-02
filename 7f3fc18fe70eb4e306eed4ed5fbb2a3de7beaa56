@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "133a6ded_a2b5cf5e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-12-02T21:23:12Z",
+      "side": 1,
+      "message": "Agree, however that will come in a separate change.",
+      "parentUuid": "cef80277_1a979e7b",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 32
+      },
+      "revId": "7f3fc18fe70eb4e306eed4ed5fbb2a3de7beaa56",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ae61a22b_e9a6d804",
         "filename": "secure_fw/partitions/crypto/crypto_init.c",
         "patchSetId": 1
