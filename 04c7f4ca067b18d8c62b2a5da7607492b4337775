@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edbd0b98_0bdb7357",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2024-12-02T12:58:15Z",
+      "side": 1,
+      "message": "Hi,\nThanks for the contribution!\n\nA few remarks:\n- What is the motivation behind this change? Decreasing code size?\n- psa_sign_message: Actually, the hash of the message is computed anyway under the hood and it is signed in the case of ECDSA-P256. So in the end there is no difference. The current implementation makes the hashing in advance.\n- The way you implemented the signing seems incomplete to me. Is the `Sig_structure` properly populated? Please check my other comment regarding to this.",
+      "revId": "04c7f4ca067b18d8c62b2a5da7607492b4337775",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d26b717c_88ac525b",
@@ -14,6 +31,52 @@
       "writtenOn": "2024-12-02T12:20:28Z",
       "side": 1,
       "message": "Can we move this option into /config/config_base.h ?",
+      "revId": "04c7f4ca067b18d8c62b2a5da7607492b4337775",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed95cd4b_756204b3",
+        "filename": "lib/ext/t_cose/src/t_cose_sign1_sign.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2024-12-02T12:58:15Z",
+      "side": 1,
+      "message": "Seems undeclared",
+      "range": {
+        "startLine": 327,
+        "startChar": 34,
+        "endLine": 327,
+        "endChar": 37
+      },
+      "revId": "04c7f4ca067b18d8c62b2a5da7607492b4337775",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "798ca386_a6201cc7",
+        "filename": "lib/ext/t_cose/src/t_cose_sign1_sign.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2024-12-02T12:58:15Z",
+      "side": 1,
+      "message": "Isn\u0027t it just that the protected parameters are signed and the payload, etc., is missed? \n\nRegarding how to sign a COSE_Sign1 message read this:\nhttps://datatracker.ietf.org/doc/html/rfc8152#section-4.4",
+      "range": {
+        "startLine": 398,
+        "startChar": 11,
+        "endLine": 398,
+        "endChar": 46
+      },
       "revId": "04c7f4ca067b18d8c62b2a5da7607492b4337775",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
