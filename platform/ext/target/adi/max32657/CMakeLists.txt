@@ -105,6 +105,26 @@ if(BL2)
             __MXC_FLASH_MEM_SIZE=0x00100000
     )
 
+#
+# If MAX32657 SecureBoot has been enabled MCUBoot need to be signed
+# to it be validated and executed by BootROM.
+#
+if(BL1)
+    add_custom_target(bl2_signed.bin
+        ALL
+        DEPENDS $<TARGET_FILE_DIR:bl2>/bl2.bin
+        COMMAND echo "--------"
+        COMMAND sign_app
+            -c ${TARGET_UC}
+            key_file="${TFM_BL2_SIGNING_KEY_PATH}"
+            header=no
+            algo=ecdsa
+            ca=$<TARGET_FILE_DIR:bl2>/bl2.bin
+            sca=$<TARGET_FILE_DIR:bl2>/bl2_signed.bin
+        COMMAND echo "--------"
+    )
+endif()
+
 endif()
 
 ###### TF-M Related Cmake Configurations #######################################
