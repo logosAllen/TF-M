@@ -164,6 +164,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "07832fd1_7fef1099",
+        "filename": "platform/ext/target/arm/drivers/dcsu/scripts/backends/dcsu_backend_iris.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-12-02T11:36:32Z",
+      "side": 1,
+      "message": "#!/usr/bin/env python3 would be the most generic way of writing this, i.e. it can be that some exotic installations put python3 under local (it happened to me!) or alias to python only",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 14
+      },
+      "revId": "d235e449541e170c0b6100ca5eb239fcf167f623",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c979226_bd6cbba1",
         "filename": "platform/ext/target/arm/drivers/dcsu/scripts/backends/dcsu_backend_iris.py",
         "patchSetId": 10
