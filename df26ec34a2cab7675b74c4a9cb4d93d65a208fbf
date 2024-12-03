@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a837cfad_c3533c78",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-12-03T09:55:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ec3bf593_2fe7b331",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "df26ec34a2cab7675b74c4a9cb4d93d65a208fbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8c44bfc4_a7d2726e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -150,6 +174,30 @@
       "side": 1,
       "message": "But if I do that it will loose the ability to be configured through the build system, right?",
       "parentUuid": "3762afd1_21f96560",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 347
+      },
+      "revId": "df26ec34a2cab7675b74c4a9cb4d93d65a208fbf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e82a1ab_7c65d084",
+        "filename": "config/config_base.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-12-03T09:55:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b29cdc4b_6178ce77",
       "range": {
         "startLine": 99,
         "startChar": 0,
