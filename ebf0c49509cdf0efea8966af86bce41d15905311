@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0b5d839_39b6aa84",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/common/cc3xx_stdlib.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2024-12-03T14:28:29Z",
+      "side": 1,
+      "message": "This version will be used if when \nCC3XX_CONFIG_DPA_MITIGATIONS_ENABLE is disabled  and  CC3XX_CONFIG_ALLOW_NON_WORD_ACCESS is disabled and  CC3XX_CONFIG_STDLIB_EXTERNAL_DPA_HARDENED_WORD_COPY is disabled, right?\n\nIsn\u0027t that contradictive if this is used when CC3XX_CONFIG_DPA_MITIGATIONS_ENABLE is not enabled?",
+      "revId": "ebf0c49509cdf0efea8966af86bce41d15905311",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
