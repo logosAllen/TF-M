@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c5d0e2c_4bf4c336",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-12-03T11:22:55Z",
+      "side": 1,
+      "message": "10:13:24  -- Build files have been written to: /home/buildslave/workspace/tf-m-build-config/ci_build/spe/build-spe\n10:13:24  ninja: error: manifest \u0027build.ninja\u0027 still dirty after 100 tries\n\nbuild failure points to some issue during the configuration step. happens with FF build options, i.e. -DTEST_PSA_API\u003dIPC",
+      "revId": "24e0677e765a71375e1314938fdb2a0bbbd77253",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
