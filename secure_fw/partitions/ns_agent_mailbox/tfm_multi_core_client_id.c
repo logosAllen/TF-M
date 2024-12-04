@@ -26,6 +26,12 @@ int32_t tfm_multi_core_register_client_id_range(void *owner,
             if (ns_mailbox_client_id_range_owner[i] != NULL) {
                 return SPM_ERROR_GENERIC;
             }
+            /* Check that the base and limit are valid */
+            if ((ns_mailbox_client_id_info[i].client_id_base >= 0) ||
+                (ns_mailbox_client_id_info[i].client_id_limit >= 0) ||
+                (ns_mailbox_client_id_info[i].client_id_base > ns_mailbox_client_id_info[i].client_id_limit)) {
+                return SPM_ERROR_GENERIC;
+            }
 
             ns_mailbox_client_id_range_owner[i] = owner;
             return SPM_SUCCESS;

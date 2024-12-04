@@ -24,9 +24,13 @@ struct client_id_region_t {
 
 static struct client_id_region_t client_id_regions;
 
-void tz_ns_agent_register_client_id_range(int32_t client_id_base,
-                                       int32_t client_id_limit)
+void tz_ns_agent_register_client_id_range(int32_t client_id_base, int32_t client_id_limit)
 {
+    /* Check that the base and limit are valid */
+    if ((client_id_base >= 0) || (client_id_limit >= 0) ||
+        (client_id_base > client_id_limit)) {
+        tfm_core_panic();
+    }
     client_id_regions.base = client_id_base;
     client_id_regions.limit = client_id_limit;
 }
