@@ -31,7 +31,7 @@
       "conditional": "TFM_PARTITION_NS_AGENT_MAILBOX",
       "version_major": 0,
       "version_minor": 1,
-      "pid": 262,
+      "pid": 0x5555304d,
       "linker_pattern": {
         "library_list": [
            "*tfm_*ns_agent_mailbox.*"
@@ -46,7 +46,7 @@
       "conditional": "TFM_PARTITION_CRYPTO",
       "version_major": 0,
       "version_minor": 1,
-      "pid": 259,
+      "pid": 0x555531b5,
       "linker_pattern": {
         "library_list": [
            "*tfm_*partition_crypto.*",
@@ -62,7 +62,7 @@
       "conditional": "TFM_PARTITION_PLATFORM",
       "version_major": 0,
       "version_minor": 1,
-      "pid": 260,
+      "pid": 0x55553606,
       "linker_pattern": {
         "library_list": [
            "*tfm_*partition_platform.*"
@@ -76,7 +76,7 @@
       "conditional": "TFM_PARTITION_INITIAL_ATTESTATION",
       "version_major": 0,
       "version_minor": 1,
-      "pid": 261,
+      "pid": 0x55553639,
       "linker_pattern": {
         "library_list": [
            "*tfm_*partition_attestation.*"
