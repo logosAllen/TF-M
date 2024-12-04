@@ -25,11 +25,31 @@ except ImportError as e:
 donotedit_warning = \
                     '  WARNING: This is an auto-generated file. Do not edit!  '
 
+# 128 distinct values, all with the top bits set to 0x5555 and a Hamming distance of 6
+VALID_PIDS = [
+0x55550000, 0x5555003f, 0x555501c7, 0x555501f8, 0x5555064b, 0x55550674, 0x5555078c, 0x555507b3,
+0x55550a95, 0x55550aaa, 0x55550b52, 0x55550b6d, 0x55550cde, 0x55550ce1, 0x55550d19, 0x55550d26,
+0x5555304d, 0x55553072, 0x5555318a, 0x555531b5, 0x55553606, 0x55553639, 0x555537c1, 0x555537fe,
+0x55553ad8, 0x55553ae7, 0x55553b1f, 0x55553b20, 0x55553c93, 0x55553cac, 0x55553d54, 0x55553d6b,
+0x55555096, 0x555550a9, 0x55555151, 0x5555516e, 0x555556dd, 0x555556e2, 0x5555571a, 0x55555725,
+0x55555a03, 0x55555a3c, 0x55555bc4, 0x55555bfb, 0x55555c48, 0x55555c77, 0x55555d8f, 0x55555db0,
+0x555560db, 0x555560e4, 0x5555611c, 0x55556123, 0x55556690, 0x555566af, 0x55556757, 0x55556768,
+0x55556a4e, 0x55556a71, 0x55556b89, 0x55556bb6, 0x55556c05, 0x55556c3a, 0x55556dc2, 0x55556dfd,
+0x55559257, 0x55559268, 0x55559390, 0x555593af, 0x5555941c, 0x55559423, 0x555595db, 0x555595e4,
+0x555598c2, 0x555598fd, 0x55559905, 0x5555993a, 0x55559e89, 0x55559eb6, 0x55559f4e, 0x55559f71,
+0x5555a21a, 0x5555a225, 0x5555a3dd, 0x5555a3e2, 0x5555a451, 0x5555a46e, 0x5555a596, 0x5555a5a9,
+0x5555a88f, 0x5555a8b0, 0x5555a948, 0x5555a977, 0x5555aec4, 0x5555aefb, 0x5555af03, 0x5555af3c,
+0x5555c2c1, 0x5555c2fe, 0x5555c306, 0x5555c339, 0x5555c48a, 0x5555c4b5, 0x5555c54d, 0x5555c572,
+0x5555c854, 0x5555c86b, 0x5555c993, 0x5555c9ac, 0x5555ce1f, 0x5555ce20, 0x5555cfd8, 0x5555cfe7,
+0x5555f28c, 0x5555f2b3, 0x5555f34b, 0x5555f374, 0x5555f4c7, 0x5555f4f8, 0x5555f500, 0x5555f53f,
+0x5555f819, 0x5555f826, 0x5555f9de, 0x5555f9e1, 0x5555fe52, 0x5555fe6d, 0x5555ff95, 0x5555ffaa,
+]
+
 TFM_ROOT_DIR = os.path.join(sys.path[0], '..')
 OUT_DIR = None # The root directory that files are generated to
 
 # PID[0, TFM_PID_BASE - 1] are reserved for TF-M SPM and test usages
-TFM_PID_BASE = 256
+TFM_PID_BASE = VALID_PIDS[16]
 
 # variable for checking for duplicated sid
 sid_list = []
@@ -131,6 +151,10 @@ def manifest_validation(manifest, pid):
     # "priority" validation
     if manifest['priority'] not in ['HIGH', 'NORMAL', 'LOW']:
         raise Exception('Invalid priority of {}'.format(manifest['name']))
+
+    # "pid" validation
+    if (pid != None) and (pid not in VALID_PIDS):
+        raise Exception('Invalid pid of {}'.format(manifest['name']))
 
     if 'ns_agent' not in manifest:
         manifest['ns_agent'] = False
@@ -496,11 +520,15 @@ def process_partition_manifests(manifest_lists, configs):
     check_circular_dependency(partition_list, service_partition_map)
 
     # Automatically assign PIDs for partitions without 'pid' attribute
-    pid = max(pid_list, default = TFM_PID_BASE - 1)
     for idx in no_pid_manifest_idx:
-        pid += 1
-        all_manifests[idx]['pid'] = pid
-        pid_list.append(pid)
+        for pid in VALID_PIDS:
+            if (pid >= TFM_PID_BASE) and (pid not in pid_list):
+                all_manifests[idx]['pid'] = pid
+                pid_list.append(pid)
+                break
+        else:
+            logging.error('Ran out of PIDs')
+            exit(1)
 
     # Set up configurations
     if backend == 'SFN':
