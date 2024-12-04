@@ -34,6 +34,24 @@
       "parentUuid": "d0b5d839_39b6aa84",
       "revId": "ebf0c49509cdf0efea8966af86bce41d15905311",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5daa625_4115e268",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/common/cc3xx_stdlib.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-12-04T10:40:09Z",
+      "side": 1,
+      "message": "I understood better your comment and decided to rework the logic to simplify this",
+      "parentUuid": "b37233a4_436041cf",
+      "revId": "ebf0c49509cdf0efea8966af86bce41d15905311",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
