@@ -162,7 +162,7 @@ Reference configuration example:
       "output_path": "partitions/example",
       "version_major": 0,
       "version_minor": 1,
-      "pid": 290,
+      "pid": 0x555537fe,
       "linker_pattern": {
         "library_list": [
           "*tfm_*partition_example*"
@@ -194,11 +194,12 @@ The Partition ID can be set to a fixed value or omitted to be auto allocated.
    ==================================== ======================
    **Secure Partitions**                **PID Range**
    ==================================== ======================
-   TF-M Internal Partitions             0 - 255
-   PSA and user Partitions              256 - 2999
-   TF-M test Partitions                 3000 - 4999
-   Firmware Framework test Partitions   5000 - 5999
-   Reserved                             6000 -
+   TF-M Internal Partitions             0 - 0x55550fff
+   PSA and user Partitions              0x55553000 - 0x55553fff
+   TF-M test Partitions                 0x55555000 - 0x55555fff
+   Firmware Framework test Partitions   0x55556000 - 0x55556fff
+   PSA and user partitions, cont.       0x55559000 - 0x55559fff
+   Reserved                             0x5555a000 - 0x5555ffff
    ==================================== ======================
 
 Please refer to ``<TF-M base folder>/tools/tfm_manifest_list.yaml``,

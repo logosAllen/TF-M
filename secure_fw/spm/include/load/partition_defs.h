@@ -15,8 +15,8 @@
 #include <stdint.h>
 
 /* TF-M internal partition ID */
-#define TFM_SP_IDLE                          (1U)
-#define TFM_SP_TZ_AGENT                      (2U)
+#define TFM_SP_IDLE                          (0x5555003f)
+#define TFM_SP_TZ_AGENT                      (0x555501c7)
 #define INVALID_PARTITION_ID                 (0U)
 
 /* Encode a magic number into version for validating partition info */
