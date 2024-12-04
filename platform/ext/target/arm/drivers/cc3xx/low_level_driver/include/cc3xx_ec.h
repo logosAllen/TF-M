@@ -231,11 +231,24 @@ cc3xx_err_t cc3xx_lowlevel_ec_shamir_multiply_points_by_scalars_and_add(
  *        so for, e.g. 521 bit curves this will be slightly greater than what
  *        would be strictly required
  *
- * @param curve_id An ID of the curve to retrieve the modulus size
+ * @param[in] curve_id An ID of the curve to retrieve the modulus size
  *
  * @return size_t Size in bytes of the modulus
  */
 size_t cc3xx_lowlevel_ec_get_modulus_size_from_curve(cc3xx_ec_curve_id_t curve_id);
+
+/**
+ * @brief Getter method to retrieve the curve_data of type \a cc3xx_ec_curve_data_t *
+ *        from the \a curve_id. Note that the \a curve_id must be in valid range, if
+ *        the getter returns NULL it means that support for the curve has not been
+ *        compiled in
+ *
+ * @param[in] curve_id An ID of the curve to retrieve the parameters structure
+ *
+ * @return cc3xx_ec_curve_data_t* Pointer to the curve data. NULL if support for the
+ *                                curve is not compiled in
+ */
+cc3xx_ec_curve_data_t *cc3xx_lowlevel_ec_get_curve_data(cc3xx_ec_curve_id_t curve_id);
 
 /**
  * @brief De-initializes the Elliptic Curve operation
