@@ -16,6 +16,23 @@
       "message": "Nightly CI job to check this running https://ci.trustedfirmware.org/view/TF-M/job/tf-m-nightly/1983/",
       "revId": "5f7ca50ce52218c360ba001909ea31a488ea6cec",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bba5ccda_6ffc49fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2024-12-04T17:04:21Z",
+      "side": 1,
+      "message": "The failed checkpatch job is a false error:\n[Checks API] No suitable checks publisher found.\nFinished: FAILURE",
+      "revId": "5f7ca50ce52218c360ba001909ea31a488ea6cec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
