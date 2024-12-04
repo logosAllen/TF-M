@@ -26,6 +26,8 @@ donotedit_warning = \
                     '  WARNING: This is an auto-generated file. Do not edit!  '
 
 # 128 distinct values, all with the top bits set to 0x5555 and a Hamming distance of 6
+# With NSIDs all having 0xaaaa for the top 16 bits, we have a Hamming distance of 16
+# between NSIDs and PIDs and it should be difficult to glitch an NSID into a PID
 VALID_PIDS = [
 0x55550000, 0x5555003f, 0x555501c7, 0x555501f8, 0x5555064b, 0x55550674, 0x5555078c, 0x555507b3,
 0x55550a95, 0x55550aaa, 0x55550b52, 0x55550b6d, 0x55550cde, 0x55550ce1, 0x55550d19, 0x55550d26,
