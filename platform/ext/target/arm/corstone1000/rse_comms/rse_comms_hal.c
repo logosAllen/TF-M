@@ -25,25 +25,25 @@ static __ALIGNED(4) struct serialized_psa_msg_t msg;
 static __ALIGNED(4) struct serialized_psa_reply_t reply;
 
 /* The 32bit client ID is constructed as following:
- * bit31:       always 1
- * bit30~bit16: client source identifier.
-                0x0000  First  mailbox agent client(MHU) (by default)
-                0x1000  Second mailbox agent client(MHU)
-                ...
- * bit15~bit0:  client input client ID
+ * bit31~bit16: always 0xaaaa
+ * bit15:       always 1 (to distinguish from ns_agent_tz)
+ * bit14:       client source identifier.
+                0x0  First  mailbox agent client(MHU) (by default)
+                0x1  Second mailbox agent client(MHU)
+ * bit13~bit0:  client input client ID
  */
 #define CLIENT_ID_USER_INPUT_OFFSET (0)
-#define CLIENT_ID_USER_INPUT_MASK (0xFFFFUL << CLIENT_ID_USER_INPUT_OFFSET)
+#define CLIENT_ID_USER_INPUT_MASK (0x3FFFUL << CLIENT_ID_USER_INPUT_OFFSET)
 
-#define CLIENT_ID_MHU_BASE_OFFSET (16)
-#define CLIENT_ID_MHU_BASE_MASK (0x7FFFUL << CLIENT_ID_MHU_BASE_OFFSET)
+#define CLIENT_ID_MHU_BASE_OFFSET (14)
+#define CLIENT_ID_MHU_BASE_MASK (0x1UL << CLIENT_ID_MHU_BASE_OFFSET)
 
-#define NS_CLIENT_ID_FLAG_OFFSET (31)
-#define NS_CLIENT_ID_FLAG_MASK (0x1UL << NS_CLIENT_ID_FLAG_OFFSET)
+#define NS_CLIENT_ID_FLAG_OFFSET (15)
+#define NS_CLIENT_ID_FLAG_MASK (0xAAAA8UL << NS_CLIENT_ID_FLAG_OFFSET)
 
 /* MHU for RSE <> AP_MONITOR communication */
 #ifndef MHU0_CLIENT_ID_BASE
-#define MHU0_CLIENT_ID_BASE (0x0000UL << CLIENT_ID_MHU_BASE_OFFSET)
+#define MHU0_CLIENT_ID_BASE (0x0UL << CLIENT_ID_MHU_BASE_OFFSET)
 #endif
 
 TFM_POOL_DECLARE(req_pool, sizeof(struct client_request_t),

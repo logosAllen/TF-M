@@ -8,7 +8,7 @@
 #ifndef __NS_CLIENT_ID_TZ_H__
 #define __NS_CLIENT_ID_TZ_H__
 
-#define TZ_NS_CLIENT_ID_BASE                                 (-0x3c00ffff)
-#define TZ_NS_CLIENT_ID_LIMIT                                (-0x3c000000)
+#define TZ_NS_CLIENT_ID_BASE                                 (0xaaaa0000)
+#define TZ_NS_CLIENT_ID_LIMIT                                (0xaaaa7fff)
 
 #endif /* __NS_CLIENT_ID_TZ_H__ */
