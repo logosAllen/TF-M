@@ -38,6 +38,10 @@ extern ARM_DRIVER_FLASH FLASH_DEV_NAME;
 
 REGION_DECLARE(Image$$, ARM_LIB_STACK, $$ZI$$Base);
 
+#ifdef PLATFORM_PSA_ADAC_SECURE_DEBUG
+uint8_t adac_permissions_mask[16];
+#endif /* PLATFORM_PSA_ADAC_SECURE_DEBUG */
+
 static enum tfm_plat_err_t init_atu_regions(void)
 {
 #ifdef RSE_USE_HOST_UART
@@ -140,6 +144,15 @@ int32_t boot_platform_init(void)
     if (kmu_err != KMU_ERROR_NONE) {
         return kmu_err;
     }
+
+#ifdef PLATFORM_PSA_ADAC_SECURE_DEBUG
+    /* ADAC runtime service also shares the same shared data region
+     * so back up the data incase if it was passed by runtime service
+     * before reset
+     */
+    memcpy(adac_permissions_mask, (void*)BOOT_TFM_SHARED_DATA_BASE,
+           sizeof(adac_permissions_mask));
+#endif
 
     /* Clear boot data area */
     memset((void*)BOOT_TFM_SHARED_DATA_BASE, 0, BOOT_TFM_SHARED_DATA_SIZE);

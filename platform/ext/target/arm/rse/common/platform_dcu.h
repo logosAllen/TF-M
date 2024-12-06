@@ -20,20 +20,14 @@ extern "C" {
 #define DCU_LOCK_REG2_VALUE 0xFFFFFFFF
 #define DCU_LOCK_REG3_VALUE 0xFFFFFFFF
 
-#define DCU_DEBUG_ENABLED_REG0_VALUE 0xFFFFE7FC
-#define DCU_DEBUG_ENABLED_REG1_VALUE 0x800703FF
-#define DCU_DEBUG_ENABLED_REG2_VALUE 0xFFFFFFFF
-#define DCU_DEBUG_ENABLED_REG3_VALUE 0xFFFFFFFF
-
 /**
- * \brief Applies corresponding zone related debug permissions by
- *        setting appropriate dcu registers
+ * \brief Applies permissions to the DCU registers
  *
- * \param[in] zone Platform specific selected zone
+ * \param[in] permissions_mask Pointer to the DCU values to apply.
  *
  * \return 0 on success, non-zero on error.
  */
-int32_t tfm_plat_apply_debug_permissions(uint16_t zone);
+int32_t tfm_plat_apply_debug_permissions(uint8_t *permissions_mask);
 
 /**
  * \brief Locks the Debug Control Unit so that debug permissions cannot
