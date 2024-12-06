@@ -402,6 +402,11 @@ target_sources(platform_bl1_1
         ./rse_attack_tracking_counter.c
 )
 
+target_compile_definitions(platform_bl1_1
+    PRIVATE
+        $<$<BOOL:${PLATFORM_PSA_ADAC_SECURE_DEBUG}>:PLATFORM_PSA_ADAC_SECURE_DEBUG>
+)
+
 target_include_directories(platform_bl1_1_interface
     INTERFACE
         .

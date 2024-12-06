@@ -45,8 +45,7 @@
 #include "target_cfg.h"
 #include "platform_dcu.h"
 
-#define CHECK_BIT(var,pos) ((var) & (1<<(pos)))
-
+extern uint8_t adac_permissions_mask[16];
 #endif /* PLATFORM_PSA_ADAC_SECURE_DEBUG */
 
 //TODO: This debug state needs be a context parameter for IAK derivation
@@ -98,33 +97,14 @@ static int32_t init_atu_regions(void)
 }
 
 #ifdef PLATFORM_PSA_ADAC_SECURE_DEBUG
-static void read_debug_state_from_reset_syndrome(void)
+static bool read_persistent_debug_state(void)
 {
+    uint32_t reg_value;
     struct rse_sysctrl_t *sysctrl = (struct rse_sysctrl_t *)RSE_SYSCTRL_BASE_S;
-    uint32_t reg_value = sysctrl->reset_syndrome;
 
-    /* Bits 24:31 (SWSYN) are allocated for software defined reset syndrome */
-    reg_value = (reg_value >> 24) & 0xFF;
+    reg_value = sysctrl->reset_syndrome;
 
-    /* Use last TFM_PLAT_LAST_CCA_ADAC_ZONE number of bits of
-     * RESET_SYNDROME.SWSYN register for conveying debug state information
-     */
-    uint16_t read_mask = (1 << TFM_PLAT_LAST_CCA_ADAC_ZONE) -1;
-    debug_state = reg_value & read_mask;
-}
-
-static int32_t tfm_plat_select_and_apply_debug_permissions(void)
-{
-    if (CHECK_BIT(debug_state, TFM_PLAT_CCA_ADAC_ZONE1 - 1)) {
-        return tfm_plat_apply_debug_permissions(TFM_PLAT_CCA_ADAC_ZONE1);
-    }
-
-    if (CHECK_BIT(debug_state, TFM_PLAT_CCA_ADAC_ZONE2 - 1)) {
-        return tfm_plat_apply_debug_permissions(TFM_PLAT_CCA_ADAC_ZONE2);
-
-    } else {
-        return 0;
-    }
+    return (reg_value & (1 << SWSYN_DEBUG_STATE_IN_BOOT_BIT_POS));
 }
 
 static int32_t debug_preconditions_check(bool *valid_debug_conditions)
@@ -143,10 +123,25 @@ static int32_t debug_preconditions_check(bool *valid_debug_conditions)
     return 0;
 }
 
+static int get_permissions_mask_from_shared_sram_area(uint8_t *permissions_mask,
+                                                      size_t mask_len)
+{
+    if ((permissions_mask == NULL) ||
+        (mask_len > (sizeof(adac_permissions_mask)))) {
+        return -1;
+    }
+
+    memcpy(permissions_mask, adac_permissions_mask, mask_len);
+
+    return 0;
+}
+
 static int32_t boot_platform_init_debug(void)
 {
     int32_t rc;
     bool valid_debug_conditions;
+    bool is_debug_requested;
+    uint8_t permissions_mask[LCM_DCU_WIDTH_IN_BYTES];
 
     rc = debug_preconditions_check(&valid_debug_conditions);
     if (rc != 0) {
@@ -155,12 +150,23 @@ static int32_t boot_platform_init_debug(void)
 
     if (valid_debug_conditions) {
         /* Read debug state from reset syndrome register */
-        read_debug_state_from_reset_syndrome();
-        /* Apply required debug permissions */
-        rc = tfm_plat_select_and_apply_debug_permissions();
-        if (rc != 0) {
-            return rc;
+        is_debug_requested = read_persistent_debug_state();
+
+        if (is_debug_requested) {
+            /* Copy the permissions vector from shared area */
+            rc = get_permissions_mask_from_shared_sram_area(permissions_mask,
+                                                            sizeof(permissions_mask));
+            if (rc != 0) {
+                return rc;
+            }
+
+            /* Apply required debug permissions */
+            rc = tfm_plat_apply_debug_permissions(permissions_mask);
+            if (rc != 0) {
+                return rc;
+            }
         }
+
     }
     /* Lock DCU so that debug permissions cannot be updated during current
      * power cycle

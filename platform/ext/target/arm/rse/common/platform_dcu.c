@@ -17,20 +17,9 @@ static const uint32_t dcu_reg_lock_values[NUM_OF_DCU_REG] = {
         DCU_LOCK_REG3_VALUE
 };
 
-int32_t tfm_plat_apply_debug_permissions(uint16_t zone)
+int32_t tfm_plat_apply_debug_permissions(uint8_t *permissions_mask)
 {
-    uint32_t dcu_reg_values[NUM_OF_DCU_REG];
-
-    /* TODO: Assign appropriate values based on selected zone */
-    (void)zone;
-    /* Below values provide same access as when platform is in development
-       life cycle state */
-    dcu_reg_values[0] = DCU_DEBUG_ENABLED_REG0_VALUE;
-    dcu_reg_values[1] = DCU_DEBUG_ENABLED_REG1_VALUE;
-    dcu_reg_values[2] = DCU_DEBUG_ENABLED_REG2_VALUE;
-    dcu_reg_values[3] = DCU_DEBUG_ENABLED_REG3_VALUE;
-
-    return lcm_dcu_set_enabled(&LCM_DEV_S, (uint8_t*)&dcu_reg_values[0]);
+    return lcm_dcu_set_enabled(&LCM_DEV_S, permissions_mask);
 }
 
 int32_t tfm_plat_lock_dcu(void)
