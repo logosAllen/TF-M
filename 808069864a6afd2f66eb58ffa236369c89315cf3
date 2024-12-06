@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb8763ae_108cf866",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/common/cc3xx_stdlib.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2024-12-06T12:09:45Z",
+      "side": 1,
+      "message": "I thinks this #ifndef here was accidentally removed and thats why you get the CI failures.",
+      "revId": "808069864a6afd2f66eb58ffa236369c89315cf3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
