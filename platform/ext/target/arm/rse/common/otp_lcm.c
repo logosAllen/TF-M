@@ -91,12 +91,12 @@ struct otp_mapping_t{
     [PLAT_OTP_ID_CM_CONFIG_FLAGS] = USER_AREA_MAPPING(cm, config_flags),
     [PLAT_OTP_ID_DM_CONFIG_FLAGS] = USER_AREA_MAPPING(dm, config_flags),
 
-    [PLAT_OTP_ID_CM_ROTPK_POLICIES] = USER_AREA_MAPPING(cm, rotpk_policies),
-    [PLAT_OTP_ID_DM_ROTPK_POLICIES] = USER_AREA_MAPPING(dm, rotpk_policies),
+    [PLAT_OTP_ID_CM_ROTPK_POLICIES] = USER_AREA_MAPPING(cm, cm_rotpk_policies),
+    [PLAT_OTP_ID_DM_ROTPK_POLICIES] = USER_AREA_MAPPING(dm, dm_rotpk_policies),
 
     [PLAT_OTP_ID_BL1_2_IMAGE] = USER_AREA_MAPPING(bl1_2, bl1_2),
     [PLAT_OTP_ID_BL1_2_IMAGE_LEN] = USER_AREA_MAPPING(bl1_2, bl1_2_size),
-    [PLAT_OTP_ID_BL1_2_IMAGE_HASH] = OTP_MAPPING(rotpk),
+    [PLAT_OTP_ID_BL1_2_IMAGE_HASH] = USER_AREA_MAPPING(bl1_2, bl1_2_hash),
 
     [PLAT_OTP_ID_REPROVISIONING_BITS] = USER_AREA_MAPPING(dynamic, reprovisioning),
 
@@ -360,7 +360,6 @@ static enum tfm_plat_err_t check_areas_for_tampering(enum lcm_lcs_t lcs)
                                            (uint32_t *)&P_RSE_OTP_CM->zero_count,
                                            sizeof(P_RSE_OTP_CM->zero_count));
     if (ic_err != INTEGRITY_CHECKER_ERROR_NONE) {
-        while(1){}
         return (enum tfm_plat_err_t)ic_err;
     }
 #endif
@@ -373,7 +372,6 @@ static enum tfm_plat_err_t check_areas_for_tampering(enum lcm_lcs_t lcs)
                                            (uint32_t *)&P_RSE_OTP_BL1_2->zero_count,
                                            sizeof(P_RSE_OTP_BL1_2->zero_count));
     if (ic_err != INTEGRITY_CHECKER_ERROR_NONE) {
-        while(1){}
         return (enum tfm_plat_err_t)ic_err;
     }
 #endif
@@ -386,7 +384,6 @@ static enum tfm_plat_err_t check_areas_for_tampering(enum lcm_lcs_t lcs)
                                            (uint32_t *)&P_RSE_OTP_SOC->zero_count,
                                            sizeof(P_RSE_OTP_SOC->zero_count));
     if (ic_err != INTEGRITY_CHECKER_ERROR_NONE) {
-        while(1){}
         return (enum tfm_plat_err_t)ic_err;
     }
 #endif
@@ -403,8 +400,8 @@ static enum tfm_plat_err_t check_areas_for_tampering(enum lcm_lcs_t lcs)
                                            dm_area_info.size - sizeof(uint64_t),
                                            (uint32_t *)&P_RSE_OTP_DM->zero_count,
                                            sizeof(P_RSE_OTP_DM->zero_count));
-    if (ic_err != INTEGRITY_CHECKER_ERROR_NONE) {
-        while(1){}
+    if (ic_err != INTEGRITY_CHECKER_ERROR_NONE
+        && P_RSE_OTP_DM->zero_count != 8 * sizeof(uint64_t)) {
         return (enum tfm_plat_err_t)ic_err;
     }
 #endif
@@ -626,23 +623,53 @@ static enum tfm_plat_err_t otp_write_lcs(size_t in_len, uint8_t *in)
     return (enum  tfm_plat_err_t)lcm_err;
 }
 
-#ifdef RSE_OTP_HAS_LFT_COUNTER
-static enum tfm_plat_err_t check_lft_counter(void) {
+static enum tfm_plat_err_t get_bit_counter_counter_value(uint32_t *counter,
+                                                         size_t counter_size,
+                                                         uint32_t *value)
+{
     enum integrity_checker_error_t ic_err;
     uint32_t zero_count;
 
     ic_err = integrity_checker_compute_value(&INTEGRITY_CHECKER_DEV_S,
                                              INTEGRITY_CHECKER_MODE_ZERO_COUNT,
-                                             (uint32_t *)P_RSE_OTP_HEADER->lft_counter,
-                                             sizeof(P_RSE_OTP_HEADER->lft_counter),
+                                             counter, counter_size,
                                              &zero_count, sizeof(zero_count), NULL);
-    if (ic_err != INTEGRITY_CHECKER_ERROR_NONE) {
-        return (enum tfm_plat_err_t) ic_err;
-    }
 
-    if (sizeof(P_RSE_OTP_HEADER->lft_counter) * 8 - zero_count > RSE_OTP_LFT_COUNTER_MAX_VALUE) {
+    *value = counter_size * 8 - zero_count;
+
+    return (enum tfm_plat_err_t)ic_err;
+}
+
+#ifdef RSE_OTP_HAS_LFT_COUNTER
+static enum tfm_plat_err_t check_lft_counter(void) {
+    enum tfm_plat_err_t plat_err;
+    uint32_t counter_value;
+
+    plat_err = get_bit_counter_counter_value((uint32_t *)P_RSE_OTP_HEADER->lft_counter,
+                                             sizeof(P_RSE_OTP_HEADER->lft_counter),
+                                             &counter_value);
+
+    if (counter_value > RSE_OTP_LFT_COUNTER_MAX_VALUE) {
         FATAL_ERR(TFM_PLAT_ERR_OTP_INIT_LFT_COUNTER_EXCEEDED);
         return TFM_PLAT_ERR_OTP_INIT_LFT_COUNTER_EXCEEDED;
+    }
+
+    return TFM_PLAT_ERR_SUCCESS;
+}
+#endif
+
+#ifdef RSE_OTP_HAS_LFT_COUNTER
+static enum tfm_plat_err_t check_krtl_counter(void) {
+    enum tfm_plat_err_t plat_err;
+    uint32_t counter_value;
+
+    plat_err = get_bit_counter_counter_value((uint32_t *)P_RSE_OTP_HEADER->krtl_usage_counter,
+                                             sizeof(P_RSE_OTP_HEADER->krtl_usage_counter),
+                                             &counter_value);
+
+    if (counter_value > RSE_OTP_KRTL_COUNTER_MAX_VALUE) {
+        FATAL_ERR(TFM_PLAT_ERR_OTP_INIT_KRTL_COUNTER_EXCEEDED);
+        return TFM_PLAT_ERR_OTP_INIT_KRTL_COUNTER_EXCEEDED;
     }
 
     return TFM_PLAT_ERR_SUCCESS;
@@ -657,20 +684,24 @@ enum tfm_plat_err_t tfm_plat_otp_init(void)
 
     lcm_err = lcm_init(&LCM_DEV_S);
     if (lcm_err != LCM_ERROR_NONE) {
-        while(1){}
         return (enum tfm_plat_err_t)lcm_err;
     }
 
     lcm_err = lcm_get_lcs(&LCM_DEV_S, &lcs);
     if (lcm_err != LCM_ERROR_NONE) {
-        while(1){}
         return (enum tfm_plat_err_t)lcm_err;
     }
 
 #ifdef RSE_OTP_HAS_LFT_COUNTER
     err = check_lft_counter();
     if (err != TFM_PLAT_ERR_SUCCESS) {
-        while(1){}
+        return err;
+    }
+#endif
+
+#ifdef RSE_OTP_HAS_KRTL_USAGE_COUNTER
+    err = check_krtl_counter();
+    if (err != TFM_PLAT_ERR_SUCCESS) {
         return err;
     }
 #endif
@@ -678,7 +709,6 @@ enum tfm_plat_err_t tfm_plat_otp_init(void)
     /* Offsets and sizes for each zone are cached to avoid unnecessary OTP wear */
     err = load_area_info(lcs);
     if (err != TFM_PLAT_ERR_SUCCESS) {
-        while(1){}
         return err;
     }
 
@@ -772,7 +802,9 @@ enum tfm_plat_err_t tfm_plat_otp_get_size(enum tfm_otp_element_id_t id,
         return TFM_PLAT_ERR_PLAT_OTP_GET_SIZE_ID_NOT_SET_UP;
     }
 
-    return otp_mapping[id].size;
+    *size = otp_mapping[id].size;
+
+    return TFM_PLAT_ERR_SUCCESS;
 }
 
 enum tfm_plat_err_t tfm_plat_otp_secure_provisioning_start(void)
