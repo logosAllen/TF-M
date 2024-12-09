@@ -72,7 +72,7 @@ __PACKED_STRUCT rse_otp_cm_area_t {
     uint64_t zero_count;
     uint32_t provisioning_blob_version;
     uint32_t config_flags;
-    uint32_t rotpk_policies;
+    uint32_t cm_rotpk_policies;
     uint8_t rotpk[RSE_OTP_CM_ROTPK_AMOUNT][RSE_OTP_CM_ROTPK_MAX_REVOCATIONS + 1][RSE_OTP_CM_ROTPK_SIZE];
 
 #ifdef RSE_OTP_HAS_CCA_ITEMS
@@ -97,6 +97,7 @@ __PACKED_STRUCT rse_otp_bl1_2_area_t {
     uint64_t zero_count;
     uint32_t bl1_2_size;
     uint32_t version;
+    uint8_t bl1_2_hash[RSE_OTP_BL1_2_HASH_SIZE];
 
 #ifdef RSE_OTP_BL1_2_SUBPLATFORM_ITEMS
     struct rse_otp_subplatform_bl1_2_area_t subplatform;
@@ -109,7 +110,7 @@ __PACKED_STRUCT rse_otp_dm_area_t {
     uint64_t zero_count;
     uint32_t provisioning_blob_version;
     uint32_t config_flags;
-    uint32_t rotpk_policies;
+    uint32_t dm_rotpk_policies;
     uint8_t rotpk[RSE_OTP_DM_ROTPK_AMOUNT][RSE_OTP_DM_ROTPK_MAX_REVOCATIONS + 1][RSE_OTP_DM_ROTPK_SIZE];
 
 #ifdef RSE_OTP_DM_SUBPLATFORM_ITEMS
@@ -134,6 +135,11 @@ __PACKED_STRUCT rse_otp_dynamic_area_t {
     uint8_t security_version_counters_bank_3[RSE_OTP_NV_COUNTERS_BANK_3_AMOUNT][COUNTER_BYTES(RSE_OTP_NV_COUNTERS_BANK_3_MAX_VALUE)];
 
     uint32_t device_status;
+
+#ifdef RSE_OTP_HAS_ENDORSEMENT_CERTIFICATE
+    uint8_t iak_endorsement_certificate[RSE_OTP_ENDORSEMENT_CERTIFICATE_SIZE];
+    uint8_t iak_endorsement_certificate[RSE_OTP_ENDORSEMENT_CERTIFICATE_METADATA_SIZE];
+#endif
 
 #ifdef RSE_OTP_DYNAMIC_SUBPLATFORM_ITEMS
     struct rse_otp_subplatform_dynamic_area_t subplatform;

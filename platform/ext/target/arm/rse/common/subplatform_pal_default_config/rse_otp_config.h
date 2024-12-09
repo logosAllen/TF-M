@@ -40,23 +40,24 @@
 /* #define RSE_OTP_HAS_ROUTING_TABLES */
 
 #define RSE_OTP_CM_ROTPK_SIZE 32
-#define RSE_OTP_CM_ROTPK_AMOUNT 3
+#define RSE_OTP_CM_ROTPK_AMOUNT 4
 #define RSE_OTP_CM_ROTPK_IS_HASH_NOT_KEY
 #define RSE_OTP_CM_ROTPK_MAX_REVOCATIONS 0
 #define RSE_ROUTING_TABLES_SIZE 0
-#define RSE_OTP_CM_RESERVED_SIZE 0x100
+#define RSE_OTP_CM_RESERVED_SIZE 0x108
 
 /* The following options control the BL1_2 area, and can be changed without
  * altering the ROM.
  */
 
 #define RSE_OTP_BL1_2_MAX_SIZE 8192
+#define RSE_OTP_BL1_2_HASH_SIZE 48
 
 /* The following options control the DM area, and can be changed without
  * altering the ROM.
  */
 #define RSE_OTP_DM_ROTPK_SIZE 32
-#define RSE_OTP_DM_ROTPK_AMOUNT 4
+#define RSE_OTP_DM_ROTPK_AMOUNT 3
 #define RSE_OTP_DM_ROTPK_IS_HASH_NOT_KEY
 #define RSE_OTP_DM_ROTPK_MAX_REVOCATIONS 0
 #define RSE_OTP_DM_RESERVED_SIZE 0x104
@@ -66,6 +67,9 @@
  */
 
 #define RSE_OTP_MAX_REPROVISIONINGS 8
+/* #define RSE_OTP_HAS_IAK_ENDORSEMENT_CERTIFICATE */
+/* #define RSE_OTP_ENDORSEMENT_CERTIFICATE_SIZE 0x60 */
+/* #define RSE_OTP_ENDORSEMENT_CERTIFICATE_METADATA_SIZE 0x30 */
 
 /* 4 banks of NV counters are provided. Each bank must be a fixed size, so there
  * can be up to 4 different sizes of NV counters in the unlocked area, but with
