@@ -55,29 +55,29 @@ enum tfm_plat_err_t rse_derive_vhuk_seed(uint32_t *vhuk_seed, size_t vhuk_seed_b
 /**
  * \brief                     setup the CPAK seed, and lock in a KMU slot.
  *
- * \param[in]  slot           The KMU slot to setup and lock the seed into.
+ * \param[in]  debug_state    Input parameter indicating if in debug state.
  *
  * \return                    TFM_PLAT_ERR_SUCCESS on success, non-zero on error.
  */
-enum tfm_plat_err_t rse_setup_cpak_seed(void);
+enum tfm_plat_err_t rse_setup_cpak_seed(bool debug_state);
 
 /**
  * \brief                     setup the DAK seed, and lock in a KMU slot.
  *
- * \param[in]  slot           The KMU slot to setup and lock the seed into.
+ * \param[in]  debug_state    Input parameter indicating if in debug state.
  *
  * \return                    TFM_PLAT_ERR_SUCCESS on success, non-zero on error.
  */
-enum tfm_plat_err_t rse_setup_dak_seed(void);
+enum tfm_plat_err_t rse_setup_dak_seed(bool debug_state);
 
 /**
  * \brief                     setup the RoT CDI, and lock in a KMU slot.
  *
- * \param[in]  slot           The KMU slot to setup and lock the seed into.
+ * \param[in]  debug_state    Input parameter indicating if in debug state.
  *
  * \return                    TFM_PLAT_ERR_SUCCESS on success, non-zero on error.
  */
-enum tfm_plat_err_t rse_setup_rot_cdi(void);
+enum tfm_plat_err_t rse_setup_rot_cdi(bool debug_state);
 
 /**
  * \brief                     setup the VHUK, and lock in a KMU slot.

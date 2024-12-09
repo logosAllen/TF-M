@@ -48,8 +48,6 @@
 extern uint8_t adac_permissions_mask[16];
 #endif /* PLATFORM_PSA_ADAC_SECURE_DEBUG */
 
-//TODO: This debug state needs be a context parameter for IAK derivation
-uint32_t debug_state = 0;
 struct mpu_armv8m_dev_t dev_mpu_s = { MPU_BASE };
 
 uint32_t image_offsets[2];
@@ -136,12 +134,15 @@ static int get_permissions_mask_from_shared_sram_area(uint8_t *permissions_mask,
     return 0;
 }
 
-static int32_t boot_platform_init_debug(void)
+static int32_t boot_platform_init_debug(bool *debug_state_ptr)
 {
     int32_t rc;
     bool valid_debug_conditions;
-    bool is_debug_requested;
+    bool is_debug_requested, is_permissions_applied;
     uint8_t permissions_mask[LCM_DCU_WIDTH_IN_BYTES];
+
+    *debug_state_ptr = false;
+    is_permissions_applied = false;
 
     rc = debug_preconditions_check(&valid_debug_conditions);
     if (rc != 0) {
@@ -165,13 +166,19 @@ static int32_t boot_platform_init_debug(void)
             if (rc != 0) {
                 return rc;
             }
+            is_permissions_applied = true;
         }
 
     }
     /* Lock DCU so that debug permissions cannot be updated during current
      * power cycle
      */
-    return tfm_plat_lock_dcu();
+    rc = tfm_plat_lock_dcu();
+    if ((rc == 0) && (is_permissions_applied)) {
+        *debug_state_ptr = true;
+    }
+
+    return rc;
 }
 #endif /* PLATFORM_PSA_ADAC_SECURE_DEBUG */
 
@@ -275,6 +282,14 @@ int32_t boot_platform_post_init(void)
 
     uint32_t vhuk_seed[8 * RSE_AMOUNT];
     size_t vhuk_seed_len;
+    bool debug_state = false;
+
+#ifdef PLATFORM_PSA_ADAC_SECURE_DEBUG
+    rc = boot_platform_init_debug(&debug_state);
+    if (rc != 0) {
+        return rc;
+    }
+#endif /* PLATFORM_PSA_ADAC_SECURE_DEBUG */
 
     plat_err = rse_derive_vhuk_seed(vhuk_seed, sizeof(vhuk_seed), &vhuk_seed_len);
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {
@@ -293,19 +308,19 @@ int32_t boot_platform_post_init(void)
         return plat_err;
     }
 
-    plat_err = rse_setup_cpak_seed();
+    plat_err = rse_setup_cpak_seed(debug_state);
     if (plat_err) {
         return plat_err;
     }
 
 #ifdef RSE_BOOT_KEYS_CCA
-    plat_err = rse_setup_dak_seed();
+    plat_err = rse_setup_dak_seed(debug_state);
     if (plat_err) {
         return plat_err;
     }
 #endif
 #ifdef RSE_BOOT_KEYS_DPE
-    plat_err = rse_setup_rot_cdi();
+    plat_err = rse_setup_rot_cdi(debug_state);
     if (plat_err) {
         return plat_err;
     }
@@ -331,13 +346,6 @@ int32_t boot_platform_post_init(void)
     if (kmu_err != KMU_ERROR_NONE) {
         return kmu_err;
     }
-
-#ifdef PLATFORM_PSA_ADAC_SECURE_DEBUG
-    rc = boot_platform_init_debug();
-    if (rc != 0) {
-        return rc;
-    }
-#endif /* PLATFORM_PSA_ADAC_SECURE_DEBUG */
 
     return 0;
 }

@@ -11,6 +11,10 @@
 #include "tfm_plat_otp.h"
 #include "device_definition.h"
 
+#ifdef PLATFORM_PSA_ADAC_SECURE_DEBUG
+extern uint8_t adac_permissions_mask[16];
+#endif /* PLATFORM_PSA_ADAC_SECURE_DEBUG */
+
 extern uint8_t computed_bl1_2_hash[];
 
 int rse_get_boot_state(uint8_t *state, size_t state_buf_len,
@@ -73,6 +77,16 @@ int rse_get_boot_state(uint8_t *state, size_t state_buf_len,
             return -1;
         }
     }
+
+#ifdef PLATFORM_PSA_ADAC_SECURE_DEBUG
+    if (mask & RSE_BOOT_STATE_INCLUDE_DCU_STATE) {
+        err = cc3xx_lowlevel_hash_update(adac_permissions_mask,
+                                         sizeof(adac_permissions_mask));
+        if (err != CC3XX_ERR_SUCCESS) {
+            return -1;
+        }
+    }
+#endif /* PLATFORM_PSA_ADAC_SECURE_DEBUG */
 
     cc3xx_lowlevel_hash_finish((uint32_t *)state, SHA256_OUTPUT_SIZE);
     *state_size = SHA256_OUTPUT_SIZE;
