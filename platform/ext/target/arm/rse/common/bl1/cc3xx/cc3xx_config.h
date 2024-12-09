@@ -13,6 +13,10 @@
 #define CC3XX_CONFIG_BASE_ADDRESS (CC3XX_BASE_S)
 #endif /* CC3XX_CONFIG_BASE_ADDRESS */
 
+/* Whether uint32_t accesses must be strictly 4-byte aligned */
+/* CC3XX_CONFIG_STRICT_UINT32_T_ALIGNMENT */
+
+
 /* Whether the SHA256 hash support is enabled */
 #define CC3XX_CONFIG_HASH_SHA256_ENABLE
 
@@ -174,9 +178,6 @@
 #define CC3XX_CONFIG_ECDSA_SIGN_ENABLE
 #define CC3XX_CONFIG_ECDSA_VERIFY_ENABLE
 #define CC3XX_CONFIG_ECDSA_KEYGEN_ENABLE
-
-/* Whether ECDH feature is enabled */
-#define CC3XX_CONFIG_ECDH_ENABLE
 
 /* Whether DPA mitigations are enabled. Has a code-size and performance cost */
 #define CC3XX_CONFIG_DPA_MITIGATIONS_ENABLE
