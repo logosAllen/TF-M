@@ -1,3 +1,4 @@
+#!/usr/bin/python3
 #-------------------------------------------------------------------------------
 # SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
 #
@@ -6,19 +7,106 @@
 #-------------------------------------------------------------------------------
 
 import argparse
-from elftools.elf.elffile import ELFFile
 from enum import Enum
 from secrets import token_bytes
 
-from cryptography.hazmat.primitives import hashes
-from cryptography.hazmat.primitives.asymmetric import ec, utils
+import sign_then_encrypt_data
 
-from cryptography.hazmat.primitives.ciphers.aead import AESCCM
+import logging
+logger = logging.getLogger("TF-M")
 
-def symmetric_sign(key, header, encrypt_code_and_data, code_and_data,
-                   encrypt_secret_values, secret_values, iv):
+from provisioning_message_config import Provisioning_message_config
+
+def get_blob_details(encrypt_code_and_data : bool,
+                     encrypt_secret_values : bool,
+                     encrypt_alg : str = None,
+                     sign_alg : str = None,
+                     sign_and_encrypt_alg : str = None,
+                     soc_id : bytes = None,
+                     **kwargs
+                     ) -> int:
+    details_val = 0
+
+    if encrypt_code_and_data:
+        details_val |= 0b1 << 0
+
+    if encrypt_secret_values:
+        details_val |= 0b1 << 2
+
+    if sign_and_encrypt_alg and sign_and_encrypt_alg == "AES_CCM":
+            details_val |= 0b1 << 28
+    elif sign_alg and sign_alg == "ECDSA":
+            details_val |= 0b1 << 29
+    else:
+        assert False, "Signature algorithm cannot be represented by blob header"
+
+    if soc_id:
+        details_val |= 0b1 << 30
+
+    return details_val
+
+def get_header(provisioning_message_config : Provisioning_message_config):
+    message = provisioning_message_config.message
+    unsigned_size = message.blob.signature_size.get_size() + message.blob.signature.get_size()
+    return message.blob.to_bytes()[unsigned_size:-message.blob.code_and_data_and_secret_values.get_size()]
+
+def get_data_to_encrypt_and_sign(provisioning_message_config : Provisioning_message_config,
+                                 purpose,
+                                 code : bytes,
+                                 encrypt_code_and_data : bool,
+                                 encrypt_secret_values : bool,
+                                 version : int,
+                                 sign_and_encrypt_kwargs : dict,
+                                 data : bytes = bytes(0),
+                                 secret_values = bytes(0),
+                                 soc_id : bytes = None,
+                                 **kwargs : dict,
+                        ):
+    message = provisioning_message_config.message
+    message.type.set_value(provisioning_message_config.types.RSE_PROVISIONING_MESSAGE_TYPE_BLOB.get_value())
+
+    assert not (encrypt_code_and_data and not encrypt_secret_values)
+
+    message.blob.purpose.set_value(purpose.get_value())
+
+    if len(code) % 16 != 0:
+        code += bytes(16 - (len(code) % 16))
+
+    code_and_data = code
+    message.blob.code_size.set_value(len(code))
+    code_and_data_and_secret_values_len = len(code)
+
+
+    if (data):
+        if len(data) % 16 != 0:
+            data += bytes(16 - (len(data) % 16))
+
+        message.blob.data_size.set_value(len(data))
+        code_and_data_and_secret_values_len += len(data)
+        code_and_data += data
+
+    if (secret_values):
+        if len(secret_values) % 16 != 0:
+            secret_values += bytes(16 - (len(secret_values) % 16))
+
+        message.blob.secret_values_size.set_value(len(secret_values))
+        code_and_data_and_secret_values_len += len(secret_values)
+
+    data_length = message.get_size() - message.type.get_size() - message.data_length.get_size() + code_and_data_and_secret_values_len
+    message.data_length.set_value(data_length)
+
+    if version:
+        message.blob.version.set_value(version)
+    if soc_id:
+        message.blob.soc_id.set_value_from_bytes(soc_id)
+
+    metadata = get_blob_details(encrypt_code_and_data=encrypt_code_and_data,
+                                encrypt_secret_values=encrypt_secret_values,
+                                soc_id=soc_id, **sign_and_encrypt_kwargs)
+    message.blob.metadata.set_value(metadata)
+
     plaintext = bytes(0)
-    aad = header
+    aad = get_header(provisioning_message_config)
 
     if encrypt_code_and_data:
         plaintext += code_and_data
@@ -29,143 +117,39 @@ def symmetric_sign(key, header, encrypt_code_and_data, code_and_data,
         plaintext += secret_values
     else:
         aad += secret_values
+    return plaintext, aad
 
-    output = AESCCM(key).encrypt(iv, plaintext, aad)
-    signature = output[-16:]
+def create_blob_message(provisioning_message_config : Provisioning_message_config,
+                        sign_and_encrypt_kwargs : dict,
+                        soc_id : bytes = None,
+                        **kwargs : dict,
+                        ):
+    message = provisioning_message_config.message
+    config = provisioning_message_config.config
 
-    # print(aad.hex())
-    # print(output.hex())
-    output = aad[-len(code_and_data):] + output
-
-    if encrypt_code_and_data and not encrypt_secret_values:
-        final_secret_values = output[:len(secret_values)]
-        final_code_and_data = output[len(secret_values)][:len(code_and_data)]
-    else:
-        final_code_and_data = output[:len(code_and_data)]
-        final_secret_values = output[len(code_and_data):][:len(secret_values)]
-
-    return signature, final_code_and_data + final_secret_values
-
-def asymmetric_sign(key, encrypt_code_and_data, code_and_data,
-                    encrypt_secret_values, secret_values):
-    return None, code_and_data + secret_values
-
-def create_blob_message(config, purpose, code, data = None, secret_values = None,
-                        encrypt_code_and_data = False,
-                        encrypt_secret_values = True,
-                        authentication_private_key = None,
-                        authentication_symmetric_key = None,
-                        encryption_key = None, version = 0,
-                        soc_id = None):
-    message = config.message
-    message.type.set_value(config.types.RSE_PROVISIONING_MESSAGE_TYPE_BLOB.get_value())
-
-    message.blob.purpose.set_value(purpose.get_value())
-
-    code_and_data = code
-    message.blob.code_size.set_value(len(code))
-    code_and_data_and_secret_values_len = len(code)
-
-    if (data):
-        message.blob.data_size.set_value(len(data))
-        code_and_data_and_secret_values_len += len(data)
-        code_and_data += data
-
-    if (secret_values):
-        message.blob.secret_values_size.set_value(len(secret_values))
-        code_and_data_and_secret_values_len += len(secret_values)
-
-    data_length = message.get_size() - message.type.get_size() - message.data_length.get_size() + code_and_data_and_secret_values_len
-    message.data_length.set_value(data_length)
-
-    assert authentication_symmetric_key != authentication_private_key, "Exactly one type of authentication key must be specified"
-
-    if authentication_symmetric_key:
-        assert not encryption_key, "symmetric authentication uses authentication key for encryption"
-
-        sign = symmetric_sign
-        key = authentication_symmetric_key
-    else:
-        sign = asymmetric_sign
-        key = authentication_private_key
-
-    if version:
-        message.blob.version.set_value(version)
-    if soc_id:
-        message.blob.soc_id.set_value_from_bytes(soc_id)
-
-    metadata = 0
-    message.blob.metadata.set_value(metadata)
-
-    iv = token_bytes(message.blob.iv.get_size())
+    iv = token_bytes(12)
     message.blob.iv.set_value_from_bytes(iv)
 
-    unsigned_size = message.blob.signature_size.get_size() + message.blob.signature.get_size()
-    header = message.blob.to_bytes()[unsigned_size:-message.blob.code_and_data_and_secret_values.get_size()]
+    plaintext, aad = get_data_to_encrypt_and_sign(provisioning_message_config,
+                                                  sign_and_encrypt_kwargs=sign_and_encrypt_kwargs,
+                                                  soc_id=soc_id,
+                                                  **kwargs)
 
-    sig, signed_code_data_values = sign(key, header, encrypt_code_and_data, code_and_data,
-                                        encrypt_secret_values, secret_values, iv)
+    #TODO SOC ID derivation
 
-    message.blob.signature_size.set_value(len(sig))
-    sig = sig + bytes(message.blob.signature.get_size() - len(sig))
-    message.blob.signature.set_value_from_bytes(sig)
+    _, ciphertext, signature = sign_then_encrypt_data.sign_then_encrypt_data(**sign_and_encrypt_kwargs,
+                                                                             data = plaintext,
+                                                                             aad = aad,
+                                                                             iv=iv)
 
-    print(message)
+    message.blob.signature_size.set_value(len(signature))
+    message.blob.signature.set_value_from_bytes(signature)
 
-    return message.to_bytes()[:-message.blob.code_and_data_and_secret_values.get_size()] + signed_code_data_values
+    logger.info(message)
 
-def create_blob_message_from_elf(config, purpose, elf, secret_values = None,
-                                 encrypt_code_and_data = False,
-                                 encrypt_secret_values = True,
-                                 authentication_private_key = None,
-                                 authentication_symmetric_key = None,
-                                 encryption_key = None):
+    header_len = len(get_header(provisioning_message_config))
 
-    with ELFFile(open(elf, 'rb')) as elffile:
-        data_section = elffile.get_section_by_name("DATA")
-        code_section = elffile.get_section_by_name("CODE")
-
-        assert code_section, "Blob format message must contain code"
-
-        code_section = code_section.data()
-        if data_section:
-            data_section = data_section.data()
-
-    return create_blob_message(config, purpose, code_section, data_section, secret_values,
-                               encrypt_code_and_data, encrypt_secret_values,
-                               authentication_private_key,
-                               authentication_symmetric_key, encryption_key)
-
-def create_blob_message_from_elf_and_key_files(config, purpose, elf, secret_values = None,
-                                               encrypt_code_and_data = False,
-                                               encrypt_secret_values = True,
-                                               authentication_private_key_file = None,
-                                               authentication_symmetric_key_file = None,
-                                               encryption_key_file = None):
-    if authentication_private_key_file:
-        with open(authentication_private_key_file, "rb") as f:
-            authentication_private_key = f.read()
-    else:
-        authentication_private_key = None
-
-    if authentication_symmetric_key_file:
-        with open(authentication_symmetric_key_file, "rb") as f:
-            authentication_symmetric_key = f.read()
-    else:
-        authentication_symmetric_key = None
-
-    if encryption_key_file:
-        with open(encryption_key_file, "rb") as f:
-            encryption_key = f.read()
-    else:
-        encryption_key = None
-
-    return create_blob_message_from_elf(config, purpose, elf, secret_values,
-                                        encrypt_code_and_data,
-                                        encrypt_secret_values,
-                                        authentication_private_key,
-                                        authentication_symmetric_key,
-                                        encryption_key)
+    return message.to_bytes()[:-message.blob.code_and_data_and_secret_values.get_size()] + aad[header_len:] + ciphertext
 
 if __name__ == '__main__':
     import argparse
@@ -175,4 +159,5 @@ if __name__ == '__main__':
     parser.add_argument("--struct_name", help="struct name to evaluate", required=True)
     parser.add_argument("--compile_commands_file", help="header file to parse", required=True)
     parser.add_argument("--c_file_to_mirror_includes_from", help="name of the c file to take", required=True)
+    parser.add_argument("--log_level", help="log level", required=False, default="ERROR", choices=logging._levelToName.values())
     args = parser.parse_args()

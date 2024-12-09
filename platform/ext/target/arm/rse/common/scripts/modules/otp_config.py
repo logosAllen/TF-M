@@ -1,14 +1,39 @@
+#!/usr/bin/python3
 import c_struct
 import c_macro
 import c_include
 import pickle
 import sys
-from arg_pre_parser import pre_parse_args
+import argparse
+import arg_utils
 
-def parse_otp_config_from_args(parser):
-    otp_config_file_path = pre_parse_args("--otp_config_file", "Path to otp config file",
-                                          parser)
-    return OTP_config.from_config_file(otp_config_file_path)
+def add_arguments(parser : argparse.ArgumentParser,
+                  prefix : str = "",
+                  required : bool = True,
+                  ) -> None:
+
+    arg_utils.add_prefixed_argument(parser, "otp_image_input", help="binary file of OTP image to import",
+                                            type=arg_utils.arg_type_bytes, required=False);
+
+    arg_utils.add_prefixed_argument(parser, "otp_image_output_file", help="file to export binary OTP image to",
+                                            type=arg_utils.arg_type_bytes_output_file, required=False);
+
+    return arg_utils.pre_parse_args(parser, "otp_config", help="Path to otp config file",
+                                             type=OTP_config.from_config_file)
+
+
+def parse_args(args : argparse.Namespace,
+               prefix : str = "",
+               ) -> dict:
+    out = {}
+
+    if "otp_config" not in out.keys():
+        out |= arg_utils.parse_args_automatically(args, ["otp_config"], prefix)
+
+    if otp_image := arg_utils.get_arg(args, "otp_image_input", prefix):
+        out[otp_config].set_value_from_bytes(otp_image)
+
+    return out
 
 class OTP_config:
     def __init__(self, header, cm, bl1_2, dm, dynamic, soc, config):
@@ -43,8 +68,12 @@ class OTP_config:
         with open(file_path, "rb") as f:
             return pickle.load(f)
 
-    def set_cm_offsets_automatically(self, dm_sets_dm_and_dynamic_area_size):
+    def set_cm_offsets_automatically(self,
+                                     dm_sets_dm_and_dynamic_area_size : bool = None
+                                     ):
         offset_counter = 0
+        if dm_sets_dm_and_dynamic_area_size is None:
+            dm_sets_dm_and_dynamic_area_size = hasattr(self.config, "DM_SETS_DM_AND_DYNAMIC_AREA_SIZE")
 
         offset_counter += self.header.get_size()
         assert (offset_counter % 8) == 0, "Header area size {} not aligned to 8 byte boundary".format(offset_counter)
@@ -68,7 +97,8 @@ class OTP_config:
             self.header.dm_area_info.offset.set_value(offset_counter)
             self.header.dm_area_info.size.set_value(self.dm.get_size())
 
-            assert (offset_counter % 8) == 0, "DM area size {} not aligned to 8 byte boundary".format(offset_counter)
+            offset_counter += self.dm.get_size()
+            assert (offset_counter % 8) == 0, "Dynamic area size {} not aligned to 8 byte boundary".format(offset_counter)
             soc_area_offset = self.header.soc_area_info.offset.get_value()
             self.header.dynamic_area_info.offset.set_value(offset_counter)
             assert offset_counter + self.dynamic.get_size() <= soc_area_offset, "Memory layout overflows OTP size {} > {}, shortfall is {}".format(hex(offset_counter), hex(soc_area_offset), hex(offset_counter - soc_area_offset))
@@ -112,12 +142,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(allow_abbrev=False)
     parser.add_argument("--rse_otp_layout_h_file", help="path to rse_otp_layout.h", required=True)
     parser.add_argument("--compile_commands_file", help="path to compile_commands.json", required=True)
-    parser.add_argument("--otp_lcm_c_file", help="path to otp_lcm.c", required=True)
     parser.add_argument("--otp_config_output_file", help="file to output otp config to", required=True)
     args = parser.parse_args()
 
-    includes = c_include.get_includes(args.compile_commands_file, args.otp_lcm_c_file)
-    defines = c_include.get_defines(args.compile_commands_file, args.otp_lcm_c_file)
+    includes = c_include.get_includes(args.compile_commands_file, "otp_lcm.c")
+    defines = c_include.get_defines(args.compile_commands_file, "otp_lcm.c")
 
     otp_config = OTP_config.from_h_file(args.rse_otp_layout_h_file, includes, defines)
 
