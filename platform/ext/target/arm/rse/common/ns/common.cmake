@@ -53,7 +53,6 @@ target_compile_definitions(platform_region_defs
         $<$<BOOL:${PLATFORM_ERROR_CODES}>:PLATFORM_ERROR_CODES>
         $<$<BOOL:${RSE_ENABLE_BRINGUP_HELPERS}>:RSE_ENABLE_BRINGUP_HELPERS>
         $<$<BOOL:${RSE_OTP_TRNG}>:RSE_OTP_TRNG>
-        $<$<BOOL:${RSE_ENABLE_TRAM}>:RSE_ENABLE_TRAM>
         $<$<BOOL:${PLAT_MHU_VERSION}>:PLAT_MHU_VERSION=${PLAT_MHU_VERSION}>
         TFM_UNIQUE_ERROR_CODES=1
 )
@@ -63,6 +62,7 @@ target_include_directories(platform_region_defs
     INTERFACE
         partition
         subplatform_pal_config
+        bl1_2_config
 )
 
 if (RSE_XIP)
