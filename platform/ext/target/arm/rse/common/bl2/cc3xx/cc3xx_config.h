@@ -13,6 +13,9 @@
 #define CC3XX_CONFIG_BASE_ADDRESS (CC3XX_BASE_S)
 #endif /* CC3XX_CONFIG_BASE_ADDRESS */
 
+/* Whether uint32_t accesses must be strictly 4-byte aligned */
+/* CC3XX_CONFIG_STRICT_UINT32_t_ALIGNMENT */
+
 /* Whether the SHA256 hash support is enabled */
 #define CC3XX_CONFIG_HASH_SHA256_ENABLE
 
@@ -140,8 +143,11 @@
 /* Whether various EC curves are enabled */
 /* #define CC3XX_CONFIG_EC_CURVE_SECP_192_R1_ENABLE */
 /* #define CC3XX_CONFIG_EC_CURVE_SECP_224_R1_ENABLE */
+#ifdef MCUBOOT_SIGN_EC256
 #define CC3XX_CONFIG_EC_CURVE_SECP_256_R1_ENABLE
-/* #define CC3XX_CONFIG_EC_CURVE_SECP_384_R1_ENABLE */
+#elif MCUBOOT_SIGN_EC384
+#define CC3XX_CONFIG_EC_CURVE_SECP_384_R1_ENABLE
+#endif
 /* #define CC3XX_CONFIG_EC_CURVE_SECP_521_R1_ENABLE */
 /* #define CC3XX_CONFIG_EC_CURVE_SECP_192_K1_ENABLE */
 /* #define CC3XX_CONFIG_EC_CURVE_SECP_224_K1_ENABLE */
