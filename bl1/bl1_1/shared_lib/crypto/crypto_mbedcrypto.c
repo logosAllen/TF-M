@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021-2024, Arm Limited. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -9,6 +9,7 @@
 
 #include <string.h>
 #include "mbedtls/sha256.h"
+#include "mbedtls/sha512.h"
 #include "mbedtls/aes.h"
 #include "mbedtls/hkdf.h"
 #include "mbedtls/md.h"
@@ -32,6 +33,7 @@ int32_t bl1_derive_key(enum tfm_bl1_key_id_t input_key, const uint8_t *label,
     int rc = 0;
     uint8_t state[64] = {0};
     uint8_t key_buf[32] = {0};
+    size_t key_size;
     uint32_t state_len = context_length + label_length;
     const mbedtls_md_info_t *sha256_info = NULL;
 
@@ -47,7 +49,7 @@ int32_t bl1_derive_key(enum tfm_bl1_key_id_t input_key, const uint8_t *label,
         mbedtls_is_initialised = 1;
     }
 
-    rc = bl1_otp_read_key(input_key, key_buf);
+    rc = bl1_otp_read_key(input_key, key_buf, sizeof(key_buf), &key_size);
     if (rc) {
         return rc;
     }
@@ -56,19 +58,23 @@ int32_t bl1_derive_key(enum tfm_bl1_key_id_t input_key, const uint8_t *label,
     sha256_info = mbedtls_md_info_from_type(MBEDTLS_MD_SHA256);
 
     rc = mbedtls_hkdf(sha256_info, NULL, 0, key_buf,
-                      sizeof(key_buf), state, state_len,
+                      key_size, state, state_len,
                       output_key, output_length);
 
     return rc;
 }
 
-int32_t bl1_sha256_compute(const uint8_t *data,
+static fih_int sha256_compute(const uint8_t *data,
                            size_t data_length,
-                           uint8_t *hash)
+                           uint8_t *hash, size_t hash_len, size_t *hash_size)
 {
     int rc = 0;
     fih_int fih_rc;
     mbedtls_sha256_context ctx;
+
+    if (hash_len < 32) {
+        FIH_RET(FIH_FAILURE);
+    }
 
     if (!mbedtls_is_initialised) {
         mbedtls_init(mbedtls_memory_buf, sizeof(mbedtls_memory_buf));
@@ -95,9 +101,77 @@ int32_t bl1_sha256_compute(const uint8_t *data,
         goto out;
     }
 
+    if (hash_size != NULL) {
+        *hash_size = 32;
+    }
+
 out:
     mbedtls_sha256_free(&ctx);
     FIH_RET(fih_rc);
+}
+
+static fih_int sha384_compute(const uint8_t *data,
+                           size_t data_length,
+                           uint8_t *hash, size_t hash_len, size_t *hash_size)
+{
+    int rc = 0;
+    fih_int fih_rc;
+    mbedtls_sha512_context ctx;
+
+    if (hash_len < 48) {
+        FIH_RET(FIH_FAILURE);
+    }
+
+    if (!mbedtls_is_initialised) {
+        mbedtls_init(mbedtls_memory_buf, sizeof(mbedtls_memory_buf));
+        mbedtls_is_initialised = 1;
+    }
+
+    mbedtls_sha512_init(&ctx);
+
+    rc = mbedtls_sha512_starts(&ctx, 1);
+    fih_rc = fih_int_encode_zero_equality(rc);
+    if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
+        goto out;
+    }
+
+    rc = mbedtls_sha512_update(&ctx, data, data_length);
+    fih_rc = fih_int_encode_zero_equality(rc);
+    if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
+        goto out;
+    }
+
+    rc = mbedtls_sha512_finish(&ctx, hash);
+    fih_rc = fih_int_encode_zero_equality(rc);
+    if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
+        goto out;
+    }
+
+    if (hash_size != NULL) {
+        *hash_size = 48;
+    }
+
+
+out:
+    mbedtls_sha512_free(&ctx);
+    FIH_RET(fih_rc);
+}
+
+fih_int bl1_hash_compute(enum tfm_bl1_hash_alg_t alg,
+                         const uint8_t *data,
+                         size_t data_length,
+                         uint8_t *hash,
+                         size_t hash_length,
+                         size_t *hash_size)
+{
+    switch(alg) {
+    case TFM_BL1_HASH_ALG_SHA256:
+        FIH_RET(sha256_compute(data, data_length, hash, hash_length, hash_size));
+    case TFM_BL1_HASH_ALG_SHA384:
+        FIH_RET(sha384_compute(data, data_length, hash, hash_length, hash_size));
+    default:
+        FIH_RET(FIH_FAILURE);
+    }
 }
 
 int32_t bl1_aes_256_ctr_decrypt(enum tfm_bl1_key_id_t key_id,
@@ -110,6 +184,7 @@ int32_t bl1_aes_256_ctr_decrypt(enum tfm_bl1_key_id_t key_id,
     int rc = 0;
     uint8_t stream_block[16];
     uint8_t key_buf[32];
+    size_t key_size;
     mbedtls_aes_context ctx;
     size_t nc_off = 0;
     const uint8_t *input_key = key_buf;
@@ -123,7 +198,7 @@ int32_t bl1_aes_256_ctr_decrypt(enum tfm_bl1_key_id_t key_id,
     }
 
     if (key_material == NULL) {
-        rc = bl1_otp_read_key(key_id, key_buf);
+        rc = bl1_otp_read_key(key_id, key_buf, sizeof(key_buf), &key_size);
         if (rc) {
             return rc;
         }
@@ -139,7 +214,7 @@ int32_t bl1_aes_256_ctr_decrypt(enum tfm_bl1_key_id_t key_id,
 
     mbedtls_aes_init(&ctx);
 
-    rc = mbedtls_aes_setkey_enc(&ctx, input_key, 256);
+    rc = mbedtls_aes_setkey_enc(&ctx, input_key, key_size * 8);
     if (rc) {
         goto out;
     }
