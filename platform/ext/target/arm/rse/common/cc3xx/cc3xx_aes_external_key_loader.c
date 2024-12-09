@@ -11,10 +11,13 @@
 #include "cc3xx_dev.h"
 
 #include "device_definition.h"
+#include "rse_otp_config.h"
+#include "tfm_plat_nv_counters.h"
 
 cc3xx_err_t set_key(cc3xx_aes_key_id_t key_id, const uint32_t *key,
                     cc3xx_aes_keysize_t key_size, bool is_tun1)
 {
+    enum tfm_plat_err_t plat_err;
     enum kmu_error_t kmu_err;
     volatile uint32_t *hw_key_buf_ptr;
     size_t key_word_size = 4 + (key_size * 2);
@@ -25,6 +28,15 @@ cc3xx_err_t set_key(cc3xx_aes_key_id_t key_id, const uint32_t *key,
         hw_key_buf_ptr = P_CC3XX->aes.aes_key_1;
     }
 #endif /* defined(CC3XX_CONFIG_AES_CCM_ENABLE) && defined(CC3XX_CONFIG_AES_TUNNELLING_ENABLE) */
+
+#ifdef RSE_OTP_HAS_LFT_COUNTER
+    if (key_id == KMU_HW_SLOT_KRTL) {
+        plat_err = tfm_plat_increment_nv_counter(PLAT_NV_COUNTER_KRTL_USAGE);
+        if (plat_err != TFM_PLAT_ERR_SUCCESS) {
+            return (cc3xx_err_t)plat_err;
+        }
+    }
+#endif
 
     /* Check if the HOST_FATAL_ERROR mode is enabled */
     if (P_CC3XX->ao.host_ao_lock_bits & 0x1U) {
