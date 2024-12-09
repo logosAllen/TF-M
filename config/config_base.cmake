@@ -130,9 +130,6 @@ set(PLATFORM_DEFAULT_PROV_LINKER_SCRIPT ON          CACHE BOOL      "Use default
 
 set(TFM_DUMMY_PROVISIONING              ON          CACHE BOOL      "Provision with dummy values. NOT to be used in production")
 
-set(BL1_HEADER_SIZE                     0x000       CACHE STRING    "BL1 Header size")
-set(BL1_TRAILER_SIZE                    0x000       CACHE STRING    "BL1 Trailer size")
-
 set(BL2_HEADER_SIZE                     0x000       CACHE STRING    "BL2 Header size")
 set(BL2_TRAILER_SIZE                    0x000       CACHE STRING    "BL2 Trailer size")
 
