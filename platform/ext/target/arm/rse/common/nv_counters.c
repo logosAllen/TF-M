@@ -164,9 +164,11 @@ static enum tfm_plat_err_t get_otp_id(enum tfm_nv_counter_t counter_id,
         *otp_id = rse_get_bl2_counter(counter_id - PLAT_NV_COUNTER_BL2_0);
     }
 
+#ifdef TFM_PARTITION_PROTECTED_STORAGE
     if (counter_id >= PLAT_NV_COUNTER_PS_0 && counter_id < PLAT_NV_COUNTER_PS_2) {
         *otp_id = rse_get_ps_counter(counter_id - PLAT_NV_COUNTER_PS_0);
     }
+#endif
 
     if (counter_id >= PLAT_NV_COUNTER_HOST_0 && counter_id < PLAT_NV_COUNTER_HOST_MAX) {
         *otp_id = rse_get_host_counter(counter_id - PLAT_NV_COUNTER_HOST_0);
@@ -174,6 +176,14 @@ static enum tfm_plat_err_t get_otp_id(enum tfm_nv_counter_t counter_id,
 
     if (counter_id >= PLAT_NV_COUNTER_SUBPLATFORM_0 && counter_id < PLAT_NV_COUNTER_SUBPLATFORM_MAX) {
         *otp_id = rse_get_subplatform_counter(counter_id - PLAT_NV_COUNTER_SUBPLATFORM_0);
+    }
+
+    if (counter_id == PLAT_NV_COUNTER_LFT) {
+        *otp_id = PLAT_OTP_ID_LFT_COUNTER;
+    }
+
+    if (counter_id == PLAT_NV_COUNTER_KRTL_USAGE) {
+        *otp_id = PLAT_OTP_ID_KRTL_USAGE_COUNTER;
     }
 
     if (*otp_id == PLAT_OTP_ID_INVALID) {
