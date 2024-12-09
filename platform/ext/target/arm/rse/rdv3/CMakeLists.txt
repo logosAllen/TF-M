@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2023-2024, Arm Limited. All rights reserved.
+# SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -85,11 +85,6 @@ target_sources(platform_bl2
         ni_tower_sysctrl_lib.c
         $<$<EQUAL:${PLAT_MHU_VERSION},0>:${CMAKE_CURRENT_SOURCE_DIR}/../common/native_drivers/mhu_v3_x.c>
         $<$<EQUAL:${PLAT_MHU_VERSION},0>:${CMAKE_CURRENT_SOURCE_DIR}/../common/native_drivers/mhu_wrapper_v3_x.c>
-)
-
-target_compile_definitions(platform_bl2
-    PRIVATE
-        MEASURED_BOOT_HASH_ALG=${MEASURED_BOOT_HASH_ALG}
 )
 
 target_include_directories(platform_bl2
