@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fe806cc_83502bb6",
+        "filename": "platform/ext/target/arm/rse/common/bl1/cc3xx/cc3xx_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-12-10T10:17:28Z",
+      "side": 1,
+      "message": "un-needed blank line",
+      "revId": "059980ece8e7f13f7321d535d6f2731d3fa4f2c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53a9fa7f_902000b6",
+        "filename": "platform/ext/target/arm/rse/common/bl1/cc3xx/cc3xx_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-12-10T10:17:28Z",
+      "side": 1,
+      "message": "This patch is disabling ECDH, not enabling it for what I can understand",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 38
+      },
+      "revId": "059980ece8e7f13f7321d535d6f2731d3fa4f2c5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
