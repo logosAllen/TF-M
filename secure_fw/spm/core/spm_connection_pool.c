@@ -136,4 +136,14 @@ void spm_free_connection(struct connection_t *p_connection)
 
     /* Return handle buffer to pool */
     tfm_pool_free(connection_pool, p_connection);
+
+    /* Remove any reference to this connection */
+#if CONFIG_TFM_SPM_BACKEND_IPC == 1
+    if (p_connection->p_client != (struct partition_t *)0xFFFFFFFF) {
+        p_connection->p_client->p_replied = NULL;
+    }
+#endif
+    if (p_connection->service != (struct service_t *)0xFFFFFFFF) {
+        p_connection->service->partition->p_reqs = NULL;
+    }
 }
