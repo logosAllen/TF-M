@@ -26,6 +26,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "78e1748f_c11d68dc",
+        "filename": "bl2/src/thin_psa_crypto_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-12-10T11:06:20Z",
+      "side": 1,
+      "message": "could be const",
+      "range": {
+        "startLine": 555,
+        "startChar": 3,
+        "endLine": 555,
+        "endChar": 29
+      },
+      "revId": "13adbf6bf06193eb1f957d46ce635b918d335258",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79280f47_9748be09",
+        "filename": "bl2/src/thin_psa_crypto_core.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-12-10T11:06:20Z",
+      "side": 1,
+      "message": "Maybe worth having the rest of the function under #else #endif so that it makes clearer that the two flows are mutually exclusive",
+      "range": {
+        "startLine": 567,
+        "startChar": 0,
+        "endLine": 567,
+        "endChar": 6
+      },
+      "revId": "13adbf6bf06193eb1f957d46ce635b918d335258",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3bf9c205_f15aed4f",
         "filename": "bl2/src/thin_psa_crypto_core.c",
         "patchSetId": 3
