@@ -130,10 +130,30 @@ psa_status_t spm_validate_connection(const struct connection_t *p_connection)
     return PSA_SUCCESS;
 }
 
+static void remove_corresponding_refs(struct connection_t *p_connection)
+{
+    /*
+     * Remove any reference to this connection
+     *
+     * Might weel be that we need to iterate
+     */
+
+#if CONFIG_TFM_SPM_BACKEND_IPC == 1
+    if (p_connection->p_client != (struct partition_t *)0xFFFFFFFF) {
+        p_connection->p_client->p_replied = NULL;
+    }
+#endif
+    if (p_connection->service != (struct service_t *)0xFFFFFFFF) {
+        p_connection->service->partition->p_reqs = NULL;
+    }
+}
+
 void spm_free_connection(struct connection_t *p_connection)
 {
     SPM_ASSERT(p_connection != NULL);
 
     /* Return handle buffer to pool */
     tfm_pool_free(connection_pool, p_connection);
+
+    remove_corresponding_refs(p_connection);
 }
