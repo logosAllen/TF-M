@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e404dc5d_6de0a619",
+        "filename": "platform/ext/target/arm/rse/common/scripts/modules/c_include.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-12-10T12:50:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7755a689_08afa1d1",
+      "range": {
+        "startLine": 2,
+        "startChar": 2,
+        "endLine": 2,
+        "endChar": 55
+      },
+      "revId": "ca38f3ad47c6733a5ee8e47e9d3f0eea81964e12",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90ac84b9_17367c80",
@@ -58,6 +82,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "711e0997_e78e142d",
+        "filename": "platform/ext/target/arm/rse/common/scripts/modules/c_macro.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-12-10T12:50:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90ac84b9_17367c80",
+      "revId": "ca38f3ad47c6733a5ee8e47e9d3f0eea81964e12",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc5518d4_973b832b",
@@ -71,6 +113,24 @@
       "writtenOn": "2024-12-10T11:45:59Z",
       "side": 1,
       "message": "missing she-bang, and would be better to use new format for copyright",
+      "revId": "ca38f3ad47c6733a5ee8e47e9d3f0eea81964e12",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9ffaad9_a1a9cf49",
+        "filename": "platform/ext/target/arm/rse/common/scripts/modules/c_struct.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-12-10T12:50:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc5518d4_973b832b",
       "revId": "ca38f3ad47c6733a5ee8e47e9d3f0eea81964e12",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
