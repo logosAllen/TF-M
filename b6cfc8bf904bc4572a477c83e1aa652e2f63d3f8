@@ -22,6 +22,29 @@
       },
       "revId": "b6cfc8bf904bc4572a477c83e1aa652e2f63d3f8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee9199d3_6ab8067b",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_pka.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-12-10T10:21:02Z",
+      "side": 1,
+      "message": "I think it\u0027s better for readability to use all capital letters. Please consider using CC3XX_CONFIG_STRICT_UINT32_ALIGNMENT or CC3XX_CONFIG_STRICT_WORD_ALIGNMENT",
+      "range": {
+        "startLine": 316,
+        "startChar": 27,
+        "endLine": 316,
+        "endChar": 35
+      },
+      "revId": "b6cfc8bf904bc4572a477c83e1aa652e2f63d3f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
