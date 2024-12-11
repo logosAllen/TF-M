@@ -197,6 +197,54 @@ psa_status_t tfm_spm_partition_psa_get(psa_signal_t signal, psa_msg_t *msg)
 }
 #endif
 
+static void update_caller_outvec_len(struct connection_t *handle)
+{
+    uint32_t i;
+
+#if PSA_FRAMEWORK_HAS_MM_IOVEC
+    /*
+     * If no unmapping call was made, output vectors will report that no data
+     * has been written.
+     */
+    for (i = OUTVEC_IDX_BASE; i < (PSA_MAX_IOVEC * 2); i++) {
+        if (!IOVEC_IS_UNMAPPED(handle, i) && !IOVEC_IS_ACCESSED(handle, i)) {
+            handle->outvec_written[i - OUTVEC_IDX_BASE] = 0;
+        }
+    }
+#endif
+
+    /*
+     * The total number of bytes written to a single parameter must be reported
+     * to the client by updating the len member of the psa_outvec structure for
+     * the parameter before returning from psa_call().
+     */
+    for (i = 0; i < PSA_MAX_IOVEC; i++) {
+        if (handle->msg.out_size[i] == 0) {
+            continue;
+        }
+
+        SPM_ASSERT(handle->caller_outvec[i].base == handle->outvec_base[i]);
+
+        handle->caller_outvec[i].len = handle->outvec_written[i];
+    }
+}
+
+static inline psa_status_t psa_reply_error_connection(
+    struct connection_t *handle,
+    psa_status_t status,
+    bool *del_conn)
+{
+#if CONFIG_TFM_SPM_BACKEND_SFN == 1
+    *del_conn = true;
+#else
+    (void)del_conn;
+#endif
+
+    handle->status = TFM_HANDLE_STATUS_TO_FREE;
+
+    return status;
+}
+
 psa_status_t tfm_spm_partition_psa_reply(psa_handle_t msg_handle,
                                          psa_status_t status)
 {
@@ -232,11 +280,10 @@ psa_status_t tfm_spm_partition_psa_reply(psa_handle_t msg_handle,
             ret = msg_handle;
         } else if (status == PSA_ERROR_CONNECTION_REFUSED) {
             /* Refuse the client connection, indicating a permanent error. */
-            ret = PSA_ERROR_CONNECTION_REFUSED;
-            handle->status = TFM_HANDLE_STATUS_TO_FREE;
+            ret = psa_reply_error_connection(handle, status, &delete_connection);
         } else if (status == PSA_ERROR_CONNECTION_BUSY) {
             /* Fail the client connection, indicating a transient error. */
-            ret = PSA_ERROR_CONNECTION_BUSY;
+            ret = psa_reply_error_connection(handle, status, &delete_connection);
         } else {
             tfm_core_panic();
         }
