@@ -16,6 +16,69 @@
       "message": "Need to move the code to BL1_1 rom startup as permissions need to apply in ROM now",
       "revId": "076bf34f55f4a88c546baf3f5c08577d57958b7a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68c20e02_8b1aa5ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-12-12T13:07:02Z",
+      "side": 1,
+      "message": "Could of things - it might also be neater to move some of it into its own file as boot_hal_bl1_2 is already quite busy",
+      "revId": "076bf34f55f4a88c546baf3f5c08577d57958b7a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "425a9297_c512796c",
+        "filename": "platform/ext/target/arm/rse/common/bl1/boot_hal_bl1_1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-12-12T13:07:02Z",
+      "side": 1,
+      "message": "I think we should separate these data regions - we\u0027re going to need another one or two anyway to support the manifest and virtual TCI modes, and it\u0027ll avoid a possible source of bugs",
+      "range": {
+        "startLine": 149,
+        "startChar": 7,
+        "endLine": 149,
+        "endChar": 67
+      },
+      "revId": "076bf34f55f4a88c546baf3f5c08577d57958b7a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaffcb53_8d91959d",
+        "filename": "platform/ext/target/arm/rse/common/bl1/boot_hal_bl1_2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-12-12T13:07:02Z",
+      "side": 1,
+      "message": "I\u0027d go for \"saved\", since IMO persistent could mean that it is some sort of permanent debug state which confused me initially",
+      "range": {
+        "startLine": 101,
+        "startChar": 17,
+        "endLine": 101,
+        "endChar": 27
+      },
+      "revId": "076bf34f55f4a88c546baf3f5c08577d57958b7a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
