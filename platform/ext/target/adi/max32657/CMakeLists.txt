@@ -74,6 +74,7 @@ if(BL2)
     target_sources(platform_bl2
         PRIVATE
             cmsis_drivers/Driver_Flash.c
+            cmsis_drivers/Driver_USART.c
             $<$<NOT:$<BOOL:${PLATFORM_DEFAULT_OTP}>>:${PLATFORM_DIR}/ext/target/adi/${TARGET_LC}/otp_max32657.c>
 
             ${HAL_ADI_PERIPH_SRC_DIR}/UART/uart_common.c
@@ -155,6 +156,7 @@ target_compile_options(platform_s
 target_sources(platform_s
     PRIVATE
         cmsis_drivers/Driver_Flash.c
+        cmsis_drivers/Driver_USART.c
         cmsis_drivers/Driver_PPC.c
         $<$<NOT:$<BOOL:${PLATFORM_DEFAULT_OTP}>>:${PLATFORM_DIR}/ext/target/adi/${TARGET_LC}/otp_max32657.c>
 
