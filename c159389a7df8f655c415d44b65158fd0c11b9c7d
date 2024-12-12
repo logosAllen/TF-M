@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f019ef4_338e6e8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-12-12T13:02:24Z",
+      "side": 1,
+      "message": "I\u0027ve been thinking about this, and I think we should:\n1. Put the entire feature behind a feature flag (separate to ADAC)\n2. Always input the raw DCU state into the derivation\n\nI think in many platforms they won\u0027t want the IAK value to change if debug is enabled (we still need to add the DCU value to the attestation for these platforms), and I think we can simplify the implementation a bit (avoiding the bool pointers) by just unconditionally including the DCU value",
+      "revId": "c159389a7df8f655c415d44b65158fd0c11b9c7d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
