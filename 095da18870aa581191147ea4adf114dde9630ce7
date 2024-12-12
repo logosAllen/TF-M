@@ -16,6 +16,23 @@
       "message": "checkpatch issue is an infrastructure problem",
       "revId": "095da18870aa581191147ea4adf114dde9630ce7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bca1db7e_0c789024",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001303
+      },
+      "writtenOn": "2024-12-12T10:15:04Z",
+      "side": 1,
+      "message": "This is an upstreaming of changes we had only in our fork of TF-M. I checked that they are indeed the same (minus minor adjustments).",
+      "revId": "095da18870aa581191147ea4adf114dde9630ce7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
