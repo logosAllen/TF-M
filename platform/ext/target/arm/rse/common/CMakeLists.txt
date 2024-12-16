@@ -229,6 +229,7 @@ target_sources(platform_s
         ./platform_fatal_error.c
         ./cc3xx/cc3xx_aes_external_key_loader.c
         ./rse_attack_tracking_counter.c
+        ./rse_permanently_disable_device.c
 )
 
 target_link_libraries(platform_s
@@ -334,6 +335,7 @@ target_sources(platform_bl2
         ./rse_attack_tracking_counter.c
         $<$<BOOL:${RSE_BL2_ENABLE_IMAGE_STAGING}>:${CMAKE_CURRENT_SOURCE_DIR}/bl2/staged_boot.c>
         $<$<BOOL:${RSE_BL2_ENABLE_IMAGE_STAGING}>:${CMAKE_CURRENT_SOURCE_DIR}/cmsis_drivers/Driver_Flash_memcpy.c>
+        ./rse_permanently_disable_device.c
 )
 
 target_include_directories(platform_bl2
@@ -430,6 +432,7 @@ target_sources(platform_bl1_1
         $<$<NOT:$<BOOL:${TFM_BL1_DUMMY_TRNG}>>:${CMAKE_CURRENT_SOURCE_DIR}/bl1/cc3xx/cc3xx_rom_trng.c>
         $<$<AND:$<BOOL:${RSE_OTP_TRNG}>,$<NOT:$<BOOL:${TFM_BL1_DUMMY_TRNG}>>>:${CMAKE_CURRENT_SOURCE_DIR}/rse_trng.c>
         ./rse_attack_tracking_counter.c
+        ./rse_permanently_disable_device.c
 )
 
 target_include_directories(platform_bl1_1_interface
