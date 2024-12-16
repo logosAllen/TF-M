@@ -16,6 +16,24 @@
       "message": "I suspect that this doesn\u0027t work because we do actually still need those connections in order to get the response back to the caller, so we do need to avoid the early free rather than avoid retaining the pointer to the freed connection. I haven\u0027t dug into the CI failures, though.\n\nIt might be good to do both...",
       "revId": "f0ab96288f11d860150884d39e264914d1c012c8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36dbaed6_c5c6bccf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-12-16T20:56:16Z",
+      "side": 1,
+      "message": "Thanks Chris, I got probably confused by this statement in that patch of yours:\n\"This fixes a bug in which the IPC backend continues to access a\nconnection after it had been freed (for example when sending the\nresponse to a DISCONNECT with the IPC backend).\"\n\nIt does then seem to be another case of \"we do need to avoid the early free\"..\nI\u0027ll go back to it again and try to understand better.\nThanks",
+      "parentUuid": "0ec140c0_690c5695",
+      "revId": "f0ab96288f11d860150884d39e264914d1c012c8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
