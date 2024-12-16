@@ -128,7 +128,7 @@ def create_blob_message(provisioning_message_config : Provisioning_message_confi
     config = provisioning_message_config.config
     print(message)
 
-    iv = token_bytes(12)
+    iv = token_bytes(8)
     message.blob.iv.set_value_from_bytes(iv)
 
     plaintext, aad = get_data_to_encrypt_and_sign(provisioning_message_config,

@@ -19,7 +19,7 @@ def _encrypt_aes_ctr(data : bytes,
                      iv : bytes,
                      key : bytes
                      ) -> bytes:
-    assert len(iv) >= 12
+    assert len(iv) >= 8
 
     if len(iv) < 16:
         iv += bytes(16 - len(iv))

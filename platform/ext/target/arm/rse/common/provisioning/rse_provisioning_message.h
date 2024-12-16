@@ -76,7 +76,7 @@ struct __attribute__((__packed__)) rse_provisioning_message_blob_t {
 
     uint32_t version;
 
-    uint8_t iv[16];
+    uint8_t iv[8];
     uint8_t soc_uid[8];
 
     uint32_t code_size;

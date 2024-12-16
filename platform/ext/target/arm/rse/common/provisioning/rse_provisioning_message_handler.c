@@ -270,8 +270,11 @@ static enum tfm_plat_err_t aes_decrypt_and_unpack_blob(const struct rse_provisio
                                                         void *values_output, size_t values_output_size,
                                                         enum tfm_plat_err_t (*setup_aes_key)(const struct rse_provisioning_message_blob_t *, uint32_t *))
 {
-    return aes_generic_blob_operation(CC3XX_AES_MODE_CTR, blob,
-                                      (uint8_t*)blob->iv, sizeof(blob->iv),
+    uint8_t iv[AES_IV_LEN] = {0};
+
+    memcpy(iv, (uint8_t*)blob->iv, sizeof(blob->iv));
+
+    return aes_generic_blob_operation(CC3XX_AES_MODE_CTR, blob, iv, 16,
                                       code_output, code_output_size,
                                       data_output, data_output_size,
                                       values_output, values_output_size,
@@ -284,8 +287,12 @@ static enum tfm_plat_err_t aes_validate_and_unpack_blob(const struct rse_provisi
                                                         void *values_output, size_t values_output_size,
                                                         enum tfm_plat_err_t (*setup_aes_key)(const struct rse_provisioning_message_blob_t *, uint32_t *))
 {
+    uint8_t iv[AES_IV_LEN] = {0};
+
+    memcpy(iv, (uint8_t*)blob->iv, sizeof(blob->iv));
+
     return aes_generic_blob_operation(CC3XX_AES_MODE_CCM, blob,
-                                      (uint8_t*)blob->iv, 12,
+                                      iv, 8,
                                       code_output, code_output_size,
                                       data_output, data_output_size,
                                       values_output, values_output_size,
