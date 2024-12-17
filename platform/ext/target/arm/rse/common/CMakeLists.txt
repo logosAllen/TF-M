@@ -173,6 +173,8 @@ target_include_directories(platform_s
         ./runtime/cc3xx
         ${PLATFORM_DIR}/ext/target/arm/drivers/cc3xx/low_level_driver/include
         ${PLATFORM_DIR}/ext/target/arm/drivers/cc3xx/common
+        ${PLATFORM_DIR}/ext/target/arm/drivers/dcsu/include
+        ${PLATFORM_DIR}/ext/target/arm/drivers/dcsu/default_config
 )
 
 target_sources(platform_s
@@ -361,6 +363,8 @@ target_include_directories(platform_bl2
         ${PLATFORM_DIR}/ext/target/arm/drivers/kmu
         ${PLATFORM_DIR}/ext/target/arm/drivers/lcm
         ${PLATFORM_DIR}/ext/target/arm/drivers/gpio/pl061
+        ${PLATFORM_DIR}/ext/target/arm/drivers/dcsu/include
+        ${PLATFORM_DIR}/ext/target/arm/drivers/dcsu/default_config
         ./bringup_helpers
         ./cc3xx
         bl2/cc3xx
@@ -429,6 +433,7 @@ target_sources(platform_bl1_1
         ./rse_attack_tracking_counter.c
         ./rse_permanently_disable_device.c
         ./rse_zero_count.c
+        ${PLATFORM_DIR}/ext/target/arm/drivers/dcsu/src/dcsu_drv.c
 )
 
 target_include_directories(platform_bl1_1_interface
@@ -452,6 +457,8 @@ target_include_directories(platform_bl1_1_interface
         ${PLATFORM_DIR}/ext/target/arm/drivers/cc3xx/low_level_driver/include
         ${PLATFORM_DIR}/ext/target/arm/drivers/cc3xx/common
         ${PLATFORM_DIR}/ext/target/arm/drivers/gpio/pl061
+        ${PLATFORM_DIR}/ext/target/arm/drivers/dcsu/include
+        ${PLATFORM_DIR}/ext/target/arm/drivers/dcsu/default_config
         ./bringup_helpers
         ./cc3xx
         ./bl1/cc3xx
@@ -530,6 +537,8 @@ target_include_directories(platform_bl1_2
         ${PLATFORM_DIR}/ext/target/arm/drivers/dma/dma350
         ${PLATFORM_DIR}/ext/target/arm/drivers/kmu
         ${PLATFORM_DIR}/ext/target/arm/drivers/lcm
+        ${PLATFORM_DIR}/ext/target/arm/drivers/dcsu/include
+        ${PLATFORM_DIR}/ext/target/arm/drivers/dcsu/default_config
         ./tests/rse_test_executable
 )
 
