@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e4da5d9_f056997b",
+        "filename": "tools/modules/c_include.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-12-17T13:40:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78bfa1ec_4f1c8a7c",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 80
+      },
+      "revId": "3e4fab061365937961c9cf8ff8273ba80f7c4a0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01d994d5_8a565a72",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-12-09T21:49:40Z",
       "side": 1,
       "message": "header to realign",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 80
+      },
+      "revId": "3e4fab061365937961c9cf8ff8273ba80f7c4a0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65047fb9_17e6e452",
+        "filename": "tools/modules/c_macro.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-12-17T13:40:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01d994d5_8a565a72",
       "range": {
         "startLine": 1,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f733814a_b2279af7",
+        "filename": "tools/modules/c_struct.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-12-17T13:40:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eaa6d6eb_7f56c569",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 80
+      },
+      "revId": "3e4fab061365937961c9cf8ff8273ba80f7c4a0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "044ffec3_76cd18e8",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-12-09T21:49:40Z",
       "side": 1,
       "message": "Header to realign",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 80
+      },
+      "revId": "3e4fab061365937961c9cf8ff8273ba80f7c4a0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5bdde65_8b942c9c",
+        "filename": "tools/modules/file_loader.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-12-17T13:40:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "044ffec3_76cd18e8",
       "range": {
         "startLine": 1,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "324631e6_e3d03a23",
+        "filename": "tools/modules/key_derivation.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-12-17T13:40:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afa266f2_6e8dfc5e",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 80
+      },
+      "revId": "3e4fab061365937961c9cf8ff8273ba80f7c4a0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b664d62_5cd4813e",
@@ -129,6 +249,24 @@
       "writtenOn": "2024-12-09T21:49:40Z",
       "side": 1,
       "message": "too many lines at the end of file",
+      "revId": "3e4fab061365937961c9cf8ff8273ba80f7c4a0f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd338655_64b1ac2a",
+        "filename": "tools/modules/sign_then_encrypt_data.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-12-17T13:40:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b664d62_5cd4813e",
       "revId": "3e4fab061365937961c9cf8ff8273ba80f7c4a0f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
