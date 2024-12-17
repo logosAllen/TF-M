@@ -45,6 +45,54 @@
       },
       "revId": "b6cfc8bf904bc4572a477c83e1aa652e2f63d3f8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c953561_d94b01e8",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_pka.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-12-17T13:39:53Z",
+      "side": 1,
+      "message": "You\u0027re right I missed a bunch",
+      "parentUuid": "4e6b2441_2a2dd790",
+      "range": {
+        "startLine": 316,
+        "startChar": 0,
+        "endLine": 316,
+        "endChar": 45
+      },
+      "revId": "b6cfc8bf904bc4572a477c83e1aa652e2f63d3f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e6924f6_fe93b093",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_pka.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-12-17T13:39:53Z",
+      "side": 1,
+      "message": "Ah I missed that",
+      "parentUuid": "ee9199d3_6ab8067b",
+      "range": {
+        "startLine": 316,
+        "startChar": 27,
+        "endLine": 316,
+        "endChar": 35
+      },
+      "revId": "b6cfc8bf904bc4572a477c83e1aa652e2f63d3f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
