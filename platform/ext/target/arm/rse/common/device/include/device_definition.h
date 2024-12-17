@@ -219,6 +219,11 @@ extern struct lcm_dev_t LCM_DEV_S;
 extern struct integrity_checker_dev_t INTEGRITY_CHECKER_DEV_S;
 #endif
 
+#ifdef DCSU_S
+#include "dcsu_drv.h"
+extern struct dcsu_dev_t DCSU_DEV_S;
+#endif
+
 #ifdef DMA350_DMA0_S
 #include "dma350_drv.h"
 #include "dma350_ch_drv.h"
