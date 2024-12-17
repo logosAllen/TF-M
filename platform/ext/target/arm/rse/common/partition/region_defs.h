@@ -265,4 +265,9 @@
 #define RSE_TESTS_DATA_SIZE  VM0_SIZE + VM1_SIZE
 #endif /* defined(RSE_BL1_TEST_BINARY) && defined(RSE_TEST_BINARY_IN_ROM) */
 
+//TODO: Split below region into further subregions so that boot -> runtime
+//      and runtime -> boot are exclusive
+#define RUNTIME_SERVICE_TO_BOOT_SHARED_REGION_BASE BOOT_TFM_SHARED_DATA_BASE
+#define RUNTIME_SERVICE_TO_BOOT_SHARED_REGION_SIZE BOOT_TFM_SHARED_DATA_SIZE
+
 #endif /* __REGION_DEFS_H__ */
