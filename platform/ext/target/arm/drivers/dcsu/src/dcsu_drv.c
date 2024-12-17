@@ -122,37 +122,6 @@ void dcsu_wait_for_tx_response(struct dcsu_dev_t *dev)
     p_dcsu->diag_cmd_irq_clear = 0b1 << 1;
 }
 
-static enum dcsu_error_t rx_generate_soc_unique_id(struct dcsu_dev_t *dev)
-{
-    enum dcsu_rx_msg_error_t msg_err;
-
-    msg_err = dcsu_hal_generate_soc_unique_id();
-
-    return rx_return_send(dev, msg_err);
-}
-
-static enum dcsu_error_t rx_write_soc_area(struct dcsu_dev_t *dev)
-{
-    struct _dcsu_reg_map_t* p_dcsu = (struct _dcsu_reg_map_t*)dev->cfg->base;
-    enum dcsu_rx_msg_error_t msg_err;
-    uint32_t write_num_words = ((p_dcsu->diag_rx_command >> 8) & 0b11) + 1;
-
-    msg_err = dcsu_hal_write_soc_area(p_dcsu->diag_rx_large_param,
-                                      (uint32_t *)p_dcsu->diag_rx_data,
-                                      write_num_words * sizeof(uint32_t));
-
-    return rx_return_send(dev, msg_err);
-}
-
-static enum dcsu_error_t rx_compute_integrity_check_soc_area(struct dcsu_dev_t *dev)
-{
-    enum dcsu_rx_msg_error_t msg_err;
-
-    msg_err = dcsu_hal_compute_integrity_check_soc_area();
-
-    return rx_return_send(dev, msg_err);
-}
-
 static enum dcsu_error_t rx_commit_write(struct dcsu_dev_t *dev)
 {
     enum dcsu_rx_msg_error_t msg_err;
@@ -181,15 +150,6 @@ enum dcsu_error_t dcsu_handle_rx_command(struct dcsu_dev_t *dev)
     }
 
     switch(get_rx_command(dev)) {
-    case DCSU_RX_COMMAND_GENERATE_SOC_UNIQUE_ID:
-        err = rx_generate_soc_unique_id(dev);
-        break;
-    case DCSU_RX_COMMAND_WRITE_SOC_AREA:
-        err = rx_write_soc_area(dev);
-        break;
-    case DCSU_RX_COMMAND_COMPUTE_INTEGRITY_CHECK_SOC_AREA:
-        err = rx_compute_integrity_check_soc_area(dev);
-        break;
     case DCSU_RX_COMMAND_WRITE_DATA:
         err = dcsu_recieve_data(dev, dev->rx_buf + dev->rx_buf_offset,
                                 dev->rx_buf_len - dev->rx_buf_offset,
