@@ -22,6 +22,30 @@
       },
       "revId": "2690f0bebd78c77cd00e5821963b7bc00dc1f809",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bb9c9c1_8a4ceff0",
+        "filename": "bl2/ext/mcuboot/mcuboot_default_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-12-17T13:39:46Z",
+      "side": 1,
+      "message": "It\u0027s used in the provisioning code in order for that  to know how it should hash the ROTPK to create the provisioning blob.",
+      "parentUuid": "4f4a26f0_1750e9ac",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 30
+      },
+      "revId": "2690f0bebd78c77cd00e5821963b7bc00dc1f809",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
