@@ -19,6 +19,7 @@
 #include "rse_kmu_keys.h"
 #include "rse_provisioning_rotpk.h"
 #include "fatal_error.h"
+#include "rse_soc_uid.h"
 #include "rse_rotpk_policy.h"
 #include "rse_rotpk_mapping.h"
 #include "crypto.h"
