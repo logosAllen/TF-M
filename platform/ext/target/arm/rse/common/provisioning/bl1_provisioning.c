@@ -19,10 +19,14 @@
 #include "rse_kmu_keys.h"
 #include "rse_provisioning_rotpk.h"
 #include "fatal_error.h"
+<<<<<<< PATCH SET (67ef2b RSE: WIP: Integrate DCSU)
+#include "rse_soc_uid.h"
+=======
 #include "rse_rotpk_policy.h"
 #include "rse_rotpk_mapping.h"
 #include "crypto.h"
 #include "cc3xx_drv.h"
+>>>>>>> BASE      (934379 DCSU: Add DCSU driver)
 
 #include <string.h>
 
