@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78511543_93b0d80c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-12-18T20:21:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "185c750e_709d6c27",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 29
+      },
+      "revId": "a600b5fa7c9aa85db826aeb32f0e028a9b418b2f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b80d7050_472e23e8",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-12-17T13:43:22Z",
       "side": 1,
       "message": "can we not place this in `load_a_partition_assuredly` instead?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 1
+      },
+      "revId": "a600b5fa7c9aa85db826aeb32f0e028a9b418b2f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "764af81c_a722f137",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/tfm_multi_core_client_id.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2024-12-18T20:21:01Z",
+      "side": 1,
+      "message": "That would be much better, yes. Thanks! Done",
+      "parentUuid": "b80d7050_472e23e8",
       "range": {
         "startLine": 30,
         "startChar": 0,
