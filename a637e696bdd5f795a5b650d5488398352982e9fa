@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67cd3fb8_e707076d",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/rse_provisioning_message_handler.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-12-18T17:07:37Z",
+      "side": 1,
+      "message": "this assumes that sizeof(blob-\u003eiv) will always be \u003c\u003d sizeof(iv).\n\nShould we assert it? (same below)",
+      "range": {
+        "startLine": 275,
+        "startChar": 34,
+        "endLine": 275,
+        "endChar": 51
+      },
+      "revId": "a637e696bdd5f795a5b650d5488398352982e9fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8944e7b7_9670f8e6",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/rse_provisioning_message_handler.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-12-18T17:07:37Z",
+      "side": 1,
+      "message": "does this mean that it will have 8 bytes (sizeof(blob-\u003eiv)) followed by 8 zeros? Probably worth clarifying this is acceptable behaviour in a comment",
+      "range": {
+        "startLine": 277,
+        "startChar": 68,
+        "endLine": 277,
+        "endChar": 70
+      },
+      "revId": "a637e696bdd5f795a5b650d5488398352982e9fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdfa471a_c291c55f",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/rse_provisioning_message_handler.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-12-18T17:07:37Z",
+      "side": 1,
+      "message": "just AES_IV_LEN / 2 would be enough here?",
+      "range": {
+        "startLine": 290,
+        "startChar": 15,
+        "endLine": 290,
+        "endChar": 25
+      },
+      "revId": "a637e696bdd5f795a5b650d5488398352982e9fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b64dd737_ae47c63e",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/rse_provisioning_message_handler.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-12-18T17:07:37Z",
+      "side": 1,
+      "message": "probably this number should be used through a define specifying this is the desired choice for the IV using CCM mode as per spec",
+      "range": {
+        "startLine": 295,
+        "startChar": 42,
+        "endLine": 295,
+        "endChar": 43
+      },
+      "revId": "a637e696bdd5f795a5b650d5488398352982e9fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
