@@ -816,7 +816,7 @@ void LL_SECU_CheckStaticProtections(void)
   uint32_t val;
   /* Check flash write protection */
   start = FLASH_AREA_BL2_OFFSET / PAGE_SIZE;
-  end = (FLASH_AREA_BL2_OFFSET + FLASH_AREA_BL2_SIZE - 1) / PAGE_SIZE;
+  end = (FLASH_AREA_BL2_OFFSET + FLASH_AREA_BL2_SIZE + FLASH_AREA_BL2_NOHDP_SIZE - 1) / PAGE_SIZE;
   val = 0;
   for (i = (start/4); i <= (end/4); i++)
   {
