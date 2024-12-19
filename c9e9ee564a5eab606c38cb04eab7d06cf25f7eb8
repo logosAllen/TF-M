@@ -16,6 +16,29 @@
       "message": "Test nightly job for PSA Arch tests: \nhttps://ci.trustedfirmware.org/view/TF-M/job/tf-m-nightly/1994/",
       "revId": "c9e9ee564a5eab606c38cb04eab7d06cf25f7eb8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71e5ae0f_a56057ec",
+        "filename": "secure_fw/spm/core/psa_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-12-19T16:30:01Z",
+      "side": 1,
+      "message": "can we use a different parameter name? delete is a reserved keyword in C++",
+      "range": {
+        "startLine": 221,
+        "startChar": 5,
+        "endLine": 221,
+        "endChar": 11
+      },
+      "revId": "c9e9ee564a5eab606c38cb04eab7d06cf25f7eb8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
