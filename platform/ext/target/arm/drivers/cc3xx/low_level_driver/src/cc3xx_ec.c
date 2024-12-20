@@ -382,7 +382,7 @@ static cc3xx_err_t blind_scalar(cc3xx_ec_curve_t *curve, cc3xx_pka_reg_id_t scal
                                              &rand, CC3XX_RNG_CRYPTOGRAPHICALLY_SECURE);
 
     cc3xx_lowlevel_pka_add(scalar, curve->order, res);
-    for (idx = 1; idx < rand; idx++) {
+    for (idx = 1; idx < CC3XX_CONFIG_EC_DPA_MAX_BLIND_MULTIPLE; idx++) {
         if (idx < rand) {
             cc3xx_lowlevel_pka_add(res, curve->order, res);
         } else {
