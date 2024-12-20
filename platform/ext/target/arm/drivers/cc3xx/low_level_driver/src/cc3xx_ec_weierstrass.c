@@ -163,6 +163,19 @@ cc3xx_err_t cc3xx_lowlevel_ec_weierstrass_double_point(cc3xx_ec_curve_t *curve,
 static void add_points(cc3xx_ec_curve_t *curve, cc3xx_ec_point_projective *p,
                        cc3xx_ec_point_projective *q, cc3xx_ec_point_projective *res)
 {
+    const bool p_is_infinity = cc3xx_lowlevel_ec_projective_point_is_infinity(p);
+    const bool q_is_infinity = cc3xx_lowlevel_ec_projective_point_is_infinity(q);
+
+    /* If both are infinity, just return any of them */
+    if (p_is_infinity && q_is_infinity) {
+        return cc3xx_lowlevel_ec_copy_projective_point(p, res);
+    }
+
+    /* If any of the two is infinity, return the other */
+    if (p_is_infinity || q_is_infinity) {
+        return cc3xx_lowlevel_ec_copy_projective_point(p_is_infinity ? q : p, res);
+    }
+
     if ((p->x == q->x || cc3xx_lowlevel_pka_are_equal(p->x, q->x))
      && (p->y == q->y || cc3xx_lowlevel_pka_are_equal(p->y, q->y))
      && (p->z == q->z || cc3xx_lowlevel_pka_are_equal(p->z, q->z))) {
