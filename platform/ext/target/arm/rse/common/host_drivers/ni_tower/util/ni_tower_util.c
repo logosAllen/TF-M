@@ -8,9 +8,9 @@
 
 #include <stdbool.h>
 
-#ifdef NI_TOWER_PRETTY_PRINT_LOG_ENABLED
-enum ni_tower_err ni_tower_sorted_add_entry(
-        struct ni_tower_sorted_region_list *list,
+#ifdef NOC_S3_PRETTY_PRINT_LOG_ENABLED
+enum noc_s3_err noc_s3_sorted_add_entry(
+        struct noc_s3_sorted_region_list *list,
         uint32_t region,
         uint64_t address)
 {
@@ -32,16 +32,16 @@ enum ni_tower_err ni_tower_sorted_add_entry(
     list->sorted_regions[r_idx].address = address;
     list->sorted_region_count += 1;
 
-    return NI_TOWER_SUCCESS;
+    return NOC_S3_SUCCESS;
 }
 
 inline bool
-ni_tower_type_is_xSNI(const enum ni_tower_node_type_value type)
+noc_s3_type_is_xSNI(const enum noc_s3_node_type_value type)
 {
     switch (type)
     {
-    case NI_TOWER_ASNI:
-    case NI_TOWER_HSNI:
+    case NOC_S3_ASNI:
+    case NOC_S3_HSNI:
         return true;
     default:
         return false;
@@ -49,13 +49,13 @@ ni_tower_type_is_xSNI(const enum ni_tower_node_type_value type)
 }
 
 inline bool
-ni_tower_type_is_xMNI(const enum ni_tower_node_type_value type)
+noc_s3_type_is_xMNI(const enum noc_s3_node_type_value type)
 {
     switch (type)
     {
-    case NI_TOWER_AMNI:
-    case NI_TOWER_HMNI:
-    case NI_TOWER_PMNI:
+    case NOC_S3_AMNI:
+    case NOC_S3_HMNI:
+    case NOC_S3_PMNI:
         return true;
     default:
         return false;
@@ -63,18 +63,18 @@ ni_tower_type_is_xMNI(const enum ni_tower_node_type_value type)
 }
 #endif
 
-enum ni_tower_err ni_tower_check_region_overlaps(uint64_t region_base_1,
-                                                 uint64_t region_end_1,
-                                                 uint64_t region_base_2,
-                                                 uint64_t region_end_2)
+enum noc_s3_err noc_s3_check_region_overlaps(uint64_t region_base_1,
+                                             uint64_t region_end_1,
+                                             uint64_t region_base_2,
+                                             uint64_t region_end_2)
 {
     if (region_base_2 > region_end_1) {
-        return NI_TOWER_SUCCESS;
+        return NOC_S3_SUCCESS;
     } else if (region_base_2 >= region_base_1) {
-        return NI_TOWER_ERR_REGION_OVERLAPS;
+        return NOC_S3_ERR_REGION_OVERLAPS;
     } else if (region_end_2 >= region_base_1) {
-        return NI_TOWER_ERR_REGION_OVERLAPS;
+        return NOC_S3_ERR_REGION_OVERLAPS;
     }
 
-    return NI_TOWER_SUCCESS;
+    return NOC_S3_SUCCESS;
 }
