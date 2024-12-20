@@ -112,7 +112,7 @@ target_compile_definitions(platform_bl2
 if(CMAKE_BUILD_TYPE STREQUAL "Debug")
     target_compile_definitions(platform_bl2
         PRIVATE
-            NI_TOWER_PRETTY_PRINT_LOG_ENABLED
+            NOC_S3_PRETTY_PRINT_LOG_ENABLED
     )
 endif()
 
