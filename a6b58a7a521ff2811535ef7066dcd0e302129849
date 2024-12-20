@@ -16,6 +16,24 @@
       "message": "Non Blocking: Should this zero count the full BL1_2 which is already protected by a hash?",
       "revId": "a6b58a7a521ff2811535ef7066dcd0e302129849",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f85ff830_b3767195",
+        "filename": "platform/ext/target/arm/rse/common/otp_lcm.c",
+        "patchSetId": 13
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-12-20T09:32:57Z",
+      "side": 1,
+      "message": "Interestingly, as far as I can tell while it\u0027s impossible to alter the image and then alter the zero count to be valid, it\u0027s merely wildly difficult to alter the image and then alter the hash to be valid\n\nPreviously I\u0027d say that having the zero count cover the hash would be a reasonable so we have alignment with the other sections, but it\u0027s unclear at the moment (Nimrod is checking) whether we can run the integrity checker on the OTP directly (because the integrity checker only issues 64 byte accesses and we\u0027re not sure if the LCM would correctly translate them into two 32 byte accesses). If we have to run a slower software integrity check, then likely it\u0027s not worth it.",
+      "parentUuid": "33b31700_057057f8",
+      "revId": "a6b58a7a521ff2811535ef7066dcd0e302129849",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
