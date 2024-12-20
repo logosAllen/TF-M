@@ -11,37 +11,38 @@
 #include "tfm_hal_platform.h"
 #include "fatal_error.h"
 #include "rse_permanently_disable_device.h"
+#include "rse_zero_count.h"
 
 #ifdef RSE_ENCRYPTED_OTP_KEYS
 #include "cc3xx_drv.h"
 #endif
 
-static const struct rse_otp_area_info_t lcm_hardware_area_info = {
+static const __ALIGNED(4) struct rse_otp_area_info_t lcm_hardware_area_info = {
     .offset = offsetof(struct rse_otp_header_area_t, lcm_hardware_area),
     .size = sizeof(struct lcm_otp_layout_t)
 };
 
-static const struct rse_otp_area_info_t header_area_info = {
+static const __ALIGNED(4) struct rse_otp_area_info_t header_area_info = {
     .offset = lcm_hardware_area_info.offset + lcm_hardware_area_info.size,
     .size = sizeof(struct rse_otp_header_area_t)
 };
 
 #ifdef RSE_OTP_HAS_CM_AREA
-struct rse_otp_area_info_t cm_area_info = {0};
-struct rse_otp_area_info_t cm_rotpk_area_info = {0};
+struct __ALIGNED(4) rse_otp_area_info_t cm_area_info = {0};
+struct __ALIGNED(4) rse_otp_area_info_t cm_rotpk_area_info = {0};
 #endif
 #ifdef RSE_OTP_HAS_BL1_2
-struct rse_otp_area_info_t bl1_2_area_info = {0};
+struct __ALIGNED(4) rse_otp_area_info_t bl1_2_area_info = {0};
 #endif
 #ifdef RSE_OTP_HAS_DM_AREA
-struct rse_otp_area_info_t dm_area_info = {0};
-struct rse_otp_area_info_t dm_rotpk_area_info = {0};
+struct __ALIGNED(4) rse_otp_area_info_t dm_area_info = {0};
+struct __ALIGNED(4) rse_otp_area_info_t dm_rotpk_area_info = {0};
 #endif
 #ifdef RSE_OTP_HAS_DYNAMIC_AREA
-struct rse_otp_area_info_t dynamic_area_info = {0};
+struct __ALIGNED(4) rse_otp_area_info_t dynamic_area_info = {0};
 #endif
 #ifdef RSE_OTP_HAS_SOC_AREA
-struct rse_otp_area_info_t soc_area_info = {0};
+struct __ALIGNED(4) rse_otp_area_info_t soc_area_info = {0};
 #endif
 
 #define OTP_MAPPING(item) \
@@ -130,17 +131,14 @@ static enum tfm_plat_err_t get_bit_counter_counter_value(uint32_t *counter,
                                                          size_t counter_size,
                                                          uint32_t *value)
 {
-    enum integrity_checker_error_t ic_err;
+    enum tfm_plat_err_t err;
     uint32_t zero_count;
 
-    ic_err = integrity_checker_compute_value(&INTEGRITY_CHECKER_DEV_S,
-                                             INTEGRITY_CHECKER_MODE_ZERO_COUNT,
-                                             counter, counter_size,
-                                             &zero_count, sizeof(zero_count), NULL);
+    err = rse_count_zero_bits((uint8_t*)counter, counter_size, &zero_count);
 
     *value = counter_size * 8 - zero_count;
 
-    return (enum tfm_plat_err_t)ic_err;
+    return err;
 }
 
 static enum tfm_plat_err_t otp_read(uint32_t offset, uint32_t len,
@@ -246,19 +244,10 @@ static enum tfm_plat_err_t otp_write_encrypted(uint32_t offset, uint32_t len,
 #endif
 }
 
-static uint32_t calc_uint32_zero_count(uint32_t val)
-{
-    uint32_t zero_bits = 0;
-
-    for (uint32_t bit_index = 0; bit_index < sizeof(uint32_t) * 8; bit_index++) {
-        zero_bits += 1 - ((val >> bit_index) & 1);
-    }
-
-    return zero_bits;
-}
-
 static enum tfm_plat_err_t load_area_info(enum lcm_lcs_t lcs)
 {
+    uint32_t zero_count;
+    enum tfm_plat_err_t err;
     /* In RMA AND CM mode, we either don't have these provisioned or we don't
      * care about checking them.
      */
@@ -269,8 +258,11 @@ static enum tfm_plat_err_t load_area_info(enum lcm_lcs_t lcs)
 #ifdef RSE_OTP_HAS_CM_AREA
     cm_area_info = P_RSE_OTP_HEADER->cm_area_info;
 
-    if (calc_uint32_zero_count(cm_area_info.raw_data)
-        != P_RSE_OTP_HEADER->cm_area_info_zero_count) {
+    err = rse_count_zero_bits((uint8_t *)&cm_area_info, sizeof(cm_area_info), &zero_count);
+    if (err != TFM_PLAT_ERR_SUCCESS) {
+        return err;
+    }
+    if (zero_count != P_RSE_OTP_HEADER->cm_area_info_zero_count) {
         FATAL_ERR(TFM_PLAT_ERR_OTP_INIT_CM_ZERO_COUNT_ERR);
         rse_permanently_disable_device(RSE_PERMANENT_ERROR_OTP_INTEGRITY_CHECK_FAILURE);
         return TFM_PLAT_ERR_OTP_INIT_CM_ZERO_COUNT_ERR;
@@ -280,8 +272,11 @@ static enum tfm_plat_err_t load_area_info(enum lcm_lcs_t lcs)
 #ifdef RSE_OTP_HAS_BL1_2
     bl1_2_area_info = P_RSE_OTP_HEADER->bl1_2_area_info;
 
-    if (calc_uint32_zero_count(bl1_2_area_info.raw_data)
-        != P_RSE_OTP_HEADER->bl1_2_area_info_zero_count) {
+    err = rse_count_zero_bits((uint8_t *)&bl1_2_area_info, sizeof(bl1_2_area_info), &zero_count);
+    if (err != TFM_PLAT_ERR_SUCCESS) {
+        return err;
+    }
+    if (zero_count != P_RSE_OTP_HEADER->bl1_2_area_info_zero_count) {
         FATAL_ERR(TFM_PLAT_ERR_OTP_INIT_BL1_2_ZERO_COUNT_ERR);
         rse_permanently_disable_device(RSE_PERMANENT_ERROR_OTP_INTEGRITY_CHECK_FAILURE);
         return TFM_PLAT_ERR_OTP_INIT_BL1_2_ZERO_COUNT_ERR;
@@ -291,8 +286,11 @@ static enum tfm_plat_err_t load_area_info(enum lcm_lcs_t lcs)
 #ifdef RSE_OTP_HAS_SOC_AREA
     soc_area_info = P_RSE_OTP_HEADER->soc_area_info;
 
-    if (calc_uint32_zero_count(soc_area_info.raw_data)
-        != P_RSE_OTP_HEADER->soc_area_info_zero_count) {
+    err = rse_count_zero_bits((uint8_t *)&soc_area_info, sizeof(soc_area_info), &zero_count);
+    if (err != TFM_PLAT_ERR_SUCCESS) {
+        return err;
+    }
+    if (zero_count != P_RSE_OTP_HEADER->soc_area_info_zero_count) {
         FATAL_ERR(TFM_PLAT_ERR_OTP_INIT_SOC_ZERO_COUNT_ERR);
         rse_permanently_disable_device(RSE_PERMANENT_ERROR_OTP_INTEGRITY_CHECK_FAILURE);
         return TFM_PLAT_ERR_OTP_INIT_SOC_ZERO_COUNT_ERR;
@@ -312,8 +310,11 @@ static enum tfm_plat_err_t load_area_info(enum lcm_lcs_t lcs)
 #ifdef RSE_OTP_HAS_DM_AREA
     dm_area_info = P_RSE_OTP_HEADER->dm_area_info;
 
-    if (calc_uint32_zero_count(dm_area_info.raw_data)
-        != P_RSE_OTP_HEADER->dm_area_info_zero_count) {
+    err = rse_count_zero_bits((uint8_t *)&dm_area_info, sizeof(dm_area_info), &zero_count);
+    if (err != TFM_PLAT_ERR_SUCCESS) {
+        return err;
+    }
+    if (zero_count != P_RSE_OTP_HEADER->dm_area_info_zero_count) {
         FATAL_ERR(TFM_PLAT_ERR_OTP_INIT_DM_ZERO_COUNT_ERR);
         rse_permanently_disable_device(RSE_PERMANENT_ERROR_OTP_INTEGRITY_CHECK_FAILURE);
         return TFM_PLAT_ERR_OTP_INIT_DM_ZERO_COUNT_ERR;
@@ -323,8 +324,11 @@ static enum tfm_plat_err_t load_area_info(enum lcm_lcs_t lcs)
 #ifdef RSE_OTP_HAS_DYNAMIC_AREA
     dynamic_area_info = P_RSE_OTP_HEADER->dynamic_area_info;
 
-    if (calc_uint32_zero_count(dynamic_area_info.raw_data)
-        != P_RSE_OTP_HEADER->dynamic_area_info_zero_count) {
+    err = rse_count_zero_bits((uint8_t *)&dynamic_area_info, sizeof(dynamic_area_info), &zero_count);
+    if (err != TFM_PLAT_ERR_SUCCESS) {
+        return err;
+    }
+    if (zero_count != P_RSE_OTP_HEADER->dynamic_area_info_zero_count) {
         FATAL_ERR(TFM_PLAT_ERR_OTP_INIT_DYNAMIC_ZERO_COUNT_ERR);
         rse_permanently_disable_device(RSE_PERMANENT_ERROR_OTP_INTEGRITY_CHECK_FAILURE);
         return TFM_PLAT_ERR_OTP_INIT_DYNAMIC_ZERO_COUNT_ERR;
@@ -336,7 +340,6 @@ static enum tfm_plat_err_t load_area_info(enum lcm_lcs_t lcs)
 
 static enum tfm_plat_err_t setup_rotpk_info(enum lcm_lcs_t lcs) {
     enum tfm_plat_err_t err;
-    enum integrity_checker_error_t ic_err;
     uint32_t cm_rotpk_area_index;
     uint32_t dm_rotpk_area_index;
 
@@ -374,13 +377,10 @@ static enum tfm_plat_err_t setup_rotpk_info(enum lcm_lcs_t lcs) {
                                 + cm_rotpk_area_index * sizeof(struct rse_otp_cm_rotpk_area_t);
     cm_rotpk_area_info.size = sizeof(struct rse_otp_cm_rotpk_area_t);
 
-    ic_err = integrity_checker_check_value(&INTEGRITY_CHECKER_DEV_S,
-                                           INTEGRITY_CHECKER_MODE_ZERO_COUNT,
-                                           (uint32_t *)((uint8_t *)&P_RSE_OTP_CM_ROTPK->zero_count + sizeof(uint64_t)),
-                                           cm_rotpk_area_info.size - sizeof(uint64_t),
-                                           (uint32_t *)&P_RSE_OTP_CM_ROTPK->zero_count,
-                                           sizeof(P_RSE_OTP_CM_ROTPK->zero_count));
-    if (ic_err != INTEGRITY_CHECKER_ERROR_NONE) {
+    err = rse_check_zero_bit_count((uint8_t *)&P_RSE_OTP_CM_ROTPK->zero_count + sizeof(uint64_t),
+                                   cm_rotpk_area_info.size - sizeof(uint64_t),
+                                   (uint32_t *)&P_RSE_OTP_CM_ROTPK->zero_count);
+    if (err != TFM_PLAT_ERR_SUCCESS) {
         cm_rotpk_area_info.raw_data == 0;
     } else {
         for (uint32_t idx = 0; idx < RSE_OTP_CM_ROTPK_AMOUNT; idx++) {
@@ -413,13 +413,10 @@ static enum tfm_plat_err_t setup_rotpk_info(enum lcm_lcs_t lcs) {
                                 + dm_rotpk_area_index * sizeof(struct rse_otp_dm_rotpk_area_t);
     dm_rotpk_area_info.size = sizeof(struct rse_otp_dm_rotpk_area_t);
 
-    ic_err = integrity_checker_check_value(&INTEGRITY_CHECKER_DEV_S,
-                                           INTEGRITY_CHECKER_MODE_ZERO_COUNT,
-                                           (uint32_t *)((uint8_t *)&P_RSE_OTP_DM_ROTPK->zero_count + sizeof(uint64_t)),
-                                           dm_rotpk_area_info.size - sizeof(uint64_t),
-                                           (uint32_t *)&P_RSE_OTP_DM_ROTPK->zero_count,
-                                           sizeof(P_RSE_OTP_DM_ROTPK->zero_count));
-    if (ic_err != INTEGRITY_CHECKER_ERROR_NONE) {
+    err = rse_check_zero_bit_count(((uint8_t *)&P_RSE_OTP_DM_ROTPK->zero_count) + sizeof(uint64_t),
+                                   dm_rotpk_area_info.size - sizeof(uint64_t),
+                                   (uint32_t *)&P_RSE_OTP_DM_ROTPK->zero_count);
+    if (err != TFM_PLAT_ERR_SUCCESS) {
         dm_rotpk_area_info.raw_data == 0;
     } else {
         for (uint32_t idx = 0; idx < RSE_OTP_DM_ROTPK_AMOUNT; idx++) {
@@ -465,51 +462,42 @@ static void setup_nv_counter_info(void) {
 
 static enum tfm_plat_err_t check_areas_for_tampering(enum lcm_lcs_t lcs)
 {
-    enum integrity_checker_error_t ic_err;
+    enum tfm_plat_err_t err;
 
     if (lcs == LCM_LCS_CM || lcs == LCM_LCS_RMA) {
         return TFM_PLAT_ERR_SUCCESS;
     }
 
 #ifdef RSE_OTP_HAS_CM_AREA
-    ic_err = integrity_checker_check_value(&INTEGRITY_CHECKER_DEV_S,
-                                           INTEGRITY_CHECKER_MODE_ZERO_COUNT,
-                                           (uint32_t *)((uint8_t *)&P_RSE_OTP_CM->zero_count + sizeof(uint64_t)),
-                                           cm_area_info.size - sizeof(uint64_t) - sizeof(P_RSE_OTP_CM->rotpk_areas),
-                                           (uint32_t *)&P_RSE_OTP_CM->zero_count,
-                                           sizeof(P_RSE_OTP_CM->zero_count));
-    if (ic_err != INTEGRITY_CHECKER_ERROR_NONE) {
-        rse_permanently_disable_device(TFM_PLAT_ERR_OTP_INIT_CM_ZERO_COUNT_ERR);
+    err = rse_check_zero_bit_count((uint8_t *)&P_RSE_OTP_CM->zero_count + sizeof(uint64_t),
+                                   cm_area_info.size - sizeof(uint64_t) - sizeof(P_RSE_OTP_CM->rotpk_areas),
+                                   (uint32_t *)&P_RSE_OTP_CM->zero_count);
+    if (err != TFM_PLAT_ERR_SUCCESS) {
+        rse_permanently_disable_device(RSE_PERMANENT_ERROR_OTP_INTEGRITY_CHECK_FAILURE);
         FATAL_ERR(TFM_PLAT_ERR_OTP_INIT_CM_ZERO_COUNT_ERR);
-        return (enum tfm_plat_err_t)ic_err;
+        return err;
     }
 #endif
 
 #ifdef RSE_OTP_HAS_BL1_2
-    ic_err = integrity_checker_check_value(&INTEGRITY_CHECKER_DEV_S,
-                                           INTEGRITY_CHECKER_MODE_ZERO_COUNT,
-                                           (uint32_t *)((uint8_t *)&P_RSE_OTP_BL1_2->zero_count + sizeof(uint64_t)),
-                                           bl1_2_area_info.size - sizeof(uint64_t),
-                                           (uint32_t *)&P_RSE_OTP_BL1_2->zero_count,
-                                           sizeof(P_RSE_OTP_BL1_2->zero_count));
-    if (ic_err != INTEGRITY_CHECKER_ERROR_NONE) {
-        rse_permanently_disable_device(TFM_PLAT_ERR_OTP_INIT_BL1_2_ZERO_COUNT_ERR);
+    err = rse_check_zero_bit_count((uint8_t *)&P_RSE_OTP_BL1_2->zero_count + sizeof(uint64_t),
+                                   bl1_2_area_info.size - sizeof(uint64_t),
+                                   (uint32_t *)&P_RSE_OTP_BL1_2->zero_count);
+    if (err != TFM_PLAT_ERR_SUCCESS) {
+        rse_permanently_disable_device(RSE_PERMANENT_ERROR_OTP_INTEGRITY_CHECK_FAILURE);
         FATAL_ERR(TFM_PLAT_ERR_OTP_INIT_BL1_2_ZERO_COUNT_ERR);
-        return (enum tfm_plat_err_t)ic_err;
+        return err;
     }
 #endif
 
 #ifdef RSE_OTP_HAS_SOC_AREA
-    ic_err = integrity_checker_check_value(&INTEGRITY_CHECKER_DEV_S,
-                                           INTEGRITY_CHECKER_MODE_ZERO_COUNT,
-                                           (uint32_t *)((uint8_t *)&P_RSE_OTP_SOC->zero_count + sizeof(uint64_t)),
-                                           soc_area_info.size - sizeof(uint64_t),
-                                           (uint32_t *)&P_RSE_OTP_SOC->zero_count,
-                                           sizeof(P_RSE_OTP_SOC->zero_count));
-    if (ic_err != INTEGRITY_CHECKER_ERROR_NONE) {
-        rse_permanently_disable_device(TFM_PLAT_ERR_OTP_INIT_SOC_ZERO_COUNT_ERR);
+    err = rse_check_zero_bit_count((uint8_t *)&P_RSE_OTP_SOC->zero_count + sizeof(uint64_t),
+                                   soc_area_info.size - sizeof(uint64_t),
+                                   (uint32_t *)&P_RSE_OTP_SOC->zero_count);
+    if (err != TFM_PLAT_ERR_SUCCESS) {
+        rse_permanently_disable_device(RSE_PERMANENT_ERROR_OTP_INTEGRITY_CHECK_FAILURE);
         FATAL_ERR(TFM_PLAT_ERR_OTP_INIT_SOC_ZERO_COUNT_ERR);
-        return (enum tfm_plat_err_t)ic_err;
+        return err;
     }
 #endif
 
@@ -519,17 +507,14 @@ static enum tfm_plat_err_t check_areas_for_tampering(enum lcm_lcs_t lcs)
     }
 
 #ifdef RSE_OTP_HAS_DM_AREA
-    ic_err = integrity_checker_check_value(&INTEGRITY_CHECKER_DEV_S,
-                                           INTEGRITY_CHECKER_MODE_ZERO_COUNT,
-                                           (uint32_t *)((uint8_t *)&P_RSE_OTP_DM->zero_count + sizeof(uint64_t)),
-                                           dm_area_info.size - sizeof(uint64_t) - sizeof(P_RSE_OTP_DM->rotpk_areas),
-                                           (uint32_t *)&P_RSE_OTP_DM->zero_count,
-                                           sizeof(P_RSE_OTP_DM->zero_count));
-    if (ic_err != INTEGRITY_CHECKER_ERROR_NONE
+    err = rse_check_zero_bit_count((uint8_t *)&P_RSE_OTP_DM->zero_count + sizeof(uint64_t),
+                                   dm_area_info.size - sizeof(uint64_t) - sizeof(P_RSE_OTP_DM->rotpk_areas),
+                                   (uint32_t *)&P_RSE_OTP_DM->zero_count);
+    if (err != TFM_PLAT_ERR_SUCCESS
         && P_RSE_OTP_DM->zero_count != 8 * sizeof(uint64_t)) {
         rse_permanently_disable_device(RSE_PERMANENT_ERROR_OTP_INTEGRITY_CHECK_FAILURE);
         FATAL_ERR(TFM_PLAT_ERR_OTP_INIT_DM_ZERO_COUNT_ERR);
-        return (enum tfm_plat_err_t)ic_err;
+        return err;
     }
 #endif
 
@@ -591,14 +576,18 @@ static enum tfm_plat_err_t otp_read_lcs(size_t out_len, uint8_t *out)
 
 static enum tfm_plat_err_t write_zero_counts(enum lcm_lcs_t new_lcs)
 {
-    enum integrity_checker_error_t ic_err;
+    enum tfm_plat_err_t err;
     enum lcm_error_t lcm_err;
     uint32_t zero_count;
     enum lcm_lcs_t dm_dynamic_area_lcs;
 
     if (new_lcs == LCM_LCS_DM) {
     #ifdef RSE_OTP_HAS_CM_AREA
-        zero_count = calc_uint32_zero_count(P_RSE_OTP_HEADER->cm_area_info.raw_data);
+        err = rse_count_zero_bits((uint8_t *)&P_RSE_OTP_HEADER->cm_area_info.raw_data, sizeof(P_RSE_OTP_HEADER->cm_area_info.raw_data), &zero_count);
+        if (err != TFM_PLAT_ERR_SUCCESS) {
+            return err;
+        }
+
         lcm_err = lcm_otp_write(&LCM_DEV_S,
                                 offsetof(struct rse_otp_header_area_t, cm_area_info_zero_count),
                                 sizeof(zero_count), (uint8_t *)&zero_count);
@@ -607,13 +596,11 @@ static enum tfm_plat_err_t write_zero_counts(enum lcm_lcs_t new_lcs)
         }
 
         cm_area_info.raw_data = P_RSE_OTP_HEADER->cm_area_info.raw_data;
-        ic_err = integrity_checker_compute_value(&INTEGRITY_CHECKER_DEV_S,
-                                               INTEGRITY_CHECKER_MODE_ZERO_COUNT,
-                                               (uint32_t *)((uint8_t *)&P_RSE_OTP_CM->zero_count + sizeof(uint64_t)),
-                                               cm_area_info.size - sizeof(uint64_t) - sizeof(P_RSE_OTP_CM->rotpk_areas),
-                                               &zero_count, sizeof(zero_count), NULL);
-        if (ic_err != INTEGRITY_CHECKER_ERROR_NONE) {
-            return (enum tfm_plat_err_t)ic_err;
+        err = rse_count_zero_bits((uint8_t *)((uint8_t *)&P_RSE_OTP_CM->zero_count + sizeof(uint64_t)),
+                                  cm_area_info.size - sizeof(uint64_t) - sizeof(P_RSE_OTP_CM->rotpk_areas),
+                                  &zero_count);
+        if (err != TFM_PLAT_ERR_SUCCESS) {
+            return err;
         }
         lcm_err = lcm_otp_write(&LCM_DEV_S,
                                 cm_area_info.offset + offsetof(struct rse_otp_cm_area_t, zero_count),
@@ -625,13 +612,11 @@ static enum tfm_plat_err_t write_zero_counts(enum lcm_lcs_t new_lcs)
         cm_rotpk_area_info.offset = cm_area_info.offset + offsetof(struct rse_otp_cm_area_t, rotpk_areas);
         cm_rotpk_area_info.size = sizeof(struct rse_otp_cm_rotpk_area_t);
 
-        ic_err = integrity_checker_compute_value(&INTEGRITY_CHECKER_DEV_S,
-                                                 INTEGRITY_CHECKER_MODE_ZERO_COUNT,
-                                                 (uint32_t *)((uint8_t *)&P_RSE_OTP_CM_ROTPK->zero_count + sizeof(uint64_t)),
-                                                 cm_rotpk_area_info.size - sizeof(uint64_t),
-                                                 &zero_count, sizeof(zero_count), NULL);
-        if (ic_err != INTEGRITY_CHECKER_ERROR_NONE) {
-            return (enum tfm_plat_err_t)ic_err;
+        err = rse_count_zero_bits((uint8_t *)((uint8_t *)&P_RSE_OTP_CM_ROTPK->zero_count + sizeof(uint64_t)),
+                                  cm_rotpk_area_info.size - sizeof(uint64_t),
+                                  &zero_count);
+        if (err != TFM_PLAT_ERR_SUCCESS) {
+            return err;
         }
         lcm_err = lcm_otp_write(&LCM_DEV_S,
                                 cm_rotpk_area_info.offset + offsetof(struct rse_otp_cm_rotpk_area_t, zero_count),
@@ -642,7 +627,12 @@ static enum tfm_plat_err_t write_zero_counts(enum lcm_lcs_t new_lcs)
     #endif
 
     #ifdef RSE_OTP_HAS_BL1_2
-        zero_count = calc_uint32_zero_count(P_RSE_OTP_HEADER->bl1_2_area_info.raw_data);
+        err = rse_count_zero_bits((uint8_t *)&P_RSE_OTP_HEADER->bl1_2_area_info.raw_data,
+                                  sizeof(P_RSE_OTP_HEADER->bl1_2_area_info.raw_data), &zero_count);
+        if (err != TFM_PLAT_ERR_SUCCESS) {
+            return err;
+        }
+
         lcm_err = lcm_otp_write(&LCM_DEV_S,
                                 offsetof(struct rse_otp_header_area_t, bl1_2_area_info_zero_count),
                                 sizeof(zero_count), (uint8_t *)&zero_count);
@@ -651,13 +641,11 @@ static enum tfm_plat_err_t write_zero_counts(enum lcm_lcs_t new_lcs)
         }
 
         bl1_2_area_info.raw_data = P_RSE_OTP_HEADER->bl1_2_area_info.raw_data;
-        ic_err = integrity_checker_compute_value(&INTEGRITY_CHECKER_DEV_S,
-                                               INTEGRITY_CHECKER_MODE_ZERO_COUNT,
-                                               (uint32_t *)((uint8_t *)&P_RSE_OTP_BL1_2->zero_count + sizeof(uint64_t)),
-                                               bl1_2_area_info.size - sizeof(uint64_t),
-                                               &zero_count, sizeof(zero_count), NULL);
-        if (ic_err != INTEGRITY_CHECKER_ERROR_NONE) {
-            return (enum tfm_plat_err_t)ic_err;
+        err = rse_count_zero_bits((uint8_t *)((uint8_t *)&P_RSE_OTP_BL1_2->zero_count + sizeof(uint64_t)),
+                                  bl1_2_area_info.size - sizeof(uint64_t),
+                                  &zero_count);
+        if (err != TFM_PLAT_ERR_SUCCESS) {
+            return err;
         }
         lcm_err = lcm_otp_write(&LCM_DEV_S,
                                 bl1_2_area_info.offset + offsetof(struct rse_otp_bl1_2_area_t, zero_count),
@@ -668,7 +656,12 @@ static enum tfm_plat_err_t write_zero_counts(enum lcm_lcs_t new_lcs)
     #endif
 
     #ifdef RSE_OTP_HAS_SOC_AREA
-        zero_count = calc_uint32_zero_count(P_RSE_OTP_HEADER->soc_area_info.raw_data);
+        err = rse_count_zero_bits((uint8_t *)&P_RSE_OTP_HEADER->soc_area_info.raw_data,
+                                  sizeof(P_RSE_OTP_HEADER->soc_area_info.raw_data), &zero_count);
+        if (err != TFM_PLAT_ERR_SUCCESS) {
+            return err;
+        }
+
         lcm_err = lcm_otp_write(&LCM_DEV_S,
                                 offsetof(struct rse_otp_header_area_t, soc_area_info_zero_count),
                                 sizeof(zero_count), (uint8_t *)&zero_count);
@@ -677,13 +670,11 @@ static enum tfm_plat_err_t write_zero_counts(enum lcm_lcs_t new_lcs)
         }
 
         soc_area_info.raw_data = P_RSE_OTP_HEADER->soc_area_info.raw_data;
-        ic_err = integrity_checker_compute_value(&INTEGRITY_CHECKER_DEV_S,
-                                               INTEGRITY_CHECKER_MODE_ZERO_COUNT,
-                                               (uint32_t *)((uint8_t *)&P_RSE_OTP_SOC->zero_count + sizeof(uint64_t)),
-                                               soc_area_info.size - sizeof(uint64_t),
-                                               &zero_count, sizeof(zero_count), NULL);
-        if (ic_err != INTEGRITY_CHECKER_ERROR_NONE) {
-            return (enum tfm_plat_err_t)ic_err;
+        err = rse_count_zero_bits((uint8_t *)((uint8_t *)&P_RSE_OTP_SOC->zero_count + sizeof(uint64_t)),
+                                  soc_area_info.size - sizeof(uint64_t),
+                                  &zero_count);
+        if (err != TFM_PLAT_ERR_SUCCESS) {
+            return err;
         }
         lcm_err = lcm_otp_write(&LCM_DEV_S,
                                 soc_area_info.offset + offsetof(struct rse_otp_soc_area_t, zero_count),
@@ -706,7 +697,12 @@ static enum tfm_plat_err_t write_zero_counts(enum lcm_lcs_t new_lcs)
 
     if (new_lcs == dm_dynamic_area_lcs) {
     #ifdef RSE_OTP_HAS_DM_AREA
-        zero_count = calc_uint32_zero_count(P_RSE_OTP_HEADER->dm_area_info.raw_data);
+        err = rse_count_zero_bits((uint8_t *)&P_RSE_OTP_HEADER->dm_area_info.raw_data,
+                                  sizeof(P_RSE_OTP_HEADER->dm_area_info.raw_data), &zero_count);
+        if (err != TFM_PLAT_ERR_SUCCESS) {
+            return err;
+        }
+
         lcm_err = lcm_otp_write(&LCM_DEV_S,
                                 offsetof(struct rse_otp_header_area_t, dm_area_info_zero_count),
                                 sizeof(zero_count), (uint8_t *)&zero_count);
@@ -716,7 +712,12 @@ static enum tfm_plat_err_t write_zero_counts(enum lcm_lcs_t new_lcs)
     #endif
 
     #ifdef RSE_OTP_HAS_DYNAMIC_AREA
-        zero_count = calc_uint32_zero_count(P_RSE_OTP_HEADER->dynamic_area_info.raw_data);
+        err = rse_count_zero_bits((uint8_t *)&P_RSE_OTP_HEADER->dynamic_area_info.raw_data,
+                                  sizeof(P_RSE_OTP_HEADER->dynamic_area_info.raw_data), &zero_count);
+        if (err != TFM_PLAT_ERR_SUCCESS) {
+            return err;
+        }
+
         lcm_err = lcm_otp_write(&LCM_DEV_S,
                                 offsetof(struct rse_otp_header_area_t, dynamic_area_info_zero_count),
                                 sizeof(zero_count), (uint8_t *)&zero_count);
@@ -732,13 +733,11 @@ static enum tfm_plat_err_t write_zero_counts(enum lcm_lcs_t new_lcs)
     if (new_lcs == LCM_LCS_SE) {
     #ifdef RSE_OTP_HAS_DM_AREA
         dm_area_info.raw_data = P_RSE_OTP_HEADER->dm_area_info.raw_data;
-        ic_err = integrity_checker_compute_value(&INTEGRITY_CHECKER_DEV_S,
-                                               INTEGRITY_CHECKER_MODE_ZERO_COUNT,
-                                               (uint32_t *)((uint8_t *)&P_RSE_OTP_DM->zero_count + sizeof(uint64_t)),
-                                               dm_area_info.size - sizeof(uint64_t) - sizeof(P_RSE_OTP_DM->rotpk_areas),
-                                               &zero_count, sizeof(zero_count), NULL);
-        if (ic_err != INTEGRITY_CHECKER_ERROR_NONE) {
-            return (enum tfm_plat_err_t)ic_err;
+        err = rse_count_zero_bits((uint8_t *)((uint8_t *)&P_RSE_OTP_DM->zero_count + sizeof(uint64_t)),
+                                  dm_area_info.size - sizeof(uint64_t) - sizeof(P_RSE_OTP_DM->rotpk_areas),
+                                  &zero_count);
+        if (err != TFM_PLAT_ERR_SUCCESS) {
+            return err;
         }
         lcm_err = lcm_otp_write(&LCM_DEV_S,
                                 dm_area_info.offset + offsetof(struct rse_otp_dm_area_t, zero_count),
@@ -750,13 +749,11 @@ static enum tfm_plat_err_t write_zero_counts(enum lcm_lcs_t new_lcs)
         dm_rotpk_area_info.offset = dm_area_info.offset + offsetof(struct rse_otp_dm_area_t, rotpk_areas);
         dm_rotpk_area_info.size = sizeof(struct rse_otp_dm_rotpk_area_t);
 
-        ic_err = integrity_checker_compute_value(&INTEGRITY_CHECKER_DEV_S,
-                                                 INTEGRITY_CHECKER_MODE_ZERO_COUNT,
-                                                 (uint32_t *)((uint8_t *)&P_RSE_OTP_DM_ROTPK->zero_count + sizeof(uint64_t)),
-                                                 dm_rotpk_area_info.size - sizeof(uint64_t),
-                                                 &zero_count, sizeof(zero_count), NULL);
-        if (ic_err != INTEGRITY_CHECKER_ERROR_NONE) {
-            return (enum tfm_plat_err_t)ic_err;
+        err = rse_count_zero_bits((uint8_t *)((uint8_t *)&P_RSE_OTP_DM_ROTPK->zero_count + sizeof(uint64_t)),
+                                  dm_rotpk_area_info.size - sizeof(uint64_t),
+                                  &zero_count);
+        if (err != TFM_PLAT_ERR_SUCCESS) {
+            return err;
         }
         lcm_err = lcm_otp_write(&LCM_DEV_S,
                                 dm_rotpk_area_info.offset + offsetof(struct rse_otp_dm_rotpk_area_t, zero_count),
