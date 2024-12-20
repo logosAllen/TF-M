@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f42d530f_3f845558",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/rse_provisioning_message.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-12-20T14:45:36Z",
+      "side": 1,
+      "message": "Yeah it\u0027s out of date, I\u0027m working on an update currently",
+      "parentUuid": "03b555e9_dab84e2d",
+      "revId": "bace39119b904b6e369072a5b8309c39714b2fef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e5b5ab2_dd398149",
         "filename": "platform/ext/target/arm/rse/common/provisioning/rse_provisioning_message_handler.c",
         "patchSetId": 10
@@ -31,6 +49,24 @@
       "writtenOn": "2024-12-19T18:37:12Z",
       "side": 1,
       "message": "Empty if statement?",
+      "revId": "bace39119b904b6e369072a5b8309c39714b2fef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "307257b3_145d2fbe",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/rse_provisioning_message_handler.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-12-20T14:45:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e5b5ab2_dd398149",
       "revId": "bace39119b904b6e369072a5b8309c39714b2fef",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
