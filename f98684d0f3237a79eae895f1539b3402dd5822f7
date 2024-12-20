@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e2c46ca_acc59f51",
+        "filename": "bl2/ext/mcuboot/mcuboot_default_config.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2024-12-20T16:00:00Z",
+      "side": 1,
+      "message": "Is this for hashes where both 256 and 384 can be supported depending on which image? If that is an expected use case then this would be insufficient to define that. Otherwise looks goods.",
+      "revId": "f98684d0f3237a79eae895f1539b3402dd5822f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
