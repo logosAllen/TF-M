@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5edd770b_80ed3d82",
+        "filename": "platform/ext/target/arm/rse/common/cc3xx/cc3xx_aes_external_key_loader.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-12-20T21:11:25Z",
+      "side": 1,
+      "message": "if you can define this at line 334 itself we can save a compiler warning on unused variable when RSE_OTP_HAS_LFT_COUNTER is not defined",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 32
+      },
+      "revId": "593c0f00075a30433513fcbba538cc6628a702fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
