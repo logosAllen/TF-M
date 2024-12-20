@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9820f749_ddee593e",
+        "filename": "bl1/bl1_1/shared_lib/otp/otp_default.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2024-12-20T16:38:24Z",
+      "side": 1,
+      "message": "should this be key_size?",
+      "range": {
+        "startLine": 53,
+        "startChar": 41,
+        "endLine": 53,
+        "endChar": 49
+      },
+      "revId": "f9fcd82706fad4f1caa19fcb7ef2cf1678619f4b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
