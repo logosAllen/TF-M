@@ -16,6 +16,24 @@
       "message": "It could be possible for a half loaded blob to be run with this setup. (this was not possible previously due to having a magic at the beginning and end of bundle)\nI suggest we have a message_ready metadata flag that would be set when DCSU \"commit blob\" command is received.",
       "revId": "0259df0d6f820d0f1861e5aae941f9250c25b01d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6244d7ad_639109c9",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bl1_provisioning.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-12-20T14:40:38Z",
+      "side": 1,
+      "message": "I don\u0027t believe it is possible to have a partially loaded blob via the DCSU, because the call to the DCSU is blocking (and we wait for a commit command before returning) and we\u0027re not planning to run it via interrupt.\n\nIt does cause issues if we input it via debugger - but we\u0027re not planning on doing that and I can\u0027t think of an obvious fix:\n * Adding an end magic value is tricky since the message contains a variable-length array at the end.\n * Having a separate metadata bit which checks if we\u0027ve received a commit would would be tricky since we want to be able to reboot with a valid message in SRAM and not need to input another commit message via the DCSU\n\nThe issue with running a partial message would be if we misinterpreted one of the bitfields (for example, setting the wrong TP mode). This is a real issue in the debugger case, though unlikely I think because the ROM startup _should_ be much faster than establishing a debugger connection.",
+      "parentUuid": "f24cf2f4_e241e1b7",
+      "revId": "0259df0d6f820d0f1861e5aae941f9250c25b01d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
