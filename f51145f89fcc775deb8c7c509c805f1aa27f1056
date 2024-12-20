@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28241dde_ea495f4e",
+        "filename": "platform/ext/target/arm/rse/common/rse_boot_state.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2024-12-20T15:33:52Z",
+      "side": 1,
+      "message": "Non Blocking: it looks like cc3xx_error doesn\u0027t support unique error yet, I assume that this in in preparation for when it will.",
+      "revId": "f51145f89fcc775deb8c7c509c805f1aa27f1056",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
