@@ -3354,7 +3354,10 @@ static const char * const curve_names[_CURVE_ID_MAX] = {
 #undef X
 
 #define X(name) [CC3XX_ERR_##name] = #name,
-static const char * const err_names[_ERROR_MAX] = {
+static const char * const err_names[] = {
+    X(SUCCESS)
+#undef X
+#define X(name) [CC3XX_ERR_##name - (CC3XX_ERR_BASE - 1)] = #name,
     X(SUCCESS)
     X(FAULT_DETECTED)
     X(BUFFER_OVERFLOW)
