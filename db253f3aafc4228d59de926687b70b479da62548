@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fff48d1_c35b2eea",
+        "filename": "platform/ext/target/arm/rse/common/crypto_keys.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-12-23T09:33:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da478391_71f3732e",
+      "revId": "db253f3aafc4228d59de926687b70b479da62548",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf726c24_c9d4b6b7",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-12-19T17:21:19Z",
       "side": 1,
       "message": "Why has this changed to 256 when key_size is variable now? Same with CM key",
+      "range": {
+        "startLine": 273,
+        "startChar": 31,
+        "endLine": 273,
+        "endChar": 46
+      },
+      "revId": "db253f3aafc4228d59de926687b70b479da62548",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87c73ca8_33e90f9d",
+        "filename": "platform/ext/target/arm/rse/common/crypto_keys.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2024-12-23T09:33:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf726c24_c9d4b6b7",
       "range": {
         "startLine": 273,
         "startChar": 31,
