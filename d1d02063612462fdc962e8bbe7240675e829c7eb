@@ -16,6 +16,24 @@
       "message": "Minor: This is correct but seems a bit convoluted to me. How about replacing this check and the one above with \"if p is infinity return q; if q is infinity return p\"? That\u0027s still two if blocks but without the extra ternary operator.",
       "revId": "d1d02063612462fdc962e8bbe7240675e829c7eb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fde65ad3_209fe4ed",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_ec_weierstrass.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-12-23T15:01:30Z",
+      "side": 1,
+      "message": "makes sense for readability, modified.",
+      "parentUuid": "417e581b_8ee76131",
+      "revId": "d1d02063612462fdc962e8bbe7240675e829c7eb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
