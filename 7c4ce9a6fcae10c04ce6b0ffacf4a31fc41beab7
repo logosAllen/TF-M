@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d224bad_aac12270",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000777
+      },
+      "writtenOn": "2024-12-23T11:57:09Z",
+      "side": 1,
+      "message": "I _think_ the code is OK but I\u0027m not confident. I\u0027d prefer if we used the mathematically correct representation of the curve\u0027s point at infinity.",
+      "revId": "7c4ce9a6fcae10c04ce6b0ffacf4a31fc41beab7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e9791e7_91368445",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_ec_weierstrass.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000777
+      },
+      "writtenOn": "2024-12-23T11:57:09Z",
+      "side": 1,
+      "message": "Mathematically speaking, the point at infinity also has x \u003d 0 (otherwise it does not lie on the curve). While setting z to 0 is enough for cc3xx_lowlevel_ec_projective_point_is_infinity() to return true, as a matter of principle I\u0027d prefer to return something that\u0027s actually a point on the curve.\n\nAlso, the point at infinity as non-zero y. It just so happens that for all short Weierstrass curves currently standardized, all of their points have non-zero y, so re-using p.y in this way is correct.",
+      "revId": "7c4ce9a6fcae10c04ce6b0ffacf4a31fc41beab7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
