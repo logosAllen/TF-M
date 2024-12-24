@@ -50,6 +50,24 @@
       "message": "I think this is redundant (already covered by the two cases below), but it\u0027s not harmful. (The compiler might even optimize it away.)",
       "revId": "1acc7bc5c9c5d3bbdb1c99f11b8f11902890de2b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc8fbe6f_71b0d192",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_ec_weierstrass.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-12-24T11:46:30Z",
+      "side": 1,
+      "message": "you\u0027re right! I missed this 😊 will change",
+      "parentUuid": "d1427d0d_44fbda65",
+      "revId": "1acc7bc5c9c5d3bbdb1c99f11b8f11902890de2b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
