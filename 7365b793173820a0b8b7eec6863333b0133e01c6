@@ -16,6 +16,24 @@
       "message": "Thanks Georgios,\nthis one seems to fix the issue for the git clone step.\n\nHowever, you may want to have a look at https://ci.trustedfirmware.org/job/tf-m-build-config/1779055/ cause it appears that the build is too big.\n\nThanks",
       "revId": "7365b793173820a0b8b7eec6863333b0133e01c6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51f7e01a_c906c020",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2024-12-27T15:50:39Z",
+      "side": 1,
+      "message": "Right, are these new faults? I can actually reproduce one of them, which is the undefined refence of the flash driver. This I also know how to solve actually. I cannot reproduce the Flash overflow though.\n\nI try to build with this command here:\ncmake -S . -B build -DTFM_PLATFORM\u003dnordic_nrf/nrf9160dk_nrf9160  -DCMAKE_BUILD_TYPE\u003dDebug\n\nDo you have any suggestions on how to reproduce?",
+      "parentUuid": "7b5a3ac1_21cb95fb",
+      "revId": "7365b793173820a0b8b7eec6863333b0133e01c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
