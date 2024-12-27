@@ -77,13 +77,12 @@ SECTIONS
 
     .bss (NOLOAD) : ALIGN(4)
     {
-        . = ALIGN(4);
-        __bss_start = .;
         *(.bss*)
         *(COMMON)
         . = ALIGN(4);
         __bss_end = .;
     } > RAM
+    __bss_start = ADDR(.bss);
     __bss_size = SIZEOF(.bss);
 
 #if defined (__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE == 3U)
@@ -112,13 +111,12 @@ SECTIONS
 
     .heap (NOLOAD): ALIGN(8)
     {
-        . = ALIGN(8);
-        __heap_start = .;
         __tls_base = .;                /* dummy. for picolib crt0 only */
         __arm32_tls_tcb_offset = .;    /* dummy. for picolib crt0 only */
         . += BL2_HEAP_SIZE;
-        __heap_end = .;
     } > RAM
+    __heap_start = ADDR(.heap);
+    __heap_size = SIZEOF(.heap);
 
     /* Those 2 symbols defines the region for clearing on boot completion */
     Image$$ER_DATA$$Base = ADDR(.data);
