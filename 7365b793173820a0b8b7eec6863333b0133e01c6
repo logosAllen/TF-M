@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b5a3ac1_21cb95fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-12-27T13:21:55Z",
+      "side": 1,
+      "message": "Thanks Georgios,\nthis one seems to fix the issue for the git clone step.\n\nHowever, you may want to have a look at https://ci.trustedfirmware.org/job/tf-m-build-config/1779055/ cause it appears that the build is too big.\n\nThanks",
+      "revId": "7365b793173820a0b8b7eec6863333b0133e01c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
