@@ -16,6 +16,24 @@
       "message": "Is this for hashes where both 256 and 384 can be supported depending on which image? If that is an expected use case then this would be insufficient to define that. Otherwise looks goods.",
       "revId": "f98684d0f3237a79eae895f1539b3402dd5822f7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7f2ac69_6cb8d2e6",
+        "filename": "bl2/ext/mcuboot/mcuboot_default_config.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2024-12-27T07:54:25Z",
+      "side": 1,
+      "message": "Quoting Raef\u0027s comment:\n\n\"It\u0027s used in the provisioning code in order for that to know how it should hash the ROTPK to create the provisioning blob.\"\n\nI don\u0027t think we support a case where images can have a mixture of P256 and P384 signatures based on the image type. You set one of the two at build time and the provisioning data must be signed accordingly, and this option here is used by the provisioning flow, for what I understand.",
+      "parentUuid": "7e2c46ca_acc59f51",
+      "revId": "f98684d0f3237a79eae895f1539b3402dd5822f7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
