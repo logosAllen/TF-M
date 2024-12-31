@@ -34,6 +34,24 @@
       "parentUuid": "7b5a3ac1_21cb95fb",
       "revId": "7365b793173820a0b8b7eec6863333b0133e01c6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db5e9cc7_108bfd74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2024-12-31T08:28:13Z",
+      "side": 1,
+      "message": "What I would do in those cases is to look at the exact build command from the CI and run the same locally:\ncmake -G Ninja -S /home/buildslave/workspace/tf-m-build-config/trusted-firmware-m/../tf-m-tests/tests_reg/spe -B /home/buildslave/workspace/tf-m-build-config/trusted-firmware-m/../ci_build/spe -DTFM_PLATFORM\u003dnordic_nrf/nrf9160dk_nrf9160 -DTFM_TOOLCHAIN_FILE\u003d/home/buildslave/workspace/tf-m-build-config/trusted-firmware-m/toolchain_GNUARM.cmake -DTFM_ISOLATION_LEVEL\u003d1 -DTEST_BL2\u003dOFF -DTEST_S\u003dOFF -DTEST_NS\u003dOFF  -DCMAKE_BUILD_TYPE\u003dDebug -DTEST_PSA_API\u003dOFF -DBL2\u003dTrue -DTFM_PROFILE\u003d -DNS\u003dOFF  -DCMAKE_VERBOSE_MAKEFILE\u003dON -DCONFIG_TFM_SOURCE_PATH\u003d/home/buildslave/workspace/tf-m-build-config/trusted-firmware-m -DMBEDCRYPTO_PATH\u003d/home/buildslave/workspace/tf-m-build-config/trusted-firmware-m/../mbedtls -DPSA_ARCH_TESTS_PATH\u003d/home/buildslave/workspace/tf-m-build-config/trusted-firmware-m/../psa-arch-tests -DMCUBOOT_PATH\u003d/home/buildslave/workspace/tf-m-build-config/trusted-firmware-m/../mcuboot -DQCBOR_PATH\u003d/home/buildslave/workspace/tf-m-build-config/trusted-firmware-m/../qcbor -DTFM_EXTRAS_REPO_PATH\u003d/home/buildslave/workspace/tf-m-build-config/trusted-firmware-m/../tf-m-extras.\n\nI have re-triggered a job cause the previous build vanished: https://ci.trustedfirmware.org/job/tf-m-build-config/1782066/\n\nThe flash overflow reported as \"region `FLASH\u0027 overflowed by 3964 bytes\" disappears when building in release mode. You might be able to see the \"FLASH overflow\" error if you build/install with \"-j 2\".\n\nThanks",
+      "parentUuid": "51f7e01a_c906c020",
+      "revId": "7365b793173820a0b8b7eec6863333b0133e01c6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ],
   "submitRequirementResults": []
