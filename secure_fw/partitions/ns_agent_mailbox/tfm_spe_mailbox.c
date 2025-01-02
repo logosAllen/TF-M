@@ -360,6 +360,7 @@ int32_t tfm_mailbox_handle_msg(void)
     struct mailbox_status_t *ns_status = spe_mailbox_queue.ns_status;
     struct mailbox_msg_t *msg_ptr;
     uint32_t critical_section;
+    int32_t status, msg_dispatched = 0;
 
     SPM_ASSERT(ns_status != NULL);
 
@@ -403,7 +404,10 @@ int32_t tfm_mailbox_handle_msg(void)
         get_spe_mailbox_msg_handle(idx,
                                    &spe_mailbox_queue.queue[idx].msg_handle);
 
-        if (tfm_mailbox_dispatch(msg_ptr, idx, &reply_slots) != MAILBOX_SUCCESS) {
+        status = tfm_mailbox_dispatch(msg_ptr, idx, &reply_slots);
+        if (status == MAILBOX_SUCCESS) {
+            msg_dispatched++;
+        } else {
             mailbox_clean_queue_slot(idx);
             continue;
         }
@@ -423,7 +427,7 @@ int32_t tfm_mailbox_handle_msg(void)
         tfm_mailbox_hal_notify_peer();
     }
 
-    return MAILBOX_SUCCESS;
+    return (int32_t)msg_dispatched;
 }
 
 int32_t tfm_mailbox_reply_msg(mailbox_msg_handle_t handle, int32_t reply)
@@ -487,10 +491,17 @@ static void mailbox_reply(const void *owner, int32_t ret)
     (void)tfm_mailbox_reply_msg(handle, ret);
 }
 
+/* Process new mailbox message callback */
+static int32_t mailbox_process_new_msg(void)
+{
+    return tfm_mailbox_handle_msg();
+}
+
 /* Mailbox specific operations callback for TF-M RPC */
 static const struct tfm_rpc_ops_t mailbox_rpc_ops = {
     .handle_req = mailbox_handle_req,
     .reply      = mailbox_reply,
+    .process_new_msg = mailbox_process_new_msg,
 };
 
 static int32_t tfm_mailbox_init(void)
