@@ -70,6 +70,8 @@ void ns_agent_mailbox_entry(void)
                 break;
             }
 
+            tfm_multi_core_clear_mbox_irq();
+
             status = (psa_status_t)tfm_rpc_client_process_new_msg();
 
             psa_reply(msg.handle, status);
