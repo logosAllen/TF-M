@@ -35,6 +35,10 @@
 #include "internal_status_code.h"
 #include "sprt_partition_metadata_indicator.h"
 
+#if TFM_PARTITION_NS_AGENT_MAILBOX == 1
+#include "psa_manifest/ns_agent_mailbox.h"
+#endif
+
 /* Declare the global component list */
 struct partition_head_t partition_listhead;
 
@@ -409,7 +413,21 @@ psa_status_t backend_assert_signal(struct partition_t *p_pt, psa_signal_t signal
     }
 
     CRITICAL_SECTION_ENTER(cs_signal);
+
+#if (CONFIG_TFM_HYBRID_PLAT_SCHED_TYPE == TFM_HYBRID_PLAT_SCHED_NSPE)
+    if (IS_NS_AGENT_MAILBOX(p_pt->p_ldinf) && ((signal & MAILBOX_INTERRUPT_SIGNAL) > 0)) {
+        /*
+         * Do not assert the signal now, NSPE will drive the processing for this
+         * request via the mailbox auxiliary service.
+         */
+        ;
+    }
+    else {
+        p_pt->signals_asserted |= signal;
+    }
+#else
     p_pt->signals_asserted |= signal;
+#endif
 
     if (p_pt->signals_asserted & p_pt->signals_waiting) {
         ret = STATUS_NEED_SCHEDULE;
