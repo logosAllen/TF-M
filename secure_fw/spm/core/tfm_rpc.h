@@ -37,10 +37,12 @@
  * handle_req() - Handle PSA client call request from NSPE
  * reply()      - Reply PSA client call return result to NSPE. The parameter
  *                owner identifies the owner of the PSA client call.
+ * process_new_msg() - Process a message awaiting in the mailbox.
  */
 struct tfm_rpc_ops_t {
     void (*handle_req)(void);
     void (*reply)(const void *owner, int32_t ret);
+    int32_t (*process_new_msg)(void);
 };
 
 /**
@@ -161,5 +163,17 @@ void tfm_rpc_client_call_handler(void);
  */
 void tfm_rpc_client_call_reply(void);
 #endif /* CONFIG_TFM_SPM_BACKEND_IPC == 1 */
+
+/**
+ * \brief Handling PSA client request to process new messages
+ *
+ * \param[in] type          The call type: PSA_IPC_CALL, etc..
+ *
+ * \return                  The number of messages processed or an error.
+ * \retval PSA_SUCCESS      The handler processed successfully the request
+ * \retval Other error code The request failed
+ */
+int32_t tfm_rpc_client_process_new_msg(void);
+
 #endif /* TFM_PARTITION_NS_AGENT_MAILBOX */
 #endif /* __TFM_RPC_H__ */
