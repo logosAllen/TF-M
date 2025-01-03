@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed92e995_3e81d13c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-01-03T17:57:30Z",
+      "side": 1,
+      "message": "Fails to link BL2 with Armclang due to some sections overflowing probably, e.g.:\n\n16:29:53  FAILED: bin/bl2.axf \n16:29:53  : \u0026\u0026 /home/buildslave/compiler/armclang-6-21/bin/armlink --cpu\u003dcortex-m33.no_fp --strict --symbols --xref --diag_suppress\u003d6312 --diag_suppress\u003d6314 --diag_suppress\u003d6304 --diag_suppress\u003d6329 --map --fpu\u003dSoftVFP --scatter\u003d/home/buildslave/workspace/tf-m-build-config/ci_build/spe/build-spe/platform/target/CMakeFiles/bl2_scatter.dir/./__/common/hal/template/armclang/bl2.sct  bl2/ext/mcuboot/bootutil/libbootutil.a  bl2/libbl2_crypto.a  platform/libplatform_bl2.a  bl2/libbl2_crypto.a bl2/CMakeFiles/bl2.dir/src/flash_map.o bl2/CMakeFiles/bl2.dir/src/security_cnt.o bl2/CMakeFiles/bl2.dir/src/default_flash_map.o bl2/CMakeFiles/bl2.dir/src/shared_data.o bl2/CMakeFiles/bl2.dir/src/provisioning.o bl2/CMakeFiles/bl2.dir/ext/mcuboot/bl2_main.o bl2/CMakeFiles/bl2.dir/ext/mcuboot/keys.o bl2/CMakeFiles/bl2.dir/ext/mcuboot/flash_map_extended.o bl2/CMakeFiles/bl2.dir/ext/mcuboot/flash_map_legacy.o bl2/CMakeFiles/bl2.dir/__/platform/ext/target/stm/common/hal/Native_Driver/tick.o bl2/CMakeFiles/bl2.dir/__/platform/ext/target/stm/common/stm32h5xx/bl2/stm32h5xx_hal_msp.o bl2/CMakeFiles/bl2.dir/__/platform/ext/target/stm/common/stm32h5xx/Device/Source/startup_stm32h5xx_bl2.o -o bin/bl2.axf  --list\u003dbin/bl2.axf.map \u0026\u0026 :\n16:29:53  Error: L6406E: No space in execution regions with .ANY selector matching stm32h5xx_hal.o(.text.HAL_Init).\n...\n...",
+      "revId": "ae09442094c95794e97239e18bd6d5ed63eb2156",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
