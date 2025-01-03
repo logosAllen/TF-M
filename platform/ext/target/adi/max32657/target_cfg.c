@@ -145,7 +145,9 @@ uint8_t ns_periph_arr[] = {
    SPC_TIMER4,
    SPC_TIMER5,
    SPC_I3C,
-   SPC_UART,
+#if !defined(TFM_S_REG_TEST)
+    SPC_UART,
+#endif
    SPC_SPI,
    SPC_TRNG,
    SPC_BTLE_DBB,
@@ -173,7 +175,9 @@ uint8_t nvic_set_ns[] ={
     TMR4_IRQ,
     TMR5_IRQ,
     I3C_IRQ,
+#if !defined(TFM_S_REG_TEST)
     UART_IRQ,
+#endif
     SPI_IRQ,
     FLC_IRQ,
     GPIO0_IRQ,
