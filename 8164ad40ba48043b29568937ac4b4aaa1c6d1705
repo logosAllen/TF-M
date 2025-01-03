@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d72d2861_530267f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-01-03T15:28:53Z",
+      "side": 1,
+      "message": "Hi @Ahmad, you need to rebase both this and the patch below on the current tip of TF-M to be able to pass CI. Even if there are no clashed, I\u0027d prefer that to be done before any review work happens - thanks!",
+      "revId": "8164ad40ba48043b29568937ac4b4aaa1c6d1705",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
