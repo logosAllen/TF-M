@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9030568c_00e2488e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-01-06T23:18:46Z",
+      "side": 1,
+      "message": "Can you please extend this scenario a bit?\nIn default TF-M configuration, non-secure interrupts are mapped into the lower priority range so that non-secure interrupt won\u0027t preempt secure context. If this hybrid scenario keeps this configuration, mailbox interrupts will always be responded by S side, which means NS world will always be interrupted.\nCan I know how to make sure NSPE is not preempted?",
+      "range": {
+        "startLine": 14,
+        "startChar": 58,
+        "endLine": 15,
+        "endChar": 51
+      },
+      "revId": "b0e0cde1cf191fdef9956e150fe91bbeefa9e78c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6bf4d4ea_00c5e761",
         "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
         "patchSetId": 1
