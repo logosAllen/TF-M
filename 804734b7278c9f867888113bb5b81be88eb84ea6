@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08bb866e_07d4fff4",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/tfm_spe_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-01-06T22:57:08Z",
+      "side": 1,
+      "message": "Please note that the function declaration should be updated as well: https://review.trustedfirmware.org/plugins/gitiles/TF-M/trusted-firmware-m/+/refs/heads/main/secure_fw/partitions/ns_agent_mailbox/tfm_spe_mailbox.h#20.\n\nI\u0027d suggest to define it as\n\n    int32_t tfm_mailbox_handle_msg(uint8_t *nr_msg);\n\nIt is usually not a good practice to mix error code with numeric value.",
+      "revId": "804734b7278c9f867888113bb5b81be88eb84ea6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
