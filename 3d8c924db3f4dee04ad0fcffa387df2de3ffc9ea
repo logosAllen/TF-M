@@ -16,6 +16,23 @@
       "message": "Should this CP check be updated to support LLVM check as well?\nhttps://git.trustedfirmware.org/plugins/gitiles/TF-M/trusted-firmware-m.git/+/refs/heads/main/config/cp_check.cmake#43",
       "revId": "3d8c924db3f4dee04ad0fcffa387df2de3ffc9ea",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b660ac9_db4e0ea1",
+        "filename": "toolchain_LLVM.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-01-06T10:31:35Z",
+      "side": 1,
+      "message": "I wonder if this file name can be more specific, for example toolchain_clang.cmake.\nCMake supports multiple variants of LLVM toolchains, including clang. If this file is support Clang frontend (since all the new toolchain generator expressions use Clang ), it could be more compatible to be aligned with CMake to name it as clang specific.",
+      "revId": "3d8c924db3f4dee04ad0fcffa387df2de3ffc9ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
