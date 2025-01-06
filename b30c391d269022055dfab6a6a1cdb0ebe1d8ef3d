@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83217734_485784d4",
+        "filename": "secure_fw/spm/core/tfm_rpc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-01-06T22:48:46Z",
+      "side": 1,
+      "message": "It could be a bit risk as platform drivers may leave it as uninitialized and the pointer value can be arbitrary. Alternatively, platform drivers may define it as an empty function and don\u0027t expect it to be called.\n\nIt could be more clear to highlight in docs/comments that the function pointer shall be initialized as NULL if it is not required in a platform.\nOr maybe introduce another register API to register this callback especially, which can keep backward combabilities.",
+      "range": {
+        "startLine": 137,
+        "startChar": 35,
+        "endLine": 137,
+        "endChar": 39
+      },
+      "revId": "b30c391d269022055dfab6a6a1cdb0ebe1d8ef3d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
