@@ -34,6 +34,24 @@
       "parentUuid": "f24cf2f4_e241e1b7",
       "revId": "0259df0d6f820d0f1861e5aae941f9250c25b01d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce7dc11c_8ade98f2",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bl1_provisioning.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000581
+      },
+      "writtenOn": "2025-01-06T11:43:43Z",
+      "side": 1,
+      "message": "The DCSU load happens in multiple WRITE commands. It is entirely possible for the system to be reset after half the WRITE commands are sent leaving an incomplete bundle with a complete header that would be run by the current code.\nThis could be resolved by writing the header last, but I think it would be better to have a flag set in the SRAM when the COMMIT BLOB command is sent so we never run a bundle without it being committed.",
+      "parentUuid": "6244d7ad_639109c9",
+      "revId": "0259df0d6f820d0f1861e5aae941f9250c25b01d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
