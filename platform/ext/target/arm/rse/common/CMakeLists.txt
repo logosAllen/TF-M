@@ -124,7 +124,14 @@ endif()
 # Set which PLATFORM depedency must be used by the CC3XX driver
 set(CC3XX_PLATFORM_INTERFACE platform_bl1_1)
 set(CC3XX_TARGET_PREFIX bl1_)
+# In BL1 we can't afford to build the Crypto driver in anything different then Release
+# hence make sure the build type is always forced. We do not want to particularly debug
+# the Crypto driver in BL1 anyway, and code sizes are dimenioned for the final ROM use
+# case and can't afford to accommodate all possible build types
+set(SAVED_BUILD_TYPE ${CMAKE_BUILD_TYPE})
+set(CMAKE_BUILD_TYPE "RelWithDebInfo")
 add_subdirectory(${PLATFORM_DIR}/ext/target/arm/drivers/cc3xx cc3xx)
+set(CMAKE_BUILD_TYPE ${SAVED_BUILD_TYPE})
 
 target_include_directories(platform_s
     PUBLIC
