@@ -43,7 +43,15 @@ set(TFM_PARTITION_SCMI_COMMS            OFF        CACHE BOOL     "Enable SCMI C
 
 set(TFM_ATTESTATION_SCHEME              "PSA"      CACHE STRING   "Attestation scheme to use [OFF, PSA, CCA, DPE]")
 
+<<<<<<< PATCH SET (85c3ad Build: Bump tf-m-extras dependency)
+set(TFM_EXTRAS_REPO_PATH                "DOWNLOAD"  CACHE PATH    "Path to tf-m-extras repo (or DOWNLOAD to fetch automatically")
+set(TFM_EXTRAS_REPO_VERSION             "00a5e07"   CACHE STRING  "The version of tf-m-extras to use")
+set(TFM_EXTRAS_REPO_EXTRA_PARTITIONS    "measured_boot;delegated_attestation;dice_protection_environment;scmi" CACHE STRING "List of extra secure partition directory name(s)")
+# Below TFM_EXTRAS_REPO_EXTRA_MANIFEST_LIST path is relative to tf-m-extras repo
+set(TFM_EXTRAS_REPO_EXTRA_MANIFEST_LIST "partitions/measured_boot/measured_boot_manifest_list.yaml;partitions/delegated_attestation/delegated_attestation_manifest_list.yaml;partitions/dice_protection_environment/dpe_manifest_list.yaml" CACHE STRING "List of extra secure partition manifests")
+=======
 set(MEASURED_BOOT_HASH_ALG              SHA256     CACHE STRING "Hash algorithm used by Measured boot services")
+>>>>>>> BASE      (5845c0 RSE: Fix warnings in rse_provisioning_message_handler.c)
 
 set(RSE_BATCH_NUMBER                    0          CACHE STRING "RSE hardware revision index")
 set(RSE_DM_NUMBER                       0          CACHE STRING "RSE DM index")
