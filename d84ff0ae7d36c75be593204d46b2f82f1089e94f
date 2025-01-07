@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cda86678_3352b4c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2025-01-07T16:50:59Z",
+      "side": 1,
+      "message": "I wonder if we actually need to keep tfm_rpc_register_ops(). It would be cleaner to get rid of it altogether...",
+      "revId": "d84ff0ae7d36c75be593204d46b2f82f1089e94f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
