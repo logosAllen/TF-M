@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12c903ca_de8d7a7c",
+        "filename": "platform/ext/target/arm/rse/common/host_drivers/noc_s3/discovery/noc_s3_discovery_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-01-07T13:50:49Z",
+      "side": 1,
+      "message": "The type of both arrays should be:\n\nstatic const char * const array_name[] \u003d {\n...\n}\n\nAlso note that these can be quickly generated using X-macros:\n\n#define X(name) [NOC_S3_##name] \u003d #name,\nstatic const char * const noc_s3_discover_comp_node_string[] \u003d {\n    X(CFGNI)\n    X(VD)\n    X(PD)\n    X(CD)\n    X(ASNI)\n    X(AMNI)\n    X(PMU)\n    X(HSNI)\n    X(HMNI)\n    X(PMNI)\n};\n\nstatic const char * const noc_s3_discover_subfeat_node_string[] \u003d {\n    X(APU)\n    X(PSAM)\n    X(FCU)\n    X(IDM)\n};\n#undef X\n\nFeel free to ignore the usage of X-macros, but please amend the types of the arrays",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 2
+      },
+      "revId": "95cf6296fae71bf3a4139db893a9d7075fd48ee7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
