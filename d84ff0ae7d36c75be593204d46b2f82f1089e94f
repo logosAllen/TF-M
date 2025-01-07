@@ -16,6 +16,29 @@
       "message": "I wonder if we actually need to keep tfm_rpc_register_ops(). It would be cleaner to get rid of it altogether...",
       "revId": "d84ff0ae7d36c75be593204d46b2f82f1089e94f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5b62966_f5a613a2",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox_rpc.h.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-01-07T20:50:31Z",
+      "side": 1,
+      "message": "Can you use the new format for the copyright banner?\n\n* SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 56
+      },
+      "revId": "d84ff0ae7d36c75be593204d46b2f82f1089e94f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
