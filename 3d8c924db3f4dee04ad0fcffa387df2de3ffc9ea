@@ -33,6 +33,24 @@
       "message": "I wonder if this file name can be more specific, for example toolchain_clang.cmake.\nCMake supports multiple variants of LLVM toolchains, including clang. If this file is support Clang frontend (since all the new toolchain generator expressions use Clang ), it could be more compatible to be aligned with CMake to name it as clang specific.",
       "revId": "3d8c924db3f4dee04ad0fcffa387df2de3ffc9ea",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4de4c24e_40c0a8e6",
+        "filename": "toolchain_LLVM.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2025-01-07T17:37:10Z",
+      "side": 1,
+      "message": "Thanks, David, for the suggestion. I do not mind renaming the toolchain, but in that form, it will be confused with the ArmClang toolchain and less consistent with the new tool name in GitHub. Open for more opinions.",
+      "parentUuid": "9b660ac9_db4e0ea1",
+      "revId": "3d8c924db3f4dee04ad0fcffa387df2de3ffc9ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
