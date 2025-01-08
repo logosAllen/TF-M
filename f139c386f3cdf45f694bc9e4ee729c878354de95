@@ -1,0 +1,199 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49a53cee_479c052e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-08T14:02:47Z",
+      "side": 1,
+      "message": "all stuff related to wba5 to remove",
+      "revId": "f139c386f3cdf45f694bc9e4ee729c878354de95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c400dcdc_856a4a24",
+        "filename": "platform/ext/target/stm/stm32wba65i-dk/partition/region_defs.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-08T14:02:47Z",
+      "side": 1,
+      "message": "valuess/content of this file seems not consistent, to be revisited",
+      "revId": "f139c386f3cdf45f694bc9e4ee729c878354de95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dc19ff4_83b33ee0",
+        "filename": "platform/ext/target/stm/stm32wba65i-dk/partition/region_defs.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-08T14:02:47Z",
+      "side": 1,
+      "message": "BL2 defines to remove, as there is no BL2",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 41
+      },
+      "revId": "f139c386f3cdf45f694bc9e4ee729c878354de95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de87bc77_ba72514a",
+        "filename": "platform/ext/target/stm/stm32wba65i-dk/partition/region_defs.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-08T14:02:47Z",
+      "side": 1,
+      "message": "LOADER defines to remove, as there is no loader application here",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 41
+      },
+      "revId": "f139c386f3cdf45f694bc9e4ee729c878354de95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27c4ad86_74d3ec47",
+        "filename": "platform/ext/target/stm/stm32wba65i-dk/partition/region_defs.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-08T14:02:47Z",
+      "side": 1,
+      "message": "I do not understand what it is corresponding to ?",
+      "range": {
+        "startLine": 54,
+        "startChar": 33,
+        "endLine": 54,
+        "endChar": 40
+      },
+      "revId": "f139c386f3cdf45f694bc9e4ee729c878354de95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f1654d3_5c5f33fa",
+        "filename": "platform/ext/target/stm/stm32wba65i-dk/partition/region_defs.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-08T14:02:47Z",
+      "side": 1,
+      "message": "0x4000 !\u003d 512KB",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 56
+      },
+      "revId": "f139c386f3cdf45f694bc9e4ee729c878354de95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b23c09dc_313b1b65",
+        "filename": "platform/ext/target/stm/stm32wba65i-dk/partition/region_defs.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-08T14:02:47Z",
+      "side": 1,
+      "message": "the values in parenthesis are not consistent.\nbetter to remove them",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 78
+      },
+      "revId": "f139c386f3cdf45f694bc9e4ee729c878354de95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f94a391e_9b670b89",
+        "filename": "platform/ext/target/stm/stm32wba65i-dk/partition/region_defs.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-08T14:02:47Z",
+      "side": 1,
+      "message": "explain these magic values? are they correct?",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 40
+      },
+      "revId": "f139c386f3cdf45f694bc9e4ee729c878354de95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7778f46b_9b5fbc6c",
+        "filename": "platform/ext/target/stm/stm32wba65i-dk/partition/region_defs.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-08T14:02:47Z",
+      "side": 1,
+      "message": "do not understand the value",
+      "range": {
+        "startLine": 74,
+        "startChar": 33,
+        "endLine": 74,
+        "endChar": 40
+      },
+      "revId": "f139c386f3cdf45f694bc9e4ee729c878354de95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
