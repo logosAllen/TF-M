@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffba5f1b_056b9c5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-01-08T11:41:08Z",
+      "side": 1,
+      "message": "Patch now refactored to apply these changes to TC4 only. This allows TC3 to continue to work in the CI and unblocks adding TC4 into the CI (which makes use of a newer FVP model)",
+      "revId": "8680d4b954e87b258b051146ad08622925f5905a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
