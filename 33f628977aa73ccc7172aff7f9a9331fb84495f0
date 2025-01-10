@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fa849f1_23a9958f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-01-10T17:00:42Z",
+      "side": 1,
+      "message": "I had these comments in draft from earlier today, publishing them now.",
+      "revId": "33f628977aa73ccc7172aff7f9a9331fb84495f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d239432a_b748f6dc",
+        "filename": "platform/ext/target/arm/rse/neoverse_rd/rdv3/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-01-10T17:00:42Z",
+      "side": 1,
+      "message": "2025",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "33f628977aa73ccc7172aff7f9a9331fb84495f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "121ac1a9_a656cb69",
+        "filename": "platform/ext/target/arm/rse/neoverse_rd/rdv3/check_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-01-10T17:00:42Z",
+      "side": 1,
+      "message": "2025",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "33f628977aa73ccc7172aff7f9a9331fb84495f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc849e0f_d01de4c5",
+        "filename": "platform/ext/target/arm/rse/neoverse_rd/rdv3/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-01-10T17:00:42Z",
+      "side": 1,
+      "message": "2025, but you can use the new copyright disclaimer for this which drops the year",
+      "range": {
+        "startLine": 2,
+        "startChar": 21,
+        "endLine": 2,
+        "endChar": 25
+      },
+      "revId": "33f628977aa73ccc7172aff7f9a9331fb84495f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ba12aaf_7fa30a94",
+        "filename": "platform/ext/target/arm/rse/neoverse_rd/rdv3/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-01-10T17:00:42Z",
+      "side": 1,
+      "message": "is there a place where TFM_PLATFORM_VARIANT is assigned a default value in case it\u0027s not provided at build time?",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 24
+      },
+      "revId": "33f628977aa73ccc7172aff7f9a9331fb84495f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
