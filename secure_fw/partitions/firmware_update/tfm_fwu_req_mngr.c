@@ -283,15 +283,19 @@ static psa_status_t tfm_fwu_query(const psa_msg_t *msg)
                    (fwu_ctx[component].component_state == PSA_FWU_FAILED)) {
             info.error = fwu_ctx[component].error;
         }
-    }
-
-    /* If there is no active ctx, the possible component states are READY and
-     * TRIAL.
-     */
-    result = fwu_bootloader_get_image_info(component, query_state,
-                                           query_impl_info, &info);
-    if (result == PSA_SUCCESS) {
         psa_write(msg->handle, 0, &info, sizeof(info));
+	result = PSA_SUCCESS;
+    }
+    else {
+
+        /* If there is no active ctx, the possible component states are READY and
+         * TRIAL.
+         */
+        result = fwu_bootloader_get_image_info(component, query_state,
+                                               query_impl_info, &info);
+        if (result == PSA_SUCCESS) {
+            psa_write(msg->handle, 0, &info, sizeof(info));
+        }
     }
 
     return result;
