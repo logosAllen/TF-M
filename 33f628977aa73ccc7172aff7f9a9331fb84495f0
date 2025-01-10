@@ -204,6 +204,30 @@
       },
       "revId": "33f628977aa73ccc7172aff7f9a9331fb84495f0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2d22338_8125cb7c",
+        "filename": "platform/ext/target/arm/rse/neoverse_rd/rdv3/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-01-10T20:57:46Z",
+      "side": 1,
+      "message": "Is there a patch for the CI as well? Also, it would probably best to provide a default value for TFM_PLATFORM_VARIANT somewhere, which will probably simplify adapting the current CI (i.e., If you don\u0027t pass TFM_PLATFORM_VARIANT at build time, it defaults to building rdv3cfg1)",
+      "parentUuid": "5b85ef40_c6342668",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 24
+      },
+      "revId": "33f628977aa73ccc7172aff7f9a9331fb84495f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
