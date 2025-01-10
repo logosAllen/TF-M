@@ -14,6 +14,7 @@
 #include "config_spm.h"
 #include "critical_section.h"
 #include "compiler_ext_defs.h"
+#include "config_spm.h"
 #include "ffm/psa_api.h"
 #include "fih.h"
 #include "runtime_defs.h"
@@ -22,6 +23,7 @@
 #include "tfm_hal_isolation.h"
 #include "tfm_hal_platform.h"
 #include "tfm_nspm.h"
+#include "tfm_rpc.h"
 #include "ffm/backend.h"
 #include "utilities.h"
 #include "private/assert.h"
@@ -95,6 +97,10 @@ static uint32_t query_state(struct thread_t *p_thrd, uint32_t *p_retval)
         if ((retval_signals ==  ASYNC_MSG_REPLY) &&
             ((p_pt->signals_allowed & ASYNC_MSG_REPLY) != ASYNC_MSG_REPLY)) {
             p_pt->signals_asserted &= ~ASYNC_MSG_REPLY;
+#ifndef NDEBUG
+            SPM_ASSERT(p_pt->p_replied->status < TFM_HANDLE_STATUS_MAX);
+#endif
+
             *p_retval = (uint32_t)p_pt->reply_value;
         } else {
             *p_retval = retval_signals;
