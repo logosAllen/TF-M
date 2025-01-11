@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd834b42_744a9685",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-01-11T22:38:53Z",
+      "side": 1,
+      "message": "I have spotted a few missing casts which generate some warnings that could be avoided, would be great if they could be fixed as part of this patch",
+      "revId": "7a9e4eb2bc9da6c2308a35488a6860c84e8a93d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "696865fb_80f78a26",
+        "filename": "platform/ext/target/arm/rse/neoverse_rd/rdv3r1/bl2/boot_hal_bl2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-01-11T22:38:53Z",
+      "side": 1,
+      "message": "needs to be casted to (void *) as this is an integer. It\u0027s been done already in other calls to memset in this same file anyway.",
+      "range": {
+        "startLine": 457,
+        "startChar": 11,
+        "endLine": 457,
+        "endChar": 34
+      },
+      "revId": "7a9e4eb2bc9da6c2308a35488a6860c84e8a93d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a61e72ec_f95c7bf9",
+        "filename": "platform/ext/target/arm/rse/neoverse_rd/rdv3r1/bl2/boot_hal_bl2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-01-11T22:38:53Z",
+      "side": 1,
+      "message": "cast to void *",
+      "range": {
+        "startLine": 562,
+        "startChar": 11,
+        "endLine": 562,
+        "endChar": 34
+      },
+      "revId": "7a9e4eb2bc9da6c2308a35488a6860c84e8a93d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd8eb458_b8c71782",
+        "filename": "platform/ext/target/arm/rse/neoverse_rd/rdv3r1/bl2/boot_hal_bl2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-01-11T22:38:53Z",
+      "side": 1,
+      "message": "cast to void *",
+      "range": {
+        "startLine": 681,
+        "startChar": 11,
+        "endLine": 681,
+        "endChar": 34
+      },
+      "revId": "7a9e4eb2bc9da6c2308a35488a6860c84e8a93d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abd4b8a0_0cf2031b",
+        "filename": "platform/ext/target/arm/rse/neoverse_rd/rdv3r1/bl2/boot_hal_bl2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-01-11T22:38:53Z",
+      "side": 1,
+      "message": "cast to void *",
+      "range": {
+        "startLine": 738,
+        "startChar": 15,
+        "endLine": 738,
+        "endChar": 38
+      },
+      "revId": "7a9e4eb2bc9da6c2308a35488a6860c84e8a93d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd23e2c2_11f54b59",
+        "filename": "platform/ext/target/arm/rse/neoverse_rd/rdv3r1/bl2/boot_hal_bl2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-01-11T22:38:53Z",
+      "side": 1,
+      "message": "cast to void *",
+      "range": {
+        "startLine": 857,
+        "startChar": 11,
+        "endLine": 857,
+        "endChar": 37
+      },
+      "revId": "7a9e4eb2bc9da6c2308a35488a6860c84e8a93d4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
