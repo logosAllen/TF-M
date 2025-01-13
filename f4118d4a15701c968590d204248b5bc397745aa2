@@ -1,0 +1,911 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf35f258_2a1147b4",
+        "filename": "docs/platform/stm/common/stm32wbaxx/readme.rst",
+        "patchSetId": 34
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "series",
+      "range": {
+        "startLine": 5,
+        "startChar": 30,
+        "endLine": 5,
+        "endChar": 36
+      },
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f2f9dde_1a321bc3",
+        "filename": "docs/platform/stm/common/stm32wbaxx/readme.rst",
+        "patchSetId": 34
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "est ce que la version des HAL ici est indiquée quelque part ?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 75
+      },
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "581d9990_43734757",
+        "filename": "docs/platform/stm/common/stm32wbaxx/readme.rst",
+        "patchSetId": 34
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "WBA5 \u003d\u003e WBA6",
+      "range": {
+        "startLine": 20,
+        "startChar": 110,
+        "endLine": 20,
+        "endChar": 124
+      },
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70ecfb14_a39b68dd",
+        "filename": "docs/platform/stm/common/stm32wbaxx/readme.rst",
+        "patchSetId": 34
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "device",
+      "range": {
+        "startLine": 23,
+        "startChar": 65,
+        "endLine": 23,
+        "endChar": 69
+      },
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7f9769c_ab4f0947",
+        "filename": "docs/platform/stm/common/stm32wbaxx/readme.rst",
+        "patchSetId": 34
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "plutot STM32CubeProgrammer (nom officiel)",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 21
+      },
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fa40248_8811fa66",
+        "filename": "docs/platform/stm/common/stm32wbaxx/readme.rst",
+        "patchSetId": 34
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "preciser \"without BL1/BL2\"\n\net ajouter une explication sur le fake otp binary programmé\net un lien vers le fichier structure otp binary\n\nmeme chose our le fichier shared_data.bin (explication + lien)",
+      "range": {
+        "startLine": 38,
+        "startChar": 21,
+        "endLine": 38,
+        "endChar": 24
+      },
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f21e53bb_ee58e0ec",
+        "filename": "docs/platform/stm/common/stm32wbaxx/readme.rst",
+        "patchSetId": 34
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "c\u0027est toujours vrai , le FWU n\u0027est pas supporté?",
+      "range": {
+        "startLine": 38,
+        "startChar": 26,
+        "endLine": 38,
+        "endChar": 62
+      },
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cba00dc1_b65acd04",
+        "filename": "docs/platform/stm/common/stm32wbaxx/readme.rst",
+        "patchSetId": 34
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "a mettre plutot dans l\u0027autre readme, et ici juste une ref a cet autre readme",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 23
+      },
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81f5db82_d30318ac",
+        "filename": "docs/platform/stm/common/stm32wbaxx/structure_otp_binary.rst",
+        "patchSetId": 34
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "BL1/BL2",
+      "range": {
+        "startLine": 5,
+        "startChar": 45,
+        "endLine": 5,
+        "endChar": 48
+      },
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87b60880_e1706326",
+        "filename": "docs/platform/stm/common/stm32wbaxx/structure_otp_binary.rst",
+        "patchSetId": 34
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "to be rephrase (incorrect grammatically)",
+      "range": {
+        "startLine": 5,
+        "startChar": 66,
+        "endLine": 5,
+        "endChar": 120
+      },
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "435a8288_cbafbbe1",
+        "filename": "docs/platform/stm/common/stm32wbaxx/structure_otp_binary.rst",
+        "patchSetId": 34
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "ajouter une explication sur le fait que le otp bin doit etre ajusté/reconstruit en fonction de la config TF-M si pas celle par defaut",
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b0b7597_1375028e",
+        "filename": "docs/platform/stm/common/stm32wbaxx/structure_otp_binary.rst",
+        "patchSetId": 34
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "difference entre les 2 structures pas claire pour moi\nA t\u0027on besoin des 2? peut on n\u0027en garder qu\u0027une ?",
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b5f0531_73a89408",
+        "filename": "docs/platform/stm/stm32wba65i-dk/readme.rst",
+        "patchSetId": 34
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "wba5 \u003d\u003e wba6",
+      "range": {
+        "startLine": 5,
+        "startChar": 55,
+        "endLine": 5,
+        "endChar": 67
+      },
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b44dfdd_1cc08f57",
+        "filename": "docs/platform/stm/stm32wba65i-dk/readme.rst",
+        "patchSetId": 34
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "contenu a aligner sur le readme u5 que tu as retravaillé",
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d0f7abd_2b75329e",
+        "filename": "platform/ext/target/stm/common/hal/CMSIS_Driver/low_level_flash.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "remove all trailing blanks",
+      "range": {
+        "startLine": 574,
+        "startChar": 26,
+        "endLine": 574,
+        "endChar": 27
+      },
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c1ba421_b30b4949",
+        "filename": "platform/ext/target/stm/common/hal/Native_Driver/low_level_rng.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "c\u0027est la HSI48 qui doit etre utilisé normallement pour clocker le RNG.\npas possible sur WBA5?",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 45
+      },
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "854a06fc_6b24edb8",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/Device/Source/startup_stm32wbaxx_ns.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "j\u0027ai l\u0027impression que pour WBA6, il manque pas mal de de periph\nPar ex, le premier : RTC_IRQHandler_S n\u0027est pas défini ?\nPS: Ca s\u0027applique aussi au startup_stm32wbaxx_s.c bien sur",
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7799875_d447ff79",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/Device/Source/startup_stm32wbaxx_ns.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "ce fichier s\u0027appelle startup_stm32wbaxx_ns.c , il est donc spécifique au NS. \nPourquoi alors avoir des\n#if defined (__ARM_FEATURE_CMSE) \u0026\u0026 (__ARM_FEATURE_CMSE \u003d\u003d 3U)\n\u003d\u003d\u003e a supprimer (test toujours faux)",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 313,
+        "endChar": 62
+      },
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f41e553_47849861",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/Device/Source/startup_stm32wbaxx_s.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "ce fichier est specifique au Secure.\nPourquoi alors avoir ce test:\n#if defined (__ARM_FEATURE_CMSE) \u0026\u0026 (__ARM_FEATURE_CMSE \u003d\u003d 3U)\n\u003d\u003d\u003e A supprimer (test toujours vrai)",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 337,
+        "endChar": 62
+      },
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5c4f990_942d6a75",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/boards/mcuboot_config.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "partition",
+      "range": {
+        "startLine": 2,
+        "startChar": 52,
+        "endLine": 2,
+        "endChar": 59
+      },
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49edae2a_afde60a3",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/boards/tfm_peripherals_def.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "pourquoi ce define? Supprimer?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 39
+      },
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e8a8302_3febddb7",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/boards/tfm_peripherals_def.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "c\u0027est quoi? supprimer?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 39
+      },
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7377cc87_237ae1ca",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/scripts/TFM_UPDATE.sh",
+        "patchSetId": 34
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "supprimer les termes TFM_Appli et TFM_SBSFU_Boot \nremplacer par les noms des binaires ici",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 27
+      },
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7be3be4_eead902e",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/scripts/postbuild.sh",
+        "patchSetId": 34
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 68
+      },
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2962dc4_90e54ea5",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/secure/nv_counters_device.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "remove extra blank (alignement)",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 9
+      },
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c19d90b_a3911a27",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/secure/target_cfg.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "ca me choque ce copyright Cypress dans ce fichier. C\u0027est sur qu\u0027il doit etre la?",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 12
+      },
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9c43ac3_82b2fe9e",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/secure/target_cfg.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "on pourrait sans doute retirer tout ce qui tourne autour du FLOW_CONTROL",
+      "range": {
+        "startLine": 22,
+        "startChar": 7,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc14c3cd_5701ec0c",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/secure/target_cfg.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "pourquoi n\u0027a t\u0027on pas tous les GPIO ? (D,E,F,G)",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 244,
+        "endChar": 25
+      },
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d93b10d_52eb1e9e",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/secure/target_cfg.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "remove extra blank",
+      "range": {
+        "startLine": 247,
+        "startChar": 6,
+        "endLine": 247,
+        "endChar": 7
+      },
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71cf8a37_7084faba",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/secure/target_cfg.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "est ce utile?",
+      "range": {
+        "startLine": 582,
+        "startChar": 0,
+        "endLine": 611,
+        "endChar": 43
+      },
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d2cc935_ec861f71",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/secure/target_cfg.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "est ce utile?",
+      "range": {
+        "startLine": 616,
+        "startChar": 0,
+        "endLine": 616,
+        "endChar": 26
+      },
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3a1f5d8_fd08ef56",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/secure/tfm_hal_isolation.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "idem precedemment",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 12
+      },
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccc208bc_24fd3e8e",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/secure/tfm_hal_isolation.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "remove (no BL2 sur WBA)",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 6
+      },
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "609e75a8_2d3f2109",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/secure/tfm_hal_isolation.c",
+        "patchSetId": 34
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "idem precedemment",
+      "range": {
+        "startLine": 36,
+        "startChar": 7,
+        "endLine": 36,
+        "endChar": 19
+      },
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c3a22d2_64858854",
+        "filename": "platform/ext/target/stm/stm32wba65i-dk/accelerator/CMakeLists.txt",
+        "patchSetId": 34
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "est ce que tu as pu verifier qu\u0027on gère correctement la config AVEC et SANS HW crypto, si les 2 sont possibles sur WBA6?\nD\u0027ailleurs, dans la config SANS HW crypto, a t\u0027on le HASH quand meme?",
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0ef8ec9_fbcfed70",
+        "filename": "platform/ext/target/stm/stm32wba65i-dk/accelerator/crypto_accelerator_config.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "qui configure ce flag?",
+      "range": {
+        "startLine": 19,
+        "startChar": 7,
+        "endLine": 19,
+        "endChar": 20
+      },
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81083e4e_34f572e7",
+        "filename": "platform/ext/target/stm/stm32wba65i-dk/include/boot_hal_cfg.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "remove this file (BL2 only)?",
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85a6f605_a15b3449",
+        "filename": "platform/ext/target/stm/stm32wba65i-dk/include/stm32wbaxx_hal_conf.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "peux tu verifier/comfirmer que ICACHE est enablé dans le code d\u0027init du TFM de la platforme WBA?",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 33
+      },
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7824c1c6_ecc43c62",
+        "filename": "platform/ext/target/stm/stm32wba65i-dk/partition/flash_layout.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "question: \u00272\u0027 ca correspond a quoi?",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 30
+      },
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dbd230c_3284a378",
+        "filename": "platform/ext/target/stm/stm32wba65i-dk/partition/flash_layout.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "qu\u0027est ce donc?",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 64
+      },
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcd44074_96055163",
+        "filename": "platform/ext/target/stm/stm32wba65i-dk/tests/psa_arch_tests_config.cmake",
+        "patchSetId": 34
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "wrong board",
+      "range": {
+        "startLine": 7,
+        "startChar": 24,
+        "endLine": 7,
+        "endChar": 37
+      },
+      "revId": "f4118d4a15701c968590d204248b5bc397745aa2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}

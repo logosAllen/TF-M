@@ -52,6 +52,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8b964f2_45ca5c04",
+        "filename": "platform/ext/target/stm/stm32wba65i-dk/partition/region_defs.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "cancel comment\nit should be a copy of OEMiROT file. Comments have to be fixed in OEMiROT first.",
+      "parentUuid": "c400dcdc_856a4a24",
+      "revId": "f139c386f3cdf45f694bc9e4ee729c878354de95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2dc19ff4_83b33ee0",
@@ -65,6 +83,30 @@
       "writtenOn": "2025-01-08T14:02:47Z",
       "side": 1,
       "message": "BL2 defines to remove, as there is no BL2",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 41
+      },
+      "revId": "f139c386f3cdf45f694bc9e4ee729c878354de95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4ebd299_0a9d3b46",
+        "filename": "platform/ext/target/stm/stm32wba65i-dk/partition/region_defs.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "cancel comment",
+      "parentUuid": "2dc19ff4_83b33ee0",
       "range": {
         "startLine": 25,
         "startChar": 0,
@@ -98,6 +140,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99551348_5d44e4b1",
+        "filename": "platform/ext/target/stm/stm32wba65i-dk/partition/region_defs.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "cancel comment",
+      "parentUuid": "de87bc77_ba72514a",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 41
+      },
+      "revId": "f139c386f3cdf45f694bc9e4ee729c878354de95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27c4ad86_74d3ec47",
@@ -111,6 +177,30 @@
       "writtenOn": "2025-01-08T14:02:47Z",
       "side": 1,
       "message": "I do not understand what it is corresponding to ?",
+      "range": {
+        "startLine": 54,
+        "startChar": 33,
+        "endLine": 54,
+        "endChar": 40
+      },
+      "revId": "f139c386f3cdf45f694bc9e4ee729c878354de95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce9c982c_0bd60596",
+        "filename": "platform/ext/target/stm/stm32wba65i-dk/partition/region_defs.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "cancel comment",
+      "parentUuid": "27c4ad86_74d3ec47",
       "range": {
         "startLine": 54,
         "startChar": 33,
@@ -144,6 +234,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ec0b799_05444651",
+        "filename": "platform/ext/target/stm/stm32wba65i-dk/partition/region_defs.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "cancel comment",
+      "parentUuid": "8f1654d3_5c5f33fa",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 56
+      },
+      "revId": "f139c386f3cdf45f694bc9e4ee729c878354de95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b23c09dc_313b1b65",
@@ -157,6 +271,30 @@
       "writtenOn": "2025-01-08T14:02:47Z",
       "side": 1,
       "message": "the values in parenthesis are not consistent.\nbetter to remove them",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 78
+      },
+      "revId": "f139c386f3cdf45f694bc9e4ee729c878354de95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f2b3145_bfa68783",
+        "filename": "platform/ext/target/stm/stm32wba65i-dk/partition/region_defs.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "cancel comment",
+      "parentUuid": "b23c09dc_313b1b65",
       "range": {
         "startLine": 60,
         "startChar": 0,
@@ -190,6 +328,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66ca9a51_02845fdc",
+        "filename": "platform/ext/target/stm/stm32wba65i-dk/partition/region_defs.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "cancel comment",
+      "parentUuid": "f94a391e_9b670b89",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 40
+      },
+      "revId": "f139c386f3cdf45f694bc9e4ee729c878354de95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7778f46b_9b5fbc6c",
@@ -203,6 +365,30 @@
       "writtenOn": "2025-01-08T14:02:47Z",
       "side": 1,
       "message": "do not understand the value",
+      "range": {
+        "startLine": 74,
+        "startChar": 33,
+        "endLine": 74,
+        "endChar": 40
+      },
+      "revId": "f139c386f3cdf45f694bc9e4ee729c878354de95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2f01208_74aad192",
+        "filename": "platform/ext/target/stm/stm32wba65i-dk/partition/region_defs.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001103
+      },
+      "writtenOn": "2025-01-13T14:39:40Z",
+      "side": 1,
+      "message": "cancel comment",
+      "parentUuid": "7778f46b_9b5fbc6c",
       "range": {
         "startLine": 74,
         "startChar": 33,
