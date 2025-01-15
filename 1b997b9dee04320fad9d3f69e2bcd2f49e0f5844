@@ -16,6 +16,23 @@
       "message": "I am pretty sure that this should not be causing any build failures. Should I try the CI again, or how to proceed with this? The lava tests that failed did not seem to have anything to do with Protected Storage.",
       "revId": "1b997b9dee04320fad9d3f69e2bcd2f49e0f5844",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "862165e0_1914e636",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2025-01-15T13:46:03Z",
+      "side": 1,
+      "message": "This looks good to me. \n\nNot relevant to this exact change but it is still a bit strange that the counter 1 is basically increased in flash at the start of the function ps_object_table_save_table. This seems like a limitation of the PS nv_counter APIs in general. If we could extend the API to a function that just checks if TFM_PLAT_ERR_MAX_VALUE is reached then we would avoid that I think.\n\nBut anyway, this should fix the problem that you are describing and logically makes sense to me.",
+      "revId": "1b997b9dee04320fad9d3f69e2bcd2f49e0f5844",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
