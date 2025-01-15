@@ -33,6 +33,24 @@
       "message": "This looks good to me. \n\nNot relevant to this exact change but it is still a bit strange that the counter 1 is basically increased in flash at the start of the function ps_object_table_save_table. This seems like a limitation of the PS nv_counter APIs in general. If we could extend the API to a function that just checks if TFM_PLAT_ERR_MAX_VALUE is reached then we would avoid that I think.\n\nBut anyway, this should fix the problem that you are describing and logically makes sense to me.",
       "revId": "1b997b9dee04320fad9d3f69e2bcd2f49e0f5844",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d43540fc_540f5be0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001348
+      },
+      "writtenOn": "2025-01-15T14:27:22Z",
+      "side": 1,
+      "message": "The NVC_1 is increment at the beginning of ps_object_table_save_table has to do with device being reset during table saving operation. NVC_2 and NVC_3 are increased after the operation is successful.\n\nIf the device is reset before the object table is successfully saved, the old object table is found with NVC_3. If the device is reset after the object table is successfully saved, but before NVC_2 and NVC_3 are updated, the new table is found with NVC_1.",
+      "parentUuid": "862165e0_1914e636",
+      "revId": "1b997b9dee04320fad9d3f69e2bcd2f49e0f5844",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
