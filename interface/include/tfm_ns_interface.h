@@ -59,6 +59,41 @@ int32_t tfm_ns_interface_dispatch(veneer_fn fn,
  */
 uint32_t tfm_ns_interface_init(void);
 
+/***************************** Reentrancy checks  *****************************/
+
+/*!
+ * \enum tfm_reenter_check_err_t
+ *
+ * \brief Reentrancy check error returned type
+ *
+ */
+enum tfm_reenter_check_err_t {
+    TFM_REENTRANCY_CHECK_ERR_INVALID_ACCESS = -2,
+    TFM_REENTRANCY_CHECK_ERR_FLAG_STATUS = -1,
+    TFM_REENTRANCY_CHECK_SUCCESS = 0,
+
+    _TFM_REENTRANCY_CHECK_ERR_MAX = INT32_MAX
+};
+
+/**
+ * \brief Perform a reentrancy check before safely proceeding with a PSA
+ *        Function Call
+ *
+ * \note  Requires CONFIG_TFM_REENTRANCY_CHECK option to be enabled
+ *
+ * \return Returns \ref tfm_reenter_check_err_t status code.
+ */
+enum tfm_reenter_check_err_t tfm_ns_check_safe_entry(void);
+
+/**
+ * \brief Release the reentrancy flag
+ *
+ * \note  Requires CONFIG_TFM_REENTRANCY_CHECK option to be enabled
+ *
+ * \return Returns \ref tfm_reenter_check_err_t status code.
+ */
+enum tfm_reenter_check_err_t tfm_ns_check_exit(void);
+
 #ifdef __cplusplus
 }
 #endif
