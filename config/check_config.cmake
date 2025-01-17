@@ -92,6 +92,12 @@ tfm_invalid_config(TFM_PROFILE STREQUAL "profile_small" AND CONFIG_TFM_SPM_BACKE
 
 tfm_invalid_config(TFM_PXN_ENABLE AND NOT TFM_SYSTEM_ARCHITECTURE STREQUAL "armv8.1-m.main")
 
+# CONFIG_TFM_REENTRANCY_CHECK is only supported for v8-m
+tfm_invalid_config(CONFIG_TFM_REENTRANCY_CHECK AND NOT
+    (TFM_SYSTEM_ARCHITECTURE STREQUAL "armv8.1-m.main" OR
+    TFM_SYSTEM_ARCHITECTURE STREQUAL "armv8-m.base" OR
+    TFM_SYSTEM_ARCHITECTURE STREQUAL "armv8-m.main"))
+
 ######################## Sanitization checks ###################################
 
 tfm_invalid_config(BL1_1_SANITIZE AND C_COMPILER_ID:IAR)

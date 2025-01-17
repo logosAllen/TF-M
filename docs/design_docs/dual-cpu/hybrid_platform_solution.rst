@@ -334,6 +334,164 @@ broker.
   }
 
 
+Hybrid Platform and NSPE reentrancy
+===================================
+
+With scheduling set to ``TFM_HYBRID_PLAT_SCHED_SPE``, non-secure state can be
+interrupted and execution runs on secure side until completion.
+In systems where NSPE has no knowledge on when - or even if - there is a secure
+service in action, non-secure side can interrupt and take over execution.
+This is a case, for example, when a standard RTOS runs its scheduler and a new
+task runs. That task can attempt to request services from the secure state,
+which could lead to a system panic.
+To safely deal with such scenario, NSPE has a way to detect if reentrancy is
+allowed. To do so, enable ``CONFIG_TFM_REENTRANCY_CHECK`` and perform a sanity
+check. See below the possible diagram for a NSPE with an RTOS.
+
+.. uml::
+
+    @startuml
+    skinparam ParticipantPadding 15
+
+    participant task1
+    participant task2
+    participant task3
+    participant RTOS2
+    participant TZ #119911
+    participant Sec
+
+    [-> task1 : App
+    activate task1
+
+    participant SRV
+    participant mbox
+
+    task1 --[#red]> mbox : S-irq
+    deactivate task1
+    'note over mbox : spm ctx sw
+    activate mbox
+
+    mbox -> SRV
+    deactivate mbox
+    activate SRV
+    'remoteNS -[#green]> mbox
+
+    SRV --[#blue]> RTOS2 : SysTick_NS
+    deactivate SRV
+    activate RTOS2 #FF22BB
+    ||5||
+    note left: OS ctx switch
+    'destroy task1
+
+    '[-[#green]> task2 : App2
+    RTOS2 -[#grey]>> task2
+    deactivate RTOS2
+
+    activate task2
+
+    task2 -> Sec: tfm_ns_check_safe_entry
+    activate Sec #FFBBBB
+    Sec -> task2: ret != SUCCESS
+    deactivate Sec
+    task2 -> task2: **yield**
+    task2 -[#grey]>> RTOS2: c/s
+
+    deactivate task2
+
+    activate RTOS2 #FF22BB
+    ||5||
+    note right: OS ctx switch
+
+    RTOS2 -[#grey]>> task3
+    deactivate RTOS2
+    activate task3
+    task3 -> task3 : do_work
+    task3 --[#blue]> RTOS2 : SysTick_NS
+    deactivate task3
+    activate RTOS2 #FF22BB
+    ||5||
+    note right: OS ctx switch
+
+    RTOS2 -> SRV
+    deactivate RTOS2
+    activate SRV
+
+    SRV -> mbox
+    deactivate SRV
+    activate mbox
+
+    mbox --[#red]> task1 : return
+    deactivate mbox
+    'remoteNS --[#grey]> task1
+
+    'deactivate mbox
+    activate task1
+
+    'task1 -[#white]> mbox
+    'task1 -[#white]> mbox
+    task1 --[#blue]> RTOS2 : SysTick_NS
+    deactivate task1
+    activate RTOS2 #FF22BB
+    ||5||
+    note right: OS ctx switch
+    'destroy task1
+    'remoteNS -[#green]> mbox
+    RTOS2 -[#grey]>> task2
+    deactivate RTOS2
+    activate task2
+
+    task2 -> Sec: tfm_ns_check_safe_entry
+    activate Sec #FFBBBB
+    Sec -> task2: ret == SUCCESS
+    deactivate Sec
+    task2 -> SRV: do_work
+    'activate task2 #5522BB
+    activate SRV
+    SRV -> task2
+    deactivate SRV
+    'task2 --[#white]> RTOS2: c/s
+    task2 --[#blue]> RTOS2 : SysTick_NS
+    'deactivate task2
+    deactivate task2
+
+    activate RTOS2 #FF22BB
+    ||5||
+    note right: OS ctx switch
+    'destroy task1
+    RTOS2 -[#grey]>> task3
+    deactivate RTOS2
+    activate task3
+
+    @enduml
+
+In the NSPE task that makes request to secure side, below is a possible use of
+the reentrancy check:
+
+.. code-block:: c
+
+  psa_status_t ns_status = PSA_ERROR_CONNECTION_REFUSED;
+  enum tfm_reenter_check_err_t reenter_status;
+  os_status_t os_status;
+
+  reenter_status = tfm_ns_check_safe_entry();
+  if (reenter_status == TFM_REENTRANCY_CHECK_SUCCESS) {
+      ns_status = psa_call(
+          SERVICE_HANDLE,
+          SERVICE_ID,
+          in_vec, IOVEC_LEN(in_vec), out_vec, IOVEC_LEN(in_vec));
+      if (ns_status != PSA_SUCCESS) {
+          /* handle error */
+      }
+
+      tfm_ns_check_exit();
+  } else {
+      os_status = osThreadYield();
+      if (os_status != osOK) {
+          /* handle error */
+      }
+  }
+
+
 Limitations
 ===========
 
