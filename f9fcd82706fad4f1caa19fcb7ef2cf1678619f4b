@@ -22,6 +22,30 @@
       },
       "revId": "f9fcd82706fad4f1caa19fcb7ef2cf1678619f4b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc9d95a8_50b33d53",
+        "filename": "bl1/bl1_1/shared_lib/otp/otp_default.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-01-21T22:00:25Z",
+      "side": 1,
+      "message": "I believe this should be `key_buf_len`. It ensures that at most the retrieved data will be of size `key_buf_len`, or it will be smaller in case the size of the actual item as stored on OTP is less than key_buf_len. The actual size can be retrieved by the caller by passing a non-NULL key_size pointer to this function",
+      "parentUuid": "9820f749_ddee593e",
+      "range": {
+        "startLine": 53,
+        "startChar": 41,
+        "endLine": 53,
+        "endChar": 49
+      },
+      "revId": "f9fcd82706fad4f1caa19fcb7ef2cf1678619f4b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
