@@ -53,7 +53,7 @@ static void output_str(tfm_log_output_str output_func, void *priv, const char *s
 }
 
 static void output_val(tfm_log_output_str output_func, void *priv, uint32_t val,
-                        uint16_t num_padding, bool zero_padding)
+                        uint16_t num_padding, bool zero_padding, uint8_t base)
 {
     uint8_t digit, chars_to_print;
     uint16_t i;
@@ -66,7 +66,7 @@ static void output_val(tfm_log_output_str output_func, void *priv, uint32_t val,
     *buf_ptr-- = '\0';
 
     do {
-        digit = val & 0xf;
+        digit = val % base;
 
         if (digit < 10) {
             *buf_ptr-- = '0' + digit;
@@ -74,7 +74,7 @@ static void output_val(tfm_log_output_str output_func, void *priv, uint32_t val,
             *buf_ptr-- = 'a' + digit - 10;
         }
 
-        val >>= 4;
+        val /= base;
     } while (val);
 
     chars_to_print = (buf_end - 1) - buf_ptr;
@@ -93,6 +93,7 @@ static void output_val(tfm_log_output_str output_func, void *priv, uint32_t val,
 
 /* Basic vprintf, understands:
  * %s: output string
+ * %d: output uint32_t in decimal
  * %x: output uint32_t in hex
  */
 static void tfm_vprintf_internal(tfm_log_output_str output_func,
@@ -121,8 +122,11 @@ static void tfm_vprintf_internal(tfm_log_output_str output_func,
         switch (c) {
         case 'l':
             continue;
+        case 'd':
+            output_val(output_func, priv, va_arg(args, uint32_t), num_padding, zero_padding, 10);
+            break;
         case 'x':
-            output_val(output_func, priv, va_arg(args, uint32_t), num_padding, zero_padding);
+            output_val(output_func, priv, va_arg(args, uint32_t), num_padding, zero_padding, 16);
             break;
         case 's':
             output_str(output_func, priv, va_arg(args, char *));
