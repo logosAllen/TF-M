@@ -39,6 +39,24 @@
       "message": "I\u0027m a bit concerned about other elements in returned struct `psa_fwu_component_info_t`, when `fwu_ctx[component].in_use \u003d\u003d true`. The caller of psa_fwu_query() will be confused as other elements become invalid values.\n\nImo, setting `query_state \u003d false` in https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/34433/2/secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c#275 will skip the FWU state query in `fwu_bootloader_get_image_info()`. So I guess it won\u0027t always return PSA_FWU_TRIAL/READY.",
       "revId": "b1f45753db0ff868be63c74cb71577c48f955621",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f0bc1a9_e177ed25",
+        "filename": "secure_fw/partitions/firmware_update/tfm_fwu_req_mngr.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1001137
+      },
+      "writtenOn": "2025-01-21T13:36:01Z",
+      "side": 1,
+      "message": "Ah, I understand now what you are saying. This changeset is not appropriate anymore. I will close this patchset. Thanks for your inputs.",
+      "parentUuid": "5c5b6f41_9e76c3bb",
+      "revId": "b1f45753db0ff868be63c74cb71577c48f955621",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
