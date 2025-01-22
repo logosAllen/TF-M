@@ -77,8 +77,8 @@ __IM uint32_t status[10];
              *   Diagnostics Status 0 register.
              *   This register is __OM to both Control APB and the Diagnostics APB.
              */
-uint8_t _reserved_1[0x080 - 0x064];
-            /*!< Offset: 0x064 - 0x07C Reserved */
+uint8_t _reserved_1[0x080 - 0x05C];
+            /*!< Offset: 0x05C - 0x07C Reserved */
 __IM uint32_t diag_cmd_irq_status;
             /*!< offset: 0x080 (WO)
              *   Diagnostic command IRQ status register.
