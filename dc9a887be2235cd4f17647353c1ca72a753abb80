@@ -46,6 +46,30 @@
       },
       "revId": "dc9a887be2235cd4f17647353c1ca72a753abb80",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e63a983_8ac70b12",
+        "filename": "lib/tfm_vprintf/src/tfm_vprintf.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-01-24T12:05:12Z",
+      "side": 1,
+      "message": "it\u0027s probably clearer to add a bool and not override the usage of len for other purposes here.",
+      "parentUuid": "de6bcb74_c9e76aef",
+      "range": {
+        "startLine": 48,
+        "startChar": 15,
+        "endLine": 48,
+        "endChar": 17
+      },
+      "revId": "dc9a887be2235cd4f17647353c1ca72a753abb80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
