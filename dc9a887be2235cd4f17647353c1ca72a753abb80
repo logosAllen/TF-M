@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83b8b845_e823819f",
+        "filename": "lib/tfm_vprintf/src/tfm_vprintf.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-01-24T11:41:53Z",
+      "side": 1,
+      "message": "this could be confusing on a uint, if it\u0027s 0xFFFFFFFF that you mean, it\u0027s safer to explicitly use that value.\n(applies elsewhere)",
+      "range": {
+        "startLine": 48,
+        "startChar": 15,
+        "endLine": 48,
+        "endChar": 17
+      },
+      "revId": "dc9a887be2235cd4f17647353c1ca72a753abb80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
