@@ -22,6 +22,30 @@
       },
       "revId": "dc9a887be2235cd4f17647353c1ca72a753abb80",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de6bcb74_c9e76aef",
+        "filename": "lib/tfm_vprintf/src/tfm_vprintf.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-01-24T12:04:15Z",
+      "side": 1,
+      "message": "It\u0027s indeed not making the CI happy as well:\n\n11:51:26  /home/buildslave/workspace/tf-m-build-config/trusted-firmware-m/lib/tfm_vprintf/src/tfm_vprintf.c: In function \u0027output_str\u0027:\n11:51:26  /home/buildslave/workspace/tf-m-build-config/trusted-firmware-m/lib/tfm_vprintf/src/tfm_vprintf.c:48:13: error: comparison of integer expressions of different signedness: \u0027uint32_t\u0027 {aka \u0027long unsigned int\u0027} and \u0027int\u0027 [-Werror\u003dsign-compare]\n11:51:26     48 |     if (len \u003d\u003d -1) {",
+      "parentUuid": "83b8b845_e823819f",
+      "range": {
+        "startLine": 48,
+        "startChar": 15,
+        "endLine": 48,
+        "endChar": 17
+      },
+      "revId": "dc9a887be2235cd4f17647353c1ca72a753abb80",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
