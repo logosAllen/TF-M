@@ -50,7 +50,7 @@ fih_int bl1_otp_read_key(enum tfm_bl1_key_id_t key_id, uint8_t *key_buf,
         tfm_plat_otp_get_size(otp_id, key_size);
     }
 
-    plat_err = tfm_plat_otp_read(otp_id, GUK_SIZE, key_buf);
+    plat_err = tfm_plat_otp_read(otp_id, key_buf_len, key_buf);
     fih_rc = fih_int_encode_zero_equality(plat_err);
 
     FIH_RET(fih_rc);
