@@ -25,7 +25,11 @@
 #include "tfm_hal_device_header.h"
 #include "device_definition.h"
 #include "fatal_error.h"
-
+#ifndef PLATFORM_BL2
+#include "tfm_log.h"
+#else
+#define INFO(...)
+#endif
 #include <stddef.h>
 #include <stdint.h>
 #include <assert.h>
@@ -404,7 +408,7 @@ static enum lcm_error_t count_otp_zero_bits(struct lcm_dev_t *dev,
 
 static enum lcm_error_t cm_to_dm(struct lcm_dev_t *dev, uint16_t gppc_val)
 {
-    enum lcm_error_t err;
+    enum lcm_error_t err = LCM_ERROR_NONE;
     uint32_t config_val;
 #ifdef INTEGRITY_CHECKER_S
  __ALIGNED(INTEGRITY_CHECKER_REQUIRED_ALIGNMENT)
@@ -413,55 +417,66 @@ static enum lcm_error_t cm_to_dm(struct lcm_dev_t *dev, uint16_t gppc_val)
 
     config_val = LCM_TRUE;
 
+    INFO("Starting cm_to_dm() flow\r\n");
+    uint8_t checkpoint = 0;
+
     err = count_otp_zero_bits(dev, offsetof(struct lcm_otp_layout_t, huk), 32,
                               &zero_bits);
     if (err != LCM_ERROR_NONE) {
-        return err;
+        checkpoint = 1;
+        goto wrap_up;
     }
     if (zero_bits == 256) {
         err = lcm_otp_write(dev, offsetof(struct lcm_otp_layout_t, huk), 32,
                             dummy_key_value);
         if (err != LCM_ERROR_NONE) {
-            return err;
+            checkpoint = 2;
+            goto wrap_up;
         }
     }
 
     err = count_otp_zero_bits(dev, offsetof(struct lcm_otp_layout_t, guk), 32,
                               &zero_bits);
     if (err != LCM_ERROR_NONE) {
-        return err;
+        checkpoint = 3;
+        goto wrap_up;
     }
     if (zero_bits == 256) {
         err = lcm_otp_write(dev, offsetof(struct lcm_otp_layout_t, guk), 32,
                             dummy_key_value);
         if (err != LCM_ERROR_NONE) {
-            return err;
+            checkpoint = 4;
+            goto wrap_up;
         }
     }
 
     err = count_otp_zero_bits(dev, offsetof(struct lcm_otp_layout_t, kp_cm), 32,
                               &zero_bits);
     if (err != LCM_ERROR_NONE) {
-        return err;
+        checkpoint = 5;
+        goto wrap_up;
     }
     if (zero_bits == 256) {
         err = lcm_otp_write(dev, offsetof(struct lcm_otp_layout_t, kp_cm), 32,
                             dummy_key_value);
         if (err != LCM_ERROR_NONE) {
-            return err;
+            checkpoint = 6;
+            goto wrap_up;
         }
     }
 
     err = count_otp_zero_bits(dev, offsetof(struct lcm_otp_layout_t, kce_cm), 32,
                               &zero_bits);
     if (err != LCM_ERROR_NONE) {
-        return err;
+        checkpoint = 7;
+        goto wrap_up;
     }
     if (zero_bits == 256) {
         err = lcm_otp_write(dev, offsetof(struct lcm_otp_layout_t, kce_cm), 32,
                             dummy_key_value);
         if (err != LCM_ERROR_NONE) {
-            return err;
+            checkpoint = 8;
+            goto wrap_up;
         }
     }
 
@@ -471,11 +486,14 @@ static enum lcm_error_t cm_to_dm(struct lcm_dev_t *dev, uint16_t gppc_val)
     err = lcm_otp_read(dev, offsetof(struct lcm_otp_layout_t, cm_config_1),
                        sizeof(uint32_t), (uint8_t *)&config_val);
     if (err != LCM_ERROR_NONE) {
-        return err;
+        checkpoint = 8;
+        goto wrap_up;
     }
 
     if (config_val != 0) {
-        return LCM_ERROR_CM_TO_DM_WRITE_VERIFY_FAIL;
+        err = LCM_ERROR_CM_TO_DM_WRITE_VERIFY_FAIL;
+        checkpoint = 9;
+        goto wrap_up;
     }
 
     config_val = 0;
@@ -483,7 +501,8 @@ static enum lcm_error_t cm_to_dm(struct lcm_dev_t *dev, uint16_t gppc_val)
     err = count_otp_zero_bits(dev, offsetof(struct lcm_otp_layout_t, rotpk),
                               32, &zero_bits);
     if (err != LCM_ERROR_NONE) {
-        return err;
+        checkpoint = 10;
+        goto wrap_up;
     }
 
     config_val |= (zero_bits & 0xFF) << 0;
@@ -496,10 +515,12 @@ static enum lcm_error_t cm_to_dm(struct lcm_dev_t *dev, uint16_t gppc_val)
     err = lcm_otp_write(dev, offsetof(struct lcm_otp_layout_t, cm_config_2),
                         sizeof(uint32_t), (uint8_t *)&config_val);
     if (err != LCM_ERROR_NONE) {
-        return err;
+        checkpoint = 11;
     }
 
-    return LCM_ERROR_NONE;
+wrap_up:
+    INFO("cm_to_dm() returns %x with checkpoint value = %d\r\n", err, checkpoint);
+    return err;
 }
 
 static enum lcm_error_t dm_to_se(struct lcm_dev_t *dev)
@@ -627,6 +648,7 @@ enum lcm_error_t lcm_set_lcs(struct lcm_dev_t *dev, enum lcm_lcs_t lcs,
         return LCM_ERROR_SET_LCS_FATAL_ERROR;
     }
 
+    INFO("lcm_set_lcs: curr_lcs: %x, lcs: %x\r\n", curr_lcs, lcs);
     switch (lcs) {
     case LCM_LCS_CM:
         /* There's no possible valid transition back to CM */
@@ -792,6 +814,14 @@ enum lcm_error_t lcm_otp_write(struct lcm_dev_t *dev, uint32_t offset, uint32_t 
     uint32_t otp_size;
     uint32_t idx;
 
+    bool print_enabled = false;
+    if (offset == offsetof(struct lcm_otp_layout_t, huk)) {
+        print_enabled = true;
+        for (size_t idx = 0; idx < 32 / sizeof(uint32_t); idx++) {
+            INFO("[%d] = 0x%04x\r\n", idx, p_lcm->raw_otp[(offset / sizeof(uint32_t)) + idx]);
+        }
+    }
+
     if (!is_pointer_word_aligned(p_buf_word)) {
         FATAL_ERR(LCM_ERROR_OTP_WRITE_INVALID_ALIGNMENT);
         return LCM_ERROR_OTP_WRITE_INVALID_ALIGNMENT;
@@ -816,6 +846,7 @@ enum lcm_error_t lcm_otp_write(struct lcm_dev_t *dev, uint32_t offset, uint32_t 
 
     for (idx = 0; idx < len / sizeof(uint32_t); idx++) {
         if (p_buf_word[idx] != (p_buf_word[idx] | p_lcm->raw_otp[(offset / sizeof(uint32_t)) + idx])) {
+            INFO("WRITE_VERIFY_FAIL at idx %d, p_buf_word[%d] = 0x%x\r\n", idx, idx, p_buf_word);
             NONFATAL_ERR(LCM_ERROR_OTP_WRITE_WRITE_VERIFY_FAIL);
             return LCM_ERROR_OTP_WRITE_INVALID_WRITE;
         }
