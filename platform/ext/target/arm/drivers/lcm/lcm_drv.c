@@ -25,7 +25,11 @@
 #include "tfm_hal_device_header.h"
 #include "device_definition.h"
 #include "fatal_error.h"
-
+#ifndef PLATFORM_BL2
+#include "tfm_log.h"
+#else
+#define INFO(...)
+#endif
 #include <stddef.h>
 #include <stdint.h>
 #include <assert.h>
@@ -634,6 +638,7 @@ enum lcm_error_t lcm_set_lcs(struct lcm_dev_t *dev, enum lcm_lcs_t lcs,
         return LCM_ERROR_SET_LCS_FATAL_ERROR;
     }
 
+    INFO("lcm_set_lcs: curr_lcs: %x, lcs: %x\r\n", curr_lcs, lcs);
     switch (lcs) {
     case LCM_LCS_CM:
         /* There's no possible valid transition back to CM */

@@ -226,6 +226,8 @@ target_sources(platform_s
 target_link_libraries(platform_s
     PRIVATE
         tfm_sprt # For tfm_strnlen in attest HAL
+    PUBLIC
+        tfm_log
 )
 
 target_sources(tfm_sprt
@@ -374,6 +376,7 @@ target_compile_definitions(platform_bl2
         $<$<BOOL:${PLATFORM_HOST_HAS_SCP}>:PLATFORM_HOST_HAS_SCP>
         $<$<BOOL:${RSE_USE_SDS_LIB}>:RSE_USE_SDS_LIB>
         $<$<BOOL:${RSE_BL2_ENABLE_IMAGE_STAGING}>:RSE_BL2_ENABLE_IMAGE_STAGING>
+	PLATFORM_BL2
 )
 
 target_compile_options(platform_bl2
@@ -466,6 +469,8 @@ target_link_libraries(platform_bl1_1
     PRIVATE
         bl1_cc3xx
         bl1_1_shared_lib_interface
+    PUBLIC
+	tfm_log
 )
 
 if(RSE_SUPPORT_ROM_LIB_RELOCATION)
