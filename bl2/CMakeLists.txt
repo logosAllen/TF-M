@@ -116,7 +116,7 @@ endif()
 
 ############################### BL2 ############################################
 
-add_executable(bl2
+list(APPEND BL2_SRC
     src/flash_map.c
     $<$<C_COMPILER_ID:Clang>:src/crt_exit.c>
     $<$<BOOL:${DEFAULT_MCUBOOT_SECURITY_COUNTERS}>:src/security_cnt.c>
@@ -125,6 +125,16 @@ add_executable(bl2
     $<$<BOOL:${PLATFORM_DEFAULT_PROVISIONING}>:src/provisioning.c>
     $<$<BOOL:${CONFIG_GNU_SYSCALL_STUB_ENABLED}>:${CMAKE_SOURCE_DIR}/platform/ext/common/syscalls_stub.c>
 )
+
+add_executable(bl2
+    ${BL2_SRC}
+)
+
+if (${BUILD_TYPE_LOWER} STREQUAL "debug")
+    set_source_files_properties(${BL2_SRC}
+        PROPERTIES COMPILE_FLAGS -Os
+    )
+endif()
 
 add_subdirectory(ext/mcuboot)
 
