@@ -65,12 +65,20 @@ void rse_test_cm_sp_enable(struct test_result_t *ret)
 void rse_test_cm_to_dm(struct test_result_t *ret)
 {
     enum tfm_plat_err_t plat_err;
-    uint32_t new_lcs;
+    uint32_t new_lcs, old_lcs;
+
+    plat_err = tfm_plat_otp_read(PLAT_OTP_ID_LCS, sizeof(old_lcs), (uint8_t *)&old_lcs);
+    if (plat_err != TFM_PLAT_ERR_SUCCESS) {
+        TEST_FAIL("Failed to read the old value of LCS");
+        return;
+    }
+    TEST_LOG("rse_test_cm_to_dm(): old_lcs = %u\r\n", old_lcs);
 
     new_lcs = PLAT_OTP_LCS_PSA_ROT_PROVISIONING;
     plat_err = tfm_plat_otp_write(PLAT_OTP_ID_LCS, sizeof(new_lcs),
                              (uint8_t*)&new_lcs);
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {
+        TEST_LOG("tfm_plat_otp_write returned %d\r\n", plat_err);
         TEST_FAIL("LCM CM to DM transition failed");
         return;
     }
