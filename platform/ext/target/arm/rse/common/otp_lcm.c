@@ -23,7 +23,11 @@
 #ifdef RSE_BRINGUP_OTP_EMULATION
 #include "rse_otp_emulation.h"
 #endif /* RSE_BRINGUP_OTP_EMULATION */
-
+#ifndef PLATFORM_BL2
+#include "tfm_log.h"
+#else
+#define INFO(...)
+#endif
 #ifdef MCUBOOT_SIGN_EC384
 /* The sizes are in 4 byte words */
 #define BL2_ROTPK_HASH_SIZE (12)
@@ -524,11 +528,13 @@ static enum tfm_plat_err_t otp_write(uint32_t offset, uint32_t len,
     enum lcm_error_t err;
 
     if (buf_len > len) {
+        INFO("otp_write(): buf_len: %u, len: %u\r\n");
         return TFM_PLAT_ERR_OTP_WRITE_INVALID_INPUT;
     }
 
     err = lcm_otp_write(&LCM_DEV_S, offset, buf_len, buf);
     if (err != LCM_ERROR_NONE) {
+        INFO("lcm_otp_write() returned %x\r\n", err);
         return err;
     }
 
@@ -853,13 +859,13 @@ static enum tfm_plat_err_t otp_write_lcs(size_t in_len, const uint8_t *in)
 {
     enum tfm_plat_err_t err;
     uint32_t lcs;
-    enum lcm_lcs_t new_lcs = map_otp_lcs_to_lcm_lcs(*(uint32_t*)in);
+    const enum lcm_lcs_t new_lcs = map_otp_lcs_to_lcm_lcs(*((uint32_t*)in));
     enum lcm_error_t lcm_err;
     uint16_t gppc_val = 0;
     uint32_t zero_bit_count;
     uint64_t region_size;
     enum integrity_checker_error_t ic_err;
-
+    INFO("otp_write_lcs(): in_len: %ld, new_lcs: %x, otp_lcs: %x\r\n", in_len, new_lcs, *((uint32_t *)in));
     if (in_len != sizeof(lcs)) {
         return TFM_PLAT_ERR_OTP_WRITE_LCS_INVALID_INPUT;
     }
