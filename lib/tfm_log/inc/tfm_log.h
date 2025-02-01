@@ -26,7 +26,8 @@
     } while (false)
 
 #ifndef LOG_LEVEL
-#error "LOG_LEVEL not defined!"
+#define LOG_LEVEL LOG_LEVEL_INFO
+//#error "LOG_LEVEL not defined!"
 #endif
 
 #if LOG_LEVEL >= LOG_LEVEL_ERROR
