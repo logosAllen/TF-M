@@ -18,9 +18,12 @@
 extern "C" {
 #endif
 
+typedef enum tfm_plat_err_t (*setup_aes_key_func)(const struct rse_provisioning_message_blob_t *, uint32_t *);
+typedef enum tfm_plat_err_t (*get_rotpk_func)(uint32_t **, size_t *, uint32_t **, size_t *);
+
 struct default_blob_handler_ctx_t {
-    enum tfm_plat_err_t (*setup_aes_key)(const struct rse_provisioning_message_blob_t *, uint32_t *);
-    enum tfm_plat_err_t (*get_rotpk)(uint32_t **, size_t *, uint32_t **, size_t *);
+    setup_aes_key_func setup_aes_key;
+    get_rotpk_func get_rotpk;
     bool blob_is_chainloaded;
 };
 
