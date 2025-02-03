@@ -19,6 +19,8 @@
 extern "C" {
 #endif
 
+#define BL2_HEADER_SIZE (offsetof(struct bl1_2_image_t, protected_values.encrypted_data.data))
+
 uint32_t bl1_image_get_flash_offset(uint32_t image_id);
 
 fih_int bl1_image_copy_to_sram(uint32_t image_id, uint8_t *out);
