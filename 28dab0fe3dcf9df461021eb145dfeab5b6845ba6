@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a0067e2_86b6f30c",
+        "filename": "platform/ext/target/arm/rse/common/nv_counters.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-02-04T13:31:58Z",
+      "side": 1,
+      "message": "this could fail, do we want to report it?\nsame elsewhere",
+      "range": {
+        "startLine": 242,
+        "startChar": 8,
+        "endLine": 242,
+        "endChar": 38
+      },
+      "revId": "28dab0fe3dcf9df461021eb145dfeab5b6845ba6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
