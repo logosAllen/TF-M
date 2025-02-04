@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "588bea46_13bef90f",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-02-04T13:16:22Z",
+      "side": 1,
+      "message": "Just found that this is indeed only a seed and the actual ECDSA key generations happen here:\nhttps://git.trustedfirmware.org/plugins/gitiles/TF-M/trusted-firmware-m/+/refs/heads/main/platform/ext/target/arm/rse/common/crypto_keys.c#51\n\nSo the naming proposal is:\nrse_setup_iak_seed()",
+      "parentUuid": "551de009_228222cf",
+      "range": {
+        "startLine": 261,
+        "startChar": 35,
+        "endLine": 261,
+        "endChar": 39
+      },
+      "revId": "650c32321e98f76bcae6024ae5c73e282c0a8fbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50671121_61b87fbc",
         "filename": "platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.c",
         "patchSetId": 19
