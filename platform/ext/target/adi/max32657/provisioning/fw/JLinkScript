@@ -1,0 +1,25 @@
+h
+r
+// load user final fw, the target fw can be loaded by this script as below
+// loadfile tfm_merged.hex
+// load provision fw
+loadfile max32657_bl1_provision.elf
+// Set PC to the entry point (Reset_Handler)
+SetPC 0x30000b78
+g
+Sleep 1000
+h
+// unlock otp
+w4 0x50029040, 0x1234
+w4 0x50029040, 0x55bcbe69
+w4 0x50029040, 0x7688c189
+w4 0x50029040, 0x82306612
+// Dump ICE
+mem8 0x12000030, 0x10
+// Dump CRK
+// Note: The CRK in the OTP will be different
+// than the real key due to encoding while written OTP
+mem8 0x12001000, 0x80
+// lock otp
+w4 0x50029040, 0xDEADBEEF
+q
