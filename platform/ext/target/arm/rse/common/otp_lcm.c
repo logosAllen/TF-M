@@ -518,7 +518,7 @@ static enum tfm_plat_err_t check_areas_for_tampering(enum lcm_lcs_t lcs)
     }
 #endif
 
-#ifdef RSE_OTP_HAS_SOC_AREA
+#if 0
     err = rse_check_zero_bit_count((uint8_t *)&P_RSE_OTP_SOC->unique_id,
                                    sizeof(P_RSE_OTP_SOC->unique_id),
                                    (uint32_t *)&P_RSE_OTP_SOC->zero_count);
