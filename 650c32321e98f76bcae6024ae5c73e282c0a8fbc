@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d4c41f62_19b9bbda",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-02-04T14:36:19Z",
+      "side": 1,
+      "message": "Does this implement AES-CMAC?",
+      "range": {
+        "startLine": 170,
+        "startChar": 34,
+        "endLine": 170,
+        "endChar": 38
+      },
+      "revId": "650c32321e98f76bcae6024ae5c73e282c0a8fbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "551de009_228222cf",
         "filename": "platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.c",
         "patchSetId": 19
