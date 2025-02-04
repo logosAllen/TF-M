@@ -10,6 +10,7 @@
 #include "fatal_error.h"
 
 #include "dcsu_config.h"
+#include "rse_otp_dev.h"
 
 #include <string.h>
 #include <assert.h>
@@ -122,6 +123,7 @@ void dcsu_wait_for_tx_response(struct dcsu_dev_t *dev)
     p_dcsu->diag_cmd_irq_clear = 0b1 << 1;
 }
 
+#ifdef RSE_OTP_HAS_SOC_AREA
 static enum dcsu_error_t rx_generate_soc_unique_id(struct dcsu_dev_t *dev)
 {
     enum dcsu_rx_msg_error_t msg_err;
@@ -152,6 +154,7 @@ static enum dcsu_error_t rx_compute_integrity_check_soc_area(struct dcsu_dev_t *
 
     return rx_return_send(dev, msg_err);
 }
+#endif /* RSE_OTP_HAS_SOC_AREA */
 
 static enum dcsu_error_t rx_commit_write(struct dcsu_dev_t *dev)
 {
@@ -181,6 +184,7 @@ enum dcsu_error_t dcsu_handle_rx_command(struct dcsu_dev_t *dev)
     }
 
     switch(get_rx_command(dev)) {
+#ifdef RSE_OTP_HAS_SOC_AREA
     case DCSU_RX_COMMAND_GENERATE_SOC_UNIQUE_ID:
         err = rx_generate_soc_unique_id(dev);
         break;
@@ -190,6 +194,7 @@ enum dcsu_error_t dcsu_handle_rx_command(struct dcsu_dev_t *dev)
     case DCSU_RX_COMMAND_COMPUTE_INTEGRITY_CHECK_SOC_AREA:
         err = rx_compute_integrity_check_soc_area(dev);
         break;
+#endif /* #ifdef RSE_OTP_HAS_SOC_AREA */
     case DCSU_RX_COMMAND_WRITE_DATA:
         err = dcsu_recieve_data(dev, dev->rx_buf + dev->rx_buf_offset,
                                 dev->rx_buf_len - dev->rx_buf_offset,

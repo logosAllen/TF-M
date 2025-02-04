@@ -13,6 +13,8 @@
 
 #include <string.h>
 
+#ifdef RSE_OTP_HAS_SOC_AREA
+
 int memcmp( const void* lhs, const void* rhs, size_t count );
 
 bool rse_soc_uid_is_generated(void)
@@ -78,3 +80,4 @@ enum tfm_plat_err_t rse_lock_soc_uid(void)
                                         (uint32_t *)&P_RSE_OTP_SOC->zero_count);
     }
 }
+#endif /* RSE_OTP_HAS_SOC_AREA */
