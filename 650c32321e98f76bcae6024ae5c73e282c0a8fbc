@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5f906afc_78583b76",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-04T15:36:56Z",
+      "side": 1,
+      "message": "This is a counter-mode KDF complying with NIST SP800-108 where the PRF is a the AES cipher using the CMAC mode of operation as per NIST SP800-38B.",
+      "parentUuid": "d4c41f62_19b9bbda",
+      "range": {
+        "startLine": 170,
+        "startChar": 34,
+        "endLine": 170,
+        "endChar": 38
+      },
+      "revId": "650c32321e98f76bcae6024ae5c73e282c0a8fbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "551de009_228222cf",
         "filename": "platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.c",
         "patchSetId": 19
