@@ -127,6 +127,8 @@ struct __attribute__((__packed__)) rse_provisioning_message_blob_t {
     uint32_t data_size;
     uint32_t secret_values_size;
 
+    uint8_t public_key[96];
+
     uint8_t code_and_data_and_secret_values[];
 };
 
