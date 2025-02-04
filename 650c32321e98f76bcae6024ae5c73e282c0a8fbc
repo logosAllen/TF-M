@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "551de009_228222cf",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-02-04T11:52:23Z",
+      "side": 1,
+      "message": "cpak is CCA terminology: CCA Platform Attestation Key.\n\nThis function is used on all RSE platforms regardless of its CCA capability. This derives the root attest key even then, the TFM_ATTESTATION_SCHEME is different from CCA. \n\nI propose to rename it to be more generic and definitely remove the _seed suffix:\nrse_setup_initial_attest_key()\nrse_setup_root_attest_key()",
+      "range": {
+        "startLine": 261,
+        "startChar": 35,
+        "endLine": 261,
+        "endChar": 39
+      },
+      "revId": "650c32321e98f76bcae6024ae5c73e282c0a8fbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cddaac04_0a81f607",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-02-04T11:52:23Z",
+      "side": 1,
+      "message": "This is based on CCA requirements. The current spec proposes a simplified derivation scheme which does not use any context.",
+      "range": {
+        "startLine": 261,
+        "startChar": 20,
+        "endLine": 261,
+        "endChar": 39
+      },
+      "revId": "650c32321e98f76bcae6024ae5c73e282c0a8fbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50671121_61b87fbc",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-02-04T11:52:23Z",
+      "side": 1,
+      "message": "Derivation labels do not match the ones proposed in the spec. I think this is fine until the same label is used in the provisioning blob which generates the COD.",
+      "range": {
+        "startLine": 263,
+        "startChar": 39,
+        "endLine": 263,
+        "endChar": 63
+      },
+      "revId": "650c32321e98f76bcae6024ae5c73e282c0a8fbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "800e1a24_07602934",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-02-04T11:52:23Z",
+      "side": 1,
+      "message": "Add one more branch, which adds RSE_BOOT_STATE_INCLUDE_NONE.\n\n```\n#ifdef RSE_BOOT_KEYS_CCA || RSE_BOOT_KEYS_DPE\n/* Current functionality here */\n#else\nconst boot_state_include_mask boot_state_config \u003d RSE_BOOT_STATE_INCLUDE_NONE;\n#endif\n```\n\nThis preserves the current functionality when TFM_ATTESTATION_SCHEME is CCA or DPE, but uses a NULL context when it is PSA.",
+      "range": {
+        "startLine": 270,
+        "startChar": 0,
+        "endLine": 270,
+        "endChar": 5
+      },
+      "revId": "650c32321e98f76bcae6024ae5c73e282c0a8fbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e2174b0_c81f81b8",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-02-04T11:52:23Z",
+      "side": 1,
+      "message": "This must be HUK for now; There is a typo in the spec. This should be configurable per platform.",
+      "range": {
+        "startLine": 276,
+        "startChar": 49,
+        "endLine": 276,
+        "endChar": 52
+      },
+      "revId": "650c32321e98f76bcae6024ae5c73e282c0a8fbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22587536_c37562cf",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-02-04T11:52:23Z",
+      "side": 1,
+      "message": "nit: *label\nsame at line 458",
+      "range": {
+        "startLine": 449,
+        "startChar": 54,
+        "endLine": 449,
+        "endChar": 62
+      },
+      "revId": "650c32321e98f76bcae6024ae5c73e282c0a8fbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4dfc02b_9ed0ab1d",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-02-04T11:52:23Z",
+      "side": 1,
+      "message": "update?",
+      "range": {
+        "startLine": 109,
+        "startChar": 30,
+        "endLine": 110,
+        "endChar": 40
+      },
+      "revId": "650c32321e98f76bcae6024ae5c73e282c0a8fbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b7968f9_dde6200a",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-02-04T11:52:23Z",
+      "side": 1,
+      "message": "nit: *label",
+      "range": {
+        "startLine": 121,
+        "startChar": 46,
+        "endLine": 121,
+        "endChar": 62
+      },
+      "revId": "650c32321e98f76bcae6024ae5c73e282c0a8fbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b834da4_d0d2f067",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-02-04T11:52:23Z",
+      "side": 1,
+      "message": "update?",
+      "range": {
+        "startLine": 125,
+        "startChar": 29,
+        "endLine": 126,
+        "endChar": 40
+      },
+      "revId": "650c32321e98f76bcae6024ae5c73e282c0a8fbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "260e7623_add644d3",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-02-04T11:52:23Z",
+      "side": 1,
+      "message": "nit: *label",
+      "range": {
+        "startLine": 137,
+        "startChar": 59,
+        "endLine": 137,
+        "endChar": 62
+      },
+      "revId": "650c32321e98f76bcae6024ae5c73e282c0a8fbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
