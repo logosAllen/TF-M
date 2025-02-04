@@ -26,6 +26,7 @@ static enum dcsu_rx_msg_error_t rse_dcsu_hal_error_mapping(uint32_t err)
     }
 }
 
+#ifdef RSE_OTP_HAS_SOC_AREA
 enum dcsu_rx_msg_error_t dcsu_hal_generate_soc_unique_id(void)
 {
     return rse_dcsu_hal_error_mapping(rse_generate_soc_uid());
@@ -55,3 +56,4 @@ enum dcsu_rx_msg_error_t dcsu_hal_compute_integrity_check_soc_area()
 {
     return rse_dcsu_hal_error_mapping(rse_lock_soc_uid());
 }
+#endif /* RSE_OTP_HAS_SOC_AREA */
