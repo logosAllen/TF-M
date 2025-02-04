@@ -537,7 +537,7 @@ enum tfm_plat_err_t rse_setup_runtime_secure_image_encryption_key(void)
     plat_err = setup_key_from_derivation(KMU_HW_SLOT_KCE_CM, NULL,
                                          label, sizeof(label), NULL, 0,
                                          RSE_KMU_SLOT_SECURE_ENCRYPTION_KEY,
-                                         &sic_dr1_export_config, NULL, false,
+                                         &sic_dr0_export_config, NULL, false,
                                          boot_state_config);
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {
         return plat_err;
