@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "723cc4d7_db8e8888",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bundle/cm_provisioning_code.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-02-04T12:25:07Z",
+      "side": 1,
+      "message": "are we confident on this value?",
+      "range": {
+        "startLine": 36,
+        "startChar": 21,
+        "endLine": 36,
+        "endChar": 29
+      },
+      "revId": "d3197f088e453a9ed78738882de3c3847b071627",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50c64bfd_bbcdd2d9",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bundle/cm_provisioning_code.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-02-04T12:25:07Z",
+      "side": 1,
+      "message": "do we need to compute?",
+      "range": {
+        "startLine": 40,
+        "startChar": 26,
+        "endLine": 40,
+        "endChar": 47
+      },
+      "revId": "d3197f088e453a9ed78738882de3c3847b071627",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27c1c39a_a294e2c3",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bundle/cm_provisioning_code.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-02-04T12:25:07Z",
+      "side": 1,
+      "message": "this can return an error",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 33
+      },
+      "revId": "d3197f088e453a9ed78738882de3c3847b071627",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f770503_f58975e7",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bundle/cm_provisioning_code.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-02-04T12:25:07Z",
+      "side": 1,
+      "message": "casting may be required",
+      "range": {
+        "startLine": 204,
+        "startChar": 15,
+        "endLine": 204,
+        "endChar": 18
+      },
+      "revId": "d3197f088e453a9ed78738882de3c3847b071627",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cb93df7_7e5d149d",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bundle/cm_provisioning_code.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-02-04T12:25:07Z",
+      "side": 1,
+      "message": "tfm_plat_otp_write(..) probably nicer",
+      "range": {
+        "startLine": 236,
+        "startChar": 11,
+        "endLine": 236,
+        "endChar": 14
+      },
+      "revId": "d3197f088e453a9ed78738882de3c3847b071627",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
