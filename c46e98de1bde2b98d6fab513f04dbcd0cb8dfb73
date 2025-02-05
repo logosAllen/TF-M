@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "392e343d_ed0a1a80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-05T20:55:32Z",
+      "side": 1,
+      "message": "The failure is due to an FVP issue, we need to disable TC3 and possibly enable TC4 only for which we have a newer FVP that does not show the problem",
+      "revId": "c46e98de1bde2b98d6fab513f04dbcd0cb8dfb73",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
