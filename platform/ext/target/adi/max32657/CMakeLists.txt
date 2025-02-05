@@ -122,6 +122,12 @@ if(BL1)
             ca=$<TARGET_FILE_DIR:bl2>/bl2.bin
             sca=$<TARGET_FILE_DIR:bl2>/bl2_signed.bin
         COMMAND echo "--------"
+        COMMAND echo "Converting bl2_signed.bin to bl2_signed.hex..."
+        COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/../../../../../tools/modules/bin2hex.py
+        --offset=0x11000000
+        $<TARGET_FILE_DIR:bl2>/bl2_signed.bin
+        $<TARGET_FILE_DIR:bl2>/bl2_signed.hex
+        COMMAND echo "Bin2Hex conversion done."
     )
 endif()
 
