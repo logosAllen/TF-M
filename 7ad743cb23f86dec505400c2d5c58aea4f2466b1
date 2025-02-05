@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b974a2d_e4d52d0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-02-05T12:03:26Z",
+      "side": 1,
+      "message": "I gather that the flag was added as there was no FVP support for TRAM - I\u0027m not convinced that has now been fixed. Observing a crash in `tram_enable_encryption` when the RSE tries to write to the configuration register on RDV3R1 FVP version 8596",
+      "revId": "7ad743cb23f86dec505400c2d5c58aea4f2466b1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
