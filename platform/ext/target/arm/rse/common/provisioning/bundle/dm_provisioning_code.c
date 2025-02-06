@@ -86,21 +86,6 @@ enum tfm_plat_err_t do_dm_provision(void) {
     if (lcm_err != LCM_ERROR_NONE) {
         return (enum tfm_plat_err_t)lcm_err;
     }
-    err = rse_count_zero_bits((uint32_t *)&P_RSE_OTP_HEADER->dynamic_area_info,
-                              sizeof(P_RSE_OTP_HEADER->dynamic_area_info),
-                              &zero_count);
-    if (err != TFM_PLAT_ERR_SUCCESS) {
-        return err;
-    }
-
-    lcm_err = lcm_otp_write(&LCM_DEV_S,
-                            offsetof(struct rse_otp_header_area_t, dynamic_area_info_zero_count),
-                            sizeof(zero_count),
-                            (uint8_t *)&zero_count);
-    if (lcm_err != LCM_ERROR_NONE) {
-        return (enum tfm_plat_err_t)lcm_err;
-    }
-
     dm_area_info = values->dm_area_info;
 #endif /* OTP_CONFIG_DM_SETS_DM_AND_DYNAMIC_AREA_SIZE */
 
