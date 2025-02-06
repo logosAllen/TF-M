@@ -351,16 +351,6 @@ static enum tfm_plat_err_t load_area_info(enum lcm_lcs_t lcs)
 
 #ifdef RSE_OTP_HAS_DYNAMIC_AREA
     dynamic_area_info = P_RSE_OTP_HEADER->dynamic_area_info;
-
-    err = rse_count_zero_bits((uint8_t *)&dynamic_area_info, sizeof(dynamic_area_info), &zero_count);
-    if (err != TFM_PLAT_ERR_SUCCESS) {
-        return err;
-    }
-    if (zero_count != P_RSE_OTP_HEADER->dynamic_area_info_zero_count) {
-        FATAL_ERR(TFM_PLAT_ERR_OTP_INIT_DYNAMIC_ZERO_COUNT_ERR);
-        rse_permanently_disable_device(RSE_PERMANENT_ERROR_OTP_INTEGRITY_CHECK_FAILURE);
-        return TFM_PLAT_ERR_OTP_INIT_DYNAMIC_ZERO_COUNT_ERR;
-    }
 #endif
 
     return TFM_PLAT_ERR_SUCCESS;
@@ -724,25 +714,7 @@ static enum tfm_plat_err_t write_zero_counts(enum lcm_lcs_t new_lcs)
             return (enum tfm_plat_err_t)lcm_err;
         }
     #endif
-
-    #ifdef RSE_OTP_HAS_DYNAMIC_AREA
-        err = rse_count_zero_bits((uint8_t *)&P_RSE_OTP_HEADER->dynamic_area_info.raw_data,
-                                  sizeof(P_RSE_OTP_HEADER->dynamic_area_info.raw_data), &zero_count);
-        if (err != TFM_PLAT_ERR_SUCCESS) {
-            return err;
-        }
-
-        lcm_err = lcm_otp_write(&LCM_DEV_S,
-                                offsetof(struct rse_otp_header_area_t, dynamic_area_info_zero_count),
-                                sizeof(zero_count), (uint8_t *)&zero_count);
-        if (lcm_err != LCM_ERROR_NONE) {
-            return (enum tfm_plat_err_t)lcm_err;
-        }
-
-        dynamic_area_info.raw_data = P_RSE_OTP_HEADER->dynamic_area_info.raw_data;
-    #endif
     }
-
 
     if (new_lcs == LCM_LCS_SE) {
     #ifdef RSE_OTP_HAS_DM_AREA

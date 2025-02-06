@@ -50,7 +50,6 @@ __PACKED_STRUCT rse_otp_header_area_t {
     struct rse_otp_area_info_t dm_area_info;
     uint32_t dm_area_info_zero_count;
     struct rse_otp_area_info_t dynamic_area_info;
-    uint32_t dynamic_area_info_zero_count;
     struct rse_otp_area_info_t soc_area_info;
     uint32_t soc_area_info_zero_count;
 
