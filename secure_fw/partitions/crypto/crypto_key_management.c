@@ -17,6 +17,8 @@
 
 #include "crypto_library.h"
 
+#include "tfm_sp_log.h"
+
 /*!
  * \addtogroup tfm_crypto_api_shim_layer
  *
@@ -121,6 +123,8 @@ psa_status_t tfm_crypto_key_management_interface(psa_invec in_vec[],
     {
         uint8_t *data = out_vec[0].base;
         size_t data_size = out_vec[0].len;
+
+        LOG_INFFMT("<<<Calling psa_export_public_key id: %u\r\n", library_key);
 
         status = psa_export_public_key(library_key, data, data_size,
                                        &(out_vec[0].len));
