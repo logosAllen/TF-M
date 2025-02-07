@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f864347e_56f5dd58",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/rse_provisioning_message.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-07T16:45:49Z",
+      "side": 1,
+      "message": "Should we add a comment both here (and on signature), specifying that these two fields hold the signature in raw format (r,s), 48 bytes each, and the public key in uncompressed raw format again without the 0x04 at the start",
+      "range": {
+        "startLine": 130,
+        "startChar": 23,
+        "endLine": 130,
+        "endChar": 25
+      },
+      "revId": "af7ca1565966d2821414d1742c6db887528e99c1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
