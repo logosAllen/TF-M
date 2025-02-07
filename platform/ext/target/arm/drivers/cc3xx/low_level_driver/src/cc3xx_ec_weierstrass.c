@@ -69,17 +69,6 @@ bool cc3xx_lowlevel_ec_weierstrass_validate_point(cc3xx_ec_curve_t *curve,
     return validate_succeeded;
 }
 
-static void negate_point(cc3xx_ec_point_projective *p,
-                         cc3xx_ec_point_projective *res)
-{
-    if (p != res) {
-        cc3xx_lowlevel_pka_copy(p->x, res->x);
-        cc3xx_lowlevel_pka_copy(p->z, res->z);
-    }
-
-    cc3xx_lowlevel_pka_mod_neg(p->y, res->y);
-}
-
 void cc3xx_lowlevel_ec_weierstrass_negate_point(cc3xx_ec_point_affine *p,
                                                 cc3xx_ec_point_affine *res)
 {
@@ -307,6 +296,18 @@ cc3xx_err_t cc3xx_lowlevel_ec_weierstrass_add_points(cc3xx_ec_curve_t *curve,
     return err;
 }
 
+#if !defined(CC3XX_CONFIG_EC_SHAMIR_TRICK_ENABLE)
+static void negate_point(cc3xx_ec_point_projective *p,
+                         cc3xx_ec_point_projective *res)
+{
+    if (p != res) {
+        cc3xx_lowlevel_pka_copy(p->x, res->x);
+        cc3xx_lowlevel_pka_copy(p->z, res->z);
+    }
+
+    cc3xx_lowlevel_pka_mod_neg(p->y, res->y);
+}
+
 static cc3xx_err_t multiply_point_by_scalar_side_channel_protected(
                                              cc3xx_ec_curve_t *curve,
                                              cc3xx_ec_point_affine *p,
@@ -438,6 +439,7 @@ static cc3xx_err_t multiply_point_by_scalar_side_channel_protected(
 
     return err;
 }
+#endif /* !CC3XX_CONFIG_EC_SHAMIR_TRICK_ENABLE */
 
 static cc3xx_err_t shamir_multiply_points_by_scalars_and_add(
                                              cc3xx_ec_curve_t *curve,
