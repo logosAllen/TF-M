@@ -16,6 +16,24 @@
       "message": "Is not this area is a mandatory part of the OTP on all RSE based platform?",
       "revId": "90b0a0a7406c9926d40d8a040c58b139433bb075",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8a9ebc7_50b5a8d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2025-02-07T09:14:53Z",
+      "side": 1,
+      "message": "I don\u0027t know if it is mandatory. But current TC provisioning process does not yet have support of SoC ID generation, hence it is not able to boot fully. So may be can be enabled later on?",
+      "parentUuid": "87abb6f8_4b91ee35",
+      "revId": "90b0a0a7406c9926d40d8a040c58b139433bb075",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
