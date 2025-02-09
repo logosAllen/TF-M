@@ -27,6 +27,7 @@
 #include "cc3xx_drv.h"
 #endif /* CRYPTO_HW_ACCELERATOR */
 #include "cmsis_compiler.h"
+#include "rse_boot_self_tests.h"
 #ifdef RSE_ENABLE_BRINGUP_HELPERS
 #include "rse_bringup_helpers.h"
 #endif /* RSE_ENABLE_BRINGUP_HELPERS */
@@ -181,6 +182,10 @@ int32_t boot_platform_init(void)
 
     fih_delay_init();
 #endif /* CRYPTO_HW_ACCELERATOR */
+
+#ifdef ENABLE_ROM_SELF_TESTS
+    rse_boot_do_boot_self_tests();
+#endif
 
     /* Init KMU */
     err = bl1_random_generate_secure(prbg_seed, sizeof(prbg_seed));
