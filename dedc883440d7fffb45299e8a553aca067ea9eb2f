@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "472da2f5_966298af",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bl1_provisioning.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-02-10T16:22:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f557a97_ca3bdd9c",
+      "range": {
+        "startLine": 114,
+        "startChar": 9,
+        "endLine": 114,
+        "endChar": 18
+      },
+      "revId": "dedc883440d7fffb45299e8a553aca067ea9eb2f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3237dcf_240aa38c",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-10T16:03:44Z",
       "side": 1,
       "message": "I would try for a more descriptive name for this",
+      "range": {
+        "startLine": 152,
+        "startChar": 13,
+        "endLine": 152,
+        "endChar": 14
+      },
+      "revId": "dedc883440d7fffb45299e8a553aca067ea9eb2f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a5fca89_2ca24339",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bl1_provisioning.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-02-10T16:22:22Z",
+      "side": 1,
+      "message": "Have changed to `key_ptr`",
+      "parentUuid": "e3237dcf_240aa38c",
       "range": {
         "startLine": 152,
         "startChar": 13,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "958ff32d_842537e2",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bl1_provisioning.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-02-10T16:22:22Z",
+      "side": 1,
+      "message": "Not 100% sure of the correct style in this case, but have tidied it up to be less than 100 chars",
+      "parentUuid": "d7087723_0d6243fa",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 102
+      },
+      "revId": "dedc883440d7fffb45299e8a553aca067ea9eb2f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49e1610c_4e64ffac",
         "filename": "platform/ext/target/arm/rse/common/provisioning/bl1_provisioning.c",
         "patchSetId": 4
@@ -83,6 +155,30 @@
       "writtenOn": "2025-02-10T16:03:44Z",
       "side": 1,
       "message": "this may need to be fih_int",
+      "range": {
+        "startLine": 242,
+        "startChar": 4,
+        "endLine": 242,
+        "endChar": 11
+      },
+      "revId": "dedc883440d7fffb45299e8a553aca067ea9eb2f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e48f15d8_3e55942a",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bl1_provisioning.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-02-10T16:22:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49e1610c_4e64ffac",
       "range": {
         "startLine": 242,
         "startChar": 4,
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63a0ee25_0643ba40",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bl1_provisioning.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-02-10T16:22:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0295937f_12d71219",
+      "range": {
+        "startLine": 248,
+        "startChar": 4,
+        "endLine": 248,
+        "endChar": 23
+      },
+      "revId": "dedc883440d7fffb45299e8a553aca067ea9eb2f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8969df3a_d1329148",
@@ -129,6 +249,30 @@
       "writtenOn": "2025-02-10T16:03:44Z",
       "side": 1,
       "message": "right, now I see it :)",
+      "range": {
+        "startLine": 322,
+        "startChar": 44,
+        "endLine": 322,
+        "endChar": 48
+      },
+      "revId": "dedc883440d7fffb45299e8a553aca067ea9eb2f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0e03230_df662145",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bl1_provisioning.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-02-10T16:22:22Z",
+      "side": 1,
+      "message": "Yep",
+      "parentUuid": "8969df3a_d1329148",
       "range": {
         "startLine": 322,
         "startChar": 44,
