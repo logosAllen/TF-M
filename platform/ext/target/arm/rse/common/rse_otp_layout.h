@@ -26,9 +26,7 @@ extern "C" {
 #endif
 
 #define ROUND_UP(x, bound) ((((x) + bound - 1) / bound) * bound)
-#define ALIGN(x, bound) ROUND_UP(x, bound)
-
-#define COUNTER_BYTES(x) ALIGN((ROUND_UP((x), 8) / 8), 8)
+#define COUNTER_BYTES(x) (ROUND_UP((x), 8) / 8)
 
 __PACKED_STRUCT rse_otp_area_info_t {
     __PACKED_UNION {
@@ -97,7 +95,7 @@ __PACKED_STRUCT rse_otp_cm_area_t {
 #endif
 
     uint8_t reserved[RSE_OTP_CM_RESERVED_SIZE];
-    struct rse_otp_cm_rotpk_area_t rotpk_areas[RSE_OTP_CM_ROTPK_MAX_REVOCATIONS + 1];
+    struct rse_otp_cm_rotpk_area_t rotpk_areas[RSE_OTP_CM_ROTPK_MAX_REVOCATIONS];
 };
 
 __PACKED_STRUCT rse_otp_bl1_2_area_t {
@@ -131,7 +129,7 @@ __PACKED_STRUCT rse_otp_dm_area_t {
 
     uint8_t reserved[RSE_OTP_DM_RESERVED_SIZE];
 
-    struct rse_otp_dm_rotpk_area_t rotpk_areas[RSE_OTP_DM_ROTPK_MAX_REVOCATIONS + 1];
+    struct rse_otp_dm_rotpk_area_t rotpk_areas[RSE_OTP_DM_ROTPK_MAX_REVOCATIONS];
 };
 
 __PACKED_STRUCT rse_otp_dynamic_area_t {
