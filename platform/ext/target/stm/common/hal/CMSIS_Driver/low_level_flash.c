@@ -485,7 +485,7 @@ static int32_t Flash_ProgramData(uint32_t addr,
     uint64_t dword;
     memcpy(&dword, (void *)((uint32_t)data + loop), sizeof(dword));
     if (dword != -1)
-        err = HAL_FLASH_Program(write_type, (flash_base + addr), dword);
+        err = HAL_FLASH_Program(write_type, (flash_base + addr), (uint32_t)&dword);
     else
         err = HAL_OK;
 #elif FLASH0_PROG_UNIT == 0x10
