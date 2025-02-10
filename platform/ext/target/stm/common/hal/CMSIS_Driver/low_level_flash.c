@@ -421,8 +421,10 @@ static int32_t Flash_ProgramData(uint32_t addr,
   uint32_t flash_base = (uint32_t)FLASH_BASE;
 #if FLASH0_PROG_UNIT == 0x8
   uint32_t write_type = FLASH_TYPEPROGRAM_DOUBLEWORD;
-#elif FLASH0_PROG_UNIT == 0x10
+#elif FLASH0_PROG_UNIT == 0x10 && !defined(STM32U3)
   uint32_t write_type = FLASH_TYPEPROGRAM_QUADWORD;
+#elif FLASH0_PROG_UNIT == 0x10 && defined(STM32U3)
+  uint32_t write_type = FLASH_TYPEPROGRAM_DOUBLEWORD;
 #else
 #error "flash configuration must be defined here"
 #endif /* FLASH0_PROG_UNIT */
@@ -439,8 +441,10 @@ static int32_t Flash_ProgramData(uint32_t addr,
     flash_base = (uint32_t)FLASH_BASE_S;
 #if FLASH0_PROG_UNIT == 0x8
     write_type = FLASH_TYPEPROGRAM_DOUBLEWORD;
-#elif FLASH0_PROG_UNIT == 0x10
+#elif FLASH0_PROG_UNIT == 0x10 && !defined(STM32U3)
     write_type = FLASH_TYPEPROGRAM_QUADWORD;
+#elif FLASH0_PROG_UNIT == 0x10 && defined(STM32U3)
+    write_type = FLASH_TYPEPROGRAM_DOUBLEWORD;
 #else
 #error "flash configuration must be defined here"
 #endif /* FLASH0_PROG_UNIT */
@@ -450,8 +454,10 @@ static int32_t Flash_ProgramData(uint32_t addr,
     flash_base = (uint32_t)FLASH_BASE_NS;
 #if FLASH0_PROG_UNIT == 0x8
     write_type = FLASH_TYPEPROGRAM_DOUBLEWORD_NS;
-#elif FLASH0_PROG_UNIT == 0x10
+#elif FLASH0_PROG_UNIT == 0x10 && !defined(STM32U3)
     write_type = FLASH_TYPEPROGRAM_QUADWORD_NS;
+#elif FLASH0_PROG_UNIT == 0x10 && defined(STM32U3)
+    write_type = FLASH_TYPEPROGRAM_DOUBLEWORD_NS;
 #else
 #error "flash configuration must be defined here"
 #endif
