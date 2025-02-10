@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a794993_844ac2a5",
+        "filename": "platform/ext/target/arm/rse/common/subplatform_pal_default_config/rse_otp_config.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-02-10T14:21:43Z",
+      "side": 1,
+      "message": "Presumably this is meant to be used in place of the existing `OTP_DMA_ICS_SIZE` defined in platform directories. After this change we should tidy up the platform definitions",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 34
+      },
+      "revId": "ab9d069274b2a36529fb6745e5eef98f4ec133db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
