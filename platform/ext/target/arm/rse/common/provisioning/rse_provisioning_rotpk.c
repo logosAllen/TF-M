@@ -18,6 +18,17 @@
 
 #ifdef RSE_PROVISIONING_ENABLE_ECDSA_SIGNATURES
 
+struct provisioning_rotpk_key_t {
+    /* ECDSA-P384 has point size of 48 */
+    uint8_t __ALIGNED(sizeof(uint32_t)) rotpk_x[48];
+    size_t rotpk_x_size;
+    uint8_t __ALIGNED(sizeof(uint32_t)) rotpk_y[48];
+    size_t rotpk_y_size;
+};
+
+static __attribute__ ((section(".persistent_data")))
+struct provisioning_rotpk_key_t provisioning_rotpk_key;
+
 #ifndef TFM_DUMMY_PROVISIONING
 extern const uint8_t pci_rotpk_x[];
 extern const uint8_t pci_rotpk_y[];
@@ -26,18 +37,33 @@ extern const size_t pci_rotpk_x_len;
 extern const size_t pci_rotpk_y_len;
 #endif /* TFM_DUMMY_PROVISIONING */
 
+static inline bool rotpk_not_in_rom(const struct rse_provisioning_message_blob_t *blob)
+{
+    return ((blob->metadata >> RSE_PROVISIONING_BLOB_DETAILS_SIGNATURE_OFFSET)
+           & RSE_PROVISIONING_BLOB_DETAILS_SIGNATURE_MASK)
+           == RSE_PROVISIONING_BLOB_SIGNATURE_ROTPK_NOT_IN_ROM;
+}
+
 static inline bool use_cm_rotpk(const struct rse_provisioning_message_blob_t *blob)
 {
-    bool rotpk_not_in_rom, use_cm_rotpk;
+    bool use_cm_rotpk;
 
-    rotpk_not_in_rom = ((blob->metadata >> RSE_PROVISIONING_BLOB_DETAILS_SIGNATURE_OFFSET)
-                       & RSE_PROVISIONING_BLOB_DETAILS_SIGNATURE_MASK)
-                       == RSE_PROVISIONING_BLOB_SIGNATURE_ROTPK_NOT_IN_ROM;
     use_cm_rotpk = ((blob->metadata >> RSE_PROVISIONING_BLOB_DETAILS_NON_ROM_PK_TYPE_OFFSET)
                    & RSE_PROVISIONING_BLOB_DETAILS_NON_ROM_PK_TYPE_MASK)
                    == RSE_PROVISIONING_BLOB_DETAILS_NON_ROM_PK_TYPE_CM_ROTPK;
 
-    return rotpk_not_in_rom && use_cm_rotpk;
+    return rotpk_not_in_rom(blob) && use_cm_rotpk;
+}
+
+static inline bool use_previous_blob_key(const struct rse_provisioning_message_blob_t *blob)
+{
+    bool use_previous_blob_rotpk;
+
+    use_previous_blob_rotpk = ((blob->metadata >> RSE_PROVISIONING_BLOB_DETAILS_NON_ROM_PK_TYPE_OFFSET)
+                              & RSE_PROVISIONING_BLOB_DETAILS_NON_ROM_PK_TYPE_MASK)
+                              == RSE_PROVISIONING_BLOB_DETAILS_NON_ROM_PK_TYPE_PREVIOUS_BLOB;
+
+    return rotpk_not_in_rom(blob) && use_previous_blob_rotpk;
 }
 
 static enum tfm_plat_err_t get_key_hash_from_otp(enum tfm_otp_element_id_t id,
@@ -269,6 +295,23 @@ static enum tfm_plat_err_t get_rom_rotpk(uint32_t **public_key_x,
     return TFM_PLAT_ERR_SUCCESS;
 }
 
+static enum tfm_plat_err_t get_previous_blob_key(uint32_t **public_key_x,
+                                                 size_t *public_key_x_size,
+                                                 uint32_t **public_key_y,
+                                                 size_t *public_key_y_size)
+{
+    if (!provisioning_rotpk_key.rotpk_x_size || !provisioning_rotpk_key.rotpk_y_size) {
+        return TFM_PLAT_ERR_PROVISIONING_BLOB_ROTPK_NOT_SET;
+    }
+
+    *public_key_x = (uint32_t *)&provisioning_rotpk_key.rotpk_x;
+    *public_key_x_size = provisioning_rotpk_key.rotpk_x_size;
+    *public_key_y = (uint32_t *)&provisioning_rotpk_key.rotpk_y;
+    *public_key_y_size = provisioning_rotpk_key.rotpk_y_size;
+
+    return TFM_PLAT_ERR_SUCCESS;
+}
+
 enum tfm_plat_err_t provisioning_rotpk_get(const struct rse_provisioning_message_blob_t *blob,
                                            uint32_t **public_key_x,
                                            size_t *public_key_x_size,
@@ -291,9 +334,35 @@ enum tfm_plat_err_t provisioning_rotpk_get(const struct rse_provisioning_message
                                        public_key_y_size);
     }
 
+    if ((lcs == LCM_LCS_DM) && use_previous_blob_key(blob)) {
+        return get_previous_blob_key(public_key_x,
+                                     public_key_x_size,
+                                     public_key_y,
+                                     public_key_y_size);
+    }
+
     return get_rom_rotpk(public_key_x,
                          public_key_x_size,
                          public_key_y,
                          public_key_y_size);
 }
+
+enum tfm_plat_err_t provisioning_rotpk_set_key(uint32_t *public_key_x,
+                                               size_t public_key_x_size,
+                                               uint32_t *public_key_y,
+                                               size_t public_key_y_size)
+{
+    if ((public_key_x_size > sizeof(provisioning_rotpk_key.rotpk_x))
+        || (public_key_y_size > sizeof(provisioning_rotpk_key.rotpk_y))) {
+        return TFM_PLAT_ERR_PROVISIONING_BLOB_ROTPK_TOO_LARGE;
+    }
+
+    memcpy(&provisioning_rotpk_key.rotpk_x, public_key_x, public_key_x_size);
+    provisioning_rotpk_key.rotpk_x_size = public_key_x_size;
+    memcpy(&provisioning_rotpk_key.rotpk_y, public_key_y, public_key_y_size);
+    provisioning_rotpk_key.rotpk_y_size = public_key_y_size;
+
+    return TFM_PLAT_ERR_SUCCESS;
+}
+
 #endif
