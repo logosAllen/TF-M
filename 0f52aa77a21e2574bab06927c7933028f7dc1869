@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41568225_b84ebfe8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2025-02-10T12:56:35Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "e4d570b4_7fd4a3a2",
+      "range": {
+        "startLine": 13,
+        "startChar": 17,
+        "endLine": 13,
+        "endChar": 24
+      },
+      "revId": "0f52aa77a21e2574bab06927c7933028f7dc1869",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "244ffafa_a18eaa8b",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cae15ec_8d51211e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2025-02-10T12:56:35Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "244ffafa_a18eaa8b",
+      "range": {
+        "startLine": 14,
+        "startChar": 50,
+        "endLine": 14,
+        "endChar": 58
+      },
+      "revId": "0f52aa77a21e2574bab06927c7933028f7dc1869",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f01c8667_dd648bb1",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-02-10T12:34:10Z",
       "side": 1,
       "message": "typo",
+      "range": {
+        "startLine": 33,
+        "startChar": 34,
+        "endLine": 33,
+        "endChar": 48
+      },
+      "revId": "0f52aa77a21e2574bab06927c7933028f7dc1869",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15f97549_d59dec54",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2025-02-10T12:56:35Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "f01c8667_dd648bb1",
       "range": {
         "startLine": 33,
         "startChar": 34,
@@ -124,6 +196,30 @@
       "side": 1,
       "message": "just to note, the new copyright style is optional especially for platform code.",
       "parentUuid": "a61bb44b_b4f883b0",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 3
+      },
+      "revId": "0f52aa77a21e2574bab06927c7933028f7dc1869",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a9c46dc_a8532dbe",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf54l15/nrf54l15_init.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2025-02-10T12:56:35Z",
+      "side": 1,
+      "message": "Thanks for then the note, I will keep that as is then since it is not an issue.",
+      "parentUuid": "2cd092e3_1d80c2ef",
       "range": {
         "startLine": 1,
         "startChar": 0,
