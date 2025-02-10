@@ -108,6 +108,30 @@
       },
       "revId": "0f52aa77a21e2574bab06927c7933028f7dc1869",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cd092e3_1d80c2ef",
+        "filename": "platform/ext/target/nordic_nrf/common/nrf54l15/nrf54l15_init.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-10T12:48:59Z",
+      "side": 1,
+      "message": "just to note, the new copyright style is optional especially for platform code.",
+      "parentUuid": "a61bb44b_b4f883b0",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 3
+      },
+      "revId": "0f52aa77a21e2574bab06927c7933028f7dc1869",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
