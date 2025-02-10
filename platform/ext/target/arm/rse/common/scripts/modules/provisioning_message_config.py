@@ -147,6 +147,7 @@ class Provisioning_message_config:
             'rse_provisioning_blob_non_rom_pk_type_config_t',
             'rse_provisioning_blob_signature_config_t',
             'rse_provisioning_blob_personalization_config_t',
+            'rse_provisioning_blob_sequencing_config_t',
         ]
 
         enums = {x : create_enum(x) for x in enum_names}
@@ -224,6 +225,7 @@ def get_blob_purpose(provisioning_message_config : Provisioning_message_config,
                      tp_mode : C_enum,
                      sp_mode : C_enum,
                      valid_lcs : [C_enum],
+                     sign_key_type : str,
                      **kwargs,
                      ):
     purpose_val = 0;
@@ -244,6 +246,11 @@ def get_blob_purpose(provisioning_message_config : Provisioning_message_config,
         val = l.get_value()
         purpose_val |= (val & int(provisioning_message_config.RSE_PROVISIONING_BLOB_PURPOSE_LCS_MASK_MASK, 0)) \
                         << int(provisioning_message_config.RSE_PROVISIONING_BLOB_PURPOSE_LCS_MASK_OFFSET, 0)
+
+    if sign_key_type == "PREVIOUS_BLOB":
+        purpose_val |= (provisioning_message_config.RSE_PROVISIONING_BLOB_CHAINED.get_value() \
+                        & int(provisioning_message_config.RSE_PROVISIONING_BLOB_PURPOSE_SEQUENCING_MASK, 0)) \
+                        << int(provisioning_message_config.RSE_PROVISIONING_BLOB_PURPOSE_SEQUENCING_OFFSET, 0)
 
     return purpose_val
 
@@ -329,7 +336,7 @@ def get_data_to_encrypt_and_sign(provisioning_message_config : Provisioning_mess
                                 soc_id=soc_id, **sign_and_encrypt_kwargs)
     message.blob.metadata.set_value(metadata)
 
-    purpose = get_blob_purpose(provisioning_message_config=provisioning_message_config, **kwargs)
+    purpose = get_blob_purpose(provisioning_message_config=provisioning_message_config, sign_key_type=sign_key_type, **kwargs)
     message.blob.purpose.set_value(purpose)
 
     if sign_key_type == "CM_ROTPK":
