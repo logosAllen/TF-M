@@ -24,6 +24,12 @@ enum tfm_plat_err_t provisioning_rotpk_get(const struct rse_provisioning_message
                                            uint32_t **public_key_y,
                                            size_t *public_key_y_size);
 
+
+enum tfm_plat_err_t provisioning_rotpk_set_key(uint32_t *public_key_x,
+                                               size_t public_key_x_size,
+                                               uint32_t *public_key_y,
+                                               size_t public_key_y_size);
+
 #ifdef __cplusplus
 }
 #endif
