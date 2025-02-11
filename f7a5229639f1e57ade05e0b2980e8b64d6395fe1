@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcb80742_b11d5cf4",
+        "filename": "platform/ext/target/arm/rse/common/partition/region_defs.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-11T22:10:24Z",
+      "side": 1,
+      "message": "Updated the patch scope",
+      "parentUuid": "57bd2344_fbf13337",
+      "range": {
+        "startLine": 99,
+        "startChar": 33,
+        "endLine": 99,
+        "endChar": 42
+      },
+      "revId": "f7a5229639f1e57ade05e0b2980e8b64d6395fe1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa71f91b_4a76169c",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-12-20T16:19:06Z",
       "side": 1,
       "message": "Value update should not be in this patch.\nAlso comment not updated when value updated.",
+      "range": {
+        "startLine": 196,
+        "startChar": 26,
+        "endLine": 196,
+        "endChar": 48
+      },
+      "revId": "f7a5229639f1e57ade05e0b2980e8b64d6395fe1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b061bfd4_391a101f",
+        "filename": "platform/ext/target/arm/rse/common/partition/region_defs.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-11T22:10:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fa71f91b_4a76169c",
       "range": {
         "startLine": 196,
         "startChar": 26,
