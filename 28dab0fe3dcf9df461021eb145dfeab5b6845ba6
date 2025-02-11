@@ -22,6 +22,30 @@
       },
       "revId": "28dab0fe3dcf9df461021eb145dfeab5b6845ba6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57580d59_5a9925d2",
+        "filename": "platform/ext/target/arm/rse/common/nv_counters.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-11T22:12:44Z",
+      "side": 1,
+      "message": "Added a FixMe note. We could end in a FIH_PANIC in case of failure but better to double check with Raef.",
+      "parentUuid": "9a0067e2_86b6f30c",
+      "range": {
+        "startLine": 242,
+        "startChar": 8,
+        "endLine": 242,
+        "endChar": 38
+      },
+      "revId": "28dab0fe3dcf9df461021eb145dfeab5b6845ba6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
