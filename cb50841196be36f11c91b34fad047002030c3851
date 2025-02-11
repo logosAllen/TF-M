@@ -33,6 +33,24 @@
       "message": "yes, but all references to `nrf_rtc_*` functions are already protected with `#if defined(NRF_RTC0) || defined(NRF_RTC1) || defined(NRF_RTC2)` conditionals",
       "revId": "cb50841196be36f11c91b34fad047002030c3851",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c63fd740_29018820",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001348
+      },
+      "writtenOn": "2025-02-11T12:13:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb32985b_a1891883",
+      "revId": "cb50841196be36f11c91b34fad047002030c3851",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
