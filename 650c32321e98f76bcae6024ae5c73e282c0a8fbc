@@ -142,6 +142,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dbaf97f_4c67e475",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-11T22:08:48Z",
+      "side": 1,
+      "message": "I left a note to update the name once the label are updated as well to clarify that CPAK comes from CCA terminology",
+      "parentUuid": "588bea46_13bef90f",
+      "range": {
+        "startLine": 261,
+        "startChar": 35,
+        "endLine": 261,
+        "endChar": 39
+      },
+      "revId": "650c32321e98f76bcae6024ae5c73e282c0a8fbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a06da873_5904b284",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-11T22:08:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cddaac04_0a81f607",
+      "range": {
+        "startLine": 261,
+        "startChar": 20,
+        "endLine": 261,
+        "endChar": 39
+      },
+      "revId": "650c32321e98f76bcae6024ae5c73e282c0a8fbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50671121_61b87fbc",
@@ -155,6 +203,30 @@
       "writtenOn": "2025-02-04T11:52:23Z",
       "side": 1,
       "message": "Derivation labels do not match the ones proposed in the spec. I think this is fine until the same label is used in the provisioning blob which generates the COD.",
+      "range": {
+        "startLine": 263,
+        "startChar": 39,
+        "endLine": 263,
+        "endChar": 63
+      },
+      "revId": "650c32321e98f76bcae6024ae5c73e282c0a8fbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad84fb89_17150d9d",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-11T22:08:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "50671121_61b87fbc",
       "range": {
         "startLine": 263,
         "startChar": 39,
@@ -188,6 +260,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "212cf0e8_7096ee8c",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-11T22:08:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "800e1a24_07602934",
+      "range": {
+        "startLine": 270,
+        "startChar": 0,
+        "endLine": 270,
+        "endChar": 5
+      },
+      "revId": "650c32321e98f76bcae6024ae5c73e282c0a8fbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e2174b0_c81f81b8",
@@ -201,6 +297,30 @@
       "writtenOn": "2025-02-04T11:52:23Z",
       "side": 1,
       "message": "This must be HUK for now; There is a typo in the spec. This should be configurable per platform.",
+      "range": {
+        "startLine": 276,
+        "startChar": 49,
+        "endLine": 276,
+        "endChar": 52
+      },
+      "revId": "650c32321e98f76bcae6024ae5c73e282c0a8fbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96fdc0d4_3566d912",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-11T22:08:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e2174b0_c81f81b8",
       "range": {
         "startLine": 276,
         "startChar": 49,
@@ -234,6 +354,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffa6aeae_6ec6b79f",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-11T22:08:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22587536_c37562cf",
+      "range": {
+        "startLine": 449,
+        "startChar": 54,
+        "endLine": 449,
+        "endChar": 62
+      },
+      "revId": "650c32321e98f76bcae6024ae5c73e282c0a8fbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4dfc02b_9ed0ab1d",
@@ -247,6 +391,30 @@
       "writtenOn": "2025-02-04T11:52:23Z",
       "side": 1,
       "message": "update?",
+      "range": {
+        "startLine": 109,
+        "startChar": 30,
+        "endLine": 110,
+        "endChar": 40
+      },
+      "revId": "650c32321e98f76bcae6024ae5c73e282c0a8fbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "049b0bf9_5892bf8e",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-11T22:08:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4dfc02b_9ed0ab1d",
       "range": {
         "startLine": 109,
         "startChar": 30,
@@ -280,6 +448,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbc6799b_d0258a8b",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-11T22:08:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b7968f9_dde6200a",
+      "range": {
+        "startLine": 121,
+        "startChar": 46,
+        "endLine": 121,
+        "endChar": 62
+      },
+      "revId": "650c32321e98f76bcae6024ae5c73e282c0a8fbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b834da4_d0d2f067",
@@ -303,6 +495,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee0de907_963db16e",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-11T22:08:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b834da4_d0d2f067",
+      "range": {
+        "startLine": 125,
+        "startChar": 29,
+        "endLine": 126,
+        "endChar": 40
+      },
+      "revId": "650c32321e98f76bcae6024ae5c73e282c0a8fbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "260e7623_add644d3",
@@ -316,6 +532,30 @@
       "writtenOn": "2025-02-04T11:52:23Z",
       "side": 1,
       "message": "nit: *label",
+      "range": {
+        "startLine": 137,
+        "startChar": 59,
+        "endLine": 137,
+        "endChar": 62
+      },
+      "revId": "650c32321e98f76bcae6024ae5c73e282c0a8fbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "181370ef_f2900b0d",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-11T22:08:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "260e7623_add644d3",
       "range": {
         "startLine": 137,
         "startChar": 59,
