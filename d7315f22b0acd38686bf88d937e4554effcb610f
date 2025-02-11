@@ -95,6 +95,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e459b8cf_b9aa3e61",
+        "filename": "platform/ext/target/arm/rse/common/otp_lcm.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-11T22:07:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81962ca3_2e08fa04",
+      "range": {
+        "startLine": 536,
+        "startChar": 8,
+        "endLine": 536,
+        "endChar": 59
+      },
+      "revId": "d7315f22b0acd38686bf88d937e4554effcb610f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58c923eb_414a43c1",
@@ -108,6 +132,30 @@
       "writtenOn": "2025-01-27T12:32:07Z",
       "side": 1,
       "message": "\u003e100 chars in a line below",
+      "range": {
+        "startLine": 599,
+        "startChar": 27,
+        "endLine": 599,
+        "endChar": 44
+      },
+      "revId": "d7315f22b0acd38686bf88d937e4554effcb610f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "766a66a4_8005008b",
+        "filename": "platform/ext/target/arm/rse/common/otp_lcm.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-11T22:07:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "58c923eb_414a43c1",
       "range": {
         "startLine": 599,
         "startChar": 27,
@@ -141,6 +189,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2d13f1c_b44dfcb7",
+        "filename": "platform/ext/target/arm/rse/common/otp_lcm.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-11T22:07:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "316d5e88_3aff96b5",
+      "range": {
+        "startLine": 757,
+        "startChar": 58,
+        "endLine": 757,
+        "endChar": 60
+      },
+      "revId": "d7315f22b0acd38686bf88d937e4554effcb610f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2b221dd_6e8fa1b8",
@@ -154,6 +226,30 @@
       "writtenOn": "2025-01-27T12:32:07Z",
       "side": 1,
       "message": "one too many",
+      "range": {
+        "startLine": 767,
+        "startChar": 16,
+        "endLine": 767,
+        "endChar": 17
+      },
+      "revId": "d7315f22b0acd38686bf88d937e4554effcb610f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8210f0a2_a65cf47a",
+        "filename": "platform/ext/target/arm/rse/common/otp_lcm.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-11T22:07:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2b221dd_6e8fa1b8",
       "range": {
         "startLine": 767,
         "startChar": 16,
@@ -187,6 +283,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "130c8be3_25cf1f16",
+        "filename": "platform/ext/target/arm/rse/common/otp_lcm.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-11T22:07:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "77593d73_5046bbd0",
+      "range": {
+        "startLine": 807,
+        "startChar": 43,
+        "endLine": 807,
+        "endChar": 45
+      },
+      "revId": "d7315f22b0acd38686bf88d937e4554effcb610f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81021b6b_e226d473",
@@ -200,6 +320,30 @@
       "writtenOn": "2025-01-27T12:32:07Z",
       "side": 1,
       "message": "ditto here for sanitization",
+      "range": {
+        "startLine": 879,
+        "startChar": 63,
+        "endLine": 879,
+        "endChar": 66
+      },
+      "revId": "d7315f22b0acd38686bf88d937e4554effcb610f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "052b5f4d_e3649d2b",
+        "filename": "platform/ext/target/arm/rse/common/otp_lcm.c",
+        "patchSetId": 23
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-11T22:07:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81021b6b_e226d473",
       "range": {
         "startLine": 879,
         "startChar": 63,
