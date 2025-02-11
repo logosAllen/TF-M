@@ -61,6 +61,10 @@ def add_arguments(parser : argparse.ArgumentParser,
                                              help="Whether SP mode is required to be enabled for the blob to be run",
                                              required=required)
 
+        arg_utils.add_prefixed_argument(parser, "sign_key_type", prefix,
+                                                help="Type of key used to sign blob",
+                                                type=str, required=True)
+
         arg_utils.add_prefixed_argument(parser, "sign_key_cm_rotpk", prefix,
                                                 help="CM ROTPK to use when embedding key in bundle",
                                                 type=int, required=False)
@@ -103,6 +107,7 @@ def parse_args(args : argparse.Namespace,
         out = arg_utils.parse_args_automatically(args, ["provisioning_message_config"], prefix)
 
     out |= arg_utils.parse_args_automatically(args, ["valid_lcs", "tp_mode", "sp_mode",
+                                                     "sign_key_type",
                                                      "sign_key_cm_rotpk", "soc_uid", "version",
                                                      "encrypt_code_and_data",
                                                      "encrypt_secret_values"], prefix)
@@ -162,6 +167,7 @@ class Provisioning_message_config:
 def get_blob_details(provisioning_message_config : Provisioning_message_config,
                      encrypt_code_and_data : C_enum,
                      encrypt_secret_values : C_enum,
+                     sign_key_type : str,
                      sign_key_cm_rotpk : int,
                      encrypt_alg : str = None,
                      sign_alg : str = None,
@@ -180,24 +186,29 @@ def get_blob_details(provisioning_message_config : Provisioning_message_config,
     details_val |= (val & int(provisioning_message_config.RSE_PROVISIONING_BLOB_DETAILS_SECRET_VALUES_DECRYPTION_MASK, 0)) \
                    << int(provisioning_message_config.RSE_PROVISIONING_BLOB_DETAILS_SECRET_VALUES_DECRYPTION_OFFSET, 0)
 
-    if sign_key_cm_rotpk is not None:
+    if sign_key_type == "CM_ROTPK" or sign_key_type == "PREVIOUS_BLOB":
         val = provisioning_message_config.RSE_PROVISIONING_BLOB_SIGNATURE_ROTPK_NOT_IN_ROM.get_value()
-    elif sign_and_encrypt_alg and sign_and_encrypt_alg == "AES_CCM":
+    elif sign_key_type == "KRTL_DERIVATIVE":
         val = provisioning_message_config.RSE_PROVISIONING_BLOB_SIGNATURE_KRTL_DERIVATIVE.get_value()
-    elif sign_alg and sign_alg == "ECDSA":
+    elif sign_key_type == "IN_ROM":
         val = provisioning_message_config.RSE_PROVISIONING_BLOB_SIGNATURE_ROTPK_IN_ROM.get_value()
     else:
-        assert False, "Signature algorithm cannot be represented by blob header"
+        assert False, f"Invalid sign_key_type: {sign_key_type}"
     details_val |= (val & int(provisioning_message_config.RSE_PROVISIONING_BLOB_DETAILS_SIGNATURE_MASK, 0)) \
                    << int(provisioning_message_config.RSE_PROVISIONING_BLOB_DETAILS_SIGNATURE_OFFSET, 0)
 
-    if sign_key_cm_rotpk is not None:
-        details_val |= (provisioning_message_config.RSE_PROVISIONING_BLOB_DETAILS_NON_ROM_PK_TYPE_CM_ROTPK.get_value() \
-                        & int(provisioning_message_config.RSE_PROVISIONING_BLOB_DETAILS_NON_ROM_PK_TYPE_MASK, 0)) \
-                        << int(provisioning_message_config.RSE_PROVISIONING_BLOB_DETAILS_NON_ROM_PK_TYPE_OFFSET, 0)
+    if sign_key_type == "CM_ROTPK":
+        assert sign_key_cm_rotpk is not None, "Require sign_key_cm_rotpk to be set when using CM_ROTPK"
+        val = provisioning_message_config.RSE_PROVISIONING_BLOB_DETAILS_NON_ROM_PK_TYPE_CM_ROTPK.get_value()
         details_val |= (sign_key_cm_rotpk \
                         & int(provisioning_message_config.RSE_PROVISIONING_BLOB_DETAILS_CM_ROTPK_NUMBER_MASK, 0)) \
                         << int(provisioning_message_config.RSE_PROVISIONING_BLOB_DETAILS_CM_ROTPK_NUMBER_OFFSET, 0)
+    elif sign_key_type == "PREVIOUS_BLOB":
+        val = provisioning_message_config.RSE_PROVISIONING_BLOB_DETAILS_NON_ROM_PK_TYPE_PREVIOUS_BLOB.get_value()
+    else:
+        val = 0
+    details_val |= (val & int(provisioning_message_config.RSE_PROVISIONING_BLOB_DETAILS_NON_ROM_PK_TYPE_MASK, 0)) \
+                    << int(provisioning_message_config.RSE_PROVISIONING_BLOB_DETAILS_NON_ROM_PK_TYPE_OFFSET, 0)
 
     if soc_uid:
         val = provisioning_message_config.RSE_PROVISIONING_BLOB_TYPE_PERSONALIZED.get_value()
@@ -264,6 +275,7 @@ def get_data_to_encrypt_and_sign(provisioning_message_config : Provisioning_mess
                                  encrypt_code_and_data : C_enum,
                                  encrypt_secret_values : C_enum,
                                  version : int,
+                                 sign_key_type : str,
                                  sign_key_cm_rotpk : int,
                                  sign_and_encrypt_kwargs : dict,
                                  data : bytes = bytes(0),
@@ -312,6 +324,7 @@ def get_data_to_encrypt_and_sign(provisioning_message_config : Provisioning_mess
     metadata = get_blob_details(provisioning_message_config=provisioning_message_config,
                                 encrypt_code_and_data=encrypt_code_and_data,
                                 encrypt_secret_values=encrypt_secret_values,
+                                sign_key_type=sign_key_type,
                                 sign_key_cm_rotpk=sign_key_cm_rotpk,
                                 soc_uid=soc_uid, **sign_and_encrypt_kwargs)
     message.blob.metadata.set_value(metadata)
@@ -319,7 +332,7 @@ def get_data_to_encrypt_and_sign(provisioning_message_config : Provisioning_mess
     purpose = get_blob_purpose(provisioning_message_config=provisioning_message_config, **kwargs)
     message.blob.purpose.set_value(purpose)
 
-    if sign_key_cm_rotpk is not None:
+    if sign_key_type == "CM_ROTPK":
         message.blob.public_key.set_value_from_bytes(get_blob_pubkey(**sign_and_encrypt_kwargs))
 
     plaintext = bytes(0)
@@ -338,6 +351,7 @@ def get_data_to_encrypt_and_sign(provisioning_message_config : Provisioning_mess
 
 def create_blob_message(provisioning_message_config : Provisioning_message_config,
                         sign_and_encrypt_kwargs : dict,
+                        sign_key_type : str,
                         soc_uid : bytes = None,
                         sign_key_cm_rotpk : bytes = None,
                         **kwargs : dict,
@@ -350,6 +364,7 @@ def create_blob_message(provisioning_message_config : Provisioning_message_confi
 
     plaintext, aad = get_data_to_encrypt_and_sign(provisioning_message_config,
                                                   sign_and_encrypt_kwargs=sign_and_encrypt_kwargs,
+                                                  sign_key_type=sign_key_type,
                                                   sign_key_cm_rotpk=sign_key_cm_rotpk,
                                                   soc_uid=soc_uid,
                                                   **kwargs)
