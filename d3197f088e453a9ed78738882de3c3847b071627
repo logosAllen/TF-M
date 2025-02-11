@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d57fb919_fbab4c2e",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bundle/cm_provisioning_code.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-11T22:08:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "723cc4d7_db8e8888",
+      "range": {
+        "startLine": 36,
+        "startChar": 21,
+        "endLine": 36,
+        "endChar": 29
+      },
+      "revId": "d3197f088e453a9ed78738882de3c3847b071627",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50c64bfd_bbcdd2d9",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-04T12:25:07Z",
       "side": 1,
       "message": "do we need to compute?",
+      "range": {
+        "startLine": 40,
+        "startChar": 26,
+        "endLine": 40,
+        "endChar": 47
+      },
+      "revId": "d3197f088e453a9ed78738882de3c3847b071627",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "978f1711_d1546693",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bundle/cm_provisioning_code.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-11T22:08:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "50c64bfd_bbcdd2d9",
       "range": {
         "startLine": 40,
         "startChar": 26,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1f3c086_ba9dba66",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bundle/cm_provisioning_code.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-11T22:08:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "27c1c39a_a294e2c3",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 33
+      },
+      "revId": "d3197f088e453a9ed78738882de3c3847b071627",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f770503_f58975e7",
@@ -93,6 +165,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31816851_7b08cb9b",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bundle/cm_provisioning_code.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-11T22:08:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f770503_f58975e7",
+      "range": {
+        "startLine": 204,
+        "startChar": 15,
+        "endLine": 204,
+        "endChar": 18
+      },
+      "revId": "d3197f088e453a9ed78738882de3c3847b071627",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5cb93df7_7e5d149d",
@@ -106,6 +202,30 @@
       "writtenOn": "2025-02-04T12:25:07Z",
       "side": 1,
       "message": "tfm_plat_otp_write(..) probably nicer",
+      "range": {
+        "startLine": 236,
+        "startChar": 11,
+        "endLine": 236,
+        "endChar": 14
+      },
+      "revId": "d3197f088e453a9ed78738882de3c3847b071627",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2ccfb9a_b6044eb2",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bundle/cm_provisioning_code.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-11T22:08:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cb93df7_7e5d149d",
       "range": {
         "startLine": 236,
         "startChar": 11,
