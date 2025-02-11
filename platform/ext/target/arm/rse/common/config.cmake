@@ -139,7 +139,7 @@ set(RSE_PROVISIONING_REQUIRE_AUTHENTICATION_FOR_TCI OFF   CACHE BOOL "Whether TC
 set(RSE_CM_BLOB_VERSION                     0          CACHE STRING "Version of CM blob")
 set(RSE_DM_BLOB_VERSION                     0          CACHE STRING "Version of DM blob")
 
-set(RSE_SYMMETRIC_PROVISIONING              ON         CACHE BOOL "Whether provisioning should be symmetric or asymmetric")
+set(RSE_SYMMETRIC_PROVISIONING              OFF         CACHE BOOL "Whether provisioning should be symmetric or asymmetric")
 
 if (RSE_SYMMETRIC_PROVISIONING)
     set(RSE_PROVISIONING_SIGN_ALG           AES_CCM    CACHE STRING "Algorithm used to validate blobs")
@@ -151,7 +151,7 @@ else()
     set(RSE_PROVISIONING_ENCRYPTION_ALG     AES_CTR    CACHE STRING "Algorithm used to validate blobs")
     set(RSE_PROVISIONING_ENABLE_ECDSA_SIGNATURES ON    CACHE BOOL "Allow ECDSA signatures")
     set(RSE_PROVISIONING_ASYM_CM_SIGN_KEY_TYPE   IN_ROM     CACHE STRING "Which public key to use to validate CM blob signature in async mode")
-    set(RSE_CHAINED_PROVISIONING                OFF        CACHE BOOL "Whether to use DM bundle chained provisioning flow")
+    set(RSE_CHAINED_PROVISIONING                ON        CACHE BOOL "Whether to use DM bundle chained provisioning flow")
     set(RSE_PROVISIONING_ASYM_DM_SIGN_KEY_TYPE   IN_ROM     CACHE STRING "Which public key to use to validate DM blob signature in async mode")
     if (${RSE_PROVISIONING_ASYM_DM_SIGN_KEY_TYPE} STREQUAL "CM_ROTPK")
         set(RSE_PROVISIONING_ASYM_DM_SIGN_KEY_CM_ROTPK_IDX   2       CACHE STRING "In the case of using the CM_ROTPK, the index of the key to use")
@@ -159,7 +159,7 @@ else()
 endif()
 
 if (RSE_PROVISIONING_SIGN_ALG STREQUAL ECDSA)
-    set(RSE_PROVISIONING_CURVE              P256       CACHE STRING "Curve used to validate blobs")
+    set(RSE_PROVISIONING_CURVE              P384       CACHE STRING "Curve used to validate blobs")
 
     if (RSE_PROVISIONING_CURVE STREQUAL P384)
         set(RSE_PROVISIONING_HASH_ALG           SHA384     CACHE STRING "Hash algorithm used to validate blobs")
