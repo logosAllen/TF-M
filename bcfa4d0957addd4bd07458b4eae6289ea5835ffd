@@ -22,6 +22,30 @@
       },
       "revId": "bcfa4d0957addd4bd07458b4eae6289ea5835ffd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e1603a0_7e5d07dd",
+        "filename": "tools/modules/encrypt_data.py",
+        "patchSetId": 17
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-11T22:07:29Z",
+      "side": 1,
+      "message": "I think we need to wait for Raef to clarify this. I will add a note in the script to remind to seek clarification",
+      "parentUuid": "64d18b1c_795095be",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 59
+      },
+      "revId": "bcfa4d0957addd4bd07458b4eae6289ea5835ffd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
