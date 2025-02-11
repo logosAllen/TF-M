@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22b8f971_a1251293",
+        "filename": "platform/ext/target/arm/rse/common/rse_rotpk_revocation.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-11T22:13:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d996fa11_e09257e2",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 7
+      },
+      "revId": "963c25f5eaff22c94ae7281e76cbfb511f9bb150",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4515b4b_52772108",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4c88499_043da511",
+        "filename": "platform/ext/target/arm/rse/common/rse_rotpk_revocation.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-11T22:13:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f4515b4b_52772108",
+      "range": {
+        "startLine": 68,
+        "startChar": 71,
+        "endLine": 68,
+        "endChar": 73
+      },
+      "revId": "963c25f5eaff22c94ae7281e76cbfb511f9bb150",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4255cd05_6c2dfeed",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-02-04T13:59:21Z",
       "side": 1,
       "message": "we are probably missing a return err in case zero_count \u003d\u003d 0",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 1
+      },
+      "revId": "963c25f5eaff22c94ae7281e76cbfb511f9bb150",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "753a2980_1b6a0299",
+        "filename": "platform/ext/target/arm/rse/common/rse_rotpk_revocation.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-11T22:13:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4255cd05_6c2dfeed",
       "range": {
         "startLine": 101,
         "startChar": 0,
