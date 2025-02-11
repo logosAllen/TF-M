@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5be39177_bf052d63",
+        "filename": "platform/ext/target/arm/rse/common/otp_lcm.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-11T22:13:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6b45015_f25ad227",
+      "range": {
+        "startLine": 614,
+        "startChar": 148,
+        "endLine": 614,
+        "endChar": 149
+      },
+      "revId": "328a925ebf1a41fdcda3fcdb5a875bfe08017ab3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b46956d3_246c06e4",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-04T13:46:09Z",
       "side": 1,
       "message": "can be void?",
+      "range": {
+        "startLine": 35,
+        "startChar": 7,
+        "endLine": 35,
+        "endChar": 26
+      },
+      "revId": "328a925ebf1a41fdcda3fcdb5a875bfe08017ab3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5db516ca_b609eee3",
+        "filename": "platform/ext/target/arm/rse/common/rse_zero_count.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-11T22:13:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b46956d3_246c06e4",
       "range": {
         "startLine": 35,
         "startChar": 7,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59809c6d_2349c494",
+        "filename": "platform/ext/target/arm/rse/common/rse_zero_count.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-11T22:13:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8a0193ed_9bdea7e1",
+      "range": {
+        "startLine": 40,
+        "startChar": 7,
+        "endLine": 40,
+        "endChar": 38
+      },
+      "revId": "328a925ebf1a41fdcda3fcdb5a875bfe08017ab3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3397c7ef_75a9687f",
@@ -93,6 +165,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71ff8382_f8432eaf",
+        "filename": "platform/ext/target/arm/rse/common/rse_zero_count.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-11T22:13:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3397c7ef_75a9687f",
+      "range": {
+        "startLine": 85,
+        "startChar": 13,
+        "endLine": 85,
+        "endChar": 29
+      },
+      "revId": "328a925ebf1a41fdcda3fcdb5a875bfe08017ab3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1533937_39884f77",
@@ -106,6 +202,30 @@
       "writtenOn": "2025-02-04T13:46:09Z",
       "side": 1,
       "message": "indentation\nsame below please",
+      "range": {
+        "startLine": 114,
+        "startChar": 67,
+        "endLine": 114,
+        "endChar": 68
+      },
+      "revId": "328a925ebf1a41fdcda3fcdb5a875bfe08017ab3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e901236_8dfdf924",
+        "filename": "platform/ext/target/arm/rse/common/rse_zero_count.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-11T22:13:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e1533937_39884f77",
       "range": {
         "startLine": 114,
         "startChar": 67,
