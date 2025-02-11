@@ -22,6 +22,30 @@
       },
       "revId": "a754a3d955c2b8f21c2a6173b6331bf2fead9e05",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38cc1848_ec600269",
+        "filename": "bl1/bl1_2/main.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-11T22:10:01Z",
+      "side": 1,
+      "message": "it\u0027s defensive programming to catch glitch attacks that might skip the entering of the boot_platform_error_state() function",
+      "parentUuid": "39f933e8_0cc2ffdd",
+      "range": {
+        "startLine": 461,
+        "startChar": 8,
+        "endLine": 461,
+        "endChar": 33
+      },
+      "revId": "a754a3d955c2b8f21c2a6173b6331bf2fead9e05",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
