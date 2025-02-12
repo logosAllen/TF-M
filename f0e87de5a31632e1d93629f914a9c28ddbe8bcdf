@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6906c01_cfa80e7b",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bl1_provisioning.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-02-12T09:27:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e9db9c59_6c5ff26b",
+      "range": {
+        "startLine": 90,
+        "startChar": 83,
+        "endLine": 90,
+        "endChar": 87
+      },
+      "revId": "f0e87de5a31632e1d93629f914a9c28ddbe8bcdf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5c47099_72fca974",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "No, it uses the new function defined above which just adds the blob argument but keep the underlying call the same",
       "parentUuid": "d5c47099_72fca974",
+      "range": {
+        "startLine": 135,
+        "startChar": 21,
+        "endLine": 135,
+        "endChar": 30
+      },
+      "revId": "f0e87de5a31632e1d93629f914a9c28ddbe8bcdf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "288bfc90_c21501c6",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bl1_provisioning.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-02-12T09:27:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a0003af6_fb46dbf5",
       "range": {
         "startLine": 135,
         "startChar": 21,
