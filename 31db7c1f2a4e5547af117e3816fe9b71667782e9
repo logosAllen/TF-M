@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74469935_0516d609",
+        "filename": "platform/ext/target/arm/rse/common/bl1/boot_hal_bl1_2.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-02-12T10:02:15Z",
+      "side": 1,
+      "message": "may need to include rse_otp_layout.h and rse_otp_dev.h",
+      "range": {
+        "startLine": 206,
+        "startChar": 57,
+        "endLine": 206,
+        "endChar": 92
+      },
+      "revId": "31db7c1f2a4e5547af117e3816fe9b71667782e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
