@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "562476e9_8f420d0d",
+        "filename": "platform/ext/target/arm/rse/common/rse_zero_count.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-12T15:30:47Z",
+      "side": 1,
+      "message": "aren\u0027t we changing the meaning of this parameter? i.e. it was supposed to return an output parameter to the caller, but now it\u0027s just not used at all (i.e. inside this function it\u0027s used as a pointer but it\u0027s not visible to the caller of this function as this is passed by value)",
+      "range": {
+        "startLine": 21,
+        "startChar": 45,
+        "endLine": 21,
+        "endChar": 73
+      },
+      "revId": "44c6de834db2355cf2b33458080d673265f86182",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
