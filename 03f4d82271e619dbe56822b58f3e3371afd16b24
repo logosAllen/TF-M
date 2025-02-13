@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e345d36e_5c9845b9",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bl1_provisioning.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-13T11:30:34Z",
+      "side": 1,
+      "message": "I know it\u0027s unrelated to your change, but could you add a\n\n`/* FixMe: Check for dummy key must be implemented */`\n\nto make it clearer at first read of this source file",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 1
+      },
+      "revId": "03f4d82271e619dbe56822b58f3e3371afd16b24",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
