@@ -22,6 +22,30 @@
       },
       "revId": "03f4d82271e619dbe56822b58f3e3371afd16b24",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b16c27c9_77a926c1",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bl1_provisioning.c",
+        "patchSetId": 12
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-02-13T12:21:48Z",
+      "side": 1,
+      "message": "Addressed in https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/35447/1",
+      "parentUuid": "e345d36e_5c9845b9",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 1
+      },
+      "revId": "03f4d82271e619dbe56822b58f3e3371afd16b24",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
