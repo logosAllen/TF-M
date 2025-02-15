@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87617def_c36c9601",
+        "filename": "secure_fw/spm/core/spm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-15T12:56:31Z",
+      "side": 1,
+      "message": "should force to UINT32_MAX to avoid the size of this type being dependent on compiler specifics",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 25
+      },
+      "revId": "2da5d0212245609fe9c3ba0917bd090b6ebf6869",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
