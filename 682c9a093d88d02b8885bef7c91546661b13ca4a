@@ -16,6 +16,24 @@
       "message": "I think since we rely on the upstream t_cose repo, we can remove the COSE_Mac0 related details from this doc.\n\nAFAIK we do not have as many details about COSE_Sign1 in case of asymmetric attetsation.",
       "revId": "682c9a093d88d02b8885bef7c91546661b13ca4a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9f0e56b_aa49fb0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2025-02-17T09:23:09Z",
+      "side": 1,
+      "message": "Thanks! Will do in a follow up patch.",
+      "parentUuid": "fa16316d_589e65fc",
+      "revId": "682c9a093d88d02b8885bef7c91546661b13ca4a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
