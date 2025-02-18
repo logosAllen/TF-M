@@ -120,7 +120,6 @@ enum tfm_plat_err_t tfm_plat_provisioning_perform(void)
 #ifdef RSE_PROVISIONING_ENABLE_ECDSA_SIGNATURES
         .get_rotpk = provisioning_rotpk_get,
 #endif
-        .blob_is_chainloaded = false,
     };
 
     if (provisioning_message->header.data_length == 0) {

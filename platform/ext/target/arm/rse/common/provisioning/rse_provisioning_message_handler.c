@@ -113,13 +113,6 @@ static bool is_sp_mode_required_for_blob(const struct rse_provisioning_message_b
             == RSE_PROVISIONING_BLOB_REQUIRES_SP_MODE_ENABLED);
 }
 
-static bool is_blob_chainloaded(const struct rse_provisioning_message_blob_t *blob)
-{
-    return (((blob->purpose >> RSE_PROVISIONING_BLOB_PURPOSE_SEQUENCING_OFFSET)
-            & RSE_PROVISIONING_BLOB_PURPOSE_SEQUENCING_MASK)
-            == RSE_PROVISIONING_BLOB_CHAINED);
-}
-
 static inline bool is_blob_personalized(const struct rse_provisioning_message_blob_t *blob)
 {
     return (((blob->metadata >> RSE_PROVISIONING_BLOB_DETAILS_PERSONALIZATION_OFFSET)
@@ -634,11 +627,6 @@ enum tfm_plat_err_t default_blob_handler(const struct rse_provisioning_message_b
     if (is_sp_mode_required_for_blob(blob) != (sp_mode_enabled == LCM_TRUE)) {
         FATAL_ERR(TFM_PLAT_ERR_PROVISIONING_INVALID_SP_MODE);
         return TFM_PLAT_ERR_PROVISIONING_INVALID_SP_MODE;
-    }
-
-    if (is_blob_chainloaded(blob) != blob_ctx->blob_is_chainloaded) {
-        FATAL_ERR(TFM_PLAT_ERR_PROVISIONING_INVALID_BLOB_SEQUENCING);
-        return TFM_PLAT_ERR_PROVISIONING_INVALID_BLOB_SEQUENCING;
     }
 
     if (is_blob_personalized(blob)) {
