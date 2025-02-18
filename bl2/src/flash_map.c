@@ -165,6 +165,10 @@ int flash_area_read(const struct flash_area *area, uint32_t off, void *dst,
         ret = DRV_FLASH_AREA(area)->ReadData(area->fa_off + aligned_off,
                                              temp_buffer,
                                              1);
+
+        /* CMSIS ARM_FLASH_ReadData can return the number of data items read or
+         * Status Error Codes which are negative for failures.
+         */
         if (ret < 0) {
             return ret;
         }
@@ -208,14 +212,7 @@ int flash_area_read(const struct flash_area *area, uint32_t off, void *dst,
         }
     }
 
-    /* CMSIS ARM_FLASH_ReadData can return the number of data items read or
-     * Status Error Codes which are negative for failures.
-     */
-    if (ret < 0) {
-        return ret;
-    } else {
-        return 0;
-    }
+    return 0;
 }
 
 /* Writes `len` bytes of flash memory at `off` from the buffer at `src`.
