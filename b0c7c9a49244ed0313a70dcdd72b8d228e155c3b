@@ -94,6 +94,30 @@
       },
       "revId": "b0c7c9a49244ed0313a70dcdd72b8d228e155c3b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf686953_f7a97cb5",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_drbg_hash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-02-18T11:46:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2e2a7daf_72e1b4e2",
+      "range": {
+        "startLine": 199,
+        "startChar": 16,
+        "endLine": 199,
+        "endChar": 31
+      },
+      "revId": "b0c7c9a49244ed0313a70dcdd72b8d228e155c3b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
