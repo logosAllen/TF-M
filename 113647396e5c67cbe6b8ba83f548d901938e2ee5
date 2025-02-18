@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8793b295_0c3b4c76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001558
+      },
+      "writtenOn": "2025-02-18T23:16:47Z",
+      "side": 1,
+      "message": "Failed testcase is here:\nhttps://ci-builds.trustedfirmware.org/static-files/47BkYiq2naB7Le9DZxcIBdsj4-j2DShFUhIFot8AiCIxNzM5OTIwNDA4ODM0Ojk6YW5vbnltb3VzOmpvYi90Zi1tLWJ1aWxkLWFuZC10ZXN0LzEyMzQxL2FydGlmYWN0/cfgs/2660157_stm32h573i_dk_ARMCLANG_2_RegS_RegNS_Release_BL2_1836517_stm32h573i-dk/target_log.txt\nSince this change only touches `CMAKE_INSTALL_MESSAGE`, I\u0027m not sure how the failure can be related to this PR.",
+      "revId": "113647396e5c67cbe6b8ba83f548d901938e2ee5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
