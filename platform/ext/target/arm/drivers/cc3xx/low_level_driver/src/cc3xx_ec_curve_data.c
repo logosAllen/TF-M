@@ -132,6 +132,10 @@ const cc3xx_ec_curve_data_t secp_384_r1 = {
                     0xB5F0B8C0, 0xE9DA3113, 0x289A147C, 0xF8F41DBD,
                     0x9292DC29, 0x5D9E98BF, 0x96262C6F, 0x3617DE4A},
 
+    /* Example: Order is FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFC7634D81F4372DDF581A0DB248B0A77AECEC196ACCC52973, when
+     * stored in Little Endian on the PKA register it would start from LSB: 0x73, 0x29, 0xC5, 0xCC
+     * but the processor is LE itself hence as a word it must store the first 4 bytes as 0xCCC52973
+     */
     .order = {0xCCC52973, 0xECEC196A, 0x48B0A77A, 0x581A0DB2,
               0xF4372DDF, 0xC7634D81, 0xFFFFFFFF, 0xFFFFFFFF,
               0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF},
