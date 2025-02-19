@@ -433,6 +433,62 @@ int32_t bl1_derive_key(enum tfm_bl1_key_id_t key_id, const uint8_t *label,
     return TFM_PLAT_ERR_SUCCESS;
 }
 
+int32_t bl1_derive_key_ecc(enum tfm_bl1_key_id_t key_id, const uint8_t *label,
+                           size_t label_length, const uint8_t *context,
+                           size_t context_length, uint8_t *output_key,
+                           size_t output_size, enum tfm_bl1_ecdsa_curve_t curve)
+{
+    cc3xx_err_t cc_err = CC3XX_ERR_INVALID_ARGUMENT;
+    const cc3xx_ec_curve_id_t cc_curve = bl1_curve_to_cc3xx_curve(curve);
+    cc3xx_pka_reg_id_t private_key_reg;
+    cc3xx_pka_reg_id_t order_reg;
+    const cc3xx_ec_curve_data_t *curve_data = cc3xx_lowlevel_ec_get_curve_data(cc_curve);
+    int32_t ret;
+    bool valid = false; /* Indicates if the private key has been validated */
+
+    /* Validate the output_key buffer to be big enough */
+    if (output_size < curve_data->modulus_size) {
+        return cc_err;
+    }
+
+    /* If context is not-NULL it must have a non-zero length */
+    if ((context != NULL) && (context_length == 0)) {
+        return cc_err;
+    }
+
+    /* Prepare the PKA engine for the validation of the private key */
+    cc3xx_lowlevel_pka_init(curve_data->register_size);
+    order_reg = cc3xx_lowlevel_pka_allocate_reg();
+    cc3xx_lowlevel_pka_write_reg(order_reg, curve_data->order,
+                                 curve_data->modulus_size);
+    private_key_reg = cc3xx_lowlevel_pka_allocate_reg();
+
+    ret = bl1_derive_key(key_id, label, label_length,
+                         context, context_length,
+                         output_key, curve_data->modulus_size);
+    if (ret != TFM_PLAT_ERR_SUCCESS) {
+        goto cleanup;
+    }
+
+    cc3xx_lowlevel_pka_write_reg_swap_endian(
+        private_key_reg, output_key, curve_data->modulus_size);
+
+    /* Rejection sampling as per FIPS 186-5 A.2.2, or
+     * NIST SP800-56Ar3 5.6.1.1.4
+     */
+    if (cc3xx_lowlevel_pka_less_than(private_key_reg, order_reg) &&
+        cc3xx_lowlevel_pka_greater_than_si(private_key_reg, 0)) {
+        ret = CC3XX_ERR_SUCCESS;
+    } else {
+        ret = CC3XX_ERR_ECDSA_INVALID_KEY;
+    }
+
+cleanup:
+    cc3xx_lowlevel_pka_uninit();
+
+    return ret;
+}
+
 fih_int bl1_ecdsa_verify(enum tfm_bl1_ecdsa_curve_t curve,
                          uint8_t *key, size_t key_size,
                          const uint8_t *hash,
