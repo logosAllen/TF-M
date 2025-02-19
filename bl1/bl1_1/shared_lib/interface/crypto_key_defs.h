@@ -27,6 +27,16 @@ extern "C" {
 #define BL2_ENCRYPTION_KEY_SIZE (32)
 #endif /* BL2_ENCRYPTION_KEY_SIZE */
 
+/**
+ * @brief Size in bytes of the required buffer output to perform
+ *        ECC key derivation in BL1
+ */
+#define ECC_DERIVATION_OUTPUT_SIZE (48)
+
+/**
+ * @brief Key IDs associated to usable keys by BL1
+ *
+ */
 enum tfm_bl1_key_id_t {
     TFM_BL1_KEY_HUK,
     TFM_BL1_KEY_GUK,

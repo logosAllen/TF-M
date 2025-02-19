@@ -118,3 +118,45 @@ def derive_symmetric_key(input_key: bytes,
         input_key, context, label_bytes, length, **kdf_args)
 
     return output_key
+
+
+# Curve Parameters
+CURVES = {
+    "P-256": {  # secp256r1
+        "order": int("FFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551", 16),
+        "key_size": 256,  # Bits
+    },
+    "P-384": {  # secp384r1
+        "order": int("FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFC7634D81F4372DDF581A0DB248B0A77AECEC196ACCC52973", 16),
+        "key_size": 384,  # Bits
+    }
+}
+
+
+def derive_ecc_key(input_key: bytes,
+                   context: bytes,
+                   label: str,
+                   length: int = 48,
+                   curve: str = "P-256",
+                   **kdf_args: dict
+                   ):
+    """
+    Derives an ECC key following recommendation of FIPS 186-5 A.2.1
+
+    Args:
+        input_key (bytes): Input secret key material for derivation
+        context (bytes): Context bytes
+        label (str): Label string
+        length (int, optional): _description_. Defaults to 48.
+        curve (str, optional): _description_. Defaults to "P-256".
+    """
+
+    if curve not in CURVES:
+        raise ValueError("Unsupported curve. Choose either 'P-256' or 'P-384'.")
+
+    # Derive a key using SP 800-108 with AES-CMAC as PRF in Counter mode.
+    # The default length of 48 bytes is enough for curves up to P-384
+    derived_key = derive_symmetric_key(input_key, context, label, length)
+
+    # Perform modular reduction using the desired curve order
+    return int.from_bytes(derived_key, byteorder="big") % CURVES[curve]["order"]
