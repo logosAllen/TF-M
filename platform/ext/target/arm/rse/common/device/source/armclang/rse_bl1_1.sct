@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2023 Arm Limited. All rights reserved.
+ * Copyright (c) 2017-2025 Arm Limited. All rights reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -57,5 +57,15 @@ LR_CODE BL1_1_CODE_START {
     }
 
     BL1_2_ER_DATA_LIMIT BL1_2_DATA_START + BL1_2_DATA_SIZE EMPTY 0x0 {
+    }
+
+    /* Data required to be persistent across
+     * BL1_1 resets. Note that this section
+     * is marked as UNINIT and therefore variables
+     * placed in this section cannot be statically
+     * initialised
+     */
+    ER_PERSISTENT BL1_1_PERSISTENT_DATA_START BL1_1_PERSISTENT_DATA_SIZE UNINIT {
+        *(.persistent_data*)
     }
 }
