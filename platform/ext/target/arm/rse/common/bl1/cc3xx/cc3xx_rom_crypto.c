@@ -433,6 +433,63 @@ int32_t bl1_derive_key(enum tfm_bl1_key_id_t key_id, const uint8_t *label,
     return TFM_PLAT_ERR_SUCCESS;
 }
 
+int32_t bl1_derive_key_ecc(enum tfm_bl1_key_id_t key_id, const uint8_t *label,
+                           size_t label_length, const uint8_t *context,
+                           size_t context_length, uint32_t *output_key,
+                           size_t output_size, enum tfm_bl1_ecdsa_curve_t curve)
+{
+    cc3xx_err_t cc_err;
+    const cc3xx_ec_curve_id_t cc_curve = bl1_curve_to_cc3xx_curve(curve);
+    cc3xx_pka_reg_id_t private_key_reg;
+    cc3xx_pka_reg_id_t order_reg, barrett_tag;
+    const cc3xx_ec_curve_data_t *curve_data = cc3xx_lowlevel_ec_get_curve_data(cc_curve);
+    int32_t ret;
+
+    /* Generating 384 bits of data which is enough, after reduction, for
+     * a valid private key up to curve P-384 as per FIPS 186-5 A.2.1
+     * recommendation, i.e. to have negligible bias after reduction
+     */
+    if (output_size < ECC_DERIVATION_OUTPUT_SIZE) {
+        return TFM_PLAT_ERR_ROM_CRYPTO_ECC_DERIVATION_BUFFER_TOO_SMALL;
+    }
+
+    ret = bl1_derive_key(key_id, label, label_length,
+                         context, context_length,
+                         output_key, ECC_DERIVATION_OUTPUT_SIZE);
+    if (ret != TFM_PLAT_ERR_SUCCESS) {
+        return ret;
+    }
+
+    cc3xx_lowlevel_pka_init(ECC_DERIVATION_OUTPUT_SIZE);
+
+    private_key_reg = cc3xx_lowlevel_pka_allocate_reg();
+    order_reg = cc3xx_lowlevel_pka_allocate_reg();
+    barrett_tag = cc3xx_lowlevel_pka_allocate_reg();
+
+    cc3xx_lowlevel_pka_write_reg(
+        barrett_tag, curve_data->barrett_tag, curve_data->barrett_tag_size);
+
+    cc3xx_lowlevel_pka_write_reg(
+        order_reg, curve_data->order, curve_data->modulus_size);
+
+    /* The derived key is treated as a number hence when storing
+     * it in the PKA as LE we need to swap the endianess of the
+     * memory buffer that holds the key when writing it
+     */
+    cc3xx_lowlevel_pka_write_reg_swap_endian(
+        private_key_reg, output_key, ECC_DERIVATION_OUTPUT_SIZE);
+
+    cc3xx_lowlevel_pka_set_modulus(order_reg, false, barrett_tag);
+
+    cc3xx_lowlevel_pka_reduce(private_key_reg);
+
+    cc3xx_lowlevel_pka_read_reg_swap_endian(private_key_reg, output_key, ECC_DERIVATION_OUTPUT_SIZE);
+
+    cc3xx_lowlevel_pka_uninit();
+
+    return TFM_PLAT_ERR_SUCCESS;
+}
+
 fih_int bl1_ecdsa_verify(enum tfm_bl1_ecdsa_curve_t curve,
                          uint8_t *key, size_t key_size,
                          const uint8_t *hash,
