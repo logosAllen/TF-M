@@ -139,7 +139,7 @@ int32_t bl1_aes_256_ctr_decrypt(enum tfm_bl1_key_id_t key_id,
  *        platform capabilities. For example, it can be KDF in counter mode as per
  *        NIST SP800-108 with AES-CMAC used as PRF
  *
- * @param[in]  input_key      Input secret key from which to derive material
+ * @param[in]  key_id         ID of the input key from which to derive material
  * @param[in]  label          Label to associated to the derivation. NULL terminated string
  * @param[in]  label_length   Size in bytes of the string comprising of the terminator
  * @param[in]  context        Context bytes to associate to the derivation
@@ -149,10 +149,37 @@ int32_t bl1_aes_256_ctr_decrypt(enum tfm_bl1_key_id_t key_id,
  *
  * @return int32_t 0 on success, non-zero on error
  */
-int32_t bl1_derive_key(enum tfm_bl1_key_id_t input_key, const uint8_t *label,
+int32_t bl1_derive_key(enum tfm_bl1_key_id_t key_id, const uint8_t *label,
                        size_t label_length, const uint8_t *context,
                        size_t context_length, uint8_t *output_key,
                        size_t output_length);
+/**
+ * @brief Derives an ECC (private) key from the specified curve. The key derivation
+ *        procedure is based on \ref bl1_derive_key and modular reduction with the
+ *        desired curve order
+ *
+ * @note  It adopt the recommendation for ECC private key generation as described in
+ *        FIPS 186-5 A.2.1
+ *
+ * @param[in]  key_id         ID of the input key from which to derive material
+ * @param[in]  label          Label to associated to the derivation. NULL terminated string
+ * @param[in]  label_length   Size in bytes of the string comprising of the terminator
+ * @param[in]  context        Context bytes to associate to the derivation
+ * @param[in]  context_length Size in bytes of the \p context parameter
+ * @param[out] output_key     Derived key material, naturally encoded as a Big Endian number
+ * @param[in]  output_size    Size in bytes of the \p output_key parameter. It must at least
+ *                            48 bytes, to accomodate enough bytes for rendering the reduction
+ *                            bias negligible. 48 bytes is enough up to P-384 key generation
+ * @param[in]  curve          Curve for which we want to derive a private key, of type
+ *                            \ref tfm_bl1_ecdsa_curve_t
+ *
+ * @return int32_t 0                           on success
+ *                 CC3XX_ERR_INVALID_ARGUMENT  buffer sizes are invalid
+ */
+int32_t bl1_derive_key_ecc(enum tfm_bl1_key_id_t key_id, const uint8_t *label,
+                           size_t label_length, const uint8_t *context,
+                           size_t context_length, uint8_t *output_key,
+                           size_t output_size, enum tfm_bl1_ecdsa_curve_t curve);
 /**
  * @brief Verifies that the provided signature is a valid signature of the input
  *        hash using ECDSA and the selected curve
