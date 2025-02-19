@@ -1,5 +1,5 @@
 ;/*
-; * Copyright (c) 2021-2024 Arm Limited. All rights reserved.
+; * Copyright (c) 2021-2025 Arm Limited. All rights reserved.
 ; *
 ; * Licensed under the Apache License, Version 2.0 (the "License");
 ; * you may not use this file except in compliance with the License.
@@ -27,6 +27,7 @@ MEMORY
     FLASH  (rx)  : ORIGIN = BL1_1_CODE_START, LENGTH = BL1_1_CODE_SIZE
     SHARED (rwx) : ORIGIN = BOOT_TFM_SHARED_DATA_BASE, LENGTH = BOOT_TFM_SHARED_DATA_SIZE
     RAM    (rwx) : ORIGIN = BL1_1_DATA_START, LENGTH = BL1_1_DATA_SIZE
+    SRAM   (rw)  : ORIGIN = BL1_1_PERSISTENT_DATA_START, LENGTH = BL1_1_PERSISTENT_DATA_SIZE
 }
 
 ENTRY(Reset_Handler)
@@ -96,4 +97,15 @@ SECTIONS
     } > RAM
     __heap_start = ADDR(.heap);
     __heap_end = ADDR(.heap) + SIZEOF(.heap);
+
+    /* Data required to be persistent across
+     * BL1_1 resets. Note that this section
+     * is marked as NOLOAD and therefore variables
+     * placed in this section cannot be statically
+     * initialised
+     */
+    .persistent_data (NOLOAD) :
+    {
+        *(.persistent_data*)
+    } > SRAM
 }

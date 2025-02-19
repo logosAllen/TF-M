@@ -254,12 +254,19 @@
 #error Shared data regions size is too large to fit in BOOT_TFM_SHARED_DATA_SIZE
 #endif
 
+/* BL1_1 requires some data to persist between resets and therefore this needs
+ * to be in SRAM. Place this at the end of the VM1 region. Note that this
+ * size can be increased if necessary, but will reduce the size available
+ * for loading the provisioning bundle data */
+#define BL1_1_PERSISTENT_DATA_SIZE       (0x100)
+#define BL1_1_PERSISTENT_DATA_START      ((VM1_BASE_S + VM1_SIZE) - BL1_1_PERSISTENT_DATA_SIZE)
+
 #define PROVISIONING_BUNDLE_CODE_START   (ITCM_BASE_S)
 #define PROVISIONING_BUNDLE_CODE_SIZE    (ITCM_SIZE)
 #define PROVISIONING_BUNDLE_VALUES_START (BL1_2_DATA_START)
 #define PROVISIONING_BUNDLE_VALUES_SIZE  (BL1_2_DATA_SIZE)
 #define PROVISIONING_BUNDLE_DATA_START   (VM1_BASE_S)
-#define PROVISIONING_BUNDLE_DATA_SIZE    (VM1_SIZE)
+#define PROVISIONING_BUNDLE_DATA_SIZE    (VM1_SIZE - BL1_1_PERSISTENT_DATA_SIZE)
 
 /* Fixed address to use to store the current provisioning message in memory. This
  * allows for both pre-loading of the provisioning message into the memory in the
