@@ -181,6 +181,30 @@
       },
       "revId": "0a92dec857b5902a3c23d96d09a2ce77fcae13b2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7329e827_23886b0d",
+        "filename": "platform/ext/target/arm/rse/common/bl1/cc3xx/cc3xx_rom_crypto.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-20T12:18:25Z",
+      "side": 1,
+      "message": "Yes, in the new version byte0 of the context is just incremented hence the next generation will be again deterministic. This gives 256 possible re-generations between getting back a cyclic behaviour, but I believe 256 consecutive invalid generations is an impossible occurrences (i.e. it should ~100% of the cases generate a valid key on the first trial)",
+      "parentUuid": "f663c9ba_e65adebb",
+      "range": {
+        "startLine": 473,
+        "startChar": 6,
+        "endLine": 473,
+        "endChar": 21
+      },
+      "revId": "0a92dec857b5902a3c23d96d09a2ce77fcae13b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
