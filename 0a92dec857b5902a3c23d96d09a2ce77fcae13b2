@@ -16,6 +16,75 @@
       "message": "context needs to be modified adaptively to avoid deriving always the same invalid key if that happens on the first attempt",
       "revId": "0a92dec857b5902a3c23d96d09a2ce77fcae13b2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "425d477a_70194ad8",
+        "filename": "platform/ext/target/arm/rse/common/bl1/cc3xx/cc3xx_rom_crypto.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-02-20T10:52:09Z",
+      "side": 1,
+      "message": "Might silly question:\nDo we really need this? Doesn\u0027t the curve determine the private key size?  \n\nOr can we use fixed key sizes per curve type?",
+      "range": {
+        "startLine": 439,
+        "startChar": 34,
+        "endLine": 439,
+        "endChar": 47
+      },
+      "revId": "0a92dec857b5902a3c23d96d09a2ce77fcae13b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b89788ee_35cd0b7f",
+        "filename": "platform/ext/target/arm/rse/common/bl1/cc3xx/cc3xx_rom_crypto.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-02-20T10:52:09Z",
+      "side": 1,
+      "message": "What if the `output_lenght` is so big that the `output_key` will never be less than `order_reg`?",
+      "range": {
+        "startLine": 460,
+        "startChar": 41,
+        "endLine": 460,
+        "endChar": 54
+      },
+      "revId": "0a92dec857b5902a3c23d96d09a2ce77fcae13b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d1c01ce_e70562b7",
+        "filename": "platform/ext/target/arm/rse/common/bl1/cc3xx/cc3xx_rom_crypto.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-02-20T10:52:09Z",
+      "side": 1,
+      "message": "Assuming that an invaid key is derived then if `label` and `context` does not change then can we expect that the next itaration will derive a valid key?\n\nIs not better to return an error and let the caller tweak the inputs?",
+      "range": {
+        "startLine": 473,
+        "startChar": 6,
+        "endLine": 473,
+        "endChar": 21
+      },
+      "revId": "0a92dec857b5902a3c23d96d09a2ce77fcae13b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
