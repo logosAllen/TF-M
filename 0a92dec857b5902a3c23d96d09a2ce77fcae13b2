@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b2962f1_10924a25",
+        "filename": "platform/ext/target/arm/rse/common/bl1/cc3xx/cc3xx_rom_crypto.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-20T11:48:03Z",
+      "side": 1,
+      "message": "you\u0027re right, the size of the output is determined here by the curve, i.e. no need to expose this to the caller of the _ecc suffixed function. Will change.",
+      "parentUuid": "425d477a_70194ad8",
+      "range": {
+        "startLine": 439,
+        "startChar": 34,
+        "endLine": 439,
+        "endChar": 47
+      },
+      "revId": "0a92dec857b5902a3c23d96d09a2ce77fcae13b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b89788ee_35cd0b7f",
         "filename": "platform/ext/target/arm/rse/common/bl1/cc3xx/cc3xx_rom_crypto.c",
         "patchSetId": 3
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8e3f446_cb81ae86",
+        "filename": "platform/ext/target/arm/rse/common/bl1/cc3xx/cc3xx_rom_crypto.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-20T11:48:03Z",
+      "side": 1,
+      "message": "When I remove the possibility for the caller of the _ecc function to set the output_length arbitrarily, then that case will never be possible, i.e. 2^output_length -1 will only be slightly bigger than the order. due to how the order is defined, it\u0027s never possible that order will be \u003c 2^output_length -1",
+      "parentUuid": "b89788ee_35cd0b7f",
+      "range": {
+        "startLine": 460,
+        "startChar": 41,
+        "endLine": 460,
+        "endChar": 54
+      },
+      "revId": "0a92dec857b5902a3c23d96d09a2ce77fcae13b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1d1c01ce_e70562b7",
         "filename": "platform/ext/target/arm/rse/common/bl1/cc3xx/cc3xx_rom_crypto.c",
         "patchSetId": 3
@@ -77,6 +125,30 @@
       "writtenOn": "2025-02-20T10:52:09Z",
       "side": 1,
       "message": "Assuming that an invaid key is derived then if `label` and `context` does not change then can we expect that the next itaration will derive a valid key?\n\nIs not better to return an error and let the caller tweak the inputs?",
+      "range": {
+        "startLine": 473,
+        "startChar": 6,
+        "endLine": 473,
+        "endChar": 21
+      },
+      "revId": "0a92dec857b5902a3c23d96d09a2ce77fcae13b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96eaa83e_acad04b0",
+        "filename": "platform/ext/target/arm/rse/common/bl1/cc3xx/cc3xx_rom_crypto.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-20T11:48:03Z",
+      "side": 1,
+      "message": "yep, I figured that out this morning I forgot to increment a state variable to alter the key on next generation. I still prefer to manipulate the context directly in this call without letting the caller to play with the parameters. Note that the probability of generating an invalid key is extremely small.",
+      "parentUuid": "1d1c01ce_e70562b7",
       "range": {
         "startLine": 473,
         "startChar": 6,
