@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cc069e6_20937c0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-20T09:35:38Z",
+      "side": 1,
+      "message": "context needs to be modified adaptively to avoid deriving always the same invalid key if that happens on the first attempt",
+      "revId": "0a92dec857b5902a3c23d96d09a2ce77fcae13b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
