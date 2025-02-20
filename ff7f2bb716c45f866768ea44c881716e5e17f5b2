@@ -22,6 +22,30 @@
       },
       "revId": "ff7f2bb716c45f866768ea44c881716e5e17f5b2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "511b2f19_9284bc98",
+        "filename": "platform/ext/target/arm/rse/common/bl1/cc3xx/cc3xx_rom_crypto.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-02-20T13:19:43Z",
+      "side": 1,
+      "message": "you are right, sorry.",
+      "parentUuid": "51a3f8dc_a734c5b0",
+      "range": {
+        "startLine": 492,
+        "startChar": 12,
+        "endLine": 492,
+        "endChar": 27
+      },
+      "revId": "ff7f2bb716c45f866768ea44c881716e5e17f5b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
