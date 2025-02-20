@@ -1,7 +1,6 @@
 
 #-------------------------------------------------------------------------------
-# Copyright (c) 2023, Arm Limited. All rights reserved.
-#
+# SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
 # SPDX-License-Identifier: BSD-3-Clause
 #
 #-------------------------------------------------------------------------------
@@ -64,7 +63,7 @@ if PSA_API_TEST_INITIAL_ATTESTATION
         default 0x800
 
     choice ATTEST_TOKEN_PROFILE
-        default ATTEST_TOKEN_PROFILE_PSA_IOT_1
+        default ATTEST_TOKEN_PROFILE_PSA_2_0_0
     endchoice
 endif
 

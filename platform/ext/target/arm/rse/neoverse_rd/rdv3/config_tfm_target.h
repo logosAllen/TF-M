@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023-2024, Arm Limited. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -15,7 +15,6 @@
 #define CRYPTO_EXT_RNG                         1
 
 /* Set the initial attestation token profile */
-#undef ATTEST_TOKEN_PROFILE_PSA_IOT_1
 #undef ATTEST_TOKEN_PROFILE_PSA_2_0_0
 
 #define ATTEST_TOKEN_PROFILE_ARM_CCA           1

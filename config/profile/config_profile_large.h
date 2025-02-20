@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022-2024, Arm Limited. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -159,10 +159,9 @@
 #endif
 
 /* Set the initial attestation token profile */
-#if (!ATTEST_TOKEN_PROFILE_PSA_IOT_1) && \
-    (!ATTEST_TOKEN_PROFILE_PSA_2_0_0) && \
+#if (!ATTEST_TOKEN_PROFILE_PSA_2_0_0) && \
     (!ATTEST_TOKEN_PROFILE_ARM_CCA)
-#define ATTEST_TOKEN_PROFILE_PSA_IOT_1         1
+#define ATTEST_TOKEN_PROFILE_PSA_2_0_0         1
 #endif
 
 /* ITS Partition Configs */

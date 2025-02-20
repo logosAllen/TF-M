@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023-2024, Arm Limited. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -76,9 +76,7 @@ const struct provisioning_data_t data = {
         /* verification_service_url */
         "{{verification_service_url | indent(12)}}",
         /* attestation_profile_definition */
-        #if ATTEST_TOKEN_PROFILE_PSA_IOT_1
-        "PSA_IOT_PROFILE_1",
-#elif ATTEST_TOKEN_PROFILE_PSA_2_0_0
+#if ATTEST_TOKEN_PROFILE_PSA_2_0_0
         "tag:psacertified.org,2023:psa#tfm",
 #elif ATTEST_TOKEN_PROFILE_ARM_CCA
         "tag:arm.com,2023:cca_platform#1.0.0",

@@ -118,19 +118,9 @@ attest_add_all_sw_components(struct attest_token_encode_ctx *token_ctx)
     }
 
     if (component_cnt == 0) {
-#if ATTEST_TOKEN_PROFILE_PSA_IOT_1
-        /* Allowed to not have SW components claim, but it must be indicated
-         * that this state is intentional. In this case, include the
-         * IAT_NO_SW_COMPONENTS claim with a fixed value.
-         */
-        attest_token_encode_add_integer(token_ctx,
-                                        IAT_NO_SW_COMPONENTS,
-                                        (int64_t)NO_SW_COMPONENT_FIXED_VALUE);
-#else
         /* Mandatory to have SW components claim in the token */
         LOG_ERRFMT("[ERR][Attest] Boot record is not available\r\n");
         return PSA_ATTEST_ERR_CLAIM_UNAVAILABLE;
-#endif
     }
 
     return PSA_ATTEST_ERR_SUCCESS;
@@ -285,7 +275,7 @@ attest_add_verification_service(struct attest_token_encode_ctx *token_ctx)
 }
 #endif /* ATTEST_INCLUDE_OPTIONAL_CLAIMS */
 
-#if ATTEST_TOKEN_PROFILE_PSA_IOT_1 || ATTEST_TOKEN_PROFILE_PSA_2_0_0
+#if ATTEST_TOKEN_PROFILE_PSA_2_0_0
 /*!
  * \brief Static function to add boot seed claim to attestation token.
  *
@@ -372,7 +362,7 @@ attest_add_cert_ref_claim(struct attest_token_encode_ctx *token_ctx)
     return PSA_ATTEST_ERR_SUCCESS;
 }
 #endif /* ATTEST_INCLUDE_OPTIONAL_CLAIMS */
-#endif /* ATTEST_TOKEN_PROFILE_PSA_IOT_1 || ATTEST_TOKEN_PROFILE_PSA_2_0_0 */
+#endif /* ATTEST_TOKEN_PROFILE_PSA_2_0_0 */
 
 #if ATTEST_TOKEN_PROFILE_ARM_CCA
 /*!
@@ -593,7 +583,7 @@ static enum psa_attest_err_t attest_get_t_cose_algorithm(
     return PSA_ATTEST_ERR_SUCCESS;
 }
 
-#if ATTEST_TOKEN_PROFILE_PSA_IOT_1 || ATTEST_TOKEN_PROFILE_PSA_2_0_0
+#if ATTEST_TOKEN_PROFILE_PSA_2_0_0
     static enum psa_attest_err_t
     (*claim_query_funcs[])(struct attest_token_encode_ctx *) = {
         &attest_add_boot_seed_claim,
@@ -623,7 +613,7 @@ static enum psa_attest_err_t attest_get_t_cose_algorithm(
         &attest_add_verification_service,
 #endif
     };
-#endif
+#endif /* ATTEST_TOKEN_PROFILE_PSA_2_0_0 */
 
 /*!
  * \brief Static function to create the initial attestation token

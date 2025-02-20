@@ -160,7 +160,7 @@ Initial Attestation
 +-------------------------------------+-----------+-------------+
 |ATTEST_KEY_BITS                      | Build     |   256       |
 +-------------------------------------+-----------+-------------+
-|ATTEST_TOKEN_PROFILE                 | Component | "PSA_IOT_1" |
+|ATTEST_TOKEN_PROFILE                 | Component | "PSA_2_0_0" |
 +-------------------------------------+-----------+-------------+
 |ATTEST_INCLUDE_OPTIONAL_CLAIMS       | Component |   1         |
 +-------------------------------------+-----------+-------------+
@@ -298,6 +298,9 @@ Secure Partition Manager
 
 --------------
 
-*Copyright (c) 2022,2024, Arm Limited. All rights reserved.*
 *Copyright (c) 2023-2024 Cypress Semiconductor Corporation (an Infineon company)
 or an affiliate of Cypress Semiconductor Corporation. All rights reserved.*
+
+*SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors*
+
+*SPDX-License-Identifier: BSD-3-Clause*

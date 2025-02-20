@@ -1,6 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2024, Arm Limited. All rights reserved.
-#
+# SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
 # SPDX-License-Identifier: BSD-3-Clause
 #
 #-------------------------------------------------------------------------------
@@ -24,7 +23,7 @@ set(IMPLEMENTATION_ID "0xAA, 0xAA, 0xAA, 0xAA, 0xAA, 0xAA, 0xAA, 0xAA, \
 
 set(VERIFICATION_SERVICE_URL "www.trustedfirmware.org" CACHE STRING "")
 
-set(ATTESTATION_PROFILE_DEFINITION "PSA_IOT_PROFILE_1" CACHE STRING "")
+set(ATTESTATION_PROFILE_DEFINITION "tag:psacertified.org,2023:psa#tfm" CACHE STRING "")
 
 set(SECURE_DEBUG_PK "0xf4, 0x0c, 0x8f, 0xbf, 0x12, 0xdb, 0x78, 0x2a, \
 0xfd, 0xf4, 0x75, 0x96, 0x6a, 0x06, 0x82, 0x36, \

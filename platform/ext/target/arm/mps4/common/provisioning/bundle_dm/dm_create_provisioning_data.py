@@ -1,8 +1,7 @@
 #! /usr/bin/env python3
 #
 # -----------------------------------------------------------------------------
-# Copyright (c) 2024, Arm Limited. All rights reserved.
-#
+# SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
 # SPDX-License-Identifier: BSD-3-Clause
 #
 # -----------------------------------------------------------------------------
@@ -60,7 +59,7 @@ def get_key_hash_c_array(key_file, mcuboot_hw_key):
 @click.option('--verification_service_url', metavar='url', required=False,
               default='www.trustedfirmware.org', show_default=True)
 @click.option('--attestation_profile_definition', metavar='definition',
-              required=False, default='PSA_IOT_PROFILE_1', show_default=True)
+              required=False, default='tag:psacertified.org,2023:psa#tfm', show_default=True)
 @click.option('--secure_debug_pk', metavar='key', required=False)
 @click.option('--boot_seed', metavar='seed', required=False)
 @click.option('--certification_reference', metavar='reference',
@@ -122,7 +121,7 @@ def generate_provisioning_data_c(outfile,
         verification_service_url = "www.trustedfirmware.org"
 
     if bool(attestation_profile_definition) is False:
-        attestation_profile_definition = "PSA_IOT_PROFILE_1"
+        attestation_profile_definition = "tag:psacertified.org,2023:psa#tfm"
 
     if bool(secure_debug_pk) is False:
         secure_debug_pk = hex_to_c_array(os.urandom(32))

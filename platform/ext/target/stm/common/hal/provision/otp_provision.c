@@ -104,7 +104,7 @@ const struct flash_otp_nv_counters_region_t otp_stm_provision = {
     /* verification_service_url */
     .verification_service_url = "www.trustedfirmware.org",
     /* attestation_profile_definition */
-    .profile_definition ="PSA_IOT_PROFILE_1",
+    .profile_definition ="tag:psacertified.org,2023:psa#tfm",
 #if (MCUBOOT_SIGN_RSA_LEN == 2048)
 
     .bl2_rotpk_0 = {
