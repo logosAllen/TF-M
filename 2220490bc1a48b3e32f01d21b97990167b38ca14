@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "41ff55db_48c2195d",
+        "filename": "bl1/bl1_1/shared_lib/interface/crypto.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-20T12:48:40Z",
+      "side": 1,
+      "message": "here I am following the notation which is used by Mbed TLS / PSA Crypto APIs, where normally _size_ describes a buffer size while _length_ describes the length of the actual useful information contained in a buffer.",
+      "parentUuid": "050de9bd_e7c45295",
+      "range": {
+        "startLine": 167,
+        "startChar": 22,
+        "endLine": 167,
+        "endChar": 26
+      },
+      "revId": "2220490bc1a48b3e32f01d21b97990167b38ca14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb15c22c_ef457ecd",
         "filename": "platform/ext/target/arm/rse/common/bl1/cc3xx/cc3xx_rom_crypto.c",
         "patchSetId": 4
