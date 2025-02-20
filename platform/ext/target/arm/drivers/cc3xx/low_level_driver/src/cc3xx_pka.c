@@ -316,14 +316,12 @@ static void pka_write_reg(cc3xx_pka_reg_id_t reg_id, const uint32_t *data,
                           size_t len, bool swap_endian)
 {
     size_t idx;
+    size_t unaligned_bytes = len & (sizeof(uint32_t) - 1);
 
 #ifdef CC3XX_CONFIG_STRICT_UINT32_T_ALIGNMENT
     /* Check alignment */
     assert(((uintptr_t)data & (sizeof(uint32_t) - 1)) == 0);
 #endif
-
-    /* Check length */
-    assert((len & (sizeof(uint32_t) - 1)) == 0);
 
     /* Check slot */
     assert(reg_id < pka_reg_am_max);
@@ -345,10 +343,42 @@ static void pka_write_reg(cc3xx_pka_reg_id_t reg_id, const uint32_t *data,
         P_CC3XX->pka.memory_map[virt_reg_phys_reg[reg_id]];
     while(!P_CC3XX->pka.pka_done) {}
 
+    if (swap_endian && (unaligned_bytes > 0)) {
+        uint8_t *data_b = (uint8_t *)data;
+        uint32_t word;
+
+        for(idx = 0; idx < len / sizeof(uint32_t); idx++) {
+            size_t offset = len - 1 - idx * 4;
+            word = data_b[offset - 3] << 24 | data_b[offset - 2] << 16 |
+                   data_b[offset - 1] << 8 | data_b[offset];
+
+            P_CC3XX->pka.pka_sram_wdata = word;
+            while(!P_CC3XX->pka.pka_done) {}
+        }
+
+        /* Last unaligned word */
+        word = bswap_32(data[0]);
+        word >>= (8 * (sizeof(uint32_t) - unaligned_bytes));
+
+        P_CC3XX->pka.pka_sram_wdata = word;
+        while(!P_CC3XX->pka.pka_done) {}
+
+        return;
+    }
+
     /* Write data */
     for (idx = 0; idx < len / sizeof(uint32_t); idx++) {
         P_CC3XX->pka.pka_sram_wdata = swap_endian ? bswap_32(data[(len / sizeof(uint32_t) - 1) - idx])
                                                   : data[idx];
+        while(!P_CC3XX->pka.pka_done) {}
+    }
+
+    /* Unaligned and little endian */
+    if (unaligned_bytes > 0) {
+        uint32_t word = data[len / sizeof(uint32_t)];
+        word &= ((1 << (8 * unaligned_bytes)) - 1);
+
+        P_CC3XX->pka.pka_sram_wdata = word;
         while(!P_CC3XX->pka.pka_done) {}
     }
 }
