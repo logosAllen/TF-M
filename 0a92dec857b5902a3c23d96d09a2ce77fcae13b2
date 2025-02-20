@@ -157,6 +157,30 @@
       },
       "revId": "0a92dec857b5902a3c23d96d09a2ce77fcae13b2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f663c9ba_e65adebb",
+        "filename": "platform/ext/target/arm/rse/common/bl1/cc3xx/cc3xx_rom_crypto.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-02-20T12:06:48Z",
+      "side": 1,
+      "message": "\u003e  I still prefer to manipulate the context directly in this call without letting the caller to play with the parameters.\n\nACK for low probability. Let\u0027s assume that it derives an invalid key, and needs to manipulate the context. Does this still ensure a deterministic generation? We need to make sure that the prov blob and RSE runtime in any power cycle generate the same private key.",
+      "parentUuid": "96eaa83e_acad04b0",
+      "range": {
+        "startLine": 473,
+        "startChar": 6,
+        "endLine": 473,
+        "endChar": 21
+      },
+      "revId": "0a92dec857b5902a3c23d96d09a2ce77fcae13b2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
