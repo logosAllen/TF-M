@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "050de9bd_e7c45295",
+        "filename": "bl1/bl1_1/shared_lib/interface/crypto.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-02-20T12:25:27Z",
+      "side": 1,
+      "message": "really just a nit: might use _length postfix to be aligned with the other similar input params",
+      "range": {
+        "startLine": 167,
+        "startChar": 22,
+        "endLine": 167,
+        "endChar": 26
+      },
+      "revId": "2220490bc1a48b3e32f01d21b97990167b38ca14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb15c22c_ef457ecd",
+        "filename": "platform/ext/target/arm/rse/common/bl1/cc3xx/cc3xx_rom_crypto.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-02-20T12:25:27Z",
+      "side": 1,
+      "message": "assignment seems unnecessary",
+      "range": {
+        "startLine": 448,
+        "startChar": 26,
+        "endLine": 448,
+        "endChar": 36
+      },
+      "revId": "2220490bc1a48b3e32f01d21b97990167b38ca14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "140a638d_44a74587",
+        "filename": "platform/ext/target/arm/rse/common/bl1/cc3xx/cc3xx_rom_crypto.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-02-20T12:25:27Z",
+      "side": 1,
+      "message": "seems unused other the the assigment in this line",
+      "range": {
+        "startLine": 448,
+        "startChar": 12,
+        "endLine": 448,
+        "endChar": 20
+      },
+      "revId": "2220490bc1a48b3e32f01d21b97990167b38ca14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39607aa0_1719b5ba",
+        "filename": "platform/ext/target/arm/rse/common/bl1/cc3xx/cc3xx_rom_crypto.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-02-20T12:25:27Z",
+      "side": 1,
+      "message": "If you remove the attempt variable then might worth renaming:\n\np_context\np_context_adjust",
+      "range": {
+        "startLine": 468,
+        "startChar": 8,
+        "endLine": 468,
+        "endChar": 18
+      },
+      "revId": "2220490bc1a48b3e32f01d21b97990167b38ca14",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
