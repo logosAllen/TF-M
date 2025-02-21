@@ -22,6 +22,30 @@
       },
       "revId": "3091fab1e65980b0bce179347f3634dd0c08c96f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d709fb34_9e8999c8",
+        "filename": "platform/ext/target/arm/rse/common/device/source/gcc/rse_bl1_1.ld",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-02-21T09:55:06Z",
+      "side": 1,
+      "message": "The section itself won\u0027t require an explicit alignment but variables which live within it will need to have their standard alignment. The compiler will sort all that out for us though",
+      "parentUuid": "5ffd8a41_986eb818",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 31
+      },
+      "revId": "3091fab1e65980b0bce179347f3634dd0c08c96f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
