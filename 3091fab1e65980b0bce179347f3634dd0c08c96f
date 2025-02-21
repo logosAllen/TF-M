@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ffd8a41_986eb818",
+        "filename": "platform/ext/target/arm/rse/common/device/source/gcc/rse_bl1_1.ld",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2025-02-21T09:40:04Z",
+      "side": 1,
+      "message": "Sorry, just realised, do we need to align this?",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 31
+      },
+      "revId": "3091fab1e65980b0bce179347f3634dd0c08c96f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
