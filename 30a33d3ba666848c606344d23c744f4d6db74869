@@ -22,6 +22,30 @@
       },
       "revId": "30a33d3ba666848c606344d23c744f4d6db74869",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bcedad7_f150cbf1",
+        "filename": "platform/ext/target/arm/rse/common/bl1/cc3xx/cc3xx_rom_crypto.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-21T15:30:31Z",
+      "side": 1,
+      "message": "I was having a look into this yesterday. It\u0027s a bit tricky. RSE currently supports an option to make error codes unique, so the risk of overlapping I believe is not happening. Although returning TFM_PLAT_ERR is probably not correct. I am going to have another pass on this and amend the error codes returning by these functions. Given that this is all Crypto related, it makes sense to return CC3XX specific error codes throughout all of these APIs (the APIs above which return Mbed TLS error codes are problematic as well).",
+      "parentUuid": "f6f979e0_64da3393",
+      "range": {
+        "startLine": 489,
+        "startChar": 11,
+        "endLine": 489,
+        "endChar": 14
+      },
+      "revId": "30a33d3ba666848c606344d23c744f4d6db74869",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
