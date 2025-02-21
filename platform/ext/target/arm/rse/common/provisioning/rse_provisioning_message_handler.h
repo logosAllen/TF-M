@@ -22,6 +22,35 @@ typedef enum tfm_plat_err_t (*setup_aes_key_func_t)(const struct rse_provisionin
 typedef enum tfm_plat_err_t (*get_rotpk_func_t)(const struct rse_provisioning_message_blob_t *,
                              uint32_t **, size_t *, uint32_t **, size_t *);
 
+enum provisioning_report_type_t {
+    PROVISIONING_STATUS_REPORT_NONE = 0x0,
+    PROVISIONING_STATUS_REPORT_DCSU,
+};
+
+enum provisioning_message_status_t {
+    PROVISIONING_STATUS_SUCCESS_CONTINUE = 0x1,
+    PROVISIONING_STATUS_SUCCESS_COMPLETE,
+    PROVISIONING_STATUS_ERROR
+};
+
+enum provisioning_message_report {
+    PROVISIONING_REPORT_NO_MESSAGE = 0x0,
+    PROVISIONING_REPORT_SET_TP_MODE_PCI,
+    PROVISIONING_REPORT_SET_TP_MODE_TCI,
+    PROVISIONING_REPORT_BLOB_VALIDATED,
+    PROVISIONING_REPORT_CM_PROVISIONING_DONE,
+    PROVISIONING_REPORT_BL1_2_PROVISIONING_DONE,
+    PROVISIONING_REPORT_MANDATORY_CM_PROVISIONING_DONE,
+    PROVISIONING_REPORT_MANDATORY_EARLY_DM_PROVISIONING_DONE,
+    PROVISIONING_REPORT_OTHER_BLOB_DONE,
+};
+
+struct provisioning_message_status_report_t {
+    enum provisioning_message_status_t type;
+    enum tfm_plat_err_t status;
+    uint32_t reserved[2];
+};
+
 struct default_blob_handler_ctx_t {
     setup_aes_key_func_t setup_aes_key;
     get_rotpk_func_t get_rotpk;
@@ -39,6 +68,11 @@ struct provisioning_message_handler_config {
 
 enum tfm_plat_err_t handle_provisioning_message(const struct rse_provisioning_message_t *msg, size_t msg_size,
                                                 struct provisioning_message_handler_config *config, void *ctx);
+
+enum tfm_plat_err_t blob_handling_status_report(enum provisioning_message_status_t type,
+                                                uint32_t report);
+
+enum tfm_plat_err_t blob_provisioning_finished(void);
 
 #ifdef __cplusplus
 }

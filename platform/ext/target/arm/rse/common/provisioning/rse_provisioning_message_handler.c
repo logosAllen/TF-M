@@ -19,6 +19,7 @@
 #include "crypto.h"
 #include "tfm_plat_otp.h"
 #include "rse_otp_dev.h"
+#include "rse_provisioning_comms.h"
 
 #include <string.h>
 
@@ -533,6 +534,17 @@ static enum tfm_plat_err_t run_blob(void *code_ptr)
     return TFM_PLAT_ERR_SUCCESS;
 }
 
+enum tfm_plat_err_t blob_handling_status_report(enum provisioning_message_status_t type,
+                                                uint32_t report)
+{
+    struct provisioning_message_status_report_t status_report = {
+        .type = type,
+        .status = report,
+    };
+
+    return provisioning_comms_send_response((uint32_t *)&status_report, sizeof(status_report));
+}
+
 enum tfm_plat_err_t default_blob_handler(const struct rse_provisioning_message_blob_t *blob,
                                          size_t msg_size, const void *ctx)
 {
@@ -566,6 +578,8 @@ enum tfm_plat_err_t default_blob_handler(const struct rse_provisioning_message_b
             if (lcm_err != LCM_ERROR_NONE) {
                 return (enum tfm_plat_err_t)lcm_err;
             }
+            blob_handling_status_report(PROVISIONING_STATUS_SUCCESS_CONTINUE,
+                PROVISIONING_REPORT_SET_TP_MODE_PCI);
 #ifdef RSE_PROVISIONING_ISSUE_SELF_RESET
             tfm_hal_system_reset();
 #endif
@@ -577,6 +591,8 @@ enum tfm_plat_err_t default_blob_handler(const struct rse_provisioning_message_b
             if (lcm_err != LCM_ERROR_NONE) {
                 return (enum tfm_plat_err_t)lcm_err;
             }
+            blob_handling_status_report(PROVISIONING_STATUS_SUCCESS_CONTINUE,
+                PROVISIONING_REPORT_SET_TP_MODE_TCI);
 #ifdef RSE_PROVISIONING_ISSUE_SELF_RESET
             tfm_hal_system_reset();
 #endif
@@ -670,6 +686,8 @@ enum tfm_plat_err_t default_blob_handler(const struct rse_provisioning_message_b
     if (err != TFM_PLAT_ERR_SUCCESS) {
         return err;
     }
+    blob_handling_status_report(PROVISIONING_STATUS_SUCCESS_CONTINUE,
+                                PROVISIONING_REPORT_BLOB_VALIDATED);
 
     err = run_blob((void *)PROVISIONING_BUNDLE_CODE_START);
     if (err != TFM_PLAT_ERR_SUCCESS) {
@@ -709,4 +727,12 @@ enum tfm_plat_err_t handle_provisioning_message(const struct rse_provisioning_me
         FATAL_ERR(TFM_PLAT_ERR_PROVISIONING_MESSAGE_INVALID_TYPE);
         return TFM_PLAT_ERR_PROVISIONING_MESSAGE_INVALID_TYPE;
     }
+}
+
+enum tfm_plat_err_t blob_provisioning_finished(void)
+{
+    blob_handling_status_report(PROVISIONING_STATUS_SUCCESS_COMPLETE,
+                                PROVISIONING_REPORT_NO_MESSAGE);
+
+    INFO("Blob Finished\n");
 }
