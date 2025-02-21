@@ -46,6 +46,30 @@
       },
       "revId": "3091fab1e65980b0bce179347f3634dd0c08c96f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82d7c298_a5795010",
+        "filename": "platform/ext/target/arm/rse/common/device/source/gcc/rse_bl1_1.ld",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2025-02-21T11:00:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d709fb34_9e8999c8",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 31
+      },
+      "revId": "3091fab1e65980b0bce179347f3634dd0c08c96f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
