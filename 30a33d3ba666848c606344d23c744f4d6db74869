@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6f979e0_64da3393",
+        "filename": "platform/ext/target/arm/rse/common/bl1/cc3xx/cc3xx_rom_crypto.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-02-21T12:28:02Z",
+      "side": 1,
+      "message": "This can be a `TFM_PLAT_ERR_*` if `bl1_derive_key()` returns an error. Can it happen that the enums overlap and cause confusion?",
+      "range": {
+        "startLine": 489,
+        "startChar": 11,
+        "endLine": 489,
+        "endChar": 14
+      },
+      "revId": "30a33d3ba666848c606344d23c744f4d6db74869",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
