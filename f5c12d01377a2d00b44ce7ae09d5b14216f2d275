@@ -52,6 +52,23 @@
       "parentUuid": "5975669f_21955fd5",
       "revId": "f5c12d01377a2d00b44ce7ae09d5b14216f2d275",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c5395a6_f83f39be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2025-02-21T10:59:22Z",
+      "side": 1,
+      "message": "Also an after thought, if this chain loading will happen via resets, do we need any integrity check for keys stored in persistent data to protect against hardware transient faults in SRAM?",
+      "revId": "f5c12d01377a2d00b44ce7ae09d5b14216f2d275",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
