@@ -69,6 +69,42 @@
       "message": "Also an after thought, if this chain loading will happen via resets, do we need any integrity check for keys stored in persistent data to protect against hardware transient faults in SRAM?",
       "revId": "f5c12d01377a2d00b44ce7ae09d5b14216f2d275",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37d153d2_ac9e2d6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-02-21T11:13:27Z",
+      "side": 1,
+      "message": "Erm, I\u0027m not entirely sure how the SRAM works - I just figured that it wasn\u0027t reset when the RSE triggers a reset in this flow. We could add a magic value that we check before accessing - do you think that\u0027s required?",
+      "parentUuid": "9c5395a6_f83f39be",
+      "revId": "f5c12d01377a2d00b44ce7ae09d5b14216f2d275",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf08363d_550c03e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-02-21T11:13:27Z",
+      "side": 1,
+      "message": "Ah yes, we should add information there for all the new RSE provisioning flows. But a task for a later stage",
+      "parentUuid": "9d896191_6fb0b415",
+      "revId": "f5c12d01377a2d00b44ce7ae09d5b14216f2d275",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
