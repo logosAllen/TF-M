@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9f1cb89_0188f4f3",
+        "filename": "platform/ext/target/adi/max32657/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2025-02-23T22:07:06Z",
+      "side": 1,
+      "message": "Trailing whitespaces are not desired",
+      "range": {
+        "startLine": 44,
+        "startChar": 31,
+        "endLine": 44,
+        "endChar": 32
+      },
+      "revId": "ea91fa047519628bfc448853d1fcdbd3aeef238c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5d918fe_f2d9fea7",
+        "filename": "platform/ext/target/adi/max32657/config.cmake",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2025-02-23T22:07:06Z",
+      "side": 1,
+      "message": "Defining partitions in platforms\u0027 config.cmake disallow user to choose an alternative configurations. Presume that is intended scenario.",
+      "revId": "ea91fa047519628bfc448853d1fcdbd3aeef238c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
