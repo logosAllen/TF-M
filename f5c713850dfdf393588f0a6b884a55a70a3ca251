@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "529ee74d_0d6bbd89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2025-02-23T22:17:21Z",
+      "side": 1,
+      "message": "Presume that is a planned scenario where the platform offers a fixes set of partitions. If not then avoid defining them in the platform config.cmake.",
+      "revId": "f5c713850dfdf393588f0a6b884a55a70a3ca251",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
