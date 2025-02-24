@@ -16,6 +16,24 @@
       "message": "Can you describe why this cache disable/enable is needed?\nI assume you are running from the same flash what you are wanted to write. In this case it could be better to setup an MPU region with the right attributes (RO, XN, non-cacheable) for these regions.\nOr we have another solution in TF-M for this problem, we load the flash drivers into the RAM and setup the MPU when we are wanted to write the flash.",
       "revId": "79314312048b52d7123055ae1643e402b8cc20d7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b30681d2_444c99f3",
+        "filename": "platform/ext/target/adi/max32657/cmsis_drivers/Driver_Flash.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-24T16:23:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cf093c73_9756e240",
+      "revId": "79314312048b52d7123055ae1643e402b8cc20d7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ],
   "submitRequirementResults": []
