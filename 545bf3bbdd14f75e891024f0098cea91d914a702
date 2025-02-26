@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f7a2bd0_961dd7ce",
+        "filename": "platform/ext/target/arm/rse/common/config.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-02-26T10:16:20Z",
+      "side": 1,
+      "message": "Should this be asym? Might be better to spell out the asymmetric, just in case somebody doesn\u0027t get the abbreviation",
+      "range": {
+        "startLine": 153,
+        "startChar": 131,
+        "endLine": 153,
+        "endChar": 136
+      },
+      "revId": "545bf3bbdd14f75e891024f0098cea91d914a702",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
