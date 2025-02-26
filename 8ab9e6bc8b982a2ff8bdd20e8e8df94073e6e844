@@ -16,6 +16,24 @@
       "message": "I don\u0027t think this approach is ideal - it moves a lot of key-loading complexity into the ROM which could instead be in the blob. It also doesn\u0027t allow the chainloading blob to set policy about which blobs should be loaded, it just has to use the policy set by the original provisioning code. For example, if the chainloading blob wants to only allow debug opening, it should be able to restrict the chainloaded blob to RSE_PROVISIONING_BLOB_REQUIRES_SP_MODE_DISABLED, which can\u0027t be done using this mechanism.\n\nWhat I was envisaging was that the chainloading blob would call `handle_provisioning_msg` with a blob_ctx which had the `get_rotpk` function set to some function included in the blob (and blob_is_chainloaded set to true), which could then set the right key. This way we remove ROM complexity and the blob chainloader can optionally provide a new implementation of `handle_provisioning_message` to validate the blob however it likes\n\nThe downside of this approach is that if the chainloaded blob requires a cold reset, it\u0027ll need the chainloading blob to be input again, but from the current usecases I don\u0027t see this being needed. Do you see any issues I\u0027ve missed with this?",
       "revId": "8ab9e6bc8b982a2ff8bdd20e8e8df94073e6e844",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72c70306_bce9a2d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-02-26T10:49:06Z",
+      "side": 1,
+      "message": "Yep, I\u0027ve commented here - https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/35615/comments/31b45ee4_bf1c3414 with the issue but will re-iterate it briefly here. We cannot re-use the default_blob_handler from the first blob as it will overwrite the first blob which is currently executing. Rather than refactor and add more complexity to the standard blob handler, I determined that the easiest way to facilitate the chained flow was by adding a few simple stash/fetch functions.",
+      "parentUuid": "937cb6a2_5d2bc19c",
+      "revId": "8ab9e6bc8b982a2ff8bdd20e8e8df94073e6e844",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
