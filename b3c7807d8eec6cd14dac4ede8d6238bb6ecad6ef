@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31b45ee4_bf1c3414",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-02-26T10:29:56Z",
+      "side": 1,
+      "message": "The idea behind adding the blob_ctx-\u003eblob_is_chainloaded to the context was the the chanloader code in the blob would just call the handler with a context which had this flag set, which would then allow chainloading blobs.\n\nRemoving this check has potential security implications related to loading blobs meant to be chainloaded at the incorrect time. These are probably small, but I would need to do some more thinking to say that for certain. Could you check to see if the above approach would work for your proposed chainloading flow, and if not we can revisit this",
+      "revId": "b3c7807d8eec6cd14dac4ede8d6238bb6ecad6ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
