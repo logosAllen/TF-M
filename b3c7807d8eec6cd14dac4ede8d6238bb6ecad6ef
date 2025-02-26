@@ -16,6 +16,24 @@
       "message": "The idea behind adding the blob_ctx-\u003eblob_is_chainloaded to the context was the the chanloader code in the blob would just call the handler with a context which had this flag set, which would then allow chainloading blobs.\n\nRemoving this check has potential security implications related to loading blobs meant to be chainloaded at the incorrect time. These are probably small, but I would need to do some more thinking to say that for certain. Could you check to see if the above approach would work for your proposed chainloading flow, and if not we can revisit this",
       "revId": "b3c7807d8eec6cd14dac4ede8d6238bb6ecad6ef",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b07f03b4_3035bfbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-02-26T10:37:07Z",
+      "side": 1,
+      "message": "That was my initial intention with these patches, but the issue is that we cannot call the `default_blob_handler` function from another blob as this loads the next blob into the same location as the one currently executing. My intention with this patch and the subsequent one was that the first blob just sets the key for the next one which will then get used.\n\nA simple solution which keeps this check is just to add a function/extern variable which allows the first blob to say \u0027the next blob is chainloaded\u0027. I considered adding this but seemed a bit overkill - if you think we need it for security, then I\u0027m happy to add it back",
+      "parentUuid": "31b45ee4_bf1c3414",
+      "revId": "b3c7807d8eec6cd14dac4ede8d6238bb6ecad6ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
