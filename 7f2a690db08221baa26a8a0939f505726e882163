@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e293d0b3_bdea5322",
+        "filename": "bl1/bl1_1/shared_lib/interface/crypto.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-02-27T09:42:03Z",
+      "side": 1,
+      "message": "I think we should try to use an internal buffer for this. Probably duplicate the information from the NIST table on bias into the curve_data, and then have some macro to work out the maximum bias buffer size from the enabled curves like we do with CC3XX_EC_MAX_POINT_SIZE. This way, the caller doesn\u0027t need to know the size of the bias for (for example) P256, and can just call the function with the same buffers it\u0027d use for a keygen call.",
+      "range": {
+        "startLine": 171,
+        "startChar": 31,
+        "endLine": 172,
+        "endChar": 92
+      },
+      "revId": "7f2a690db08221baa26a8a0939f505726e882163",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8e143bd_41eac80d",
+        "filename": "platform/ext/target/arm/rse/common/bl1/cc3xx/cc3xx_rom_crypto.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-02-27T09:42:03Z",
+      "side": 1,
+      "message": "I think it would be better if we moved this into the cryptocell ECDSA layer. Deriving ECDSA keys is likely to be something we\u0027ll want to reuse in other places.\n\nI think it should be a relatively easy move, since it mostly is just calling the cc3xx APIs anyway.",
+      "range": {
+        "startLine": 436,
+        "startChar": 8,
+        "endLine": 436,
+        "endChar": 26
+      },
+      "revId": "7f2a690db08221baa26a8a0939f505726e882163",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d71dc6ec_3bc21cff",
+        "filename": "platform/ext/target/arm/rse/common/bl1/cc3xx/cc3xx_rom_crypto.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-02-27T09:42:03Z",
+      "side": 1,
+      "message": "Rather than doing this manually, it might be easier to just perform an ec_init(). Or actually I was thinking we could borrow the bottom of the current cc3xx_lowlevel_ecdsa_genkey function, make it a static function, and then have two paths into it - one with data from the TRNG, one from the KDF",
+      "range": {
+        "startLine": 468,
+        "startChar": 0,
+        "endLine": 469,
+        "endChar": 2
+      },
+      "revId": "7f2a690db08221baa26a8a0939f505726e882163",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87bdbadf_15a31f6c",
+        "filename": "platform/ext/target/arm/rse/common/bl1/cc3xx/cc3xx_rom_crypto.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-02-27T09:42:03Z",
+      "side": 1,
+      "message": "We still need a check to reject the zero key I think",
+      "range": {
+        "startLine": 478,
+        "startChar": 0,
+        "endLine": 479,
+        "endChar": 2
+      },
+      "revId": "7f2a690db08221baa26a8a0939f505726e882163",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee84019c_8d599439",
+        "filename": "tools/modules/key_derivation.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-02-27T09:42:03Z",
+      "side": 1,
+      "message": "Does the crypto library support ECC key derivation? Would be neater to use those if they have the functions and it comes out to the same results",
+      "range": {
+        "startLine": 136,
+        "startChar": 4,
+        "endLine": 136,
+        "endChar": 18
+      },
+      "revId": "7f2a690db08221baa26a8a0939f505726e882163",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
