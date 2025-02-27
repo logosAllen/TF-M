@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40a3158b_2abc9049",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_pka.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-02-27T09:14:25Z",
+      "side": 1,
+      "message": "For the aligned bytes, it\u0027d be better to continue to use a uint32_t copy. The reason is that some peripherals registers won\u0027t accept non-word writes, which memcpy sometimes generates.\n\nPlus, since this is using a memcpy for a single word write, it\u0027ll likely be more efficient. \n\nThe advantage of memcpy here would be if the cpu didn\u0027t support unaligned 32 bit accesses, and data_b was unaligned. But in that case I think our intended mechanism would be to set CC3XX_CONFIG_STRICT_UINT32_T_ALIGNMENT and then make sure the input pointers were aligned",
+      "range": {
+        "startLine": 431,
+        "startChar": 12,
+        "endLine": 431,
+        "endChar": 18
+      },
+      "revId": "93d5c531f020ac816a2ca1b184a2e25b887de087",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
