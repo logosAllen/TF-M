@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95ea3646_09cdc994",
+        "filename": "platform/ext/target/arm/corstone1000/bl1/cc312_rom_crypto.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-02-27T09:02:14Z",
+      "side": 1,
+      "message": "Just to note that we need to be careful that when a function performs a FIH_RET, that both:\n* All calls to that function use FIH_CALL\n* All return paths from that function use FIH_RET\n\nSince otherwise it\u0027d break the control flow countermeasures (assuming they ever get  enabled).\n\nBut I know there\u0027s a plan to update this file to use FIH properly, so happy to merge this one temporarily",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 2
+      },
+      "revId": "c673a083f8c5fbda38f86be6ed2e077045708f63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
