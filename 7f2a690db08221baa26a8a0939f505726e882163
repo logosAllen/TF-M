@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0280ec7_51f8e65e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-27T15:58:47Z",
+      "side": 1,
+      "message": "Ack for the comments, will go through them by tomorrow. Replied to the Python library related one.",
+      "revId": "7f2a690db08221baa26a8a0939f505726e882163",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e293d0b3_bdea5322",
@@ -106,6 +123,30 @@
       "writtenOn": "2025-02-27T09:42:03Z",
       "side": 1,
       "message": "Does the crypto library support ECC key derivation? Would be neater to use those if they have the functions and it comes out to the same results",
+      "range": {
+        "startLine": 136,
+        "startChar": 4,
+        "endLine": 136,
+        "endChar": 18
+      },
+      "revId": "7f2a690db08221baa26a8a0939f505726e882163",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ae46941_4cdceea0",
+        "filename": "tools/modules/key_derivation.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-27T15:58:47Z",
+      "side": 1,
+      "message": "I had a look into that, apparently no Python crypto library supports ECC key derivation. There is a \"cryptography.hazmat.primitives.asymmetric.ec.derive_private_key(private_value, curve)\" function but what it does, it makes a private key on the desired curve out of the private_value already, i.e. it treats that as private key without deriving from it.",
+      "parentUuid": "ee84019c_8d599439",
       "range": {
         "startLine": 136,
         "startChar": 4,
