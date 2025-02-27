@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "30fb3063_5c3c62c7",
+        "filename": "platform/ext/target/arm/rse/common/bl1/cc3xx/cc3xx_rom_crypto.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-27T16:34:53Z",
+      "side": 1,
+      "message": "Agree on moving the particular implementation to cc3xx itself. But do we want to keep the generic API for deriving ECC keys for the BL1 crypto layer? i.e. keep it in crypto.h of the interface, provide an RSE-specific implementation (from cc3xx_rom_crypto.c) that calls into the CC3XX driver, while we allow for non-CC3XX enabled platforms to still have an implementation of this, maybe through SW.",
+      "parentUuid": "f8e143bd_41eac80d",
+      "range": {
+        "startLine": 436,
+        "startChar": 8,
+        "endLine": 436,
+        "endChar": 26
+      },
+      "revId": "7f2a690db08221baa26a8a0939f505726e882163",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d71dc6ec_3bc21cff",
         "filename": "platform/ext/target/arm/rse/common/bl1/cc3xx/cc3xx_rom_crypto.c",
         "patchSetId": 25
