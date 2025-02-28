@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ff84541_e0825635",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-02-28T17:29:07Z",
+      "side": 1,
+      "message": "it basically works as in a standard psa-call",
+      "parentUuid": "9030568c_00e2488e",
+      "range": {
+        "startLine": 14,
+        "startChar": 58,
+        "endLine": 15,
+        "endChar": 51
+      },
+      "revId": "b0e0cde1cf191fdef9956e150fe91bbeefa9e78c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f184c90_55471ca3",
@@ -41,6 +65,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12dc46f2_695681e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-02-28T17:29:07Z",
+      "side": 1,
+      "message": "it\u0027s down to the NSPE implementation to place restrictions such as timeouts etc.",
+      "parentUuid": "2f184c90_55471ca3",
+      "revId": "b0e0cde1cf191fdef9956e150fe91bbeefa9e78c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "492f7c66_aa130750",
@@ -54,6 +96,24 @@
       "writtenOn": "2025-01-07T22:43:02Z",
       "side": 1,
       "message": "I think it could work in SFN backend while it requires further clarification for IPC backend.\nAfter psa_reply() completes, multiple SPs are pending. It depends on the schedule algorithm to select the next SP. The expected sequence is that function SPs are scheduled at first and NS TZ agent is the last.\nSince SPM schedule was not designed for this hybrid case, can you please double check if it still behaviors as expected in hybrid case?",
+      "revId": "b0e0cde1cf191fdef9956e150fe91bbeefa9e78c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b722700_c03f69f8",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-02-28T17:29:07Z",
+      "side": 1,
+      "message": "other changes in the patch-set enable this functionality",
+      "parentUuid": "492f7c66_aa130750",
       "revId": "b0e0cde1cf191fdef9956e150fe91bbeefa9e78c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -81,6 +141,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fa58e3f_7d8e5b0c",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-02-28T17:29:07Z",
+      "side": 1,
+      "message": "There will be other changes - not many - coming as part of the whole design. Possibly along the line if it looks to be required. I also prefer not to duplicate code.",
+      "parentUuid": "0696db83_220559d8",
+      "range": {
+        "startLine": 55,
+        "startChar": 5,
+        "endLine": 55,
+        "endChar": 39
+      },
+      "revId": "b0e0cde1cf191fdef9956e150fe91bbeefa9e78c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bf4d4ea_00c5e761",
@@ -94,6 +178,24 @@
       "writtenOn": "2025-01-06T23:08:30Z",
       "side": 1,
       "message": "I\u0027d suggest to put the number of handled messages into the output vector, rather than in the status code.\nOtherwise, it could bring in some troubles/unexpected issues.",
+      "revId": "b0e0cde1cf191fdef9956e150fe91bbeefa9e78c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "848e687c_f04252fd",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-02-28T17:29:07Z",
+      "side": 1,
+      "message": "yes that\u0027s a good idea, thanks",
+      "parentUuid": "6bf4d4ea_00c5e761",
       "revId": "b0e0cde1cf191fdef9956e150fe91bbeefa9e78c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
