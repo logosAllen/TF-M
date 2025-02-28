@@ -46,6 +46,30 @@
       },
       "revId": "c673a083f8c5fbda38f86be6ed2e077045708f63",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58b5fd85_a7bdc296",
+        "filename": "platform/ext/target/arm/corstone1000/bl1/cc312_rom_crypto.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-28T14:34:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66d8d124_4acd9c6a",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 2
+      },
+      "revId": "c673a083f8c5fbda38f86be6ed2e077045708f63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
