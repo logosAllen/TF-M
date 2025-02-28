@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "291e5ec4_2a777a22",
+        "filename": "bl1/bl1_1/shared_lib/interface/crypto.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-28T14:13:37Z",
+      "side": 1,
+      "message": "Done (will rework the CC3XX module itself to size the internal buffer properly, in a separate patch)",
+      "parentUuid": "e293d0b3_bdea5322",
+      "range": {
+        "startLine": 171,
+        "startChar": 31,
+        "endLine": 172,
+        "endChar": 92
+      },
+      "revId": "7f2a690db08221baa26a8a0939f505726e882163",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8e143bd_41eac80d",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Yeah you\u0027re right we should keep the API, which would then call the cc3xx implementation. At some point I\u0027d like to switch BL1 crypto API to use PSA, but I\u0027m not sure when we\u0027ll have time for that",
       "parentUuid": "30fb3063_5c3c62c7",
+      "range": {
+        "startLine": 436,
+        "startChar": 8,
+        "endLine": 436,
+        "endChar": 26
+      },
+      "revId": "7f2a690db08221baa26a8a0939f505726e882163",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e2083bc_fa0f138a",
+        "filename": "platform/ext/target/arm/rse/common/bl1/cc3xx/cc3xx_rom_crypto.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-28T14:13:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf61c08d_e2794bf5",
       "range": {
         "startLine": 436,
         "startChar": 8,
@@ -195,6 +243,30 @@
       "side": 1,
       "message": "I had a look into that, apparently no Python crypto library supports ECC key derivation. There is a \"cryptography.hazmat.primitives.asymmetric.ec.derive_private_key(private_value, curve)\" function but what it does, it makes a private key on the desired curve out of the private_value already, i.e. it treats that as private key without deriving from it.",
       "parentUuid": "ee84019c_8d599439",
+      "range": {
+        "startLine": 136,
+        "startChar": 4,
+        "endLine": 136,
+        "endChar": 18
+      },
+      "revId": "7f2a690db08221baa26a8a0939f505726e882163",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e467a2eb_21c5913a",
+        "filename": "tools/modules/key_derivation.py",
+        "patchSetId": 25
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-28T14:13:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7ae46941_4cdceea0",
       "range": {
         "startLine": 136,
         "startChar": 4,
