@@ -9,6 +9,7 @@
 #include "cc3xx_ecdsa.h"
 
 #include "cc3xx_ec.h"
+#include "cc3xx_kdf.h"
 #ifndef CC3XX_CONFIG_FILE
 #include "cc3xx_config.h"
 #else
@@ -95,6 +96,68 @@ out:
     cc3xx_lowlevel_ec_uninit();
 
     return err;
+}
+
+cc3xx_err_t cc3xx_lowlevel_ecdsa_derivkey(
+    cc3xx_ec_curve_id_t curve_id,
+    cc3xx_aes_key_id_t key_id, const uint32_t *key,
+    cc3xx_aes_keysize_t key_size,
+    const uint8_t *label, size_t label_length,
+    const uint8_t *context, size_t context_length,
+    uint32_t *output_key, size_t out_size, size_t *out_length)
+{
+    cc3xx_err_t err;
+    cc3xx_pka_reg_id_t private_key_reg;
+    cc3xx_pka_reg_id_t order_reg, barrett_tag;
+    const cc3xx_ec_curve_data_t *curve_data = cc3xx_lowlevel_ec_get_curve_data(curve_id);
+    uint32_t generated_excess_bytes[48 / sizeof(uint32_t)];
+
+    /* ToDo: Change this to support only the required bits for each curve from FIPS 186-5 */
+    if (out_size < sizeof(generated_excess_bytes)) {
+        return CC3XX_ERR_ECDSA_BUFFER_TOO_SMALL;
+    }
+
+    err = cc3xx_lowlevel_kdf_cmac(
+        key_id, key, key_size,
+        label, label_length,
+        context, context_length,
+        generated_excess_bytes, sizeof(generated_excess_bytes));
+    if (err != CC3XX_ERR_SUCCESS) {
+        return err;
+    }
+
+    cc3xx_lowlevel_pka_init(sizeof(generated_excess_bytes));
+
+    private_key_reg = cc3xx_lowlevel_pka_allocate_reg();
+    order_reg = cc3xx_lowlevel_pka_allocate_reg();
+    barrett_tag = cc3xx_lowlevel_pka_allocate_reg();
+
+    cc3xx_lowlevel_pka_write_reg(
+        barrett_tag, curve_data->barrett_tag, curve_data->barrett_tag_size);
+
+    cc3xx_lowlevel_pka_write_reg(
+        order_reg, curve_data->order, curve_data->modulus_size);
+
+    /* The derived key is treated as a number hence when storing
+     * it in the PKA as LE we need to swap the endianess of the
+     * memory buffer that holds the key when writing it
+     */
+    cc3xx_lowlevel_pka_write_reg_swap_endian(
+        private_key_reg, generated_excess_bytes, sizeof(generated_excess_bytes));
+
+    cc3xx_lowlevel_pka_set_modulus(order_reg, false, barrett_tag);
+
+    cc3xx_lowlevel_pka_reduce(private_key_reg);
+
+    cc3xx_lowlevel_pka_read_reg_swap_endian(private_key_reg, output_key, curve_data->modulus_size);
+
+    cc3xx_lowlevel_pka_uninit();
+
+    if (out_length != NULL) {
+        *out_length = curve_data->modulus_size;
+    }
+
+    return CC3XX_ERR_SUCCESS;
 }
 
 cc3xx_err_t cc3xx_lowlevel_ecdsa_getpub(cc3xx_ec_curve_id_t curve_id,
