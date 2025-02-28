@@ -52,6 +52,24 @@
       "parentUuid": "d7fdc0f5_28267e58",
       "revId": "24b5ee02ee53509ce2070e379681d0b32f185161",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "202e9281_c3000e56",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-02-28T17:29:13Z",
+      "side": 1,
+      "message": "The way I see it is that it\u0027s better to not assert the relevant signal in first place instead of masking it later on. dragging unused signals only introduces the need for additional checks here and there.\n\nMy bad, I need to make explicit that HYBRID_PLAT requires the IPC model.\n\nI think I tried that but was not the proper way, I prefer the signal to not be asserted if it does not be to.",
+      "parentUuid": "7c1ffe39_f535ed53",
+      "revId": "24b5ee02ee53509ce2070e379681d0b32f185161",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
