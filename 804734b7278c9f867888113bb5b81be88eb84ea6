@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4becc9c5_5ee2f3ac",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/tfm_spe_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-02-28T17:28:59Z",
+      "side": 1,
+      "message": "yes, that\u0027s better",
+      "parentUuid": "08bb866e_07d4fff4",
+      "revId": "804734b7278c9f867888113bb5b81be88eb84ea6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c1d6d9d_e444574e",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-01-07T22:09:07Z",
       "side": 1,
       "message": "May I know the purpose to count the number of messages?\nA-profile remote clients can only send one mailbox request each time. This number doesn\u0027t take much effect in this case.\nBesides, if remote client and local NS client are from 2 separated NS domains, it doesn\u0027t make sense to share the number to local NS client.",
+      "range": {
+        "startLine": 409,
+        "startChar": 12,
+        "endLine": 409,
+        "endChar": 26
+      },
+      "revId": "804734b7278c9f867888113bb5b81be88eb84ea6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1432c63_fdfb2139",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/tfm_spe_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-02-28T17:28:59Z",
+      "side": 1,
+      "message": "it\u0027s there to give a hint to the local client about how much work is happening from the remote clients. it\u0027s there to help the local client to perform better decisions, but entirely up to the final implementation on whether or not to use it.",
+      "parentUuid": "3c1d6d9d_e444574e",
       "range": {
         "startLine": 409,
         "startChar": 12,
