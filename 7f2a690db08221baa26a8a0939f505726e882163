@@ -208,6 +208,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ca8732e9_1a3c52fa",
+        "filename": "platform/ext/target/arm/rse/common/bl1/cc3xx/cc3xx_rom_crypto.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-02-28T16:05:45Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s possible to get two consecutive all-zeros generations from AES-CMAC (probably not even possible to get a single all-zeros generation given how the input to the PRF is built).",
+      "parentUuid": "87bdbadf_15a31f6c",
+      "range": {
+        "startLine": 478,
+        "startChar": 0,
+        "endLine": 479,
+        "endChar": 2
+      },
+      "revId": "7f2a690db08221baa26a8a0939f505726e882163",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee84019c_8d599439",
         "filename": "tools/modules/key_derivation.py",
         "patchSetId": 25
