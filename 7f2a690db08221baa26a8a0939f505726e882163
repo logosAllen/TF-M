@@ -90,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf61c08d_e2794bf5",
+        "filename": "platform/ext/target/arm/rse/common/bl1/cc3xx/cc3xx_rom_crypto.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-02-28T09:48:35Z",
+      "side": 1,
+      "message": "Yeah you\u0027re right we should keep the API, which would then call the cc3xx implementation. At some point I\u0027d like to switch BL1 crypto API to use PSA, but I\u0027m not sure when we\u0027ll have time for that",
+      "parentUuid": "30fb3063_5c3c62c7",
+      "range": {
+        "startLine": 436,
+        "startChar": 8,
+        "endLine": 436,
+        "endChar": 26
+      },
+      "revId": "7f2a690db08221baa26a8a0939f505726e882163",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d71dc6ec_3bc21cff",
         "filename": "platform/ext/target/arm/rse/common/bl1/cc3xx/cc3xx_rom_crypto.c",
         "patchSetId": 25
