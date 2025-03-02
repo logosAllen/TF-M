@@ -360,7 +360,7 @@ fih_int bl1_hash_finish(uint8_t *hash,
     }
 }
 
-int32_t bl1_aes_256_ctr_decrypt(enum tfm_bl1_key_id_t key_id,
+fih_int bl1_aes_256_ctr_decrypt(enum tfm_bl1_key_id_t key_id,
                                 const uint8_t *key_material,
                                 uint8_t *counter,
                                 const uint8_t *ciphertext,
@@ -374,22 +374,24 @@ int32_t bl1_aes_256_ctr_decrypt(enum tfm_bl1_key_id_t key_id,
     cc3xx_err_t cc_err;
 
     if (ciphertext_length == 0) {
-        return TFM_PLAT_ERR_SUCCESS;
+        FIH_RET(FIH_SUCCESS);
     }
 
-    if (counter == NULL || ciphertext == NULL || plaintext == NULL) {
-        return TFM_PLAT_ERR_ROM_CRYPTO_AES256_CTR_DECRYPT_INVALID_INPUT;
+    if ((counter == NULL) || (ciphertext == NULL) || (plaintext == NULL)) {
+        fih_rc = fih_int_encode_zero_equality(TFM_PLAT_ERR_ROM_CRYPTO_AES256_CTR_DECRYPT_INVALID_INPUT);
+        FIH_RET(fih_rc);
     }
 
     if ((uintptr_t)counter & 0x3) {
-        return TFM_PLAT_ERR_ROM_CRYPTO_AES256_CTR_DECRYPT_INVALID_ALIGNMENT;
+        fih_rc = fih_int_encode_zero_equality(TFM_PLAT_ERR_ROM_CRYPTO_AES256_CTR_DECRYPT_INVALID_ALIGNMENT);
+        FIH_RET(fih_rc);
     }
 
     if (key_material == NULL) {
         fih_rc = bl1_key_to_kmu_key(key_id, &kmu_key_slot, &input_key,
                                     sizeof(key_buf));
         if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
-            return fih_int_decode(fih_rc);
+            FIH_RET(fih_rc);
         }
     } else {
         input_key = (uint8_t *)key_material;
@@ -400,17 +402,18 @@ int32_t bl1_aes_256_ctr_decrypt(enum tfm_bl1_key_id_t key_id,
                                      kmu_key_slot, (uint32_t *)input_key,
                                      CC3XX_AES_KEYSIZE_256, (uint32_t *)counter, 16);
     if (cc_err != CC3XX_ERR_SUCCESS) {
-        return cc_err;
+        fih_rc = fih_int_encode_zero_equality(cc_err);
+        FIH_RET(fih_rc);
     }
 
     cc3xx_lowlevel_aes_set_output_buffer(plaintext, ciphertext_length);
     cc3xx_lowlevel_aes_update(ciphertext, ciphertext_length);
     cc3xx_lowlevel_aes_finish(NULL, NULL);
 
-    return TFM_PLAT_ERR_SUCCESS;
+    FIH_RET(FIH_SUCCESS);
 }
 
-int32_t bl1_derive_key(enum tfm_bl1_key_id_t key_id, const uint8_t *label,
+fih_int bl1_derive_key(enum tfm_bl1_key_id_t key_id, const uint8_t *label,
                        size_t label_length, const uint8_t *context,
                        size_t context_length, uint32_t *output_key,
                        size_t output_length)
@@ -423,21 +426,19 @@ int32_t bl1_derive_key(enum tfm_bl1_key_id_t key_id, const uint8_t *label,
 
     fih_rc = bl1_key_to_kmu_key(key_id, &kmu_key_slot, &input_key, sizeof(key_buf));
     if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
-        return fih_int_decode(fih_rc);
+        FIH_RET(fih_rc);
     }
 
     /* All the relevant secret keys for input are 256-bit */
     cc_err = cc3xx_lowlevel_kdf_cmac(kmu_key_slot, (uint32_t *)input_key,
                                      CC3XX_AES_KEYSIZE_256, label, label_length, context,
                                      context_length, output_key, output_length);
-    if (cc_err != CC3XX_ERR_SUCCESS) {
-        return cc_err;
-    }
 
-    return TFM_PLAT_ERR_SUCCESS;
+    fih_rc = fih_int_encode_zero_equality(cc_err);
+    FIH_RET(fih_rc);
 }
 
-int32_t bl1_ecc_derive_key(
+fih_int bl1_ecc_derive_key(
     enum tfm_bl1_ecdsa_curve_t curve, enum tfm_bl1_key_id_t key_id,
     const uint8_t *label, size_t label_length,
     const uint8_t *context, size_t context_length,
@@ -451,12 +452,13 @@ int32_t bl1_ecc_derive_key(
     cc3xx_err_t cc_err;
 
     if (CC3XX_IS_CURVE_ID_INVALID(cc_curve)) {
-        return CC3XX_ERR_EC_CURVE_NOT_SUPPORTED;
+        fih_rc = fih_int_encode_zero_equality(CC3XX_ERR_EC_CURVE_NOT_SUPPORTED);
+        FIH_RET(fih_rc);
     }
 
     fih_rc = bl1_key_to_kmu_key(key_id, &kmu_key_slot, &input_key, sizeof(key_buf));
     if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
-        return fih_int_decode(fih_rc);
+        FIH_RET(fih_rc);
     }
 
     /* All the relevant secret keys for input are 256-bit */
@@ -465,11 +467,8 @@ int32_t bl1_ecc_derive_key(
                  CC3XX_AES_KEYSIZE_256, label, label_length, context,
                  context_length, output_key, output_size, NULL);
 
-    if (cc_err != CC3XX_ERR_SUCCESS) {
-        return cc_err;
-    }
-
-    return TFM_PLAT_ERR_SUCCESS;
+    fih_rc = fih_int_encode_zero_equality(cc_err);
+    FIH_RET(fih_rc);
 }
 
 fih_int bl1_ecdsa_verify(enum tfm_bl1_ecdsa_curve_t curve,
