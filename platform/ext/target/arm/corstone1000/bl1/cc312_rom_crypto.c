@@ -292,7 +292,7 @@ static int32_t bl1_key_to_cc3xx_key(enum tfm_bl1_key_id_t key_id,
     return 0;
 }
 
-int32_t bl1_aes_256_ctr_decrypt(enum tfm_bl1_key_id_t key_id,
+fih_int bl1_aes_256_ctr_decrypt(enum tfm_bl1_key_id_t key_id,
                                 const uint8_t *key_material,
                                 uint8_t *counter,
                                 const uint8_t *ciphertext,
@@ -301,27 +301,31 @@ int32_t bl1_aes_256_ctr_decrypt(enum tfm_bl1_key_id_t key_id,
 {
     cc3xx_aes_key_id_t cc3xx_key_type;
     uint32_t key_buf[32 / sizeof(uint32_t)];
+    fih_int fih_rc;
     int32_t rc = 0;
     const uint8_t *input_key = key_buf;
     cc3xx_err_t err;
 
     if (ciphertext_length == 0) {
-        return 0;
+        FIH_RET(FIH_SUCCESS);
     }
 
-    if (counter == NULL || ciphertext == NULL || plaintext == NULL) {
-        return -1;
+    if ((counter == NULL) || (ciphertext == NULL) || (plaintext == NULL)) {
+        fih_rc = fih_int_encode_zero_equality(-2);
+        FIH_RET(fih_rc);
     }
 
     if ((uintptr_t)counter & 0x3) {
-        return -1;
+        fih_rc = fih_int_encode_zero_equality(-1);
+        FIH_RET(fih_rc);
     }
 
     if (key_material == NULL) {
         rc = bl1_key_to_cc3xx_key(key_id, &cc3xx_key_type, (uint8_t *)key_buf,
                                   sizeof(key_buf));
-        if (rc) {
-            return rc;
+        fih_rc = fih_int_encode_zero_equality(rc);
+        if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
+            FIH_RET(fih_rc);
         }
     } else {
         cc3xx_key_type = CC3XX_AES_KEY_ID_USER_KEY;
@@ -331,15 +335,16 @@ int32_t bl1_aes_256_ctr_decrypt(enum tfm_bl1_key_id_t key_id,
     err = cc3xx_lowlevel_aes_init(CC3XX_AES_DIRECTION_DECRYPT, CC3XX_AES_MODE_CTR,
                                   cc3xx_key_type, input_key, CC3XX_AES_KEYSIZE_256,
                                   (uint32_t *)counter, 16);
-    if (err != CC3XX_ERR_SUCCESS) {
-        return 1;
+    fih_rc = fih_int_encode_zero_equality(err);
+    if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
+        FIH_RET(fih_rc);
     }
 
     cc3xx_lowlevel_aes_set_output_buffer(plaintext, ciphertext_length);
     cc3xx_lowlevel_aes_update(ciphertext, ciphertext_length);
     cc3xx_lowlevel_aes_finish(NULL, NULL);
 
-    return 0;
+    FIH_RET(FIH_SUCCESS);
 }
 
 static int32_t aes_256_ecb_encrypt(enum tfm_bl1_key_id_t key_id,
@@ -383,7 +388,7 @@ static int32_t aes_256_ecb_encrypt(enum tfm_bl1_key_id_t key_id,
  * since the input to the PRF is a hash, and the hash input is different every
  * time because of the counter being part of the input.
  */
-int32_t bl1_derive_key(enum tfm_bl1_key_id_t key_id, const uint8_t *label,
+fih_int bl1_derive_key(enum tfm_bl1_key_id_t key_id, const uint8_t *label,
                        size_t label_length, const uint8_t *context,
                        size_t context_length, uint32_t *output_key,
                        size_t output_length)
@@ -391,20 +396,20 @@ int32_t bl1_derive_key(enum tfm_bl1_key_id_t key_id, const uint8_t *label,
     cc3xx_aes_key_id_t key_type;
     uint32_t key_buf[32 / sizeof(uint32_t)];
     uint8_t *input_key = (uint8_t *)key_buf;
+    fih_int fih_rc;
     int32_t rc = 0;
     cc3xx_err_t err;
 
     rc = bl1_key_to_cc3xx_key(key_id, &key_type, input_key, sizeof(key_buf));
-    if (rc) {
-        return rc;
+    fih_rc = fih_int_encode_zero_equality(rc);
+    if (fih_not_eq(fih_rc, FIH_SUCCESS) {
+        FIH_RET(fih_rc);
     }
 
     err = cc3xx_lowlevel_kdf_cmac(key_type, (uint32_t *)input_key,
                                   CC3XX_AES_KEYSIZE_256, label, label_length, context,
                                   context_length, output_key, output_length);
-    if (err != CC3XX_ERR_SUCCESS) {
-        return 1;
-    }
 
-    return 0;
+    fih_rc = fih_int_encode_zero_equality(err);
+    FIH_RET(fih_rc);
 }
