@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc47c386_d823efea",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_ecdsa.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-03-03T14:11:46Z",
+      "side": 1,
+      "message": "I\u0027d extend this to `derive_key` for the cost of the extra couple of characters",
+      "range": {
+        "startLine": 107,
+        "startChar": 12,
+        "endLine": 107,
+        "endChar": 41
+      },
+      "revId": "a77978c2320894d99f0df44b58ce2eafcaaf9c02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "667c2469_7484085c",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_ecdsa.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-03-03T14:11:46Z",
+      "side": 1,
+      "message": "I think we\u0027re still missing a check to see if the private key reg value is 0",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 2
+      },
+      "revId": "a77978c2320894d99f0df44b58ce2eafcaaf9c02",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
