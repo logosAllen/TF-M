@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2018-2023, Arm Limited. All rights reserved.
+ * Copyright (c) 2018-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -13,7 +13,7 @@
 #include "tfm_crypto_api.h"
 #include "tfm_crypto_key.h"
 #include "tfm_crypto_defs.h"
-#include "tfm_sp_log.h"
+#include "tfm_log_unpriv.h"
 #include "crypto_check_config.h"
 #include "tfm_plat_crypto_keys.h"
 
@@ -250,7 +250,7 @@ static psa_status_t tfm_crypto_api_dispatcher(psa_invec in_vec[],
     case TFM_CRYPTO_GROUP_ID_RANDOM:
         return tfm_crypto_random_interface(in_vec, out_vec);
     default:
-        LOG_ERRFMT("[ERR][Crypto] Unsupported request!\r\n");
+        ERROR_UNPRIV("[Crypto] Unsupported request!\r\n");
         return PSA_ERROR_NOT_SUPPORTED;
     }
 }
@@ -342,12 +342,12 @@ static psa_status_t tfm_crypto_engine_init(void)
      * PSA Crypto core layer
      */
     library_info = tfm_crypto_library_get_info();
-    LOG_DBGFMT("[DBG][Crypto] Init \033[0;32m%s\033[0m...\r\n", library_info);
+    VERBOSE_UNPRIV_RAW("[DBG][Crypto] Init \033[0;32m%s\033[0m...\r\n", library_info);
     status = tfm_crypto_core_library_init();
     if (status != PSA_SUCCESS) {
         return status;
     }
-    LOG_DBGFMT("[DBG][Crypto] Init \033[0;32m%s\033[0m... \033[0;32mcomplete\033[0m.\r\n", library_info);
+    VERBOSE_UNPRIV_RAW("[DBG][Crypto] Init \033[0;32m%s\033[0m... \033[0;32mcomplete\033[0m.\r\n", library_info);
 
     /* Initialise the crypto accelerator if one is enabled. If the driver API is
      * the one defined by the PSA Unified Driver interface, the initialisation is

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -15,7 +15,7 @@
 #include "tfm_hal_ps.h"
 #include "tfm_internal_trusted_storage.h"
 #include "tfm_its_defs.h"
-#include "tfm_sp_log.h"
+#include "tfm_log_unpriv.h"
 
 /**
  * \brief Fills the AEAD additional data used for the encryption/decryption

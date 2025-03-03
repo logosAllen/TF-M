@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2023, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -13,7 +13,7 @@
 #ifndef TFM_PARTITION_INTERNAL_TRUSTED_STORAGE
 #include "tfm_internal_trusted_storage.h"
 #endif /* !TFM_PARTITION_INTERNAL_TRUSTED_STORAGE */
-#include "tfm_sp_log.h"
+#include "tfm_log_unpriv.h"
 #include "psa/crypto.h"
 
 #ifdef PS_ENCRYPTION

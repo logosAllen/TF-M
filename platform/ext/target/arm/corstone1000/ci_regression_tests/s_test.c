@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021-22, Arm Limited. All rights reserved.
+ * Copyright (c) 2021-25, Arm Limited. All rights reserved.
  * Copyright (c) 2022 Cypress Semiconductor Corporation (an Infineon company)
  * or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
  *
@@ -10,7 +10,7 @@
 #include "extra_s_tests.h"
 #include "platform_base_address.h"
 #include "firewall.h"
-#include "tfm_sp_log.h"
+#include "tfm_log_unpriv.h"
 #include "s_io_storage_test.h"
 
 /* TODO: if needed each test function can be made as a separate test case, in
