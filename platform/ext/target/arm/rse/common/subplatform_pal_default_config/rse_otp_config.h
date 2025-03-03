@@ -51,7 +51,7 @@
  * altering the ROM.
  */
 
-#define RSE_OTP_BL1_2_MAX_SIZE 8192
+#define RSE_OTP_BL1_2_MAX_SIZE 8448
 #define RSE_OTP_BL1_2_HASH_SIZE 48
 
 /* The following options control the DM area, and can be changed without
