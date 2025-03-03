@@ -231,7 +231,7 @@
 
 /* BL1_2 is in the ITCM */
 #define BL1_2_CODE_START  (ITCM_BASE_S)
-#define BL1_2_CODE_SIZE   (0x2000) /* 8 KiB */
+#define BL1_2_CODE_SIZE   (0x2100) /* 8.25 KiB */
 #define BL1_2_CODE_LIMIT  (BL1_2_CODE_START + BL1_2_CODE_SIZE - 1)
 
 /* BL2 is aligned to the start of the combined secure/non-secure data region */
