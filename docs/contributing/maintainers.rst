@@ -138,13 +138,16 @@ Ruchika Gupta
     :email: `ruchika.gupta_1@nxp.com <ruchika.gupta_1@nxp.com>`__
     :github: `ruchi393 <https://github.com/ruchi393>`__
 
-STM Platforms: DISCO_L562QE, NUCLEO_L552ZE_Q
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+STM Platforms:
+~~~~~~~~~~~~~~
 
 Michel JAOUEN
     :email: `Michel.Jaouen@st.com <michel.jaouen@st.com>`__
     :github: `jamike <https://github.com/jamike>`__
 
+Ahmad EL JOUAID
+    :email: `ahmad.eljouaid@st.com <ahmad.eljouaid@st.com>`__
+    :github: `ahmadstm <https://github.com/ahmadstm>`__
 
 Infineon/Cypress Platforms
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
