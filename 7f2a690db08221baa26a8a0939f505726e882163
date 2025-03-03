@@ -207,6 +207,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dafd9d3a_a22744c8",
+        "filename": "platform/ext/target/arm/rse/common/bl1/cc3xx/cc3xx_rom_crypto.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-03-03T14:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23e344a8_e43f8838",
+      "range": {
+        "startLine": 468,
+        "startChar": 0,
+        "endLine": 469,
+        "endChar": 2
+      },
+      "revId": "7f2a690db08221baa26a8a0939f505726e882163",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87bdbadf_15a31f6c",
@@ -244,6 +268,30 @@
       "side": 1,
       "message": "I don\u0027t think it\u0027s possible to get two consecutive all-zeros generations from AES-CMAC (probably not even possible to get a single all-zeros generation given how the input to the PRF is built).",
       "parentUuid": "87bdbadf_15a31f6c",
+      "range": {
+        "startLine": 478,
+        "startChar": 0,
+        "endLine": 479,
+        "endChar": 2
+      },
+      "revId": "7f2a690db08221baa26a8a0939f505726e882163",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cbf4956_e161caf7",
+        "filename": "platform/ext/target/arm/rse/common/bl1/cc3xx/cc3xx_rom_crypto.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-03-03T14:26:38Z",
+      "side": 1,
+      "message": "It\u0027s also probably not possible to get a 0 out of the trng :) But IMO it\u0027s worth it to have some error-handling in depth in case there is some bug in the TRNG/DRBG where it returns success but doesn\u0027t write the output register",
+      "parentUuid": "ca8732e9_1a3c52fa",
       "range": {
         "startLine": 478,
         "startChar": 0,
