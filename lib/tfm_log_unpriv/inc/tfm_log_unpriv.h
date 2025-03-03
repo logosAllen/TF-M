@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2024-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -48,15 +48,19 @@
 #endif
 
 #if LOG_LEVEL_UNPRIV >= LOG_LEVEL_INFO
-# define INFO_UNPRIV(...)    tfm_log_unpriv(LOG_MARKER_INFO __VA_ARGS__)
+# define INFO_UNPRIV(...)       tfm_log_unpriv(LOG_MARKER_INFO __VA_ARGS__)
+# define INFO_UNPRIV_RAW(...)   tfm_log_unpriv(LOG_MARKER_RAW __VA_ARGS__)
 #else
-# define INFO_UNPRIV(...)    no_tfm_log_unpriv(LOG_MARKER_INFO __VA_ARGS__)
+# define INFO_UNPRIV(...)       no_tfm_log_unpriv(LOG_MARKER_INFO __VA_ARGS__)
+# define INFO_UNPRIV_RAW(...)   no_tfm_log_unpriv(LOG_MARKER_RAW __VA_ARGS__)
 #endif
 
 #if LOG_LEVEL_UNPRIV >= LOG_LEVEL_VERBOSE
-# define VERBOSE_UNPRIV(...)    tfm_log_unpriv(LOG_MARKER_VERBOSE __VA_ARGS__)
+# define VERBOSE_UNPRIV(...)        tfm_log_unpriv(LOG_MARKER_VERBOSE __VA_ARGS__)
+# define VERBOSE_UNPRIV_RAW(...)    tfm_log_unpriv(LOG_MARKER_RAW __VA_ARGS__)
 #else
-# define VERBOSE_UNPRIV(...)    no_tfm_log_unpriv(LOG_MARKER_VERBOSE __VA_ARGS__)
+# define VERBOSE_UNPRIV(...)        no_tfm_log_unpriv(LOG_MARKER_VERBOSE __VA_ARGS__)
+# define VERBOSE_UNPRIV_RAW(...)    no_tfm_log_unpriv(LOG_MARKER_RAW __VA_ARGS__)
 #endif
 
 #if defined(__ICCARM__)
