@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b68f552a_16779111",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_ecdsa.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-03-04T10:49:38Z",
+      "side": 1,
+      "message": "IMO, \"excess\" bytes here makes me think that there\u0027s some other bytes involved somewhere (the non-excess bytes). I\u0027d maybe change it `generated_excess_bytes_size` to `bytes_required_for_unbiased_key` and then the array to just `kdf_output`",
+      "range": {
+        "startLine": 126,
+        "startChar": 13,
+        "endLine": 126,
+        "endChar": 35
+      },
+      "revId": "74275f4fbe02b1e5a0d42bc0f546ecdecd4c02da",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
