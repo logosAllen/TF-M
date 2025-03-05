@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2022, Arm Limited. All rights reserved.
+ * Copyright (c) 2019-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -132,6 +132,11 @@ int flash_area_read(const struct flash_area *area, uint32_t off, void *dst,
     if (!is_range_valid(area, off, len)) {
         return -1;
     }
+
+    if (len == 0) {
+        return 0;
+    }
+
     remaining_len = len;
 
     /* CMSIS ARM_FLASH_ReadData API requires the `addr` data type size aligned.
@@ -178,34 +183,39 @@ int flash_area_read(const struct flash_area *area, uint32_t off, void *dst,
             ((uint8_t *)dst)[i] = temp_buffer[i + off - aligned_off];
         }
         remaining_len -= read_length;
+
+        if (remaining_len == 0) {
+            return 0;
+        }
     }
 
     /* The `cnt` parameter in CMSIS ARM_FLASH_ReadData indicates number of data
      * items to read.
      */
-    if (remaining_len) {
-        item_number = remaining_len / data_width;
-        if (item_number) {
-            ret = DRV_FLASH_AREA(area)->ReadData(area->fa_off + off + i,
-                                                (uint8_t *)dst + i,
-                                                item_number);
-            if (ret < 0) {
-                return ret;
-            }
-            remaining_len -= item_number * data_width;
-        }
-    }
-    if (remaining_len) {
-        ret = DRV_FLASH_AREA(area)->ReadData(
-                            area->fa_off + off + i + (item_number * data_width),
-                            temp_buffer,
-                            1);
+    item_number = remaining_len / data_width;
+    if (item_number) {
+        ret = DRV_FLASH_AREA(area)->ReadData(area->fa_off + off + i,
+                                            (uint8_t *)dst + i,
+                                            item_number);
         if (ret < 0) {
             return ret;
         }
-        for (j = 0; j < remaining_len; j++) {
-            ((uint8_t *)dst)[i + (item_number * data_width) + j] = temp_buffer[j];
+        remaining_len -= item_number * data_width;
+
+        if (remaining_len == 0) {
+            return 0;
         }
+    }
+
+    ret = DRV_FLASH_AREA(area)->ReadData(
+                        area->fa_off + off + i + (item_number * data_width),
+                        temp_buffer,
+                        1);
+    if (ret < 0) {
+        return ret;
+    }
+    for (j = 0; j < remaining_len; j++) {
+        ((uint8_t *)dst)[i + (item_number * data_width) + j] = temp_buffer[j];
     }
 
     /* CMSIS ARM_FLASH_ReadData can return the number of data items read or
@@ -213,9 +223,9 @@ int flash_area_read(const struct flash_area *area, uint32_t off, void *dst,
      */
     if (ret < 0) {
         return ret;
-    } else {
-        return 0;
     }
+
+    return 0;
 }
 
 /* Writes `len` bytes of flash memory at `off` from the buffer at `src`.
