@@ -16,6 +16,23 @@
       "message": "Was an issue with the encrypted code and data tests which have now fixed. Please re-review",
       "revId": "854c6e86aa84bd27d63c80f15a1014030784357e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8519c7b5_77c6f618",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-03-05T10:18:31Z",
+      "side": 1,
+      "message": "CI build with BL1_1 tests re-enabled - https://ci.trustedfirmware.org/job/tf-m-static/11631/",
+      "revId": "854c6e86aa84bd27d63c80f15a1014030784357e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
