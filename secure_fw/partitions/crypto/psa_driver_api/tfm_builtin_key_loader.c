@@ -2,7 +2,7 @@
  * Copyright (c) 2022-2024, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
- *
+ * Copyright (C) 2025 Analog Devices, Inc.
  */
 #include <string.h>
 #include "tfm_builtin_key_loader.h"
@@ -10,6 +10,7 @@
 #include "psa_manifest/pid.h"
 #include "tfm_plat_crypto_keys.h"
 #include "crypto_library.h"
+#include "mbedtls/memory_buffer_alloc.h"
 
 #ifndef TFM_BUILTIN_MAX_KEY_LEN
 #define TFM_BUILTIN_MAX_KEY_LEN (48)
@@ -205,6 +206,22 @@ static psa_status_t builtin_key_copy_to_buffer(
 /*!@{*/
 psa_status_t tfm_builtin_key_loader_init(void)
 {
+    /*
+    * The function mbedtls_memory_buffer_alloc_init initializes the memory buffer allocator,
+    * which sets the internal function pointers buffer_alloc_calloc and buffer_alloc_free
+    * to mbedtls_calloc and mbedtls_free, respectively.
+    *
+    * This setup is required for memory allocation to work properly when using the buffer allocator.
+    * If mbedtls_memory_buffer_alloc_init is not called, mbedtls_calloc will return NULL.
+    *
+    * For implementation details, refer to:
+    * - mbedtls/library/platform.c
+    * - mbedtls/library/memory_buffer_alloc.c
+    */
+   
+    static uint8_t mbedtls_mem_buf[CRYPTO_ENGINE_BUF_SIZE] = {0};
+    mbedtls_memory_buffer_alloc_init(mbedtls_mem_buf,
++                                     CRYPTO_ENGINE_BUF_SIZE);
     psa_status_t err = PSA_ERROR_CORRUPTION_DETECTED;
     const tfm_plat_builtin_key_descriptor_t *desc_table = NULL;
     size_t number_of_keys = tfm_plat_builtin_key_get_desc_table_ptr(&desc_table);
