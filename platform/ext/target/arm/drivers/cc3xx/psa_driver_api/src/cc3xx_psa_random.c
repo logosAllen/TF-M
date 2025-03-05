@@ -58,19 +58,18 @@ psa_status_t cc3xx_init_random(cc3xx_random_context_t *context)
     cc3xx_err_t err;
     const struct random_context_params_t conf = {
 #if defined(CC3XX_CONFIG_ENABLE_RANDOM_CTR_DRBG)
-    .type = CC3XX_DRBG_CTR, .initial_entropy_size = 32, .reseed_entropy_size = 32
+    .type = CC3XX_DRBG_CTR, .initial_entropy_size = CC3XX_RNG_ENTROPY_SIZE, .reseed_entropy_size = CC3XX_RNG_ENTROPY_SIZE
 #elif defined(CC3XX_CONFIG_ENABLE_RANDOM_HMAC_DRBG)
-    .type = CC3XX_DRBG_HMAC, .initial_entropy_size = 32, .reseed_entropy_size = 32
+    .type = CC3XX_DRBG_HMAC, .initial_entropy_size = CC3XX_RNG_ENTROPY_SIZE, .reseed_entropy_size = CC3XX_RNG_ENTROPY_SIZE
 #elif defined(CC3XX_CONFIG_ENABLE_RANDOM_HASH_DRBG)
-    .type = CC3XX_DRBG_HASH, .initial_entropy_size = 32, .reseed_entropy_size = 32
+    .type = CC3XX_DRBG_HASH, .initial_entropy_size = CC3XX_RNG_ENTROPY_SIZE, .reseed_entropy_size = CC3XX_RNG_ENTROPY_SIZE
 #endif
     };
     uint8_t initial_entropy[conf.initial_entropy_size];
 
     CC3XX_ASSERT(context != NULL);
 
-    err = cc3xx_lowlevel_rng_get_random(initial_entropy, sizeof(initial_entropy),
-                                        CC3XX_RNG_DRBG_HMAC);
+    err = cc3xx_lowlevel_rng_get_entropy(initial_entropy, sizeof(initial_entropy));
     if (err != CC3XX_ERR_SUCCESS) {
         return cc3xx_to_psa_err(err);
     }
@@ -91,7 +90,7 @@ psa_status_t cc3xx_add_entropy(
     size_t entropy_size)
 {
 #ifdef CC3XX_CONFIG_ENABLE_RANDOM_CTR_DRBG
-    if (entropy_size != 32) {
+    if (entropy_size != CC3XX_RNG_ENTROPY_SIZE) {
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 #endif
