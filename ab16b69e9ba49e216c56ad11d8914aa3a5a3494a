@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d7cfabae_7fca6053",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-03-06T17:42:38Z",
+      "side": 1,
+      "message": "Amended as requested.",
+      "parentUuid": "ac0d122f_57bc0f7d",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 61
+      },
+      "revId": "ab16b69e9ba49e216c56ad11d8914aa3a5a3494a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ec0d6952_b396721e",
         "filename": "bl2/src/flash_map.c",
         "patchSetId": 1
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eba8786d_0079f666",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-03-06T17:42:38Z",
+      "side": 1,
+      "message": "Applied",
+      "parentUuid": "ec0d6952_b396721e",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 61
+      },
+      "revId": "ab16b69e9ba49e216c56ad11d8914aa3a5a3494a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c9fdc22_6c47c872",
         "filename": "bl2/src/flash_map.c",
         "patchSetId": 1
@@ -60,6 +108,30 @@
       "writtenOn": "2025-03-06T16:26:18Z",
       "side": 1,
       "message": "might be misunderstanding, but are we removing a possible valid case where len is 0?",
+      "range": {
+        "startLine": 136,
+        "startChar": 4,
+        "endLine": 136,
+        "endChar": 19
+      },
+      "revId": "ab16b69e9ba49e216c56ad11d8914aa3a5a3494a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16641cea_40ee6af9",
+        "filename": "bl2/src/flash_map.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-03-06T17:42:38Z",
+      "side": 1,
+      "message": "That was not the intention. I\u0027ve now revered the said hunk.",
+      "parentUuid": "8c9fdc22_6c47c872",
       "range": {
         "startLine": 136,
         "startChar": 4,
