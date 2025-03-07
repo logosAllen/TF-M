@@ -22,6 +22,30 @@
       },
       "revId": "e273c2e57101f296b52a165a7211c491cdbc7dcc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ff347c3_d99de32f",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/include/cc3xx_rng.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-03-07T16:31:41Z",
+      "side": 1,
+      "message": "agree, so basically we hide this under a CC3XX_RNG_DRBG and then internally to the RNG module we use a CC3XX config option to map to the desired DRBG",
+      "parentUuid": "c88588bb_f78c4de7",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 23
+      },
+      "revId": "e273c2e57101f296b52a165a7211c491cdbc7dcc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
