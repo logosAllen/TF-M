@@ -16,6 +16,24 @@
       "message": "Have seen the entire set of 3 patches.\nI wonder if we could entirely drop the \u0027UNPRIV\u0027.\nIf we do so, we will have only VERBOSE(), INFO() etc for partitions and would look simpler IMO. plus there\u0027s no priv equivalent so we might be carrying along some info that\u0027s not useful. What do you think?",
       "revId": "47c63b6086d855580522f607ac7b4b5e762a4924",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c8bbada_e00c3af2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-03-10T15:25:32Z",
+      "side": 1,
+      "message": "We do have a priv equivalent (the logging macros currently used in the BL1_1 and BL1_2 stages - INFO, VERBOSE, etc.). The UNPRIV suffix is designed to differentiate between that in that it logs via an SVC instead of by directly writing to the UART.",
+      "parentUuid": "a9dec3da_b8afc971",
+      "revId": "47c63b6086d855580522f607ac7b4b5e762a4924",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
