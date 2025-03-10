@@ -88,6 +88,24 @@
       "parentUuid": "464f4e94_d04ee3df",
       "revId": "0463e9c3e0861ff053f66f5ffbdafc0500fd076d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e4764e2_8cc315bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-03-10T21:09:11Z",
+      "side": 1,
+      "message": "The NOTICE option I believe it\u0027s for those messages that you want to have in any case, that are not INFO.\n\nCurrently if we build for release we don\u0027t print anything, while we should at least build version/build date/time, i.e. a good candidate for the NOTICE level, IMHO.",
+      "parentUuid": "f05755d2_efa726e3",
+      "revId": "0463e9c3e0861ff053f66f5ffbdafc0500fd076d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
