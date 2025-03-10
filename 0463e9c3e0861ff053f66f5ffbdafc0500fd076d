@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f26bb6f_d11a6acc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-03-10T16:25:17Z",
+      "side": 1,
+      "message": "I think we need a clarification on what \"Notice\" was intended for before removing. Might be that we don\u0027t use it (yet) but could be useful in the future (especially as try to adopt this log library in each stage (including runtime FW)",
+      "revId": "0463e9c3e0861ff053f66f5ffbdafc0500fd076d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
