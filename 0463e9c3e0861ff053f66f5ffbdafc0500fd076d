@@ -70,6 +70,24 @@
       "parentUuid": "42967824_dbcbec88",
       "revId": "0463e9c3e0861ff053f66f5ffbdafc0500fd076d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f05755d2_efa726e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-03-10T17:28:54Z",
+      "side": 1,
+      "message": "no hard feeling on keeping or removing, I just thought that would make cleaner to remove something that\u0027s not used.\nif we are to use this \u0027notice\u0027 for a specific purpose like you suggest, are we not making a rule for a log that\u0027s going to be printed along with some others in a similar level? Are we assigning a special meaning for NOTICE then? All I\u0027m saying is we are probably making a special case for a few prints that could easily be done with the other levels. The fewer the better IMO, but equally happy to rework this change to accommodate the suggestion and document it properly.\nthanks",
+      "parentUuid": "464f4e94_d04ee3df",
+      "revId": "0463e9c3e0861ff053f66f5ffbdafc0500fd076d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
