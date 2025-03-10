@@ -16,6 +16,69 @@
       "message": "original source: https://gerrit.oss.arm.com/c/iot-sw/tf-m/internal/tf-m/+/217123",
       "revId": "6f454b321a82b7dfb0d909f6af0b8b323ec9d688",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fda5be9d_ca781a4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-03-10T14:58:22Z",
+      "side": 1,
+      "message": "please sign-off as well",
+      "revId": "6f454b321a82b7dfb0d909f6af0b8b323ec9d688",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "024bfd17_0459c72b",
+        "filename": "interface/src/tfm_attest_api.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-03-10T14:58:22Z",
+      "side": 1,
+      "message": "\u0027token_size !\u003d NULL\u0027 in the attempt to follow MISRA-C guidelines whenever possible.\napplies elsewhere",
+      "range": {
+        "startLine": 60,
+        "startChar": 9,
+        "endLine": 60,
+        "endChar": 19
+      },
+      "revId": "6f454b321a82b7dfb0d909f6af0b8b323ec9d688",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d6f4fe7_7d261de8",
+        "filename": "interface/src/tfm_ps_api.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-03-10T14:58:22Z",
+      "side": 1,
+      "message": "would there be a suitable header to place this to share with bots ps \u0026 its?",
+      "range": {
+        "startLine": 13,
+        "startChar": 7,
+        "endLine": 13,
+        "endChar": 33
+      },
+      "revId": "6f454b321a82b7dfb0d909f6af0b8b323ec9d688",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
