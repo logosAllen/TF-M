@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9dec3da_b8afc971",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-03-10T12:31:43Z",
+      "side": 1,
+      "message": "Have seen the entire set of 3 patches.\nI wonder if we could entirely drop the \u0027UNPRIV\u0027.\nIf we do so, we will have only VERBOSE(), INFO() etc for partitions and would look simpler IMO. plus there\u0027s no priv equivalent so we might be carrying along some info that\u0027s not useful. What do you think?",
+      "revId": "47c63b6086d855580522f607ac7b4b5e762a4924",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
