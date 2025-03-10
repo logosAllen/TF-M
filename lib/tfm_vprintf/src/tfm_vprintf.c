@@ -15,15 +15,13 @@
 
 #include "tfm_vprintf.h"
 
-#define LOG_RAW_VALUE UINT8_C(60)
+#define LOG_RAW_VALUE UINT8_C(50)
 
 static inline const char *get_log_prefix(uint8_t log_level)
 {
     switch(log_level) {
     case LOG_LEVEL_ERROR:
         return "[ERR]";
-    case LOG_LEVEL_NOTICE:
-        return "[NOT]";
     case LOG_LEVEL_WARNING:
         return "[WAR]";
     case LOG_LEVEL_INFO:

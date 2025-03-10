@@ -27,10 +27,9 @@
  */
 #define LOG_LEVEL_NONE      UINT8_C(0)
 #define LOG_LEVEL_ERROR     UINT8_C(10)
-#define LOG_LEVEL_NOTICE    UINT8_C(20)
-#define LOG_LEVEL_WARNING   UINT8_C(30)
-#define LOG_LEVEL_INFO      UINT8_C(40)
-#define LOG_LEVEL_VERBOSE   UINT8_C(50)
+#define LOG_LEVEL_WARNING   UINT8_C(20)
+#define LOG_LEVEL_INFO      UINT8_C(30)
+#define LOG_LEVEL_VERBOSE   UINT8_C(40)
 
 /*
  * Define Log Markers corresponding to each log level which will
@@ -38,11 +37,10 @@
  * the log level.
  */
 #define LOG_MARKER_ERROR    "\xa"   /* 10 */
-#define LOG_MARKER_NOTICE   "\x14"  /* 20 */
-#define LOG_MARKER_WARNING  "\x1e"  /* 30 */
-#define LOG_MARKER_INFO     "\x28"  /* 40 */
-#define LOG_MARKER_VERBOSE  "\x32"  /* 50 */
-#define LOG_MARKER_RAW      "\x3c"  /* 60 */
+#define LOG_MARKER_WARNING  "\x1e"  /* 20 */
+#define LOG_MARKER_INFO     "\x28"  /* 30 */
+#define LOG_MARKER_VERBOSE  "\x32"  /* 40 */
+#define LOG_MARKER_RAW      "\x3c"  /* 50 */
 
 /* Function called to output a string to the terminal */
 typedef void (*tfm_log_output_str)(void *priv, const char *str, uint32_t len);

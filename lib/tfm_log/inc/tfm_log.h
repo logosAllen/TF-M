@@ -35,12 +35,6 @@
 # define ERROR(...)    no_tfm_log(LOG_MARKER_ERROR __VA_ARGS__)
 #endif
 
-#if LOG_LEVEL >= LOG_LEVEL_NOTICE
-# define NOTICE(...)    tfm_log(LOG_MARKER_NOTICE __VA_ARGS__)
-#else
-# define NOTICE(...)    no_tfm_log(LOG_MARKER_NOTICE __VA_ARGS__)
-#endif
-
 #if LOG_LEVEL >= LOG_LEVEL_WARNING
 # define WARN(...)    tfm_log(LOG_MARKER_WARNING __VA_ARGS__)
 #else

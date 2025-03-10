@@ -35,12 +35,6 @@
 # define ERROR_UNPRIV(...)    no_tfm_log_unpriv(LOG_MARKER_ERROR __VA_ARGS__)
 #endif
 
-#if LOG_LEVEL_UNPRIV >= LOG_LEVEL_NOTICE
-# define NOTICE_UNPRIV(...)    tfm_log_unpriv(LOG_MARKER_NOTICE __VA_ARGS__)
-#else
-# define NOTICE_UNPRIV(...)    no_tfm_log_unpriv(LOG_MARKER_NOTICE __VA_ARGS__)
-#endif
-
 #if LOG_LEVEL_UNPRIV >= LOG_LEVEL_WARNING
 # define WARN_UNPRIV(...)    tfm_log_unpriv(LOG_MARKER_WARNING __VA_ARGS__)
 #else
