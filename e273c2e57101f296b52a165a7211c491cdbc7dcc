@@ -46,6 +46,30 @@
       },
       "revId": "e273c2e57101f296b52a165a7211c491cdbc7dcc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "981f134a_c4f0665e",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/include/cc3xx_rng.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-03-10T14:50:08Z",
+      "side": 1,
+      "message": "Fixed in the following patch in the stack, closing the comment here",
+      "parentUuid": "1ff347c3_d99de32f",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 23
+      },
+      "revId": "e273c2e57101f296b52a165a7211c491cdbc7dcc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
