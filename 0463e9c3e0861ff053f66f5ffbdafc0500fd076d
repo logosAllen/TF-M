@@ -16,6 +16,24 @@
       "message": "I think we need a clarification on what \"Notice\" was intended for before removing. Might be that we don\u0027t use it (yet) but could be useful in the future (especially as try to adopt this log library in each stage (including runtime FW)",
       "revId": "0463e9c3e0861ff053f66f5ffbdafc0500fd076d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "095ad03c_dc1f83f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-03-10T16:54:01Z",
+      "side": 1,
+      "message": "This used TF-A as a basis and in that library they use NOTICE for the initial boot string logging the version and component we\u0027re in etc. So we could use it for something similar. ATM, however, we use INFO which also seems reasonable... so I\u0027m happy with this change. We can always bring back NOTICE if we decide we need it",
+      "parentUuid": "5f26bb6f_d11a6acc",
+      "revId": "0463e9c3e0861ff053f66f5ffbdafc0500fd076d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
