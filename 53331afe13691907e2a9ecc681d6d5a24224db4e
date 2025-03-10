@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b2acac5_84f10afa",
+        "filename": "docs/platform/adi/max32657/README.rst",
+        "patchSetId": 9
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-03-10T22:32:31Z",
+      "side": 1,
+      "message": "Would it make sense to keep (part of) this section even though the binary has been removed from the repo, it would still be helpful to understand the overall architecture (i.e. you could remove the details of the scripts etc, and keep information regarding the generic architecture when the Secure Boot ROM is enabled.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 90
+      },
+      "revId": "53331afe13691907e2a9ecc681d6d5a24224db4e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
