@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a65b18e6_4a71c299",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-03-11T10:59:22Z",
+      "side": 1,
+      "message": "So this is potentially a problematic change\n\nThis field should be aligned to the size of the ROTPKs (/hashes) actually used by the platform.\n\nCurrently the RSE defaults set #define TFM_BL1_2_ECDSA_CURVE TFM_BL1_CURVE_P256 and MCUBOOT_SIGNATURE_TYPE \"EC-P256\" so IMO this value should reflect these defaults, and stay at 32 bytes\n\nI\u0027m assuming you increased this because of hitting a size overflow with the tests, could you provide more details of the issue that you hit? Potentially the tests should be respecting the ROTPK config size (or we need another ROTPK config parameter which would then need to be aligned with the two above)",
+      "revId": "6bb09074501068c62a1b29f92e098163c4ffac9b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
