@@ -39,6 +39,30 @@
       },
       "revId": "c744c2a83609f6f7eb4b0a99ad2d50014700a31f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06b1bca2_74be1161",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_drbg_ctr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-03-11T16:49:08Z",
+      "side": 1,
+      "message": "cc3xx_lowlevel_pka_add_si() and cc3xx_lowlevel_pka_add use opcode CC3XX_PKA_OPCODE_ADD_INC (0x4) representing \"INC rA,#s\u003d\u003erR\" and \"ADD rA,rB\u003d\u003erR\" respectively ; depending on the second operand being an immediate or a PKA register. PKA does not seem to support a signed immediate, thus the naming _si is misleading and should be updated.\n\nSame reasoning for cc3xx_lowlevel_pka_sub() / cc3xx_lowlevel_pka_sub_si, the OPCODE naming is misleading CC3XX_PKA_OPCODE_SUB_DEC_NEG and CC3XX_PKA_OPCODE_SUB_DEC_NEG respectively, \"NEG\" hints that the operand can be negative but PKA expects unsigned.\n\nFinally my suggestion is to reword the following:\n- cc3xx_lowlevel_pka_add_si() to cc3xx_lowlevel_pka_add_imm()\n- cc3xx_lowlevel_pka_sub_si() to cc3xx_lowlevel_pka_sub_imm()\n\n- CC3XX_PKA_OPCODE_SUB_DEC_NEG opcode to CC3XX_PKA_OPCODE_SUB_DEC",
+      "parentUuid": "6648ff67_a0d15d89",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 0
+      },
+      "revId": "c744c2a83609f6f7eb4b0a99ad2d50014700a31f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
