@@ -22,6 +22,30 @@
       },
       "revId": "97e49262af9a4987f77d914378e84d77cb4dae41",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9055093e_b9fcb637",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_rng.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-03-11T13:04:05Z",
+      "side": 1,
+      "message": "Correct, fixed in V3. Thank you",
+      "parentUuid": "1c6892b3_6eb7d753",
+      "range": {
+        "startLine": 260,
+        "startChar": 8,
+        "endLine": 260,
+        "endChar": 76
+      },
+      "revId": "97e49262af9a4987f77d914378e84d77cb4dae41",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
