@@ -9,6 +9,7 @@
 #include "device_definition.h"
 #include "rse_soc_uid.h"
 #include "rse_otp_dev.h"
+#include "soft_crc.h"
 
 static enum dcsu_rx_msg_response_t rse_dcsu_hal_resp_mapping(uint32_t err)
 {
@@ -26,6 +27,15 @@ static enum dcsu_rx_msg_response_t rse_dcsu_hal_resp_mapping(uint32_t err)
     default:
         return DCSU_ERROR_RX_MSG_GENERIC_ERROR;
     }
+}
+
+uint32_t dcsu_hal_checksum_data(uint32_t *data, uint32_t word_count)
+{
+    uint32_t crc;
+
+    crc = crc32(data, word_count * sizeof(uint32_t));
+
+    return crc % ((1 << 14) - 1);
 }
 
 enum dcsu_error_t dcsu_hal_complete_import_data(enum dcsu_rx_msg_response_t *response)
