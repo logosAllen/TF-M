@@ -133,13 +133,13 @@ tfm_attest_hal_get_platform_config(uint32_t *size, uint8_t *buf);
  *                      allocated buffer (in bytes) to store the platform
  *                      hash algo. At return its value is updated with the
  *                      exact size of the platform hahs algo string.
- * \param[out]    buf   Pointer to the buffer to store the platform
+ * \param[out]    buf   Double pointer to the buffer to store the platform
  *                      hash algo string.
  *
  * \return  Returns error code specified in \ref tfm_plat_err_t
  */
 enum tfm_plat_err_t
-tfm_attest_hal_get_platform_hash_algo(uint32_t *size, uint8_t *buf);
+tfm_attest_hal_get_platform_hash_algo(uint32_t *size, uint8_t **buf);
 
 #ifdef __cplusplus
 }
