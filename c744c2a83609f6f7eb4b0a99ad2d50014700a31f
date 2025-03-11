@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70c38a61_599ff95d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-03-11T16:15:11Z",
+      "side": 1,
+      "message": "add_si _should_ allow a negative imm value (hence the _si \u003d Signed Immediate). However, there\u0027s much we don\u0027t understand about the cc3xx, IIRC I worked out which ones took a signed immediate vs an unsigned from trial and error, so there might be some larger mistake here. Was this related to something that you observed on the Musca?",
+      "revId": "c744c2a83609f6f7eb4b0a99ad2d50014700a31f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
