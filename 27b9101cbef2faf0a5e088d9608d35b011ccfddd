@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62081972_12f4efc9",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/rse_provisioning_rotpk.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-03-11T16:32:49Z",
+      "side": 1,
+      "message": "This might benefit from being a `RSE_ROTPK_MAX_SIZE` macro in `rse_rotpk_policy.h` - so we can reuse it in other places we touch the ROTPKs and so that if we add another value to the enum we don\u0027t have to hunt this bit of code down to switch SHA384 to SHA521",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 2
+      },
+      "revId": "27b9101cbef2faf0a5e088d9608d35b011ccfddd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
