@@ -40,7 +40,7 @@
 /* #define RSE_OTP_HAS_RSE_ID */
 /* #define RSE_OTP_HAS_ROUTING_TABLES */
 
-#define RSE_OTP_CM_ROTPK_SIZE 32
+#define RSE_OTP_CM_ROTPK_SIZE 48
 #define RSE_OTP_CM_ROTPK_AMOUNT 4
 #define RSE_OTP_CM_ROTPK_IS_HASH_NOT_KEY
 #define RSE_OTP_CM_ROTPK_MAX_REVOCATIONS 0
@@ -57,7 +57,7 @@
 /* The following options control the DM area, and can be changed without
  * altering the ROM.
  */
-#define RSE_OTP_DM_ROTPK_SIZE 32
+#define RSE_OTP_DM_ROTPK_SIZE 48
 #define RSE_OTP_DM_ROTPK_AMOUNT 3
 #define RSE_OTP_DM_ROTPK_IS_HASH_NOT_KEY
 #define RSE_OTP_DM_ROTPK_MAX_REVOCATIONS 0
