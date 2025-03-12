@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc97c502_770d3c74",
+        "filename": "secure_fw/partitions/initial_attestation/attest_core.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-03-12T09:04:21Z",
+      "side": 1,
+      "message": "there is no assurance that the buffer given by the callee will exist - and still be valid - after the _platform_has_algo() call, so it\u0027s safer to have the buffer allocated as it is.",
+      "range": {
+        "startLine": 392,
+        "startChar": 12,
+        "endLine": 392,
+        "endChar": 24
+      },
+      "revId": "6200766cfe5bb117641097d2f48bb373754ffb54",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
