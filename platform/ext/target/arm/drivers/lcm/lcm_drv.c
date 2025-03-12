@@ -961,6 +961,9 @@ enum lcm_error_t lcm_dcu_set_enabled(struct lcm_dev_t *dev, uint8_t *val)
         }
     }
 
+    __ISB();
+    __DSB();
+
     return LCM_ERROR_NONE;
 }
 
