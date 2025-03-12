@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbdbf078_d210b845",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-03-12T10:46:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bf563a2_0332e134",
+      "revId": "ebe73dc2e37cb1e4d06df8c73ffaf82e152b1e2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95c994be_3315ab08",
@@ -260,6 +278,30 @@
       "writtenOn": "2025-03-10T12:32:01Z",
       "side": 1,
       "message": "this one too?\nand others?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 27
+      },
+      "revId": "ebe73dc2e37cb1e4d06df8c73ffaf82e152b1e2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8228e5d6_32dff58d",
+        "filename": "secure_fw/partitions/internal_trusted_storage/its_crypto_interface.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-03-12T10:46:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "509340d8_d6e401fb",
       "range": {
         "startLine": 17,
         "startChar": 0,
