@@ -42,12 +42,7 @@ static bool rse_debug_is_disabled(void)
         return false;
     }
 
-    /* FIXME remove this once the FVP is fixed */
-    if (dcu_values[0] == 0) {
-        return false;
-    }
-
-    return (dcu_values[0] & 0x55555555) == 0;
+    return (dcu_values[0] & 0x55555555) != 0;
 }
 
 static bool rse_disable_debug_and_reset(void)
