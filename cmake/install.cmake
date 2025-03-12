@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2020-2024, Arm Limited. All rights reserved.
+# SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
 # Copyright (c) 2022-2023 Cypress Semiconductor Corporation (an Infineon company)
 # or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
 #
@@ -273,8 +273,15 @@ install(FILES       ${PLATFORM_DIR}/ns/toolchain_ns_GNUARM.cmake
 
 install(FILES
         ${CMAKE_SOURCE_DIR}/lib/fih/inc/fih.h
+        ${CMAKE_SOURCE_DIR}/lib/tfm_log/inc/tfm_log.h
+        ${CMAKE_SOURCE_DIR}/lib/tfm_vprintf/inc/tfm_vprintf.h
         ${PLATFORM_DIR}/include/tfm_plat_ns.h
         DESTINATION ${INSTALL_PLATFORM_NS_DIR}/include)
+
+install(FILES
+        ${CMAKE_SOURCE_DIR}/lib/tfm_log/src/tfm_log.c
+        ${CMAKE_SOURCE_DIR}/lib/tfm_vprintf/src/tfm_vprintf.c
+        DESTINATION ${INSTALL_PLATFORM_NS_DIR}/lib/src)
 
 if (TARGET psa_crypto_config)
 # FIXIT: This is a temporal patch to reduce the change scope and simplify review.
