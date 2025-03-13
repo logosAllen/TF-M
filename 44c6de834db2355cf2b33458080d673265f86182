@@ -183,6 +183,30 @@
       },
       "revId": "44c6de834db2355cf2b33458080d673265f86182",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dd354b3_96ac7832",
+        "filename": "platform/ext/target/arm/rse/common/rse_zero_count.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-03-13T16:50:18Z",
+      "side": 1,
+      "message": "\u003e In this case, the warning could be valid in the case that the zero_count fields are not 4 byte aligned \n\nI think my point was that if the zero_count fields aren\u0027t aligned (which _would_ be nice to have a warning about, but GCC can\u0027t provide one apparently) we\u0027re always going to generate an unaligned access. All this patch does is move where it happens from one file to another, but that issue remains the same (correct me if I\u0027m wrong here).",
+      "parentUuid": "fc977f07_82211c8f",
+      "range": {
+        "startLine": 21,
+        "startChar": 45,
+        "endLine": 21,
+        "endChar": 73
+      },
+      "revId": "44c6de834db2355cf2b33458080d673265f86182",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
