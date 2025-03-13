@@ -111,6 +111,30 @@
       },
       "revId": "44c6de834db2355cf2b33458080d673265f86182",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bf8da6f_ca3a18f4",
+        "filename": "platform/ext/target/arm/rse/common/rse_zero_count.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-03-13T13:17:42Z",
+      "side": 1,
+      "message": "I think a zero-warning policy is valid, but that in the case of a false positive the warnings should be suppressed using a GCC diagnostic push etc. IMO, I would prefer to build with Werror as it forces you to identify the warning and explicitly review and suppress it. It\u0027s easy for them to get missed otherwise\n\nIn this case, the warning *could* be valid in the case that the `zero_count` fields are not 4 byte aligned (and there is no guarantee that is the case given the packed structures). All it would take is a byte field to be inadvertently added before the zero_count field or for the reserved field to be incorrectly sized, and this warning is very much valid. Obviously that is unlikely to happen, given the structure definitions are specified in a spec, but it could. The benefit of this patch is it removes any alignment requirement completely.",
+      "parentUuid": "cab9afaa_a0570536",
+      "range": {
+        "startLine": 21,
+        "startChar": 45,
+        "endLine": 21,
+        "endChar": 73
+      },
+      "revId": "44c6de834db2355cf2b33458080d673265f86182",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
