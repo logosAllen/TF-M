@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49ab83a9_2f39706e",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/rse_provisioning_message_handler.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-03-13T13:41:05Z",
+      "side": 1,
+      "message": "tfm_plat_otp_secure_provisioning_start() may fail for reasons other than TFM_PLAT_ERR_PROVISIONING_DEBUG_DISABLE_FAILED, why do we return this error specifically ?",
+      "range": {
+        "startLine": 629,
+        "startChar": 8,
+        "endLine": 629,
+        "endChar": 17
+      },
+      "revId": "f8b3450e49354f3b3c9c180ce456517712d2352b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
