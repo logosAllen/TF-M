@@ -207,6 +207,30 @@
       },
       "revId": "44c6de834db2355cf2b33458080d673265f86182",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15369baa_03cca19c",
+        "filename": "platform/ext/target/arm/rse/common/rse_zero_count.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-03-13T16:54:40Z",
+      "side": 1,
+      "message": "Unless there\u0027s some special compiler logic that\u0027s applied when making a load from an unaligned struct member that isn\u0027t applied from an unaligned pointer?",
+      "parentUuid": "3dd354b3_96ac7832",
+      "range": {
+        "startLine": 21,
+        "startChar": 45,
+        "endLine": 21,
+        "endChar": 73
+      },
+      "revId": "44c6de834db2355cf2b33458080d673265f86182",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
