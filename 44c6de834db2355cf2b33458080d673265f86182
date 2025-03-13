@@ -231,6 +231,30 @@
       },
       "revId": "44c6de834db2355cf2b33458080d673265f86182",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6ec502e_b9eb0a7a",
+        "filename": "platform/ext/target/arm/rse/common/rse_zero_count.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-03-13T17:53:12Z",
+      "side": 1,
+      "message": "So the answer is yes and no. My initial thought was that this would change the code by generating four single byte loads instead of a standard 4 byte load into the paramater register. In which case the alignment of the struct would not matter anymore as I said above.\n\nHowever, that doesn\u0027t happen :/, and the reason why is that the M55 core supports unaligned accesses and the compiler knows this. So it doesn\u0027t both catering for the unaligned access case. Now we can force the issue, by telling the compiler that we don\u0027t want unaligned-accesses (using the `-mno-unaligned-access` flag), and in that case, we do indeed generate the 4 single byte loads.\n\nSo in other words, this patch does \u0027fix\u0027 something in that is allows this to be run on processors that don\u0027t support unaligned accesses although it doesn\u0027t actually change anything in the case of the RSE.\n\nI therefore still think this patch adds value (it does \u0027fix\u0027 a potential issue). It would be nice for the compiler to be able to say \u0027my processor supports unaligned accesses so I won\u0027t bother warning you about potential issues, but I gather the processor specific `-m` flags aren\u0027t matched up to the warning flag (no doubt the warning flags are part of GCC main, and platform specific flags in the platform specific part of the compiler, so they can\u0027t be rectified)",
+      "parentUuid": "15369baa_03cca19c",
+      "range": {
+        "startLine": 21,
+        "startChar": 45,
+        "endLine": 21,
+        "endChar": 73
+      },
+      "revId": "44c6de834db2355cf2b33458080d673265f86182",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
