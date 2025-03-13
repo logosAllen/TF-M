@@ -21,6 +21,7 @@
 #include "Driver_USART.h"
 #include "target_cfg.h"
 #include "device_cfg.h"
+#include "fih.h"
 
 /* Imports USART driver */
 #if DOMAIN_NS == 1U
@@ -53,6 +54,8 @@ int stdio_output_string(const char *str, uint32_t len)
      * for those platforms which might decide to implement IRQ-based UART
      */
     while (STDIO_DRIVER.GetStatus().tx_busy);
+
+    (void)fih_delay();
 
     return STDIO_DRIVER.GetTxCount();
 }
