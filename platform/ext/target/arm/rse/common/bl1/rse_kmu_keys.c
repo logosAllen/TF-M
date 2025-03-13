@@ -13,6 +13,7 @@
 #include "device_definition.h"
 #include "dpa_hardened_word_copy.h"
 #include "cc3xx_drv.h"
+#include "fih.h"
 #include "fatal_error.h"
 
 static const struct kmu_key_export_config_t aes_key0_export_config = {
@@ -151,6 +152,21 @@ static inline size_t key_size_from_export_config(const struct kmu_key_export_con
     return ((1 << DPDW) * (1 << (2 + NDPW)));
 }
 
+static fih_int rse_kdf_func(enum kmu_hardware_keyslot_t key_id, uint32_t *key_buf,
+                            const uint8_t *label, size_t label_len,
+                            const uint8_t *context, size_t context_len,
+                            uint32_t *output_key, size_t output_key_length)
+{
+    cc3xx_err_t cc_err;
+
+    cc_err = cc3xx_lowlevel_kdf_cmac((cc3xx_aes_key_id_t)key_id,
+                                 key_buf, CC3XX_AES_KEYSIZE_256, label,
+                                 label_len, context, context_len,
+                                 output_key, output_key_length);
+
+    FIH_RET(fih_int_encode_zero_equality(cc_err));
+}
+
 enum tfm_plat_err_t setup_key_from_derivation(enum kmu_hardware_keyslot_t input_key_id,
                                               uint32_t *key_buf,
                                               const uint8_t *label, size_t label_len,
@@ -168,7 +184,9 @@ enum tfm_plat_err_t setup_key_from_derivation(enum kmu_hardware_keyslot_t input_
     size_t kmu_slot_size;
     uint8_t *context_ptr =  NULL;
     size_t context_ptr_len = 0;
+    fih_int fih_rc;
 
+    FIH_CFI_STEP_INIT(1);
     if (context != NULL && mask != RSE_BOOT_STATE_INCLUDE_NONE) {
         return TFM_PLAT_ERR_KEY_DERIVATION_INVALID_BOOT_STATE_WITH_CONTEXT;
     }
@@ -194,12 +212,10 @@ enum tfm_plat_err_t setup_key_from_derivation(enum kmu_hardware_keyslot_t input_
         return TFM_PLAT_ERR_KEY_DERIVATION_DERIVATION_SLOT_TOO_SMALL;
     }
 
-    plat_err = cc3xx_lowlevel_kdf_cmac((cc3xx_aes_key_id_t)input_key_id,
-                                 key_buf, CC3XX_AES_KEYSIZE_256, label,
-                                 label_len, context_ptr, context_ptr_len,
-                                 (uint32_t *)p_kmu_slot_buf, 32);
-    if (plat_err != TFM_PLAT_ERR_SUCCESS) {
-        return plat_err;
+    FIH_CALL(rse_kdf_func, fih_rc, input_key_id, key_buf, label, label_len,
+             context_ptr, context_ptr_len, (uint32_t *)p_kmu_slot_buf, 32);
+    if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
+        return (enum tfm_plat_err_t)fih_int_decode(fih_rc);
     }
 
     /* Due to limitations in CryptoCell, any key that needs to be used for
@@ -213,6 +229,8 @@ enum tfm_plat_err_t setup_key_from_derivation(enum kmu_hardware_keyslot_t input_
     }
 
     plat_err = set_export_config_and_lock_key(slot, export_config);
+
+    FIH_CFI_STEP_DECREMENT();
 
     return plat_err;
 }
@@ -379,16 +397,16 @@ enum tfm_plat_err_t rse_derive_vhuk_seed(uint32_t *vhuk_seed, size_t vhuk_seed_b
 {
     const uint8_t vhuk_seed_label[]  = "VHUK_SEED_DERIVATION";
     enum tfm_plat_err_t plat_err;
+    fih_int fih_rc;
 
     if (vhuk_seed_buf_len < 32) {
         return 1;
     }
 
-    plat_err = cc3xx_lowlevel_kdf_cmac((cc3xx_aes_key_id_t)KMU_HW_SLOT_HUK,
-                                 NULL, CC3XX_AES_KEYSIZE_256, vhuk_seed_label,
-                                 sizeof(vhuk_seed_label), NULL, 0, vhuk_seed, 32);
-    if (plat_err != TFM_PLAT_ERR_SUCCESS) {
-        return plat_err;
+    FIH_CALL(rse_kdf_func, fih_rc, (cc3xx_aes_key_id_t)KMU_HW_SLOT_HUK, NULL,
+             vhuk_seed_label, sizeof(vhuk_seed_label), NULL, 0, vhuk_seed, 32);
+    if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
+        return (enum tfm_plat_err_t)fih_int_decode(fih_rc);
     }
 
     *vhuk_seed_size = 32;
