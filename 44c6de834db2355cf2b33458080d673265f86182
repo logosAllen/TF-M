@@ -159,6 +159,30 @@
       },
       "revId": "44c6de834db2355cf2b33458080d673265f86182",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc977f07_82211c8f",
+        "filename": "platform/ext/target/arm/rse/common/rse_zero_count.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-03-13T14:53:53Z",
+      "side": 1,
+      "message": "Yes, agreed - that approach is always better and as I think in general false positive cases are unlikely (IMO, this case isn\u0027t really a false positive). Suppressing should be a last resort. If we decided to have Wextra enabled that might not be the case (as it tends to give you more warnings which are more likely to be false positives).",
+      "parentUuid": "59f8ef67_355e0f58",
+      "range": {
+        "startLine": 21,
+        "startChar": 45,
+        "endLine": 21,
+        "endChar": 73
+      },
+      "revId": "44c6de834db2355cf2b33458080d673265f86182",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
