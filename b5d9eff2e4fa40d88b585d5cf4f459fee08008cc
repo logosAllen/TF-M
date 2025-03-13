@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6350dc33_0d0ea522",
+        "filename": "platform/ext/target/arm/mps4/common/attest_hal.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-03-13T10:29:44Z",
+      "side": 1,
+      "message": "size is a uint32_t*",
+      "range": {
+        "startLine": 187,
+        "startChar": 14,
+        "endLine": 187,
+        "endChar": 21
+      },
+      "revId": "b5d9eff2e4fa40d88b585d5cf4f459fee08008cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bbcb3faf_a19153b8",
         "filename": "platform/ext/target/arm/mps4/common/attest_hal.c",
         "patchSetId": 5
