@@ -135,6 +135,30 @@
       },
       "revId": "44c6de834db2355cf2b33458080d673265f86182",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59f8ef67_355e0f58",
+        "filename": "platform/ext/target/arm/rse/common/rse_zero_count.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-03-13T14:24:21Z",
+      "side": 1,
+      "message": "I believe that if possible we should aim to suppress warnings by code instead of using diagnostics. At least shows that the problem has been analyzed/an action has been taken on the code, rather than suppressing. I understand that false positives might lead to useless work (i.e. the code behaves the same), but it\u0027s the only way to avoid being flooded over time with warnings that might be valid but we don\u0027t focus on due to them being one of many.\n\nPlus worth noting that newer GCC versions seem to be treating warnings differently (at least, a few that weren\u0027t causing the build to fail, are now :) )\nAnd normally warnings being printed while building is frowned upon when TF-M is integrated into other projects. Might be less relevant for RSE builds, until it won\u0027t be (i.e. especially when the RSE stack gets integrated into bigger SW stacks).\n\nI\u0027ll close this comment, I believe it\u0027s assessed the change is fine under this point of view.",
+      "parentUuid": "2bf8da6f_ca3a18f4",
+      "range": {
+        "startLine": 21,
+        "startChar": 45,
+        "endLine": 21,
+        "endChar": 73
+      },
+      "revId": "44c6de834db2355cf2b33458080d673265f86182",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
