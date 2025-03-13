@@ -16,6 +16,24 @@
       "message": "Something still missing in CMakelists.txt?\n\n09:21:04  /home/buildslave/workspace/tf-m-build-config/trusted-firmware-m/platform/ext/target/arm/rse/common/tests/bl1_1/rse_provisioning_tests.c:16:10: fatal error: rse_provisioning_bundle.h: No such file or directory\n09:21:04     16 | #include \"rse_provisioning_bundle.h\"\n09:21:04        |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~\n09:21:04  compilation terminated.",
       "revId": "c4f664d6f158d0feacd76904057ceb00d7b7a821",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63ff541a_548c8f7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-03-13T09:21:53Z",
+      "side": 1,
+      "message": "Probably missing a rebase - trying again now",
+      "parentUuid": "f36b7df0_b965902f",
+      "revId": "c4f664d6f158d0feacd76904057ceb00d7b7a821",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
