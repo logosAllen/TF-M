@@ -21,6 +21,7 @@
 
 /* Includes ------------------------------------------------------------------*/
 #include <string.h>
+#include <stdio.h>
 #include "boot_hal_cfg.h"
 #include "boot_hal.h"
 #ifdef CRYPTO_HW_ACCELERATOR
