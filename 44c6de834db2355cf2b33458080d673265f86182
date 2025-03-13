@@ -63,6 +63,30 @@
       },
       "revId": "44c6de834db2355cf2b33458080d673265f86182",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13166fd5_565015ed",
+        "filename": "platform/ext/target/arm/rse/common/rse_zero_count.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-03-13T12:51:50Z",
+      "side": 1,
+      "message": "Yeah it\u0027s just an input field. I guess the difference is doing an intermediate load from the OTP into SRAM, which would then be loaded by the integrity checker (software is unchanged) verses the integrity checker directly loading from the OTP. I doubt it makes a difference in practice, though `rse_check_zero_bit_count` and `integrity_checker_check_value` having subtly different types could be confusing I guess.",
+      "parentUuid": "8b10ad88_fb55119e",
+      "range": {
+        "startLine": 21,
+        "startChar": 45,
+        "endLine": 21,
+        "endChar": 73
+      },
+      "revId": "44c6de834db2355cf2b33458080d673265f86182",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
