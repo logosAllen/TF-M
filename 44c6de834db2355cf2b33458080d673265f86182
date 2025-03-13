@@ -255,6 +255,30 @@
       },
       "revId": "44c6de834db2355cf2b33458080d673265f86182",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bebf1a3_d7acaf84",
+        "filename": "platform/ext/target/arm/rse/common/rse_zero_count.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-03-13T17:57:59Z",
+      "side": 1,
+      "message": "Worth saying that the 4 single byte loads would not happen in the existing implementation, as the dereference could happen in `software_zero_count_check` and the compiler would just assume is it dereferencing a standard 4 byte value. On a CPU that doesn\u0027t support unaligned-accesses, that would go boom",
+      "parentUuid": "b6ec502e_b9eb0a7a",
+      "range": {
+        "startLine": 21,
+        "startChar": 45,
+        "endLine": 21,
+        "endChar": 73
+      },
+      "revId": "44c6de834db2355cf2b33458080d673265f86182",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
