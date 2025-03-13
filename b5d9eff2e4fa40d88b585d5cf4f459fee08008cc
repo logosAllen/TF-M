@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "59350110_54f73b66",
+        "filename": "platform/ext/target/arm/mps4/common/attest_hal.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-03-13T10:55:08Z",
+      "side": 1,
+      "message": "Fixed in patch 6.",
+      "parentUuid": "6350dc33_0d0ea522",
+      "range": {
+        "startLine": 187,
+        "startChar": 14,
+        "endLine": 187,
+        "endChar": 21
+      },
+      "revId": "b5d9eff2e4fa40d88b585d5cf4f459fee08008cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bbcb3faf_a19153b8",
         "filename": "platform/ext/target/arm/mps4/common/attest_hal.c",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-13T09:21:39Z",
       "side": 1,
       "message": "We\u0027re returning pointers to something that is allocated on the stack? For this to be assured to work I believe you should move const char hash_algo[] into static memory or change its type from array to pointer.",
+      "range": {
+        "startLine": 188,
+        "startChar": 4,
+        "endLine": 188,
+        "endChar": 31
+      },
+      "revId": "b5d9eff2e4fa40d88b585d5cf4f459fee08008cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f48fbef_36eab020",
+        "filename": "platform/ext/target/arm/mps4/common/attest_hal.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-03-13T10:55:08Z",
+      "side": 1,
+      "message": "Agreed, addressed with patch 6.",
+      "parentUuid": "bbcb3faf_a19153b8",
       "range": {
         "startLine": 188,
         "startChar": 4,
