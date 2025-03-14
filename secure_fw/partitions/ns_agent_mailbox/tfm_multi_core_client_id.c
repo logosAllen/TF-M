@@ -42,7 +42,7 @@ int32_t tfm_multi_core_hal_client_id_translate(void *owner,
 {
     size_t i;
     int32_t base, limit;
-    int32_t min_client_id;
+    int32_t min_client_id, ns_client_id;
     const size_t nr_ranges = ARRAY_SIZE(ns_mailbox_client_id_range_owner);
 
     if ((owner == NULL) || (client_id_out == NULL)) {
@@ -86,6 +86,17 @@ int32_t tfm_multi_core_hal_client_id_translate(void *owner,
      * 1 is added before client_id_in, so that no underflow happens even if
      * limit + client_id_in == INT32_MIN - 1
      */
-    *client_id_out = (limit + 1) + client_id_in;
+    ns_client_id = (limit + 1) + client_id_in;
+
+    /*
+     * Place a final check of client ID.
+     * It could be duplicated of checks above. But it is harmless to make a
+     * double check.
+     */
+    if (ns_client_id >= 0) {
+        return SPM_ERROR_GENERIC;
+    }
+
+    *client_id_out = ns_client_id;
     return SPM_SUCCESS;
 }

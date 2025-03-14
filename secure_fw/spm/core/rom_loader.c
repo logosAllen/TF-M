@@ -105,6 +105,11 @@ struct partition_t *load_a_partition_assuredly(struct partition_head_t *head)
 
     /* Client ID range overlap check between NS agent partitions. */
     if (IS_NS_AGENT(p_ptldinf)) {
+        if ((p_ptldinf->client_id_base >= 0) ||
+            (p_ptldinf->client_id_limit >= 0)) {
+            tfm_core_panic();
+        }
+
         UNI_LIST_FOREACH(partition, head, next) {
             if (!IS_NS_AGENT(partition->p_ldinf)) {
                 continue;
