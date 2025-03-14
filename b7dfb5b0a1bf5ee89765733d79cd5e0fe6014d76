@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50e1c3f5_377ef43f",
+        "filename": "config/tfm_secure_log.cmake",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-03-14T15:59:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66c6e774_e82ea829",
+      "range": {
+        "startLine": 8,
+        "startChar": 32,
+        "endLine": 8,
+        "endChar": 46
+      },
+      "revId": "b7dfb5b0a1bf5ee89765733d79cd5e0fe6014d76",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "088288b5_86a312d5",
@@ -64,6 +88,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e1db70a_d9edbfff",
+        "filename": "docs/design_docs/tfm_log_system_design_document.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-03-14T15:59:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "088288b5_86a312d5",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 156
+      },
+      "revId": "b7dfb5b0a1bf5ee89765733d79cd5e0fe6014d76",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30340fbf_d6405f35",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-03-14T11:39:50Z",
       "side": 1,
       "message": "I\u0027d get rid of this",
+      "range": {
+        "startLine": 23,
+        "startChar": 3,
+        "endLine": 23,
+        "endChar": 66
+      },
+      "revId": "b7dfb5b0a1bf5ee89765733d79cd5e0fe6014d76",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0413ccf_9d00ea87",
+        "filename": "secure_fw/spm/include/utilities.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-03-14T15:59:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30340fbf_d6405f35",
       "range": {
         "startLine": 23,
         "startChar": 3,
