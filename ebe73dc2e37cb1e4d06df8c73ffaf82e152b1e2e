@@ -218,6 +218,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fa4d51a_d1b861ef",
+        "filename": "platform/ext/target/arm/corstone1000/ci_regression_tests/s_io_storage_test.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-03-14T15:34:27Z",
+      "side": 1,
+      "message": "I have now added an `ERROR_UNPRIV_RAW` which logs directly without an prefix. So this comment should now be resolved - we will not be modifying the output string",
+      "parentUuid": "7dfbd568_fa814428",
+      "range": {
+        "startLine": 89,
+        "startChar": 8,
+        "endLine": 89,
+        "endChar": 20
+      },
+      "revId": "ebe73dc2e37cb1e4d06df8c73ffaf82e152b1e2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "767dade2_6e91d293",
