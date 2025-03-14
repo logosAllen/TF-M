@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "123f4ed6_a550eaf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-03-14T10:54:54Z",
+      "side": 1,
+      "message": "Test code:\n```\n    int32_t val \u003d 0xFFFFFFFF;\n    val +\u003d 5;\n    INFO(\"Test format specifiers: \u0027%04d\u0027 \u0027%5d\u0027 %d %x %u %d %d %u %d %u\\n\", -1 , -1, -1, -1, -1, 0xFFFFFFFF, 0xFFFFFFFF + 5, 0xFFFFFFFF + 5, val, val);\n    INFO(\"Test format specifiers: %u %d %d %d %d\\n\", (uint32_t)2147483648, (uint32_t)2147483648, (int32_t)-2147483648, (int32_t)2147483647, (int32_t)21474836450);\n    INFO(\"Test format specifiers: \u0027%010d\u0027 \u0027%9u\u0027 \u0027%015d\u0027\\n\", 242, 231, 21411);\n    INFO(\"Test format specifiers: \u0027%-10d\u0027 \u0027%-9u\u0027 \u0027%-15d\u0027\", 242, 231, 21411);\n    INFO(\"Test format specifiers: \u0027%20s\u0027 \u0027%-25s\u0027\", \"Hello World\", \"Hello World\");\n\n    while (1) ;\n```\nAnd subsequent UART output:\n```\n[INF] Starting TF-M BL1_1\n[INF] Test format specifiers: \u0027-0001\u0027 \u0027   -1\u0027 -1 ffffffff 4294967295 -1 4 4 4 4\n[INF] Test format specifiers: 2147483648 -2147483648 -2147483648 2147483647 -30\n[INF] Test format specifiers: \u00270000000242\u0027 \u0027      231\u0027 \u0027000000000021411\u0027\n[INF] Test format specifiers: \u0027242       \u0027 \u0027231      \u0027 \u002721411          \u0027[INF] Test format specifiers: \u0027         Hello World\u0027 \u0027Hello World              \u0027\n```",
+      "revId": "996d3c0509faf3645a5e816049683e8f5b77d9dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
