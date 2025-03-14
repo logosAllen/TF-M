@@ -16,6 +16,24 @@
       "message": "Failing all LAVA tests unfortunately",
       "revId": "ba10f68842ba289ba07a1db2c280d1cea2981f30",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc07afbb_835a0c50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2025-03-14T15:28:27Z",
+      "side": 1,
+      "message": "I had to \"fix the test\":\nhttps://review.trustedfirmware.org/c/TF-M/tf-m-tests/+/36200\n\nCI job: https://ci.trustedfirmware.org/view/TF-M/job/tf-m-static/11794/",
+      "parentUuid": "9dab38fb_b1f4510b",
+      "revId": "ba10f68842ba289ba07a1db2c280d1cea2981f30",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
