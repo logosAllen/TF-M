@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f311a489_82a1b0c3",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/rse_provisioning_message_handler.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-03-14T09:22:41Z",
+      "side": 1,
+      "message": "I\u0027ve clarified the comment on this to be more clear",
+      "parentUuid": "6eb85843_23e9cc66",
+      "range": {
+        "startLine": 629,
+        "startChar": 8,
+        "endLine": 629,
+        "endChar": 17
+      },
+      "revId": "f8b3450e49354f3b3c9c180ce456517712d2352b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f4308ce_d71554f4",
         "filename": "platform/ext/target/arm/rse/common/provisioning/rse_provisioning_message_handler.c",
         "patchSetId": 2
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "If it returns then it\u0027s an error - see above",
       "parentUuid": "1f4308ce_d71554f4",
+      "range": {
+        "startLine": 628,
+        "startChar": 0,
+        "endLine": 630,
+        "endChar": 62
+      },
+      "revId": "f8b3450e49354f3b3c9c180ce456517712d2352b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfd75d61_ec535f50",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/rse_provisioning_message_handler.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-03-14T09:22:41Z",
+      "side": 1,
+      "message": "I\u0027ve clarified the comment on this to be more clear",
+      "parentUuid": "a871524c_8a976ab9",
       "range": {
         "startLine": 628,
         "startChar": 0,
