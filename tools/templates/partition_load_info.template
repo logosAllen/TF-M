@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021-2024, Arm Limited. All rights reserved.
+ * Copyright (c) 2021-2025, Arm Limited. All rights reserved.
  * Copyright (c) 2021-2023 Cypress Semiconductor Corporation (an Infineon
  * company) or an affiliate of Cypress Semiconductor Corporation. All rights
  * reserved.
@@ -132,6 +132,7 @@ const struct partition_{{manifest.name|lower}}_load_info_t {{manifest.name|lower
         .nassets                    = {{(manifest.name|upper + "_NASSETS")}},
         .nirqs                      = {{(manifest.name|upper + "_NIRQS")}},
 {% if manifest.ns_agent is sameas true %}
+        {{ ns_agent_client_id_validate(manifest.name, manifest.client_id_base, manifest.client_id_limit) }}
         .client_id_base             = {{manifest.client_id_base}},
         .client_id_limit            = {{manifest.client_id_limit}},
 {% endif %}
@@ -274,6 +275,12 @@ const struct partition_{{manifest.name|lower}}_load_info_t {{manifest.name|lower
             {% set irq_info.signal = irq.name + "_SIGNAL" %}
         {% endif %}
         {% if manifest.ns_agent is sameas true %}
+            {% if manifest.psa_framework_version == 1.0 %}
+                {{ irq_client_id_validate(manifest.name, irq.signal, irq.client_id_base, irq.client_id_limit) }}
+            {% else %}
+                {{ irq_client_id_validate(manifest.name, irq.name, irq.client_id_base, irq.client_id_limit) }}
+            {% endif %}
+
             {% set irq_info.client_id_base = irq.source + "_CLIENT_ID_BASE" %}
             {% set irq_info.client_id_limit = irq.source + "_CLIENT_ID_LIMIT" %}
         {% endif %}
