@@ -22,6 +22,7 @@
 #include "load/spm_load_api.h"
 #include "load/service_defs.h"
 #include "psa/client.h"
+#include "tfm_spm_log.h"
 
 static uintptr_t ldinf_sa     = PART_INFOLIST_START;
 static uintptr_t ldinf_ea     = PART_INFOLIST_END;
@@ -98,10 +99,14 @@ struct partition_t *load_a_partition_assuredly(struct partition_head_t *head)
         /* 0 is the internal NS Agent, besides the normal positive PIDs */
         tfm_core_panic();
     }
+    SPMLOG_ERRMSGVAL("pid: ", p_ptldinf->pid);
 
     if (p_ptldinf->client_id_base > p_ptldinf->client_id_limit) {
         tfm_core_panic();
     }
+
+    SPMLOG_ERRMSGVAL("client_id_base: ", p_ptldinf->client_id_base);
+    SPMLOG_ERRMSGVAL("client_id_limit: ", p_ptldinf->client_id_limit);
 
     /* Client ID range overlap check between NS agent partitions. */
     if (IS_NS_AGENT(p_ptldinf)) {

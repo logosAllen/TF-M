@@ -129,6 +129,8 @@ int main(void)
     }
 #endif
 
+    SPMLOG_ERRMSG("Start spm init\r\n");
+
     /* Further SPM initialization. */
     BACKEND_SPM_INIT();
 
