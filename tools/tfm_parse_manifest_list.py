@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2018-2024, Arm Limited. All rights reserved.
+# Copyright (c) 2018-2025, Arm Limited. All rights reserved.
 # Copyright (c) 2022 Cypress Semiconductor Corporation (an Infineon company)
 # or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
 #
@@ -14,6 +14,7 @@ import sys
 import argparse
 import logging
 from jinja2 import Environment, BaseLoader, select_autoescape, TemplateNotFound
+from manifest_helpers import client_id_validate
 
 try:
     import yaml
@@ -764,6 +765,16 @@ def parse_args():
 
     return args
 
+def register_helpers():
+    """
+    Register helper functions to enable templates to call those helpers.
+    It is more flexible to implement helper functions in Python code compared to
+    in Jinja2.
+    """
+
+    ENV.globals["ns_agent_client_id_validate"] = client_id_validate.ns_agent_client_id_validate
+    ENV.globals["irq_client_id_validate"] = client_id_validate.irq_client_id_validate
+
 ENV = Environment(
         loader = TemplateLoader(),
         autoescape = select_autoescape(['html', 'xml']),
@@ -807,6 +818,8 @@ def main():
     utilities['donotedit_warning'] = donotedit_warning
 
     context['utilities'] = utilities
+
+    register_helpers()
 
     gen_per_partition_files(context)
     gen_summary_files(context, gen_file_lists)
