@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024, Arm Limited. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -24,18 +24,30 @@ static void output_buf(const char *buf, uint32_t buf_len)
     tfm_hal_output_sp_log(buf, buf_len);
 }
 
+static void flush_buffer(struct tfm_log_unpriv_data *data)
+{
+    if (data->buf_pos != 0) {
+        output_buf(data->buf, data->buf_pos);
+        data->buf_pos = 0;
+    }
+}
+
 static void output_string_to_buf(void *priv, const char *str, uint32_t len)
 {
     struct tfm_log_unpriv_data *data = priv;
     uint32_t i;
 
     if (len > LOG_UNPRIV_BUFFER_SIZE) {
-        /* Not enough space for str */
+        /*
+         * Flush current buffer and directly output string
+         * as we cannot fit it in the buffer
+         */
+        flush_buffer(data);
+        output_buf(str, len);
         return;
     } else if ((data->buf_pos + len) > LOG_UNPRIV_BUFFER_SIZE) {
         /* Flush current buffer and re-use */
-        output_buf(data->buf, data->buf_pos);
-        data->buf_pos = 0;
+        flush_buffer(data);
     }
 
     for (i = 0; i < len; i++) {
@@ -54,5 +66,5 @@ void tfm_log_unpriv(const char *fmt, ...)
     tfm_vprintf(output_string_to_buf, &data, fmt, args);
     va_end(args);
 
-    output_buf(data.buf, data.buf_pos);
+    flush_buffer(&data);
 }
