@@ -16,6 +16,24 @@
       "message": "Thanks, Chris for the improvement. Wouldn\u0027t such a change create a potential problem in SW upgrade? What about follow-up idea of externally defined PIDs in a file to allow users to maintain their own list?",
       "revId": "b8370f4a653aed630dab6949edbf0829ee40bd61",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaead0e2_d5ad51bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-03-17T21:46:52Z",
+      "side": 1,
+      "message": "FF-M requires that \"Secure Partition IDs must be fixed across updates\". Probably it may bring some troubles to already deployed devices.\n\nMay I know the purpose of bring in Hamming distance to PIDs? Is it used to mitigate the random bit error of PIDs? Can it take full effect without the correction function?",
+      "parentUuid": "13c6510b_7c6b63f4",
+      "revId": "b8370f4a653aed630dab6949edbf0829ee40bd61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
