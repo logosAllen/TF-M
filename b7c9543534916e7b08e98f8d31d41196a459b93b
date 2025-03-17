@@ -16,6 +16,29 @@
       "message": "Can you please also update other ns_agent_mailbox.yaml under RSE platform folders?",
       "revId": "b7c9543534916e7b08e98f8d31d41196a459b93b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3df08385_2d39aaae",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-03-17T22:14:59Z",
+      "side": 1,
+      "message": "In some use cases, non-secure side could re-use the 16-bit SMC function numbers as the client IDs. In other words, a single non-secure component might occupy the whole 16-bit NS client ID space (although the actual numbers could be sparse).\n\nIf there are multiple non-secure components, using SMC-function-number-like NS client ID assignment, Hamming code might not be able to support if the whole top 16 bits are fixed as 0xaaaa.",
+      "range": {
+        "startLine": 29,
+        "startChar": 7,
+        "endLine": 29,
+        "endChar": 30
+      },
+      "revId": "b7c9543534916e7b08e98f8d31d41196a459b93b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
