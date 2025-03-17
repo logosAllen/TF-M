@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "490cecc7_fafb3b0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-03-17T22:06:36Z",
+      "side": 1,
+      "message": "For backward combability, can I suggest the following changes?\n - keep the current pid values in manifest files (so you don\u0027t have to update all the existing partitions in tf-m, tf-m-tests, and tf-m-extras).\n - Dynamically add the Hamming code in the top 16 bit of PID, during manifest parse. (although it only support at most 64 SPs in a system, it should large enough in an embedded system).\n   Developers can still easily recognize the SP via the bottom 16 bits.\n - In TF-M runtime, use the whole 32-bit PID for comparison or checks and use the bottom 16 bits as ID to read/store assets.",
+      "revId": "3da108c0d2723751b1b4a9382bde029c3f352181",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65a5f050_51700ea5",
