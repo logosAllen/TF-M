@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a543437e_5819b436",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-03-18T09:22:43Z",
+      "side": 1,
+      "message": "Can this function be simplified?\nIIUC, NS Agent mailbox only waits for Mailbox signals. It will wait for SYNC_MSG_REPLY in IPC backend.\nShall SYNC_MSG_REPLY be blocked as well since no input mailbox signals?\n\nCan this function be simplified if all signals are blocked? Any other signals will be treated as errors in NS Agent mailbox. They can be blocked as well anyway.\n\n```\n    static void backend_assert_hybridplat_signal(\n        struct partition_t *p_pt, psa_signal_t signal)\n    {\n        if (IS_NS_AGENT_MAILBOX(p_pt-\u003ep_ldinf)) {\n             if ((signal \u0026 NS_AGENT_MBOX_PROCESS_NEW_MSG_SIGNAL) \u003d\u003d 0x0) {\n                 return;\n             }\n        }\n\n        p_pt-\u003esignals_asserted |\u003d signal;\n    }\n```",
+      "revId": "399a6b38e3cf5c686615c5ee78ab27ea733cd295",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
