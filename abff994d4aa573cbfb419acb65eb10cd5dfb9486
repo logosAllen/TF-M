@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd9d5b5c_7dd48f36",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2025-03-18T14:34:33Z",
+      "side": 1,
+      "message": "I updated commit message, hope it will help a little bit.",
+      "parentUuid": "129e9770_b8f0db09",
+      "range": {
+        "startLine": 10,
+        "startChar": 37,
+        "endLine": 12,
+        "endChar": 19
+      },
+      "revId": "abff994d4aa573cbfb419acb65eb10cd5dfb9486",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c41bcdad_f54877dd",
         "filename": "secure_fw/spm/include/tfm_arch.h",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-06T12:27:54Z",
       "side": 1,
       "message": "I am a bit confused on why we are not also including r0-r15.",
+      "range": {
+        "startLine": 110,
+        "startChar": 7,
+        "endLine": 110,
+        "endChar": 24
+      },
+      "revId": "abff994d4aa573cbfb419acb65eb10cd5dfb9486",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9af02137_4d74fdda",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000832
+      },
+      "writtenOn": "2025-03-18T14:34:33Z",
+      "side": 1,
+      "message": "s0-s15 are handled by ARCH_FLUSH_FP_CONTEXT related code.",
+      "parentUuid": "c41bcdad_f54877dd",
       "range": {
         "startLine": 110,
         "startChar": 7,
