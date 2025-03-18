@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4f3553d_a7a8c01a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-03-18T20:34:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd9d5b5c_7dd48f36",
+      "range": {
+        "startLine": 10,
+        "startChar": 37,
+        "endLine": 12,
+        "endChar": 19
+      },
+      "revId": "abff994d4aa573cbfb419acb65eb10cd5dfb9486",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c41bcdad_f54877dd",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "s0-s15 are handled by ARCH_FLUSH_FP_CONTEXT related code.",
       "parentUuid": "c41bcdad_f54877dd",
+      "range": {
+        "startLine": 110,
+        "startChar": 7,
+        "endLine": 110,
+        "endChar": 24
+      },
+      "revId": "abff994d4aa573cbfb419acb65eb10cd5dfb9486",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81bf0558_67297cda",
+        "filename": "secure_fw/spm/include/tfm_arch.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-03-18T20:34:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9af02137_4d74fdda",
       "range": {
         "startLine": 110,
         "startChar": 7,
