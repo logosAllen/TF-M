@@ -33,6 +33,24 @@
       "message": "Could you confirm if export address for PKA SRAM enc key is correct?\nhttps://review.trustedfirmware.org/plugins/gitiles/TF-M/trusted-firmware-m/+/refs/changes/06/36306/1/platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.c#60",
       "revId": "6f341d45bfae28e8148b5eea9cbc9145c54c3219",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42c49b47_8c0a4c25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-03-18T15:50:03Z",
+      "side": 1,
+      "message": "After further investigation, it looks like the PKA key encryption register is not directly writable bypassing the KMU, i.e. that offset is redirected correctly only when it\u0027s the KMU issuing the write.",
+      "parentUuid": "7ed33cf8_1e859041",
+      "revId": "6f341d45bfae28e8148b5eea9cbc9145c54c3219",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
