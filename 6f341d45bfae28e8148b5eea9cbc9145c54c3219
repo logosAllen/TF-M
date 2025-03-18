@@ -16,6 +16,23 @@
       "message": "I think there is even the simpler approach to simplify this by just setting a random key in the PKA SRAM on every boot without involving the KMU, might consider doing it as part of a follow up change if preferred. Adding Raef and Arnold to evaluate",
       "revId": "6f341d45bfae28e8148b5eea9cbc9145c54c3219",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ed33cf8_1e859041",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000698
+      },
+      "writtenOn": "2025-03-18T14:08:58Z",
+      "side": 1,
+      "message": "Could you confirm if export address for PKA SRAM enc key is correct?\nhttps://review.trustedfirmware.org/plugins/gitiles/TF-M/trusted-firmware-m/+/refs/changes/06/36306/1/platform/ext/target/arm/rse/common/bl1/rse_kmu_keys.c#60",
+      "revId": "6f341d45bfae28e8148b5eea9cbc9145c54c3219",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
