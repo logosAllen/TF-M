@@ -51,6 +51,42 @@
       "parentUuid": "7ed33cf8_1e859041",
       "revId": "6f341d45bfae28e8148b5eea9cbc9145c54c3219",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f785589b_4f74fd3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-03-18T15:51:52Z",
+      "side": 1,
+      "message": "Yes, based on RSE SPEC v1.0 p. 397.",
+      "parentUuid": "7ed33cf8_1e859041",
+      "revId": "6f341d45bfae28e8148b5eea9cbc9145c54c3219",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82de43fb_3942202c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-03-18T15:51:52Z",
+      "side": 1,
+      "message": "As discussed internally, the PKA SRAM encryption key cannot be set up without the KMU.",
+      "parentUuid": "f3f5f94f_d92cb179",
+      "revId": "6f341d45bfae28e8148b5eea9cbc9145c54c3219",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
