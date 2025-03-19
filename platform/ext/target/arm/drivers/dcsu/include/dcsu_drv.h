@@ -151,6 +151,16 @@ enum dcsu_error_t dcsu_init(struct dcsu_dev_t *dev, uint8_t *rx_buf,
 void dcsu_wait_for_any_rx_command(struct dcsu_dev_t *dev);
 
 /**
+ * \brief This function does not return until the DCSU command is all zero
+ *
+ * \param[in]  dev        The DCSU device structure.
+ *
+ * \return  DCSU_ERROR_NONE once command is zero, else an
+ *          error code as specified in \ref dcsu_error_t.
+ */
+enum dcsu_error_t dcsu_wait_for_rx_clear_command(struct dcsu_dev_t *dev);
+
+/**
  * \brief This function does not return until a specific DCSU command has been received.
  *
  * \param[in]  dev        The DCSU device structure.
