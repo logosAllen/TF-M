@@ -172,6 +172,13 @@ enum dcsu_error_t dcsu_wait_for_rx_clear_command(struct dcsu_dev_t *dev);
 enum dcsu_error_t dcsu_wait_for_rx_command(struct dcsu_dev_t *dev, enum dcsu_rx_command command);
 
 /**
+ * \brief This function clears an rx interrupt
+ *
+ * \param[in]  dev        The DCSU device structure.
+ */
+void dcsu_clear_pending_rx_interupt(struct dcsu_dev_t *dev);
+
+/**
  * \brief This function checks if a DCSU command has been received.
  *
  * \param[in]  dev        The DCSU device structure.
