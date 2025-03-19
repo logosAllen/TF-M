@@ -42,7 +42,7 @@ static enum dcsu_rx_command get_rx_command(struct dcsu_dev_t *dev) {
 
 static enum dcsu_error_t tx_msg_err_to_dcsu_err(enum dcsu_tx_msg_response_t msg_err)
 {
-    return msg_err == DCSU_ERROR_TX_MSG_RESP_BASE ? DCSU_ERROR_NONE : DCSU_ERROR_TX_MSG_RESP_MAX + msg_err;
+    return msg_err == DCSU_TX_MSG_RESP_SUCCESS ? DCSU_ERROR_NONE : DCSU_ERROR_TX_MSG_RESP_MAX + msg_err;
 }
 
 static enum dcsu_error_t rx_clear_return(struct dcsu_dev_t *dev)
@@ -73,7 +73,6 @@ void dcsu_wait_for_any_rx_command(struct dcsu_dev_t *dev)
         __asm volatile("wfi");
 #endif
     }
-    p_dcsu->diag_cmd_irq_clear = 0b1 << 0;
 }
 
 enum dcsu_error_t dcsu_wait_for_rx_clear_command(struct dcsu_dev_t *dev)
@@ -94,7 +93,7 @@ enum dcsu_error_t dcsu_wait_for_rx_command(struct dcsu_dev_t *dev, enum dcsu_rx_
     return DCSU_ERROR_NONE;
 }
 
-static void dcsu_clear_pending_rx_interupt(struct dcsu_dev_t *dev)
+void dcsu_clear_pending_rx_interupt(struct dcsu_dev_t *dev)
 {
     struct _dcsu_reg_map_t* p_dcsu = (struct _dcsu_reg_map_t*)dev->cfg->base;
 
@@ -106,7 +105,9 @@ enum dcsu_error_t dcsu_poll_for_any_rx_command(struct dcsu_dev_t *dev)
     struct _dcsu_reg_map_t* p_dcsu = (struct _dcsu_reg_map_t*)dev->cfg->base;
 
     if (p_dcsu->diag_cmd_irq_status & (0b1 << 0)) {
+        return DCSU_ERROR_NONE;
     }
+    return DCSU_ERROR_POLL_NO_COMMAND_PENDING;
 }
 
 enum dcsu_error_t dcsu_poll_for_rx_command(struct dcsu_dev_t *dev, enum dcsu_rx_command command)
