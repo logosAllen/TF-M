@@ -69,7 +69,7 @@ def pre_parse_backend(backends : [str], parser : argparse.ArgumentParser, prefix
 def tx_command_send(backend, ctx, command : dcsu_tx_command, data : bytes = None, size = None, byteorder='big', checksum=True):
     command_word = command.value
 
-    # Clear the register before sending message
+    # Clear the register before sending message just in case
     backend.write_register(ctx, "DIAG_RX_COMMAND", 0)
 
     print(hex(backend.read_register(ctx, "DIAG_RX_COMMAND")))
@@ -94,10 +94,6 @@ def tx_command_send(backend, ctx, command : dcsu_tx_command, data : bytes = None
     logger.info("Sending command {}".format(command.name))
     backend.write_register(ctx, "DIAG_RX_COMMAND", command_word)
 
-    logger.info("Waiting for previous response to clear")
-    while (response := backend.read_register(ctx, "DIAG_RX_COMMAND") >> 24) != 0:
-        time.sleep(0.1)
-
     logger.info("Waiting for response")
     while (response := backend.read_register(ctx, "DIAG_RX_COMMAND") >> 24) == 0:
         time.sleep(0.1)
@@ -106,8 +102,13 @@ def tx_command_send(backend, ctx, command : dcsu_tx_command, data : bytes = None
 
     logger.info("Received response {}".format(response))
 
-    # Clear the register after receiving response
+    # Clear the command register after receiving response
     backend.write_register(ctx, "DIAG_RX_COMMAND", 0)
+
+    # Wait for response to clear before continuing
+    logger.info("Waiting for response to clear")
+    while (backend.read_register(ctx, "DIAG_RX_COMMAND") >> 24) != 0:
+        time.sleep(0.1)
 
     return response
 

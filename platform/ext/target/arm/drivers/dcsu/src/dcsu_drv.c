@@ -76,6 +76,13 @@ void dcsu_wait_for_any_rx_command(struct dcsu_dev_t *dev)
     p_dcsu->diag_cmd_irq_clear = 0b1 << 0;
 }
 
+enum dcsu_error_t dcsu_wait_for_rx_clear_command(struct dcsu_dev_t *dev)
+{
+    while (get_rx_command(dev) != 0);
+
+    return DCSU_ERROR_NONE;
+}
+
 enum dcsu_error_t dcsu_wait_for_rx_command(struct dcsu_dev_t *dev, enum dcsu_rx_command command)
 {
     dcsu_wait_for_any_rx_command(dev);
@@ -206,7 +213,6 @@ enum dcsu_error_t dcsu_handle_rx_command(struct dcsu_dev_t *dev)
     }
 
     cmd = get_rx_command(dev);
-    rx_clear_return(dev);
 
     INFO("DCSU command %x\r\n", cmd);
 
@@ -232,6 +238,15 @@ enum dcsu_error_t dcsu_handle_rx_command(struct dcsu_dev_t *dev)
     INFO("Resp: %x\r\n", msg_resp);
     if (msg_resp != 0) {
         rx_return_send(dev, msg_resp);
+
+        /*
+        * Wait for command to be cleared before continuing so status can be cleared
+        * before receiving the next command.
+        */
+        dcsu_wait_for_rx_clear_command(dev);
+
+        /* Clean RX status before next command is received */
+        rx_clear_return(dev);
     }
 
     dcsu_clear_pending_rx_interupt(dev);
