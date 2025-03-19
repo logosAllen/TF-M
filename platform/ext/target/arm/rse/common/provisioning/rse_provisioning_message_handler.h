@@ -54,6 +54,12 @@ struct default_blob_handler_ctx_t {
     setup_aes_key_func_t setup_aes_key;
     get_rotpk_func_t get_rotpk;
     bool blob_is_chainloaded;
+    uint32_t provisioning_code_start;
+    size_t provisioning_code_size;
+    uint32_t provisioning_data_start;
+    size_t provisioning_data_size;
+    uint32_t provisioning_values_start;
+    size_t provisioning_values_size;
 };
 
 enum tfm_plat_err_t default_blob_handler(const struct rse_provisioning_message_blob_t *blob,
