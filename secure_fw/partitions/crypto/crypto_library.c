@@ -123,7 +123,7 @@ psa_status_t mbedtls_psa_platform_get_builtin_key(
     size_t number_of_keys = tfm_plat_builtin_key_get_desc_table_ptr(&desc_table);
 
     for (size_t idx = 0; idx < number_of_keys; idx++) {
-        if (desc_table[idx].key_id == MBEDTLS_SVC_KEY_ID_GET_KEY_ID(key_id)) {
+        if (desc_table[idx].key_id[0] == MBEDTLS_SVC_KEY_ID_GET_KEY_ID(key_id)) {
             *lifetime = desc_table[idx].lifetime;
             *slot_number = desc_table[idx].slot_number;
             return PSA_SUCCESS;

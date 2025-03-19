@@ -43,7 +43,7 @@ typedef enum tfm_plat_err_t (*key_loader_func_ptr_t)
  *        must key in the associated descriptor table in \ref crypto_keys.c
  */
 typedef struct {
-    psa_key_id_t key_id;                   /*!< Key id associated to the builtin key */
+    psa_key_id_t key_id[MAX_KEYS_PER_IMAGE]; /*!< Key id(s) associated to the builtin key(s) */
     psa_drv_slot_number_t slot_number;     /*!< Slot number for the builtin key in the platform */
     psa_key_lifetime_t lifetime;           /*!< Lifetime (persistence + location) for the builtin key */
     key_loader_func_ptr_t loader_key_func; /*!< Loader function that reads the key from the platform */

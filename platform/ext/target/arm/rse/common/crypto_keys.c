@@ -220,7 +220,7 @@ static enum tfm_plat_err_t tfm_plat_load_cm_host_key(const void *ctx,
     tfm_plat_builtin_key_descriptor_t *descriptor =
         (tfm_plat_builtin_key_descriptor_t *)ctx;
     enum tfm_otp_element_id_t otp_id =
-        rse_cm_get_host_rotpk(TFM_BUILTIN_KEY_HOST_CM_MIN - descriptor->key_id);
+        rse_cm_get_host_rotpk(TFM_BUILTIN_KEY_HOST_CM_MIN - descriptor->key_id[0]);
     size_t key_size;
     enum tfm_plat_err_t err;
 
@@ -260,7 +260,7 @@ static enum tfm_plat_err_t tfm_plat_load_dm_host_key(const void *ctx,
     tfm_plat_builtin_key_descriptor_t *descriptor =
         (tfm_plat_builtin_key_descriptor_t *)ctx;
     enum tfm_otp_element_id_t otp_id =
-        rse_dm_get_host_rotpk(TFM_BUILTIN_KEY_HOST_DM_MIN - descriptor->key_id);
+        rse_dm_get_host_rotpk(TFM_BUILTIN_KEY_HOST_DM_MIN - descriptor->key_id[0]);
     size_t key_size;
     enum tfm_plat_err_t err;
 
@@ -371,25 +371,25 @@ static const tfm_plat_builtin_key_policy_t g_builtin_keys_policy[] = {
  *        explicitly set to the one associated to the driver, i.e. TFM_BUILTIN_KEY_LOADER_LIFETIME
  */
 static const tfm_plat_builtin_key_descriptor_t g_builtin_keys_desc[] = {
-    {.key_id = TFM_BUILTIN_KEY_ID_HUK,
+    {.key_id[0] = TFM_BUILTIN_KEY_ID_HUK,
      .slot_number = TFM_BUILTIN_KEY_SLOT_HUK,
      .lifetime = TFM_BUILTIN_KEY_LOADER_LIFETIME,
      .loader_key_func = tfm_plat_get_huk,
      .loader_key_ctx = NULL},
-    {.key_id = TFM_BUILTIN_KEY_ID_IAK,
+    {.key_id[0] = TFM_BUILTIN_KEY_ID_IAK,
      .slot_number = TFM_BUILTIN_KEY_SLOT_IAK,
      .lifetime = TFM_BUILTIN_KEY_LOADER_LIFETIME,
      .loader_key_func = tfm_plat_get_iak,
      .loader_key_ctx = NULL},
 #ifdef TFM_PARTITION_DELEGATED_ATTESTATION
-    {.key_id = TFM_BUILTIN_KEY_ID_DAK_SEED,
+    {.key_id[0] = TFM_BUILTIN_KEY_ID_DAK_SEED,
      .slot_number = TFM_BUILTIN_KEY_SLOT_DAK_SEED,
      .lifetime = TFM_BUILTIN_KEY_LOADER_LIFETIME,
      .loader_key_func = tfm_plat_get_dak_seed,
      .loader_key_ctx = NULL},
 #endif /* TFM_PARTITION_DELEGATED_ATTESTATION */
 #ifdef TFM_PARTITION_DPE
-    {.key_id = TFM_BUILTIN_KEY_ID_ROT_CDI,
+    {.key_id[0] = TFM_BUILTIN_KEY_ID_ROT_CDI,
      .slot_number = TFM_BUILTIN_KEY_SLOT_ROT_CDI,
      .lifetime = TFM_BUILTIN_KEY_LOADER_LIFETIME,
      .loader_key_func = tfm_plat_get_rot_cdi,
@@ -452,7 +452,7 @@ size_t tfm_plat_builtin_key_get_desc_table_ptr(const tfm_plat_builtin_key_descri
 
         for (uint32_t idx = 0; idx < RSE_ROTPK_CM_HOST_AMOUNT; idx++) {
              tfm_plat_builtin_key_descriptor_t desc = {
-                .key_id = TFM_BUILTIN_KEY_HOST_CM_MIN + idx,
+                .key_id[0] = TFM_BUILTIN_KEY_HOST_CM_MIN + idx,
                 .slot_number = TFM_BUILTIN_KEY_SLOT_HOST_CM_MIN + idx,
                 .lifetime = TFM_BUILTIN_KEY_LOADER_LIFETIME,
                 .loader_key_func = tfm_plat_load_cm_host_key,
@@ -465,7 +465,7 @@ size_t tfm_plat_builtin_key_get_desc_table_ptr(const tfm_plat_builtin_key_descri
 
         for (uint32_t idx = 0; idx < RSE_ROTPK_DM_HOST_AMOUNT; idx++) {
              tfm_plat_builtin_key_descriptor_t desc = {
-                .key_id = TFM_BUILTIN_KEY_HOST_DM_MIN + idx,
+                .key_id[0] = TFM_BUILTIN_KEY_HOST_DM_MIN + idx,
                 .slot_number = TFM_BUILTIN_KEY_SLOT_HOST_DM_MIN + idx,
                 .lifetime = TFM_BUILTIN_KEY_LOADER_LIFETIME,
                 .loader_key_func = tfm_plat_load_dm_host_key,

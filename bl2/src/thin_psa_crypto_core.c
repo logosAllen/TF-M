@@ -105,7 +105,7 @@ static psa_status_t get_builtin_key(psa_key_id_t key_id)
     size_t idx;
 
     for (idx = 0; idx < number_of_keys; idx++) {
-        if (desc_table[idx].key_id == key_id) {
+        if (desc_table[idx].key_id[0] == key_id) {
             psa_key_bits_t key_bits;
             psa_algorithm_t alg;
             psa_key_type_t key_type;

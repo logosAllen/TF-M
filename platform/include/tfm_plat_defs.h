@@ -15,6 +15,12 @@
 #include <stdint.h>
 #include <limits.h>
 
+#ifdef PLATFORM_MULTI_SIG_SUPPORT
+#include "platform_max_keys_per_image.h"
+#else
+#define MAX_KEYS_PER_IMAGE 1
+#endif /* PLATFORM_MULTI_SIG_SUPPORT */
+
 #ifdef PLATFORM_ERROR_CODES
 #include "platform_error_codes.h"
 #else

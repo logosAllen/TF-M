@@ -198,12 +198,12 @@ static const tfm_plat_builtin_key_policy_t g_builtin_keys_policy[] = {
  *        explicitly set to the one associated to the driver, i.e. TFM_BUILTIN_KEY_LOADER_LIFETIME
  */
 static const tfm_plat_builtin_key_descriptor_t g_builtin_keys_desc[] = {
-    {.key_id = TFM_BUILTIN_KEY_ID_HUK,
+    {.key_id[0] = TFM_BUILTIN_KEY_ID_HUK,
      .slot_number = TFM_BUILTIN_KEY_SLOT_HUK,
      .lifetime = TFM_BUILTIN_KEY_LOADER_LIFETIME,
      .loader_key_func = tfm_plat_get_huk,
      .loader_key_ctx = NULL},
-    {.key_id = TFM_BUILTIN_KEY_ID_IAK,
+    {.key_id[0] = TFM_BUILTIN_KEY_ID_IAK,
      .slot_number = TFM_BUILTIN_KEY_SLOT_IAK,
      .lifetime = TFM_BUILTIN_KEY_LOADER_LIFETIME,
      .loader_key_func = tfm_plat_get_iak,

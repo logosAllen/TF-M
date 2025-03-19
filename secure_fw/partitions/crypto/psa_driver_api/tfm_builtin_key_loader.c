@@ -48,7 +48,7 @@ static psa_status_t builtin_key_get_slot(psa_key_id_t key_id, psa_drv_slot_numbe
     psa_drv_slot_number_t slot_number = TFM_BUILTIN_KEY_SLOT_MAX;
 
     for (size_t idx = 0; idx < number_of_keys; idx++) {
-        if (desc_table[idx].key_id == key_id) {
+        if (desc_table[idx].key_id[0] == key_id) {
             slot_number = desc_table[idx].slot_number;
             break;
         }
@@ -213,7 +213,7 @@ psa_status_t tfm_builtin_key_loader_init(void)
         }
         psa_drv_slot_number_t slot_number = desc_table[key].slot_number;
         /* The owner of a builtin key is set to 0 */
-        tfm_crypto_library_key_id_t key_id = tfm_crypto_library_key_id_init(0, desc_table[key].key_id);
+        tfm_crypto_library_key_id_t key_id = tfm_crypto_library_key_id_init(0, desc_table[key].key_id[0]);
         psa_key_attributes_t attr = PSA_KEY_ATTRIBUTES_INIT;
         enum tfm_plat_err_t plat_err = desc_table[key].loader_key_func(
             desc_table[key].loader_key_ctx, &buf[0], TFM_BUILTIN_MAX_KEY_LEN, &key_len, &key_bits, &algorithm, &type);

@@ -571,7 +571,7 @@ static enum tfm_plat_err_t tfm_plat_get_bl2_rotpk(const void *ctx,
     enum tfm_plat_err_t err;
     const tfm_plat_builtin_key_descriptor_t *descriptor = (const tfm_plat_builtin_key_descriptor_t *)ctx;
     /* ToDo: sort out the mapping between Key IDs and image indexes at runtime */
-    uint32_t image_idx = descriptor->key_id - 1;
+    uint32_t image_idx = descriptor->key_id[0] - 1;
 
     err = tfm_plat_otp_read(PLAT_OTP_ID_BL2_ROTPK_0 + image_idx, buf_len, buf);
     if (err != TFM_PLAT_ERR_SUCCESS) {
@@ -668,7 +668,7 @@ size_t tfm_plat_builtin_key_get_desc_table_ptr(const tfm_plat_builtin_key_descri
     if (!descriptor_table_is_initalized) {
         for (uint32_t idx = 0; idx < MCUBOOT_IMAGE_NUMBER; idx++) {
             tfm_plat_builtin_key_descriptor_t descriptor = {
-                .key_id = idx + 1, /* ToDo: Relationship between key_id and image_idx is simply hardcoded */
+                .key_id[0] = idx + 1, /* ToDo: Relationship between key_id and image_idx is simply hardcoded */
                 .slot_number = 0, /* Unused */
                 .lifetime = PSA_KEY_LIFETIME_PERSISTENT,
                 .loader_key_func = tfm_plat_get_bl2_rotpk,
