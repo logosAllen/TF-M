@@ -135,6 +135,12 @@ enum tfm_plat_err_t tfm_plat_provisioning_perform(void)
         .get_rotpk = provisioning_rotpk_get,
 #endif
         .blob_is_chainloaded = false,
+        .provisioning_code_start = PROVISIONING_BUNDLE_CODE_START,
+        .provisioning_code_size = PROVISIONING_BUNDLE_CODE_SIZE,
+        .provisioning_data_start = PROVISIONING_BUNDLE_DATA_START,
+        .provisioning_data_size = PROVISIONING_BUNDLE_DATA_SIZE,
+        .provisioning_values_start = PROVISIONING_BUNDLE_VALUES_START,
+        .provisioning_values_size = PROVISIONING_BUNDLE_VALUES_SIZE,
     };
 
     if (!found_valid_message_type(provisioning_message)) {
