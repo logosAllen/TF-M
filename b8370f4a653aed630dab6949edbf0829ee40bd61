@@ -34,6 +34,24 @@
       "parentUuid": "13c6510b_7c6b63f4",
       "revId": "b8370f4a653aed630dab6949edbf0829ee40bd61",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcb0ab42_29d5ea14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2025-03-19T16:02:08Z",
+      "side": 1,
+      "message": "Yes, to protect against random bit error or an attack. The main concern is that one partition not be given the protection of a different partition, which could allow access to partition-specific resources, an ARoT partition access to PRoT resources, or a partition to use a service that it should not have access to.\n\nIt does indeed break backward compatibility, though.",
+      "parentUuid": "aaead0e2_d5ad51bd",
+      "revId": "b8370f4a653aed630dab6949edbf0829ee40bd61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
