@@ -911,6 +911,12 @@ static enum tfm_plat_err_t provision_blob(struct rse_provisioning_message_blob_t
     ctx.blob_is_chainloaded = false;
     ctx.setup_aes_key = setup_provisioning_aes_key;
     ctx.get_rotpk = provisioning_rotpk_get;
+    ctx.provisioning_code_start = PROVISIONING_BUNDLE_CODE_START;
+    ctx.provisioning_code_size = PROVISIONING_BUNDLE_CODE_SIZE;
+    ctx.provisioning_data_start = PROVISIONING_BUNDLE_DATA_START;
+    ctx.provisioning_data_size = PROVISIONING_BUNDLE_DATA_SIZE;
+    ctx.provisioning_values_start = PROVISIONING_BUNDLE_VALUES_START;
+    ctx.provisioning_values_size = PROVISIONING_BUNDLE_VALUES_SIZE;
 
     config.blob_handler = default_blob_handler;
 

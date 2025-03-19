@@ -701,12 +701,12 @@ enum tfm_plat_err_t default_blob_handler(const struct rse_provisioning_message_b
     }
 
     err = validate_and_unpack_blob(blob, msg_size,
-                                   (void * )PROVISIONING_BUNDLE_CODE_START,
-                                   PROVISIONING_BUNDLE_CODE_SIZE,
-                                   (void * )PROVISIONING_BUNDLE_DATA_START,
-                                   PROVISIONING_BUNDLE_DATA_SIZE,
-                                   (void * )PROVISIONING_BUNDLE_VALUES_START,
-                                   PROVISIONING_BUNDLE_VALUES_SIZE,
+                                   (void * )blob_ctx->provisioning_code_start,
+                                   blob_ctx->provisioning_code_size,
+                                   (void * )blob_ctx->provisioning_data_start,
+                                   blob_ctx->provisioning_data_size,
+                                   (void * )blob_ctx->provisioning_values_start,
+                                   blob_ctx->provisioning_values_size,
                                    blob_ctx->setup_aes_key, blob_ctx->get_rotpk);
     if (err != TFM_PLAT_ERR_SUCCESS) {
         blob_handling_status_report_error(PROVISIONING_REPORT_STEP_VALIDATE_BLOB, err);
@@ -715,7 +715,7 @@ enum tfm_plat_err_t default_blob_handler(const struct rse_provisioning_message_b
 
     blob_handling_status_report_continue(PROVISIONING_REPORT_STEP_VALIDATE_BLOB);
 
-    err = run_blob((void *)PROVISIONING_BUNDLE_CODE_START);
+    err = run_blob((void *)blob_ctx->provisioning_code_start);
     if (err != TFM_PLAT_ERR_SUCCESS) {
         return err;
     }
