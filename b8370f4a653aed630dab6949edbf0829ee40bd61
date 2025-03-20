@@ -52,6 +52,24 @@
       "parentUuid": "aaead0e2_d5ad51bd",
       "revId": "b8370f4a653aed630dab6949edbf0829ee40bd61",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72d179b7_24358143",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-03-20T21:49:19Z",
+      "side": 1,
+      "message": "Thank you for the clarification.\nI\u0027m wondering the difficulties of attacks and the severity of the impact.\n\nIt is most likely that the bit error is caused by fault injection, if it is an attack. It could be extremely difficult to locate the PID address and inject errors into on-chip SRAM.\n\nRegarding the impact, PID is checked to only verify whether the request is delivered to the correct SP. To exploit the vulnerabilities, attackers have to fake the signals and bypass APP/PSA RoT isolation as well.\nIn other words, the potential consequence could actually be system panic due to unmatched PIDs. It is actually the same result if no error correction is implemented for Hamming code.\n\nIf I were the attacker, I would rather tamper the PSA RoT/App RoT attribute directly.\n\nI\u0027m wondering if it makes sense to adopt other ways to protect the static load_info.\nFor example, we can add a duplicated/reserve value of PID in load_info structure. This additional field can be used to verify whether PID is tampered.\nWe can also insert a padding with random size before load_info payload to make it more difficult to attack the load_info content.\nMaybe even a hash field can be added into load_info structure. The load_info conent can be verified against the hash value time by time.",
+      "parentUuid": "dcb0ab42_29d5ea14",
+      "revId": "b8370f4a653aed630dab6949edbf0829ee40bd61",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
