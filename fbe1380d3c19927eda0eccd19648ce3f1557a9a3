@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "112ab1ca_2530e8c8",
+        "filename": "platform/ext/target/arm/mps4/common/bl1/boot_hal_bl1_1.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-03-20T14:15:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b2486ca_adde549e",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 5
+      },
+      "revId": "fbe1380d3c19927eda0eccd19648ce3f1557a9a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09ba39e4_a6daeef0",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-03-19T22:26:47Z",
       "side": 1,
       "message": "This can fail, better to check the return code before proceeding.",
+      "range": {
+        "startLine": 161,
+        "startChar": 4,
+        "endLine": 161,
+        "endChar": 36
+      },
+      "revId": "fbe1380d3c19927eda0eccd19648ce3f1557a9a3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8042106f_cdf3bce5",
+        "filename": "platform/ext/target/arm/mps4/common/bl1/boot_hal_bl1_1.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-03-20T14:15:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09ba39e4_a6daeef0",
       "range": {
         "startLine": 161,
         "startChar": 4,
