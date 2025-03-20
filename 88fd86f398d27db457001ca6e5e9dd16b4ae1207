@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f13291e7_f418c65d",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_rng.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-03-20T22:55:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e6e38fe_277fb257",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 19
+      },
+      "revId": "88fd86f398d27db457001ca6e5e9dd16b4ae1207",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25a28b8c_512128ad",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffd6b755_9b50871c",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_rng.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-03-20T22:55:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25a28b8c_512128ad",
+      "range": {
+        "startLine": 88,
+        "startChar": 14,
+        "endLine": 88,
+        "endChar": 24
+      },
+      "revId": "88fd86f398d27db457001ca6e5e9dd16b4ae1207",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f83c9b28_01853cbf",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-03-20T15:54:36Z",
       "side": 1,
       "message": "If we add a size parameter to this function it\u0027ll be more easily reusable if we end up having to implement different TRNGs in future.",
+      "range": {
+        "startLine": 128,
+        "startChar": 31,
+        "endLine": 128,
+        "endChar": 60
+      },
+      "revId": "88fd86f398d27db457001ca6e5e9dd16b4ae1207",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6465193a_bb19fada",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_rng.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-03-20T22:55:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f83c9b28_01853cbf",
       "range": {
         "startLine": 128,
         "startChar": 31,
@@ -117,6 +189,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d78213f3_914711d8",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_rng.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-03-20T22:55:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bc9963a_88a7884f",
+      "range": {
+        "startLine": 130,
+        "startChar": 25,
+        "endLine": 130,
+        "endChar": 35
+      },
+      "revId": "88fd86f398d27db457001ca6e5e9dd16b4ae1207",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe090395_9769b2ca",
@@ -130,6 +226,30 @@
       "writtenOn": "2025-03-20T15:54:36Z",
       "side": 1,
       "message": "same comment about size hardcoding",
+      "range": {
+        "startLine": 171,
+        "startChar": 25,
+        "endLine": 171,
+        "endChar": 54
+      },
+      "revId": "88fd86f398d27db457001ca6e5e9dd16b4ae1207",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5621640b_ce01e982",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_rng.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-03-20T22:55:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe090395_9769b2ca",
       "range": {
         "startLine": 171,
         "startChar": 25,
@@ -177,6 +297,30 @@
       "side": 1,
       "message": "Unfortunately the spec only recommendation is for the startup test to actually perform the continuous health tests, hence the gating. You can have additional testing in here (that we do not have) hence without the continuous health tests we can\u0027t have the startup tests, i.e. an additional define here would be just an alias for the CONTINUOUS_HEALTH_TESTS enablement. We could add it, but at the same time we dont\u0027 want to bloat the cc3xx_config.h header probably.",
       "parentUuid": "052e2f8a_ad71bb6f",
+      "range": {
+        "startLine": 525,
+        "startChar": 12,
+        "endLine": 525,
+        "endChar": 59
+      },
+      "revId": "88fd86f398d27db457001ca6e5e9dd16b4ae1207",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d3f5de4_1cb78564",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_rng.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-03-20T22:55:41Z",
+      "side": 1,
+      "message": "Added a comment to clarify the above",
+      "parentUuid": "89c5ce5e_3d1ec9d0",
       "range": {
         "startLine": 525,
         "startChar": 12,
