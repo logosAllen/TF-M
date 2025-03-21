@@ -22,6 +22,30 @@
       },
       "revId": "26ba623150d6312a98f35fe4f0147b8e3958447d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "497e8d46_ac40f727",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_rng.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-03-21T12:48:12Z",
+      "side": 1,
+      "message": "This is now as we discussed offline, thanks!",
+      "parentUuid": "ae01d9cd_a335998a",
+      "range": {
+        "startLine": 144,
+        "startChar": 8,
+        "endLine": 144,
+        "endChar": 23
+      },
+      "revId": "26ba623150d6312a98f35fe4f0147b8e3958447d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
