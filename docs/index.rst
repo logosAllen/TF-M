@@ -100,6 +100,7 @@ Trusted Firmware-M Documentation
     Guidelines <contributing/index>
     contributing/lic
     DCO <contributing/dco>
+    MISRA-C <standards/misra>
 
 .. toctree::
     :maxdepth: 2
@@ -115,4 +116,6 @@ Trusted Firmware-M Documentation
 
 --------------
 
-*Copyright (c) 2017-2022, Arm Limited. All rights reserved.*
+*SPDX-License-Identifier: BSD-3-Clause*
+
+*SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors*
