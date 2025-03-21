@@ -237,19 +237,15 @@ enum dcsu_error_t dcsu_handle_rx_command(struct dcsu_dev_t *dev)
     /* Send response unless 0. If zero assume that response will be handled externally */
     INFO("Resp: %x\r\n", msg_resp);
     if (msg_resp != 0) {
-        rx_return_send(dev, msg_resp);
-
         /*
-        * Wait for command to be cleared before continuing so status can be cleared
-        * before receiving the next command.
+        * Clear interrupt here as after sending response tooling will be able to
+        * send more commands.
         */
-        dcsu_wait_for_rx_clear_command(dev);
+        dcsu_clear_pending_rx_interupt(dev);
 
-        /* Clean RX status before next command is received */
-        rx_clear_return(dev);
+        rx_return_send(dev, msg_resp);
     }
 
-    dcsu_clear_pending_rx_interupt(dev);
     return err;
 }
 

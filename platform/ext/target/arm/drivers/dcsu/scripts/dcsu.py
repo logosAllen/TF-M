@@ -69,11 +69,6 @@ def pre_parse_backend(backends : [str], parser : argparse.ArgumentParser, prefix
 def tx_command_send(backend, ctx, command : dcsu_tx_command, data : bytes = None, size = None, byteorder='big', checksum=True):
     command_word = command.value
 
-    # Clear the register before sending message just in case
-    backend.write_register(ctx, "DIAG_RX_COMMAND", 0)
-
-    print(hex(backend.read_register(ctx, "DIAG_RX_COMMAND")))
-
     if (data):
         data_words = [int.from_bytes(b, byteorder=byteorder) for b in _chunk_bytes(data, 4)]
 
@@ -101,14 +96,6 @@ def tx_command_send(backend, ctx, command : dcsu_tx_command, data : bytes = None
     response = dcsu_tx_message_error(response)
 
     logger.info("Received response {}".format(response))
-
-    # Clear the command register after receiving response
-    backend.write_register(ctx, "DIAG_RX_COMMAND", 0)
-
-    # Wait for response to clear before continuing
-    logger.info("Waiting for response to clear")
-    while (backend.read_register(ctx, "DIAG_RX_COMMAND") >> 24) != 0:
-        time.sleep(0.1)
 
     return response
 
