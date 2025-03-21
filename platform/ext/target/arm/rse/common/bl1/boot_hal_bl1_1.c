@@ -24,6 +24,7 @@
 #include "cc3xx_drv.h"
 #endif /* CRYPTO_HW_ACCELERATOR */
 #include <string.h>
+#include "array.h"
 #include "cmsis_compiler.h"
 #ifdef RSE_ENABLE_BRINGUP_HELPERS
 #include "rse_bringup_helpers.h"
@@ -118,6 +119,10 @@ int32_t boot_platform_init(void)
         {DTCM_BASE_NS, DTCM_SIZE, DTCM_CPU0_BASE_NS, 0x01000000},
     };
 
+    cc3xx_dma_burst_restricted_region_t burst_restricted_regions[] = {
+        {KMU_BASE_S + 0x130, 0x400}, /* KMU Key Slot Registers */
+    };
+
     cc_err = cc3xx_lowlevel_init();
     if (cc_err != CC3XX_ERR_SUCCESS) {
         return cc_err;
@@ -125,6 +130,11 @@ int32_t boot_platform_init(void)
 
     for (idx = 0; idx < (sizeof(remap_regions) / sizeof(remap_regions[0])); idx++) {
         cc3xx_lowlevel_dma_remap_region_init(idx, &remap_regions[idx]);
+    }
+
+    for (idx = 0; idx < ARRAY_SIZE(burst_restricted_regions); idx++) {
+        cc3xx_lowlevel_dma_burst_restricted_region_init(idx,
+            &burst_restricted_regions[idx]);
     }
 
     plat_err = rse_setup_cc3xx_pka_sram_encryption_key();
