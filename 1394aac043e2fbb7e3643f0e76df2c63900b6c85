@@ -16,6 +16,24 @@
       "message": "This is a nice to have change but better minimize changes in LTS branch to simplify PSA recertification. Only essential and must to have changes shall go there.",
       "revId": "1394aac043e2fbb7e3643f0e76df2c63900b6c85",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58eb44ef_ae51e502",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-03-24T14:36:10Z",
+      "side": 1,
+      "message": "Indeed I agree. This change is essentially introduced here to make the back-porting of the important changes less painful and less prone to errors. Without this is much more difficult to cleanly backport the necessary fixes.",
+      "parentUuid": "d355d22a_9924d7cc",
+      "revId": "1394aac043e2fbb7e3643f0e76df2c63900b6c85",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
