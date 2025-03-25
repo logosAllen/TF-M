@@ -16,6 +16,24 @@
       "message": "Can I know why different assert functions are implemented for toolchains?\nDoes it mean that TF-M code has to call 2 different assert functions for each assert case for different toolchains?",
       "revId": "18194f7eb276f82f07f910980ad427480d90f98b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4659b15b_59b0c615",
+        "filename": "secure_fw/partitions/lib/runtime/assert.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-03-25T11:50:35Z",
+      "side": 1,
+      "message": "No, please see my comments on here - https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/36168/comment/a6c8454b_be40141e/\nfor the explanation",
+      "parentUuid": "7610f1f3_cb87d796",
+      "revId": "18194f7eb276f82f07f910980ad427480d90f98b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
