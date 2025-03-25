@@ -16,6 +16,24 @@
       "message": "Where is those logging code put then?",
       "revId": "ecef67c7dba4e5ad3deab5bd552362b163f2d164",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4324f9c2_996f5a69",
+        "filename": "platform/ext/common/armclang/tfm_isolation_s.sct.template",
+        "patchSetId": 22
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-03-25T09:33:29Z",
+      "side": 0,
+      "message": "It\u0027s part of the `tfm_sprt` lib",
+      "parentUuid": "cfa2abc3_9beb8888",
+      "revId": "ecef67c7dba4e5ad3deab5bd552362b163f2d164",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
