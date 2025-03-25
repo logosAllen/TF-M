@@ -477,10 +477,17 @@ validate_and_unpack_blob(const struct rse_provisioning_message_blob_t *blob, siz
 {
     enum rse_provisioning_blob_signature_config_t sig_config;
 
+<<<<<<< PATCH SET (05635a RSE: Add checks for provisioning message size)
+    if (msg_size < sizeof(*blob)
+     || blob->code_size > msg_size - sizeof(*blob)
+     || blob->data_size > (msg_size - sizeof(*blob) - blob->code_size)
+     || blob->secret_values_size != (msg_size - sizeof(*blob) - blob->code_size - blob->data_size)) {
+=======
     /* Perform the size check stepwise in order to avoid the risk of underflowing */
     if (blob->code_size > msg_size
      || blob->data_size > (msg_size - blob->code_size)
      || blob->secret_values_size > (msg_size - blob->code_size - blob->data_size)) {
+>>>>>>> BASE      (8ec158 RSE: Avoid arithmetic overflow in blob handler)
         FATAL_ERR(TFM_PLAT_ERR_PROVISIONING_BLOB_INVALID_SIZE);
         return TFM_PLAT_ERR_PROVISIONING_BLOB_INVALID_SIZE;
     }
