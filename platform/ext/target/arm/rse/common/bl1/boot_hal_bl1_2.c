@@ -374,38 +374,31 @@ int32_t boot_platform_post_init(void)
     return 0;
 }
 
+#define DISABLE_ROM_EXEC_RNR    0x0
 
-static int invalidate_hardware_keys(void)
+static void disable_rom_execution(void)
 {
-    enum kmu_error_t kmu_err;
-    uint32_t slot;
-
-    for (slot = 0; slot < KMU_USER_SLOT_MIN; slot++) {
-        kmu_err = kmu_set_slot_invalid(&KMU_DEV_S, slot);
-        if (kmu_err != KMU_ERROR_NONE) {
-            return kmu_err;
-        }
-    }
-
-    return 0;
-}
-
-static int disable_rom_execution(void)
-{
-    struct mpu_armv8m_region_cfg_t rom_region_config = {
-        1,
-        ROM_BASE_S,
-        ROM_BASE_S + ROM_SIZE - 1,
-        MPU_ARMV8M_MAIR_ATTR_CODE_IDX,
-        MPU_ARMV8M_XN_EXEC_NEVER,
-        MPU_ARMV8M_AP_RO_PRIV_ONLY,
-        MPU_ARMV8M_SH_NONE,
+    MPU->RNR = DISABLE_ROM_EXEC_RNR & MPU_RNR_REGION_Msk;
+    MPU->RBAR = (ROM_BASE_S & MPU_RBAR_BASE_Msk) |
+                ((MPU_ARMV8M_SH_NONE << MPU_RBAR_SH_Pos) & MPU_RBAR_SH_Msk) |
+                ((MPU_ARMV8M_AP_RO_PRIV_ONLY << MPU_RBAR_AP_Pos) &
+                                                           MPU_RBAR_AP_Msk) |
+                ((MPU_ARMV8M_XN_EXEC_NEVER << MPU_RBAR_XN_Pos) &
+                                                           MPU_RBAR_XN_Msk);
+    MPU->RLAR = ((ROM_BASE_S + ROM_SIZE - 1) & MPU_RLAR_LIMIT_Msk) |
+                ((MPU_ARMV8M_MAIR_ATTR_CODE_IDX << MPU_RLAR_AttrIndx_Pos) &
+                                                    MPU_RLAR_AttrIndx_Msk) |
 #ifdef TFM_PXN_ENABLE
-        MPU_ARMV8M_PRIV_EXEC_NEVER,
+                ((MPU_ARMV8M_PRIV_EXEC_NEVER << MPU_RLAR_PXN_Pos) &
+                                                        MPU_RLAR_PXN_Msk) |
 #endif
-    };
-
-    return mpu_armv8m_region_enable(&dev_mpu_s, &rom_region_config);
+                MPU_RLAR_EN_Msk;
+    MPU->MAIR0 = (MPU_ARMV8M_MAIR_ATTR_DEVICE_VAL << MPU_MAIR0_Attr0_Pos) |
+                 (MPU_ARMV8M_MAIR_ATTR_CODE_VAL << MPU_MAIR0_Attr1_Pos) |
+                 (MPU_ARMV8M_MAIR_ATTR_DATA_VAL << MPU_MAIR0_Attr2_Pos);
+    MPU->MAIR1 = 0x0;
+    MPU->CTRL = MPU_CTRL_PRIVDEFENA_Msk | MPU_CTRL_HFNMIENA_Msk |
+                MPU_CTRL_ENABLE_Msk;
 }
 
 void boot_platform_start_next_image(struct boot_arm_vector_table *vt)
@@ -445,10 +438,7 @@ void boot_platform_start_next_image(struct boot_arm_vector_table *vt)
 
     kmu_random_delay(&KMU_DEV_S, KMU_DELAY_LIMIT_32_CYCLES);
 
-    result = disable_rom_execution();
-    if (result != 0) {
-        while (1);
-    }
+    disable_rom_execution();
 
     vt_cpy = vt;
 #if defined(__ARM_ARCH_8M_MAIN__) || defined(__ARM_ARCH_8M_BASE__) \
