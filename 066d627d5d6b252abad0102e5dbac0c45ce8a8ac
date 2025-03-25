@@ -33,6 +33,24 @@
       "message": "It is interesting.\nIf you directly output string without this buffer, why not re-working the whole log_unpriv.c to get rid of the buffer at all?\n\nActually it smells risky. An APP RoT service might manipulate SPM to dump information of other APP RoT service.",
       "revId": "066d627d5d6b252abad0102e5dbac0c45ce8a8ac",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe468e8d_7dbca766",
+        "filename": "lib/tfm_log_unpriv/src/tfm_log_unpriv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-03-25T11:56:00Z",
+      "side": 1,
+      "message": "Because for small strings, it reduces the number of SVC calls and thus improves performance, this bypasses the buffer only for large strings\n\nI don\u0027t see how that would happen - the buffer is a stack variable and therefore local to the APP RoT service.",
+      "parentUuid": "e1681b96_fc66b0fe",
+      "revId": "066d627d5d6b252abad0102e5dbac0c45ce8a8ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
