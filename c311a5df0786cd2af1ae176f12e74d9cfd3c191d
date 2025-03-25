@@ -16,6 +16,24 @@
       "message": "Does it mean that SPM and SP share the same logging code section? Can it bring security risks?",
       "revId": "c311a5df0786cd2af1ae176f12e74d9cfd3c191d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9608dafb_78a054fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-03-25T11:41:59Z",
+      "side": 1,
+      "message": "They only share the vprintf implementation (which parses the format string), not the code which actually logs the formatted sting to the UART (privileged code will do this directly and unprivileged via an SVC).",
+      "parentUuid": "a4c011bf_85cd74e6",
+      "revId": "c311a5df0786cd2af1ae176f12e74d9cfd3c191d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
