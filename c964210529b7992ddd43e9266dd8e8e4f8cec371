@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "972e4487_9f732918",
+        "filename": "platform/ext/common/tfm_assert.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-03-25T08:57:59Z",
+      "side": 1,
+      "message": "This is the implementation called when an `assert` fails - it depends on the implementation of the macro in the std header file `\u003cassert.h\u003e`. This differs between GCC/Clang and Armclang",
+      "parentUuid": "a6c8454b_be40141e",
+      "revId": "c964210529b7992ddd43e9266dd8e8e4f8cec371",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "754b5e91_0247dd02",
         "filename": "platform/ext/common/tfm_assert.c",
         "patchSetId": 18
@@ -31,6 +49,24 @@
       "writtenOn": "2025-03-24T22:09:06Z",
       "side": 1,
       "message": "It would be easier for developers to call this function if an unified function definition can be provided.\n\nOtherwise, developers may have to implement different asserts for different toolchains.",
+      "revId": "c964210529b7992ddd43e9266dd8e8e4f8cec371",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b62eee17_baee6f50",
+        "filename": "platform/ext/common/tfm_assert.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-03-25T08:57:59Z",
+      "side": 1,
+      "message": "This function will never be called directly, but via the `assert` macro. It is already implemented with these signatures in the std header files",
+      "parentUuid": "754b5e91_0247dd02",
       "revId": "c964210529b7992ddd43e9266dd8e8e4f8cec371",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -65,6 +101,24 @@
       "writtenOn": "2025-03-24T22:09:06Z",
       "side": 1,
       "message": "The shared function lists only register `__assert_func()`. What about `__assert_puts()`?",
+      "revId": "c964210529b7992ddd43e9266dd8e8e4f8cec371",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "792df511_391390d4",
+        "filename": "platform/ext/common/tfm_assert.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-03-25T08:57:59Z",
+      "side": 1,
+      "message": "Yes good point",
+      "parentUuid": "d4c9e691_ba6a9406",
       "revId": "c964210529b7992ddd43e9266dd8e8e4f8cec371",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
