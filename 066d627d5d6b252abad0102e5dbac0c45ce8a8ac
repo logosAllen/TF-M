@@ -69,6 +69,24 @@
       "parentUuid": "e1681b96_fc66b0fe",
       "revId": "066d627d5d6b252abad0102e5dbac0c45ce8a8ac",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "252798b1_104eedb5",
+        "filename": "lib/tfm_log_unpriv/src/tfm_log_unpriv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-03-25T14:26:47Z",
+      "side": 1,
+      "message": "In current implementation, if a malicious APP RoT service tries to dump memory belonging to other RoT services, it will be blocked by MMU isolation when it copies that memory area into this buffer.\n\nSPM has privileges to dump all the memory inside the system. If this new logging function directly pass the string address to SPM via SVC call, a malicious APP RoT service can call this logging function to pass other APP RoT services\u0027 memory address to SPM, to spoof SPM to dump the memory content.\n\nIIUC, although `tfm_hal_memory_check()` is added in the SVC handler of SPM logging to verify the logging request, the verification could be limited. It usually can only check if the access request has the correct permission to access the target memory. As both malicious APP RoT service and target RoT service have the same memory attributes, tfm_hal_memory_check() may always pass.\n\nPlease correct me if the threat above has already been addressed. Otherwise, I\u0027d like to suggest to re-use this local buffer to dump the long string.",
+      "parentUuid": "fe468e8d_7dbca766",
+      "revId": "066d627d5d6b252abad0102e5dbac0c45ce8a8ac",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
