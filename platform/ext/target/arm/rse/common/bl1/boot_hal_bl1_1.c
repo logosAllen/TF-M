@@ -123,7 +123,7 @@ int32_t boot_platform_init(void)
         return cc_err;
     }
 
-    for (idx = 0; idx < (sizeof(remap_regions) / sizeof(remap_regions[0])); idx++) {
+    for (idx = 0; idx < ARRAY_SIZE(remap_regions); idx++) {
         cc3xx_lowlevel_dma_remap_region_init(idx, &remap_regions[idx]);
     }
 
