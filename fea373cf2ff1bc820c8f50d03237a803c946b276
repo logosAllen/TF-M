@@ -16,6 +16,24 @@
       "message": "Does tfm_log have dependencies on platform_common_interface?",
       "revId": "fea373cf2ff1bc820c8f50d03237a803c946b276",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51881d83_7f45d9dd",
+        "filename": "lib/tfm_log/CMakeLists.txt",
+        "patchSetId": 14
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-03-25T11:52:09Z",
+      "side": 0,
+      "message": "No, this shouldn\u0027t be required now it\u0027s an interface library",
+      "parentUuid": "bdf27b38_21baa794",
+      "revId": "fea373cf2ff1bc820c8f50d03237a803c946b276",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

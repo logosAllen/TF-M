@@ -16,6 +16,24 @@
       "message": "Sorry I cannot get the point.\nWon\u0027t it be more inconvenient to link logging libraries?\nThe current implementation only links tfm_log. This new approach, however, has to link both tfm_log and tfm_vprintf. tfm_vprintf library is defined as separated one already. If a target needs tfm_vprintf alone, it can link to it.\nIs there a follow-up patch to show the benefit?",
       "revId": "9b50de6bc059118d3d7f36002be534ffc42535fc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7067dbbc_b27fc68e",
+        "filename": "bl1/bl1_1/shared_lib/CMakeLists.txt",
+        "patchSetId": 14
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-03-25T11:52:09Z",
+      "side": 1,
+      "message": "Yes, this is required in the subsequent patches to allow for specific linking of vprintf into the right section",
+      "parentUuid": "1cfd01c4_884f3ca2",
+      "revId": "9b50de6bc059118d3d7f36002be534ffc42535fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
