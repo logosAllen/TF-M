@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "832d513a_6c5608d5",
+        "filename": "platform/ext/target/arm/rse/common/dpa_hardened_word_copy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-03-26T12:40:34Z",
+      "side": 1,
+      "message": "MAX_CHUNK_WORD_SIZE isn\u0027t a size limitation anymore - we can copy unlimited data, it\u0027s effectively a config parameter for a time/memory space tradeoff",
+      "parentUuid": "c17be54b_b4bff18d",
+      "revId": "4ce1d28faef9a23927a6de654fe12972c3c7328d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c207186_ab7c98d6",
         "filename": "platform/ext/target/arm/rse/common/dpa_hardened_word_copy.c",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2025-03-26T12:00:06Z",
       "side": 1,
       "message": "I may have misunderstood the implementation but I think you meant:\nfor (idx \u003d 0; idx \u003c chunk_size; idx++)\n\nPlease correct me if I missed something.",
+      "revId": "4ce1d28faef9a23927a6de654fe12972c3c7328d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f60ed3f4_b0f66473",
+        "filename": "platform/ext/target/arm/rse/common/dpa_hardened_word_copy.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-03-26T12:40:34Z",
+      "side": 1,
+      "message": "I _think_ this is correct\n\nFor example, word_count\u003d33:\n1. We get chunk_size\u003d2 (33 rounded to 64 divided to 2)\n2. We run this loop 17 times (33 rounded to 34 divided by 2)\n3. 16 of the iterations are size 2, the last iteration is size 1\n\nDoes that make sense to you? Or have I made a mistake somewhere?",
+      "parentUuid": "2c207186_ab7c98d6",
       "revId": "4ce1d28faef9a23927a6de654fe12972c3c7328d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
