@@ -46,6 +46,30 @@
       },
       "revId": "a9f1d23c6e4abb5c014cf5ce066c79ed9bba9724",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bda0be99_c97dea33",
+        "filename": "platform/ext/target/arm/rse/common/bl1/boot_hal_bl1_2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-03-26T15:59:30Z",
+      "side": 1,
+      "message": "I probably would expect to see this in the region_defs.h as sizes are defined there. On the other side this will fail when building anyway so the final effect is the same indeed. I\u0027ll leave it to your preference.",
+      "parentUuid": "95890fda_86064ed2",
+      "range": {
+        "startLine": 116,
+        "startChar": 1,
+        "endLine": 116,
+        "endChar": 49
+      },
+      "revId": "a9f1d23c6e4abb5c014cf5ce066c79ed9bba9724",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
