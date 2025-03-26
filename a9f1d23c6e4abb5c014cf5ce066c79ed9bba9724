@@ -70,6 +70,30 @@
       },
       "revId": "a9f1d23c6e4abb5c014cf5ce066c79ed9bba9724",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6ed8c85_ebe894be",
+        "filename": "platform/ext/target/arm/rse/common/bl1/boot_hal_bl1_2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-03-26T16:03:34Z",
+      "side": 1,
+      "message": "Check fails unfortunately:\n\n`15:55:00  /home/buildslave/workspace/tf-m-build-config/trusted-firmware-m/platform/ext/target/arm/rse/common/bl1/boot_hal_bl1_2.c:116:2: error: #error Insufficient space in VM1 to copy ROM code\n15:55:00    116 | #error Insufficient space in VM1 to copy ROM code`\n\nWe might need to play with the configs and enable relocatable ROM only in for configs in which ROM is small enough to fit VM1",
+      "parentUuid": "bda0be99_c97dea33",
+      "range": {
+        "startLine": 116,
+        "startChar": 1,
+        "endLine": 116,
+        "endChar": 49
+      },
+      "revId": "a9f1d23c6e4abb5c014cf5ce066c79ed9bba9724",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
