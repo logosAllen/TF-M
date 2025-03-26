@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3c1d583_a5440d05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2025-03-26T20:11:16Z",
+      "side": 1,
+      "message": "CI test result:\nhttps://ci.trustedfirmware.org/job/tf-m-static/11990/\nBuilds + tests: passed (- doc build)\nCheckpatch: false negative: \"Not running for a Gerrit change, skipping vote.\"\nCppcheck: passed\nStatic check: can be ignored (License ID \"problem\")",
+      "revId": "79ae04de655304b2c12b059121880aed3436e2e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
