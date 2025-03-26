@@ -16,6 +16,24 @@
       "message": "For this to work, we need the BL2 image to completely fit in VM0 which seems very unlikely, as least for Debug builds (Release builds are possible but need some rework)",
       "revId": "b6511d25ba1863b9db29e62a16a34329dd2f5b24",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "705360a3_3b21fa53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-03-26T21:21:14Z",
+      "side": 1,
+      "message": "yes - I suggest we enable this option only on a crafted build type i.e. MinSizeRel. Last time I tried we probably need to shave off around 4 KB from BL2 size to fit in 64 KB?",
+      "parentUuid": "2a9d94e3_66ce2186",
+      "revId": "b6511d25ba1863b9db29e62a16a34329dd2f5b24",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
