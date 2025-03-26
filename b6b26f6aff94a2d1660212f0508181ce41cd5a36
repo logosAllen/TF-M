@@ -16,6 +16,24 @@
       "message": "What if cc3xx_lowlevel_rng_get_random() fails ? shouldn\u0027t we panic or return an error ?",
       "revId": "b6b26f6aff94a2d1660212f0508181ce41cd5a36",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0be1a286_3cb53205",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/common/cc3xx_stdlib.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-03-26T12:34:47Z",
+      "side": 1,
+      "message": "There are a couple of considerations for this:\n1. This function is used as a security measure only, so it not running won\u0027t affect correctness. It\u0027s good know if it fails, but crashing the whole system (which is usually what an error code does) might be too strict\n2. This is often called in error paths, where we\u0027d end up ignoring the return code anyway to preserve the existing error code\n3. The underlying LFSR can only error when reseeding, which it only does once on boot\n\nI don\u0027t think that adding an error code would be a bad thing, but I don\u0027t think it\u0027s necessarily a priority. If you feel like you\u0027ve got too much free time, I\u0027d be very glad to have such a change :)",
+      "parentUuid": "a317fead_c5446d45",
+      "revId": "b6b26f6aff94a2d1660212f0508181ce41cd5a36",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
