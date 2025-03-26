@@ -34,6 +34,24 @@
       "parentUuid": "a317fead_c5446d45",
       "revId": "b6b26f6aff94a2d1660212f0508181ce41cd5a36",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0864d454_e3ec21dc",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/common/cc3xx_stdlib.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-03-26T13:03:24Z",
+      "side": 1,
+      "message": "I agree on the reasoning, we can ignore it for now. As you said, it will be good to know it failed ; let\u0027s tackle that in the future as a non-priority.",
+      "parentUuid": "0be1a286_3cb53205",
+      "revId": "b6b26f6aff94a2d1660212f0508181ce41cd5a36",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
