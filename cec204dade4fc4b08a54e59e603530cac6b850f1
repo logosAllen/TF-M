@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ed1c1aa_54a22ebe",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_kdf.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-03-26T12:29:43Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s needed as we write the whole buffer in line 60",
+      "parentUuid": "f1afbe5e_5b845b27",
+      "revId": "cec204dade4fc4b08a54e59e603530cac6b850f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23bc0c32_375c1128",
         "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_kdf.c",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2025-03-26T11:34:49Z",
       "side": 1,
       "message": "Shouldn\u0027t this be safeguarded with CC3XX_CONFIG_DPA_MITIGATIONS_ENABLE as well ?\n\nSame for line 96.",
+      "revId": "cec204dade4fc4b08a54e59e603530cac6b850f1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "707c3af2_d4b336d5",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_kdf.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-03-26T12:29:43Z",
+      "side": 1,
+      "message": "No, these aren\u0027t (directly) DPA mitigations, these are general secret-hygiene so that we don\u0027t leave secrets on the stack after exiting the function. The fact that they erase with randomness instead of zeroes is a DPA mitigation, but IMO it\u0027s not worth having the extra ifdef/else to swap them to memset",
+      "parentUuid": "23bc0c32_375c1128",
       "revId": "cec204dade4fc4b08a54e59e603530cac6b850f1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
