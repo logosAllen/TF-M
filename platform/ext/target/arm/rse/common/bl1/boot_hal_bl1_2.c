@@ -111,6 +111,11 @@ static void copy_rom_library_into_sram(void)
 {
     uint32_t got_entry;
 
+/* Ensure we have enough space to copy the ROM into */
+#if VM1_SIZE < BL1_1_CODE_SIZE
+#error Insufficient space in VM1 to copy ROM code
+#endif /* VM1_SIZE < BL1_1_CODE_SIZE */
+
     /* Copy the ROM into VM1 */
     memcpy((uint8_t *)VM1_BASE_S, (uint8_t *)ROM_BASE_S, BL1_1_CODE_SIZE);
 
