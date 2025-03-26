@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022-2023, Arm Limited. All rights reserved.
+ * Copyright (c) 2022-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -62,6 +62,10 @@ static enum tfm_plat_err_t setup_aligned_atu_slot(uint64_t physical_address, uin
 {
     uint64_t aligned_physical_address;
     enum atu_error_t atu_err;
+
+    if (alignment_offset == NULL || atu_slot_size == NULL) {
+        return TFM_PLAT_ERR_HOST_FLASH_SETUP_ATU_SLOT_INVALID_INPUT;
+    }
 
     aligned_physical_address = round_down(physical_address, boundary);
     *atu_slot_size = round_up(physical_address + size, boundary)
