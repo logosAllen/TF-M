@@ -16,6 +16,29 @@
       "message": "Move to +1 until the test failures are sorted: apparently this causes cs-1000 to infinitely reboot...",
       "revId": "1cdc37ea6c8f57cd76129847643324bcc72b14ff",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "937e1dff_413ffe99",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/common/cc3xx_stdlib.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-03-26T13:38:26Z",
+      "side": 1,
+      "message": "buf is already a pointer",
+      "range": {
+        "startLine": 23,
+        "startChar": 45,
+        "endLine": 23,
+        "endChar": 49
+      },
+      "revId": "1cdc37ea6c8f57cd76129847643324bcc72b14ff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
