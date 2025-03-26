@@ -16,6 +16,23 @@
       "message": "CI test result:\nhttps://ci.trustedfirmware.org/job/tf-m-static/11990/\nBuilds + tests: passed (- doc build)\nCheckpatch: false negative: \"Not running for a Gerrit change, skipping vote.\"\nCppcheck: passed\nStatic check: can be ignored (License ID \"problem\")",
       "revId": "79ae04de655304b2c12b059121880aed3436e2e5",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c22d2d25_0eec2e5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2025-03-26T20:17:04Z",
+      "side": 1,
+      "message": "With these test results I think it\u0027s good enough for merging and include into the release.",
+      "revId": "79ae04de655304b2c12b059121880aed3436e2e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
