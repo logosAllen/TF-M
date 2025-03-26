@@ -70,6 +70,30 @@
       },
       "revId": "4941f93b84b5144a80d6189a525f5d3845b1ac6c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "352b311e_42783ca6",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-03-26T11:47:07Z",
+      "side": 1,
+      "message": "The possible reason I see for that section to be for FIH_ON is to add a fih_delay for the core panic. However, it does look like it\u0027s not strictly required to be guarded",
+      "parentUuid": "1d7d844e_1c0be74d",
+      "range": {
+        "startLine": 563,
+        "startChar": 0,
+        "endLine": 563,
+        "endChar": 25
+      },
+      "revId": "4941f93b84b5144a80d6189a525f5d3845b1ac6c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
