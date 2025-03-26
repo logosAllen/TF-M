@@ -34,6 +34,24 @@
       "parentUuid": "a621b610_2be9c151",
       "revId": "1b9fce8bb6331ee74813999bf59b299ab701e65c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b78e46d3_1a95b53b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-03-26T13:52:03Z",
+      "side": 1,
+      "message": "good catch, This same problem also would affect the BL1-1 stage in case ECDSA P384 is used it will use SHA-384 from Mbed TLS",
+      "parentUuid": "036caa1d_8d97d553",
+      "revId": "1b9fce8bb6331ee74813999bf59b299ab701e65c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
