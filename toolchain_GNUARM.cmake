@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2020-2024, Arm Limited. All rights reserved.
+# Copyright (c) 2020-2025, Arm Limited. All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -113,6 +113,7 @@ add_compile_options(
     -Wno-format
     -Wno-return-type
     -Wno-unused-but-set-variable
+    -Wnull-dereference
     -c
     -fdata-sections
     -ffunction-sections
