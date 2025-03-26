@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "719565b2_ae850d68",
+        "filename": "platform/ext/common/tfm_fatal_error.c",
+        "patchSetId": 25
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-03-26T22:21:59Z",
+      "side": 1,
+      "message": "Should an escape \u0027\\\u0027 be placed before the pair of \"\"?",
+      "range": {
+        "startLine": 39,
+        "startChar": 50,
+        "endLine": 39,
+        "endChar": 51
+      },
+      "revId": "a779b53d48f4f8fcd9c8b3fb55f0ae9e558e6406",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
