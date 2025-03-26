@@ -46,6 +46,30 @@
       },
       "revId": "4941f93b84b5144a80d6189a525f5d3845b1ac6c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d7d844e_1c0be74d",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-03-26T10:26:26Z",
+      "side": 1,
+      "message": "I would remove this to be linked to TFM_FIH_PROFILE_ON and would link to some specific config define for SPM, if you want to gate it, or it could just be always enabled without being between ifdefs",
+      "parentUuid": "9bf4a291_0e44d525",
+      "range": {
+        "startLine": 563,
+        "startChar": 0,
+        "endLine": 563,
+        "endChar": 25
+      },
+      "revId": "4941f93b84b5144a80d6189a525f5d3845b1ac6c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
