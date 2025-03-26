@@ -16,6 +16,24 @@
       "message": "Have updated this patch so that it now builds. However, it won\u0027t currently work. In the rework of the provisioning/RSE boot flow, it seems that we now always use the Mbedcrypto library in BL1_2 (in `pq_crypto_verify`). Mbedcrypto is compiled as a separate library and therefore does not inherit the flags set which allow for relocatable ROM - mainly fixing R9. Without the compiler flag, R9 is used as with any other when in the Mbedcrypto library and when we get back into the TF-M which uses the GOT, it goes boom.\n\nWe need to rework the flag setting to ensure that the respective flags apply to all of BL1_1 and BL1_2",
       "revId": "1b9fce8bb6331ee74813999bf59b299ab701e65c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "036caa1d_8d97d553",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-03-26T12:06:14Z",
+      "side": 1,
+      "message": "Unresolving",
+      "parentUuid": "a621b610_2be9c151",
+      "revId": "1b9fce8bb6331ee74813999bf59b299ab701e65c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
