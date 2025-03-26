@@ -22,6 +22,30 @@
       },
       "revId": "4941f93b84b5144a80d6189a525f5d3845b1ac6c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bf4a291_0e44d525",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-03-26T07:27:52Z",
+      "side": 1,
+      "message": "it\u0027s a cherry-pick from 835b161d2d362266c449bcaf568f7a88c89ec34c\nHappy to remove it if we think it\u0027s not required in this instance.",
+      "parentUuid": "6c27a4d4_439d6ddf",
+      "range": {
+        "startLine": 563,
+        "startChar": 0,
+        "endLine": 563,
+        "endChar": 25
+      },
+      "revId": "4941f93b84b5144a80d6189a525f5d3845b1ac6c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
