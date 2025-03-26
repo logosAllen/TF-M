@@ -41,6 +41,9 @@ void cc3xx_dpa_hardened_word_copy(volatile uint32_t *dst,
     /* We don't support more than 256 word permutations per copy, i.e. 2048 bit copy */
     assert(word_count <= UINT8_MAX);
 
+    /* Pre-erase output buffer with random values as a DPA countermeasure */
+    cc3xx_secure_erase_buffer((uint32_t *)dst, word_count);
+
     cc3xx_lowlevel_rng_get_random_permutation(permutation_buf, word_count,
                                               CC3XX_RNG_FAST);
 
