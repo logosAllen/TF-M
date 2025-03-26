@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1dab805_655a2c27",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/include/cc3xx_dma.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-03-26T10:36:49Z",
+      "side": 1,
+      "message": "could be a const *",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 113,
+        "endChar": 39
+      },
+      "revId": "927ed96bb4ba4af353d99e68ebd541820d63bd6c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "220f1f2c_4520da88",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_dma.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-03-26T10:36:49Z",
+      "side": 1,
+      "message": "very minor nit, adding a g_ prefix could help identify sooner that this is a global state.",
+      "range": {
+        "startLine": 73,
+        "startChar": 12,
+        "endLine": 73,
+        "endChar": 37
+      },
+      "revId": "927ed96bb4ba4af353d99e68ebd541820d63bd6c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af3998f5_197ff909",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_dma.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-03-26T10:36:49Z",
+      "side": 1,
+      "message": "true (I should have left this comment here and not in the patch above this)",
+      "range": {
+        "startLine": 79,
+        "startChar": 49,
+        "endLine": 79,
+        "endChar": 50
+      },
+      "revId": "927ed96bb4ba4af353d99e68ebd541820d63bd6c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31a55caf_c60f3f07",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_dma.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-03-26T10:36:49Z",
+      "side": 1,
+      "message": "parentesis around each part of the \u0026\u0026 condition helps in general (and I believe this is MISRA-friendly as well)",
+      "range": {
+        "startLine": 93,
+        "startChar": 12,
+        "endLine": 93,
+        "endChar": 39
+      },
+      "revId": "927ed96bb4ba4af353d99e68ebd541820d63bd6c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ec3aa05_ee13cb00",
+        "filename": "platform/ext/target/arm/rse/common/bl1/boot_hal_bl1_1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-03-26T10:36:49Z",
+      "side": 1,
+      "message": "this, and also `remap_regions` above, should be const",
+      "range": {
+        "startLine": 122,
+        "startChar": 40,
+        "endLine": 122,
+        "endChar": 64
+      },
+      "revId": "927ed96bb4ba4af353d99e68ebd541820d63bd6c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
