@@ -126,10 +126,9 @@ Andrej Butok
 STM Platforms: DISCO_L562QE, NUCLEO_L552ZE_Q
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Michel JAOUEN
-    :email: `Michel.Jaouen@st.com <michel.jaouen@st.com>`__
-    :github: `jamike <https://github.com/jamike>`__
-
+Ahmad EL JOUAID
+    :email: `ahmad.eljouaid@st.com <ahmad.eljouaid@st.com>`__
+    :github: `ahmadstm <https://github.com/ahmadstm>`__
 
 Infineon/Cypress Platforms
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
