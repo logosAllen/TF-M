@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e26c533_a0a0749d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-03-27T08:56:23Z",
+      "side": 1,
+      "message": "IIUC this is going to replace the SPM_ASSERT in a following patch.\nI am missing the part where we consider the build mode (NDEBUG) for this new assert. Can you please help?",
+      "revId": "f5f903e8b35f32b3bac572a31df3419bbaca4740",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
