@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d70f074_ea056fde",
+        "filename": "docs/standards/misra.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-03-27T09:57:56Z",
+      "side": 1,
+      "message": "Applied suggestion",
+      "parentUuid": "93a017f8_e414d6d7",
+      "range": {
+        "startLine": 11,
+        "startChar": 1,
+        "endLine": 11,
+        "endChar": 55
+      },
+      "revId": "97c48b77bc62a821344429c9a24df11982022bcb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd11657e_84a474fa",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-03-26T22:55:46Z",
       "side": 1,
       "message": "Can you insert a blank line before the list? Sphinx usually requires a blank line before the bullets.",
+      "revId": "97c48b77bc62a821344429c9a24df11982022bcb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "714a68c9_ee0132f8",
+        "filename": "docs/standards/misra.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-03-27T09:57:56Z",
+      "side": 1,
+      "message": "Applied suggestion",
+      "parentUuid": "cd11657e_84a474fa",
       "revId": "97c48b77bc62a821344429c9a24df11982022bcb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -64,6 +106,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96920d81_31fd4906",
+        "filename": "docs/standards/misra.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-03-27T09:57:56Z",
+      "side": 1,
+      "message": "Ameded",
+      "parentUuid": "409f2719_2ba40826",
+      "range": {
+        "startLine": 16,
+        "startChar": 94,
+        "endLine": 16,
+        "endChar": 95
+      },
+      "revId": "97c48b77bc62a821344429c9a24df11982022bcb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ca1d697_134f8cd5",
@@ -77,6 +143,30 @@
       "writtenOn": "2025-03-26T22:55:46Z",
       "side": 1,
       "message": "It would be helpful to specify the version of MISRA-C standard followed in Eclair.\nThe details of rules could be slightly different between versions.",
+      "range": {
+        "startLine": 40,
+        "startChar": 85,
+        "endLine": 41,
+        "endChar": 16
+      },
+      "revId": "97c48b77bc62a821344429c9a24df11982022bcb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7852647_e6c3bfda",
+        "filename": "docs/standards/misra.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-03-27T09:57:56Z",
+      "side": 1,
+      "message": "Amended based on info found in docs https://www.bugseng.com/eclair/eclair-misra-c%3A2012-his-metrics-package",
+      "parentUuid": "5ca1d697_134f8cd5",
       "range": {
         "startLine": 40,
         "startChar": 85,
@@ -150,6 +240,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "366af501_722636ae",
+        "filename": "docs/standards/misra.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-03-27T09:57:56Z",
+      "side": 1,
+      "message": "Applied suggestion",
+      "parentUuid": "91bc8ef9_3bb8c386",
+      "range": {
+        "startLine": 90,
+        "startChar": 44,
+        "endLine": 90,
+        "endChar": 45
+      },
+      "revId": "97c48b77bc62a821344429c9a24df11982022bcb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24578dee_1bc9a77c",
@@ -163,6 +277,30 @@
       "writtenOn": "2025-03-26T22:55:46Z",
       "side": 1,
       "message": "Can you please rephrase this a bit?\n\"Functions use ... `\u003cs\u003e` functions with ...\". It mentions 2 different set of functions. Which one checks the size?",
+      "range": {
+        "startLine": 95,
+        "startChar": 65,
+        "endLine": 95,
+        "endChar": 75
+      },
+      "revId": "97c48b77bc62a821344429c9a24df11982022bcb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cd20f13_b53767be",
+        "filename": "docs/standards/misra.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-03-27T09:57:56Z",
+      "side": 1,
+      "message": "Rephrased as requested",
+      "parentUuid": "24578dee_1bc9a77c",
       "range": {
         "startLine": 95,
         "startChar": 65,
