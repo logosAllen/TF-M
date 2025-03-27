@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fe7cfda_fdcef6ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-03-27T12:04:32Z",
+      "side": 1,
+      "message": "Note, reworked this patch to eneble the relocatable ROM only (not the SRAM execution), as this works fine for all builds. The SRAM execution will need to be considered separately as it can probably only be applied to specific build types.",
+      "revId": "01c9d2fa30e5eb054b28972f604ce350fcbd6ff5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
