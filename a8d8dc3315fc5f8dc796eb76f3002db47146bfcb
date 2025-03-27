@@ -16,6 +16,24 @@
       "message": "Hi Ahmad, I have a draft of patch to update the maintainers\u0027 list. Can you please hold on?\nAnd is this patch meant for release/v2.1.x instead?",
       "revId": "a8d8dc3315fc5f8dc796eb76f3002db47146bfcb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "761b31fb_4ee32302",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2025-03-27T09:06:16Z",
+      "side": 1,
+      "message": "Yes, exactly this patch is destinated for release/v2.1.x.\n\nyou can delete the patch in draft? I think he is merged on main branch.",
+      "parentUuid": "ce3cb303_700b60f3",
+      "revId": "a8d8dc3315fc5f8dc796eb76f3002db47146bfcb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
