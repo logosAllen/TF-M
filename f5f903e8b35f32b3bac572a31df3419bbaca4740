@@ -16,6 +16,24 @@
       "message": "IIUC this is going to replace the SPM_ASSERT in a following patch.\nI am missing the part where we consider the build mode (NDEBUG) for this new assert. Can you please help?",
       "revId": "f5f903e8b35f32b3bac572a31df3419bbaca4740",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa9e175d_8b8db674",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-03-27T11:05:48Z",
+      "side": 1,
+      "message": "So the `assert` macro definition depends on `NDEBUG` - if I look at the definition I have in my standard library headers in GCC 13 (I don\u0027t think this has changed in years), I have\n```\n\n#ifdef NDEBUG           /* required by ANSI standard */\n# define assert(__e) ((void)0)\n#else\n# define assert(__e) ((__e) ? (void)0 : __assert_func (__FILE__, __LINE__, \\\n\t\t\t\t\t\t       __ASSERT_FUNC, #__e))\n...\n```",
+      "parentUuid": "3e26c533_a0a0749d",
+      "revId": "f5f903e8b35f32b3bac572a31df3419bbaca4740",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
