@@ -80,7 +80,6 @@ extern "C" {
  * Logging
  */
 #define MCUBOOT_HAVE_LOGGING    1
-#define MCUBOOT_LOG_LEVEL       @LOG_LEVEL_ID@
 
 #endif /* !__BOOTSIM__ */
 
