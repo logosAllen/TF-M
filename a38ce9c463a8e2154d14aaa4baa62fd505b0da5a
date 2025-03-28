@@ -69,6 +69,42 @@
       "parentUuid": "825016df_99739db8",
       "revId": "a38ce9c463a8e2154d14aaa4baa62fd505b0da5a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98304281_84759bf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001348
+      },
+      "writtenOn": "2025-03-28T09:04:43Z",
+      "side": 1,
+      "message": "Yes, this was observed while testing the limits of the protected storage.",
+      "parentUuid": "6ddff09b_9e6b279e",
+      "revId": "a38ce9c463a8e2154d14aaa4baa62fd505b0da5a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c41d8eb_c2fb3be9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001348
+      },
+      "writtenOn": "2025-03-28T09:04:43Z",
+      "side": 1,
+      "message": "Yes. This was observed while testing the limits of protected storage. The described sequence loses all the data in protected storage.",
+      "parentUuid": "6ddff09b_9e6b279e",
+      "revId": "a38ce9c463a8e2154d14aaa4baa62fd505b0da5a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
