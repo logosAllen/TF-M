@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11c9650a_7c575fcf",
+        "filename": "platform/ext/target/arm/rse/common/rse_permanently_disable_device.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-03-28T14:08:28Z",
+      "side": 1,
+      "message": "nit: we could implement this through a mask_and_shift function that deducts the value of the mask directly from the value of the shift, i.e.:\n\n```\nstatic inline uint32_t mask_and_shift(uint32_t val, uint32_t shift)\n{\n    if (shift \u003d\u003d 0) return val;\n    if (shift \u003e\u003d BYTES_TO_BITS(sizeof(val))) return 0;\n    \n    const uint32_t mask (1UL \u003c\u003c (BYTES_TO_BITS(sizeof(val)) - shift) - 1;\n    return (val \u0026 mask) \u003c\u003c shift;\n}\n```\n\nleave it to your personal taste to ignore if overkill 😊",
+      "range": {
+        "startLine": 32,
+        "startChar": 21,
+        "endLine": 32,
+        "endChar": 50
+      },
+      "revId": "65f3cf06e13481717b5d6d4ea7754a0bdef5f1a1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
