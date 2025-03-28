@@ -22,6 +22,30 @@
       },
       "revId": "b85de9e6dfe22a07295f6be40ed627baa0c2ec68",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eedc49d_166febbb",
+        "filename": "platform/ext/target/arm/rse/common/partition/region_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-03-28T08:57:06Z",
+      "side": 1,
+      "message": "Yep, you\u0027re right - but I just wanted to make this list exhaustive as there is no harm in it. It feels cleaner to me to check all the possible values in case they change (and they frequently do) in the future",
+      "parentUuid": "fcc143f2_f4c29647",
+      "range": {
+        "startLine": 268,
+        "startChar": 4,
+        "endLine": 268,
+        "endChar": 20
+      },
+      "revId": "b85de9e6dfe22a07295f6be40ed627baa0c2ec68",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
