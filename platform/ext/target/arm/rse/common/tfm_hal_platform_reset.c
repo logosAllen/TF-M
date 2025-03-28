@@ -21,12 +21,12 @@ void tfm_hal_clear_reset_syndrome_bit(uint8_t bit_pos)
     sysctrl->reset_syndrome &= ~(1 << bit_pos);
 }
 
-__NO_RETURN void tfm_hal_system_reset(void)
+__NO_RETURN void tfm_hal_system_reset(uint32_t sw_reset_syn_value)
 {
     struct rse_sysctrl_t *rse_sysctrl = (void *)RSE_SYSCTRL_BASE_S;
 
     __DSB();
-    rse_sysctrl->swreset = 0x1u << 5;
+    rse_sysctrl->swreset = (0x1u << 5) | (sw_reset_syn_value & SWSYN_MASK);
     __DSB();
 
     while(1) {

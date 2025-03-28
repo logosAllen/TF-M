@@ -45,7 +45,7 @@ void tfm_hal_clear_reset_syndrome_bit(uint8_t bit_pos);
 /**
  * \brief System reset
  */
-__NO_RETURN void tfm_hal_system_reset(void);
+__NO_RETURN void tfm_hal_system_reset(uint32_t sw_reset_syn_value);
 
 /**
  * \brief System halt
