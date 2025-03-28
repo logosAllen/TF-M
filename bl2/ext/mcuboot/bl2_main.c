@@ -90,7 +90,7 @@ static void do_boot(struct boot_rsp *rsp)
                                          rsp->br_hdr->ih_hdr_size);
     }
 
-#if (MCUBOOT_LOG_LEVEL > MCUBOOT_LOG_LEVEL_OFF) || defined(TEST_BL2)
+#if (LOG_LEVEL > LOG_LEVEL_NONE) || defined(TEST_BL2)
     stdio_uninit();
 #endif
 
@@ -120,7 +120,7 @@ int main(void)
      */
     mbedtls_memory_buffer_alloc_init(mbedtls_mem_buf, BL2_MBEDTLS_MEM_BUF_LEN);
 
-#if (MCUBOOT_LOG_LEVEL > MCUBOOT_LOG_LEVEL_OFF) || defined(TEST_BL2)
+#if (LOG_LEVEL > LOG_LEVEL_NONE) || defined(TEST_BL2)
     stdio_init();
 #if defined(TEST_BL2)
     for (int i = 0; i < 0xFFFFF; i++) {
@@ -130,7 +130,7 @@ int main(void)
     }
     (void)stdio_output_string("\r\n", 2);
 #endif /* defined(TEST_BL2) */
-#endif /* (MCUBOOT_LOG_LEVEL > MCUBOOT_LOG_LEVEL_OFF) || defined(TEST_BL2) */
+#endif /* (LOG_LEVEL > LOG_LEVEL_NONE) || defined(TEST_BL2) */
 
     /* Perform platform specific initialization */
     err = boot_platform_init();
