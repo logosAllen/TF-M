@@ -156,6 +156,13 @@ enum tfm_otp_element_id_t rse_dm_get_bl1_rotpk(void)
 
 enum tfm_otp_element_id_t rse_dm_get_bl2_rotpk(uint32_t image_id)
 {
+#ifdef MCUBOOT_IMAGE_MULTI_SIG_SUPPORT
+    if (image_id == 0) {
+
+        return PLAT_OTP_ID_DM_ROTPK + RSE_DM_OTP_ID_FOR_BL2_IMAGE(image_id) + 1;
+    }
+#endif /* MCUBOOT_IMAGE_MULTI_SIG_SUPPORT */
+
     return PLAT_OTP_ID_DM_ROTPK + RSE_DM_OTP_ID_FOR_BL2_IMAGE(image_id);
 }
 
