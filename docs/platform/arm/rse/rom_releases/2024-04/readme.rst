@@ -109,10 +109,10 @@ The RSE ROM image should be generated with the following build commands:
 
 .. code-block:: bash
 
-    python3 -m venv ./venv
-    source ./venv/bin/activate
-
-    python3 -m pip install -r ./tools/requirements.txt
+    source .venv/bin/activate
+    pip install .
+    # or
+    uv pip install .
 
     cmake -S . -B build -DTFM_PLATFORM=arm/rse/tc \
         -DTFM_TOOLCHAIN_FILE=toolchain_GNUARM.cmake \
