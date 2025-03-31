@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cafc21a7_5dac2ab7",
+        "filename": "secure_fw/spm/core/main.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-03-31T22:58:32Z",
+      "side": 1,
+      "message": "I believe that MISRA regards 0 or NULL initialisations as redundant, i.e. it won\u0027t complain about it missing. On the other hand we recently discovered that checkpatch will normally warn about redundant init of globals with static linkage, and I appreciate this approach as it minimises code and helps readability.",
+      "parentUuid": "e20175ff_cc78216b",
+      "revId": "f64b105bc0e5c3c0e66b8460a195999acd6c4b65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "438a70e9_72fb2d40",
         "filename": "secure_fw/spm/core/tfm_svcalls.c",
         "patchSetId": 1
@@ -48,6 +66,30 @@
       "writtenOn": "2025-03-31T20:38:55Z",
       "side": 1,
       "message": "Indentation?",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 6
+      },
+      "revId": "f64b105bc0e5c3c0e66b8460a195999acd6c4b65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50f9531f_7ad304c5",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-03-31T22:58:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "438a70e9_72fb2d40",
       "range": {
         "startLine": 174,
         "startChar": 4,
@@ -71,6 +113,30 @@
       "writtenOn": "2025-03-31T20:38:55Z",
       "side": 1,
       "message": "Additional *",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 2
+      },
+      "revId": "f64b105bc0e5c3c0e66b8460a195999acd6c4b65",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faef8eb5_b1003d32",
+        "filename": "secure_fw/spm/include/utilities.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-03-31T22:58:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73f21079_666ce265",
       "range": {
         "startLine": 22,
         "startChar": 0,
