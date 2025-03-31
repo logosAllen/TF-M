@@ -1,0 +1,317 @@
+lock-version = "1.0"
+created-by = "pip"
+
+[[packages]]
+name = "attrs"
+version = "25.3.0"
+
+[[packages.wheels]]
+name = "attrs-25.3.0-py3-none-any.whl"
+url = "https://files.pythonhosted.org/packages/77/06/bb80f5f86020c4551da315d78b3ab75e8228f89f0162f2c3a819e407941a/attrs-25.3.0-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "427318ce031701fea540783410126f03899a97ffc6f61596ad581ac2e40e3bc3"
+
+[[packages]]
+name = "cbor2"
+version = "5.6.5"
+
+[[packages.wheels]]
+name = "cbor2-5.6.5-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+url = "https://files.pythonhosted.org/packages/cf/cb/70751377d94112001d46c311b5c40b45f34863dfa78a6bc71b71f40c8c7f/cbor2-5.6.5-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+
+[packages.wheels.hashes]
+sha256 = "38886c41bebcd7dca57739439455bce759f1e4c551b511f618b8e9c1295b431b"
+
+[[packages]]
+name = "cffi"
+version = "1.17.1"
+
+[[packages.wheels]]
+name = "cffi-1.17.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+url = "https://files.pythonhosted.org/packages/b2/d5/da47df7004cb17e4955df6a43d14b3b4ae77737dff8bf7f8f333196717bf/cffi-1.17.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+
+[packages.wheels.hashes]
+sha256 = "b62ce867176a75d03a665bad002af8e6d54644fad99a3c70905c543130e39d93"
+
+[[packages]]
+name = "click"
+version = "8.2.1"
+
+[[packages.wheels]]
+name = "click-8.2.1-py3-none-any.whl"
+url = "https://files.pythonhosted.org/packages/85/32/10bb5764d90a8eee674e9dc6f4db6a0ab47c8c4d0d83c27f7c39ac415a4d/click-8.2.1-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "61a3265b914e850b85317d0b3109c7f8cd35a670f963866005d6ef1d5175a12b"
+
+[[packages]]
+name = "cryptography"
+version = "45.0.4"
+
+[[packages.wheels]]
+name = "cryptography-45.0.4-cp311-abi3-manylinux_2_34_x86_64.whl"
+url = "https://files.pythonhosted.org/packages/db/b7/a84bdcd19d9c02ec5807f2ec2d1456fd8451592c5ee353816c09250e3561/cryptography-45.0.4-cp311-abi3-manylinux_2_34_x86_64.whl"
+
+[packages.wheels.hashes]
+sha256 = "2882338b2a6e0bd337052e8b9007ced85c637da19ef9ecaf437744495c8c2999"
+
+[[packages]]
+name = "ecdsa"
+version = "0.19.1"
+
+[[packages.wheels]]
+name = "ecdsa-0.19.1-py2.py3-none-any.whl"
+url = "https://files.pythonhosted.org/packages/cb/a3/460c57f094a4a165c84a1341c373b0a4f5ec6ac244b998d5021aade89b77/ecdsa-0.19.1-py2.py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "30638e27cf77b7e15c4c4cc1973720149e1033827cfd00661ca5c8cc0cdb24c3"
+
+[[packages]]
+name = "imgtool"
+version = "2.2.0"
+
+[[packages.wheels]]
+name = "imgtool-2.2.0-py3-none-any.whl"
+url = "https://files.pythonhosted.org/packages/e8/db/d2e737f4cd41642d43054419e68ddf9866be824532e373396fc2a25cdc3b/imgtool-2.2.0-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "0e542f6b4dd00d7e2786a582b750272027584c57ae6d03fc60a50716ab3fb5cc"
+
+[[packages]]
+name = "intelhex"
+version = "2.3.0"
+
+[[packages.wheels]]
+name = "intelhex-2.3.0-py2.py3-none-any.whl"
+url = "https://files.pythonhosted.org/packages/97/78/79461288da2b13ed0a13deb65c4ad1428acb674b95278fa9abf1cefe62a2/intelhex-2.3.0-py2.py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "87cc5225657524ec6361354be928adfd56bcf2a3dcc646c40f8f094c39c07db4"
+
+[[packages]]
+name = "jinja2"
+version = "3.1.6"
+
+[[packages.wheels]]
+name = "jinja2-3.1.6-py3-none-any.whl"
+url = "https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67"
+
+[[packages]]
+name = "jsonschema"
+version = "4.24.0"
+
+[[packages.wheels]]
+name = "jsonschema-4.24.0-py3-none-any.whl"
+url = "https://files.pythonhosted.org/packages/a2/3d/023389198f69c722d039351050738d6755376c8fd343e91dc493ea485905/jsonschema-4.24.0-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "a462455f19f5faf404a7902952b6f0e3ce868f3ee09a359b05eca6673bd8412d"
+
+[[packages]]
+name = "jsonschema-specifications"
+version = "2025.4.1"
+
+[[packages.wheels]]
+name = "jsonschema_specifications-2025.4.1-py3-none-any.whl"
+url = "https://files.pythonhosted.org/packages/01/0e/b27cdbaccf30b890c40ed1da9fd4a3593a5cf94dae54fb34f8a4b74fcd3f/jsonschema_specifications-2025.4.1-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "4653bffbd6584f7de83a67e0d620ef16900b390ddc7939d56684d6c81e33f1af"
+
+[[packages]]
+name = "kconfiglib"
+version = "14.1.0"
+
+[[packages.wheels]]
+name = "kconfiglib-14.1.0-py2.py3-none-any.whl"
+url = "https://files.pythonhosted.org/packages/8a/f1/d98a89231e779b079b977590efcc31249d959c8f1d4b5858cad69695ff9c/kconfiglib-14.1.0-py2.py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "edcd35a20e7e138a9a9e96149027f805f785e818d2eae400b6fa8b0c8845114a"
+
+[[packages]]
+name = "libclang"
+version = "18.1.1"
+
+[[packages.wheels]]
+name = "libclang-18.1.1-py2.py3-none-manylinux2010_x86_64.whl"
+url = "https://files.pythonhosted.org/packages/1d/fc/716c1e62e512ef1c160e7984a73a5fc7df45166f2ff3f254e71c58076f7c/libclang-18.1.1-py2.py3-none-manylinux2010_x86_64.whl"
+
+[packages.wheels.hashes]
+sha256 = "c533091d8a3bbf7460a00cb6c1a71da93bffe148f172c7d03b1c31fbf8aa2a0b"
+
+[[packages]]
+name = "markdown-it-py"
+version = "3.0.0"
+
+[[packages.wheels]]
+name = "markdown_it_py-3.0.0-py3-none-any.whl"
+url = "https://files.pythonhosted.org/packages/42/d7/1ec15b46af6af88f19b8e5ffea08fa375d433c998b8a7639e76935c14f1f/markdown_it_py-3.0.0-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "355216845c60bd96232cd8d8c40e8f9765cc86f46880e43a8fd22dc1a1a8cab1"
+
+[[packages]]
+name = "markupsafe"
+version = "3.0.2"
+
+[[packages.wheels]]
+name = "MarkupSafe-3.0.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+url = "https://files.pythonhosted.org/packages/f3/f0/89e7aadfb3749d0f52234a0c8c7867877876e0a20b60e2188e9850794c17/MarkupSafe-3.0.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+
+[packages.wheels.hashes]
+sha256 = "e17c96c14e19278594aa4841ec148115f9c7615a47382ecb6b82bd8fea3ab0c8"
+
+[[packages]]
+name = "mdurl"
+version = "0.1.2"
+
+[[packages.wheels]]
+name = "mdurl-0.1.2-py3-none-any.whl"
+url = "https://files.pythonhosted.org/packages/b3/38/89ba8ad64ae25be8de66a6d463314cf1eb366222074cfda9ee839c56a4b4/mdurl-0.1.2-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8"
+
+[[packages]]
+name = "networkx"
+version = "3.5"
+
+[[packages.wheels]]
+name = "networkx-3.5-py3-none-any.whl"
+url = "https://files.pythonhosted.org/packages/eb/8d/776adee7bbf76365fdd7f2552710282c79a4ead5d2a46408c9043a2b70ba/networkx-3.5-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "0030d386a9a06dee3565298b4a734b68589749a544acbb6c412dc9e2489ec6ec"
+
+[[packages]]
+name = "pyasn1"
+version = "0.6.1"
+
+[[packages.wheels]]
+name = "pyasn1-0.6.1-py3-none-any.whl"
+url = "https://files.pythonhosted.org/packages/c8/f1/d6a797abb14f6283c0ddff96bbdd46937f64122b8c925cab503dd37f8214/pyasn1-0.6.1-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "0d632f46f2ba09143da3a8afe9e33fb6f92fa2320ab7e886e2d0f7672af84629"
+
+[[packages]]
+name = "pycparser"
+version = "2.22"
+
+[[packages.wheels]]
+name = "pycparser-2.22-py3-none-any.whl"
+url = "https://files.pythonhosted.org/packages/13/a3/a812df4e2dd5696d1f351d58b8fe16a405b234ad2886a0dab9183fb78109/pycparser-2.22-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "c3702b6d3dd8c7abc1afa565d7e63d53a1d0bd86cdc24edd75470f4de499cfcc"
+
+[[packages]]
+name = "pyelftools"
+version = "0.32"
+
+[[packages.wheels]]
+name = "pyelftools-0.32-py3-none-any.whl"
+url = "https://files.pythonhosted.org/packages/af/43/700932c4f0638c3421177144a2e86448c0d75dbaee2c7936bda3f9fd0878/pyelftools-0.32-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "013df952a006db5e138b1edf6d8a68ecc50630adbd0d83a2d41e7f846163d738"
+
+[[packages]]
+name = "pygments"
+version = "2.19.1"
+
+[[packages.wheels]]
+name = "pygments-2.19.1-py3-none-any.whl"
+url = "https://files.pythonhosted.org/packages/8a/0b/9fcc47d19c48b59121088dd6da2488a49d5f72dacf8262e2790a1d2c7d15/pygments-2.19.1-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "9ea1544ad55cecf4b8242fab6dd35a93bbce657034b0611ee383099054ab6d8c"
+
+[[packages]]
+name = "pyhsslms"
+version = "2.0.0"
+
+[[packages.wheels]]
+name = "pyhsslms-2.0.0-py2.py3-none-any.whl"
+url = "https://files.pythonhosted.org/packages/82/1a/8361466bb51a88a99e1d63c6ec0d1c611def8351b120c0c30ef2840f6689/pyhsslms-2.0.0-py2.py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "1d9718213b2e7b91649bc81ee0ec5c23c9c30d7a4494c0223935ca1fd275c083"
+
+[[packages]]
+name = "pyyaml"
+version = "6.0.2"
+
+[[packages.wheels]]
+name = "PyYAML-6.0.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+url = "https://files.pythonhosted.org/packages/b9/2b/614b4752f2e127db5cc206abc23a8c19678e92b23c3db30fc86ab731d3bd/PyYAML-6.0.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+
+[packages.wheels.hashes]
+sha256 = "80bab7bfc629882493af4aa31a4cfa43a4c57c83813253626916b8c7ada83476"
+
+[[packages]]
+name = "referencing"
+version = "0.36.2"
+
+[[packages.wheels]]
+name = "referencing-0.36.2-py3-none-any.whl"
+url = "https://files.pythonhosted.org/packages/c1/b1/3baf80dc6d2b7bc27a95a67752d0208e410351e3feb4eb78de5f77454d8d/referencing-0.36.2-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "e8699adbbf8b5c7de96d8ffa0eb5c158b3beafce084968e2ea8bb08c6794dcd0"
+
+[[packages]]
+name = "rich"
+version = "13.9.4"
+
+[[packages.wheels]]
+name = "rich-13.9.4-py3-none-any.whl"
+url = "https://files.pythonhosted.org/packages/19/71/39c7c0d87f8d4e6c020a393182060eaefeeae6c01dab6a84ec346f2567df/rich-13.9.4-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "6049d5e6ec054bf2779ab3358186963bac2ea89175919d699e378b99738c2a90"
+
+[[packages]]
+name = "rpds-py"
+version = "0.25.1"
+
+[[packages.wheels]]
+name = "rpds_py-0.25.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+url = "https://files.pythonhosted.org/packages/7a/95/dd6b91cd4560da41df9d7030a038298a67d24f8ca38e150562644c829c48/rpds_py-0.25.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+
+[packages.wheels.hashes]
+sha256 = "2c2cd1a4b0c2b8c5e31ffff50d09f39906fe351389ba143c195566056c13a7ea"
+
+[[packages]]
+name = "six"
+version = "1.17.0"
+
+[[packages.wheels]]
+name = "six-1.17.0-py2.py3-none-any.whl"
+url = "https://files.pythonhosted.org/packages/b7/ce/149a00dd41f10bc29e5921b496af8b574d8413afcd5e30dfa0ed46c2cc5e/six-1.17.0-py2.py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274"
+
+[[packages]]
+name = "trusted-firmware-m"
+
+[packages.directory]
+path = "."
+editable = true
+
+[[packages]]
+name = "typing-extensions"
+version = "4.14.0"
+
+[[packages.wheels]]
+name = "typing_extensions-4.14.0-py3-none-any.whl"
+url = "https://files.pythonhosted.org/packages/69/e0/552843e0d356fbb5256d21449fa957fa4eff3bbc135a74a691ee70c7c5da/typing_extensions-4.14.0-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "a1514509136dd0b477638fc68d6a91497af5076466ad0fa6c338e44e359944af"
