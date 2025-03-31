@@ -218,7 +218,16 @@ if (TFM_DUMMY_PROVISIONING)
             --non_secret_dm:dm.rotpk_areas_0.rotpk_type_1 RSE_ROTPK_TYPE_${MCUBOOT_ROTPK_TYPE}
             --non_secret_dm:dm.rotpk_areas_0.rotpk_hash_alg_1 RSE_ROTPK_HASH_ALG_${MCUBOOT_ROTPK_HASH_ALG}
             --valid_lcs=RSE_PROVISIONING_BLOB_VALID_IN_DM_LCS
+
     )
+    if(MCUBOOT_IMAGE_MULTI_SIG_SUPPORT)
+        list(APPEND DM_BUNDLE_SCRIPT_ARGS
+            --non_secret_dm:dm.rotpk_areas_0.rotpk_2=${MCUBOOT_ADDITIONAL_KEY_S}
+            --non_secret_dm:dm.rotpk_areas_0.rotpk_policy_2 RSE_ROTPK_POLICY_SIG_REQUIRED
+            --non_secret_dm:dm.rotpk_areas_0.rotpk_type_2 RSE_ROTPK_TYPE_${MCUBOOT_ROTPK_TYPE}
+            --non_secret_dm:dm.rotpk_areas_0.rotpk_hash_alg_2 RSE_ROTPK_HASH_ALG_${MCUBOOT_ROTPK_HASH_ALG}
+        )
+    endif()
 
     add_custom_target(cm_provisioning_message
         ALL
@@ -270,6 +279,7 @@ if (TFM_DUMMY_PROVISIONING)
             --sp_mode RSE_PROVISIONING_BLOB_REQUIRES_SP_MODE_ENABLED
 
             ${CM_BUNDLE_SCRIPT_ARGS}
+            --log_level="DEBUG"
     )
 
     add_custom_target(dm_provisioning_message
@@ -327,6 +337,7 @@ if (TFM_DUMMY_PROVISIONING)
             --sp_mode RSE_PROVISIONING_BLOB_REQUIRES_SP_MODE_ENABLED
 
             ${DM_BUNDLE_SCRIPT_ARGS}
+            --log_level="DEBUG"
     )
 
     if (RSE_DM_CHAINED_PROVISIONING)
