@@ -66,6 +66,8 @@
 /* Whether DMA supports working on cached memories */
 #define CC3XX_CONFIG_DMA_CACHE_FLUSH_ENABLE
 
+#define CC3XX_CONFIG_STDLIB_EXTERNAL_DPA_HARDENED_WORD_COPY
+
 /* Whether CC will WFI instead of busy-wait looping while waiting for crypto
  * operations to complete.
  */
