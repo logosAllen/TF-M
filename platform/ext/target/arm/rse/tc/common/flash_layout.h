@@ -33,7 +33,7 @@
 
 /* Sizes of a images */
 #define FLASH_BL2_PARTITION_SIZE        (0x12500) /* BL2 partition: 73.25 KiB */
-#define FLASH_S_PARTITION_SIZE          (0x60000) /* S   partition: 384 KiB */
+#define FLASH_S_PARTITION_SIZE          (0x64000) /* S   partition: 400 KiB */
 #define FLASH_NS_PARTITION_SIZE         (0x60000) /* NS  partition: 384 KiB */
 #define FLASH_AP_PARTITION_SIZE         (0x80000) /* AP  partition: 512 KiB */
 #define FLASH_SCP_PARTITION_SIZE        (0x80000) /* SCP partition: 512 KiB */
