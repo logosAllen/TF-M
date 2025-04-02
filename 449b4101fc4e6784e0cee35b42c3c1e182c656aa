@@ -33,6 +33,24 @@
       "message": "The other tree is merged, please double check tomorrow after nightlies if we still require any flash adjustments, if not we can then just abandon this change.",
       "revId": "449b4101fc4e6784e0cee35b42c3c1e182c656aa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f74d277_c5f514d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-02T06:57:03Z",
+      "side": 1,
+      "message": "Nightlys are fine so I will abandon this change - perhaps also worth removing the size fiddling we\u0027ve done with BL2",
+      "parentUuid": "ee62f48d_21d04955",
+      "revId": "449b4101fc4e6784e0cee35b42c3c1e182c656aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
