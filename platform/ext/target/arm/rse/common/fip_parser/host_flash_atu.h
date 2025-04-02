@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022-2023, Arm Limited. All rights reserved.
+ * Copyright (c) 2022-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -19,6 +19,27 @@ extern "C" {
 #endif
 
 /**
+ * \brief Initializes an ATU slot to the given address range.
+ *
+ * \param[in] physical_address    Physical address of the ATU slot.
+ * \param[in] size                Unaligned slot size.
+ * \param[in] boundary            Boundary for alignment checks.
+ * \param[in] atu_slot            Slot number to use.
+ * \param[in] logical_address     Logical address of the AATU slot.
+ *
+ * \param[out] alignment_offset   Address offset after alignment.
+ * \param[out] atu_slot_size      Slot size after alignment.
+ *
+ * \return 0 on success, non-zero on failure.
+ */
+enum tfm_plat_err_t setup_aligned_atu_slot(uint64_t physical_address,
+                                           uint32_t size,
+                                           uint32_t boundary, uint32_t atu_slot,
+                                           uint32_t logical_address,
+                                           uint32_t *alignment_offset,
+                                           size_t   *atu_slot_size);
+
+/**
  * \brief                  Gets the offsets of the FIPs in host flash. If GPT is
  *                         supported these are parsed from the GPT partition
  *                         list, else the hardcoded values are returned.
@@ -30,6 +51,24 @@ extern "C" {
  * \return                 0 on success, non-zero on failure.
  */
 int host_flash_atu_get_fip_offsets(bool fip_found[2], uint64_t fip_offsets[2]);
+
+/**
+ * \brief                  Gets the offsets of the image in host flash. If GPT
+ *                         is supported these are parsed from the GPT partition
+ *                         list, else the hardcoded values are returned.
+ *
+ * \param[in] names        Name of the images parsed in GPT.
+ * \param[out] image_found Which images were found. If image_found[x] is 0, then
+ *                         the value of fip_offsets[x] is undefined.
+ * \param[out] ioffsets    The image offsets.
+ * \param[out] image_size  The image sizes.
+ *
+ * \return                 0 on success, non-zero on failure.
+ */
+int host_flash_atu_get_image_offsets(const char * const names[2],
+                                     bool image_found[2],
+                                     uint64_t ioffsets[2],
+                                     uint32_t image_size[2]);
 
 /**
  * \brief                             Set up the input ATU slots so that an
@@ -85,6 +124,26 @@ int host_flash_atu_setup_image_input_slots_from_fip(uint64_t fip_offset,
  * \return                            0 on success, non-zero on failure.
  */
 int host_flash_atu_init_regions_for_image(uuid_t image_uuid, uint32_t offsets[2]);
+
+/**
+ * \brief                             Setup the input and output slots for a
+ *                                    given type_uuid. Returns the offsets from
+ *                                    the expected logical address that the
+ *                                    image has been mapped to (to account for
+ *                                    images not being aligned to the ATU page
+ *                                    size).
+ *
+ * \param[in] type_uuid               The type UUID of the image that should
+ *                                    have its input and output slots set up.
+ *
+ * \param[out] offsets                The offsets that the primary and secondary
+ *                                    images for that particular UUID have been
+ *                                    mapped at (offset from their expected
+ *                                    logical addresses).
+ *
+ * \return                            0 on success, non-zero on failure.
+ */
+int host_flash_atu_init_regions_for_image_by_type_uuid(uuid_t type_uuid, uint32_t offsets[2]);
 
 /**
  * \brief                             Teardown all image input and output slots.
