@@ -33,6 +33,24 @@
       "message": "Is this patch still relevant? The referenced change from @Nicola seems to have other issues, and I do not see any action on this topic since December. If this current patch fixes the issue, please rebase it and I am happy to merge it",
       "revId": "9f23e684ce316385a00a5d3c989c39ee0d6963be",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89038961_4171c0ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-04-03T07:50:26Z",
+      "side": 1,
+      "message": "I am fairly confident that the following set - already merged - would address such issue:\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/34512/4\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/34514/4\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/34513/4\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/34515/4",
+      "parentUuid": "30d4ba37_08d6114a",
+      "revId": "9f23e684ce316385a00a5d3c989c39ee0d6963be",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
