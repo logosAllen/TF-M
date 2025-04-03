@@ -223,6 +223,11 @@ def parse_args(args : argparse.Namespace,
             logger.info("Skipping field {} due to missing value".format(f))
             continue
 
+        # Skip revocation areas
+        if "rotpk_areas_" in f and not "rotpk_areas_0" in f:
+            continue
+        logger.info("Processing field:", f)
+
         f = arg_utils.unjoin_prefix(f, prefix)
 
         field_owner = None
