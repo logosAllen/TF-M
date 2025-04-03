@@ -22,6 +22,30 @@
       },
       "revId": "b4fb0c4cef3cf39f2eb782825247e330f9260055",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4e5f95b_f9c4ecca",
+        "filename": "platform/ext/target/arm/rse/common/scripts/modules/provisioning_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2025-04-03T13:09:06Z",
+      "side": 1,
+      "message": "Yes, it does correctly update policy word here for the area index. \nThe issue happens at line #189 \u0027\u0027\u0027        hash_alg \u003d getattr(provisioning_config, \"{}_rotpk_hash_algs\".format(field_owner))[rotpk_index]\u0027\u0027\u0027\n\nSo IIUC, provisioning_config has an attribute \u0027cm_rotpk_hash_algs\u0027 and this cm_rotpk_hash_algs is a list of [number of RoTPKs] -  , and the same list is being overwritten for each area. Since there are 4 areas, and when we set key to p384, in the first iteration of the loop, cm_rotpk_hash_algs is correctly set to sha384, but in the next iterations, it is being overwritten to sha256. Hence at line 189, the hash_alg is always \u0027RSE_ROTPK_HASH_ALG_SHA256\u0027.\n\nI\u0027ve discussed this with Raef, I think he\u0027ll push another fix for this.",
+      "parentUuid": "bd8faa5b_bec5fb9d",
+      "range": {
+        "startLine": 135,
+        "startChar": 4,
+        "endLine": 135,
+        "endChar": 100
+      },
+      "revId": "b4fb0c4cef3cf39f2eb782825247e330f9260055",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
