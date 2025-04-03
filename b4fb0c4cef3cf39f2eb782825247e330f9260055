@@ -70,6 +70,30 @@
       },
       "revId": "b4fb0c4cef3cf39f2eb782825247e330f9260055",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7646ef8e_39430596",
+        "filename": "platform/ext/target/arm/rse/common/scripts/modules/provisioning_config.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2025-04-03T14:02:21Z",
+      "side": 1,
+      "message": "Good question, I am not sure of the correct approach to follow. I would think unless required, we wouldn\u0027t be burning fuses, plus also provisioning spare keys upfront increase attack vector so that\u0027s why ignored the unused spare areas for revocation.",
+      "parentUuid": "f05c107b_5c93a2e8",
+      "range": {
+        "startLine": 135,
+        "startChar": 4,
+        "endLine": 135,
+        "endChar": 100
+      },
+      "revId": "b4fb0c4cef3cf39f2eb782825247e330f9260055",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
