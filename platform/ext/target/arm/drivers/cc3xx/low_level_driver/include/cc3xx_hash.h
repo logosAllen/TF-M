@@ -69,6 +69,19 @@ cc3xx_err_t cc3xx_lowlevel_hash_init(cc3xx_hash_alg_t alg);
 cc3xx_err_t cc3xx_lowlevel_hash_update(const uint8_t *buf, size_t length);
 
 /**
+ * @brief                        Set a 4-byte value to use for XORing with actual
+ *                               data to be hashed
+ *
+ * @note                         This is useful to implement HMAC where the data to be
+ *                               hashed is first XORed with ipad or opad
+ *
+ * @param[in] buf                value to be XORed with the input. Streaming XORing
+ *                               happens in case the size of the data to be hashed is
+ *                               greater than 4 bytes
+ */
+void cc3xx_lowlevel_hash_set_xor_input(const uint32_t xor_input);
+
+/**
  * @brief                        Get the current state of the hash operation.
  *                               Allows for restartable hash operations.
  *

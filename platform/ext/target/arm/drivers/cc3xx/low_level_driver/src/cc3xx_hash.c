@@ -124,6 +124,11 @@ cc3xx_err_t cc3xx_lowlevel_hash_init(cc3xx_hash_alg_t alg)
     return CC3XX_ERR_SUCCESS;
 }
 
+void cc3xx_lowlevel_hash_set_xor_input(const uint32_t xor_input)
+{
+    P_CC3XX->hash.hash_xor_din = xor_input;
+}
+
 void cc3xx_lowlevel_hash_uninit(void)
 {
     static const uint32_t zero_buf[9] = {0};
