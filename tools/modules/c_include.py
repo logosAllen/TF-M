@@ -8,6 +8,7 @@
 
 import os
 import json
+import logging
 
 import logging
 logger = logging.getLogger("TF-M.{}".format(__name__))
@@ -26,8 +27,7 @@ def get_defines(compile_commands_file, c_file):
     compile_command = get_compile_command(compile_commands_file, c_file).split()
     return [x[2:].strip() for x in compile_command if x.rstrip()[:2] == "-D"]
 
-
-if __name__ == '__main__':
+def main():
     import argparse
 
     parser = argparse.ArgumentParser(allow_abbrev=False)
@@ -41,3 +41,7 @@ if __name__ == '__main__':
     print(get_compile_command(args.compile_commands_file, args.c_file))
     print(get_includes(args.compile_commands_file, args.c_file))
     print(get_defines(args.compile_commands_file, args.c_file))
+
+
+if __name__ == "__main__":
+    exit(main())
