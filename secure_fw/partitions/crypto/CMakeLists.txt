@@ -89,8 +89,7 @@ target_link_libraries(tfm_psa_rot_partition_crypto
         platform_s
         crypto_service_mbedcrypto
         tfm_config
-        tfm_log_unpriv_headers
-        tfm_vprintf_headers
+        tfm_log_headers
 )
 target_compile_definitions(tfm_psa_rot_partition_crypto
     PRIVATE
