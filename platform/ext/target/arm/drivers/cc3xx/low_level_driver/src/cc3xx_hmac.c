@@ -22,17 +22,14 @@ cc3xx_err_t cc3xx_lowlevel_hmac_compute(
     size_t tag_size,
     size_t *tag_length)
 {
-    const uint8_t ipad = 0x36;
     cc3xx_err_t err;
     size_t idx;
     /* In case the key is higher than B, it must be hashed first */
     uint32_t hash_key_output[CC3XX_HASH_LENGTH(alg) / sizeof(uint32_t)];
     const uint8_t *p_key = key;
     size_t key_length = key_size;
-    const uint8_t ixopad = 0x6a; /* 0x36 ^ 0x5c == ipad ^ opad */
     uint8_t block[CC3XX_HMAC_BLOCK_SIZE];
 
-    memset(block, ipad, sizeof(block));
     *tag_length = 0;
 
     assert(tag_size >= tag_len);
@@ -51,12 +48,7 @@ cc3xx_err_t cc3xx_lowlevel_hmac_compute(
         p_key = (const uint8_t *)hash_key_output;
         key_length = CC3XX_HASH_LENGTH(alg);
 
-        cc3xx_lowlevel_hash_finish(hash_key_output, sizeof(hash_key_output));
-    }
-
-    /* K ^ ipad */
-    for (idx = 0; idx < key_length; idx++) {
-        block[idx] ^= p_key[idx];
+        cc3xx_lowlevel_hash_finish(hash_key_output, CC3XX_HASH_LENGTH(alg));
     }
 
     /* H(K ^ ipad) */
@@ -65,12 +57,20 @@ cc3xx_err_t cc3xx_lowlevel_hmac_compute(
         goto out;
     }
 
-    err = cc3xx_lowlevel_hash_update((uint8_t *)block, CC3XX_HMAC_BLOCK_SIZE);
+    cc3xx_lowlevel_hash_set_xor_input(0x36363636);
+    err = cc3xx_lowlevel_hash_update((uint8_t *)p_key, key_length);
     if (err != CC3XX_ERR_SUCCESS) {
         goto out;
     }
 
-    /* H(K ^ ipad | data)*/
+    memset(block, 0x36, CC3XX_HMAC_BLOCK_SIZE - key_length);
+    cc3xx_lowlevel_hash_set_xor_input(0);
+    err = cc3xx_lowlevel_hash_update(block, CC3XX_HMAC_BLOCK_SIZE - key_length);
+    if (err != CC3XX_ERR_SUCCESS) {
+        goto out;
+    }
+
+    /* H(K ^ ipad | data) */
     if (data_length > 0) {
         err = cc3xx_lowlevel_hash_update(data, data_length);
         if (err != CC3XX_ERR_SUCCESS) {
@@ -81,18 +81,21 @@ cc3xx_err_t cc3xx_lowlevel_hmac_compute(
     /* Produce H(K ^ ipad | data) */
     cc3xx_lowlevel_hash_finish(hash_key_output, sizeof(hash_key_output));
 
-    /* K ^ opad */
-    for (idx = 0; idx < CC3XX_HMAC_BLOCK_SIZE; idx++) {
-        block[idx] ^= ixopad;
-    }
-
-    /* H( K ^ opad | H(K ^ ipad | data)) */
+    /* H( K ^ opad | H(K ^ ipad | data) ) */
     err = cc3xx_lowlevel_hash_init(alg);
     if (err != CC3XX_ERR_SUCCESS) {
         return err;
     }
 
-    err = cc3xx_lowlevel_hash_update((uint8_t *)block, CC3XX_HMAC_BLOCK_SIZE);
+    cc3xx_lowlevel_hash_set_xor_input(0x5c5c5c5c);
+    err = cc3xx_lowlevel_hash_update((uint8_t *)block, key_length);
+    if (err != CC3XX_ERR_SUCCESS) {
+        goto out;
+    }
+
+    memset(block, 0x5c, CC3XX_HMAC_BLOCK_SIZE - key_length);
+    cc3xx_lowlevel_hash_set_xor_input(0);
+    err = cc3xx_lowlevel_hash_update(block, CC3XX_HMAC_BLOCK_SIZE - key_length);
     if (err != CC3XX_ERR_SUCCESS) {
         goto out;
     }
@@ -102,6 +105,7 @@ cc3xx_err_t cc3xx_lowlevel_hmac_compute(
         goto out;
     }
 
+    /* Produce H( K ^ opad | H(K ^ ipad | data) ) */
     cc3xx_lowlevel_hash_finish(hash_key_output, sizeof(hash_key_output));
 
 out:
@@ -120,11 +124,10 @@ cc3xx_err_t cc3xx_lowlevel_hmac_set_key(
     size_t key_size,
     cc3xx_hash_alg_t alg)
 {
-    const uint8_t ipad = 0x36;
     cc3xx_err_t err;
     size_t idx;
     /* In case the key is higher than B, it must be hashed first */
-    uint32_t hash_key_output[CC3XX_HMAC_BLOCK_SIZE / sizeof(uint32_t)];
+    uint32_t scratch[CC3XX_HMAC_BLOCK_SIZE / sizeof(uint32_t)];
     const uint8_t *p_key = key;
     size_t key_length = key_size;
 
@@ -139,19 +142,10 @@ cc3xx_err_t cc3xx_lowlevel_hmac_set_key(
         if (err != CC3XX_ERR_SUCCESS) {
             goto out;
         }
-        p_key = (const uint8_t *)hash_key_output;
+        p_key = (const uint8_t *)scratch;
         key_length = CC3XX_HASH_LENGTH(alg);
 
-        cc3xx_lowlevel_hash_finish(hash_key_output, sizeof(hash_key_output));
-    }
-
-    /* K ^ ipad */
-    for (idx = 0; idx < key_length; idx++) {
-        state->key[idx] = p_key[idx] ^ ipad;
-    }
-
-    if (key_length < CC3XX_HMAC_BLOCK_SIZE) {
-        memset(&state->key[key_length], ipad, CC3XX_HMAC_BLOCK_SIZE - key_length);
+        cc3xx_lowlevel_hash_finish((uint8_t *)scratch, CC3XX_HASH_LENGTH(alg));
     }
 
     /* H(K ^ ipad) */
@@ -160,7 +154,18 @@ cc3xx_err_t cc3xx_lowlevel_hmac_set_key(
         goto out;
     }
 
-    err = cc3xx_lowlevel_hash_update(state->key, CC3XX_HMAC_BLOCK_SIZE);
+    cc3xx_lowlevel_hash_set_xor_input(0x36363636);
+    err = cc3xx_lowlevel_hash_update(p_key, key_length);
+    if (err != CC3XX_ERR_SUCCESS) {
+        goto out;
+    }
+
+    memset(scratch, 0x36, CC3XX_HMAC_BLOCK_SIZE - key_length);
+    cc3xx_lowlevel_hash_set_xor_input(0);
+    err = cc3xx_lowlevel_hash_update(scratch, CC3XX_HMAC_BLOCK_SIZE - key_length);
+    if (err != CC3XX_ERR_SUCCESS) {
+        goto out;
+    }
 
 out:
     if (err == CC3XX_ERR_SUCCESS) {
@@ -205,9 +210,7 @@ cc3xx_err_t cc3xx_lowlevel_hmac_finish(
     size_t *tag_len)
 {
     uint32_t scratch[CC3XX_HASH_LENGTH(state->alg) / sizeof(uint32_t)];
-    const uint8_t ixopad = 0x36 ^ 0x5c; /* ipad ^ opad */
     cc3xx_err_t err;
-    size_t idx;
 
     assert(tag_size >= state->tag_len);
 
@@ -216,22 +219,19 @@ cc3xx_err_t cc3xx_lowlevel_hmac_finish(
     /* Produce H(K ^ ipad | data) */
     cc3xx_lowlevel_hash_finish(scratch, sizeof(scratch));
 
-    /* K ^ opad */
-    for (idx = 0; idx < CC3XX_HMAC_BLOCK_SIZE; idx++) {
-        state->key[idx] ^= ixopad;
-    }
-
     /* H( K ^ opad | H(K ^ ipad | data)) */
     err = cc3xx_lowlevel_hash_init(state->alg);
     if (err != CC3XX_ERR_SUCCESS) {
         goto out;
     }
 
+    cc3xx_lowlevel_hash_set_xor_input(0x5c5c5c5c);
     err = cc3xx_lowlevel_hash_update(state->key, CC3XX_HMAC_BLOCK_SIZE);
     if (err != CC3XX_ERR_SUCCESS) {
         goto out;
     }
 
+    cc3xx_lowlevel_hash_set_xor_input(0);
     err = cc3xx_lowlevel_hash_update((const uint8_t *)scratch, sizeof(scratch));
     if (err != CC3XX_ERR_SUCCESS) {
         goto out;
