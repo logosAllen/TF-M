@@ -10,15 +10,15 @@ import argparse
 import sys
 import os
 
-import arg_utils
+import tfm_tools.arg_utils
 
 import logging
 logger = logging.getLogger("TF-M.{}".format(__name__))
 
 sys.path.append(os.path.join(sys.path[0], 'modules'))
 
-import routing_tables as rt
-from routing_tables import Routing_tables
+import rse.routing_tables as rt
+from rse.routing_tables import Routing_tables
 
 C_SOURCE = """/*
  * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
