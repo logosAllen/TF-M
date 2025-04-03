@@ -6,10 +6,10 @@
 #
 #-------------------------------------------------------------------------------
 
-import arg_utils
-import c_struct
-import c_macro
-import c_include
+import tfm_tools.arg_utils
+import tfm_tools.c_struct
+import tfm_tools.c_macro
+import tfm_tools.c_include
 import argparse
 import pickle
 import re
