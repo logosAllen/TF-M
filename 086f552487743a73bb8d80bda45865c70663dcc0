@@ -46,6 +46,30 @@
       },
       "revId": "086f552487743a73bb8d80bda45865c70663dcc0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2e673a2_48bedc5c",
+        "filename": "platform/ext/target/arm/rse/common/scripts/modules/provisioning_config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-04-04T13:29:00Z",
+      "side": 1,
+      "message": "Ah okay, thanks for the explanation. Functionally, this LGTM. I\u0027ve tested it with a TC4 build.",
+      "parentUuid": "aecb28cb_9186e7a2",
+      "range": {
+        "startLine": 139,
+        "startChar": 52,
+        "endLine": 139,
+        "endChar": 57
+      },
+      "revId": "086f552487743a73bb8d80bda45865c70663dcc0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
