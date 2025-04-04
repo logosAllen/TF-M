@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "899a4e36_8050bb0a",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_hmac.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-04-04T09:18:25Z",
+      "side": 1,
+      "message": "Nit: This change seems unrelated to this patch, I suggest we have it on a different patch.",
+      "revId": "f1e44dd4651cf76086c0c99477fc172732d589f5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de9d7fa2_8456deb6",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_hmac.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-04-04T09:18:25Z",
+      "side": 1,
+      "message": "Can we have the value defined in a magic macro, for context.",
+      "revId": "f1e44dd4651cf76086c0c99477fc172732d589f5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eac4be6f_d7ba895a",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_hmac.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-04-04T09:18:25Z",
+      "side": 1,
+      "message": "We probably need to check first if key_length is not equal to block size, otherwise we may be doing memset of size 0.\n\nCan we have the value 0x36 defined in a magic macro, for context.",
+      "revId": "f1e44dd4651cf76086c0c99477fc172732d589f5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a249b494_450b9135",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_hmac.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-04-04T09:18:25Z",
+      "side": 1,
+      "message": "What if key_length equals CC3XX_HMAC_BLOCK_SIZE ?",
+      "revId": "f1e44dd4651cf76086c0c99477fc172732d589f5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61dce00f_df9e823b",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_hmac.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-04-04T09:18:25Z",
+      "side": 1,
+      "message": "Can we have the value defined in a magic macro, for context.",
+      "revId": "f1e44dd4651cf76086c0c99477fc172732d589f5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "649e7091_41f867a8",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_hmac.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-04-04T09:18:25Z",
+      "side": 1,
+      "message": "What if key_length equals CC3XX_HMAC_BLOCK_SIZE ?",
+      "revId": "f1e44dd4651cf76086c0c99477fc172732d589f5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8031a8ac_07ded241",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_hmac.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-04-04T09:18:25Z",
+      "side": 1,
+      "message": "What if key_length equals CC3XX_HMAC_BLOCK_SIZE ?",
+      "revId": "f1e44dd4651cf76086c0c99477fc172732d589f5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40f8863e_fae3ac73",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_hmac.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-04-04T09:18:25Z",
+      "side": 1,
+      "message": "Can we have the value defined in a magic macro, for context.",
+      "revId": "f1e44dd4651cf76086c0c99477fc172732d589f5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
