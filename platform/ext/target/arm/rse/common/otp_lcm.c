@@ -283,10 +283,24 @@ static enum tfm_plat_err_t load_area_info(enum lcm_lcs_t lcs)
     }
 #endif
 
-    /* In CM mode, we don't have these provisioned
+    /* In RMA AND CM mode, we either don't have these provisioned or we don't
+     * care about checking them. But, incase of RMA, cache the info variables
+     * before returning.
      */
-    if (lcs == LCM_LCS_CM) {
+    switch(lcs) {
+    case LCM_LCS_RMA:
+        cm_area_info = P_RSE_OTP_HEADER->cm_area_info;
+        bl1_2_area_info = P_RSE_OTP_HEADER->bl1_2_area_info;
+        dm_area_info = P_RSE_OTP_HEADER->dm_area_info;
+        dynamic_area_info = P_RSE_OTP_HEADER->dynamic_area_info;
+        if (P_RSE_OTP_CM == NULL || P_RSE_OTP_BL1_2 == NULL ||
+            P_RSE_OTP_DM == NULL || P_RSE_OTP_DYNAMIC == NULL) {
+            return TFM_PLAT_ERR_PLAT_CANNOT_CONTINUE_RMA_BOOT;
+        }
+    case LCM_LCS_CM:
         return TFM_PLAT_ERR_SUCCESS;
+    default:
+        /* Continue checking of area info */
     }
 
 #ifdef RSE_OTP_HAS_CM_AREA
