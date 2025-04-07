@@ -22,6 +22,7 @@
  */
 
 #include "tfm_hal_device_header.h"
+#include "config_tfm.h"
 
 /*----------------------------------------------------------------------------
   External References
@@ -47,6 +48,27 @@ __NO_RETURN void __WEAK handler_name(void); \
 void handler_name(void) { \
     while(1); \
 }
+
+/*
+ * Platform should define Expansion interrupts and their handlers
+ * using the PLATFORM_EXPANSION_INTERRUPT_LIST macro. For example:
+ *
+ * #define PLATFORM_EXPANSION_INTERRUPT_LIST \
+ *    EXPANSION_INTERRUPT(99, Platform_Timer_IRQ_Handler) \
+ *    EXPANSION_INTERRUPT(181, Platform_Mailbox_IRQ_Handler)
+ *
+ * These handlers with their IRQ numbers will then be placed in the
+ * vector table
+ */
+#ifndef PLATFORM_EXPANSION_INTERRUPT_LIST
+#define PLATFORM_EXPANSION_INTERRUPT_LIST
+#endif
+
+#define GET_EXPANSION_IRQ_HANDLER_NAME_ARRAY_INITIALISER(interrupt_number, handler_name) \
+[interrupt_number + 16] = handler_name,
+
+#define GET_EXPANSION_IRQ_HANDLER_DECLARATION(interrupt_number, handler_name) \
+__NO_RETURN extern void handler_name(void);
 
 /* Exceptions */
 DEFAULT_IRQ_HANDLER(NMI_Handler)
@@ -114,6 +136,10 @@ DEFAULT_IRQ_HANDLER(SoC_System_Timer0_AON_Handler)
 DEFAULT_IRQ_HANDLER(SoC_System_Timer1_AON_Handler)
 DEFAULT_IRQ_HANDLER(SRAM_ECC_Partial_Write_S_Handler)
 DEFAULT_IRQ_HANDLER(Integrity_Checker_Handler)
+
+#undef EXPANSION_INTERRUPT
+#define EXPANSION_INTERRUPT GET_EXPANSION_IRQ_HANDLER_DECLARATION
+PLATFORM_EXPANSION_INTERRUPT_LIST
 
 /*----------------------------------------------------------------------------
   Exception / Interrupt Vector table
@@ -241,6 +267,9 @@ extern const VECTOR_TABLE_Type __VECTOR_TABLE[];
   0,                                 /*  93: Reserved */
   0,                                 /*  94: Reserved */
   0,                                 /*  95: Reserved */
+#undef EXPANSION_INTERRUPT
+#define EXPANSION_INTERRUPT GET_EXPANSION_IRQ_HANDLER_NAME_ARRAY_INITIALISER
+  PLATFORM_EXPANSION_INTERRUPT_LIST
 };
 
 #if defined ( __GNUC__ )
