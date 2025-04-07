@@ -378,6 +378,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd682e26_ab295b8b",
+        "filename": "platform/ext/target/arm/drivers/dcsu/scripts/backends/dcsu_backend_iris.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-07T08:57:59Z",
+      "side": 1,
+      "message": "There should be a description below in the `script_description` string",
+      "parentUuid": "8c979226_bd6cbba1",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 10
+      },
+      "revId": "d235e449541e170c0b6100ca5eb239fcf167f623",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "923863f8_f4f9a5b9",
         "filename": "platform/ext/target/arm/drivers/dcsu/src/dcsu_drv.c",
         "patchSetId": 10
