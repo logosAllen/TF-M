@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022-2024, Arm Limited. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -47,6 +47,30 @@ __NO_RETURN void __WEAK handler_name(void); \
 void handler_name(void) { \
     while(1); \
 }
+
+/* Expansion interrupts run from IRQ 96:191 */
+#define FOR_EACH_EXPANSION_INTERRUPT(func) \
+func(96)  func(97)  func(98)  func(99)  func(100) func(101) func(102) func(103) \
+func(104) func(105) func(106) func(107) func(108) func(109) func(110) func(111) \
+func(112) func(113) func(114) func(115) func(116) func(117) func(118) func(119) \
+func(120) func(121) func(122) func(123) func(124) func(125) func(126) func(127) \
+func(128) func(129) func(130) func(131) func(132) func(133) func(134) func(135) \
+func(136) func(137) func(138) func(139) func(140) func(141) func(142) func(143) \
+func(144) func(145) func(146) func(147) func(148) func(149) func(150) func(151) \
+func(152) func(153) func(154) func(155) func(156) func(157) func(158) func(159) \
+func(160) func(161) func(162) func(163) func(164) func(165) func(166) func(167) \
+func(168) func(169) func(170) func(171) func(172) func(173) func(174) func(175) \
+func(176) func(177) func(178) func(179) func(180) func(181) func(182) func(183) \
+func(184) func(185) func(186) func(187) func(188) func(189) func(190) func(191)
+
+#define GET_EXPANSION_IRQ_HANDLER_NAME(interrupt_number) \
+Expansion_Interrupt_##interrupt_number##_Handler
+
+#define GET_EXPANSION_IRQ_HANDLER_NAME_ARRAY_INITIALISER(interrupt_number) \
+[interrupt_number + 16] = GET_EXPANSION_IRQ_HANDLER_NAME(interrupt_number),
+
+#define GENERATE_EXPANSION_IRQ_HANDLER(interrupt_number) \
+DEFAULT_IRQ_HANDLER(GET_EXPANSION_IRQ_HANDLER_NAME(interrupt_number))
 
 /* Exceptions */
 DEFAULT_IRQ_HANDLER(NMI_Handler)
@@ -114,6 +138,8 @@ DEFAULT_IRQ_HANDLER(SoC_System_Timer0_AON_Handler)
 DEFAULT_IRQ_HANDLER(SoC_System_Timer1_AON_Handler)
 DEFAULT_IRQ_HANDLER(SRAM_ECC_Partial_Write_S_Handler)
 DEFAULT_IRQ_HANDLER(Integrity_Checker_Handler)
+
+FOR_EACH_EXPANSION_INTERRUPT(GENERATE_EXPANSION_IRQ_HANDLER)
 
 /*----------------------------------------------------------------------------
   Exception / Interrupt Vector table
@@ -241,6 +267,7 @@ extern const VECTOR_TABLE_Type __VECTOR_TABLE[];
   0,                                 /*  93: Reserved */
   0,                                 /*  94: Reserved */
   0,                                 /*  95: Reserved */
+  FOR_EACH_EXPANSION_INTERRUPT(GET_EXPANSION_IRQ_HANDLER_NAME_ARRAY_INITIALISER)
 };
 
 #if defined ( __GNUC__ )
