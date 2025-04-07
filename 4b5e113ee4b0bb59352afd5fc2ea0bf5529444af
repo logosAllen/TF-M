@@ -1,0 +1,467 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "120ade6f_43cba652",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/fwu_metadata.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-07T22:03:21Z",
+      "side": 1,
+      "message": "Could you keep the alignments as other lines?",
+      "range": {
+        "startLine": 38,
+        "startChar": 26,
+        "endLine": 38,
+        "endChar": 27
+      },
+      "revId": "4b5e113ee4b0bb59352afd5fc2ea0bf5529444af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be77ecc3_7158b005",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/fwu_metadata.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-07T22:03:21Z",
+      "side": 1,
+      "message": "IIUC, this is platform specific.\nThis value shall be left to platforms to define.\n\nIt may make more sense to define it with a #ifndef\n\n```\n#ifndef METADATA_NR_OF_BANKS\n#define METADATA_NR_OF_BANKS        2\n#endif\n```",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 29
+      },
+      "revId": "4b5e113ee4b0bb59352afd5fc2ea0bf5529444af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "946d6391_7233db73",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/fwu_metadata.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-07T22:03:21Z",
+      "side": 1,
+      "message": "I\u0027m wondering if the structure name can be shortened, even though it is following the existing naming.\n`image_properties_t` looks better to me.\n\nThis structure is only used in this file\u0027s scope. It is not so necessary to add \"metadata\" prefix. This prefix makes the definitions quite long, like line 55.",
+      "range": {
+        "startLine": 46,
+        "startChar": 7,
+        "endLine": 46,
+        "endChar": 35
+      },
+      "revId": "4b5e113ee4b0bb59352afd5fc2ea0bf5529444af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f5bb7bc_3f3aec29",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/fwu_metadata.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-07T22:03:21Z",
+      "side": 1,
+      "message": "Can you remove the blank lines?",
+      "revId": "4b5e113ee4b0bb59352afd5fc2ea0bf5529444af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26df92ab_5e5d328a",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/fwu_metadata.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-07T22:03:21Z",
+      "side": 1,
+      "message": "Why is img_entry[] commented?",
+      "revId": "4b5e113ee4b0bb59352afd5fc2ea0bf5529444af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2917570_c0da9b6d",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/fwu_metadata.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-07T22:03:21Z",
+      "side": 1,
+      "message": "ATU is already configured before calling this function. Is it still necessary to pass region_size as an input parameter?",
+      "revId": "4b5e113ee4b0bb59352afd5fc2ea0bf5529444af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4da5d355_358c0ced",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/fwu_metadata.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-07T22:03:21Z",
+      "side": 1,
+      "message": "Please remove the unused branch.",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 4
+      },
+      "revId": "4b5e113ee4b0bb59352afd5fc2ea0bf5529444af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dd22f89_ce3446ec",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/fwu_metadata.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-07T22:03:21Z",
+      "side": 1,
+      "message": "Please remove dead code",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 9
+      },
+      "revId": "4b5e113ee4b0bb59352afd5fc2ea0bf5529444af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18c061e2_4034c750",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/fwu_metadata.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-07T22:03:21Z",
+      "side": 1,
+      "message": "Please remove this space",
+      "range": {
+        "startLine": 351,
+        "startChar": 47,
+        "endLine": 351,
+        "endChar": 48
+      },
+      "revId": "4b5e113ee4b0bb59352afd5fc2ea0bf5529444af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "539dc443_0ad94fca",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/fwu_metadata.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-07T22:03:21Z",
+      "side": 1,
+      "message": "Can you add indentations for those lines?",
+      "revId": "4b5e113ee4b0bb59352afd5fc2ea0bf5529444af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01666147_c8e2c84d",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/fwu_metadata.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-07T22:03:21Z",
+      "side": 1,
+      "message": "It is more often to sizeof() the variable, rather than the data structure.\nData structure name could vary while the local variable name is more constant.",
+      "range": {
+        "startLine": 394,
+        "startChar": 44,
+        "endLine": 394,
+        "endChar": 68
+      },
+      "revId": "4b5e113ee4b0bb59352afd5fc2ea0bf5529444af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca58ceeb_59d82219",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/fwu_metadata.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-07T22:03:21Z",
+      "side": 1,
+      "message": "Why not just reading data into fw_store_desc?",
+      "revId": "4b5e113ee4b0bb59352afd5fc2ea0bf5529444af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aa93b99_82001f0c",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/fwu_metadata.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-07T22:03:21Z",
+      "side": 1,
+      "message": "This implementation can be simplified. IIUC, you define this FW_STORE_DESC_SIZE for size of fields before img_entry[]. But the number of banks and the number of images are both fixed in runtime.\n\nImoo, it makes more sense to define a NR_IMAGES_PER_BANK.\n\nSo you can call `sizeof(fw_store_desc)` to get the entire size of the firmware store description (assumed that the img_entry[] is added back).\nThen read the entire description into \u0026fw_store_desc. And you can directly access the img_entry[] by `fw_store_desc.img_entry`.\n\nTherefore, you can get rid of `FW_STORE_DESC_SIZE`, `fw_store_desc_buff` and the repeated read below.",
+      "revId": "4b5e113ee4b0bb59352afd5fc2ea0bf5529444af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1ba33bd_a052a35e",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/fwu_metadata.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-07T22:03:21Z",
+      "side": 1,
+      "message": "It is not a ideal practice to repeatedly read small chunk of data from flash.\nIt can be optimized to read the whole fw_store_desc and loop in the RAM.",
+      "revId": "4b5e113ee4b0bb59352afd5fc2ea0bf5529444af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68f34a99_e40f61b2",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/fwu_metadata.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-07T22:03:21Z",
+      "side": 1,
+      "message": "Why not just reading data into image_entry?",
+      "revId": "4b5e113ee4b0bb59352afd5fc2ea0bf5529444af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0202b134_fa34f38b",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/fwu_metadata.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-07T22:03:21Z",
+      "side": 1,
+      "message": "Any particular reason to set rc to -1?",
+      "range": {
+        "startLine": 416,
+        "startChar": 0,
+        "endLine": 416,
+        "endChar": 16
+      },
+      "revId": "4b5e113ee4b0bb59352afd5fc2ea0bf5529444af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d5721b9_641dc808",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/gpt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-07T22:03:21Z",
+      "side": 1,
+      "message": "Indentation please",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 4
+      },
+      "revId": "4b5e113ee4b0bb59352afd5fc2ea0bf5529444af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d5d06e9_ced77f08",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/gpt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-07T22:03:21Z",
+      "side": 1,
+      "message": "Indentation please",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 8
+      },
+      "revId": "4b5e113ee4b0bb59352afd5fc2ea0bf5529444af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91ea919f_ee630e9a",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/gpt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-07T22:03:21Z",
+      "side": 1,
+      "message": "memcmp() return code shall be 0, rather than TFM_PLAT_ERR_SUCCESS",
+      "range": {
+        "startLine": 160,
+        "startChar": 12,
+        "endLine": 160,
+        "endChar": 32
+      },
+      "revId": "4b5e113ee4b0bb59352afd5fc2ea0bf5529444af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a92958e_dd19d856",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/gpt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-07T22:03:21Z",
+      "side": 1,
+      "message": "Indentation",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 4
+      },
+      "revId": "4b5e113ee4b0bb59352afd5fc2ea0bf5529444af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcef5d52_95e45a01",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/gpt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-07T22:03:21Z",
+      "side": 1,
+      "message": "Why do you move the pointer here?\nIt looks quite risky to me.\n\nThe function description says\n\u003e Pointer to a gpt_entry_t struct that will be filled with the list entry data.\n\nIf it is a single gpt_entry_t buffer, it will point to somewhere outside the function scope. If it is an array of gpt_entry_t, this function doesn\u0027t the check buffer size.",
+      "revId": "4b5e113ee4b0bb59352afd5fc2ea0bf5529444af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60dec58c_be0520a8",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/host_flash_atu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-07T22:03:21Z",
+      "side": 1,
+      "message": "Why do you remove the check in line 319?\nBut line 316 is not removed.",
+      "revId": "4b5e113ee4b0bb59352afd5fc2ea0bf5529444af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e23ee82a_379059cb",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/host_flash_atu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-07T22:03:21Z",
+      "side": 1,
+      "message": "setup_image_input_slots() is a static function. `offsets` shall be verified in `host_flash_atu_init_regions_for_image()` instead.",
+      "revId": "4b5e113ee4b0bb59352afd5fc2ea0bf5529444af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
