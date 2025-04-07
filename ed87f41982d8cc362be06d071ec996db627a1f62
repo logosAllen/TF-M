@@ -45,6 +45,30 @@
       },
       "revId": "ed87f41982d8cc362be06d071ec996db627a1f62",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04fc6d0b_1270a341",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/tests/src/cc3xx_test_rng.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-04-07T09:03:05Z",
+      "side": 1,
+      "message": "I agree that trng should have a module of its own. I will work on that. In the meanwhile, I will mark this as WIP.\nThanks for the suggestion.",
+      "parentUuid": "bc2a4f2f_35b24bf6",
+      "range": {
+        "startLine": 91,
+        "startChar": 12,
+        "endLine": 91,
+        "endChar": 21
+      },
+      "revId": "ed87f41982d8cc362be06d071ec996db627a1f62",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
