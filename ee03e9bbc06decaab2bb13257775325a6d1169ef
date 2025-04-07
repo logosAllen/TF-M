@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18ca2d8e_8838651b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-04-07T08:33:20Z",
+      "side": 1,
+      "message": "A future suggestion may be splitting hash and hmac tests in two different files.\nThis is particularly useful if we plan to add other MAC algos.",
+      "revId": "ee03e9bbc06decaab2bb13257775325a6d1169ef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
