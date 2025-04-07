@@ -16,6 +16,24 @@
       "message": "Nit: do we really need to erase the whole buffer ? the h_out is returned anyway. I think only the first CC3XX_HMAC_BLOCK_SIZE should be erased.",
       "revId": "f2b1f3e8a7ed04f32e2dc594ccf16b194b5b5598",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b50a2dd_b0daae0a",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_hmac.c",
+        "patchSetId": 21
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-04-07T11:21:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df620cdc_b09f021a",
+      "revId": "f2b1f3e8a7ed04f32e2dc594ccf16b194b5b5598",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
