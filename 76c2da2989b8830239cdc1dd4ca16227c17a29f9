@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59e65793_8665d6f5",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/rse_provisioning_message_handler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-07T10:51:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb406dc9_522cb82d",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 35
+      },
+      "revId": "76c2da2989b8830239cdc1dd4ca16227c17a29f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce445a5f_790e5690",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-04T10:43:53Z",
       "side": 1,
       "message": "This needs a max value pad value so that the compiler can\u0027t squash the enum type down to a uchar",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 29
+      },
+      "revId": "76c2da2989b8830239cdc1dd4ca16227c17a29f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f7b027d_be28186c",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/rse_provisioning_message_handler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-07T10:51:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce445a5f_790e5690",
       "range": {
         "startLine": 33,
         "startChar": 4,
@@ -117,6 +165,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7623c2a9_3eb575f9",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/rse_provisioning_message_handler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-07T10:51:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18796967_ad174f97",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 39
+      },
+      "revId": "76c2da2989b8830239cdc1dd4ca16227c17a29f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13a945e1_ce3dd3cc",
@@ -130,6 +202,30 @@
       "writtenOn": "2025-04-04T10:43:53Z",
       "side": 1,
       "message": "Same here",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 45,
+        "endChar": 39
+      },
+      "revId": "76c2da2989b8830239cdc1dd4ca16227c17a29f9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20a72854_f936ba5c",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/rse_provisioning_message_handler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-07T10:51:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13a945e1_ce3dd3cc",
       "range": {
         "startLine": 45,
         "startChar": 4,
