@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dc8cc2d_e7673a55",
+        "filename": "platform/ext/target/arm/drivers/dcsu/include/dcsu_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-07T10:48:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6cd33c8_61717bd5",
+      "range": {
+        "startLine": 235,
+        "startChar": 18,
+        "endLine": 235,
+        "endChar": 35
+      },
+      "revId": "25f043f06e728b019be14d8f7ed6f23025ad59b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a66e1bd5_7fab6757",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-04T11:22:02Z",
       "side": 1,
       "message": "And this would be better as `dcsu_report_status` IMO so it\u0027s clear it\u0027s not tied to a particular message",
+      "range": {
+        "startLine": 248,
+        "startChar": 18,
+        "endLine": 248,
+        "endChar": 42
+      },
+      "revId": "25f043f06e728b019be14d8f7ed6f23025ad59b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "049021ae_37cd6a4a",
+        "filename": "platform/ext/target/arm/drivers/dcsu/include/dcsu_drv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-07T10:48:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a66e1bd5_7fab6757",
       "range": {
         "startLine": 248,
         "startChar": 18,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9403781a_8dd0e1c4",
+        "filename": "platform/ext/target/arm/drivers/dcsu/scripts/dcsu.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-07T10:48:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee40f014_4ea9a1d6",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 33
+      },
+      "revId": "25f043f06e728b019be14d8f7ed6f23025ad59b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a6f070f_026a7ab6",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-04-04T11:22:02Z",
       "side": 1,
       "message": "WITH_CHECKSUM, and we\u0027re missing _NO_CHECKSUM",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 31
+      },
+      "revId": "25f043f06e728b019be14d8f7ed6f23025ad59b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "399c227e_54ff92e2",
+        "filename": "platform/ext/target/arm/drivers/dcsu/scripts/dcsu.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-07T10:48:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a6f070f_026a7ab6",
       "range": {
         "startLine": 32,
         "startChar": 4,
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37c888e2_1e74e9ef",
+        "filename": "platform/ext/target/arm/drivers/dcsu/scripts/dcsu.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-07T10:48:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e901195_cbee4882",
+      "range": {
+        "startLine": 124,
+        "startChar": 35,
+        "endLine": 124,
+        "endChar": 62
+      },
+      "revId": "25f043f06e728b019be14d8f7ed6f23025ad59b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3bf7196_fcab2374",
@@ -129,6 +249,30 @@
       "writtenOn": "2025-04-04T11:22:02Z",
       "side": 1,
       "message": "These aren\u0027t part of the DCSU spec and are RSE-specific, so we should be moved to a different file (I guess try to import dcsu_report_codes.py and if that doesn\u0027t work just output the value)",
+      "range": {
+        "startLine": 198,
+        "startChar": 4,
+        "endLine": 198,
+        "endChar": 60
+      },
+      "revId": "25f043f06e728b019be14d8f7ed6f23025ad59b9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5656365f_166da11a",
+        "filename": "platform/ext/target/arm/drivers/dcsu/scripts/dcsu.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-07T10:48:24Z",
+      "side": 1,
+      "message": "Will just output the value as is simpler - I don\u0027t think it\u0027s worth the added hassle of having to import another python script specific to the platform",
+      "parentUuid": "b3bf7196_fcab2374",
       "range": {
         "startLine": 198,
         "startChar": 4,
