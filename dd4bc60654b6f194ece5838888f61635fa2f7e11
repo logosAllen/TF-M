@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5994e1ea_0497f3ca",
+        "filename": "platform/ext/target/arm/drivers/dcsu/src/dcsu_drv.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-07T20:42:30Z",
+      "side": 1,
+      "message": "Is it intended to put an empty branch here?",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 5
+      },
+      "revId": "dd4bc60654b6f194ece5838888f61635fa2f7e11",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
