@@ -22,6 +22,7 @@
  */
 
 #include "tfm_hal_device_header.h"
+#include "config_tfm_target.h"
 
 /*----------------------------------------------------------------------------
   External References
@@ -50,6 +51,24 @@ __NO_RETURN void default_irq_handler(void)
 
 #define DEFAULT_IRQ_HANDLER(handler_name)  \
 __NO_RETURN void __WEAK handler_name(void) __ALIAS("default_irq_handler")
+
+/*
+ * Platform should define Expansion interrupts and their handlers
+ * using the PLATFORM_FOR_EACH_EXPANSION_INTERRUPT macro. For example:
+ *
+ * #define PLATFORM_FOR_EACH_EXPANSION_INTERRUPT(func) \
+ *    func(99, Platform_Timer_IRQ_Handler) \
+ *    func(181, Platform_Mailbox_IRQ_Handler)
+ *
+ * These handlers with their IRQ numbers will then be placed in the
+ * vector table
+ */
+#ifndef PLATFORM_FOR_EACH_EXPANSION_INTERRUPT
+#define PLATFORM_FOR_EACH_EXPANSION_INTERRUPT(func)
+#endif
+
+#define GET_EXPANSION_IRQ_HANDLER_NAME_ARRAY_INITIALISER(interrupt_number, handler_name) \
+[interrupt_number + 16] = handler_name,
 
 /* Exceptions */
 DEFAULT_IRQ_HANDLER(NMI_Handler);
@@ -244,6 +263,7 @@ extern const VECTOR_TABLE_Type __VECTOR_TABLE[];
   0,                                 /*  93: Reserved */
   0,                                 /*  94: Reserved */
   0,                                 /*  95: Reserved */
+  PLATFORM_FOR_EACH_EXPANSION_INTERRUPT(GET_EXPANSION_IRQ_HANDLER_NAME_ARRAY_INITIALISER)
 };
 
 #if defined ( __GNUC__ )
