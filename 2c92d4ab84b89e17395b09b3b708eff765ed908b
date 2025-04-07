@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2da57427_6f9a0008",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_hmac.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-04-07T09:51:15Z",
+      "side": 1,
+      "message": "I suggest we do DPA copying when enabled.",
+      "revId": "2c92d4ab84b89e17395b09b3b708eff765ed908b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "041f657d_752e8e7c",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_hmac.c",
+        "patchSetId": 18
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-04-07T09:51:15Z",
+      "side": 1,
+      "message": "I suggest we do DPA copying when enabled.",
+      "revId": "2c92d4ab84b89e17395b09b3b708eff765ed908b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
