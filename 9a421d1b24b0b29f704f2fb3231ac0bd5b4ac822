@@ -16,6 +16,24 @@
       "message": "Sorry for commenting after this patch was merged.\nCan I know the background and purpose to move the tf-m-extras setting here? With this change, tf-m-extras will be downloaded unconditionally even when the platform doesn\u0027t need it. I don\u0027t think it is aligned with TF-M configuration convention.\n\nUnlike other dependencies which are always required among platforms, tf-m-extras is optional. Even though it is added into config_base.cmake, it shall be set to \"\"  by default, to avoid default downloading.\n\nFurthermore, tf-m-extras is very platform specific while other dependency versions are bond to the common functionalities. Even if we specify a default version here, platforms might still have to specify their own in their config to avoid conflicts.",
       "revId": "9a421d1b24b0b29f704f2fb3231ac0bd5b4ac822",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9a4c4bb_024e27c4",
+        "filename": "config/config_base.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-04-07T20:27:50Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e20476e3_a99c3e8d",
+      "revId": "9a421d1b24b0b29f704f2fb3231ac0bd5b4ac822",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
