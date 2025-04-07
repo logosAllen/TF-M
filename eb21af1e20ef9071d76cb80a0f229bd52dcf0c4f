@@ -16,6 +16,24 @@
       "message": "I\u0027m a bit concerned that this change is a bit too generalized.\n\nFor example, a RSE based platform just extends 3 ~ 4 interrupts (96 ~ 98) but it still has to keep another ~100 additional dummy entries. And those dummy entries also consumes ~400 bytes memory space, which is just wasted.\n\nFurthermore, assumed that a new platform extends 96 and 97. The interrupt handler name are hard coded to Expansion_Interrupt_96_Handler and Expansion_Interrupt_97_Handler. Platforms need to introduces another pair of macros to define more readable handler names.\n\nI\u0027d suggest to extract this vector table out and put it into a separated file. If a RSE platform extends its interrupt, it can define and build its own vector table file, to replace this default one.",
       "revId": "eb21af1e20ef9071d76cb80a0f229bd52dcf0c4f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9a5bd59_a134d69e",
+        "filename": "platform/ext/target/arm/rse/common/device/source/startup_rse.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-07T23:07:55Z",
+      "side": 1,
+      "message": "Does it make sense to introduce a `RSE_PLAT_MAX_IRQ_ID` to limit the extended IRQ numbers? It can help decrease the size of wasted memory.\n\n```\n#ifndef RSE_PLAT_MAX_IRQ_ID\n#define RSE_PLAT_MAX_IRQ_ID     95\n#endif\n\n#if RSE_PLAT_MAX_IRQ_ID \u003e 192\n#error \"Cannot support IRQ ID \u003e 192. Please create a dedicated startup_rse.c instead.\"\n#endif\n\n#if RSE_PLAT_MAX_IRQ_ID \u003e 95\n/* Expansion interrupts run from IRQ 96:191 */\n#define FOR_EACH_EXPANSION_INTERRUPT(func) \\\n#if RSE_PLAT_MAX_IRQ_ID \u003c\u003d 104\nfunc(96)  func(97)  func(98)  func(99)  func(100) func(101) func(102) func(103) \\\n#elif RSE_PLAT_MAX_IRQ_ID \u003c\u003d 112\nfunc(104) func(105) func(106) func(107) func(108) func(109) func(110) func(111) \\\n...\n#elif RSE_PLAT_MAX_IRQ_ID \u003c\u003d 192\nfunc(184) func(185) func(186) func(187) func(188) func(189) func(190) func(191) \\\n#endif\nfunc(RSE_PLAT_MAX_IRQ_ID)\n\n...\n```",
+      "parentUuid": "1790f6fe_a68f0364",
+      "revId": "eb21af1e20ef9071d76cb80a0f229bd52dcf0c4f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
