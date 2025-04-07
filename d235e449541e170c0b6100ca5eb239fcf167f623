@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a093907_c9030530",
+        "filename": "platform/ext/target/arm/drivers/dcsu/include/dcsu_drv.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-07T08:55:23Z",
+      "side": 1,
+      "message": "I gather just to emphasise that this is a \u0027private\u0027 enum value, but happy to remove if it doesn\u0027t follow normal convention",
+      "parentUuid": "75bd620c_5d08dd97",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 5
+      },
+      "revId": "d235e449541e170c0b6100ca5eb239fcf167f623",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a1ce0487_39b84dfd",
         "filename": "platform/ext/target/arm/drivers/dcsu/include/dcsu_drv.h",
         "patchSetId": 10
@@ -60,6 +84,30 @@
       "writtenOn": "2024-11-26T19:00:10Z",
       "side": 1,
       "message": "missing space",
+      "range": {
+        "startLine": 97,
+        "startChar": 31,
+        "endLine": 97,
+        "endChar": 33
+      },
+      "revId": "d235e449541e170c0b6100ca5eb239fcf167f623",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98ccbaac_1799d7f9",
+        "filename": "platform/ext/target/arm/drivers/dcsu/include/dcsu_drv.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-07T08:55:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1ce0487_39b84dfd",
       "range": {
         "startLine": 97,
         "startChar": 31,
@@ -93,6 +141,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d7b834c_671e07c7",
+        "filename": "platform/ext/target/arm/drivers/dcsu/include/dcsu_drv.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-07T08:55:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f62781f7_27139197",
+      "range": {
+        "startLine": 125,
+        "startChar": 28,
+        "endLine": 125,
+        "endChar": 34
+      },
+      "revId": "d235e449541e170c0b6100ca5eb239fcf167f623",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a6cefa2_2fe45714",
@@ -106,6 +178,30 @@
       "writtenOn": "2024-11-26T19:00:10Z",
       "side": 1,
       "message": "in",
+      "range": {
+        "startLine": 187,
+        "startChar": 10,
+        "endLine": 187,
+        "endChar": 13
+      },
+      "revId": "d235e449541e170c0b6100ca5eb239fcf167f623",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fa3395a_7b8a9433",
+        "filename": "platform/ext/target/arm/drivers/dcsu/include/dcsu_drv.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-07T08:55:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a6cefa2_2fe45714",
       "range": {
         "startLine": 187,
         "startChar": 10,
@@ -139,6 +235,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18560c83_f4af2ef8",
+        "filename": "platform/ext/target/arm/drivers/dcsu/include/dcsu_drv.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-07T08:55:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d53c771_a2a5a615",
+      "range": {
+        "startLine": 193,
+        "startChar": 57,
+        "endLine": 193,
+        "endChar": 58
+      },
+      "revId": "d235e449541e170c0b6100ca5eb239fcf167f623",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a80c3e2_53513e59",
@@ -152,6 +272,30 @@
       "writtenOn": "2024-11-26T19:00:10Z",
       "side": 1,
       "message": "const",
+      "range": {
+        "startLine": 50,
+        "startChar": 75,
+        "endLine": 50,
+        "endChar": 76
+      },
+      "revId": "d235e449541e170c0b6100ca5eb239fcf167f623",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c23b842_2604f033",
+        "filename": "platform/ext/target/arm/drivers/dcsu/include/dcsu_hal.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-07T08:55:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a80c3e2_53513e59",
       "range": {
         "startLine": 50,
         "startChar": 75,
@@ -231,6 +375,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8ccc333_14eceb0b",
+        "filename": "platform/ext/target/arm/drivers/dcsu/src/dcsu_drv.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-07T08:55:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "923863f8_f4f9a5b9",
+      "range": {
+        "startLine": 21,
+        "startChar": 11,
+        "endLine": 21,
+        "endChar": 39
+      },
+      "revId": "d235e449541e170c0b6100ca5eb239fcf167f623",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "814751dd_eed90867",
@@ -244,6 +412,30 @@
       "writtenOn": "2024-11-26T19:00:10Z",
       "side": 1,
       "message": "The rx_buf_offset doesn\u0027t ever seem to be set to anything, other than being reset to 0 here.",
+      "range": {
+        "startLine": 126,
+        "startChar": 9,
+        "endLine": 126,
+        "endChar": 22
+      },
+      "revId": "d235e449541e170c0b6100ca5eb239fcf167f623",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63afaf74_58928e2e",
+        "filename": "platform/ext/target/arm/drivers/dcsu/src/dcsu_drv.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-07T08:55:23Z",
+      "side": 1,
+      "message": "It is used to determine the size of message written",
+      "parentUuid": "814751dd_eed90867",
       "range": {
         "startLine": 126,
         "startChar": 9,
@@ -300,6 +492,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea884339_6eaf1c51",
+        "filename": "platform/ext/target/arm/drivers/dcsu/src/dcsu_drv.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-07T08:55:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1d393c6_f8521390",
+      "range": {
+        "startLine": 227,
+        "startChar": 28,
+        "endLine": 227,
+        "endChar": 69
+      },
+      "revId": "d235e449541e170c0b6100ca5eb239fcf167f623",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "898cb28a_b75fd189",
@@ -313,6 +529,30 @@
       "writtenOn": "2024-11-26T19:00:10Z",
       "side": 1,
       "message": "bracket this for clarity",
+      "range": {
+        "startLine": 299,
+        "startChar": 28,
+        "endLine": 299,
+        "endChar": 70
+      },
+      "revId": "d235e449541e170c0b6100ca5eb239fcf167f623",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d97e092_d314b735",
+        "filename": "platform/ext/target/arm/drivers/dcsu/src/dcsu_drv.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-07T08:55:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "898cb28a_b75fd189",
       "range": {
         "startLine": 299,
         "startChar": 28,
