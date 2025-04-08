@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9fe40b9b_10b37e84",
+        "filename": "platform/ext/target/arm/drivers/dcsu/scripts/dcsu.py",
+        "patchSetId": 41
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-04-08T08:25:20Z",
+      "side": 1,
+      "message": "And here",
+      "range": {
+        "startLine": 131,
+        "startChar": 33,
+        "endLine": 131,
+        "endChar": 52
+      },
+      "revId": "dd4bc60654b6f194ece5838888f61635fa2f7e11",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78403013_58fb4503",
+        "filename": "platform/ext/target/arm/drivers/dcsu/scripts/dcsu.py",
+        "patchSetId": 41
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-04-08T08:25:20Z",
+      "side": 1,
+      "message": "And here. We might need to change this so that it runs in a loop until we get COMPLETE_EXPORT_DATA",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 2
+      },
+      "revId": "dd4bc60654b6f194ece5838888f61635fa2f7e11",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5994e1ea_0497f3ca",
         "filename": "platform/ext/target/arm/drivers/dcsu/src/dcsu_drv.c",
         "patchSetId": 41
@@ -19,6 +65,98 @@
         "startChar": 0,
         "endLine": 86,
         "endChar": 5
+      },
+      "revId": "dd4bc60654b6f194ece5838888f61635fa2f7e11",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "635abb4c_4961abfa",
+        "filename": "platform/ext/target/arm/drivers/dcsu/src/dcsu_drv.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-04-08T08:25:20Z",
+      "side": 1,
+      "message": "This should signal ready before waiting I think",
+      "range": {
+        "startLine": 251,
+        "startChar": 18,
+        "endLine": 251,
+        "endChar": 35
+      },
+      "revId": "dd4bc60654b6f194ece5838888f61635fa2f7e11",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ff2fa6f_7c372afe",
+        "filename": "platform/ext/target/arm/drivers/dcsu/src/dcsu_drv.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-04-08T08:25:20Z",
+      "side": 1,
+      "message": "Same issue here as below",
+      "range": {
+        "startLine": 267,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 2
+      },
+      "revId": "dd4bc60654b6f194ece5838888f61635fa2f7e11",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aac28d9f_980b679b",
+        "filename": "platform/ext/target/arm/drivers/dcsu/src/dcsu_drv.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-04-08T08:25:20Z",
+      "side": 1,
+      "message": "This should send a COMPLETE_EXPORT_DATA command after the loop",
+      "range": {
+        "startLine": 341,
+        "startChar": 18,
+        "endLine": 341,
+        "endChar": 32
+      },
+      "revId": "dd4bc60654b6f194ece5838888f61635fa2f7e11",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc34e79b_cb7cc10e",
+        "filename": "platform/ext/target/arm/drivers/dcsu/src/dcsu_drv.c",
+        "patchSetId": 41
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-04-08T08:25:20Z",
+      "side": 1,
+      "message": "This isn\u0027t per the spec (I was thinking we\u0027d get the spec change to match this, but now more control-flow commands have been added I don\u0027t think that it\u0027s necessary). `diag_tx_large_param` should contain the offset into the buffer, so should be set inside the loop",
+      "range": {
+        "startLine": 349,
+        "startChar": 0,
+        "endLine": 349,
+        "endChar": 2
       },
       "revId": "dd4bc60654b6f194ece5838888f61635fa2f7e11",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
