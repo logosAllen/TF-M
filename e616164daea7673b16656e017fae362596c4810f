@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af00f59f_88f1704a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2025-04-08T08:07:40Z",
+      "side": 1,
+      "message": "You are right that they don\u0027t but I tested it with \nif (DEFINED CACHE{CMAKE_INSTALL_MESSAGE}) \n\nand this never got reached thus my conclusion was that it is not cached.",
+      "parentUuid": "02bd8677_f902d914",
+      "revId": "e616164daea7673b16656e017fae362596c4810f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c1ac67c_2d484515",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-04-07T22:23:54Z",
       "side": 1,
       "message": "Can you move the comment above the code line?",
+      "range": {
+        "startLine": 11,
+        "startChar": 68,
+        "endLine": 11,
+        "endChar": 150
+      },
+      "revId": "e616164daea7673b16656e017fae362596c4810f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa62fd77_98a454b5",
+        "filename": "config/tfm_build_log_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000646
+      },
+      "writtenOn": "2025-04-08T08:07:40Z",
+      "side": 1,
+      "message": "Sure, done.",
+      "parentUuid": "2c1ac67c_2d484515",
       "range": {
         "startLine": 11,
         "startChar": 68,
