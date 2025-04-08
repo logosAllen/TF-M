@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ece04072_3b9df51d",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_hmac.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-04-08T21:06:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a163b56_ffbcbca7",
+      "range": {
+        "startLine": 34,
+        "startChar": 40,
+        "endLine": 34,
+        "endChar": 87
+      },
+      "revId": "08978049bf239cd448099fcad4fa40df68dcd392",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "940ed62c_a6798125",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-08T09:58:44Z",
       "side": 1,
       "message": "This could instead be a `\u003d {0}` initalizer on `buf` I think",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 2
+      },
+      "revId": "08978049bf239cd448099fcad4fa40df68dcd392",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ca9c344_a577dbea",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_hmac.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-04-08T21:06:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "940ed62c_a6798125",
       "range": {
         "startLine": 41,
         "startChar": 0,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b709574f_8877e532",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_hmac.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-04-08T21:06:17Z",
+      "side": 1,
+      "message": "This has to be zeroed indeed to the size of the full block (i.e. 64 bytes) to make sure that the XORing with ipad or opad happens correctly, so it can\u0027t use secure erase",
+      "parentUuid": "d5039f38_f8ef10bf",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 2
+      },
+      "revId": "08978049bf239cd448099fcad4fa40df68dcd392",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f3d7cdf0_1b9b630e",
         "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_hmac.c",
         "patchSetId": 26
@@ -83,6 +155,30 @@
       "writtenOn": "2025-04-08T09:58:44Z",
       "side": 1,
       "message": "Should use secure copy, as the valid hmac tag is a secret",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 2
+      },
+      "revId": "08978049bf239cd448099fcad4fa40df68dcd392",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "040cf3f3_18e0b65a",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_hmac.c",
+        "patchSetId": 26
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-04-08T21:06:17Z",
+      "side": 1,
+      "message": "right, for the case especially where HMAC is used in HKDF.",
+      "parentUuid": "f3d7cdf0_1b9b630e",
       "range": {
         "startLine": 232,
         "startChar": 0,
