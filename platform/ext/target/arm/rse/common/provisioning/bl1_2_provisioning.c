@@ -66,9 +66,12 @@ enum tfm_plat_err_t tfm_plat_provisioning_perform(void)
         .blob_is_chainloaded = false,
     };
 
-    err = provisioning_comms_receive(provisioning_message,
-                                        RSE_PROVISIONING_MESSAGE_MAX_SIZE,
-                                        &msg_len);
+    err = provisioning_comms_init(provisioning_message, RSE_PROVISIONING_MESSAGE_MAX_SIZE);
+    if (err != TFM_PLAT_ERR_SUCCESS) {
+        return err;
+    }
+
+    err = provisioning_comms_receive_commands_blocking();
     if (err != TFM_PLAT_ERR_SUCCESS) {
         return err;
     }
