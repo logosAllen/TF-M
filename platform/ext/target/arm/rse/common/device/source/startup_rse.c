@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022-2024, Arm Limited. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
  *
  * SPDX-License-Identifier: Apache-2.0
  *
@@ -42,78 +42,81 @@ __NO_RETURN void Reset_Handler (void);
 /*----------------------------------------------------------------------------
   Exception / Interrupt Handler
  *----------------------------------------------------------------------------*/
-#define DEFAULT_IRQ_HANDLER(handler_name)  \
-__NO_RETURN void __WEAK handler_name(void); \
-void handler_name(void) { \
-    while(1); \
+__NO_RETURN void default_irq_handler(void)
+{
+  while (1)
+    ;
 }
 
+#define DEFAULT_IRQ_HANDLER(handler_name)  \
+__NO_RETURN void __WEAK handler_name(void) __ALIAS("default_irq_handler")
+
 /* Exceptions */
-DEFAULT_IRQ_HANDLER(NMI_Handler)
-DEFAULT_IRQ_HANDLER(HardFault_Handler)
-DEFAULT_IRQ_HANDLER(MemManage_Handler)
-DEFAULT_IRQ_HANDLER(BusFault_Handler)
-DEFAULT_IRQ_HANDLER(UsageFault_Handler)
-DEFAULT_IRQ_HANDLER(SecureFault_Handler)
-DEFAULT_IRQ_HANDLER(SVC_Handler)
-DEFAULT_IRQ_HANDLER(DebugMon_Handler)
-DEFAULT_IRQ_HANDLER(PendSV_Handler)
-DEFAULT_IRQ_HANDLER(SysTick_Handler)
+DEFAULT_IRQ_HANDLER(NMI_Handler);
+DEFAULT_IRQ_HANDLER(HardFault_Handler);
+DEFAULT_IRQ_HANDLER(MemManage_Handler);
+DEFAULT_IRQ_HANDLER(BusFault_Handler);
+DEFAULT_IRQ_HANDLER(UsageFault_Handler);
+DEFAULT_IRQ_HANDLER(SecureFault_Handler);
+DEFAULT_IRQ_HANDLER(SVC_Handler);
+DEFAULT_IRQ_HANDLER(DebugMon_Handler);
+DEFAULT_IRQ_HANDLER(PendSV_Handler);
+DEFAULT_IRQ_HANDLER(SysTick_Handler);
 
-DEFAULT_IRQ_HANDLER(NONSEC_WATCHDOG_RESET_REQ_Handler)
-DEFAULT_IRQ_HANDLER(NONSEC_WATCHDOG_Handler)
-DEFAULT_IRQ_HANDLER(SLOWCLK_Timer_Handler)
-DEFAULT_IRQ_HANDLER(TFM_TIMER0_IRQ_Handler)
-DEFAULT_IRQ_HANDLER(TIMER1_Handler)
-DEFAULT_IRQ_HANDLER(TIMER2_Handler)
-DEFAULT_IRQ_HANDLER(MPC_Handler)
-DEFAULT_IRQ_HANDLER(PPC_Handler)
-DEFAULT_IRQ_HANDLER(MSC_Handler)
-DEFAULT_IRQ_HANDLER(BRIDGE_ERROR_Handler)
-DEFAULT_IRQ_HANDLER(PPU_Combined_Handler)
-DEFAULT_IRQ_HANDLER(NPU0_Handler)
-DEFAULT_IRQ_HANDLER(NPU1_Handler)
-DEFAULT_IRQ_HANDLER(NPU2_Handler)
-DEFAULT_IRQ_HANDLER(NPU3_Handler)
-DEFAULT_IRQ_HANDLER(KMU_Handler)
-DEFAULT_IRQ_HANDLER(DMA_Combined_S_Handler)
-DEFAULT_IRQ_HANDLER(DMA_Combined_NS_Handler)
-DEFAULT_IRQ_HANDLER(DMA_Security_Violation_Handler)
-DEFAULT_IRQ_HANDLER(TIMER3_AON_Handler)
-DEFAULT_IRQ_HANDLER(CPU0_CTI_0_Handler)
-DEFAULT_IRQ_HANDLER(CPU0_CTI_1_Handler)
+DEFAULT_IRQ_HANDLER(NONSEC_WATCHDOG_RESET_REQ_Handler);
+DEFAULT_IRQ_HANDLER(NONSEC_WATCHDOG_Handler);
+DEFAULT_IRQ_HANDLER(SLOWCLK_Timer_Handler);
+DEFAULT_IRQ_HANDLER(TFM_TIMER0_IRQ_Handler);
+DEFAULT_IRQ_HANDLER(TIMER1_Handler);
+DEFAULT_IRQ_HANDLER(TIMER2_Handler);
+DEFAULT_IRQ_HANDLER(MPC_Handler);
+DEFAULT_IRQ_HANDLER(PPC_Handler);
+DEFAULT_IRQ_HANDLER(MSC_Handler);
+DEFAULT_IRQ_HANDLER(BRIDGE_ERROR_Handler);
+DEFAULT_IRQ_HANDLER(PPU_Combined_Handler);
+DEFAULT_IRQ_HANDLER(NPU0_Handler);
+DEFAULT_IRQ_HANDLER(NPU1_Handler);
+DEFAULT_IRQ_HANDLER(NPU2_Handler);
+DEFAULT_IRQ_HANDLER(NPU3_Handler);
+DEFAULT_IRQ_HANDLER(KMU_Handler);
+DEFAULT_IRQ_HANDLER(DMA_Combined_S_Handler);
+DEFAULT_IRQ_HANDLER(DMA_Combined_NS_Handler);
+DEFAULT_IRQ_HANDLER(DMA_Security_Violation_Handler);
+DEFAULT_IRQ_HANDLER(TIMER3_AON_Handler);
+DEFAULT_IRQ_HANDLER(CPU0_CTI_0_Handler);
+DEFAULT_IRQ_HANDLER(CPU0_CTI_1_Handler);
 
-DEFAULT_IRQ_HANDLER(SAM_Critical_Sec_Fault_S_Handler)
-DEFAULT_IRQ_HANDLER(SAM_Sec_Fault_S_Handler)
-DEFAULT_IRQ_HANDLER(GPIO_Combined_S_Handler)
-DEFAULT_IRQ_HANDLER(SDC_Handler)
-DEFAULT_IRQ_HANDLER(FPU_Handler)
-DEFAULT_IRQ_HANDLER(SRAM_TRAM_ECC_Err_S_Handler)
-DEFAULT_IRQ_HANDLER(SIC_S_Handler)
-DEFAULT_IRQ_HANDLER(ATU_S_Handler)
-DEFAULT_IRQ_HANDLER(CMU_MHU0_Sender_Handler)
-DEFAULT_IRQ_HANDLER(CMU_MHU0_Receiver_Handler)
-DEFAULT_IRQ_HANDLER(CMU_MHU1_Sender_Handler)
-DEFAULT_IRQ_HANDLER(CMU_MHU1_Receiver_Handler)
-DEFAULT_IRQ_HANDLER(CMU_MHU2_Sender_Handler)
-DEFAULT_IRQ_HANDLER(CMU_MHU2_Receiver_Handler)
-DEFAULT_IRQ_HANDLER(CMU_MHU3_Sender_Handler)
-DEFAULT_IRQ_HANDLER(CMU_MHU3_Receiver_Handler)
-DEFAULT_IRQ_HANDLER(CMU_MHU4_Sender_Handler)
-DEFAULT_IRQ_HANDLER(CMU_MHU4_Receiver_Handler)
-DEFAULT_IRQ_HANDLER(CMU_MHU5_Sender_Handler)
-DEFAULT_IRQ_HANDLER(CMU_MHU5_Receiver_Handler)
-DEFAULT_IRQ_HANDLER(CMU_MHU6_Sender_Handler)
-DEFAULT_IRQ_HANDLER(CMU_MHU6_Receiver_Handler)
-DEFAULT_IRQ_HANDLER(CMU_MHU7_Sender_Handler)
-DEFAULT_IRQ_HANDLER(CMU_MHU7_Receiver_Handler)
-DEFAULT_IRQ_HANDLER(CMU_MHU8_Sender_Handler)
-DEFAULT_IRQ_HANDLER(CMU_MHU8_Receiver_Handler)
-DEFAULT_IRQ_HANDLER(Crypto_Engine_S_Handler)
-DEFAULT_IRQ_HANDLER(SoC_System_Timer0_AON_Handler)
-DEFAULT_IRQ_HANDLER(SoC_System_Timer1_AON_Handler)
-DEFAULT_IRQ_HANDLER(SRAM_ECC_Partial_Write_S_Handler)
-DEFAULT_IRQ_HANDLER(Integrity_Checker_Handler)
+DEFAULT_IRQ_HANDLER(SAM_Critical_Sec_Fault_S_Handler);
+DEFAULT_IRQ_HANDLER(SAM_Sec_Fault_S_Handler);
+DEFAULT_IRQ_HANDLER(GPIO_Combined_S_Handler);
+DEFAULT_IRQ_HANDLER(SDC_Handler);
+DEFAULT_IRQ_HANDLER(FPU_Handler);
+DEFAULT_IRQ_HANDLER(SRAM_TRAM_ECC_Err_S_Handler);
+DEFAULT_IRQ_HANDLER(SIC_S_Handler);
+DEFAULT_IRQ_HANDLER(ATU_S_Handler);
+DEFAULT_IRQ_HANDLER(CMU_MHU0_Sender_Handler);
+DEFAULT_IRQ_HANDLER(CMU_MHU0_Receiver_Handler);
+DEFAULT_IRQ_HANDLER(CMU_MHU1_Sender_Handler);
+DEFAULT_IRQ_HANDLER(CMU_MHU1_Receiver_Handler);
+DEFAULT_IRQ_HANDLER(CMU_MHU2_Sender_Handler);
+DEFAULT_IRQ_HANDLER(CMU_MHU2_Receiver_Handler);
+DEFAULT_IRQ_HANDLER(CMU_MHU3_Sender_Handler);
+DEFAULT_IRQ_HANDLER(CMU_MHU3_Receiver_Handler);
+DEFAULT_IRQ_HANDLER(CMU_MHU4_Sender_Handler);
+DEFAULT_IRQ_HANDLER(CMU_MHU4_Receiver_Handler);
+DEFAULT_IRQ_HANDLER(CMU_MHU5_Sender_Handler);
+DEFAULT_IRQ_HANDLER(CMU_MHU5_Receiver_Handler);
+DEFAULT_IRQ_HANDLER(CMU_MHU6_Sender_Handler);
+DEFAULT_IRQ_HANDLER(CMU_MHU6_Receiver_Handler);
+DEFAULT_IRQ_HANDLER(CMU_MHU7_Sender_Handler);
+DEFAULT_IRQ_HANDLER(CMU_MHU7_Receiver_Handler);
+DEFAULT_IRQ_HANDLER(CMU_MHU8_Sender_Handler);
+DEFAULT_IRQ_HANDLER(CMU_MHU8_Receiver_Handler);
+DEFAULT_IRQ_HANDLER(Crypto_Engine_S_Handler);
+DEFAULT_IRQ_HANDLER(SoC_System_Timer0_AON_Handler);
+DEFAULT_IRQ_HANDLER(SoC_System_Timer1_AON_Handler);
+DEFAULT_IRQ_HANDLER(SRAM_ECC_Partial_Write_S_Handler);
+DEFAULT_IRQ_HANDLER(Integrity_Checker_Handler);
 
 /*----------------------------------------------------------------------------
   Exception / Interrupt Vector table
