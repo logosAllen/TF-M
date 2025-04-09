@@ -3,8 +3,20 @@
  * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
  */
 
-void _exit(void)
+#if defined(__ARMCC_VERSION)
+
+void __rt_exit(void)
 {
     while (1)
         ;
 }
+
+#else
+
+void exit(void)
+{
+    while (1)
+        ;
+}
+
+#endif
