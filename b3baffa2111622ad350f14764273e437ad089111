@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daa15c89_37dfd6f8",
+        "filename": "platform/ext/target/arm/rse/common/device/source/startup_rse.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-04-09T07:54:08Z",
+      "side": 1,
+      "message": "This is a good idea, but how/where do platforms define this macro? Ideally it should be a platform specific header that gets included in this file?",
+      "range": {
+        "startLine": 64,
+        "startChar": 8,
+        "endLine": 64,
+        "endChar": 41
+      },
+      "revId": "b3baffa2111622ad350f14764273e437ad089111",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c8cf262_78307f07",
+        "filename": "platform/ext/target/arm/rse/common/device/source/startup_rse.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-04-09T07:54:08Z",
+      "side": 1,
+      "message": "nit: prefer to add some indentation on the macro continuation",
+      "revId": "b3baffa2111622ad350f14764273e437ad089111",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d458127f_03cbb30a",
+        "filename": "platform/ext/target/arm/rse/common/device/source/startup_rse.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-04-09T07:54:08Z",
+      "side": 1,
+      "message": "Use consistent indentation (either 0 or 4 spaces)",
+      "range": {
+        "startLine": 272,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 2
+      },
+      "revId": "b3baffa2111622ad350f14764273e437ad089111",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
