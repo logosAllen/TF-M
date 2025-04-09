@@ -70,6 +70,24 @@
       "parentUuid": "7625808f_829b62df",
       "revId": "ce27b02babe674d74a843adb48dcb129b880a707",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5abc767c_cc2fa2da",
+        "filename": "platform/ext/target/arm/rse/common/device/source/startup_rse.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-04-09T13:29:52Z",
+      "side": 1,
+      "message": "Just to clarify, this concept in C is usually defined \"X-macros\" and in this particular case the EXPANSION_INTERRUPT macro is what would be defines as the X macro. We can keep the EXPANSION_INTERRUPT name anyway.",
+      "parentUuid": "7d5bdee8_34376e2a",
+      "revId": "ce27b02babe674d74a843adb48dcb129b880a707",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
