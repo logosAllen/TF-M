@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8c45bea_6ec80f45",
+        "filename": "platform/ext/target/arm/rse/common/device/source/startup_rse.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-09T07:58:44Z",
+      "side": 1,
+      "message": "Yes, I\u0027ve added the `config_tfm.h` include so platforms would define this in their `config_tfm_target.h` file",
+      "parentUuid": "daa15c89_37dfd6f8",
+      "range": {
+        "startLine": 64,
+        "startChar": 8,
+        "endLine": 64,
+        "endChar": 41
+      },
+      "revId": "b3baffa2111622ad350f14764273e437ad089111",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0c8cf262_78307f07",
         "filename": "platform/ext/target/arm/rse/common/device/source/startup_rse.c",
         "patchSetId": 4
@@ -43,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7264f2e_e8ccbe30",
+        "filename": "platform/ext/target/arm/rse/common/device/source/startup_rse.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-09T07:58:44Z",
+      "side": 1,
+      "message": "Usually I would agree but was just trying to be consistent with the rest of the file which doesn\u0027t indent",
+      "parentUuid": "0c8cf262_78307f07",
+      "revId": "b3baffa2111622ad350f14764273e437ad089111",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d458127f_03cbb30a",
         "filename": "platform/ext/target/arm/rse/common/device/source/startup_rse.c",
         "patchSetId": 4
@@ -54,6 +96,30 @@
       "writtenOn": "2025-04-09T07:54:08Z",
       "side": 1,
       "message": "Use consistent indentation (either 0 or 4 spaces)",
+      "range": {
+        "startLine": 272,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 2
+      },
+      "revId": "b3baffa2111622ad350f14764273e437ad089111",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de7fa554_fd0479c8",
+        "filename": "platform/ext/target/arm/rse/common/device/source/startup_rse.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-09T07:58:44Z",
+      "side": 1,
+      "message": "This is indented the same as the other members of the struct initialiser (2 spaces)",
+      "parentUuid": "d458127f_03cbb30a",
       "range": {
         "startLine": 272,
         "startChar": 0,
