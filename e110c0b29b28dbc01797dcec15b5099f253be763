@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20c7b1a7_ebe44775",
+        "filename": "platform/ext/target/arm/drivers/dcsu/scripts/tests/test_dcsu.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-04-09T09:12:00Z",
+      "side": 1,
+      "message": "I was thinking a special-case where the offset was UINT32_MAX so that a naive offset+size check would overflow",
+      "parentUuid": "fa8ca566_1da1c57c",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 40
+      },
+      "revId": "e110c0b29b28dbc01797dcec15b5099f253be763",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d29a206b_5f78a2a9",
         "filename": "platform/ext/target/arm/drivers/dcsu/tests/test_dcsu_drv.c",
         "patchSetId": 7
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Yes, we can quite easily do that - this review is more for the framework itself. Providing we are happy with that, I can look at adding more tests",
       "parentUuid": "d29a206b_5f78a2a9",
+      "range": {
+        "startLine": 106,
+        "startChar": 21,
+        "endLine": 106,
+        "endChar": 35
+      },
+      "revId": "e110c0b29b28dbc01797dcec15b5099f253be763",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "197ed671_3e04ac10",
+        "filename": "platform/ext/target/arm/drivers/dcsu/tests/test_dcsu_drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-04-09T09:12:00Z",
+      "side": 1,
+      "message": "Yeah the framwork looks good :)",
+      "parentUuid": "239d4ded_f9875549",
       "range": {
         "startLine": 106,
         "startChar": 21,
