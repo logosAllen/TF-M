@@ -16,6 +16,24 @@
       "message": "This is a brilliant idea. Thanks a lot.\nCan I suggest to simplify the macro exported to platforms? Defining platform macros with `func` could be a bit confusing.\n\nDoes it make sense to define platform interrupt list below?\n\n```\n#define PLATFORM_EXPANSION_INTERRUPT_LIST \\\n           EXPANSION_INTERRUPT(99, Platform_Timer_IRQ_Handler) \\\n           EXPANSION_INTERRUPT(120, Platform_Mailbox_IRQ_Handler)\n```\n\n`EXPANSION_INTERRUPT` can be defined and re-defined to implement different lists.\n\n```\n#undef EXPANSION_INTERRUPT\n#define EXPANSION_INTERRUPT(interrupt_number, handler_name) \\\n__NO_RETURN extern void handler_name(void);\n\n\n\n/* Exceptions */\nDEFAULT_IRQ_HANDLER(NMI_Handler);\n....\nPLATFORM_EXPANSION_INTERRUPT_LIST\n\n#undef EXPANSION_INTERRUPT\n#define EXPANSION_INTERRUPT(interrupt_number, handler_name) \\\n[interrupt_number + 16] \u003d handler_name,\n\nextern const VECTOR_TABLE_Type __VECTOR_TABLE[];\n       const VECTOR_TABLE_Type __VECTOR_TABLE[] __VECTOR_TABLE_ATTRIBUTE \u003d {\n...\nPLATFORM_EXPANSION_INTERRUPT_LIST\n};\n```",
       "revId": "ce27b02babe674d74a843adb48dcb129b880a707",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34f0041b_6c5f0a0a",
+        "filename": "platform/ext/target/arm/rse/common/device/source/startup_rse.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-09T07:31:21Z",
+      "side": 1,
+      "message": "I would rather keep the FOR_EACH construct as it feels a bit tidier to me then redefining macros; it\u0027s also a pretty standard construct. But I don\u0027t really have strong opinions and am happy to go with the majority",
+      "parentUuid": "a71172a3_7f116b96",
+      "revId": "ce27b02babe674d74a843adb48dcb129b880a707",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
