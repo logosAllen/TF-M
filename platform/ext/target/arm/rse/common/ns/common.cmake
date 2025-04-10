@@ -86,6 +86,7 @@ if (RSE_XIP)
             --encrypted_image_output_file ${NS_TARGET_NAME}_encrypted.bin
             --image_version ${MCUBOOT_SECURITY_COUNTER_NS}
             --label "RUNTIME_NON_SECURE_ENCRYPTION_KEY"
+            $<$<BOOL:${RSE_BOOT_IN_DM_LCS}>:--boot_dm_lcs>
         COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_CURRENT_BINARY_DIR}/${NS_TARGET_NAME}_sic_tables.bin ${CMAKE_BINARY_DIR}/bin
         COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_CURRENT_BINARY_DIR}/${NS_TARGET_NAME}_encrypted.bin ${CMAKE_BINARY_DIR}/bin
     )
