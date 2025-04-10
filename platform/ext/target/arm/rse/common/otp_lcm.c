@@ -370,10 +370,20 @@ static enum tfm_plat_err_t load_area_info(enum lcm_lcs_t lcs)
     return TFM_PLAT_ERR_SUCCESS;
 }
 
+static void populate_dm_rotpk_info(void)
+{
+    for (uint32_t idx = 0; idx < RSE_OTP_DM_ROTPK_AMOUNT; idx++) {
+        struct otp_mapping_t mapping = ROTPK_AREA_MAPPING(dm, rotpk[idx]);
+
+        otp_mapping[PLAT_OTP_ID_DM_ROTPK + idx] = mapping;
+    }
+}
+
 static enum tfm_plat_err_t setup_rotpk_info(enum lcm_lcs_t lcs) {
     enum tfm_plat_err_t err;
     uint32_t cm_rotpk_area_index;
     uint32_t dm_rotpk_area_index;
+    uint32_t dm_zero_count;
 
     if (lcs == LCM_LCS_CM) {
         return TFM_PLAT_ERR_SUCCESS;
@@ -445,17 +455,21 @@ static enum tfm_plat_err_t setup_rotpk_info(enum lcm_lcs_t lcs) {
                                 + dm_rotpk_area_index * sizeof(struct rse_otp_dm_rotpk_area_t);
     dm_rotpk_area_info.size = sizeof(struct rse_otp_dm_rotpk_area_t);
 
+    dm_zero_count = P_RSE_OTP_DM_ROTPK->zero_count;
+
+#ifdef RSE_BOOT_IN_DM_LCS
+    if ((lcs == LCM_LCS_DM) && (dm_zero_count == 0)) {
+        populate_dm_rotpk_info();
+        return TFM_PLAT_ERR_SUCCESS;
+    }
+#endif
+
     err = rse_check_zero_bit_count(((uint8_t *)&P_RSE_OTP_DM_ROTPK->zero_count) + sizeof(uint32_t),
-                                   dm_rotpk_area_info.size - sizeof(uint32_t),
-                                   P_RSE_OTP_DM_ROTPK->zero_count);
+                                   dm_rotpk_area_info.size - sizeof(uint32_t), dm_zero_count);
     if (err != TFM_PLAT_ERR_SUCCESS) {
         dm_rotpk_area_info.raw_data = 0;
     } else {
-        for (uint32_t idx = 0; idx < RSE_OTP_DM_ROTPK_AMOUNT; idx++) {
-            struct otp_mapping_t mapping = ROTPK_AREA_MAPPING(dm, rotpk[idx]);
-
-            otp_mapping[PLAT_OTP_ID_DM_ROTPK + idx] = mapping;
-        }
+        populate_dm_rotpk_info();
     }
 #endif
 
