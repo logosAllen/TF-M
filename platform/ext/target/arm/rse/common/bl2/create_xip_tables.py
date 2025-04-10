@@ -1,5 +1,5 @@
 #-------------------------------------------------------------------------------
-# Copyright (c) 2022-2025, Arm Limited. All rights reserved.
+# SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
 #
 # SPDX-License-Identifier: BSD-3-Clause
 #
@@ -48,6 +48,7 @@ parser.add_argument("--label", help="Label to derive the encrypt key", required=
 parser.add_argument("--image_version", help="Version of the image", required=True)
 parser.add_argument("--table_output_file", help="table output file", required=True)
 parser.add_argument("--encrypted_image_output_file", help="encrypted image output file", required=True)
+parser.add_argument("--boot_dm_lcs", help="Boot the runtime in DM LCS", action="store_true")
 args = parser.parse_args()
 
 with open(args.input_image, "rb") as in_file:
@@ -68,7 +69,12 @@ else:
 
 digest = hashes.Hash(hashes.SHA256())
 digest.update(int("0x111155AA", 16).to_bytes(4, 'little'))
-digest.update(int("0x00000003", 16).to_bytes(4, 'little')) #LCS
+
+if args.boot_dm_lcs:
+    digest.update(int("0x00000001", 16).to_bytes(4, 'little')) #LCS_PSA_ROT_PROVISIONING
+else:
+    digest.update(int("0x00000003", 16).to_bytes(4, 'little')) #LCS_SECURED
+
 digest.update(int("0x00000000", 16).to_bytes(4, 'little')) #reprovisioning bits
 digest.update(bl1_2_hash)
 data_hash = digest.finalize()

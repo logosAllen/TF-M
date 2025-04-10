@@ -98,7 +98,11 @@ int tfm_plat_provisioning_is_required(void)
         return err;
     }
 
+#ifndef RSE_BOOT_IN_DM_LCS
     provisioning_required = (lcs == LCM_LCS_CM || lcs == LCM_LCS_DM);
+#else
+    provisioning_required = (lcs == LCM_LCS_CM);
+#endif /* RSE_BOOT_IN_DM_LCS */
 
     return provisioning_required;
 }
