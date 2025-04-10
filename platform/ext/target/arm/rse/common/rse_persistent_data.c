@@ -19,6 +19,12 @@
  */
 #define RSE_PERSISTENT_DATA_MAGIC 0xDA1ABA5E
 
+/* Verify addresses and alignment are valid */
+_Static_assert(sizeof(struct rse_persistent_data) <= PERSISTENT_DATA_SIZE,
+               "Insufficient memory for persistent data structure");
+_Static_assert(PERSISTENT_DATA_BASE % __alignof__(struct rse_persistent_data) == 0,
+               "Persistent data address has incorrect alignment");
+
 static bool is_persistent_data_initialized(struct rse_persistent_data *persistent_data)
 {
     return persistent_data->rom.initialized_magic == RSE_PERSISTENT_DATA_MAGIC;
