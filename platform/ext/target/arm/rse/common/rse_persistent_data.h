@@ -15,6 +15,7 @@
 
 #include <stdint.h>
 #include <stdbool.h>
+#include "region_defs.h"
 
 /* Data in this struct is expected to persist over multiple RSE cold resets */
 struct rse_persistent_data {
@@ -22,6 +23,8 @@ struct rse_persistent_data {
     struct rse_rom_persistent_data {
         /* Used to verify that the data has been initialized as expected */
         uint32_t initialized_magic;
+        /* Storage for provisioning blob */
+        uint32_t provisioning_blob[PERSISTENT_DATA_MAX_PROVISIONING_MESSAGE_SIZE / sizeof(uint32_t)];
     } rom;
     /* Additional data not used by the ROM can be added after this point */
 };
