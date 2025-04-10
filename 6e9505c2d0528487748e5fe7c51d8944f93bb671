@@ -142,6 +142,30 @@
       },
       "revId": "6e9505c2d0528487748e5fe7c51d8944f93bb671",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "637ad1ce_a1642880",
+        "filename": "platform/ext/target/arm/rse/common/rse_dcsu_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-10T16:14:55Z",
+      "side": 1,
+      "message": "For now I have just reverted back to the sum, we can always update it later when we decide what to use",
+      "parentUuid": "a8e212b9_a459631a",
+      "range": {
+        "startLine": 31,
+        "startChar": 9,
+        "endLine": 31,
+        "endChar": 31
+      },
+      "revId": "6e9505c2d0528487748e5fe7c51d8944f93bb671",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
