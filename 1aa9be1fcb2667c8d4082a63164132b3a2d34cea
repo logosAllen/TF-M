@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d99c96bd_78802052",
+        "filename": "platform/ext/target/arm/rse/common/rse_sam_config.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000263
+      },
+      "writtenOn": "2025-04-10T13:06:56Z",
+      "side": 1,
+      "message": "isn\u0027t vm_ptr only offset not the full addr?",
+      "range": {
+        "startLine": 96,
+        "startChar": 8,
+        "endLine": 96,
+        "endChar": 26
+      },
+      "revId": "1aa9be1fcb2667c8d4082a63164132b3a2d34cea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
