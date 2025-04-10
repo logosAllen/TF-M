@@ -16,6 +16,7 @@
 #include "tfm_hal_platform.h"
 #include "rse_provisioning_aes_key.h"
 #include "rse_provisioning_rotpk.h"
+#include "rse_persistent_data.h"
 
 #include <string.h>
 
@@ -54,8 +55,11 @@ enum tfm_plat_err_t tfm_plat_provisioning_perform(void)
 {
     INFO("Beginning RSE provisioning\n");
     enum tfm_plat_err_t err;
+    struct rse_persistent_data *persistent_data;
     const struct rse_provisioning_message_t *provisioning_message =
-    (const struct rse_provisioning_message_t *)PROVISIONING_MESSAGE_START;
+        (const struct rse_provisioning_message_t *)PROVISIONING_MESSAGE_START;
+    const struct rse_provisioning_message_t *persistent_data_message;
+    size_t provisioning_message_size = RSE_PROVISIONING_MESSAGE_MAX_SIZE;
 #ifdef RSE_BOOT_IN_DM_LCS
     enum lcm_error_t lcm_err;
     enum lcm_lcs_t lcs;
@@ -74,20 +78,35 @@ enum tfm_plat_err_t tfm_plat_provisioning_perform(void)
     };
 
 #ifdef RSE_BOOT_IN_DM_LCS
-    /* TODO: Check if a blob has been stashed which
-     * we should handle before checking LCS */
     lcm_err = lcm_get_lcs(&LCM_DEV_S, &lcs);
     if (lcm_err != LCM_ERROR_NONE) {
         return (enum tfm_plat_err_t)lcm_err;
     }
-
-    if (lcs == LCM_LCS_DM) {
-        return TFM_PLAT_ERR_SUCCESS;
-    }
 #endif /* RSE_BOOT_IN_DM_LCS */
 
-    if (!found_valid_message_type(provisioning_message)) {
-        err = provisioning_comms_init(provisioning_message, RSE_PROVISIONING_MESSAGE_MAX_SIZE);
+    rse_get_persistent_data(&persistent_data);
+    persistent_data_message =
+        (const struct rse_provisioning_message_t *)persistent_data->bl1_data.provisioning_blob_buf;
+
+    /*
+     * There are three options for where we can load the provisioning blob from:
+     *  1. If a blob is present in the SRAM persistent data because it has been
+     *     stashed there by runtime provisioning comms handling. This could be
+     *     for DM LCS provisioning and therefore we check this before the LCS
+     *     state
+     *  2. A blob pre-loaded into the SRAM standard staging area
+     *  3. A blob passed over the provisioning comms, which will be stashed
+     *     in the standard staging area
+     */
+    if ((persistent_data_message != NULL) && found_valid_message_type(persistent_data_message)) {
+        provisioning_message = persistent_data_message;
+        provisioning_message_size = persistent_data->bl1_data.provisioning_blob_buf_size;
+#ifdef RSE_BOOT_IN_DM_LCS
+    } else if (lcs == LCM_LCS_DM) {
+        return TFM_PLAT_ERR_SUCCESS;
+#endif
+    } else if (!found_valid_message_type(provisioning_message)) {
+        err = provisioning_comms_init(provisioning_message, provisioning_message_size);
         if (err != TFM_PLAT_ERR_SUCCESS) {
             return err;
         }
@@ -102,11 +121,10 @@ enum tfm_plat_err_t tfm_plat_provisioning_perform(void)
      *        a malformed blob in case a reset happens in the middle of an
      *        operation which has already written the blob header
      */
-    err = handle_provisioning_message(provisioning_message,
-                                      RSE_PROVISIONING_MESSAGE_MAX_SIZE,
-                                      &config, (void *)&ctx);
+    err = handle_provisioning_message(provisioning_message, provisioning_message_size, &config,
+                                      (void *)&ctx);
     if (err != TFM_PLAT_ERR_SUCCESS) {
-        memset((void *)provisioning_message, 0, RSE_PROVISIONING_MESSAGE_MAX_SIZE);
+        memset((void *)provisioning_message, 0, provisioning_message_size);
         blob_handling_status_report_error(PROVISIONING_REPORT_STEP_RUN_BLOB, err);
         return err;
     }
