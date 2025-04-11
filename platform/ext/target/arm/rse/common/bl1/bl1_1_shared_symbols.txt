@@ -95,6 +95,7 @@ tfm_vprintf
 tfm_log
 default_blob_handler
 provisioning_comms_receive
+provisioning_rotpk_get
 handle_provisioning_message
 rse_setup_master_key
 rse_setup_provisioning_key
@@ -105,3 +106,4 @@ FIH_SUCCESS
 blob_provisioning_finished
 blob_handling_status_report_continue
 blob_handling_status_report_error
+tfm_hal_system_reset
