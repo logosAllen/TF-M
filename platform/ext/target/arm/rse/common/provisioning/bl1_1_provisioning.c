@@ -5,6 +5,7 @@
  *
  */
 
+#include "platform_error_codes.h"
 #include "rse_provisioning_message.h"
 #include "tfm_plat_provisioning.h"
 
@@ -16,6 +17,7 @@
 #include "tfm_hal_platform.h"
 #include "rse_provisioning_aes_key.h"
 #include "rse_provisioning_rotpk.h"
+#include "rse_persistent_data.h"
 
 #include <string.h>
 
