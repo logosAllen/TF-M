@@ -95,6 +95,7 @@ tfm_vprintf
 tfm_log
 default_blob_handler
 provisioning_comms_receive
+provisioning_rotpk_get
 handle_provisioning_message
 rse_setup_master_key
 rse_setup_provisioning_key
@@ -113,3 +114,4 @@ __heap_limit
 __heap_size__
 __msp_stack_size__
 __stack
+tfm_hal_system_reset
