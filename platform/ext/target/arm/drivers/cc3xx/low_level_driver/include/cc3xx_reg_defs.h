@@ -38,6 +38,17 @@ extern "C" {
 #define __ALIGNED(x) __attribute__((aligned(x)))
 #endif /* __ALIGNED */
 
+enum {
+    SRAM_TO_DIN_INT = 4,
+    DOUT_TO_SRAM_INT,
+    MEM_TO_DIN_INT,
+    DOUT_TO_MEM_INT,
+    AHB_ERR_INT,
+    PKA_EXP_INT,
+    RNG_INT,
+    SYM_DMA_COMPLETED
+};
+
 __PACKED_STRUCT __ALIGNED(4) _cc3xx_reg_map_t {
     /* PKA block */
     __PACKED_STRUCT {
