@@ -18,6 +18,11 @@
 
 #define CC3XX_DMA_BLOCK_BUF_MAX_SIZE 64
 
+enum cc3xx_dma_input_src {
+    CC3XX_DMA_INPUT_SRC_CPU_MEM = 0, /* Default state */
+    CC3XX_DMA_INPUT_SRC_RNG_SRAM,
+};
+
 struct cc3xx_dma_state_t {
     uint8_t block_buf[CC3XX_DMA_BLOCK_BUF_MAX_SIZE];
     size_t block_buf_size_in_use;
@@ -27,6 +32,7 @@ struct cc3xx_dma_state_t {
     size_t output_size;
     uint32_t remap_cpusel;
     size_t current_bytes_output;
+    enum cc3xx_dma_input_src input_src;
 };
 
 extern struct cc3xx_dma_state_t dma_state;
@@ -168,6 +174,17 @@ void cc3xx_lowlevel_dma_set_buffer_size(size_t size);
  *                    more data than this to the pointer.
  */
 void cc3xx_lowlevel_dma_set_output(void* buf, size_t length);
+
+/**
+ * @brief             Set the input source of the DMA operation. This must be
+ *                    called before the DMA is used. The source can be either
+ *                    from CPU memory or RNG SRAM.
+ *
+ *
+ * @param[in]  src    The input source of the DMA operation.
+ *
+ */
+void cc3xx_lowlevel_dma_set_input_src(enum cc3xx_dma_input_src src);
 
 /**
  * @brief                       Uninitialize the DMA.
