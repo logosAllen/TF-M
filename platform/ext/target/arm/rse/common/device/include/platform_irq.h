@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2023 Arm Limited. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
  *
  * Licensed under the Apache License Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -90,6 +90,9 @@ typedef enum _IRQn_Type {
     SRAM_ECC_Partial_Write_S_IRQn      = 61,   /* SRAM ECC Detected Partial Write (Secure) Interrupt */
     Integrity_Checker_IRQn             = 62,   /* Integrity Checker Interrupt */
     /* Reserved                        = 63:95,   Reserved */
+
+    IRQn_Type_Max                      = 191   /* Ensure that enum can define values up to end
+                                                * of expansion interrupts */
 } IRQn_Type;
 
 #endif  /* __PLATFORM_IRQ_H__ */
