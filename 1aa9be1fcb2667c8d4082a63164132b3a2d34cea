@@ -22,6 +22,30 @@
       },
       "revId": "1aa9be1fcb2667c8d4082a63164132b3a2d34cea",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "393f3cc7_40723a73",
+        "filename": "platform/ext/target/arm/rse/common/rse_sam_config.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-04-11T08:40:41Z",
+      "side": 1,
+      "message": "the vm_ptr is extracted from the SAM vmpwca[vm_id] reg which stores the address where the partial write has happened (not the offset). See 5.3.20 of SAM arch spec.",
+      "parentUuid": "d99c96bd_78802052",
+      "range": {
+        "startLine": 96,
+        "startChar": 8,
+        "endLine": 96,
+        "endChar": 26
+      },
+      "revId": "1aa9be1fcb2667c8d4082a63164132b3a2d34cea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
