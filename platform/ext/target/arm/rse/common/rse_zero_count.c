@@ -35,7 +35,9 @@ static uint32_t calc_uint32_zero_count(uint32_t val)
 static enum tfm_plat_err_t software_zero_count_compute(uint8_t *buf, size_t buf_len,
                                                        uint32_t *zero_count)
 {
-    *zero_count = 0;
+    if ((zero_count == NULL) || ((buf_len > 0) && (buf == NULL))) {
+        return TFM_PLAT_ERR_ZERO_COUNT_INVALID_ARGUMENT;
+    }
 
 #ifdef RSE_ZERO_COUNT_STRICT_ALIGNMENT
     while (buf_len & (sizeof(uint32_t) - 1)) {
