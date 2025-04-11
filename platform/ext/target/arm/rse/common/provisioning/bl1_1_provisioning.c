@@ -5,6 +5,7 @@
  *
  */
 
+#include "platform_error_codes.h"
 #include "rse_provisioning_message.h"
 #include "tfm_plat_provisioning.h"
 
@@ -16,6 +17,7 @@
 #include "tfm_hal_platform.h"
 #include "rse_provisioning_aes_key.h"
 #include "rse_provisioning_rotpk.h"
+#include "rse_persistent_data.h"
 
 #include <string.h>
 
@@ -54,8 +56,11 @@ enum tfm_plat_err_t tfm_plat_provisioning_perform(void)
 {
     INFO("Beginning RSE provisioning\n");
     enum tfm_plat_err_t err;
-    const struct rse_provisioning_message_t *provisioning_message =
-    (const struct rse_provisioning_message_t *)PROVISIONING_MESSAGE_START;
+    struct rse_persistent_data *persistent_data;
+    const struct rse_provisioning_message_t *provisioning_message;
+    const struct rse_provisioning_message_t *provisioning_message_staging_area =
+        (const struct rse_provisioning_message_t *)PROVISIONING_MESSAGE_START;
+    const struct rse_provisioning_message_t *persistent_data_message;
 #ifdef RSE_BOOT_IN_DM_LCS
     enum lcm_error_t lcm_err;
     enum lcm_lcs_t lcs;
@@ -74,20 +79,37 @@ enum tfm_plat_err_t tfm_plat_provisioning_perform(void)
     };
 
 #ifdef RSE_BOOT_IN_DM_LCS
-    /* TODO: Check if a blob has been stashed which
-     * we should handle before checking LCS */
     lcm_err = lcm_get_lcs(&LCM_DEV_S, &lcs);
     if (lcm_err != LCM_ERROR_NONE) {
         return (enum tfm_plat_err_t)lcm_err;
     }
-
-    if (lcs == LCM_LCS_DM) {
-        return TFM_PLAT_ERR_SUCCESS;
-    }
 #endif /* RSE_BOOT_IN_DM_LCS */
 
-    if (!found_valid_message_type(provisioning_message)) {
-        err = provisioning_comms_init(provisioning_message, RSE_PROVISIONING_MESSAGE_MAX_SIZE);
+    rse_get_persistent_data(&persistent_data);
+    persistent_data_message =
+        (const struct rse_provisioning_message_t *)&persistent_data->rom.provisioning_blob;
+
+    /*
+     * There are three options for where we can load the provisioning blob from:
+     *  1. If a blob is present in the SRAM persistent data because it has been
+     *     stashed there by runtime provisioning comms handling. This could be
+     *     for DM LCS provisioning and therefore we check this before the LCS
+     *     state
+     *  2. A blob pre-loaded into the SRAM standard staging area
+     *  3. A blob passed over the provisioning comms, which will be stashed
+     *     in the standard staging area
+    */
+    if (found_valid_message_type(persistent_data_message)) {
+        provisioning_message = persistent_data_message;
+#ifdef RSE_BOOT_IN_DM_LCS
+    } else if (lcs == LCM_LCS_DM) {
+        return TFM_PLAT_ERR_SUCCESS;
+#endif
+    } else if (found_valid_message_type(provisioning_message_staging_area)) {
+        provisioning_message = provisioning_message_staging_area;
+    } else {
+        err = provisioning_comms_init(provisioning_message_staging_area,
+                                      RSE_PROVISIONING_MESSAGE_MAX_SIZE);
         if (err != TFM_PLAT_ERR_SUCCESS) {
             return err;
         }
@@ -96,6 +118,8 @@ enum tfm_plat_err_t tfm_plat_provisioning_perform(void)
         if (err != TFM_PLAT_ERR_SUCCESS) {
             return err;
         }
+
+        provisioning_message = provisioning_message_staging_area;
     }
 
     /* FixMe: Check if the current way of handling blobs can result in running
