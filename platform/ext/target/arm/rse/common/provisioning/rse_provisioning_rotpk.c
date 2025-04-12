@@ -216,20 +216,25 @@ static enum tfm_plat_err_t get_rom_rotpk(uint32_t **public_key_x,
 #else
     enum lcm_error_t lcm_err;
     enum lcm_tp_mode_t tp_mode;
+    enum lcm_lcs_t lcs;
+
+    lcm_err = lcm_get_lcs(&LCM_DEV_S, &lcs);
+    if (lcm_err != LCM_ERROR_NONE) {
+        return (enum tfm_plat_err_t)lcm_err;
+    }
 
     lcm_err = lcm_get_tp_mode(&LCM_DEV_S, &tp_mode);
     if (lcm_err != LCM_ERROR_NONE) {
         return (enum tfm_plat_err_t)lcm_err;
     }
 
-    switch(tp_mode) {
-    case LCM_TP_MODE_TCI:
+    if (tp_mode == LCM_TP_MODE_TCI || lcs == LCM_LCS_RMA) {
         *public_key_x = (uint32_t *)tci_rotpk_x;
         *public_key_y = (uint32_t *)tci_rotpk_y;
         *public_key_x_size = tci_rotpk_x_len;
         *public_key_y_size = tci_rotpk_y_len;
-        break;
-    default:
+        return TFM_PLAT_ERR_SUCCESS;
+    } else {
         *public_key_x = (uint32_t *)pci_rotpk_x;
         *public_key_y = (uint32_t *)pci_rotpk_y;
         *public_key_x_size = pci_rotpk_x_len;
