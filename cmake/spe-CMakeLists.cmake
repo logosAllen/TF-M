@@ -163,6 +163,11 @@ if(BL2 AND PLATFORM_DEFAULT_IMAGE_SIGNING)
 
     if (MCUBOOT_IMAGE_NUMBER GREATER 1)
 
+        if(MCUBOOT_BUILTIN_KEY)
+            set(TFM_NS_KEY_ID 1)
+            set(KEY_ID_ARG "--key-ids")
+        endif()
+
         add_custom_target(${NS_TARGET_NAME}_signed_bin
             SOURCES ${CMAKE_BINARY_DIR}/bin/${NS_TARGET_NAME}_signed.bin
         )
@@ -176,6 +181,7 @@ if(BL2 AND PLATFORM_DEFAULT_IMAGE_SIGNING)
             COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/image_signing/scripts/wrapper/wrapper.py
                 --version ${MCUBOOT_IMAGE_VERSION_NS}
                 --layout ${CMAKE_CURRENT_SOURCE_DIR}/image_signing/layout_files/signing_layout_ns.o
+                ${KEY_ID_ARG} ${TFM_NS_KEY_ID}
                 --key ${CMAKE_CURRENT_SOURCE_DIR}/image_signing/keys/image_ns_signing_private_key.pem
                 --public-key-format $<IF:$<BOOL:${MCUBOOT_HW_KEY}>,full,hash>
                 --align ${MCUBOOT_ALIGN_VAL}
