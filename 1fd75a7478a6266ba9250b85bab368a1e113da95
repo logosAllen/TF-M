@@ -22,6 +22,30 @@
       },
       "revId": "1fd75a7478a6266ba9250b85bab368a1e113da95",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9f3d2f8_736bcf69",
+        "filename": "secure_fw/partitions/internal_trusted_storage/its_crypto_interface.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-04-14T08:24:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d13153a_5d11e8d4",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 55
+      },
+      "revId": "1fd75a7478a6266ba9250b85bab368a1e113da95",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
