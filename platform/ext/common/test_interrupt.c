@@ -94,7 +94,7 @@ __attribute__((naked)) void TFM_FPU_NS_TEST_Handler(void)
 {
     __asm volatile(
         /*
-        * If LR.BIT[6] equals 1, the interrupt is triggerred by secure thread.
+        * If LR.BIT[6] equals 1, the interrupt is triggered by secure thread.
         */
         "ands      r0, lr, #0x40           \n"
         "cmp       r0, #0x40               \n"
