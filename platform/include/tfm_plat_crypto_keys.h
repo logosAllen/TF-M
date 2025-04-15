@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2017-2024, Arm Limited. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -94,6 +94,16 @@ typedef struct {
  * \return size_t The number of builtin keys available in the platform with associated policies
  */
 size_t tfm_plat_builtin_key_get_policy_table_ptr(const tfm_plat_builtin_key_policy_t *desc_ptr[]);
+
+/**
+ * @brief Policy associated to the given key
+ *
+ * @enum tfm_bl2_key_policy_t
+ */
+enum tfm_bl2_key_policy_t {
+    TFM_BL2_KEY_MIGHT_SIGN = 0b00,
+    TFM_BL2_KEY_MUST_SIGN  = 0b01,
+};
 
 #ifdef __cplusplus
 }
