@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb5cbc49_f18fbc5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-04-15T20:59:27Z",
+      "side": 1,
+      "message": "Need to push a fix into psa-arch-tests to be able to compile with this new warning:\n\n```\n21:33:15  In file included from /home/buildslave/workspace/tf-m-build-config/psa-arch-tests/api-tests/val/common/val_client_defs.h:21,\n21:33:15                   from /home/buildslave/workspace/tf-m-build-config/psa-arch-tests/api-tests/ff/ipc/test_i047/test_supp_i047.c:18:\n21:33:15  /home/buildslave/workspace/tf-m-build-config/psa-arch-tests/api-tests/ff/ipc/test_i047/test_supp_i047.c: In function \u0027server_test_psa_get_with_invalid_msg_pointer\u0027:\n21:33:15  /home/buildslave/workspace/tf-m-build-config/psa-arch-tests/api-tests/ff/ipc/test_i047/test_supp_i047.c:22:20: error: null pointer dereference [-Werror\u003dnull-dereference]\n21:33:15     22 | #define psa CONCAT(psa, _server_sp)\n21:33:15        |                    ^\n21:33:15  /home/buildslave/workspace/tf-m-build-config/psa-arch-tests/api-tests/val/common/val.h:44:23: note: in definition of macro \u0027_CONCAT\u0027\n21:33:15     44 | #define _CONCAT(A, B) A##B\n21:33:15        |                       ^\n21:33:15  /home/buildslave/workspace/tf-m-build-config/psa-arch-tests/api-tests/ff/ipc/test_i047/test_supp_i047.c:22:13: note: in expansion of macro \u0027CONCAT\u0027\n21:33:15     22 | #define psa CONCAT(psa, _server_sp)\n21:33:15        |             ^~~~~~\n21:33:15  /home/buildslave/workspace/tf-m-build-config/psa-arch-tests/api-tests/ff/ipc/test_i047/test_supp_i047.c:210:5: note: in expansion of macro \u0027psa\u0027\n21:33:15    210 |     psa-\u003ereply(invalid_msg-\u003ehandle, PSA_ERROR_CONNECTION_REFUSED);\n21:33:15        |     ^~~\n21:33:15  cc1: all warnings being treated as errors\n```",
+      "revId": "77b0d84c839cbe82ebed77c594ebb9aefadd117d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
