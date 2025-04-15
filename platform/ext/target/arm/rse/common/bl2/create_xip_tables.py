@@ -71,9 +71,10 @@ digest.update(int("0x111155AA", 16).to_bytes(4, 'little'))
 digest.update(int("0x00000000", 16).to_bytes(4, 'little')) #reprovisioning bits
 digest.update(bl1_2_hash)
 data_hash = digest.finalize()
+print("Data hash output: ", data_hash.hex())
 
 derived_encrypt_key = derive_symmetric_key(encrypt_key, bytes(data_hash), args.label, 32)
-
+print("Derived encryption key: ", derived_encrypt_key.hex())
 
 fw_version_bytes = int(args.image_version, 0).to_bytes(4, 'little')
 nonce_bytes = secrets.token_bytes(8)
