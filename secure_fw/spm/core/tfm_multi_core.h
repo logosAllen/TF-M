@@ -16,10 +16,34 @@
 /**
  * \brief Initialization of the multi core communication.
  *
+ * This is called once only, after the NS core has booted.
+ *
  * \retval 0                    Operation succeeded.
  * \retval Other return code    Operation failed with an error code.
  */
 int32_t tfm_inter_core_comm_init(void);
+
+/**
+ * \brief Enable the multi core communication.
+ *
+ * This is called after tfm_inter_core_init() and may be called again
+ * after tfm_inter_core_disable().
+ *
+ * \retval 0                    Operation succeeded.
+ * \retval Other return code    Operation failed with an error code.
+ */
+int32_t tfm_inter_core_comm_enable(void);
+
+/**
+ * \brief Disable the multi core communication.
+ *
+ * This may be called to return the multi core communication to the
+ * initialised, but not enabled, state.
+ *
+ * \retval 0                    Operation succeeded.
+ * \retval Other return code    Operation failed with an error code.
+ */
+int32_t tfm_inter_core_comm_disable(void);
 
 /**
  * \brief Register a non-secure client ID range.

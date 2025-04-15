@@ -48,6 +48,16 @@ struct secure_mailbox_queue_t {
 int32_t tfm_mailbox_hal_init(struct secure_mailbox_queue_t *s_queue);
 
 /**
+ * \brief Platform specific cleanup of SPE mailbox.
+ *
+ * \param[in] s_queue           The base address of SPE mailbox queue.
+ *
+ * \retval MAILBOX_SUCCESS      Operation succeeded.
+ * \retval Other return code    Operation failed with an error code.
+ */
+int32_t tfm_mailbox_hal_deinit(struct secure_mailbox_queue_t *s_queue);
+
+/**
  * \brief Notify NSPE that a PSA client call return result is replied.
  *        Implemented by platform specific inter-processor communication driver.
  *
