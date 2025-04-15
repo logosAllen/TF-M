@@ -165,3 +165,13 @@ int32_t tfm_inter_core_comm_init(void)
 
     return TFM_RPC_SUCCESS;
 }
+
+int32_t tfm_inter_core_comm_enable(void)
+{
+    return TFM_RPC_SUCCESS;
+}
+
+int32_t tfm_inter_core_comm_disable(void)
+{
+    return TFM_RPC_SUCCESS;
+}

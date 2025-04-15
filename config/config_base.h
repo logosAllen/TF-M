@@ -295,6 +295,11 @@
 
 /* SPM Configs */
 
+/* If there is a separate non-secure, boot it during SPM startup */
+#ifndef CONFIG_TFM_AUTO_BOOT_NS_CORE
+#define CONFIG_TFM_AUTO_BOOT_NS_CORE            1
+#endif
+
 #ifdef CONFIG_TFM_CONNECTION_POOL_ENABLE
 /* The maximal number of secure services that are connected or requested at the same time */
 #ifndef CONFIG_TFM_CONN_HANDLE_MAX_NUM
