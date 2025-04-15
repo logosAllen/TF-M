@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023, Arm Limited. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -36,7 +36,7 @@ enum tfm_plat_err_t __attribute__((section("DO_PROVISION"))) do_provision(void) 
     if (err != TFM_PLAT_ERR_SUCCESS && err != TFM_PLAT_ERR_UNSUPPORTED) {
         return err;
     }
-#if (MCUBOOT_IMAGE_NUMBER > 2)
+#if (MCUBOOT_IMAGE_NUMBER > 2) || defined(MCUBOOT_IMAGE_MULTI_SIG_SUPPORT)
     err = tfm_plat_otp_write(PLAT_OTP_ID_BL2_ROTPK_2,
                              sizeof(data.bl2_assembly_and_test_prov_data.bl2_rotpk_2),
                              data.bl2_assembly_and_test_prov_data.bl2_rotpk_2);
