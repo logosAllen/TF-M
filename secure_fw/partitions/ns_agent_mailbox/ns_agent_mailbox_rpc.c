@@ -122,7 +122,7 @@ void tfm_rpc_client_call_handler(psa_signal_t signal)
 }
 
 #if CONFIG_TFM_SPM_BACKEND_IPC == 1
-void tfm_rpc_client_call_reply(void)
+static inline void tfm_rpc_client_process_reply(bool call_reply_op)
 {
     psa_msg_t msg;
     struct connection_t *handle;
@@ -135,13 +135,25 @@ void tfm_rpc_client_call_reply(void)
 
     handle = (struct connection_t *)msg.rhandle;
 
-    rpc_ops.reply(handle->client_data, status);
+    if (call_reply_op) {
+        rpc_ops.reply(handle->client_data, status);
+    }
 
     if (handle->status == TFM_HANDLE_STATUS_TO_FREE) {
         spm_free_connection(handle);
     } else {
         handle->status = TFM_HANDLE_STATUS_IDLE;
     }
+}
+
+void tfm_rpc_client_call_reply(void)
+{
+    tfm_rpc_client_process_reply(true);
+}
+
+void tfm_rpc_client_drop_reply(void)
+{
+    tfm_rpc_client_process_reply(false);
 }
 #endif /* CONFIG_TFM_SPM_BACKEND_IPC == 1 */
 

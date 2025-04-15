@@ -29,6 +29,15 @@
       "version": 1,
       "version_policy": "STRICT"
     },
+    {
+      "name": "NS_AGENT_MBOX_STATE_CHANGE",
+      "sid": "0x000000c0",
+      "non_secure_clients": false,
+      "connection_based": false,
+      "stateless_handle": 7,
+      "version": 1,
+      "version_policy": "STRICT",
+    },
   ],
   "irqs": [
     {

@@ -185,6 +185,15 @@ void tfm_rpc_client_call_handler(psa_signal_t signal);
  * \param[in] void
  */
 void tfm_rpc_client_call_reply(void);
+
+/**
+ * \brief Drop PSA client call return result
+ *
+ * This cleans up the RPC call but doesn't actually call the reply callback.
+ *
+ * \param[in] void
+ */
+void tfm_rpc_client_drop_reply(void);
 #endif /* CONFIG_TFM_SPM_BACKEND_IPC == 1 */
 
 /**
