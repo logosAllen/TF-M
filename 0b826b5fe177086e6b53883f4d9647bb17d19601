@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a31d32d_ffeff838",
+        "filename": "platform/ext/target/arm/rse/common/bl1/boot_hal_bl1_2.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-04-15T11:01:15Z",
+      "side": 1,
+      "message": "Nit: I think this should be `boot_initiate_recovery_mode`, just from a conceptual point of view / in case we have a different recovery mode in future.",
+      "range": {
+        "startLine": 195,
+        "startChar": 19,
+        "endLine": 195,
+        "endChar": 46
+      },
+      "revId": "0b826b5fe177086e6b53883f4d9647bb17d19601",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "070c7b0b_9b3bac6f",
         "filename": "platform/ext/target/arm/rse/common/platform_error_codes.h",
         "patchSetId": 3
