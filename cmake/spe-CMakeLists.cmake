@@ -153,6 +153,10 @@ if(BL2 AND PLATFORM_DEFAULT_IMAGE_SIGNING)
         set(S_NS_SIGNED_TARGET_NAME tfm_s_ns_signed)
     endif()
 
+    if(MCUBOOT_BUILTIN_KEY)
+        set(KEY_ID_ARG "--key-ids")
+    endif()
+
     add_custom_command(
         TARGET tfm_s_ns_signed_bin
         POST_BUILD
@@ -163,10 +167,6 @@ if(BL2 AND PLATFORM_DEFAULT_IMAGE_SIGNING)
 
     if (MCUBOOT_IMAGE_NUMBER GREATER 1)
 
-        if(MCUBOOT_BUILTIN_KEY)
-            set(TFM_NS_KEY_ID 1)
-            set(KEY_ID_ARG "--key-ids")
-        endif()
 
         add_custom_target(${NS_TARGET_NAME}_signed_bin
             SOURCES ${CMAKE_BINARY_DIR}/bin/${NS_TARGET_NAME}_signed.bin
