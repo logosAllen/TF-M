@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e648ea6a_7add476f",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2025-04-15T21:29:14Z",
+      "side": 1,
+      "message": "One thing I noticed is that this SID wasn\u0027t added to https://trustedfirmware-m.readthedocs.io/en/latest/integration_guide/services/tfm_secure_partition_addition.html#rot-service-id-sid-distribution\n\nI think the value I picked fits better than the one here.",
+      "revId": "9aa6a41c519238aaa35c3014ecdde7f2afc6181b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
