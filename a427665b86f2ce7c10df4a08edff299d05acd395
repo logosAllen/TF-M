@@ -70,6 +70,30 @@
       },
       "revId": "a427665b86f2ce7c10df4a08edff299d05acd395",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1619348e_b43b5065",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_pka.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-04-15T08:06:43Z",
+      "side": 1,
+      "message": "calc_Np should be protected by the same config option that leads to it _not_ being used, otherwise we\u0027re just introducing another config option that would be tied directly to something else",
+      "parentUuid": "38d4274f_aa17f686",
+      "range": {
+        "startLine": 492,
+        "startChar": 7,
+        "endLine": 492,
+        "endChar": 13
+      },
+      "revId": "a427665b86f2ce7c10df4a08edff299d05acd395",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
