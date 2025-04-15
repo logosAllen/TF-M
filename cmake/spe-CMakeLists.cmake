@@ -184,7 +184,6 @@ if(BL2 AND PLATFORM_DEFAULT_IMAGE_SIGNING)
         )
 
         if(MCUBOOT_BUILTIN_KEY)
-            set(TFM_NS_KEY_ID 1)
             set(wrapper_args ${wrapper_args} --psa-key-ids ${TFM_NS_KEY_ID})
         endif()
 
