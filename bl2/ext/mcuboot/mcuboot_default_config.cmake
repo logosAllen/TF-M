@@ -63,6 +63,7 @@ set(MCUBOOT_ADDITIONAL_KEY_S           ""                CACHE FILEPATH  "Path t
 if(MCUBOOT_IMAGE_MULTI_SIG_SUPPORT)
     set(MCUBOOT_ROTPK_MAX_KEYS_PER_IMAGE     2           CACHE STRING    "Maximum number of RoTPK keys per image to be used in BL2")
     set(TFM_S_KEY_ID_2                       2           CACHE STRING    "Key ID of the additonal key used to sign the secure image")
+    set(MCUBOOT_ROTPK_SIGN_POLICY        ON              CACHE BOOL      "Enable ROTPK signing policy")
 else()
     set(MCUBOOT_ROTPK_MAX_KEYS_PER_IMAGE     1           CACHE STRING    "Maximum number of RoTPK keys per image to be used in BL2")
 endif()
