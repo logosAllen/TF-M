@@ -431,6 +431,54 @@ int32_t tfm_mailbox_handle_msg(void)
     return (int32_t)msg_dispatched;
 }
 
+static void mailbox_clean(void)
+{
+    struct mailbox_status_t *ns_status = spe_mailbox_queue.ns_status;
+    mailbox_queue_status_t pend_slots;
+    uint32_t critical_section;
+
+    assert(ns_status != NULL);
+
+    /* Find all unprocessed requests */
+    critical_section = tfm_mailbox_hal_enter_critical();
+
+    pend_slots = get_nspe_queue_pend_status(ns_status);
+
+    tfm_mailbox_hal_exit_critical(critical_section);
+
+    for (uint8_t idx = 0; idx < spe_mailbox_queue.ns_slot_count; idx++) {
+        mailbox_queue_status_t mask_bit = 1 << idx;
+
+        if ((pend_slots & mask_bit) != 0) {
+            /*
+             * Reject this new request
+             * PSA_ERROR_CONNECTION_BUSY indicates a temporary rejection
+             */
+            mailbox_direct_reply(idx, (uint32_t)PSA_ERROR_CONNECTION_BUSY);
+        } else if (!get_spe_queue_empty_status(idx)) {
+            /*
+             * Reject this in-flight request
+             * PSA_ERROR_CONNECTION_BUSY indicates a temporary rejection
+             */
+            mailbox_direct_reply(idx, (uint32_t)PSA_ERROR_CONNECTION_BUSY);
+            pend_slots |= mask_bit;
+        }
+    }
+
+    critical_section = tfm_mailbox_hal_enter_critical();
+
+    set_nspe_queue_replied_status(ns_status, pend_slots);
+
+    clear_nspe_queue_pend_status(ns_status, pend_slots);
+
+    tfm_mailbox_hal_exit_critical(critical_section);
+
+    if (pend_slots != 0) {
+        tfm_mailbox_hal_notify_peer();
+    }
+
+}
+
 int32_t tfm_mailbox_reply_msg(mailbox_msg_handle_t handle, int32_t reply)
 {
     uint8_t idx;
@@ -530,6 +578,13 @@ static int32_t tfm_mailbox_init(void)
         return MAILBOX_CALLBACK_REG_ERROR;
     }
 
+    return MAILBOX_SUCCESS;
+}
+
+static int32_t tfm_mailbox_enable(void)
+{
+    int32_t ret;
+
     /*
      * Platform specific initialization.
      * Initialize Inter-Processor Communication and achieve the base address of
@@ -545,7 +600,34 @@ static int32_t tfm_mailbox_init(void)
     return MAILBOX_SUCCESS;
 }
 
+static int32_t tfm_mailbox_disable(void)
+{
+    int32_t ret;
+
+    /* discard any in-progress requests */
+    mailbox_clean();
+
+    ret = tfm_mailbox_hal_deinit(&spe_mailbox_queue);
+    if (ret != MAILBOX_SUCCESS) {
+        tfm_rpc_unregister_ops();
+
+        return ret;
+    }
+
+    return MAILBOX_SUCCESS;
+}
+
 int32_t tfm_inter_core_comm_init(void)
 {
     return tfm_mailbox_init();
+}
+
+int32_t tfm_inter_core_comm_enable(void)
+{
+    return tfm_mailbox_enable();
+}
+
+int32_t tfm_inter_core_comm_disable(void)
+{
+    return tfm_mailbox_disable();
 }
