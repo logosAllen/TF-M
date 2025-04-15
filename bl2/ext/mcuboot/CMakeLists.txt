@@ -78,6 +78,8 @@ target_compile_definitions(bl2
         $<$<BOOL:${MCUBOOT_BUILTIN_KEY}>:TFM_S_KEY_ID=${TFM_S_KEY_ID}>
         $<$<BOOL:${MCUBOOT_BUILTIN_KEY}>:TFM_NS_KEY_ID=${TFM_NS_KEY_ID}>
         MCUBOOT_ROTPK_MAX_KEYS_PER_IMAGE=${MCUBOOT_ROTPK_MAX_KEYS_PER_IMAGE}
+        $<$<BOOL:${MCUBOOT_IMAGE_MULTI_SIG_SUPPORT}>:MCUBOOT_IMAGE_MULTI_SIG_SUPPORT>
+        $<$<AND:$<BOOL:${MCUBOOT_BUILTIN_KEY}>,$<BOOL:${MCUBOOT_IMAGE_MULTI_SIG_SUPPORT}>>:TFM_S_KEY_ID_2=${TFM_S_KEY_ID_2}>
 )
 
 target_link_libraries(bl2
@@ -130,6 +132,30 @@ if (PLATFORM_DEFAULT_IMAGE_SIGNING)
                 -t ${MCUBOOT_KEY_TYPE_NAME}
             COMMAND ${CMAKE_COMMAND} -E copy generated_private_key_ns.pem $<TARGET_FILE_DIR:bl2>
         )
+
+         # Generate additional keys if multi-signing is enabled
+        if (MCUBOOT_IMAGE_MULTI_SIG_SUPPORT)
+            foreach(KEY_FILE ${MCUBOOT_ADDITIONAL_KEY_S})
+                add_custom_command(OUTPUT ${KEY_FILE}
+                    COMMAND ${Python3_EXECUTABLE} ${MCUBOOT_PATH}/scripts/imgtool.py
+                        keygen
+                        -k ${KEY_FILE}
+                        -t ${MCUBOOT_KEY_TYPE_NAME}
+                    COMMAND ${CMAKE_COMMAND} -E copy ${KEY_FILE} $<TARGET_FILE_DIR:bl2>
+                )
+            endforeach()
+
+            foreach(KEY_FILE ${MCUBOOT_ADDITIONAL_KEYS_NS})
+                add_custom_command(OUTPUT ${KEY_FILE}
+                    COMMAND ${Python3_EXECUTABLE} ${MCUBOOT_PATH}/scripts/imgtool.py
+                        keygen
+                        -k ${KEY_FILE}
+                        -t ${MCUBOOT_KEY_TYPE_NAME}
+                    COMMAND ${CMAKE_COMMAND} -E copy ${KEY_FILE} $<TARGET_FILE_DIR:bl2>
+                )
+            endforeach()
+        endif()
+
         set(MCUBOOT_KEY_S $<TARGET_FILE_DIR:bl2>/generated_private_key_s.pem CACHE FILEPATH "" FORCE)
         set(MCUBOOT_KEY_NS $<TARGET_FILE_DIR:bl2>/generated_private_key_ns.pem CACHE FILEPATH "" FORCE)
     endif()
@@ -218,6 +244,13 @@ if (PLATFORM_DEFAULT_IMAGE_SIGNING)
 
     if(MCUBOOT_BUILTIN_KEY)
         set(wrapper_args ${wrapper_args} --psa-key-ids ${TFM_S_KEY_ID})
+        if(MCUBOOT_IMAGE_MULTI_SIG_SUPPORT)
+            set(wrapper_args ${wrapper_args} --psa-key-ids ${TFM_S_KEY_ID_2})
+        endif()
+    endif()
+
+    if(MCUBOOT_IMAGE_MULTI_SIG_SUPPORT)
+        set(wrapper_args ${wrapper_args} -k ${MCUBOOT_ADDITIONAL_KEY_S})
     endif()
 
     add_custom_command(OUTPUT tfm_s_signed.bin

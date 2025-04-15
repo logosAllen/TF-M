@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021-2024, Arm Limited. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -35,7 +35,7 @@ __PACKED_STRUCT bl2_assembly_and_test_provisioning_data_t {
     uint32_t magic;
     uint8_t bl2_rotpk_0[PROV_ROTPK_DATA_SIZE];
     uint8_t bl2_rotpk_1[PROV_ROTPK_DATA_SIZE];
-#if (MCUBOOT_IMAGE_NUMBER > 2)
+#if (MCUBOOT_IMAGE_NUMBER > 2) || defined (MCUBOOT_IMAGE_MULTI_SIG_SUPPORT)
     uint8_t bl2_rotpk_2[PROV_ROTPK_DATA_SIZE];
 #endif
 #if (MCUBOOT_IMAGE_NUMBER > 3)
@@ -136,6 +136,7 @@ __PACKED_STRUCT bl2_assembly_and_test_provisioning_data_t {
  * (raw keys as subjectPublicKey (bit string), see RFC5480)
  *    DATA_KIND_0: PK(bl2/ext/mcuboot/root-EC-P256.pem)
  *    DATA_KIND_1: PK(bl2/ext/mcuboot/root-EC-P256_1.pem)
+ *    DATA_KIND_2: PK(bl2/ext/mcuboot/root-EC-P256_additional.pem)
  */
 #define ASSEMBLY_AND_TEST_PROV_DATA_KIND_0 {            \
         0x04, 0x2a, 0xcb, 0x40, 0x3c, 0xe8, 0xfe, 0xed, \
@@ -148,6 +149,7 @@ __PACKED_STRUCT bl2_assembly_and_test_provisioning_data_t {
         0x34, 0xcc, 0x3a, 0x6a, 0xfc, 0x53, 0x8e, 0xfa, \
         0xc1,                                           \
     }
+
 #define ASSEMBLY_AND_TEST_PROV_DATA_KIND_1 {            \
         0x04, 0xe8, 0x09, 0x08, 0x12, 0x3a, 0x0f, 0xad, \
         0x40, 0xe0, 0x33, 0x8a, 0xa6, 0x54, 0xf8, 0x83, \
@@ -159,11 +161,26 @@ __PACKED_STRUCT bl2_assembly_and_test_provisioning_data_t {
         0x3b, 0xdf, 0xe1, 0x99, 0x69, 0x00, 0x26, 0x2c, \
         0x33,                                           \
     }
+
+#define ASSEMBLY_AND_TEST_PROV_DATA_KIND_2 {           \
+        0x04, 0x14, 0x2f, 0xea, 0x94, 0x49, 0x7e, 0x7b, \
+        0x7c, 0x72, 0x72, 0x39, 0xe6, 0xd9, 0x9b, 0x73, \
+        0x69, 0x02, 0x3d, 0x9a, 0x46, 0x46, 0x33, 0x05, \
+        0xff, 0x8d, 0x4a, 0x0a, 0xc1, 0x05, 0x4e, 0x8d, \
+        0xc0, 0x29, 0xec, 0x34, 0x45, 0x79, 0x89, 0xc1, \
+        0xb3, 0x7c, 0x0c, 0x0b, 0x11, 0x21, 0x04, 0x98, \
+        0x15, 0xec, 0x98, 0xc3, 0x0f, 0x1f, 0xde, 0x81, \
+        0xda, 0xec, 0x65, 0x6d, 0x81, 0x77, 0x8e, 0xa7, \
+        0xee,                                           \
+    }
+
+
 #elif defined(MCUBOOT_SIGN_EC384)
 /* EC-P384 public keys
  * (raw keys as subjectPublicKey (bit string), see RFC5480)
  *    DATA_KIND_0: PK(bl2/ext/mcuboot/root-EC-P384.pem)
  *    DATA_KIND_1: PK(bl2/ext/mcuboot/root-EC-P384_1.pem)
+ *    DATA_KIND_2: PK(bl2/ext/mcuboot/root-EC-P384_additional.pem)
  */
 #define ASSEMBLY_AND_TEST_PROV_DATA_KIND_0 {      0x04, \
         0x0c, 0x76, 0xca, 0xae, 0x72, 0x3a, 0xa5, 0xe8, \
@@ -193,6 +210,20 @@ __PACKED_STRUCT bl2_assembly_and_test_provisioning_data_t {
         0x8c, 0xba, 0xfe, 0xec, 0x9a, 0xb0, 0xc2, 0x6e, \
         0x3d, 0x75, 0x2a, 0x98, 0xb2, 0xa3, 0x09, 0x84, \
     }
+#define ASSEMBLY_AND_TEST_PROV_DATA_KIND_2 {      0x04, \
+        0x96, 0x96, 0xbb, 0xdf, 0x8b, 0x92, 0xf8, 0x46, \
+        0xb1, 0x6b, 0x34, 0x68, 0x2c, 0x2a, 0xdb, 0x3f, \
+        0xc0, 0x01, 0x70, 0x82, 0x5a, 0x9e, 0xcf, 0x79, \
+        0x93, 0x91, 0xbb, 0x87, 0x40, 0xe7, 0x9f, 0xf1, \
+        0xa6, 0xe2, 0x06, 0x37, 0x02, 0xbf, 0x01, 0x63, \
+        0x3e, 0x30, 0xd3, 0x9e, 0xcd, 0x6e, 0x66, 0x81, \
+        0x5c, 0x7c, 0x34, 0xa1, 0x7b, 0xc1, 0x9e, 0x65, \
+        0x14, 0xee, 0x4f, 0x18, 0xa2, 0x8b, 0xcc, 0x1d, \
+        0x76, 0x36, 0x88, 0xbd, 0x55, 0x2b, 0x41, 0xc4, \
+        0xf7, 0x82, 0xe5, 0x67, 0x98, 0xfc, 0x44, 0x11, \
+        0x3c, 0x97, 0xd7, 0x75, 0x75, 0xbb, 0xd5, 0x37, \
+        0x0a, 0xc3, 0xf2, 0x22, 0x78, 0x63, 0xcc, 0x92, \
+    }
 #endif /* MCUBOOT_SIGN_EC256 */
 #endif /* !MCUBOOT_BUILTIN_KEY */
 
@@ -202,7 +233,7 @@ static const struct bl2_assembly_and_test_provisioning_data_t bl2_assembly_and_t
 #if (MCUBOOT_SIGN_RSA_LEN == 2048)
     ASSEMBLY_AND_TEST_PROV_DATA_KIND_0, /* bl2 rotpk 0 */
     ASSEMBLY_AND_TEST_PROV_DATA_KIND_1, /* bl2 rotpk 1 */
-#if (MCUBOOT_IMAGE_NUMBER > 2)
+#if (MCUBOOT_IMAGE_NUMBER > 2) || defined (MCUBOOT_IMAGE_MULTI_SIG_SUPPORT)
     ASSEMBLY_AND_TEST_PROV_DATA_KIND_0, /* bl2 rotpk 2 */
 #endif
 #if (MCUBOOT_IMAGE_NUMBER > 3)
@@ -212,7 +243,7 @@ static const struct bl2_assembly_and_test_provisioning_data_t bl2_assembly_and_t
 #elif (MCUBOOT_SIGN_RSA_LEN == 3072)
     ASSEMBLY_AND_TEST_PROV_DATA_KIND_0, /* bl2 rotpk 0 */
     ASSEMBLY_AND_TEST_PROV_DATA_KIND_1, /* bl2 rotpk 1 */
-#if (MCUBOOT_IMAGE_NUMBER > 2)
+#if (MCUBOOT_IMAGE_NUMBER > 2) || defined (MCUBOOT_IMAGE_MULTI_SIG_SUPPORT)
     ASSEMBLY_AND_TEST_PROV_DATA_KIND_0, /* bl2 rotpk 2 */
 #endif
 #if (MCUBOOT_IMAGE_NUMBER > 3)
@@ -223,8 +254,8 @@ static const struct bl2_assembly_and_test_provisioning_data_t bl2_assembly_and_t
 #elif defined(MCUBOOT_SIGN_EC256)
     ASSEMBLY_AND_TEST_PROV_DATA_KIND_0, /* bl2 rotpk 0 */
     ASSEMBLY_AND_TEST_PROV_DATA_KIND_1, /* bl2 rotpk 1 */
-#if MCUBOOT_IMAGE_NUMBER > 2
-    ASSEMBLY_AND_TEST_PROV_DATA_KIND_0, /* bl2 rotpk 2 */
+#if MCUBOOT_IMAGE_NUMBER > 2 || defined (MCUBOOT_IMAGE_MULTI_SIG_SUPPORT)
+    ASSEMBLY_AND_TEST_PROV_DATA_KIND_2, /* bl2 rotpk 2 */
 #endif
 #if MCUBOOT_IMAGE_NUMBER > 3
     ASSEMBLY_AND_TEST_PROV_DATA_KIND_0, /* bl2 rotpk 3 */
@@ -233,8 +264,8 @@ static const struct bl2_assembly_and_test_provisioning_data_t bl2_assembly_and_t
 #elif defined(MCUBOOT_SIGN_EC384)
     ASSEMBLY_AND_TEST_PROV_DATA_KIND_0, /* bl2 rotpk 0 */
     ASSEMBLY_AND_TEST_PROV_DATA_KIND_1, /* bl2 rotpk 1 */
-#if MCUBOOT_IMAGE_NUMBER > 2
-    ASSEMBLY_AND_TEST_PROV_DATA_KIND_0, /* bl2 rotpk 2 */
+#if MCUBOOT_IMAGE_NUMBER > 2 || defined (MCUBOOT_IMAGE_MULTI_SIG_SUPPORT)
+    ASSEMBLY_AND_TEST_PROV_DATA_KIND_2, /* bl2 rotpk 2 */
 #endif
 #if MCUBOOT_IMAGE_NUMBER > 3
     ASSEMBLY_AND_TEST_PROV_DATA_KIND_0, /* bl2 rotpk 3 */
@@ -303,7 +334,7 @@ enum tfm_plat_err_t provision_assembly_and_test(void)
     if ((err != TFM_PLAT_ERR_SUCCESS) && (err != TFM_PLAT_ERR_UNSUPPORTED)) {
         return err;
     }
-#if (MCUBOOT_IMAGE_NUMBER > 2)
+#if (MCUBOOT_IMAGE_NUMBER > 2) || defined(MCUBOOT_IMAGE_MULTI_SIG_SUPPORT)
     err = tfm_plat_otp_write(PLAT_OTP_ID_BL2_ROTPK_2,
                              sizeof(bl2_assembly_and_test_prov_data.bl2_rotpk_2),
                              bl2_assembly_and_test_prov_data.bl2_rotpk_2);
