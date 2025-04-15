@@ -47,6 +47,17 @@ static inline void mailbox_enable_interrupts(void)
             {% endfor %}
 }
 
+static inline void mailbox_disable_interrupts(void)
+{
+            {% for irq in partition.manifest.irqs %}
+                {% if partition.manifest.psa_framework_version == 1.0 %}
+    (void)psa_irq_disable({{"%s"|format(irq.signal)}});
+                {% else %}
+    (void)psa_irq_disable({{"%s"|format(irq.name + "_SIGNAL")}});
+                {% endif %}
+            {% endfor %}
+}
+
 static inline bool mailbox_signal_is_active(psa_signal_t signals)
 {
     if (signals & MAILBOX_SIGNALS) {

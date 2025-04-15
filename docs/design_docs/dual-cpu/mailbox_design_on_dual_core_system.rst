@@ -487,6 +487,10 @@ enabled during SPE mailbox initialization.
 After SPE mailbox initialization completes, SPE notifies NSPE that SPE mailbox
 functionalities are ready.
 
+``tfm_mailbox_hal_deinit()`` should undo the actions of
+``tfm_mailbox_hal_init()``. This supports disabling and re-enabling the mailbox
+and ns_agent_mailbox.
+
 NSPE mailbox initialization
 ===========================
 
