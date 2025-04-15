@@ -46,6 +46,30 @@
       },
       "revId": "a427665b86f2ce7c10df4a08edff299d05acd395",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38d4274f_aa17f686",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_pka.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-15T08:03:10Z",
+      "side": 1,
+      "message": "Fair enough, seems to go against the concept of an inline function but I guess I can\u0027t argue with the compiler",
+      "parentUuid": "822bef1d_bcb46b6d",
+      "range": {
+        "startLine": 492,
+        "startChar": 7,
+        "endLine": 492,
+        "endChar": 13
+      },
+      "revId": "a427665b86f2ce7c10df4a08edff299d05acd395",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
