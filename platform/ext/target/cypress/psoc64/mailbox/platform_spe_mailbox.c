@@ -78,6 +78,17 @@ int32_t tfm_mailbox_hal_init(struct secure_mailbox_queue_t *s_queue)
     return MAILBOX_SUCCESS;
 }
 
+int32_t tfm_mailbox_hal_deinit(struct secure_mailbox_queue_t *s_queue)
+{
+    NVIC_DisableIRQ(PSA_CLIENT_CALL_NVIC_IRQn);
+
+    s_queue->ns_status = NULL;
+    s_queue->ns_slot_count = 0;
+    s_queue->ns_slots = NULL;
+
+    return MAILBOX_SUCCESS;
+}
+
 uint32_t tfm_mailbox_hal_enter_critical(void)
 {
     IPC_STRUCT_Type* ipc_struct =

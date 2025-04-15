@@ -230,6 +230,7 @@ Here is the RoT Service ID table used in TF-M.
    internal_trusted_storage    0x00000                0x070-0x07F
    crypto                      0x00000                0x080-0x09F
    firmware_update             0x00000                0x0A0-0x0BF
+   ns_agent_mailbox            0x00000                0x0C0-0x0DF
    tfm_secure_client           0x0000F                0x000-0x01F
    tfm_ipc_client              0x0000F                0x060-0x07F
    tfm_ipc_service             0x0000F                0x080-0x09F
@@ -271,6 +272,7 @@ Secure Partitions.
    TFM_SP_INITIAL_ATTESTATION      4
    TFM_SP_FWU                      5
    TFM_SP_PLATFORM                 6
+   TFM_NS_MAILBOX_AGENT            7
    =============================== =======================
 
 For the indexes of other Secure Partitions, please refer to their manifests or

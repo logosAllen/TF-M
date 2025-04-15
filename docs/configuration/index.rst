@@ -287,6 +287,8 @@ Secure Partition Manager
 +----------------------------------------+-----------+-------------+
 |CONFIG_TFM_STACK_WATERMARKS             | Build     |   OFF       |
 +----------------------------------------+-----------+-------------+
+|CONFIG_TFM_AUTO_BOOT_NS_CORE            | Component |   1         |
++----------------------------------------+-----------+-------------+
 |CONFIG_TFM_CONN_HANDLE_MAX_NUM          | Component |   8         |
 +----------------------------------------+-----------+-------------+
 |CONFIG_TFM_DOORBELL_API                 | Component |   0         |
