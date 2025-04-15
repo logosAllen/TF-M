@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "070c7b0b_9b3bac6f",
+        "filename": "platform/ext/target/arm/rse/common/platform_error_codes.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-04-15T10:57:40Z",
+      "side": 1,
+      "message": "I\u0027d go for TFM_PLAT_ERR_BL1_2_PROVISIONING_NOT_REQUIRED to be clear about where this error can occur",
+      "range": {
+        "startLine": 89,
+        "startChar": 17,
+        "endLine": 89,
+        "endChar": 29
+      },
+      "revId": "0b826b5fe177086e6b53883f4d9647bb17d19601",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
