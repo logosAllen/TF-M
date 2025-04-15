@@ -78,6 +78,9 @@ target_compile_definitions(bl2
         $<$<BOOL:${MCUBOOT_BUILTIN_KEY}>:TFM_S_KEY_ID=${TFM_S_KEY_ID}>
         $<$<BOOL:${MCUBOOT_BUILTIN_KEY}>:TFM_NS_KEY_ID=${TFM_NS_KEY_ID}>
         MCUBOOT_ROTPK_MAX_KEYS_PER_IMAGE=${MCUBOOT_ROTPK_MAX_KEYS_PER_IMAGE}
+        $<$<BOOL:${MCUBOOT_IMAGE_MULTI_SIG_SUPPORT}>:MCUBOOT_IMAGE_MULTI_SIG_SUPPORT>
+        $<$<AND:$<BOOL:${MCUBOOT_BUILTIN_KEY}>,$<BOOL:${MCUBOOT_IMAGE_MULTI_SIG_SUPPORT}>>:TFM_S_KEY_ID_2=${TFM_S_KEY_ID_2}>
+
 )
 
 target_link_libraries(bl2
@@ -130,6 +133,30 @@ if (PLATFORM_DEFAULT_IMAGE_SIGNING)
                 -t ${MCUBOOT_KEY_TYPE_NAME}
             COMMAND ${CMAKE_COMMAND} -E copy generated_private_key_ns.pem $<TARGET_FILE_DIR:bl2>
         )
+
+         # Generate additional keys if multi-signing is enabled
+        if (MCUBOOT_IMAGE_MULTI_SIG_SUPPORT)
+            foreach(KEY_FILE ${MCUBOOT_ADDITIONAL_KEY_S})
+                add_custom_command(OUTPUT ${KEY_FILE}
+                    COMMAND ${Python3_EXECUTABLE} ${MCUBOOT_PATH}/scripts/imgtool.py
+                        keygen
+                        -k ${KEY_FILE}
+                        -t ${MCUBOOT_KEY_TYPE_NAME}
+                    COMMAND ${CMAKE_COMMAND} -E copy ${KEY_FILE} $<TARGET_FILE_DIR:bl2>
+                )
+            endforeach()
+
+            foreach(KEY_FILE ${MCUBOOT_ADDITIONAL_KEYS_NS})
+                add_custom_command(OUTPUT ${KEY_FILE}
+                    COMMAND ${Python3_EXECUTABLE} ${MCUBOOT_PATH}/scripts/imgtool.py
+                        keygen
+                        -k ${KEY_FILE}
+                        -t ${MCUBOOT_KEY_TYPE_NAME}
+                    COMMAND ${CMAKE_COMMAND} -E copy ${KEY_FILE} $<TARGET_FILE_DIR:bl2>
+                )
+            endforeach()
+        endif()
+
         set(MCUBOOT_KEY_S $<TARGET_FILE_DIR:bl2>/generated_private_key_s.pem CACHE FILEPATH "" FORCE)
         set(MCUBOOT_KEY_NS $<TARGET_FILE_DIR:bl2>/generated_private_key_ns.pem CACHE FILEPATH "" FORCE)
     endif()
@@ -211,6 +238,10 @@ if (PLATFORM_DEFAULT_IMAGE_SIGNING)
             --layout $<TARGET_OBJECTS:signing_layout_s>
             ${KEY_ID_ARG} ${TFM_S_KEY_ID}
             -k ${MCUBOOT_KEY_S}
+            $<$<BOOL:${MCUBOOT_IMAGE_MULTI_SIG_SUPPORT}>:-k>
+            $<$<BOOL:${MCUBOOT_IMAGE_MULTI_SIG_SUPPORT}>:${MCUBOOT_ADDITIONAL_KEY_S}>
+            $<$<BOOL:${MCUBOOT_IMAGE_MULTI_SIG_SUPPORT}>:--key-ids>
+            $<$<BOOL:${MCUBOOT_IMAGE_MULTI_SIG_SUPPORT}>:${TFM_S_KEY_ID_2}>
             --public-key-format $<IF:$<BOOL:${MCUBOOT_HW_KEY}>,full,hash>
             --align ${MCUBOOT_ALIGN_VAL}
             --pad

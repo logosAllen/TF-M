@@ -635,7 +635,32 @@ typedef struct {
     int key_id[MAX_KEYS_PER_IMAGE];  /*!< Key id of built in keys */
 }image_key_id_mapping_t;
 
+#ifdef MCUBOOT_IMAGE_MULTI_SIG_SUPPORT
+/* Platform specific image to key id (otp id offset) map */
+static const image_key_id_mapping_t tfm_image_key_map[] = {
+    {
+        /* Image 0: Two keys provided; both keys are required (bit mask: binary 00000011) */
+        .key_id = { TFM_S_KEY_ID, TFM_S_KEY_ID_2},
+    },
+    {
+        /* Image 1: Only one key is provided and required, the second slot is unused (-1) */
+        .key_id = { TFM_NS_KEY_ID, -1 },
+    },
+#if (MCUBOOT_IMAGE_NUMBER > 2)
+    {
+        /* Image 2: Only one key is provided and required, the second slot is unused (-1) */
+        .key_id = { TFM_S_KEY_ID_3, -1 },
+    },
+#endif /* MCUBOOT_IMAGE_NUMBER > 2 */
+#if (MCUBOOT_IMAGE_NUMBER > 3)
+    {
+        /* Image 3: Only one key is provided and required, the second slot is unused (-1) */
+        .key_id = { TFM_S_KEY_ID_4, -1 },
+    },
+#endif /* MCUBOOT_IMAGE_NUMBER > 3 */
+};
 
+#else
 /* Platform specific image to key id (otp id offset) map */
 static const image_key_id_mapping_t tfm_image_key_map[] = {
     {
@@ -659,6 +684,8 @@ static const image_key_id_mapping_t tfm_image_key_map[] = {
     },
 #endif /* MCUBOOT_IMAGE_NUMBER > 3 */
 };
+
+#endif /* MCUBOOT_IMAGE_MULTI_SIG_SUPPORT */
 
 static int get_key_id(uint8_t img_idx, uint8_t key_idx)
 {

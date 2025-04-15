@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023-2024, Arm Limited. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -56,7 +56,7 @@ __PACKED_STRUCT tfm_psa_rot_provisioning_data_t {
 __PACKED_STRUCT bl2_assembly_and_test_provisioning_data_t {
     uint8_t bl2_rotpk_0[PROV_ROTPK_DATA_SIZE];
     uint8_t bl2_rotpk_1[PROV_ROTPK_DATA_SIZE];
-#if (MCUBOOT_IMAGE_NUMBER > 2)
+#if (MCUBOOT_IMAGE_NUMBER > 2) || defined(MCUBOOT_IMAGE_MULTI_SIG_SUPPORT)
     uint8_t bl2_rotpk_2[PROV_ROTPK_DATA_SIZE];
 #endif
 #if (MCUBOOT_IMAGE_NUMBER > 3)
