@@ -17,6 +17,17 @@
   "stack_size": "NS_AGENT_MAILBOX_STACK_SIZE",
   "client_id_base": "-0x0800ffff",
   "client_id_limit": "-0x04000000",
+  "services": [
+    {
+      "name": "NS_AGENT_MBOX_STATE_CHANGE",
+      "sid": "0x000000c0",
+      "non_secure_clients": false,
+      "connection_based": false,
+      "stateless_handle": 7,
+      "version": 1,
+      "version_policy": "STRICT",
+    },
+  ],
   "irqs": [
     {
       "source": "MAILBOX_IRQ",
