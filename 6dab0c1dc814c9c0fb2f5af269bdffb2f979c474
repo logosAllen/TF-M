@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5b324e1_a2b804e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-04-16T08:51:23Z",
+      "side": 1,
+      "message": "I still think this is something we should avoid if at all possible - it\u0027s going to make keeping track of blobs _so_ much easier if we can consistently have the same unpacking location.\n\nI think the solution to where we run blobs in BL1_2 is going to require:\n* Overlaying the BL1_1 and BL1_2 stack and heap sections, but not the data ones (Joel\u0027s suggestion, he might have a patch for this in the phoenix stack\n* Matching the bl1_1 and bl1_2 data sections size to their actual usage, which we haven\u0027t done in the past\n* Hoping that between these two we can carve out enough space to decrypt secrets into the same space in BL1_1 and BL1_2\n* Shuffling the BL1_2 code image to the end of the ITCM, and then limiting the size of the image code in BL1_2 (similar concept to the chained loading)\n\nThoughts?",
+      "revId": "6dab0c1dc814c9c0fb2f5af269bdffb2f979c474",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
