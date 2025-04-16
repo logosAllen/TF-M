@@ -1,4 +1,28 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da3b95c6_d3fd300a",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bl1_provisioning.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-04-16T20:24:31Z",
+      "side": 1,
+      "message": "should we return ret instead?",
+      "range": {
+        "startLine": 99,
+        "startChar": 15,
+        "endLine": 99,
+        "endChar": 20
+      },
+      "revId": "8260804e6c8847417f1c71b6e248bc14a5095a25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ],
   "submitRequirementResults": []
 }
