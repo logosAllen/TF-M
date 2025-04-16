@@ -16,6 +16,7 @@ target_sources(${CC3XX_TARGET_NAME}
         src/cc3xx_lcs.c
         src/cc3xx_otp.c
         src/cc3xx_rng.c
+        src/cc3xx_trng.c
         src/cc3xx_hash.c
         src/cc3xx_aes.c
         src/cc3xx_dma.c

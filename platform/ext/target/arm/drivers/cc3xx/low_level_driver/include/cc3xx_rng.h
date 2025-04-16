@@ -38,20 +38,6 @@ enum cc3xx_rng_quality_t {
 };
 
 /**
- * @brief The type describes the IDs of the available ring oscillators (ROSCs) from
- *        which entropy can be generated.
- *
- * @note  If an external TRNG is used then these defines do not apply
- *
- */
-__PACKED_ENUM cc3xx_rng_rosc_id_t {
-    CC3XX_RNG_ROSC_ID_0 = 0, /*!< ROSC ID 0 */
-    CC3XX_RNG_ROSC_ID_1,     /*!< ROSC ID 1 */
-    CC3XX_RNG_ROSC_ID_2,     /*!< ROSC ID 2 */
-    CC3XX_RNG_ROSC_ID_3,     /*!< ROSC ID 3 */
-};
-
-/**
  * @brief                       SP800-90B section 4.4 recommends two continuous health tests
  *                              to be performed at startup and during normal operation of the
  *                              noise source to verify the quality ot the entropy bits produced,
