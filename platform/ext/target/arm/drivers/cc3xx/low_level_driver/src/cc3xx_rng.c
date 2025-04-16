@@ -16,6 +16,7 @@
 #include "cc3xx_error.h"
 #include "cc3xx_dev.h"
 #include "cc3xx_stdlib.h"
+#include "cc3xx_trng.h"
 #if defined(CC3XX_CONFIG_RNG_DRBG_HMAC)
 #include "cc3xx_drbg_hmac.h"
 #elif defined(CC3XX_CONFIG_RNG_DRBG_HASH)
@@ -32,9 +33,6 @@
 
 #include "fatal_error.h"
 
-#ifdef CC3XX_CONFIG_RNG_EXTERNAL_TRNG
-#include "cc3xx_rng_external_trng.h"
-#endif /* CC3XX_CONFIG_RNG_EXTERNAL_TRNG */
 
 #ifdef CC3XX_CONFIG_RNG_EXTERNAL_ZERO_COUNT
 int32_t count_zero_bits_external(uint8_t *, size_t, uint32_t *);
@@ -197,7 +195,7 @@ static cc3xx_err_t continuous_health_test(const uint32_t *buf, size_t buf_size, 
 typedef cc3xx_err_t (*trng_get_random_fn_t)(uint32_t *, size_t);
 static cc3xx_err_t startup_test(trng_get_random_fn_t get_entropy_fn, size_t entropy_byte_size)
 {
-    assert(entropy_byte_size == sizeof(P_CC3XX->rng.ehr_data));
+    assert(entropy_byte_size == CC3XX_TRNG_WORDS_PER_SAMPLE * sizeof(uint32_t));
 
     cc3xx_err_t err;
     uint32_t random_bits[entropy_byte_size / sizeof(uint32_t)];
@@ -282,188 +280,13 @@ static struct {
     .reseed = cc3xx_lowlevel_drbg_hash_reseed};
 #endif /* CC3XX_CONFIG_RNG_DRBG_HMAC */
 
-#ifndef CC3XX_CONFIG_RNG_EXTERNAL_TRNG
-/**
- * @brief The ROSC config holds the parameters for a ring oscillator (ROSC) from
- *        which entropy is collected by consecutive sampling. It holds the ID of
- *        the ROSC from which to sample and the interval in number of cycles for
- *        consecutive samples
- */
-struct rosc_config_t {
-    uint32_t subsampling_rate;   /*!< Number of rng_clk cycles between consecutive
-                                      ROSC samples */
-    enum cc3xx_rng_rosc_id_t id; /*!< Selected ring oscillator (ROSC) */
-};
-
-/**
- * @brief Object describing a TRNG configuration. Default values are set at
- *        build time, but can be overridden by calling \a cc3xx_lowlevel_rng_set_config
- *        for the ROSC config, and \a cc3xx_lowlevel_rng_set_debug_control to set
- *        the \a TRNG_DEBUG_CONTROL
- */
-static struct {
-    struct rosc_config_t rosc;   /*!< The Ring OSCillator configuration    */
-    uint32_t debug_control;      /*!< The TRNG_DEBUG_CONTROL configuration */
-} g_trng_config = {
-    .rosc.subsampling_rate = CC3XX_CONFIG_RNG_SUBSAMPLING_RATE,
-    .rosc.id = CC3XX_CONFIG_RNG_RING_OSCILLATOR_ID,
-    .debug_control = 0x0UL};
-
-static cc3xx_err_t trng_init(
-    enum cc3xx_rng_rosc_id_t rosc_id,
-    uint32_t rosc_subsampling_rate,
-    uint32_t trng_debug_control)
-{
-    /* Enable clock */
-    P_CC3XX->rng.rng_clk_enable = 0x1U;
-
-    /* reset trng */
-    P_CC3XX->rng.rng_sw_reset = 0x1U;
-
-    /* Apparently there's no way to tell that the reset has finished, so just do
-     * these things repeatedly until they succeed (and hence the reset has
-     * finished). Works because the reset value of SAMPLE_CNT1 is 0xFFFF.
-     */
-    do {
-        /* Enable clock */
-        P_CC3XX->rng.rng_clk_enable = 0x1U;
-
-        /* Set subsampling ratio */
-        P_CC3XX->rng.sample_cnt1 = rosc_subsampling_rate;
-
-    } while (P_CC3XX->rng.sample_cnt1 != rosc_subsampling_rate);
-
-    /* Temporarily disable the random source */
-    P_CC3XX->rng.rnd_source_enable = 0x0U;
-
-    /* Clear the interrupts */
-    P_CC3XX->rng.rng_icr = 0x3FU;
-
-    /* Mask all interrupts except EHR_VALID */
-    P_CC3XX->rng.rng_imr = 0x3EU;
-
-    /* Select the oscillator ring (And set SOP_SEL to 0x1 as is mandatory) */
-    P_CC3XX->rng.trng_config = rosc_id | (0x1U << 2);
-
-    /* Set debug control register for desired bypasses */
-    P_CC3XX->rng.trng_debug_control = trng_debug_control;
-
-    /* Enable the random source */
-    P_CC3XX->rng.rnd_source_enable = 0x1U;
-
-    return CC3XX_ERR_SUCCESS;
-}
-
-static cc3xx_err_t trng_finish(void)
-{
-    /* Disable the random source */
-    P_CC3XX->rng.rnd_source_enable = 0x0U;
-
-    /* Disable clock */
-    P_CC3XX->rng.rng_clk_enable = 0x0U;
-
-    return CC3XX_ERR_SUCCESS;
-}
-
-static inline void trng_double_subsampling_rate(void)
-{
-    uint64_t product = (uint64_t)g_trng_config.rosc.subsampling_rate * 2ULL;
-
-    g_trng_config.rosc.subsampling_rate =
-        (product > UINT32_MAX) ? UINT32_MAX : (uint32_t)product;
-}
-
-static void trng_bump_rosc_id_and_subsampling_rate(void)
-{
-    if (g_trng_config.rosc.id == CC3XX_RNG_ROSC_ID_3 &&
-        g_trng_config.rosc.subsampling_rate == UINT32_MAX) {
-        /* Cannot bump further */
-        return;
-    }
-
-    if (g_trng_config.rosc.id < CC3XX_RNG_ROSC_ID_3) {
-        /* For each subsampling rate, bump the rosc id */
-        g_trng_config.rosc.id++;
-    } else {
-        /* Double the subsampling rate when rosc id is at its max*/
-        g_trng_config.rosc.id = CC3XX_RNG_ROSC_ID_0;
-        trng_double_subsampling_rate();
-    }
-}
-
-static cc3xx_err_t trng_get_random(uint32_t *buf, size_t word_count)
-{
-    uint32_t attempt_count = 0;
-    uint32_t idx;
-
-    assert(word_count == sizeof(P_CC3XX->rng.ehr_data) / sizeof(uint32_t));
-
-    /* Wait until the RNG has finished. Any status other than 0x1 indicates
-     * that either the RNG hasn't finished or a statistical test has been
-     * failed.
-     */
-    do {
-        if (P_CC3XX->rng.rng_isr & 0xEU) {
-            /* At least one test has failed, the buffer contents aren't random */
-
-            /* Disable random source before resetting the bit counter */
-            P_CC3XX->rng.rnd_source_enable = 0x0U;
-
-            /* Reset EHR registers */
-            P_CC3XX->rng.rst_bits_counter = 0x1U;
-
-            /* Clear the interrupt bits */
-            P_CC3XX->rng.rng_icr = 0x3FU;
-
-            /* Bump the rosc id and subsampling rate */
-            trng_bump_rosc_id_and_subsampling_rate();
-
-            /* Restart TRNG */
-            trng_init(g_trng_config.rosc.id,
-                      g_trng_config.rosc.subsampling_rate,
-                      g_trng_config.debug_control);
-
-            attempt_count++;
-        }
-    } while ((! (P_CC3XX->rng.rng_isr & 0x1U))
-             && attempt_count < CC3XX_CONFIG_RNG_MAX_ATTEMPTS);
-
-    if (attempt_count == CC3XX_CONFIG_RNG_MAX_ATTEMPTS) {
-        trng_finish();
-        FATAL_ERR(CC3XX_ERR_RNG_TOO_MANY_ATTEMPTS);
-        return CC3XX_ERR_RNG_TOO_MANY_ATTEMPTS;
-    }
-
-    /* Reset EHR register */
-    P_CC3XX->rng.rst_bits_counter = 0x1U;
-
-    /* Make sure the interrupt is cleared before the generator is
-     * restarted, to avoid a race condition with the hardware
-     */
-    P_CC3XX->rng.rng_icr = 0xFFFFFFFF;
-
-    /* Reading the EHR_DATA restarts the generator */
-    for (idx = 0; idx < sizeof(P_CC3XX->rng.ehr_data) / sizeof(uint32_t); idx++) {
-        buf[idx] = P_CC3XX->rng.ehr_data[idx];
-    }
-
-#if defined(CC3XX_CONFIG_RNG_CONTINUOUS_HEALTH_TESTS_ENABLE)
-    if (g_trng_tests.continuous) {
-        return continuous_health_test(buf, sizeof(P_CC3XX->rng.ehr_data), &g_trng_tests);
-    }
-#endif /* CC3XX_CONFIG_RNG_CONTINUOUS_HEALTH_TESTS_ENABLE */
-
-    return CC3XX_ERR_SUCCESS;
-}
-#endif /* !CC3XX_CONFIG_RNG_EXTERNAL_TRNG */
-
 /* See https://en.wikipedia.org/wiki/Xorshift#xorshift+ */
 static cc3xx_err_t xorshift_plus_128_lfsr(uint64_t *res)
 {
     cc3xx_err_t err;
     static union {
         uint64_t state[2];
-        uint32_t entropy[sizeof(P_CC3XX->rng.ehr_data) / sizeof(uint32_t)];
+        uint32_t entropy[CC3XX_TRNG_WORDS_PER_SAMPLE];
     } lfsr = {0};
     uint64_t temp0;
     uint64_t temp1;
@@ -510,7 +333,7 @@ static cc3xx_err_t lfsr_get_random(uint32_t* buf, size_t word_count)
 static cc3xx_err_t drbg_get_random(uint8_t *buf, size_t length)
 {
     cc3xx_err_t err;
-    uint32_t entropy[sizeof(P_CC3XX->rng.ehr_data) / sizeof(uint32_t)];
+    uint32_t entropy[CC3XX_TRNG_WORDS_PER_SAMPLE];
 
     if (!g_drbg.seed_done) {
 
@@ -572,7 +395,9 @@ cc3xx_err_t cc3xx_lowlevel_rng_sp800_90b_mode(bool enable)
 
     g_trng_tests.continuous = enable;
 
-    cc3xx_lowlevel_rng_set_hw_test_bypass(true, false, true);
+    cc3xx_lowlevel_trng_set_hw_test_bypass(CC3XX_TRNG_AUTOCORR_TEST_BYPASS,
+                                           CC3XX_TRNG_CRNGT_TEST_ACTIVE,
+                                           CC3XX_TRNG_VNC_TEST_BYPASS);
 
     return CC3XX_ERR_SUCCESS;
 #else
@@ -580,48 +405,16 @@ cc3xx_err_t cc3xx_lowlevel_rng_sp800_90b_mode(bool enable)
 #endif /* CC3XX_CONFIG_RNG_CONTINUOUS_HEALTH_TESTS_ENABLE */
 }
 
-cc3xx_err_t cc3xx_lowlevel_rng_set_config(enum cc3xx_rng_rosc_id_t rosc_id,
-                                          uint32_t subsampling_rate)
-{
-    if (!((rosc_id >= CC3XX_RNG_ROSC_ID_0) && (rosc_id <= CC3XX_RNG_ROSC_ID_3))) {
-        FATAL_ERR(CC3XX_ERR_RNG_INVALID_TRNG_CONFIG);
-        return CC3XX_ERR_RNG_INVALID_TRNG_CONFIG;
-    }
-
-    g_trng_config.rosc.id = rosc_id;
-    g_trng_config.rosc.subsampling_rate = subsampling_rate;
-
-    return CC3XX_ERR_SUCCESS;
-}
-
-void cc3xx_lowlevel_rng_set_hw_test_bypass(
-    bool bypass_autocorr,
-    bool bypass_crngt,
-    bool bypass_vnc)
-{
-    uint32_t hw_entropy_tests_control = 0x0UL;
-
-    hw_entropy_tests_control |= bypass_autocorr ? (1UL << 3) : 0x0UL;
-    hw_entropy_tests_control |= bypass_crngt ? (1UL << 2) : 0x0UL;
-    hw_entropy_tests_control |= bypass_vnc ? (1UL << 1) : 0x0UL;
-
-    g_trng_config.debug_control = hw_entropy_tests_control;
-}
 #endif /* !CC3XX_CONFIG_RNG_EXTERNAL_TRNG */
 
 cc3xx_err_t cc3xx_lowlevel_rng_get_entropy(uint32_t *entropy, size_t entropy_len)
 {
     cc3xx_err_t err;
-    size_t num_words = 0;
+    size_t num_samples = (entropy_len / sizeof(uint32_t)) / CC3XX_TRNG_WORDS_PER_SAMPLE;
 
-    assert((entropy_len % sizeof(P_CC3XX->rng.ehr_data)) == 0);
+    assert(((entropy_len / sizeof(uint32_t)) % CC3XX_TRNG_WORDS_PER_SAMPLE) == 0);
 
-    if (!g_trng_config.rosc.subsampling_rate) {
-        FATAL_ERR(CC3XX_ERR_RNG_INVALID_TRNG_CONFIG);
-        return CC3XX_ERR_RNG_INVALID_TRNG_CONFIG;
-    }
-
-    trng_init(g_trng_config.rosc.id, g_trng_config.rosc.subsampling_rate, g_trng_config.debug_control);
+    cc3xx_lowlevel_trng_init();
 
     /* This is guarded by the continuous tests define because that is the
      * only type of testing that is being implemented by the startup_test
@@ -630,7 +423,8 @@ cc3xx_err_t cc3xx_lowlevel_rng_get_entropy(uint32_t *entropy, size_t entropy_len
      */
 #if defined(CC3XX_CONFIG_RNG_CONTINUOUS_HEALTH_TESTS_ENABLE)
     if (g_trng_tests.startup) {
-        err = startup_test(trng_get_random, sizeof(P_CC3XX->rng.ehr_data));
+        err = startup_test(cc3xx_lowlevel_trng_get_random,
+                           CC3XX_TRNG_WORDS_PER_SAMPLE * sizeof(uint32_t));
         if (err != CC3XX_ERR_SUCCESS) {
             goto cleanup;
         }
@@ -638,16 +432,29 @@ cc3xx_err_t cc3xx_lowlevel_rng_get_entropy(uint32_t *entropy, size_t entropy_len
     }
 #endif /* CC3XX_CONFIG_RNG_CONTINUOUS_HEALTH_TESTS_ENABLE */
 
-    for (size_t i = 0; i < entropy_len / sizeof(P_CC3XX->rng.ehr_data); i++) {
-        err = trng_get_random(&entropy[num_words], sizeof(P_CC3XX->rng.ehr_data) / sizeof(uint32_t));
+    for (size_t i = 0; i < num_samples; i++) {
+        size_t offset = i * CC3XX_TRNG_WORDS_PER_SAMPLE;
+
+        err = cc3xx_lowlevel_trng_get_random(entropy + offset,
+                                             CC3XX_TRNG_WORDS_PER_SAMPLE);
         if (err != CC3XX_ERR_SUCCESS) {
             goto cleanup;
         }
-        num_words += sizeof(P_CC3XX->rng.ehr_data) / sizeof(uint32_t);
+
+#if defined(CC3XX_CONFIG_RNG_CONTINUOUS_HEALTH_TESTS_ENABLE)
+        if (g_trng_tests.continuous) {
+            err = continuous_health_test(entropy + offset,
+                                         CC3XX_TRNG_WORDS_PER_SAMPLE * sizeof(uint32_t),
+                                         &g_trng_tests);
+            if (err != CC3XX_ERR_SUCCESS) {
+               goto cleanup;
+            }
+        }
+#endif /* CC3XX_CONFIG_RNG_CONTINUOUS_HEALTH_TESTS_ENABLE */
     }
 
 cleanup:
-    trng_finish();
+    cc3xx_lowlevel_trng_finish();
 
     return err;
 }
