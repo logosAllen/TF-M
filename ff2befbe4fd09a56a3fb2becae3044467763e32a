@@ -22,6 +22,30 @@
       },
       "revId": "ff2befbe4fd09a56a3fb2becae3044467763e32a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "055cbc54_31b34e3d",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bl1_2_provisioning.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-16T07:29:44Z",
+      "side": 1,
+      "message": "I am using the standard function signature from `tfm_plat_provisioning.c` so it needs to match that",
+      "parentUuid": "ebb4f1d0_b8e6f320",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 3
+      },
+      "revId": "ff2befbe4fd09a56a3fb2becae3044467763e32a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
