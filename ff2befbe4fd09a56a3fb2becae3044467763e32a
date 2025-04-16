@@ -94,6 +94,30 @@
       },
       "revId": "ff2befbe4fd09a56a3fb2becae3044467763e32a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53f77122_a31282f4",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bl1_2_provisioning.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-16T08:59:24Z",
+      "side": 1,
+      "message": "Was just chatting to Raef about that, yes it\u0027s something to consider",
+      "parentUuid": "987762e2_e6e4af56",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 3
+      },
+      "revId": "ff2befbe4fd09a56a3fb2becae3044467763e32a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
