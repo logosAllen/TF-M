@@ -16,6 +16,24 @@
       "message": "This patch isn\u0027t an acceptable cherry-pick, since it moves the secret values unpacking location outside the TRAM which is a security risk. I think in the stack you\u0027ve picked this from there was a later patch which undid a lot of these changes",
       "revId": "4b81420be896ac2b8bff3ed7fbd4e4dedad7930d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8709809c_ceed5648",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-16T09:01:26Z",
+      "side": 1,
+      "message": "Fair enough, this is what I can see they do on the Phoenix patch stack currently. But let me rework this based on your suggestion in the previous patch",
+      "parentUuid": "556c25a5_bcdc4ebb",
+      "revId": "4b81420be896ac2b8bff3ed7fbd4e4dedad7930d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
