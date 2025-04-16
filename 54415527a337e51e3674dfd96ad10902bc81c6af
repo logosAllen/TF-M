@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "982169e1_66e5a7c1",
+        "filename": "platform/ext/target/arm/rse/common/otp_lcm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-04-16T09:05:56Z",
+      "side": 1,
+      "message": "Hmm, might instead be better to have the crypto service init be a bit smarter, since we _definitely_ don\u0027t want to do doing things like allowing images to be verified with an apparently-valid all-zero DM ROTPK.\n\nI think the changes we need are `thin_psa_crypto_core.c:122` and `tfm_builtin_key_loader` to `continue` instead of erroring out - this should be safe because in both case there\u0027s a validity field in the key struct we\u0027re loading so it\u0027ll then return an error when the key is attempted to be used",
+      "parentUuid": "e559abec_18a4d6a8",
+      "range": {
+        "startLine": 460,
+        "startChar": 0,
+        "endLine": 465,
+        "endChar": 6
+      },
+      "revId": "54415527a337e51e3674dfd96ad10902bc81c6af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "697bf293_ed975ec0",
         "filename": "platform/ext/target/arm/rse/common/provisioning/bl1_provisioning.c",
         "patchSetId": 4
