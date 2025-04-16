@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6102eb0a_18474e42",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bl1_2_provisioning.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-04-16T09:00:53Z",
+      "side": 1,
+      "message": "Duplicating this file just for these changes worries me in terms of maintenance. Could we extract the common parts into a separate file, just leaving the definitions of `tfm_plat_provisioning_perform` in the separate bl1_1 and bl1_2 files?",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 2
+      },
+      "revId": "533be5677f44f6f50237f371e9dc127c08e97c7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
