@@ -22,6 +22,30 @@
       },
       "revId": "533be5677f44f6f50237f371e9dc127c08e97c7e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e138b46_71dd2967",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bl1_2_provisioning.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-16T12:21:03Z",
+      "side": 1,
+      "message": "Yes I agree in principle (and in one of my initial patch sets, I did indeed split this out). The reason for not doing so in this case is that bl1_1 and bl1_2 provisioning will diverge somewhat when I introduce the runtime provisioning. Having said that, we can easily split out the key setup function and that\u0027s probably worthwhile",
+      "parentUuid": "6102eb0a_18474e42",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 2
+      },
+      "revId": "533be5677f44f6f50237f371e9dc127c08e97c7e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
