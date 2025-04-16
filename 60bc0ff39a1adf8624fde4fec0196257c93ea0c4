@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f360733b_70f3e059",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/host_flash_atu.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-16T21:20:43Z",
+      "side": 1,
+      "message": "Can you remove the indentation before #ifdef and #else?",
+      "range": {
+        "startLine": 509,
+        "startChar": 0,
+        "endLine": 509,
+        "endChar": 4
+      },
+      "revId": "60bc0ff39a1adf8624fde4fec0196257c93ea0c4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}

@@ -95,6 +95,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1b95f0c_836898ba",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/fwu_metadata.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-16T21:20:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79a25dcd_7c6f3431",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 29
+      },
+      "revId": "4b5e113ee4b0bb59352afd5fc2ea0bf5529444af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "946d6391_7233db73",
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "I agree, following the naming pattern here is unpleasant to the eyes.",
       "parentUuid": "946d6391_7233db73",
+      "range": {
+        "startLine": 46,
+        "startChar": 7,
+        "endLine": 46,
+        "endChar": 35
+      },
+      "revId": "4b5e113ee4b0bb59352afd5fc2ea0bf5529444af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d16a0a92_d87d7187",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/fwu_metadata.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-16T21:20:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6da29c83_3e8aec31",
       "range": {
         "startLine": 46,
         "startChar": 7,
@@ -212,6 +260,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edd0df1e_10c4783c",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/fwu_metadata.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-16T21:20:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5931978a_88138a50",
+      "revId": "4b5e113ee4b0bb59352afd5fc2ea0bf5529444af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2917570_c0da9b6d",
@@ -243,6 +309,24 @@
       "side": 1,
       "message": "Not necessary, it is removed.",
       "parentUuid": "b2917570_c0da9b6d",
+      "revId": "4b5e113ee4b0bb59352afd5fc2ea0bf5529444af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "713760ec_d5a95b59",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/fwu_metadata.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-16T21:20:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddd711a6_23daed41",
       "revId": "4b5e113ee4b0bb59352afd5fc2ea0bf5529444af",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -505,6 +589,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45f94bc5_9a0c0c93",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/fwu_metadata.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-16T21:20:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e4bbd23_f257e50c",
+      "revId": "4b5e113ee4b0bb59352afd5fc2ea0bf5529444af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3aa93b99_82001f0c",
@@ -536,6 +638,24 @@
       "side": 1,
       "message": "Yes, I agree. I have added img_entry to the firmware store descriptor, so there is no need for the juggling with entries anymore.",
       "parentUuid": "3aa93b99_82001f0c",
+      "revId": "4b5e113ee4b0bb59352afd5fc2ea0bf5529444af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "731cf2d2_26b86f78",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/fwu_metadata.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-16T21:20:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea9c8e8e_a813cb8d",
       "revId": "4b5e113ee4b0bb59352afd5fc2ea0bf5529444af",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -575,6 +695,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "593ad22e_f1392f6c",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/fwu_metadata.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-16T21:20:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29523724_3b100d01",
+      "revId": "4b5e113ee4b0bb59352afd5fc2ea0bf5529444af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68f34a99_e40f61b2",
@@ -606,6 +744,24 @@
       "side": 1,
       "message": "I was copying the metadata pattern from previous functions. It is now removed.",
       "parentUuid": "68f34a99_e40f61b2",
+      "revId": "4b5e113ee4b0bb59352afd5fc2ea0bf5529444af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25133b72_cac30323",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/fwu_metadata.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-16T21:20:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "612da552_2b4854d9",
       "revId": "4b5e113ee4b0bb59352afd5fc2ea0bf5529444af",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -647,6 +803,30 @@
       "side": 1,
       "message": "I wanted the function to return with error, if no image was found with the selected type_uuid. It can however be handled by the caller as well.",
       "parentUuid": "0202b134_fa34f38b",
+      "range": {
+        "startLine": 416,
+        "startChar": 0,
+        "endLine": 416,
+        "endChar": 16
+      },
+      "revId": "4b5e113ee4b0bb59352afd5fc2ea0bf5529444af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db0570b7_d41e0092",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/fwu_metadata.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-16T21:20:43Z",
+      "side": 1,
+      "message": "Hmmm, even if no image is found, should it still execute line 384? The rc will be overridden by line 384 output.\n\nCould it be optimized by\n\n- Moving rc \u003d -1 out of the loop.\n- Removing rc in line 384\n\n  ```\n  if (atu_uninitialize_region(\u0026ATU_DEV_S, RSE_ATU_REGION_TEMP_SLOT) !\u003d\n      ATU_ERR_NONE) {\n      return -1;\n  }\n  ```",
+      "parentUuid": "0c614609_9b932f99",
       "range": {
         "startLine": 416,
         "startChar": 0,
@@ -882,6 +1062,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42f04e88_777820f3",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/gpt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-16T21:20:43Z",
+      "side": 1,
+      "message": "Hmmm, I notice that you assign entry[2] in the function calling gpt_get_list_entry_by_type_uuid(). Does it mean that only 2 entries have the expected type uuid?\n\nIf so, does it make sense to implement the output parameter as entries[2] and get rid of num_entries?",
+      "parentUuid": "1275a4ef_3f64ec06",
+      "revId": "4b5e113ee4b0bb59352afd5fc2ea0bf5529444af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60dec58c_be0520a8",
         "filename": "platform/ext/target/arm/rse/common/fip_parser/host_flash_atu.c",
         "patchSetId": 1
@@ -911,6 +1109,24 @@
       "side": 1,
       "message": "I removed the check because the actual uuid was not passed to this function, only local variables were compared. I left these lines in by mistake. I removed them to, because I don\u0027t think those are needed in this form.",
       "parentUuid": "60dec58c_be0520a8",
+      "revId": "4b5e113ee4b0bb59352afd5fc2ea0bf5529444af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e0abc10_318953e3",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/host_flash_atu.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-16T21:20:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d647e43_2d6fd550",
       "revId": "4b5e113ee4b0bb59352afd5fc2ea0bf5529444af",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
