@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "223358b1_77be30b9",
+        "filename": "platform/ext/target/arm/rse/common/bl2/create_xip_tables.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-04-16T08:40:48Z",
+      "side": 1,
+      "message": "Might be simpler to remove the LCS from the XIP table key derivation for the time being. We need to update that code anyway so it can vary per-subplatform, and I suspect most subplatforms won\u0027t choose to LCS-lock the key (which is only a defence-in-depth measure)",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 2
+      },
+      "revId": "54415527a337e51e3674dfd96ad10902bc81c6af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0104a48d_fe9d22c3",
+        "filename": "platform/ext/target/arm/rse/common/otp_lcm.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-04-16T08:40:48Z",
+      "side": 1,
+      "message": "Isn\u0027t the case where the DM ROTPK doesn\u0027t exist caught by `otp_mapping_is_valid` in `tfm_plat_otp_read`? I\u0027d have expected that to be enough (and therefore poulate_dm_rotpk_info to not be needed here)",
+      "range": {
+        "startLine": 460,
+        "startChar": 0,
+        "endLine": 465,
+        "endChar": 6
+      },
+      "revId": "54415527a337e51e3674dfd96ad10902bc81c6af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "697bf293_ed975ec0",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bl1_provisioning.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-04-16T08:40:48Z",
+      "side": 1,
+      "message": "The side-effect of doing this here is that we don\u0027t get the check to see if a provisioning bundle is pending, which could be an issue when doing the \"reset to bl1_1\" handling.\n\nI think instead we want to rewrite `tfm_plat_provisioning_perform` so that there\u0027s a path through where we check if a message exists in the SRAM, and then have an ifdefed return in DM LCS in the case where a message isn\u0027t",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 2
+      },
+      "revId": "54415527a337e51e3674dfd96ad10902bc81c6af",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
