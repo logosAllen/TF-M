@@ -105,3 +105,11 @@ FIH_SUCCESS
 blob_provisioning_finished
 blob_handling_status_report_continue
 blob_handling_status_report_error
+Image*ARM_LIB_STACK*
+Image*ARM_LIB_HEAP*
+__HeapBase
+__HeapLimit
+__heap_limit
+__heap_size__
+__msp_stack_size__
+__stack
