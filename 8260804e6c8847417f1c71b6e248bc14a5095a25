@@ -46,6 +46,30 @@
       },
       "revId": "8260804e6c8847417f1c71b6e248bc14a5095a25",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4c498ac_012254b7",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bl1_provisioning.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-04-17T08:33:07Z",
+      "side": 1,
+      "message": "ah, so the return type for tfm_plat_provisioning_is_required should be a bool, not an integer, should it?",
+      "parentUuid": "067ed02a_9e6a9dd5",
+      "range": {
+        "startLine": 99,
+        "startChar": 15,
+        "endLine": 99,
+        "endChar": 20
+      },
+      "revId": "8260804e6c8847417f1c71b6e248bc14a5095a25",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ],
   "submitRequirementResults": []
