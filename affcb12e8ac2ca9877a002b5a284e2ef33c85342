@@ -33,6 +33,24 @@
       "message": "Seems there is missing /. Could it be changes as\n:doc:`MAX32657. \u003c/platform/adi/max32657/README\u003e`\n\nTo it be linked with release file.\n\nREADME.rst file exist under platform/adi/max32657 folder.",
       "revId": "affcb12e8ac2ca9877a002b5a284e2ef33c85342",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82583b86_107a28e7",
+        "filename": "docs/releases/2.1.2.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-04-17T11:45:37Z",
+      "side": 1,
+      "message": "ah yes I found it now. This could be also fixed by just removing the first \"/\" slash",
+      "parentUuid": "b41f193f_33a29810",
+      "revId": "affcb12e8ac2ca9877a002b5a284e2ef33c85342",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
