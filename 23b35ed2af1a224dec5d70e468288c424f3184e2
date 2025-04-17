@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0ac0d53_2c27c29e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-17T16:34:07Z",
+      "side": 1,
+      "message": "Fair point",
+      "parentUuid": "0b810907_51a2131f",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 46
+      },
+      "revId": "23b35ed2af1a224dec5d70e468288c424f3184e2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e27c15ee_b023f642",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-17T16:12:44Z",
       "side": 1,
       "message": "can this not be done in the patch for persistent data - or a separate one?",
+      "range": {
+        "startLine": 10,
+        "startChar": 28,
+        "endLine": 12,
+        "endChar": 55
+      },
+      "revId": "23b35ed2af1a224dec5d70e468288c424f3184e2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dc25baf_1444e5f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-17T16:34:07Z",
+      "side": 1,
+      "message": "You\u0027re right, that would be better",
+      "parentUuid": "e27c15ee_b023f642",
       "range": {
         "startLine": 10,
         "startChar": 28,
