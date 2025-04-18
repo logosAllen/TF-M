@@ -16,6 +16,24 @@
       "message": "That\u0027s why I\u0027d prefer to force enums to 32-bit size by having a max value of UINT32_MAX...",
       "revId": "22a91d0e9d79af1bab963c72a8231c537ab8c808",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80e7faee_99ed17e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-18T08:22:47Z",
+      "side": 1,
+      "message": "Yes, I agree - we could remove `-fshort-enum` as that is the only thing forcing enums to be smaller that 32 bit, but I guess in general that\u0027s ok. If we add a force UINT32_MAX in this case, the enum will end up being 64 bit as it contains negative numbers so it\u0027s a bit trickier in this case, which is why I went with this approach",
+      "parentUuid": "0a5f5ac3_ecda8b07",
+      "revId": "22a91d0e9d79af1bab963c72a8231c537ab8c808",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
