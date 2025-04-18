@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d1bad35_b6b700de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-04-18T20:08:25Z",
+      "side": 1,
+      "message": "This follows the similar fix that was done to re-enable ADAC on Musca-B1: \n```\nhttps://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/31426/10/platform/ext/target/arm/musca_b1/CMakeLists.txt\n```\nMusca-B1 ADAC enabled was manually verified by the TF-M team at the time, please double check the same on CS1K for this patch.",
+      "revId": "0148516806191e4dd71917816cda795483be213d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
