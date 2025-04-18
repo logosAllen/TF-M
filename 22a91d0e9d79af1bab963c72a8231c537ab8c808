@@ -34,6 +34,24 @@
       "parentUuid": "0a5f5ac3_ecda8b07",
       "revId": "22a91d0e9d79af1bab963c72a8231c537ab8c808",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "827d43d7_deef65de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-04-18T20:31:02Z",
+      "side": 1,
+      "message": "ok, I guess INT32_MAX would work then? I prefer forcing in code because you can\u0027t always rely on the integrators setting compiler options as expected...",
+      "parentUuid": "80e7faee_99ed17e6",
+      "revId": "22a91d0e9d79af1bab963c72a8231c537ab8c808",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
