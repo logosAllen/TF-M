@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62a06c38_b8d1024f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-22T23:01:32Z",
+      "side": 1,
+      "message": "I\u0027m a bit concerned by the `mailbox_clean()`.\nIn IPC model, the reply routine is async to reception routine. When `mailbox_clean()` rejects ongoing requests, it might cause conflict.\n\nCould it be implemented in a more soft way?\nFor example, `tfm_inter_core_comm_disable()` can set a \"clean\" flag, block all the empty slots and exit.\nLater when each time a mailbox slot is completed, mailbox blocks that slot. When all the slots ends, performs the actual disable operation.",
+      "revId": "f2cff10fec8ba84373bc979e1e90ecb6ec8621a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f66dede_75aac36c",
