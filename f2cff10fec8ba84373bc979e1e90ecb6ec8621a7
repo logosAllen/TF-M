@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c1e5765_9991064e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-04-23T08:22:28Z",
+      "side": 1,
+      "message": "I have only done a coarse review and a build attempt for RSE.\nI plan to test this on RSE soon - please allow me a few days.\n\nAll-in-all it\u0027s a good addition, thanks!\nI\u0027m sure we\u0027ll go back to mailbox_clean() and see if there are corner cases.\n\nThanks!",
+      "revId": "f2cff10fec8ba84373bc979e1e90ecb6ec8621a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f66dede_75aac36c",
         "filename": "platform/ext/target/arm/corstone1000/rse_comms/rse_comms.c",
         "patchSetId": 3
@@ -36,6 +53,52 @@
         "startChar": 8,
         "endLine": 169,
         "endChar": 34
+      },
+      "revId": "f2cff10fec8ba84373bc979e1e90ecb6ec8621a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fb4ea72_fb88d4e3",
+        "filename": "platform/include/tfm_hal_mailbox.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-04-23T08:22:28Z",
+      "side": 1,
+      "message": "this seems to be missing for rse_comms/tfm_hal_mailbox.c",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 30
+      },
+      "revId": "f2cff10fec8ba84373bc979e1e90ecb6ec8621a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a136a1a_96fd6f64",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-04-23T08:22:28Z",
+      "side": 1,
+      "message": "I think we need to provide a bit of description of each state - somewhere.\n\nIIUC the state machine is fairly simple (great!), in a way that there aren\u0027t many possible combinations b/w states, but rather a fixed sequence:\nSTART -\u003e RUN -\u003e LINK_EST -\u003e RUN -\u003e LINK_EST etc..\n\nWith this change we add:\n - mailbox_disable_interrupts\n - tfm_inter_core_comm_disable\nto move from LINK_EST state to RUN state\n\nAlso I\u0027d suggest a better renaming, something like:\nNS_AGENT_MBOX_STATE_START,\nNS_AGENT_MBOX_STATE_CORE_RUNNING\nNS_AGENT_MBOX_STATE_LINK_ESTABLISHED\nor similar..",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 20
       },
       "revId": "f2cff10fec8ba84373bc979e1e90ecb6ec8621a7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
@@ -112,6 +175,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8cfd4fcb_27c584c5",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-04-23T08:22:28Z",
+      "side": 1,
+      "message": "ERROR_UNPRIV_RAW\nprobably a rebase will do",
+      "range": {
+        "startLine": 48,
+        "startChar": 16,
+        "endLine": 48,
+        "endChar": 26
+      },
+      "revId": "f2cff10fec8ba84373bc979e1e90ecb6ec8621a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "92b3d253_7e59075c",
         "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
         "patchSetId": 3
@@ -170,6 +256,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58205f25_c404393e",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-04-23T08:22:28Z",
+      "side": 1,
+      "message": "status return check missing",
+      "range": {
+        "startLine": 124,
+        "startChar": 12,
+        "endLine": 124,
+        "endChar": 19
+      },
+      "revId": "f2cff10fec8ba84373bc979e1e90ecb6ec8621a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9d92a93_617178b9",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-04-23T08:22:28Z",
+      "side": 1,
+      "message": "would consider making this global and reduce the effort of passing its reference around..",
+      "range": {
+        "startLine": 126,
+        "startChar": 30,
+        "endLine": 126,
+        "endChar": 35
+      },
+      "revId": "f2cff10fec8ba84373bc979e1e90ecb6ec8621a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc8ccf6d_0218df32",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-04-23T08:22:28Z",
+      "side": 1,
+      "message": "are we not replying back?",
+      "range": {
+        "startLine": 126,
+        "startChar": 12,
+        "endLine": 126,
+        "endChar": 28
+      },
+      "revId": "f2cff10fec8ba84373bc979e1e90ecb6ec8621a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba77c212_b5ac2802",
         "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
         "patchSetId": 3
@@ -209,6 +364,53 @@
         "startChar": 0,
         "endLine": 127,
         "endChar": 1
+      },
+      "revId": "f2cff10fec8ba84373bc979e1e90ecb6ec8621a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fa31e96_dcdc7862",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-04-23T08:22:28Z",
+      "side": 1,
+      "message": "yes that looks like to be the case",
+      "parentUuid": "ba77c212_b5ac2802",
+      "range": {
+        "startLine": 127,
+        "startChar": 1,
+        "endLine": 127,
+        "endChar": 2
+      },
+      "revId": "f2cff10fec8ba84373bc979e1e90ecb6ec8621a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f54ecc9_77328a9e",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/tfm_spe_mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-04-23T08:22:28Z",
+      "side": 1,
+      "message": "assert()",
+      "range": {
+        "startLine": 440,
+        "startChar": 4,
+        "endLine": 440,
+        "endChar": 14
       },
       "revId": "f2cff10fec8ba84373bc979e1e90ecb6ec8621a7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
@@ -278,6 +480,30 @@
       "writtenOn": "2025-04-22T22:34:18Z",
       "side": 1,
       "message": "just out of curiosity: who will call these functions?",
+      "range": {
+        "startLine": 16,
+        "startChar": 13,
+        "endLine": 16,
+        "endChar": 34
+      },
+      "revId": "f2cff10fec8ba84373bc979e1e90ecb6ec8621a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "752fe549_8265c88d",
+        "filename": "secure_fw/spm/core/ns_agent_mailbox_interface.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-04-23T08:22:28Z",
+      "side": 1,
+      "message": "probably those interfaces will be installed for NS? Just a guess by looking at the psa_call params..\n\nWould it be better - simpler - to advertise the msg types allowed for that service and let the NS implementation do the call and/or the wrapper? Just to say that if we remove all this we reduce code confusion on the S-side and we explicitly describe the allowed msg types instead. What do you think?",
+      "parentUuid": "eeaba045_ed5026a0",
       "range": {
         "startLine": 16,
         "startChar": 13,
