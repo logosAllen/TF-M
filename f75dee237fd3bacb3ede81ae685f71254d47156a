@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "519fdbfd_50defff5",
+        "filename": "platform/ext/target/arm/rse/common/rse_persistent_data.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-04-23T09:07:39Z",
+      "side": 1,
+      "message": "These aren\u0027t usually used in TF-M (as they\u0027re not part of the spec, and so compiler support is an issue). Likely better to just add a runtime assert to the function since it\u0027ll get compiled out in release builds anyway",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 14
+      },
+      "revId": "f75dee237fd3bacb3ede81ae685f71254d47156a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
