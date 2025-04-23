@@ -219,6 +219,16 @@ static inline uint32_t round_up(uint32_t num, uint32_t boundary)
     return (num + boundary - 1) - ((num + boundary - 1) % boundary);
 }
 
+static inline uint32_t mul_u32_sat(uint32_t a, uint32_t b) {
+    uint64_t product = (uint64_t)a * (uint64_t)b;
+
+    if (product > UINT32_MAX) {
+        return UINT32_MAX;
+    }
+
+    return (uint32_t)product;
+}
+
 /* Define a function pointer to associate to generator functions for
  * enum cc3xx_rng_quality_t that supports buffering random values
  */
@@ -380,11 +390,23 @@ static cc3xx_err_t trng_get_random(uint32_t *buf, size_t word_count)
         if (P_CC3XX->rng.rng_isr & 0xEU) {
             /* At least one test has failed, the buffer contents aren't random */
 
+            /* Disable random source before resetting the bit counter */
+            P_CC3XX->rng.rnd_source_enable = 0x0U;
+
             /* Reset EHR registers */
             P_CC3XX->rng.rst_bits_counter = 0x1U;
 
-            /* Clear the interrupt bits to restart generator */
+            /* Clear the interrupt bits */
             P_CC3XX->rng.rng_icr = 0x3FU;
+
+            /* Increase the sample count */
+            g_trng_config.rosc.subsampling_rate =
+                    mul_u32_sat(g_trng_config.rosc.subsampling_rate, 2);
+
+            /* Restart TRNG */
+            trng_init(g_trng_config.rosc.id,
+                      g_trng_config.rosc.subsampling_rate,
+                      g_trng_config.debug_control);
 
             attempt_count++;
         }
