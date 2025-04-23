@@ -46,6 +46,30 @@
       },
       "revId": "f75dee237fd3bacb3ede81ae685f71254d47156a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe59f13b_65fd63c4",
+        "filename": "platform/ext/target/arm/rse/common/rse_persistent_data.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-04-23T09:38:52Z",
+      "side": 1,
+      "message": "To be honest I\u0027ve definitely wanted a static_assert in the past, I guess the main upside is that we\u0027re not contributing code to debug builds. Should probably get consensus with the team/community before adding it though I think",
+      "parentUuid": "192046d9_ef46b46e",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 14
+      },
+      "revId": "f75dee237fd3bacb3ede81ae685f71254d47156a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
