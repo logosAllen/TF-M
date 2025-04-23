@@ -16,6 +16,24 @@
       "message": "I\u0027m not entirely sure that we need these - the DCSU is already set-up to handle messages asynchronously (if required) via an interrupt handler plumbed into `dcsu_handle_rx_command`\n\nTo be concrete about the two cases:\n1. In BL1_1 with boot in DM enabled, I don\u0027t think we want to even poll for messages, since we\u0027ll do that in BL1_2 if it\u0027s started. The exception might be if the BL1_2 load fails and we want to be able to handle an ADAC debug blob (same concept as BL1_2 calling it in the boot_recovery handler. So there\u0027s no real usecase for non-blocking mode here\n2. In the runtime, I think all we need to do is to have runtime_provisioning_hal_process_message directly call into dcsu_handle_tx_response. Does this not work in practice?",
       "revId": "c32df2211e647911ae0f888d95934d396cd44402",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38e100ba_b8125421",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-23T09:40:50Z",
+      "side": 1,
+      "message": "Yes, indeed - BL1_1 and BL1_2 won\u0027t use the non blocking functions, they will only be used by the runtime. We still need a non-blocking signal ready command as we have to do that in the runtime and I wanted to keep the provisioning comms layering as it would be easier going forward. IMO, it\u0027s also cleaner to define these functions. The provisioning comms layer also lets us abstract some of the ways that the ways that the driver handles commands - for example checking for either a TX or RX command and handling them appropriately",
+      "parentUuid": "5ea437b0_335fdf64",
+      "revId": "c32df2211e647911ae0f888d95934d396cd44402",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
