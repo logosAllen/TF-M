@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae1a6913_a9b56900",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-23T19:35:41Z",
+      "side": 1,
+      "message": "Overall it performs the same checks:\n- base and limit both \u003c 0\n- limit \u003e\u003d base\n- no overlap among client ID ranges of SPs\n\nI also added more checks since those values in manifest have no types.\nThose additional checks mainly verify whether those values are located in 32-bit negative value range.",
+      "parentUuid": "3bf9c3c5_c93d38de",
+      "range": {
+        "startLine": 13,
+        "startChar": 31,
+        "endLine": 13,
+        "endChar": 32
+      },
+      "revId": "7d00dc6f8277f696a658fa2cc76cfaa1ae804eb4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "22ddf0a5_b1143b11",
@@ -135,6 +159,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1954949e_7a507079",
+        "filename": "tools/templates/partition_load_info.template",
+        "patchSetId": 11
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-23T19:35:41Z",
+      "side": 1,
+      "message": "I could take a try. Thanks.",
+      "parentUuid": "b6d5a330_6c1a32b5",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 115
+      },
+      "revId": "7d00dc6f8277f696a658fa2cc76cfaa1ae804eb4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f102569e_a73bdd7a",
         "filename": "tools/tfm_parse_manifest_list.py",
         "patchSetId": 11
@@ -146,6 +194,30 @@
       "writtenOn": "2025-04-03T08:18:28Z",
       "side": 1,
       "message": "probably better in the commit msg rather than here, feel free to ignore",
+      "range": {
+        "startLine": 771,
+        "startChar": 4,
+        "endLine": 772,
+        "endChar": 14
+      },
+      "revId": "7d00dc6f8277f696a658fa2cc76cfaa1ae804eb4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ef61472_a5e758cc",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-23T19:35:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f102569e_a73bdd7a",
       "range": {
         "startLine": 771,
         "startChar": 4,
@@ -169,6 +241,30 @@
       "writtenOn": "2025-04-03T08:18:28Z",
       "side": 1,
       "message": "I got confused initially by these names..\n\nI think we should make more explicit that those are for the manifest and not runtime functions. How about renaming those to\n\nmanifest_ns_agent_client_id_validate\nmanifest_irq_client_id_validate\nor similar?\n\nSame for client_id_validate if possible at all.",
+      "range": {
+        "startLine": 775,
+        "startChar": 17,
+        "endLine": 775,
+        "endChar": 44
+      },
+      "revId": "7d00dc6f8277f696a658fa2cc76cfaa1ae804eb4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2ad1fb4_5230653c",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-23T19:35:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "90e56526_881226dd",
       "range": {
         "startLine": 775,
         "startChar": 17,
