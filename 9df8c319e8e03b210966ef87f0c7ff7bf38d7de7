@@ -235,6 +235,30 @@
       },
       "revId": "9df8c319e8e03b210966ef87f0c7ff7bf38d7de7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9953360_7c8a2213",
+        "filename": "platform/ext/target/arm/rse/common/partition/region_defs.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-23T10:38:03Z",
+      "side": 1,
+      "message": "We could easily move it to use the persistent data, just by sticking a buffer in the persistent data structure and then calling the fetch functions to get that address. We could also easily split that between any of the different partitions that are currently in the shared data handling. IMO that would be much easier and would allow us to establish a common framework for sharing data between resets and boot stages so we could remove a lot of macros defining addresses for each of these section\n\nCan you point me towards the temporary BL1_1 stack in VM0? I haven\u0027t seen that before. That would potentially be an issue with the runtime buffer",
+      "parentUuid": "bad08d37_784c8845",
+      "range": {
+        "startLine": 302,
+        "startChar": 54,
+        "endLine": 302,
+        "endChar": 79
+      },
+      "revId": "9df8c319e8e03b210966ef87f0c7ff7bf38d7de7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
