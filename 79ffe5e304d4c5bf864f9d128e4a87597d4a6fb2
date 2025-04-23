@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19fd9026_ce96d9d3",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/gpt.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2025-04-23T09:23:33Z",
+      "side": 1,
+      "message": "if \"list_entry_size \u003c sizeof(gpt_entry_t)\" is a valid scenario, then list_entry_size should be read here.\nIf they shouldn\u0027t be different, then \u003d\u003d should be checked at #140.\nSame applies for the gpt_get_list_entry_by_type_uuid function below.",
+      "range": {
+        "startLine": 154,
+        "startChar": 37,
+        "endLine": 154,
+        "endChar": 56
+      },
+      "revId": "79ffe5e304d4c5bf864f9d128e4a87597d4a6fb2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79e49305_b3f6b948",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/gpt.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2025-04-23T09:23:33Z",
+      "side": 1,
+      "message": "NIT: I think \u0027max_entries\u0027 would more properly aling with it\u0027s pair \u0027num_entries\u0027",
+      "range": {
+        "startLine": 157,
+        "startChar": 60,
+        "endLine": 157,
+        "endChar": 73
+      },
+      "revId": "79ffe5e304d4c5bf864f9d128e4a87597d4a6fb2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45793374_9980148f",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/gpt.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2025-04-23T09:23:33Z",
+      "side": 1,
+      "message": "NIT: I would use \u0027entries\u0027 to emphasize it can be a list",
+      "range": {
+        "startLine": 159,
+        "startChar": 65,
+        "endLine": 159,
+        "endChar": 70
+      },
+      "revId": "79ffe5e304d4c5bf864f9d128e4a87597d4a6fb2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f7a2371_27267eca",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/host_flash_atu.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2025-04-23T09:23:33Z",
+      "side": 1,
+      "message": "This is not in the c implementation",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 36
+      },
+      "revId": "79ffe5e304d4c5bf864f9d128e4a87597d4a6fb2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
