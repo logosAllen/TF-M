@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9bdc6b9_425069fd",
+        "filename": "platform/ext/target/arm/rse/common/partition/region_defs.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-23T08:57:13Z",
+      "side": 1,
+      "message": "Sure, happy to make the change. But I don\u0027t see how it makes masses of difference. Fixed addresses are important when we need to load the binary into a specific location, but in this case both BL1_2 and the proivisioning code are loaded by the ROM and therefore the only thing that matters is whether it knows the location. Or am I missing something here?",
+      "parentUuid": "23b31fab_aa0d1ebc",
+      "range": {
+        "startLine": 299,
+        "startChar": 8,
+        "endLine": 299,
+        "endChar": 38
+      },
+      "revId": "9df8c319e8e03b210966ef87f0c7ff7bf38d7de7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23fe8ad1_7bb46576",
         "filename": "platform/ext/target/arm/rse/common/partition/region_defs.h",
         "patchSetId": 6
