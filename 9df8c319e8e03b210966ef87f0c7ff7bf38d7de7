@@ -211,6 +211,30 @@
       },
       "revId": "9df8c319e8e03b210966ef87f0c7ff7bf38d7de7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bad08d37_784c8845",
+        "filename": "platform/ext/target/arm/rse/common/partition/region_defs.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-04-23T09:46:59Z",
+      "side": 1,
+      "message": "Yeah we could, but it\u0027s set up to take a RAW address so wouldn\u0027t work neatly with the persistent data as it currently exists.\n\nAfter some though, I think that overlapping it with the temporary stack we use in BL1_1 at the start of VM0 might be a good idea. We don\u0027t mind it being overwritten on cold reset since it should be cleared anyway in that case, and it means we can easily prevent the runtime overlapping with that memory which I suspect will be useful when we start looking at suspend/resume (we might need to leave a tiny allocation in there in the warm reset case, but not the whole thing). It also prevents the SPM from allocating the runtime provisioning partition buffer inside the temporary stack, which would cause it to not work after reset.",
+      "parentUuid": "e8bc1302_b5093461",
+      "range": {
+        "startLine": 302,
+        "startChar": 54,
+        "endLine": 302,
+        "endChar": 79
+      },
+      "revId": "9df8c319e8e03b210966ef87f0c7ff7bf38d7de7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
