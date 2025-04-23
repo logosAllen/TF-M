@@ -380,11 +380,23 @@ static cc3xx_err_t trng_get_random(uint32_t *buf, size_t word_count)
         if (P_CC3XX->rng.rng_isr & 0xEU) {
             /* At least one test has failed, the buffer contents aren't random */
 
+            /* Disable random source before resetting the bit counter */
+            P_CC3XX->rng.rnd_source_enable = 0x0U;
+
             /* Reset EHR registers */
             P_CC3XX->rng.rst_bits_counter = 0x1U;
 
-            /* Clear the interrupt bits to restart generator */
+            /* Clear the interrupt bits */
             P_CC3XX->rng.rng_icr = 0x3FU;
+
+            /* Increase the sample count */
+            g_trng_config.rosc.subsampling_rate +=
+                            CC3XX_CONFIG_RNG_SUBSAMPLING_RATE_STEP;
+
+            /* Restart TRNG */
+            trng_init(g_trng_config.rosc.id,
+                      g_trng_config.rosc.subsampling_rate,
+                      g_trng_config.debug_control);
 
             attempt_count++;
         }
