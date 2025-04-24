@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34a74bf4_92ddd90a",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/gpt.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2025-04-24T09:48:18Z",
+      "side": 1,
+      "message": "As far as I understand, list_entry_size cannot be smaller than 128bytes. So the check is valid I think.",
+      "parentUuid": "19fd9026_ce96d9d3",
+      "range": {
+        "startLine": 154,
+        "startChar": 37,
+        "endLine": 154,
+        "endChar": 56
+      },
+      "revId": "79ffe5e304d4c5bf864f9d128e4a87597d4a6fb2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "523ea8c2_b55a1f21",
         "filename": "platform/ext/target/arm/rse/common/fip_parser/gpt.h",
         "patchSetId": 4
@@ -84,6 +108,30 @@
       "writtenOn": "2025-04-24T09:44:54Z",
       "side": 1,
       "message": "Acknowledged",
+      "parentUuid": "523ea8c2_b55a1f21",
+      "range": {
+        "startLine": 125,
+        "startChar": 52,
+        "endLine": 125,
+        "endChar": 68
+      },
+      "revId": "79ffe5e304d4c5bf864f9d128e4a87597d4a6fb2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37ae13c6_213fe6a6",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/gpt.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2025-04-24T09:48:18Z",
+      "side": 1,
+      "message": "Remained here from a previous version. Removed.",
       "parentUuid": "523ea8c2_b55a1f21",
       "range": {
         "startLine": 125,
@@ -144,6 +192,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de73188d_15994063",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/gpt.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2025-04-24T09:48:18Z",
+      "side": 1,
+      "message": "Changed to uuid_t.",
+      "parentUuid": "476d7c1b_5f304596",
+      "range": {
+        "startLine": 155,
+        "startChar": 52,
+        "endLine": 155,
+        "endChar": 67
+      },
+      "revId": "79ffe5e304d4c5bf864f9d128e4a87597d4a6fb2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "79e49305_b3f6b948",
         "filename": "platform/ext/target/arm/rse/common/fip_parser/gpt.h",
         "patchSetId": 4
@@ -178,6 +250,30 @@
       "writtenOn": "2025-04-24T09:44:54Z",
       "side": 1,
       "message": "Acknowledged",
+      "parentUuid": "79e49305_b3f6b948",
+      "range": {
+        "startLine": 157,
+        "startChar": 60,
+        "endLine": 157,
+        "endChar": 73
+      },
+      "revId": "79ffe5e304d4c5bf864f9d128e4a87597d4a6fb2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "905fff39_127b0a68",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/gpt.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2025-04-24T09:48:18Z",
+      "side": 1,
+      "message": "Removed as per previous comment.",
       "parentUuid": "79e49305_b3f6b948",
       "range": {
         "startLine": 157,
@@ -238,6 +334,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "17022dd2_8b650eda",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/gpt.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2025-04-24T09:48:18Z",
+      "side": 1,
+      "message": "Renamed.",
+      "parentUuid": "45793374_9980148f",
+      "range": {
+        "startLine": 159,
+        "startChar": 65,
+        "endLine": 159,
+        "endChar": 70
+      },
+      "revId": "79ffe5e304d4c5bf864f9d128e4a87597d4a6fb2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f7a2371_27267eca",
         "filename": "platform/ext/target/arm/rse/common/fip_parser/host_flash_atu.h",
         "patchSetId": 4
@@ -272,6 +392,30 @@
       "writtenOn": "2025-04-24T09:44:54Z",
       "side": 1,
       "message": "Acknowledged",
+      "parentUuid": "8f7a2371_27267eca",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 36
+      },
+      "revId": "79ffe5e304d4c5bf864f9d128e4a87597d4a6fb2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a53491fa_052073ce",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/host_flash_atu.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2025-04-24T09:48:18Z",
+      "side": 1,
+      "message": "Removed.",
       "parentUuid": "8f7a2371_27267eca",
       "range": {
         "startLine": 68,
