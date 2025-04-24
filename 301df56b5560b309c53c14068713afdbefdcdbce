@@ -142,6 +142,30 @@
       },
       "revId": "301df56b5560b309c53c14068713afdbefdcdbce",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71dfc677_ccb95c0d",
+        "filename": "secure_fw/partitions/crypto/psa_driver_api/tfm_builtin_key_loader.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-24T10:53:36Z",
+      "side": 1,
+      "message": "Moved this to https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/37788/1?usp\u003drelated-change",
+      "parentUuid": "8718fc1d_97fd4c0a",
+      "range": {
+        "startLine": 221,
+        "startChar": 8,
+        "endLine": 222,
+        "endChar": 21
+      },
+      "revId": "301df56b5560b309c53c14068713afdbefdcdbce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
