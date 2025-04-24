@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "800dd165_90f33e32",
+        "filename": "secure_fw/partitions/crypto/psa_driver_api/tfm_builtin_key_loader.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-04-24T10:27:28Z",
+      "side": 1,
+      "message": "I wonder what is the impact of this on non-RSE platforms. Can we end up with invalid bits being loaded in a key and treated as a valid key?",
+      "range": {
+        "startLine": 221,
+        "startChar": 8,
+        "endLine": 222,
+        "endChar": 21
+      },
+      "revId": "301df56b5560b309c53c14068713afdbefdcdbce",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
