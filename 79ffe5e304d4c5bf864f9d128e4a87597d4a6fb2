@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "52f0d6f9_971f6065",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/gpt.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2025-04-24T09:44:54Z",
+      "side": 1,
+      "message": "I see this is now fixed on the below function but not in this.",
+      "parentUuid": "19fd9026_ce96d9d3",
+      "range": {
+        "startLine": 154,
+        "startChar": 37,
+        "endLine": 154,
+        "endChar": 56
+      },
+      "revId": "79ffe5e304d4c5bf864f9d128e4a87597d4a6fb2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "523ea8c2_b55a1f21",
         "filename": "platform/ext/target/arm/rse/common/fip_parser/gpt.h",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-23T19:19:39Z",
       "side": 1,
       "message": "Why this is struct efi_guid and not uuid_t? (or struct uuid)",
+      "range": {
+        "startLine": 125,
+        "startChar": 52,
+        "endLine": 125,
+        "endChar": 68
+      },
+      "revId": "79ffe5e304d4c5bf864f9d128e4a87597d4a6fb2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1472f55_2225b711",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/gpt.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2025-04-24T09:44:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "523ea8c2_b55a1f21",
       "range": {
         "startLine": 125,
         "startChar": 52,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa156ef5_049584de",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/gpt.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2025-04-24T09:44:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "476d7c1b_5f304596",
+      "range": {
+        "startLine": 155,
+        "startChar": 52,
+        "endLine": 155,
+        "endChar": 67
+      },
+      "revId": "79ffe5e304d4c5bf864f9d128e4a87597d4a6fb2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79e49305_b3f6b948",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-04-23T09:23:33Z",
       "side": 1,
       "message": "NIT: I think \u0027max_entries\u0027 would more properly aling with it\u0027s pair \u0027num_entries\u0027",
+      "range": {
+        "startLine": 157,
+        "startChar": 60,
+        "endLine": 157,
+        "endChar": 73
+      },
+      "revId": "79ffe5e304d4c5bf864f9d128e4a87597d4a6fb2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88981181_463a45a2",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/gpt.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2025-04-24T09:44:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "79e49305_b3f6b948",
       "range": {
         "startLine": 157,
         "startChar": 60,
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc0fae7d_162ce25e",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/gpt.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2025-04-24T09:44:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "45793374_9980148f",
+      "range": {
+        "startLine": 159,
+        "startChar": 65,
+        "endLine": 159,
+        "endChar": 70
+      },
+      "revId": "79ffe5e304d4c5bf864f9d128e4a87597d4a6fb2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f7a2371_27267eca",
@@ -129,6 +249,30 @@
       "writtenOn": "2025-04-23T09:23:33Z",
       "side": 1,
       "message": "This is not in the c implementation",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 36
+      },
+      "revId": "79ffe5e304d4c5bf864f9d128e4a87597d4a6fb2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "976cdb82_4208022f",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/host_flash_atu.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1000323
+      },
+      "writtenOn": "2025-04-24T09:44:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8f7a2371_27267eca",
       "range": {
         "startLine": 68,
         "startChar": 4,
