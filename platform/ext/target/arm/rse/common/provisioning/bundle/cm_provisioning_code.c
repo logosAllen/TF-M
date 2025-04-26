@@ -15,6 +15,7 @@
 #include "rse_zero_count.h"
 #include "rse_permanently_disable_device.h"
 #include "rse_provisioning_message_handler.h"
+#include "tfm_plat_nv_counters.h"
 
 /* Non secret provisioning values are placed directly after the
  * blob code DATA section */
@@ -36,6 +37,21 @@ static const struct rse_non_secret_cm_provisioning_values_t *values =
 static const struct rse_secret_cm_provisioning_values_t *secret_values =
     &((const struct rse_secret_combined_provisioning_values_t *)PROVISIONING_BUNDLE_VALUES_START)->cm;
 #endif
+
+/*
+ * Maximum value the KRTL Usage counter can get is 64.
+ *
+ * As per current CC3XX driver implementation, a key derivation may read
+ * from KRTL thrice in one go.
+ *
+ * Keeping the allowed maximum usage to be 2.
+ * That is, set the upper limit to be 6 (2 x 3 reads). And any
+ * CM provisoning on a chip with more than this acceptable limit should
+ * raise an error.
+ *
+ * Ideally, a CM provisioning to be done on a chip with KRTL usage as zero.
+ */
+#define ACCEPTABLE_MAX_KRTL_USAGE_VALUE (6)
 
 #if !defined(RSE_CM_PROVISION_GUK) || !defined(RSE_CM_PROVISION_KP_CM) || !defined(RSE_CM_PROVISION_KCE_CM)
 static enum tfm_plat_err_t provision_derived_key(enum kmu_hardware_keyslot_t input_key,
@@ -97,6 +113,7 @@ enum tfm_plat_err_t do_cm_provision(void) {
     uint32_t generated_key_buf[32 / sizeof(uint32_t)];
     enum lcm_error_t lcm_err;
     uint32_t zero_count;
+    uint32_t krtl_usage_counter;
 
     if (P_RSE_OTP_HEADER->device_status != 0) {
         rse_permanently_disable_device(RSE_PERMANENT_ERROR_OTP_MODIFIED_BEFORE_CM_PROVISIONING);
@@ -109,6 +126,34 @@ enum tfm_plat_err_t do_cm_provision(void) {
     if (err != TFM_PLAT_ERR_SUCCESS) {
         rse_permanently_disable_device(RSE_PERMANENT_ERROR_OTP_MODIFIED_BEFORE_CM_PROVISIONING);
         return TFM_PLAT_ERR_PROVISIONING_CM_TAMPERING_DETECTED;
+    }
+
+    err = tfm_plat_read_nv_counter(PLAT_NV_COUNTER_KRTL_USAGE,
+                                   sizeof(krtl_usage_counter),
+                                   (uint8_t *)&krtl_usage_counter);
+    if (err != TFM_PLAT_ERR_SUCCESS) {
+        return err;
+    }
+
+    /*
+     * Maximum value the KRTL Usage counter can get is 64.
+     *
+     * As per current CC3XX driver implementation, a key derivation may read
+     * from KRTL thrice in one go.
+     *
+     * Set the allowed maximum usage to be 2.
+     * That is, we are setting the upper limit to be 6 (2 x 3 reads). And any
+     * CM provisoning on a chip with more than this acceptable limit should
+     * raise an error.
+     *
+     * Ideally, a CM provisioning to be done on a chip with KRTL usage as zero.
+     */
+    if (krtl_usage_counter > ACCEPTABLE_MAX_KRTL_USAGE_VALUE) {
+        ERROR("KRTL Usage more that acceptable range, Counter = %d",
+                                                            krtl_usage_counter);
+        return TFM_PLAT_ERR_SET_OTP_COUNTER_MAX_VALUE;
+    } else if (krtl_usage_counter > 0) {
+        WARN("KTRL Usage expected to be 0, but read as %d", krtl_usage_counter);
     }
 
     INFO("Provisioning GUK\n");
