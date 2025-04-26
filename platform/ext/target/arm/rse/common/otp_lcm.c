@@ -389,7 +389,7 @@ static enum tfm_plat_err_t setup_rotpk_info(enum lcm_lcs_t lcs) {
     uint32_t cm_rotpk_area_index;
     uint32_t dm_rotpk_area_index;
 
-    if (lcs == LCM_LCS_CM) {
+    if (lcs == LCM_LCS_CM || lcs == LCM_LCS_RMA) {
         return TFM_PLAT_ERR_SUCCESS;
     }
 
@@ -779,11 +779,12 @@ static enum tfm_plat_err_t otp_write_lcs(size_t in_len, const uint8_t *in)
 }
 
 #ifdef RSE_OTP_HAS_LFT_COUNTER
-static enum tfm_plat_err_t check_lft_counter(enum lcm_lcs_t lcs) {
+static enum tfm_plat_err_t check_lft_counter(enum lcm_lcs_t lcs)
+{
     enum tfm_plat_err_t plat_err;
     uint32_t counter_value;
 
-    if (lcs == LCM_LCS_CM) {
+    if (lcs == LCM_LCS_CM || lcs == LCM_LCS_RMA) {
         return TFM_PLAT_ERR_SUCCESS;
     }
 
@@ -807,9 +808,14 @@ static enum tfm_plat_err_t check_lft_counter(enum lcm_lcs_t lcs) {
 #endif /* RSE_OTP_HAS_LFT_COUNTER */
 
 #ifdef RSE_OTP_HAS_KRTL_USAGE_COUNTER
-static enum tfm_plat_err_t check_krtl_counter(void) {
+static enum tfm_plat_err_t check_krtl_counter(enum lcm_lcs_t lcs)
+{
     enum tfm_plat_err_t plat_err;
     uint32_t counter_value;
+
+    if (lcs == LCM_LCS_RMA) {
+        return TFM_PLAT_ERR_SUCCESS;
+    }
 
     plat_err = get_bit_counter_counter_value((uint32_t *)P_RSE_OTP_HEADER->krtl_usage_counter,
                                              sizeof(P_RSE_OTP_HEADER->krtl_usage_counter),
@@ -824,8 +830,13 @@ static enum tfm_plat_err_t check_krtl_counter(void) {
 }
 #endif /* RSE_OTP_HAS_KRTL_USAGE_COUNTER */
 
-static enum tfm_plat_err_t check_device_status(void) {
+static enum tfm_plat_err_t check_device_status(enum lcm_lcs_t lcs)
+{
     /* device_status[31:17] if non-zero describes a bricked device */
+    if (lcs == LCM_LCS_RMA) {
+        return TFM_PLAT_ERR_SUCCESS;
+    }
+
     if (P_RSE_OTP_HEADER->device_status >> 17 != 0) {
         FATAL_ERR(TFM_PLAT_ERR_OTP_INIT_INVALID_DEVICE_STATUS);
         return TFM_PLAT_ERR_OTP_INIT_INVALID_DEVICE_STATUS;
@@ -876,13 +887,13 @@ enum tfm_plat_err_t tfm_plat_otp_init(void)
 #endif
 
 #ifdef RSE_OTP_HAS_KRTL_USAGE_COUNTER
-    err = check_krtl_counter();
+    err = check_krtl_counter(lcs);
     if (err != TFM_PLAT_ERR_SUCCESS) {
         return err;
     }
 #endif
 
-    err = check_device_status();
+    err = check_device_status(lcs);
     if (err != TFM_PLAT_ERR_SUCCESS) {
         return err;
     }
