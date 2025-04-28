@@ -17,6 +17,8 @@
  * limitations under the License.
  */
 
+ /* test comment */
+
 #include "mcuboot_config/mcuboot_config.h"
 #include <assert.h>
 #include "target.h"
