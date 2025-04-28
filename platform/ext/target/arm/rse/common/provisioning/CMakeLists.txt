@@ -14,6 +14,8 @@ target_sources(platform_s
         ./runtime_stub_provisioning.c
         $<$<BOOL:${RSE_HAS_DCSU}>:${CMAKE_CURRENT_SOURCE_DIR}/rse_provisioning_comms_dcsu.c>
         $<$<NOT:$<BOOL:${RSE_HAS_DCSU}>>:${CMAKE_CURRENT_SOURCE_DIR}/rse_provisioning_comms_stub.c>
+        ./rse_provisioning_message_handler.c
+        ./rse_provisioning_plain_data_handler.c
 )
 
 target_sources(platform_bl2
