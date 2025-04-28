@@ -11,6 +11,7 @@
 
 #include "region_defs.h"
 #include "rse_provisioning_message_handler.h"
+#include "rse_provisioning_blob_handler.h"
 #include "rse_provisioning_comms.h"
 #include "device_definition.h"
 #include "tfm_log.h"
@@ -87,7 +88,7 @@ enum tfm_plat_err_t tfm_plat_provisioning_perform(void)
                                       &config, (void *)&ctx);
     if (err != TFM_PLAT_ERR_SUCCESS) {
         memset((void *)provisioning_message, 0, RSE_PROVISIONING_MESSAGE_MAX_SIZE);
-        blob_handling_status_report_error(PROVISIONING_REPORT_STEP_RUN_BLOB, err);
+        message_handling_status_report_error(PROVISIONING_REPORT_STEP_RUN_BLOB, err);
         return err;
     }
 
