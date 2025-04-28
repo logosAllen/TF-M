@@ -109,12 +109,23 @@ enum tfm_plat_err_t do_dm_provision(void) {
         return TFM_PLAT_ERR_DM_PROVISIONING_INVALID_DM_AREA_SIZE;
     }
 
-    INFO("Writing DM provisioning values\n");
+    INFO("Writing DM provisioning values except ROTPKs\n");
     lcm_err = lcm_otp_write(&LCM_DEV_S, dm_area_info.offset,
-                            sizeof(values->dm), (uint8_t *)(&values->dm));
+                            sizeof(values->dm) - sizeof(values->dm.rotpk_areas),
+                            (uint8_t *)(&values->dm));
     if (lcm_err != LCM_ERROR_NONE) {
         return (enum tfm_plat_err_t)lcm_err;
     }
+
+#ifndef RSE_NON_ENDORSED_DM_PROVISIONING
+    INFO("Writing DM ROTPKs\n");
+    lcm_err = lcm_otp_write(&LCM_DEV_S,
+                            dm_area_info.offset + offsetof(struct rse_otp_dm_area_t, rotpk_areas),
+                            sizeof(values->dm.rotpk_areas), (uint8_t *)(&values->dm.rotpk_areas));
+    if (lcm_err != LCM_ERROR_NONE) {
+        return (enum tfm_plat_err_t)lcm_err;
+    }
+#endif /* RSE_NON_ENDORSED_DM_PROVISIONING */
 
     message_handling_status_report_continue(
         PROVISIONING_REPORT_STEP_MANDATORY_EARLY_DM_PROVISIONING);
