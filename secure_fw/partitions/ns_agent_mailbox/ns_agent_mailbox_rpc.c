@@ -124,8 +124,14 @@ void tfm_rpc_client_call_handler(psa_signal_t signal)
 void tfm_rpc_client_call_reply(void)
 {
     psa_msg_t msg;
+    struct connection_t *handle;
     psa_status_t status = psa_get(ASYNC_MSG_REPLY, &msg);
-    struct connection_t *handle = (struct connection_t *)msg.rhandle;
+
+    if (status != PSA_SUCCESS) {
+        return;
+    }
+
+    handle = (struct connection_t *)msg.rhandle;
 
     rpc_ops.reply(handle->client_data, status);
 
