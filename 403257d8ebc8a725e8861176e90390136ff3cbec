@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee43e042_5d956894",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/include/cc3xx_reg_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-04-28T11:12:42Z",
+      "side": 1,
+      "message": "Best to give this enum a name to show what it represents. Also, I\u0027d suggest explicitly setting the values (if they need to have a particular value, which I suspect they do)",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 4
+      },
+      "revId": "403257d8ebc8a725e8861176e90390136ff3cbec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd89c82d_aa91941c",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/include/cc3xx_reg_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-04-28T11:12:42Z",
+      "side": 1,
+      "message": "Also, these seem to be offsets, and should be named as such (`SRAM_TO_DIN_INT_OFFSET`). It might be simpler to give them the the actual mask values so we can avoid shifting (and set interrupt registers just using `SRAM_TO_DIN_INT | DOUT_TO_SRAM_INT`)",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 2
+      },
+      "revId": "403257d8ebc8a725e8861176e90390136ff3cbec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a386aff_f6fc9d0a",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_dma.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-04-28T11:12:42Z",
+      "side": 1,
+      "message": "This having a separate return value seems inelegant - I\u0027d suggest instead we have a branch which sets the polling mask, and then share the logic to wait for and clear the mask",
+      "range": {
+        "startLine": 148,
+        "startChar": 8,
+        "endLine": 148,
+        "endChar": 14
+      },
+      "revId": "403257d8ebc8a725e8861176e90390136ff3cbec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f07f99c9_3304d83c",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_dma.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-04-28T11:12:42Z",
+      "side": 1,
+      "message": "possibly what we want is `uint32_t get_interrupt_mask_from_input_source(enum input_source_t)`, could reuse it in wait_for_dma_complete as well",
+      "range": {
+        "startLine": 172,
+        "startChar": 31,
+        "endLine": 172,
+        "endChar": 59
+      },
+      "revId": "403257d8ebc8a725e8861176e90390136ff3cbec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0dd4405_71e418ff",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_dma.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-04-28T11:12:42Z",
+      "side": 1,
+      "message": "I\u0027m hesitant to have so many special-case paths in these functions. Could we instead follow the usual path? Maybe with an assert to make sure write_output is set correctly?",
+      "range": {
+        "startLine": 284,
+        "startChar": 4,
+        "endLine": 288,
+        "endChar": 5
+      },
+      "revId": "403257d8ebc8a725e8861176e90390136ff3cbec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
