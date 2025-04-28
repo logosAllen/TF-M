@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57562474_c8933b05",
+        "filename": "platform/ext/target/arm/rse/common/rse_persistent_data.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-28T20:33:47Z",
+      "side": 1,
+      "message": "If this field can be written, can it be called Read-only memory (ROM)?",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 9
+      },
+      "revId": "30229856398680ea2db6661226e9e0ee5de41cb0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dc21c61_5c55c1a4",
+        "filename": "platform/ext/target/arm/rse/common/rse_persistent_data.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-28T20:33:47Z",
+      "side": 1,
+      "message": "I wonder how RSE platforms can use this structure.\nIs it expected that all RSE platforms shall add their platform specific persistent data structures here?\n\nHow about defining a common structure to hold magic number and reserving the first a few bytes of PERSISTENT_DATA_BASE for it?\nrse_get_persistent_data() can return the starting address of the remaining area of PERSISTENT_DATA_BASE. RSE platforms can define their own data structures to track persistent data value.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 75
+      },
+      "revId": "30229856398680ea2db6661226e9e0ee5de41cb0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
