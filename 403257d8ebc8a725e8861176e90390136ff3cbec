@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb5edbad_78c10271",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/include/cc3xx_reg_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-04-28T14:05:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee43e042_5d956894",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 4
+      },
+      "revId": "403257d8ebc8a725e8861176e90390136ff3cbec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd89c82d_aa91941c",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-28T11:12:42Z",
       "side": 1,
       "message": "Also, these seem to be offsets, and should be named as such (`SRAM_TO_DIN_INT_OFFSET`). It might be simpler to give them the the actual mask values so we can avoid shifting (and set interrupt registers just using `SRAM_TO_DIN_INT | DOUT_TO_SRAM_INT`)",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 2
+      },
+      "revId": "403257d8ebc8a725e8861176e90390136ff3cbec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0179d07_579730a0",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/include/cc3xx_reg_defs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-04-28T14:05:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd89c82d_aa91941c",
       "range": {
         "startLine": 42,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5cdadd1_298c5e27",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_dma.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-04-28T14:05:20Z",
+      "side": 1,
+      "message": "Valid point, I refactored the logic.",
+      "parentUuid": "5a386aff_f6fc9d0a",
+      "range": {
+        "startLine": 148,
+        "startChar": 8,
+        "endLine": 148,
+        "endChar": 14
+      },
+      "revId": "403257d8ebc8a725e8861176e90390136ff3cbec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f07f99c9_3304d83c",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-04-28T11:12:42Z",
       "side": 1,
       "message": "possibly what we want is `uint32_t get_interrupt_mask_from_input_source(enum input_source_t)`, could reuse it in wait_for_dma_complete as well",
+      "range": {
+        "startLine": 172,
+        "startChar": 31,
+        "endLine": 172,
+        "endChar": 59
+      },
+      "revId": "403257d8ebc8a725e8861176e90390136ff3cbec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34a80c46_efee9813",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_dma.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-04-28T14:05:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f07f99c9_3304d83c",
       "range": {
         "startLine": 172,
         "startChar": 31,
@@ -130,6 +226,30 @@
       "side": 1,
       "message": "I would also avoid dealing with special cases this way but the usual flow does not work for RNG SRAM.\n\nLet\u0027s suppose length \u003c dma_state.block_buf_size, then the code proceeds to do:\n\n    memcpy(dma_state.block_buf, buf, length);\n    dma_state.block_buf_size_in_use +\u003d length;\n    \nWhich would cause a problem (likely a bus fault if buf is 0)",
       "parentUuid": "b0dd4405_71e418ff",
+      "range": {
+        "startLine": 284,
+        "startChar": 4,
+        "endLine": 288,
+        "endChar": 5
+      },
+      "revId": "403257d8ebc8a725e8861176e90390136ff3cbec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bd14169_6d4cb988",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_dma.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-04-28T14:05:20Z",
+      "side": 1,
+      "message": "Resolving this unless there is a better idea.",
+      "parentUuid": "57a2c095_ede1ac50",
       "range": {
         "startLine": 284,
         "startChar": 4,
