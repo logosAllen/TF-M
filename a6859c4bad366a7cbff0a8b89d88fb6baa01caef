@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "399fdad2_d54f6050",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_rng.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-04-28T14:03:54Z",
+      "side": 1,
+      "message": "Good point, addressed.",
+      "parentUuid": "b1ae5714_fdd81bae",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 1
+      },
+      "revId": "a6859c4bad366a7cbff0a8b89d88fb6baa01caef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17e01b98_0a413aff",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-04-28T12:26:09Z",
       "side": 1,
       "message": "Double the sample count to make the comment explicit",
+      "range": {
+        "startLine": 402,
+        "startChar": 15,
+        "endLine": 402,
+        "endChar": 23
+      },
+      "revId": "a6859c4bad366a7cbff0a8b89d88fb6baa01caef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3a82187_be99f6bc",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_rng.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-04-28T14:03:54Z",
+      "side": 1,
+      "message": "Done, thanks.",
+      "parentUuid": "17e01b98_0a413aff",
       "range": {
         "startLine": 402,
         "startChar": 15,
