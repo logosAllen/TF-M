@@ -32,6 +32,7 @@ target_sources(platform_bl1_1
         $<$<BOOL:${RSE_HAS_DCSU}>:${CMAKE_CURRENT_SOURCE_DIR}/rse_provisioning_comms_dcsu.c>
         $<$<NOT:$<BOOL:${RSE_HAS_DCSU}>>:${CMAKE_CURRENT_SOURCE_DIR}/rse_provisioning_comms_stub.c>
         ./rse_provisioning_message_handler.c
+        ./rse_provisioning_blob_handler.c
         ./rse_provisioning_rotpk.c
         ./rse_provisioning_tci_key.c
         ./rse_provisioning_aes_key.c
