@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a199706_25614f71",
+        "filename": "platform/ext/target/arm/rse/common/rse_persistent_data.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-29T12:42:27Z",
+      "side": 1,
+      "message": "Maybe bl1_data?",
+      "parentUuid": "b5ebf752_ad884bc9",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 9
+      },
+      "revId": "30229856398680ea2db6661226e9e0ee5de41cb0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2dc21c61_5c55c1a4",
         "filename": "platform/ext/target/arm/rse/common/rse_persistent_data.h",
         "patchSetId": 12
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "In terms of platform specific data, I don\u0027t forsee there being much use of it explicitly by platforms, at least initially. Going forward, if a platform wishes to add some of its own platform specific data, we can easily just add an additional buffer to the structure which allocates some space for platform specific data. In general though, most of these fields will be generic to the RSE (particularly the blob pointer added in the next patch) so I would much rather keep the structure definition global",
       "parentUuid": "2dc21c61_5c55c1a4",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 75
+      },
+      "revId": "30229856398680ea2db6661226e9e0ee5de41cb0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60fd4df9_c5ea735c",
+        "filename": "platform/ext/target/arm/rse/common/rse_persistent_data.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-04-29T12:42:27Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e4a082d2_96a808f5",
       "range": {
         "startLine": 26,
         "startChar": 0,
