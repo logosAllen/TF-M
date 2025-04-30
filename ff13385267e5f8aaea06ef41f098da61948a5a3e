@@ -16,6 +16,24 @@
       "message": "Please also check this change on an MPS3 FPGA board.",
       "revId": "ff13385267e5f8aaea06ef41f098da61948a5a3e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a559822_f0591e7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001612
+      },
+      "writtenOn": "2025-04-30T12:18:12Z",
+      "side": 1,
+      "message": "I\u0027ve checked it on MPS3 FPGA (Corstone-300; both AN547 and AN552), both work without the extra block. I also checked MPS3 with Corstone-310 (i.e. AN555) which also works.",
+      "parentUuid": "d8b7508f_65b987cc",
+      "revId": "ff13385267e5f8aaea06ef41f098da61948a5a3e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
