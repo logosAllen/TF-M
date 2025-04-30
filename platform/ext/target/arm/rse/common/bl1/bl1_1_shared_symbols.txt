@@ -122,3 +122,7 @@ __msp_stack_size__
 __stack
 __stack_seal
 tfm_hal_system_reset
+dm_rotpk_area_info
+tfm_plat_otp_init
+tfm_plat_increment_nv_counter
+rse_count_zero_bits
