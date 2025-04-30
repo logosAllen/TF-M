@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e59501a_d32a61e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-04-30T15:16:30Z",
+      "side": 1,
+      "message": "LGTM, I think perhaps we need another method of keeping warnings out of the RSE codebase. It\u0027s a bit untidy for somebody to go in and clean them up every once in a while and it seems people don\u0027t really watch out for them generally. If we have pretty much eradicated all of the errors, I would suggest adding a CI build which enabled the TFM_WARNINGS_ARE_ERRORS. Developers can still develop locally without annoying Werror, but for the patch to be merged it has to be warning free",
+      "revId": "ae39223cd5ed7f274aad10abc275683d522fffff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
