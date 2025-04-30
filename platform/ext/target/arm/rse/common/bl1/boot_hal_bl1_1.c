@@ -148,11 +148,6 @@ int32_t boot_platform_init(void)
         return cc_err;
     }
 
-    plat_err = rse_setup_cc3xx_pka_sram_encryption_key();
-    if (plat_err) {
-        return plat_err;
-    }
-
     fih_delay_init();
 #endif /* CRYPTO_HW_ACCELERATOR */
 
@@ -165,6 +160,11 @@ int32_t boot_platform_init(void)
     kmu_err = kmu_init(&KMU_DEV_S, prbg_seed);
     if (kmu_err != KMU_ERROR_NONE) {
         return kmu_err;
+    }
+
+    plat_err = rse_setup_cc3xx_pka_sram_encryption_key();
+    if (plat_err) {
+        return plat_err;
     }
 
     /* Load the PKA encryption key, now that it is set up */
