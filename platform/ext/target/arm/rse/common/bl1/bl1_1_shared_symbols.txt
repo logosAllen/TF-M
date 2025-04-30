@@ -127,3 +127,7 @@ tfm_plat_get_shared_measurement_data_size
 rse_provisioning_get_message
 rse_set_boot_flags_persistent_data
 rse_get_boot_flags_persistent_data
+dm_rotpk_area_info
+tfm_plat_otp_init
+tfm_plat_increment_nv_counter
+rse_count_zero_bits
