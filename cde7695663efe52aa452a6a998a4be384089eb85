@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "522d48d8_eecb4505",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-01T13:49:11Z",
+      "side": 1,
+      "message": "one minor comment",
+      "revId": "cde7695663efe52aa452a6a998a4be384089eb85",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "087aa429_66312cc4",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bl1_1_provisioning.c",
+        "patchSetId": 17
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-01T13:49:11Z",
+      "side": 1,
+      "message": "I think we need to check for potential overflows when we perform such checks, adding a block before the return statement:\n```\nif (message_ptr \u003e UINTPTR_MAX - (size - 1)) {\n    return false;\n}\n```",
+      "range": {
+        "startLine": 37,
+        "startChar": 11,
+        "endLine": 37,
+        "endChar": 36
+      },
+      "revId": "cde7695663efe52aa452a6a998a4be384089eb85",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
