@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d0ef758_e654b3a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-01T08:20:20Z",
+      "side": 1,
+      "message": "One minor comment related to the comment wording itself, otherwise LGTM",
+      "revId": "f2ba8036131744decab3a5f295554f9e381228f3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aafa82e_86160c6e",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_rng.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-01T08:20:20Z",
+      "side": 1,
+      "message": "This is very specific. I\u0027d say we can comment saying:\n```\n/* Defensive measure against TRNG misconfiguration */\n```",
+      "range": {
+        "startLine": 602,
+        "startChar": 6,
+        "endLine": 602,
+        "endChar": 83
+      },
+      "revId": "f2ba8036131744decab3a5f295554f9e381228f3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
