@@ -777,6 +777,18 @@ void cc3xx_lowlevel_pka_mod_inv_prime_modulus(cc3xx_pka_reg_id_t r0, cc3xx_pka_r
  */
 void cc3xx_lowlevel_pka_reduce(cc3xx_pka_reg_id_t r0);
 
+/**
+ * @brief Enable PKA SRAM encryption
+ *
+ */
+void cc3xx_lowlevel_pka_sram_encr_enable(void);
+
+/**
+ * @brief Disable PKA SRAM encryption
+ *
+ */
+void cc3xx_lowlevel_pka_sram_encr_disable(void);
+
 #ifdef __cplusplus
 }
 #endif
