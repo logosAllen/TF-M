@@ -22,6 +22,29 @@
       },
       "revId": "a93e071a85495341bf96f0ef90491e9be87fb897",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd2b7835_4a13cc4c",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/include/cc3xx_trng.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-05-01T10:29:13Z",
+      "side": 1,
+      "message": "I think if we want these functions the not be called externally we should either split this into two headers (one internal, one external), or just move the external functions from this header into cc3xx_rng.h and keep this one internal\n\nEven if this is an internal header, I think these should be `cc3xx_lowlevel_` prefixed to avoid symbol collisions.",
+      "range": {
+        "startLine": 145,
+        "startChar": 5,
+        "endLine": 145,
+        "endChar": 14
+      },
+      "revId": "a93e071a85495341bf96f0ef90491e9be87fb897",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
