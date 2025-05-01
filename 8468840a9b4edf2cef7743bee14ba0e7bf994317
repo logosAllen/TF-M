@@ -94,6 +94,30 @@
       },
       "revId": "8468840a9b4edf2cef7743bee14ba0e7bf994317",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03f78e99_f46e35d6",
+        "filename": "platform/ext/target/arm/rse/common/partition/region_defs.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-05-01T12:54:58Z",
+      "side": 1,
+      "message": "Yes indeed - it would be good if we could do that to avoid having to have a large carveout and only use a small portion of it. I have taken a look at doing that (and will revisit once these patches are merged), but hit a snag which is that the MCUBoot code requires that we set the `SHARED_BOOT_MEASUREMENT_BASE` macro and it uses it to determine the base. I had hoped to do\n```\n#define SHARED_BOOT_MEASUREMENT_BASE \u0026((struct rse_persistent_data *)PERSISTENT_DATA_BASE-\u003eshared_boot_data) but that seems a touch problematic, not least because of the include issues I raised above, although I hope to get around those.\n\nRegardless, are you ok with this patch going in for now and I will raise a ticket and start work on the shared measurement data alignment ASAP?",
+      "parentUuid": "a6997d86_f7d09113",
+      "range": {
+        "startLine": 106,
+        "startChar": 30,
+        "endLine": 106,
+        "endChar": 35
+      },
+      "revId": "8468840a9b4edf2cef7743bee14ba0e7bf994317",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
