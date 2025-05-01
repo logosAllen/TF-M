@@ -46,6 +46,30 @@
       },
       "revId": "8468840a9b4edf2cef7743bee14ba0e7bf994317",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "151fd748_67eb9220",
+        "filename": "platform/ext/target/arm/rse/common/partition/region_defs.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-05-01T10:25:08Z",
+      "side": 1,
+      "message": "It\u0027s actually the NS_DATA_START which isn\u0027t aligned properly (as it depends indirectly on the persistent_data size). When we try and configure the MPC region...\n```\n ret \u003d Driver_VM1_MPC.ConfigRegion(NS_DATA_START,\n                                      NS_DATA_LIMIT,\n                                      ARM_MPC_ATTR_NONSECURE);\n    if (ret !\u003d ARM_DRIVER_OK) {\n        return TFM_PLAT_ERR_SYSTEM_ERR;\n    }\n ```\n This fails",
+      "parentUuid": "1ddcf991_39a8fdc0",
+      "range": {
+        "startLine": 106,
+        "startChar": 30,
+        "endLine": 106,
+        "endChar": 35
+      },
+      "revId": "8468840a9b4edf2cef7743bee14ba0e7bf994317",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
