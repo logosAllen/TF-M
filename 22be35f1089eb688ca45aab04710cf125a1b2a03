@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ce5908d_80d2ee8c",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bl1_1_provisioning.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-05-01T10:05:31Z",
+      "side": 1,
+      "message": "We should validate that this is wholly contained within VM0 + VM1",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 2
+      },
+      "revId": "22be35f1089eb688ca45aab04710cf125a1b2a03",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
