@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7648cfda_e7557523",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-02T08:42:34Z",
+      "side": 1,
+      "message": "Just realised that the NS agent mailbox is configured as a PRoT but _probably_ it should be just an ARoT. We need to do some testing, but unrelated to this particular change",
+      "revId": "3ed137f0be8781957989ea08daa7f49021ae4916",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
