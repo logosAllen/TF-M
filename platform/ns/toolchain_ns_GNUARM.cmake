@@ -184,6 +184,7 @@ add_compile_options(
     -Wall
     -Wno-format
     -Wno-unused-but-set-variable
+    -WNull-dereference
     -c
     -fdata-sections
     -ffunction-sections
