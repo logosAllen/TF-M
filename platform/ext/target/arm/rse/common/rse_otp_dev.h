@@ -37,20 +37,45 @@ extern const struct rse_otp_area_info_t soc_area_info;
 
 #define OTP_OFFSET(x) (((uintptr_t)&x) - OTP_BASE_S)
 
+static inline bool __area_ptr_is_valid(struct rse_otp_area_info_t *area_info)
+{
+    return area_info->offset != 0 && area_info->size != 0;
+}
+
+static inline volatile const void *__get_area_info_ptr(struct rse_otp_area_info_t *area_info)
+{
+    if (!__area_ptr_is_valid(area_info)) {
+        assert(0);
+        return NULL;
+    }
+
+    return (volatile const void *)(OTP_BASE_S + area_info->offset);
+}
+
+#define AREA_PTR_VALID(name) \
+    (__area_ptr_is_valid(&name ## _area_info))
 #define AREA_PTR(name) \
-    ((name ## _area_info.offset != 0 && name ## _area_info.size != 0) ? \
-        ((volatile const struct rse_otp_ ## name ## _area_t *)(OTP_BASE_S + name ## _area_info.offset)) \
-        : NULL)
+    ((volatile const struct rse_otp_ ## name ## _area_t *)__get_area_info_ptr(&name ## _area_info))
 
 #define P_RSE_OTP_HEADER   ((volatile struct rse_otp_header_area_t *)(OTP_BASE_S))
-#define P_RSE_OTP_CM       AREA_PTR(cm)
-#define P_RSE_OTP_BL1_2    AREA_PTR(bl1_2)
-#define P_RSE_OTP_DM       AREA_PTR(dm)
-#define P_RSE_OTP_DYNAMIC  AREA_PTR(dynamic)
-#define P_RSE_OTP_SOC      AREA_PTR(soc)
 
-#define P_RSE_OTP_CM_ROTPK AREA_PTR(cm_rotpk)
-#define P_RSE_OTP_DM_ROTPK AREA_PTR(dm_rotpk)
+#define P_RSE_OTP_CM_VALID          AREA_PTR_VALID(cm)
+#define P_RSE_OTP_BL1_2_VALID       AREA_PTR_VALID(bl1_2)
+#define P_RSE_OTP_DM_VALID          AREA_PTR_VALID(dm)
+#define P_RSE_OTP_DYNAMIC_VALID     AREA_PTR_VALID(dynamic)
+#define P_RSE_OTP_SOC_VALID         AREA_PTR_VALID(soc)
+
+#define P_RSE_OTP_CM_ROTPK_VALID    AREA_PTR_VALID(cm_rotpk)
+#define P_RSE_OTP_DM_ROTPK_VALID    AREA_PTR_VALID(dm_rotpk)
+
+#define P_RSE_OTP_CM                AREA_PTR(cm)
+#define P_RSE_OTP_BL1_2             AREA_PTR(bl1_2)
+#define P_RSE_OTP_DM                AREA_PTR(dm)
+#define P_RSE_OTP_DYNAMIC           AREA_PTR(dynamic)
+#define P_RSE_OTP_SOC               AREA_PTR(soc)
+
+#define P_RSE_OTP_CM_ROTPK          AREA_PTR(cm_rotpk)
+#define P_RSE_OTP_DM_ROTPK          AREA_PTR(dm_rotpk)
 
 #ifdef __cplusplus
 }
