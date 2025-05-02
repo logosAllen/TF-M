@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04ad8375_c42939f4",
+        "filename": "platform/ext/target/arm/rse/common/rse_otp_dev.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-02T19:58:27Z",
+      "side": 1,
+      "message": "What if we have an additional function-like macro:\n```\n#define IS_AREA_VALID(AREA_PTR_NAME) P_RSE_OTP_ ## AREA_PTR_NAME ## _VALID\n```\n\nso that callers of this macro will just have to do:\n```\nIS_AREA_VALID(CM)\n```\n\nwhich looks more natural (i.e. abstracts the macro in a function-like notation)",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 54
+      },
+      "revId": "18212442127d40a974c368eef5e7213e47035167",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
