@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e53792b_f0e2a956",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-05-02T10:18:37Z",
+      "side": 1,
+      "message": "Can we also enable this in the NS toolchain? `toolchain_ns_GNUARM.cmake`",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 22
+      },
+      "revId": "782efd12bd3df64edfbb73c25d8c20319a8b98ba",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
