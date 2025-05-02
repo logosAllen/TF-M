@@ -118,6 +118,30 @@
       },
       "revId": "8468840a9b4edf2cef7743bee14ba0e7bf994317",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e59c3f6_abb6f007",
+        "filename": "platform/ext/target/arm/rse/common/partition/region_defs.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-05-02T08:23:29Z",
+      "side": 1,
+      "message": "Yeah lets sort out this issue separately and get this stack merged",
+      "parentUuid": "03f78e99_f46e35d6",
+      "range": {
+        "startLine": 106,
+        "startChar": 30,
+        "endLine": 106,
+        "endChar": 35
+      },
+      "revId": "8468840a9b4edf2cef7743bee14ba0e7bf994317",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
