@@ -16,6 +16,24 @@
       "message": "Realised that this will cause an issue with NULL pointer checks in files such as\n`trusted-firmware-m/platform/ext/target/arm/rse/common/rse_rotpk_mapping.c`. Particularly for things like the DM ROTPKs which will not always be provisioned",
       "revId": "8496293814ddd94814b0e590df843292e3986c52",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "383131c7_20d92079",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-05-02T16:25:37Z",
+      "side": 1,
+      "message": "Have now updated to add a check function as well so that we can safely check if a pointer is valid before attempting to use it",
+      "parentUuid": "9a61214c_394b84bc",
+      "revId": "8496293814ddd94814b0e590df843292e3986c52",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
