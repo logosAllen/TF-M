@@ -37,10 +37,18 @@ extern const struct rse_otp_area_info_t soc_area_info;
 
 #define OTP_OFFSET(x) (((uintptr_t)&x) - OTP_BASE_S)
 
+static inline volatile const void *__get_area_info_ptr(struct rse_otp_area_info_t *area_info)
+{
+    if (area_info->offset == 0 || area_info->size == 0) {
+        assert(0);
+        return NULL;
+    }
+
+    return (volatile const void *)(OTP_BASE_S + area_info->offset);
+}
+
 #define AREA_PTR(name) \
-    ((name ## _area_info.offset != 0 && name ## _area_info.size != 0) ? \
-        ((volatile const struct rse_otp_ ## name ## _area_t *)(OTP_BASE_S + name ## _area_info.offset)) \
-        : NULL)
+    ((volatile const struct rse_otp_ ## name ## _area_t *)__get_area_info_ptr(&name ## _area_info))
 
 #define P_RSE_OTP_HEADER   ((volatile struct rse_otp_header_area_t *)(OTP_BASE_S))
 #define P_RSE_OTP_CM       AREA_PTR(cm)
