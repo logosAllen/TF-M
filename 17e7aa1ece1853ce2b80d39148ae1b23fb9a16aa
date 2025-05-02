@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1c61f25_de88cb63",
+        "filename": "platform/ext/target/arm/rse/common/config.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-02T09:28:19Z",
+      "side": 1,
+      "message": "We should strongly word this comment if we want to add it, as in ECDSA the overall security strength of the solution is bounded by the weaker component. I\u0027d prefer also here to add the possible options in the STRING description of each comment as well",
+      "range": {
+        "startLine": 176,
+        "startChar": 4,
+        "endLine": 177,
+        "endChar": 72
+      },
+      "revId": "17e7aa1ece1853ce2b80d39148ae1b23fb9a16aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
