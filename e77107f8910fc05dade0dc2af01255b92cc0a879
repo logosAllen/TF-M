@@ -34,6 +34,24 @@
       "parentUuid": "bfbd3ae1_e61cadd0",
       "revId": "e77107f8910fc05dade0dc2af01255b92cc0a879",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a59d7d1f_c035104f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-05-05T13:59:00Z",
+      "side": 1,
+      "message": "I think IAK works well:\n\nThe term \"initial\" is not meant to imply a direct connection with the Initial Attestation Service; rather, it indicates that this is the first key that might be used in the attestation process. \n\nI also considered the following alternatives:\n\nRAK: Root Attestation Key – but this could conflict with Realm Attestation Key\n\nPAK: Platform Attestation Key - variant of CPAK",
+      "parentUuid": "a71bc10f_fa9a9b7f",
+      "revId": "e77107f8910fc05dade0dc2af01255b92cc0a879",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
