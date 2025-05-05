@@ -128,16 +128,35 @@ int host_flash_atu_setup_image_input_slots(uuid_t image_uuid, uint32_t offsets[2
 int host_flash_atu_setup_image_input_slots_by_type_uuid(uuid_t type_uuid, uint32_t offsets[2]);
 
 /**
- * \brief                             Setup the ATU output slots for a given
- *                                    image and its MCUBoot header.
+ * \brief                                      Setup the ATU output slots for a given
+ *                                             image and its MCUBoot header.
  *
- * \param[in] image_uuid              The UUID of the image that should be have
- *                                    its output slot set up.
+ * \param[in]  image_load_address_physical     Physical address where the image
+ *                                             should be written. This address
+ *                                             should be aligned to the ATU page
+ *                                             size.
  *
- * \return                            0 on success, non-zero on failure.
+ * \param[in]  image_load_address_logical      Logical address in RSE memory used
+ *                                             to access the image data. The
+ *                                             header and image will both be
+ *                                             mapped into this address. This
+ *                                             address should be aligned to the
+ *                                             ATU page size.
+ *
+ * \param[in]  image_max_size                  Maximum size of the image to be
+ *                                             written, including the MCUBoot
+ *                                             header size.
+ *
+ * \param[in]  header_load_address_physical    Physical address in host flash
+ *                                             where the image header should be
+ *                                             written.
+ *
+ * \return     0 on success, non-zero on failure.
  */
-int host_flash_atu_setup_image_output_slots(uuid_t image_uuid);
-
+int host_flash_atu_setup_image_output_slots(uint64_t image_load_address_physical,
+                                            uint32_t image_load_address_logical,
+                                            uint32_t image_max_size,
+                                            uint64_t header_load_address_physical);
 
 /**
  * \brief                             Teardown all image input and output slots.
