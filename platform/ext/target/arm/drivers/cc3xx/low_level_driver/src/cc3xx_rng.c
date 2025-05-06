@@ -251,12 +251,9 @@ typedef cc3xx_err_t (*drbg_reseed_fn_t)(
 static cc3xx_err_t lfsr_get_random(uint32_t* buf, size_t word_count);
 
 static struct {
-    uint32_t buf[sizeof(uint64_t) / sizeof(uint32_t)];
-    size_t buf_used_idx;
     bool seed_done;
     random_fn_t fn;
 } g_lfsr = {
-    .buf_used_idx = sizeof(uint64_t),
     .seed_done = false,
     .fn = lfsr_get_random};
 
@@ -502,7 +499,7 @@ static cc3xx_err_t drbg_get_random(uint8_t *buf, size_t length)
             return err;
         }
 
-        /* Call the seeding API of the drbg_hmac */
+        /* Call the seeding API of the desired drbg */
         err = g_drbg.init(&g_drbg.state,
                     (const uint8_t *)entropy, sizeof(entropy), NULL, 0, NULL, 0);
         if (err != CC3XX_ERR_SUCCESS) {
@@ -637,69 +634,14 @@ cleanup:
 cc3xx_err_t cc3xx_lowlevel_rng_get_random(uint8_t* buf, size_t length,
                                           enum cc3xx_rng_quality_t quality)
 {
-    uint32_t *random_buf;
-    size_t *used_idx;
-    size_t max_buf_size;
-    /* Different values of cc3xx_rng_quality_t use a different generation function */
-    random_fn_t random_fn;
-
-    size_t copy_size;
-    const bool request_is_word_aligned = (((uintptr_t) buf & 0x3) == 0) &&
-                                         ((length & 0x3) == 0);
-    cc3xx_err_t err;
-
     switch (quality) {
     case CC3XX_RNG_FAST:
-        random_buf = g_lfsr.buf;
-        used_idx = &g_lfsr.buf_used_idx;
-        max_buf_size = sizeof(g_lfsr.buf);
-        random_fn = g_lfsr.fn;
-        break;
+        return g_lfsr.fn;
     case CC3XX_RNG_DRBG:
-        /* When using a DRBG, buffering random values is not suppported, hence just return
-         * the generated bits without any special handling of saved bits from previous
-         * iterations
-         */
         return drbg_get_random(buf, length);
     default:
         return CC3XX_ERR_RNG_INVALID_RNG;
     }
-
-    /* If the request is word-aligned, then throw away some of entropy buf so it
-     * itself is aligned and we can use an aligned copy.
-     */
-    if (request_is_word_aligned) {
-        *used_idx = round_up(*used_idx, sizeof(uint32_t));
-    }
-
-    while(length > 0) {
-        if (*used_idx == max_buf_size) {
-            err = random_fn(random_buf, max_buf_size / sizeof(uint32_t));
-            if (err != CC3XX_ERR_SUCCESS) {
-                return err;
-            }
-            *used_idx = 0;
-        }
-
-        copy_size = max_buf_size - *used_idx < length ?
-                    max_buf_size - *used_idx : length;
-
-        if (request_is_word_aligned) {
-            /* If we aligned things earlier, then all of these pointers and
-             * sizes will stay word aligned
-             */
-            for (size_t idx = 0; idx < copy_size / sizeof(uint32_t); idx++) {
-                ((uint32_t *)buf)[idx] = (random_buf + (*used_idx / sizeof(uint32_t)))[idx];
-            }
-        } else {
-            memcpy(buf, ((uint8_t *)random_buf) + *used_idx, copy_size);
-        }
-        length -= copy_size;
-        buf += copy_size;
-        *used_idx += copy_size;
-    }
-
-    return CC3XX_ERR_SUCCESS;
 }
 
 /* As per NIST SP800-90A A.5.1 */
