@@ -171,6 +171,7 @@
 #endif /* RSE_XIP */
 #define S_DATA_LIMIT    (S_DATA_START + S_DATA_SIZE - 1)
 
+#ifdef RSE_LOAD_NS_IMAGE
 /* Non-secure regions */
 /* Non-Secure Code executes from VM1, or XIP from flash via the SIC */
 #ifdef RSE_XIP
@@ -204,6 +205,12 @@
 #define NS_PARTITION_START (NS_DATA_START + NS_DATA_SIZE)
 #endif /* RSE_XIP */
 #define NS_PARTITION_SIZE (FLASH_NS_PARTITION_SIZE)
+#else /* RSE_LOAD_NS_IMAGE */
+#define NS_DATA_SIZE         0x0
+#define NS_CODE_SIZE         0x0
+#define NS_PARTITION_START   0xFFFFFFFF
+#define NS_PARTITION_SIZE    0x0
+#endif /* RSE_LOAD_NS_IMAGE */
 
 #define SECONDARY_PARTITION_START (FWU_HOST_IMAGE_BASE_S)
 #define SECONDARY_PARTITION_SIZE (HOST_IMAGE_MAX_SIZE)
