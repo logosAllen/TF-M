@@ -70,7 +70,7 @@ key distributed with TF-M, use the following command::
 
 The ``load address`` is the logical address in the RSE memory map to which BL2
 will load the image. RSE FW expects the first host image to be loaded to address
-``0x70000000`` (the beginning of the RSE ATU host access region), and each
+``0x73000000`` (the beginning of the RSE ATU host access region), and each
 subsequent host image to be loaded at an offset of ``0x1000000`` from the
 previous image. The RSE ATU should be configured to map these logical addresses
 to the physical addresses in the host system that the images need to be loaded
@@ -202,4 +202,4 @@ more details about provisioning flows, see
 
 --------------
 
-*Copyright (c) 2022-2024, Arm Limited. All rights reserved.*
+*Copyright (c) 2022-2025, Arm Limited. All rights reserved.*
