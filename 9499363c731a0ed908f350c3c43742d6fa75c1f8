@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02ed3077_7267bf15",
+        "filename": "platform/ext/target/arm/rse/common/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-05-06T20:54:32Z",
+      "side": 1,
+      "message": "UUIDs also consists of BL2 UUID.\n\nThis platform uuid header file may be required by BL1_2 as well. Should it be also added to platform_bl1_2 definitions?",
+      "revId": "9499363c731a0ed908f350c3c43742d6fa75c1f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f76d0984_bd0bbea2",
+        "filename": "platform/ext/target/arm/rse/common/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-05-06T20:54:32Z",
+      "side": 1,
+      "message": "I wonder if the pair of \"\" can be removed.",
+      "range": {
+        "startLine": 409,
+        "startChar": 91,
+        "endLine": 409,
+        "endChar": 92
+      },
+      "revId": "9499363c731a0ed908f350c3c43742d6fa75c1f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ee32148_d623fd66",
+        "filename": "platform/ext/target/arm/rse/common/plat_def_fip_uuid.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-05-06T20:54:32Z",
+      "side": 1,
+      "message": "Iiuc, `PLATFORM_SPECIFIC_UUID_HEADER_FILE` has to undefine all the values defined above.\n\nWould it be more convenient to wrap the above values as well?\n\n```\n#ifdef PLATFORM_SPECIFIC_UUID_HEADER_FILE\n#include PLATFORM_SPECIFIC_UUID_HEADER_FILE\n#else /* PLATFORM_SPECIFIC_UUID_HEADER_FILE */\n\n#define UUID_RSE_FIRMWARE_BL1_2 \\\n    ((uuid_t){{0x0a, 0xa5, 0xb1, 0xbe}, {0xe7, 0x84}, {0x41, 0xc5}, 0x81, 0xb8, {0x4a, 0x41, 0xcb, 0x4a, 0xd2, 0xdf}})\n....\n#define UUID_RSE_PRIVATE_METADATA \\\n    ((uuid_t){{0xC3, 0x5D, 0xB5, 0xEC}, {0xB7, 0x8A}, {0x84, 0x4A}, 0xAB, 0x56, {0xEB, 0x0A, 0x99, 0x74, 0xDB, 0x42}})\n\n#endif /* PLATFORM_SPECIFIC_UUID_HEADER_FILE */\n```",
+      "revId": "9499363c731a0ed908f350c3c43742d6fa75c1f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
