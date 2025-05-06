@@ -83,6 +83,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e12f9d1_7c006346",
+        "filename": "platform/include/tfm_hal_mailbox.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2025-05-06T18:31:10Z",
+      "side": 1,
+      "message": "As I understand it, the RSE platforms don\u0027t use the mailbox and don\u0027t implement tfm_mailbox_hal_init(), in which case they don\u0027t need to implement this function.",
+      "parentUuid": "7fb4ea72_fb88d4e3",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 30
+      },
+      "revId": "f2cff10fec8ba84373bc979e1e90ecb6ec8621a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba9e2ba0_84634e79",
+        "filename": "platform/include/tfm_hal_mailbox.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2025-05-06T18:31:10Z",
+      "side": 1,
+      "message": "As I understand it, RSE platforms don\u0027t user mailbox, and don\u0027t implement tfm_mailbox_hal_init(), so they also don\u0027t need to implement this function",
+      "parentUuid": "7fb4ea72_fb88d4e3",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 30
+      },
+      "revId": "f2cff10fec8ba84373bc979e1e90ecb6ec8621a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2a136a1a_96fd6f64",
         "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
         "patchSetId": 3
@@ -150,6 +198,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8f4ae2f_4524bb9d",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2025-05-06T18:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b32f9a42_2e682e66",
+      "range": {
+        "startLine": 41,
+        "startChar": 77,
+        "endLine": 41,
+        "endChar": 79
+      },
+      "revId": "f2cff10fec8ba84373bc979e1e90ecb6ec8621a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99b9279a_c1145d82",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2025-05-06T18:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c92d44c4_9b87a528",
+      "range": {
+        "startLine": 41,
+        "startChar": 29,
+        "endLine": 41,
+        "endChar": 54
+      },
+      "revId": "f2cff10fec8ba84373bc979e1e90ecb6ec8621a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be5fa1d0_34790498",
@@ -196,6 +292,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "772232e2_dc7730cb",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2025-05-06T18:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be5fa1d0_34790498",
+      "range": {
+        "startLine": 48,
+        "startChar": 16,
+        "endLine": 48,
+        "endChar": 26
+      },
+      "revId": "f2cff10fec8ba84373bc979e1e90ecb6ec8621a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfc613e6_a3a87a08",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2025-05-06T18:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cfd4fcb_27c584c5",
+      "range": {
+        "startLine": 48,
+        "startChar": 16,
+        "endLine": 48,
+        "endChar": 26
+      },
+      "revId": "f2cff10fec8ba84373bc979e1e90ecb6ec8621a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92b3d253_7e59075c",
@@ -209,6 +353,30 @@
       "writtenOn": "2025-04-22T22:13:34Z",
       "side": 1,
       "message": "Would it simplify the state machine by adding a common psa_panic() at the end?\n\n```\nstatic void state_transition(...)\n{\n    switch (*state) {\n    case START:\n        if (msg-\u003etype \u003d\u003d BOOT_NS_CORE) {\n            ....\n            return;\n        }\n        break;\n    ...\n    case xxx:\n        if (msg-\u003etype \u003d\u003d YYY) {\n            ....\n            return;\n        }\n        break;\n    }\n    \n    psa_panic();\n}\n```",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 14
+      },
+      "revId": "f2cff10fec8ba84373bc979e1e90ecb6ec8621a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b137d7d8_c2af9fd3",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2025-05-06T18:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92b3d253_7e59075c",
       "range": {
         "startLine": 53,
         "startChar": 0,
@@ -256,6 +424,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b3b469ba_eec89d12",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2025-05-06T18:31:10Z",
+      "side": 1,
+      "message": "The new version does a better job of addressing the various timing considerations.\n\nI haven\u0027t looked at restructuring this main loop yet.",
+      "parentUuid": "e1ad3beb_6aa161bd",
+      "revId": "f2cff10fec8ba84373bc979e1e90ecb6ec8621a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58205f25_c404393e",
         "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
         "patchSetId": 3
@@ -267,6 +453,30 @@
       "writtenOn": "2025-04-23T08:22:28Z",
       "side": 1,
       "message": "status return check missing",
+      "range": {
+        "startLine": 124,
+        "startChar": 12,
+        "endLine": 124,
+        "endChar": 19
+      },
+      "revId": "f2cff10fec8ba84373bc979e1e90ecb6ec8621a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94752c0f_d6ef94be",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2025-05-06T18:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58205f25_c404393e",
       "range": {
         "startLine": 124,
         "startChar": 12,
@@ -313,6 +523,54 @@
       "writtenOn": "2025-04-23T08:22:28Z",
       "side": 1,
       "message": "are we not replying back?",
+      "range": {
+        "startLine": 126,
+        "startChar": 12,
+        "endLine": 126,
+        "endChar": 28
+      },
+      "revId": "f2cff10fec8ba84373bc979e1e90ecb6ec8621a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fb9c627_b305801d",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2025-05-06T18:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9d92a93_617178b9",
+      "range": {
+        "startLine": 126,
+        "startChar": 30,
+        "endLine": 126,
+        "endChar": 35
+      },
+      "revId": "f2cff10fec8ba84373bc979e1e90ecb6ec8621a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7422c3ac_fd869d1e",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2025-05-06T18:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc8ccf6d_0218df32",
       "range": {
         "startLine": 126,
         "startChar": 12,
@@ -393,6 +651,54 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "094702e0_583170e1",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2025-05-06T18:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8887f8c5_2de76ca2",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 1
+      },
+      "revId": "f2cff10fec8ba84373bc979e1e90ecb6ec8621a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b600602_85ede446",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2025-05-06T18:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fa31e96_dcdc7862",
+      "range": {
+        "startLine": 127,
+        "startChar": 1,
+        "endLine": 127,
+        "endChar": 2
+      },
+      "revId": "f2cff10fec8ba84373bc979e1e90ecb6ec8621a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f54ecc9_77328a9e",
@@ -416,6 +722,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63847acd_fdbc7377",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/tfm_spe_mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2025-05-06T18:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f54ecc9_77328a9e",
+      "range": {
+        "startLine": 440,
+        "startChar": 4,
+        "endLine": 440,
+        "endChar": 14
+      },
+      "revId": "f2cff10fec8ba84373bc979e1e90ecb6ec8621a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fb83ec2_9258fe01",
@@ -429,6 +759,24 @@
       "writtenOn": "2025-04-22T22:13:34Z",
       "side": 1,
       "message": "Would it be possible that the new request is being handled by another SP and its result is returned to corrupt the logic later?",
+      "revId": "f2cff10fec8ba84373bc979e1e90ecb6ec8621a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "138649d3_5e2962c0",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/tfm_spe_mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2025-05-06T18:31:10Z",
+      "side": 1,
+      "message": "Yes. The new version will discard the response from the other SP when it does arrive.",
+      "parentUuid": "0fb83ec2_9258fe01",
       "revId": "f2cff10fec8ba84373bc979e1e90ecb6ec8621a7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -463,6 +811,24 @@
       "writtenOn": "2025-04-22T22:13:34Z",
       "side": 1,
       "message": "May I know purpose to set pending state? Would it be more reliable to let NS side retry instead?",
+      "revId": "f2cff10fec8ba84373bc979e1e90ecb6ec8621a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58320957_347a8836",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/tfm_spe_mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2025-05-06T18:31:10Z",
+      "side": 1,
+      "message": "That\u0027s just to trigger the notification at line 476, because we have queued a reply",
+      "parentUuid": "cc3732c1_82e7cccf",
       "revId": "f2cff10fec8ba84373bc979e1e90ecb6ec8621a7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -552,6 +918,30 @@
       "side": 1,
       "message": "I could be off track but, to me it seems that the local NS will change the state of the mailbox, not off-core ones. The system should be integrated in a way that TZ-based agent is part of it, so IMO there\u0027s no need to enforce a dependency.\nThe mailbox agent can - or cannot - expose a service, then it\u0027s up to the consumer to make sure that it\u0027s actually available. Too many dependencies will limit flexibility IMO.\nBut again, I might have missed something..",
       "parentUuid": "c0cb3050_e6743008",
+      "range": {
+        "startLine": 16,
+        "startChar": 13,
+        "endLine": 16,
+        "endChar": 34
+      },
+      "revId": "f2cff10fec8ba84373bc979e1e90ecb6ec8621a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4235488f_4b350a5a",
+        "filename": "secure_fw/spm/core/ns_agent_mailbox_interface.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2025-05-06T18:31:10Z",
+      "side": 1,
+      "message": "We are picturing this ultimately being controlled by the on-core NSPE. The exact mechanism is still TBD. The on-core NSPE may call these operations directly. Alternatively it may call some platform-specific operation (possibly in the platform partition) or through SCMI, in which case the operation as a whole would be to transition the off-core NSPE power state and part of that operation would be to change the state of ns_agent_mailbox.",
+      "parentUuid": "661262b5_bd61625a",
       "range": {
         "startLine": 16,
         "startChar": 13,
