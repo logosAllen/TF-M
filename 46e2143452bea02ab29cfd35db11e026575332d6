@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "425087bd_b440a445",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-05-06T13:01:25Z",
+      "side": 1,
+      "message": "Amended",
+      "parentUuid": "8def0f25_c904d938",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 37
+      },
+      "revId": "46e2143452bea02ab29cfd35db11e026575332d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bf47b30b_ba5fea66",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -37,6 +61,24 @@
       "writtenOn": "2025-05-06T11:20:32Z",
       "side": 1,
       "message": "Given you\u0027re making changes in this area, in \n\n```\nplatform/include/tfm_attest_hal.h\n```\n\nwe use the wrong doxygen notation for input / output parameters, which should be:\n\n```\n[in,out]\n```\n\ninstead of\n\n```\n[in/out]\n```",
+      "revId": "46e2143452bea02ab29cfd35db11e026575332d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bb8e31e_4a91dc4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-05-06T13:01:25Z",
+      "side": 1,
+      "message": "Patch updated",
+      "parentUuid": "bf47b30b_ba5fea66",
       "revId": "46e2143452bea02ab29cfd35db11e026575332d6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
