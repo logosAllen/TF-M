@@ -22,6 +22,30 @@
       },
       "revId": "4046e27a754590f2589b5138b188e81e1ede50e1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "603a8e77_d21ff924",
+        "filename": "platform/ext/target/rpi/rp2350/attest_hal.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-06T10:45:28Z",
+      "side": 1,
+      "message": "TF-M asks for the case to be aligned to the same level as the switch() statement;\n\n```\n- In the switch statement, aligned cases with the switch keyword.\n```\n\nin coding_guide.rst",
+      "parentUuid": "ce07c06f_d3fc34b2",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 8
+      },
+      "revId": "4046e27a754590f2589b5138b188e81e1ede50e1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
