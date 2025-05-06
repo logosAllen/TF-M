@@ -40,6 +40,8 @@
 int32_t count_zero_bits_external(uint8_t *, size_t, uint32_t *);
 #endif /* CC3XX_CONFIG_RNG_EXTERNAL_ZERO_COUNT */
 
+typedef cc3xx_err_t (*random_fn_t)(uint32_t *, size_t);
+
 /* Specific defines required to enable Continuous testing as per NIST SP800-90B */
 #define BYTES_TO_BITS(x) ((x)*8)
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -194,8 +196,7 @@ static cc3xx_err_t continuous_health_test(const uint32_t *buf, size_t buf_size, 
  *
  * @return cc3xx_err_t
  */
-typedef cc3xx_err_t (*trng_get_random_fn_t)(uint32_t *, size_t);
-static cc3xx_err_t startup_test(trng_get_random_fn_t get_entropy_fn, size_t entropy_byte_size)
+static cc3xx_err_t startup_test(random_fn_t get_entropy_fn, size_t entropy_byte_size)
 {
     assert(entropy_byte_size == sizeof(P_CC3XX->rng.ehr_data));
 
@@ -218,11 +219,6 @@ static inline uint32_t round_up(uint32_t num, uint32_t boundary)
 {
     return (num + boundary - 1) - ((num + boundary - 1) % boundary);
 }
-
-/* Define a function pointer to associate to generator functions for
- * enum cc3xx_rng_quality_t that supports buffering random values
- */
-typedef cc3xx_err_t (*random_fn_t)(uint32_t *, size_t);
 
 /* Define function pointers to generically access DRBG functionalities */
 #if defined(CC3XX_CONFIG_RNG_DRBG_HMAC)
@@ -248,17 +244,7 @@ typedef cc3xx_err_t (*drbg_reseed_fn_t)(
     const uint8_t *additional_input, size_t additional_input_len);
 
 /* Static context of the LFSR */
-static cc3xx_err_t lfsr_get_random(uint32_t* buf, size_t word_count);
-
-static struct {
-    uint32_t buf[sizeof(uint64_t) / sizeof(uint32_t)];
-    size_t buf_used_idx;
-    bool seed_done;
-    random_fn_t fn;
-} g_lfsr = {
-    .buf_used_idx = sizeof(uint64_t),
-    .seed_done = false,
-    .fn = lfsr_get_random};
+static cc3xx_err_t lfsr_get_random(uint32_t *buf, size_t word_count);
 
 /* Static state context of DRBG */
 static struct {
@@ -440,25 +426,26 @@ static cc3xx_err_t trng_get_random(uint32_t *buf, size_t word_count)
 #endif /* !CC3XX_CONFIG_RNG_EXTERNAL_TRNG */
 
 /* See https://en.wikipedia.org/wiki/Xorshift#xorshift+ */
-static cc3xx_err_t xorshift_plus_128_lfsr(uint64_t *res)
+static void xorshift_plus_128_lfsr(uint64_t *res)
 {
-    cc3xx_err_t err;
     static union {
         uint64_t state[2];
         uint32_t entropy[sizeof(P_CC3XX->rng.ehr_data) / sizeof(uint32_t)];
     } lfsr = {0};
     uint64_t temp0;
     uint64_t temp1;
+    static bool seed_done = false;
 
-    if (!g_lfsr.seed_done) {
+    if (!seed_done) {
+        cc3xx_err_t err;
         /* This function doesn't need to be perfectly random as it is only used
          * for the permutation function, so only seed once per boot.
          */
-        err = cc3xx_lowlevel_rng_get_entropy(lfsr.entropy, sizeof(lfsr.entropy));
-        if (err != CC3XX_ERR_SUCCESS) {
-            return err;
-        }
-        g_lfsr.seed_done = true;
+        do {
+            err = cc3xx_lowlevel_rng_get_entropy(lfsr.entropy, sizeof(lfsr.entropy));
+        while (err != CC3XX_ERR_SUCCESS);
+
+        seed_done = true;
     }
 
     temp0 = lfsr.state[0];
@@ -472,21 +459,6 @@ static cc3xx_err_t xorshift_plus_128_lfsr(uint64_t *res)
     lfsr.state[1] = temp0;
 
     *res = temp0 + temp1;
-
-    return CC3XX_ERR_SUCCESS;
-}
-
-static cc3xx_err_t lfsr_get_random(uint32_t* buf, size_t word_count)
-{
-    cc3xx_err_t err;
-    assert(word_count == sizeof(uint64_t) / sizeof(uint32_t));
-
-    err = xorshift_plus_128_lfsr((uint64_t *) buf);
-    if (err != CC3XX_ERR_SUCCESS) {
-        return err;
-    }
-
-    return CC3XX_ERR_SUCCESS;
 }
 
 static cc3xx_err_t drbg_get_random(uint8_t *buf, size_t length)
@@ -502,7 +474,7 @@ static cc3xx_err_t drbg_get_random(uint8_t *buf, size_t length)
             return err;
         }
 
-        /* Call the seeding API of the drbg_hmac */
+        /* Call the seeding API of the desired drbg */
         err = g_drbg.init(&g_drbg.state,
                     (const uint8_t *)entropy, sizeof(entropy), NULL, 0, NULL, 0);
         if (err != CC3XX_ERR_SUCCESS) {
@@ -634,72 +606,36 @@ cleanup:
     return err;
 }
 
-cc3xx_err_t cc3xx_lowlevel_rng_get_random(uint8_t* buf, size_t length,
+cc3xx_err_t cc3xx_lowlevel_rng_get_random(uint8_t *buf, size_t length,
                                           enum cc3xx_rng_quality_t quality)
 {
-    uint32_t *random_buf;
-    size_t *used_idx;
-    size_t max_buf_size;
-    /* Different values of cc3xx_rng_quality_t use a different generation function */
-    random_fn_t random_fn;
-
-    size_t copy_size;
-    const bool request_is_word_aligned = (((uintptr_t) buf & 0x3) == 0) &&
-                                         ((length & 0x3) == 0);
-    cc3xx_err_t err;
-
     switch (quality) {
     case CC3XX_RNG_FAST:
-        random_buf = g_lfsr.buf;
-        used_idx = &g_lfsr.buf_used_idx;
-        max_buf_size = sizeof(g_lfsr.buf);
-        random_fn = g_lfsr.fn;
-        break;
+        while (length) {
+            union {
+                uint64_t dword;
+                uint32_t word[2];
+                uint8_t bytes[8];
+            } random;
+            xorshift_plus_128_lfsr(&random.dword);
+            if (length > sizeof(random.dword)) {
+                ((uint32_t *)buf)[0] = random.word[0];
+                ((uint32_t *)buf)[1] = random.word[1];
+                length -= sizeof(random.dword);
+                buf += sizeof(random.dword);
+            } else {
+                for (size_t i = 0; i < length; i++) {
+                    buf[i] = random.bytes[i];
+                }
+                length = 0;
+            }
+        }
+        return CC3XX_ERR_SUCCESS;
     case CC3XX_RNG_DRBG:
-        /* When using a DRBG, buffering random values is not suppported, hence just return
-         * the generated bits without any special handling of saved bits from previous
-         * iterations
-         */
         return drbg_get_random(buf, length);
     default:
         return CC3XX_ERR_RNG_INVALID_RNG;
     }
-
-    /* If the request is word-aligned, then throw away some of entropy buf so it
-     * itself is aligned and we can use an aligned copy.
-     */
-    if (request_is_word_aligned) {
-        *used_idx = round_up(*used_idx, sizeof(uint32_t));
-    }
-
-    while(length > 0) {
-        if (*used_idx == max_buf_size) {
-            err = random_fn(random_buf, max_buf_size / sizeof(uint32_t));
-            if (err != CC3XX_ERR_SUCCESS) {
-                return err;
-            }
-            *used_idx = 0;
-        }
-
-        copy_size = max_buf_size - *used_idx < length ?
-                    max_buf_size - *used_idx : length;
-
-        if (request_is_word_aligned) {
-            /* If we aligned things earlier, then all of these pointers and
-             * sizes will stay word aligned
-             */
-            for (size_t idx = 0; idx < copy_size / sizeof(uint32_t); idx++) {
-                ((uint32_t *)buf)[idx] = (random_buf + (*used_idx / sizeof(uint32_t)))[idx];
-            }
-        } else {
-            memcpy(buf, ((uint8_t *)random_buf) + *used_idx, copy_size);
-        }
-        length -= copy_size;
-        buf += copy_size;
-        *used_idx += copy_size;
-    }
-
-    return CC3XX_ERR_SUCCESS;
 }
 
 /* As per NIST SP800-90A A.5.1 */
