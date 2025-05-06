@@ -540,6 +540,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "661262b5_bd61625a",
+        "filename": "secure_fw/spm/core/ns_agent_mailbox_interface.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-05-06T11:41:58Z",
+      "side": 1,
+      "message": "I could be off track but, to me it seems that the local NS will change the state of the mailbox, not off-core ones. The system should be integrated in a way that TZ-based agent is part of it, so IMO there\u0027s no need to enforce a dependency.\nThe mailbox agent can - or cannot - expose a service, then it\u0027s up to the consumer to make sure that it\u0027s actually available. Too many dependencies will limit flexibility IMO.\nBut again, I might have missed something..",
+      "parentUuid": "c0cb3050_e6743008",
+      "range": {
+        "startLine": 16,
+        "startChar": 13,
+        "endLine": 16,
+        "endChar": 34
+      },
+      "revId": "f2cff10fec8ba84373bc979e1e90ecb6ec8621a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58a92eb7_54e53e14",
         "filename": "secure_fw/spm/core/tfm_multi_core.h",
         "patchSetId": 3
