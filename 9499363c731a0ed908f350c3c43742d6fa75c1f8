@@ -116,6 +116,24 @@
       "parentUuid": "3ee32148_d623fd66",
       "revId": "9499363c731a0ed908f350c3c43742d6fa75c1f8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6f7c50e_81991ef9",
+        "filename": "platform/ext/target/arm/rse/common/plat_def_fip_uuid.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-05-07T20:18:41Z",
+      "side": 1,
+      "message": "If I understand the reference code from another platform and UEFI spec correctly, those UUIDs are generated from platform specific namespace string.\n\nIn other words, those UUIDs should all be platform specific.",
+      "parentUuid": "08c939fa_60dedd9b",
+      "revId": "9499363c731a0ed908f350c3c43742d6fa75c1f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
