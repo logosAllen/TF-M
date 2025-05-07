@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1e3a182_9cfc551c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-07T12:59:25Z",
+      "side": 1,
+      "message": "reverted the config additions into S1/B1/CS1K config files. I think it\u0027s clearer if we don\u0027t hint at that in those as the HW is not capable",
+      "revId": "c80c7a749baf343df681e06afdd3fc0cfed35a49",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
