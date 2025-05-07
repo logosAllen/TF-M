@@ -8,8 +8,12 @@
 #include "fih.h"
 
 #ifdef FIH_ENABLE_DELAY
+#ifndef RSE_ENABLE_SW_DELAY
 #include "kmu_drv.h"
 #include "device_definition.h"
+#else
+#include "cc3xx_rng.h"
+#endif
 #endif /* FIH_ENABLE_DELAY */
 
 #ifdef TFM_FIH_PROFILE_ON
@@ -90,14 +94,46 @@ void fih_panic_loop(void)
 #if defined(FIH_ENABLE_DELAY) && defined(FIH_ENABLE_DELAY_PLATFORM)
 void fih_delay_init(void)
 {
-    /* Nothing to init, random delays through HW KMU */
+    /* Nothing to init */
     return;
 }
 
 int fih_delay_platform(void)
 {
+#ifndef RSE_ENABLE_SW_DELAY
     kmu_random_delay(&KMU_DEV_S, KMU_DELAY_LIMIT_32_CYCLES);
     /* No SW based delay */
+#else
+    uint64_t random;
+    cc3xx_err_t err;
+
+    volatile uint32_t delay = FIH_NEGATIVE_VALUE;
+    volatile uint32_t counter = 0;
+
+    err = cc3xx_lowlevel_rng_get_random(&random, sizeof(random), CC3XX_RNG_FAST);
+    if (err != CC3XX_ERR_SUCCESS) {
+        FIH_PANIC;
+    }
+
+    delay = (uint32_t)random;
+
+    if (delay == FIH_NEGATIVE_VALUE) {
+        FIH_PANIC;
+    }
+
+    /* Delays between 0 and 31 cycles to mimic the
+     * same delays allowed by the KMU configured above
+     */
+    delay &= 0x1F;
+
+    while (counter < delay) {
+        counter++;
+    }
+
+    if (counter != delay) {
+        FIH_PANIC;
+    }
+#endif
     return 1;
 }
 #endif /* FIH_ENABLE_DELAY && FIH_ENABLE_DELAY_PLATFORM */
