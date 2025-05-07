@@ -56,6 +56,24 @@
       "message": "Iiuc, `PLATFORM_SPECIFIC_UUID_HEADER_FILE` has to undefine all the values defined above.\n\nWould it be more convenient to wrap the above values as well?\n\n```\n#ifdef PLATFORM_SPECIFIC_UUID_HEADER_FILE\n#include PLATFORM_SPECIFIC_UUID_HEADER_FILE\n#else /* PLATFORM_SPECIFIC_UUID_HEADER_FILE */\n\n#define UUID_RSE_FIRMWARE_BL1_2 \\\n    ((uuid_t){{0x0a, 0xa5, 0xb1, 0xbe}, {0xe7, 0x84}, {0x41, 0xc5}, 0x81, 0xb8, {0x4a, 0x41, 0xcb, 0x4a, 0xd2, 0xdf}})\n....\n#define UUID_RSE_PRIVATE_METADATA \\\n    ((uuid_t){{0xC3, 0x5D, 0xB5, 0xEC}, {0xB7, 0x8A}, {0x84, 0x4A}, 0xAB, 0x56, {0xEB, 0x0A, 0x99, 0x74, 0xDB, 0x42}})\n\n#endif /* PLATFORM_SPECIFIC_UUID_HEADER_FILE */\n```",
       "revId": "9499363c731a0ed908f350c3c43742d6fa75c1f8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08c939fa_60dedd9b",
+        "filename": "platform/ext/target/arm/rse/common/plat_def_fip_uuid.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2025-05-07T09:46:57Z",
+      "side": 1,
+      "message": "I was thinking about it but wasn\u0027t sure how \"unique\" these UUIDs are and if they should be common between the sub-platforms. I\u0027m okay with fully redefining them in the sub-platforms.",
+      "parentUuid": "3ee32148_d623fd66",
+      "revId": "9499363c731a0ed908f350c3c43742d6fa75c1f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
