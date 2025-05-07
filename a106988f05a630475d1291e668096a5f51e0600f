@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9499f44_a0cb263d",
+        "filename": "platform/include/tfm_plat_shared_measurement_data.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2025-05-07T17:57:10Z",
+      "side": 1,
+      "message": "Did you consider having this function return struct tfm_boot_data *?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 10
+      },
+      "revId": "a106988f05a630475d1291e668096a5f51e0600f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
