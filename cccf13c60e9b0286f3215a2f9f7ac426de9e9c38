@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3316be84_e49c863c",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/include/cc3xx_pka.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-05-07T12:19:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04f14f12_5f72d781",
+      "range": {
+        "startLine": 784,
+        "startChar": 4,
+        "endLine": 784,
+        "endChar": 40
+      },
+      "revId": "cccf13c60e9b0286f3215a2f9f7ac426de9e9c38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71297079_03a3bd90",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-05-02T20:38:33Z",
       "side": 1,
       "message": "Do we foresee any use case for disabling the PKA encryption? If not, I prefer not to have the API, to avoid possible misuse.",
+      "range": {
+        "startLine": 786,
+        "startChar": 0,
+        "endLine": 790,
+        "endChar": 48
+      },
+      "revId": "cccf13c60e9b0286f3215a2f9f7ac426de9e9c38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "702eb3e0_e4458e6b",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/include/cc3xx_pka.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-05-07T12:19:15Z",
+      "side": 1,
+      "message": "Agreed, no reason to add it for now. I removed it in V2.",
+      "parentUuid": "71297079_03a3bd90",
       "range": {
         "startLine": 786,
         "startChar": 0,
@@ -83,6 +131,54 @@
       "writtenOn": "2025-05-06T11:31:28Z",
       "side": 1,
       "message": "Also, these two won\u0027t exist on all revisions of the HW. We should have a mechanism (i.e. a config define) to avoid calling these on not supported,",
+      "range": {
+        "startLine": 1391,
+        "startChar": 0,
+        "endLine": 1399,
+        "endChar": 1
+      },
+      "revId": "cccf13c60e9b0286f3215a2f9f7ac426de9e9c38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aee79515_9bd23af9",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_pka.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1399,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-05-07T12:19:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f63e043_a5346356",
+      "range": {
+        "startLine": 1391,
+        "startChar": 0,
+        "endLine": 1399,
+        "endChar": 1
+      },
+      "revId": "cccf13c60e9b0286f3215a2f9f7ac426de9e9c38",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d5da35b_10e39554",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_pka.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 1399,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-05-07T12:19:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ec4fcff_afa08966",
       "range": {
         "startLine": 1391,
         "startChar": 0,
