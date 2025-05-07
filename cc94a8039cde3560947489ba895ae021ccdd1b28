@@ -52,6 +52,24 @@
       "parentUuid": "c110327a_a4751138",
       "revId": "cc94a8039cde3560947489ba895ae021ccdd1b28",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65466df6_6a39df7e",
+        "filename": "platform/ext/target/arm/rse/common/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-07T15:11:56Z",
+      "side": 1,
+      "message": "Thanks for aligning; currently we are just aligned to random SHA between releases, so it makes sense to get closer to a tagged revision, waiting for the new full release. If this helps development I\u0027d merge this first and then realign again once the final tag is available",
+      "parentUuid": "a2b546a2_71bf348d",
+      "revId": "cc94a8039cde3560947489ba895ae021ccdd1b28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
