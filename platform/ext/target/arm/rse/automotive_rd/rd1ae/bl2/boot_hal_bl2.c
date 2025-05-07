@@ -15,6 +15,7 @@
 #include "gic_720ae_lib.h"
 #include "host_base_address.h"
 #include "interrupts_bl2.h"
+#include "bl2_image_id.h"
 #include "mhu_v3_x.h"
 #include "noc_s3_lib.h"
 #include "platform_base_address.h"
