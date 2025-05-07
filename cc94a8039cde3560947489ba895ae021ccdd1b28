@@ -16,6 +16,24 @@
       "message": "It looks like MCUBoot is updated to introduce this CONFIG_BOOT_RAM_LOAD feature. Can you please specify the purpose in the commit message?\n\nWill it somehow overlap with https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/38160/1/platform/ext/target/arm/rse/common/config.cmake#233?",
       "revId": "cc94a8039cde3560947489ba895ae021ccdd1b28",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c110327a_a4751138",
+        "filename": "platform/ext/target/arm/rse/common/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2025-05-07T14:39:31Z",
+      "side": 1,
+      "message": "So CONFIG_BOOT_RAM_LOAD was introduced just to have better code structure i.e. to separate ram loading related code (https://github.com/mcu-tools/mcuboot/commit/0c721da762e928a79ca9014e300754450c76997e). I am working on a new feature (currently not under mcuboot). As TF-M is using older commit, I used this opportunity to use the latest release tagged version as baseline for new feature development.  There is no underlying reason for the upgrade.  Will update the commit message.",
+      "parentUuid": "8901d726_5f48c025",
+      "revId": "cc94a8039cde3560947489ba895ae021ccdd1b28",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
