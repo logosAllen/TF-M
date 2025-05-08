@@ -290,11 +290,12 @@ index 17b129a02..5c581ff72 100644
  #if defined(MBEDTLS_PSA_P256M_DRIVER_ENABLED)
                  if( PSA_KEY_TYPE_IS_ECC( psa_get_key_type(attributes) ) &&
                      psa_get_key_type(attributes) == PSA_KEY_TYPE_ECC_KEY_PAIR(PSA_ECC_FAMILY_SECP_R1) &&
-@@ -1156,6 +1230,20 @@ static inline psa_status_t psa_driver_wrapper_cipher_encrypt(
+@@ -1156,6 +1230,21 @@ static inline psa_status_t psa_driver_wrapper_cipher_encrypt(
              if( status != PSA_ERROR_NOT_SUPPORTED )
                  return( status );
  #endif /* PSA_CRYPTO_DRIVER_TEST */
-+#if defined(PSA_CRYPTO_DRIVER_CC3XX)
++#if defined(PSA_CRYPTO_DRIVER_CC3XX) && defined(CC3XX_BUILTIN_KEY_LOADER_KEY_LOCATION)
++        case CC3XX_BUILTIN_KEY_LOADER_KEY_LOCATION:
 +            status = cc3xx_cipher_encrypt( attributes,
 +                                           key_buffer,
 +                                           key_buffer_size,
@@ -311,11 +312,12 @@ index 17b129a02..5c581ff72 100644
  #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
  
  #if defined(MBEDTLS_PSA_BUILTIN_CIPHER)
-@@ -1247,6 +1335,18 @@ static inline psa_status_t psa_driver_wrapper_cipher_decrypt(
+@@ -1247,6 +1335,19 @@ static inline psa_status_t psa_driver_wrapper_cipher_decrypt(
              if( status != PSA_ERROR_NOT_SUPPORTED )
                  return( status );
  #endif /* PSA_CRYPTO_DRIVER_TEST */
-+#if defined(PSA_CRYPTO_DRIVER_CC3XX)
++#if defined(PSA_CRYPTO_DRIVER_CC3XX) && defined(CC3XX_BUILTIN_KEY_LOADER_KEY_LOCATION)
++        case CC3XX_BUILTIN_KEY_LOADER_KEY_LOCATION:
 +            status = cc3xx_cipher_decrypt( attributes,
 +                                           key_buffer,
 +                                           key_buffer_size,
@@ -330,11 +332,12 @@ index 17b129a02..5c581ff72 100644
  #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
  
  #if defined(MBEDTLS_PSA_BUILTIN_CIPHER)
-@@ -1327,6 +1427,16 @@ static inline psa_status_t psa_driver_wrapper_cipher_encrypt_setup(
+@@ -1327,6 +1427,17 @@ static inline psa_status_t psa_driver_wrapper_cipher_encrypt_setup(
              if( status != PSA_ERROR_NOT_SUPPORTED )
                  return( status );
  #endif /* PSA_CRYPTO_DRIVER_TEST */
-+#if defined(PSA_CRYPTO_DRIVER_CC3XX)
++#if defined(PSA_CRYPTO_DRIVER_CC3XX) && defined(CC3XX_BUILTIN_KEY_LOADER_KEY_LOCATION)
++        case CC3XX_BUILTIN_KEY_LOADER_KEY_LOCATION:
 +            status = cc3xx_cipher_encrypt_setup(
 +                &operation->ctx.cc3xx_driver_ctx,
 +                attributes,
@@ -347,11 +350,12 @@ index 17b129a02..5c581ff72 100644
  #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
  #if defined(MBEDTLS_PSA_BUILTIN_CIPHER)
              /* Fell through, meaning no accelerator supports this operation */
-@@ -1403,6 +1513,16 @@ static inline psa_status_t psa_driver_wrapper_cipher_decrypt_setup(
+@@ -1403,6 +1513,17 @@ static inline psa_status_t psa_driver_wrapper_cipher_decrypt_setup(
              if( status != PSA_ERROR_NOT_SUPPORTED )
                  return( status );
  #endif /* PSA_CRYPTO_DRIVER_TEST */
-+#if defined(PSA_CRYPTO_DRIVER_CC3XX)
++#if defined(PSA_CRYPTO_DRIVER_CC3XX) && defined(CC3XX_BUILTIN_KEY_LOADER_KEY_LOCATION)
++        case CC3XX_BUILTIN_KEY_LOADER_KEY_LOCATION:
 +            status = cc3xx_cipher_decrypt_setup(
 +                &operation->ctx.cc3xx_driver_ctx,
 +                attributes,
@@ -909,6 +913,18 @@ index 436a650fc..bc65e2c7f 100644
  };
  
  /* END-driver id */
+@@ -147,6 +147,11 @@ psa_status_t psa_driver_wrapper_get_key_buffer_size(
+                                                               key_buffer_size);
+ #endif /* PSA_CRYPTO_DRIVER_TFM_BUILTIN_KEY_LOADER */
+
++#if defined(PSA_CRYPTO_DRIVER_CC3XX) && defined(CC3XX_BUILTIN_KEY_LOADER_KEY_LOCATION) && defined(CC3XX_DRIVER_OPAQUE)
++        case CC3XX_BUILTIN_KEY_LOADER_KEY_LOCATION:
++            return cc3xx_get_key_buffer_size(psa_get_key_id(attributes), key_buffer_size);
++#endif /* PSA_CRYPTO_DRIVER_CC3XX */
++
+         default:
+             (void)key_type;
+             (void)key_bits;
 @@ -196,6 +209,17 @@ psa_status_t psa_driver_wrapper_export_public_key(
                  return( status );
  #endif
@@ -927,6 +943,21 @@ index 436a650fc..bc65e2c7f 100644
  #if (defined(MBEDTLS_PSA_P256M_DRIVER_ENABLED) )
              status = p256_transparent_export_public_key
                  (attributes,
+@@ -274,6 +274,14 @@ psa_status_t psa_driver_wrapper_get_builtin_key(
+                         key_buffer, key_buffer_size, key_buffer_length ) );
+ #endif /* PSA_CRYPTO_DRIVER_TFM_BUILTIN_KEY_LOADER */
+
++#if defined(PSA_CRYPTO_DRIVER_CC3XX) && defined(CC3XX_BUILTIN_KEY_LOADER_KEY_LOCATION) && defined(CC3XX_DRIVER_OPAQUE)
++        case CC3XX_BUILTIN_KEY_LOADER_KEY_LOCATION:
++            return( cc3xx_get_builtin_key(
++                        slot_number,
++                        attributes,
++                        key_buffer, key_buffer_size, key_buffer_length ) );
++#endif /* PSA_CRYPTO_DRIVER_CC3XX */
++
+ #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
+         default:
+             (void) slot_number;
 -- 
 2.34.1
 

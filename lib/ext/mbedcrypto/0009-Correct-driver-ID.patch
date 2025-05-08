@@ -1,0 +1,119 @@
+From 0650abfda6d027882b512670707e89cf96db4a07 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Gergely=20Korcs=C3=A1k?= <gergely.korcsak@arm.com>
+Date: Fri, 20 Dec 2024 11:28:21 +0000
+Subject: [PATCH] Correct driver ID and key locations
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Gergely Korcsák <gergely.korcsak@arm.com>
+---
+ library/psa_crypto_driver_wrappers.h | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/library/psa_crypto_driver_wrappers.h b/library/psa_crypto_driver_wrappers.h
+index 22e11c07..3c22fdec 100644
+--- a/library/psa_crypto_driver_wrappers.h
++++ b/library/psa_crypto_driver_wrappers.h
+@@ -193,6 +193,7 @@ static inline psa_status_t psa_driver_wrapper_sign_message(
+                 return( status );
+ #endif /* PSA_CRYPTO_DRIVER_TEST */
+-#if defined(PSA_CRYPTO_DRIVER_CC3XX)
++#if defined(PSA_CRYPTO_DRIVER_CC3XX) && defined(CC3XX_BUILTIN_KEY_LOADER_KEY_LOCATION)
++        case CC3XX_BUILTIN_KEY_LOADER_KEY_LOCATION:
+             status = cc3xx_sign_message(
+                         attributes,
+                         key_buffer,
+@@ -283,6 +284,7 @@ static inline psa_status_t psa_driver_wrapper_verify_message(
+                 return( status );
+ #endif /* PSA_CRYPTO_DRIVER_TEST */
+-#if defined(PSA_CRYPTO_DRIVER_CC3XX)
++#if defined(PSA_CRYPTO_DRIVER_CC3XX) && defined(CC3XX_BUILTIN_KEY_LOADER_KEY_LOCATION)
++        case CC3XX_BUILTIN_KEY_LOADER_KEY_LOCATION:
+             status = cc3xx_verify_message(
+                         attributes,
+                         key_buffer,
+@@ -385,6 +387,7 @@ static inline psa_status_t psa_driver_wrapper_sign_hash(
+                 return( status );
+ #endif /* PSA_CRYPTO_DRIVER_TEST */
+-#if defined(PSA_CRYPTO_DRIVER_CC3XX)
++#if defined(PSA_CRYPTO_DRIVER_CC3XX) && defined(CC3XX_BUILTIN_KEY_LOADER_KEY_LOCATION)
++        case CC3XX_BUILTIN_KEY_LOADER_KEY_LOCATION:
+             status = cc3xx_sign_hash( attributes,
+                                       key_buffer,
+                                       key_buffer_size,
+@@ -506,6 +509,7 @@ static inline psa_status_t psa_driver_wrapper_verify_hash(
+                 return( status );
+ #endif /* PSA_CRYPTO_DRIVER_TEST */
+-#if defined(PSA_CRYPTO_DRIVER_CC3XX)
++#if defined(PSA_CRYPTO_DRIVER_CC3XX) && defined(CC3XX_BUILTIN_KEY_LOADER_KEY_LOCATION)
++        case CC3XX_BUILTIN_KEY_LOADER_KEY_LOCATION:
+             status = cc3xx_verify_hash( attributes,
+                                         key_buffer,
+                                         key_buffer_size,
+@@ -912,6 +916,7 @@ static inline psa_status_t psa_driver_wrapper_generate_key(
+                     break;
+ #endif /* PSA_CRYPTO_DRIVER_TEST */
+-#if defined(PSA_CRYPTO_DRIVER_CC3XX)
++#if defined(PSA_CRYPTO_DRIVER_CC3XX) && defined(CC3XX_BUILTIN_KEY_LOADER_KEY_LOCATION)
++        case CC3XX_BUILTIN_KEY_LOADER_KEY_LOCATION:
+                 status = cc3xx_generate_key(
+                     attributes, key_buffer, key_buffer_size,
+                     key_buffer_length );
+@@ -1455,7 +1455,7 @@ static inline psa_status_t psa_driver_wrapper_cipher_encrypt_setup(
+                 alg );
+             /* Declared with fallback == true */
+             if( status == PSA_SUCCESS )
+-                operation->id = MBEDTLS_TEST_TRANSPARENT_DRIVER_ID;
++                operation->id = PSA_CRYPTO_CC3XX_DRIVER_ID;
+ 
+             if( status != PSA_ERROR_NOT_SUPPORTED )
+                 return( status );
+@@ -1546,7 +1546,7 @@ static inline psa_status_t psa_driver_wrapper_cipher_decrypt_setup(
+                 alg );
+             /* Declared with fallback == true */
+             if( status == PSA_SUCCESS )
+-                operation->id = MBEDTLS_TEST_TRANSPARENT_DRIVER_ID;
++                operation->id = PSA_CRYPTO_CC3XX_DRIVER_ID;
+ 
+             if( status != PSA_ERROR_NOT_SUPPORTED )
+                 return( status );
+@@ -2039,6 +2044,7 @@ static inline psa_status_t psa_driver_wrapper_aead_encrypt(
+                 return( status );
+ #endif /* PSA_CRYPTO_DRIVER_TEST */
+-#if defined(PSA_CRYPTO_DRIVER_CC3XX)
++#if defined(PSA_CRYPTO_DRIVER_CC3XX) && defined(CC3XX_BUILTIN_KEY_LOADER_KEY_LOCATION)
++        case CC3XX_BUILTIN_KEY_LOADER_KEY_LOCATION:
+             status = cc3xx_aead_encrypt(
+                         attributes, key_buffer, key_buffer_size,
+                         alg,
+@@ -2107,6 +2113,7 @@ static inline psa_status_t psa_driver_wrapper_aead_decrypt(
+                 return( status );
+ #endif /* PSA_CRYPTO_DRIVER_TEST */
+-#if defined(PSA_CRYPTO_DRIVER_CC3XX)
++#if defined(PSA_CRYPTO_DRIVER_CC3XX) && defined(CC3XX_BUILTIN_KEY_LOADER_KEY_LOCATION)
++        case CC3XX_BUILTIN_KEY_LOADER_KEY_LOCATION:
+             status = cc3xx_aead_decrypt(
+                         attributes, key_buffer, key_buffer_size,
+                         alg,
+@@ -2171,6 +2178,7 @@ static inline psa_status_t psa_driver_wrapper_aead_encrypt_setup(
+                 return( status );
+ #endif /* PSA_CRYPTO_DRIVER_TEST */
+-#if defined(PSA_CRYPTO_DRIVER_CC3XX)
++#if defined(PSA_CRYPTO_DRIVER_CC3XX) && defined(CC3XX_BUILTIN_KEY_LOADER_KEY_LOCATION)
++        case CC3XX_BUILTIN_KEY_LOADER_KEY_LOCATION:
+             operation->id = PSA_CRYPTO_CC3XX_DRIVER_ID;
+             status = cc3xx_aead_encrypt_setup(
+                     &operation->ctx.cc3xx_driver_ctx,
+@@ -2234,6 +2242,7 @@ static inline psa_status_t psa_driver_wrapper_aead_decrypt_setup(
+                 return( status );
+ #endif /* PSA_CRYPTO_DRIVER_TEST */
+-#if defined(PSA_CRYPTO_DRIVER_CC3XX)
++#if defined(PSA_CRYPTO_DRIVER_CC3XX) && defined(CC3XX_BUILTIN_KEY_LOADER_KEY_LOCATION)
++        case CC3XX_BUILTIN_KEY_LOADER_KEY_LOCATION:
+             operation->id = PSA_CRYPTO_CC3XX_DRIVER_ID;
+             status = cc3xx_aead_decrypt_setup(
+                     &operation->ctx.cc3xx_driver_ctx,
+-- 
+2.34.1
+

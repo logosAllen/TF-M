@@ -1,17 +1,8 @@
 /*
- * Copyright (c) 2017-2024 Arm Limited. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
  *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
+ * SPDX-License-Identifier: BSD-3-Clause
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
  */
 
 #include <string.h>
@@ -155,6 +146,88 @@ static const tfm_plat_builtin_key_descriptor_t g_builtin_keys_desc[] = {
      .loader_key_func = tfm_plat_get_iak,
      .loader_key_ctx = NULL},
 #endif /* TFM_PARTITION_INITIAL_ATTESTATION */
+#ifdef CC3XX_DRIVER_OPAQUE
+    {.key_id = CC3XX_BUILTIN_KEY_ID_USER0,
+     .slot_number = CC3XX_BUILTIN_KEY_SLOT_USER0,
+     .lifetime = CC3XX_BUILTIN_KEY_LOADER_LIFETIME,
+     .loader_key_func = NULL,
+     .loader_key_ctx = NULL,},
+    {.key_id = CC3XX_BUILTIN_KEY_ID_USER1,
+     .slot_number = CC3XX_BUILTIN_KEY_SLOT_USER1,
+     .lifetime = CC3XX_BUILTIN_KEY_LOADER_LIFETIME,
+     .loader_key_func = NULL,
+     .loader_key_ctx = NULL,},
+    {.key_id = CC3XX_BUILTIN_KEY_ID_USER2,
+     .slot_number = CC3XX_BUILTIN_KEY_SLOT_USER2,
+     .lifetime = CC3XX_BUILTIN_KEY_LOADER_LIFETIME,
+     .loader_key_func = NULL,
+     .loader_key_ctx = NULL,},
+    {.key_id = CC3XX_BUILTIN_KEY_ID_USER3,
+     .slot_number = CC3XX_BUILTIN_KEY_SLOT_USER3,
+     .lifetime = CC3XX_BUILTIN_KEY_LOADER_LIFETIME,
+     .loader_key_func = NULL,
+     .loader_key_ctx = NULL,},
+    {.key_id = CC3XX_BUILTIN_KEY_ID_USER4,
+     .slot_number = CC3XX_BUILTIN_KEY_SLOT_USER4,
+     .lifetime = CC3XX_BUILTIN_KEY_LOADER_LIFETIME,
+     .loader_key_func = NULL,
+     .loader_key_ctx = NULL,},
+    {.key_id = CC3XX_BUILTIN_KEY_ID_USER5,
+     .slot_number = CC3XX_BUILTIN_KEY_SLOT_USER5,
+     .lifetime = CC3XX_BUILTIN_KEY_LOADER_LIFETIME,
+     .loader_key_func = NULL,
+     .loader_key_ctx = NULL,},
+    {.key_id = CC3XX_BUILTIN_KEY_ID_USER6,
+     .slot_number = CC3XX_BUILTIN_KEY_SLOT_USER6,
+     .lifetime = CC3XX_BUILTIN_KEY_LOADER_LIFETIME,
+     .loader_key_func = NULL,
+     .loader_key_ctx = NULL,},
+    {.key_id = CC3XX_BUILTIN_KEY_ID_USER7,
+     .slot_number = CC3XX_BUILTIN_KEY_SLOT_USER7,
+     .lifetime = CC3XX_BUILTIN_KEY_LOADER_LIFETIME,
+     .loader_key_func = NULL,
+     .loader_key_ctx = NULL,},
+    {.key_id = CC3XX_BUILTIN_KEY_ID_USER8,
+     .slot_number = CC3XX_BUILTIN_KEY_SLOT_USER8,
+     .lifetime = CC3XX_BUILTIN_KEY_LOADER_LIFETIME,
+     .loader_key_func = NULL,
+     .loader_key_ctx = NULL,},
+    {.key_id = CC3XX_BUILTIN_KEY_ID_USER9,
+     .slot_number = CC3XX_BUILTIN_KEY_SLOT_USER9,
+     .lifetime = CC3XX_BUILTIN_KEY_LOADER_LIFETIME,
+     .loader_key_func = NULL,
+     .loader_key_ctx = NULL,},
+    {.key_id = CC3XX_BUILTIN_KEY_ID_USER10,
+     .slot_number = CC3XX_BUILTIN_KEY_SLOT_USER10,
+     .lifetime = CC3XX_BUILTIN_KEY_LOADER_LIFETIME,
+     .loader_key_func = NULL,
+     .loader_key_ctx = NULL,},
+    {.key_id = CC3XX_BUILTIN_KEY_ID_USER11,
+     .slot_number = CC3XX_BUILTIN_KEY_SLOT_USER11,
+     .lifetime = CC3XX_BUILTIN_KEY_LOADER_LIFETIME,
+     .loader_key_func = NULL,
+     .loader_key_ctx = NULL,},
+    {.key_id = CC3XX_BUILTIN_KEY_ID_USER12,
+     .slot_number = CC3XX_BUILTIN_KEY_SLOT_USER12,
+     .lifetime = CC3XX_BUILTIN_KEY_LOADER_LIFETIME,
+     .loader_key_func = NULL,
+     .loader_key_ctx = NULL,},
+    {.key_id = CC3XX_BUILTIN_KEY_ID_USER13,
+     .slot_number = CC3XX_BUILTIN_KEY_SLOT_USER13,
+     .lifetime = CC3XX_BUILTIN_KEY_LOADER_LIFETIME,
+     .loader_key_func = NULL,
+     .loader_key_ctx = NULL,},
+    {.key_id = CC3XX_BUILTIN_KEY_ID_USER14,
+     .slot_number = CC3XX_BUILTIN_KEY_SLOT_USER14,
+     .lifetime = CC3XX_BUILTIN_KEY_LOADER_LIFETIME,
+     .loader_key_func = NULL,
+     .loader_key_ctx = NULL,},
+    {.key_id = CC3XX_BUILTIN_KEY_ID_USER15,
+     .slot_number = CC3XX_BUILTIN_KEY_SLOT_USER15,
+     .lifetime = CC3XX_BUILTIN_KEY_LOADER_LIFETIME,
+     .loader_key_func = NULL,
+     .loader_key_ctx = NULL,},
+#endif /* CC3XX_DRIVER_OPAQUE */
 };
 
 size_t tfm_plat_builtin_key_get_policy_table_ptr(const tfm_plat_builtin_key_policy_t *desc_ptr[])

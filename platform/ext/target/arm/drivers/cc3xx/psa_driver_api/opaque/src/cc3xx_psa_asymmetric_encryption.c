@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021-2024, The TrustedFirmware-M Contributors. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -37,6 +37,12 @@ psa_status_t cc3xx_asymmetric_encrypt(const psa_key_attributes_t *attributes,
                                       uint8_t *output, size_t output_size,
                                       size_t *output_length)
 {
+    /* key_buffer is being used as the key_id
+     * check cc3xx_cipher_encrypt() for example usage.
+     */
+    uint32_t key_id = *((uint32_t *)key_buffer);
+    (void)key_buffer_size;
+
     return PSA_ERROR_NOT_SUPPORTED;
 }
 
@@ -50,6 +56,12 @@ psa_status_t cc3xx_asymmetric_decrypt(const psa_key_attributes_t *attributes,
                                       uint8_t *output, size_t output_size,
                                       size_t *output_length)
 {
+    /* key_buffer is being used as the key_id
+     * check cc3xx_cipher_decrypt() for example usage.
+     */
+    uint32_t key_id = *((uint32_t *)key_buffer);
+    (void)key_buffer_size;
+
     return PSA_ERROR_NOT_SUPPORTED;
 }
 /** @} */ // end of psa_asym_encrypt

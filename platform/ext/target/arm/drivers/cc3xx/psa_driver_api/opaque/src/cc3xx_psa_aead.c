@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021-2024, The TrustedFirmware-M Contributors. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -19,11 +19,6 @@
 #include "cc3xx_stdlib.h"
 #include "cc3xx_internal_cipher.h"
 #include "cc3xx_aes.h"
-#if defined(PSA_WANT_ALG_CHACHA20_POLY1305)
-#include "cc3xx_poly1305.h"
-#endif /* PSA_WANT_ALG_CHACHA20_POLY1305 */
-#include "cc3xx_chacha.h"
-#include "cc3xx_rng.h"
 
 /* ToDo: This needs to be sorted out at TF-M level
  * To be able to include the PSA style configuration
@@ -34,8 +29,7 @@
  * @brief Integrated authenticated ciphering with associated data (single-part)
  *
  * @param[in] attributes              Pointer to a key attributes structure
- * @param[in] key_buffer              Buffer containing the key material
- * @param[in] key_buffer_size         Size in bytes of the \ref key_buffer buffer
+ * @param[in] key_id                  The ID of the key, used for encryption or decryption
  * @param[in] alg                     Algorithm to be used, PSA_ALG_IS_AEAD() is true
  * @param[in] nonce                   Buffer containing the nonce to be used
  * @param[in] nonce_length            Size in bytes of the \ref nonce buffer
@@ -51,7 +45,7 @@
  */
 static psa_status_t aead_crypt(
         const psa_key_attributes_t *attributes,
-        const uint8_t *key_buffer, size_t key_buffer_size,
+        const uint32_t key_id,
         psa_algorithm_t alg, const uint8_t *nonce,
         size_t nonce_length, const uint8_t *additional_data,
         size_t additional_data_length, const uint8_t *input,
@@ -70,7 +64,6 @@ static psa_status_t aead_crypt(
     size_t data_minus_tag;
 
     CC3XX_ASSERT(attributes != NULL);
-    CC3XX_ASSERT(key_buffer != NULL);
     CC3XX_ASSERT(nonce != NULL);
     CC3XX_ASSERT(!additional_data_length ^ (additional_data != NULL));
     if (input_length != 0) {
@@ -110,77 +103,10 @@ static psa_status_t aead_crypt(
     }
 
     switch (key_type) {
-#if defined(PSA_WANT_KEY_TYPE_CHACHA20) && defined(PSA_WANT_ALG_CHACHA20_POLY1305)
-    case PSA_KEY_TYPE_CHACHA20:
-    {
-        uint32_t initial_counter = 0;
-
-        if (default_alg != PSA_ALG_CHACHA20_POLY1305 ||
-            key_buffer_size != CC3XX_CHACHA_KEY_SIZE) {
-            return PSA_ERROR_INVALID_ARGUMENT;
-        }
-
-        if (nonce_length == 16) {
-            /* Read the counter value in little endian */
-            initial_counter = (nonce[3] << 24) | (nonce[2] << 16) | (nonce[1] << 8) | nonce[0];
-            /* Move iv and adjust iv_length */
-            nonce += sizeof(uint32_t);
-            nonce_length -= sizeof(uint32_t);
-        }
-
-        err = cc3xx_lowlevel_chacha20_init((dir == PSA_CRYPTO_DRIVER_ENCRYPT) ?
-                CC3XX_CHACHA_DIRECTION_ENCRYPT : CC3XX_CHACHA_DIRECTION_DECRYPT,
-                CC3XX_CHACHA_MODE_CHACHA_POLY1305, (uint32_t *)key_buffer,
-                initial_counter, (uint32_t *)nonce, nonce_length);
-
-        if (err != CC3XX_ERR_SUCCESS) {
-            return cc3xx_to_psa_err(err);
-        }
-
-        /* Update AAD */
-        if (additional_data_length) {
-            cc3xx_lowlevel_chacha20_update_authed_data(additional_data, additional_data_length);
-        }
-
-        if (data_minus_tag) {
-            /* Prepare to update inputs and produce outputs */
-            cc3xx_lowlevel_chacha20_set_output_buffer(output, output_size);
-
-            err = cc3xx_lowlevel_chacha20_update(input, data_minus_tag);
-            if (err != CC3XX_ERR_SUCCESS) {
-                status = cc3xx_to_psa_err(err);
-                goto out;
-            }
-        }
-
-        /* Finalize the output and produce the tag*/
-        err = cc3xx_lowlevel_chacha20_finish(local_tag, &bytes_produced_on_finish);
-        if (err != CC3XX_ERR_SUCCESS) {
-            status = cc3xx_to_psa_err(err);
-            goto out;
-        }
-    }
-    break;
-#endif /* PSA_WANT_KEY_TYPE_CHACHA20 && PSA_WANT_ALG_CHACHA20_POLY1305 */
 #if defined(PSA_WANT_KEY_TYPE_AES)
     case PSA_KEY_TYPE_AES:
     {
-        cc3xx_aes_keysize_t key_size;
         cc3xx_aes_mode_t mode;
-
-        switch (key_buffer_size) {
-        case 16:
-            key_size = CC3XX_AES_KEYSIZE_128;
-            break;
-        case 24:
-            key_size = CC3XX_AES_KEYSIZE_192;
-            break;
-        case 32:
-            key_size = CC3XX_AES_KEYSIZE_256;
-            break;
-        default:
-            return PSA_ERROR_INVALID_ARGUMENT;
-        }
 
         switch (default_alg) {
 #if defined(PSA_WANT_ALG_GCM)
@@ -199,8 +125,7 @@ static psa_status_t aead_crypt(
 
         err = cc3xx_lowlevel_aes_init((dir == PSA_CRYPTO_DRIVER_ENCRYPT) ?
                 CC3XX_AES_DIRECTION_ENCRYPT : CC3XX_AES_DIRECTION_DECRYPT,
-                mode, CC3XX_AES_KEY_ID_USER_KEY,
-                (uint32_t *)key_buffer, key_size,
+                mode, key_id, NULL, 0,
                 (uint32_t *)nonce, nonce_length);
 
         if (err != CC3XX_ERR_SUCCESS) {
@@ -275,9 +200,11 @@ psa_status_t cc3xx_aead_encrypt_setup(
         const uint8_t *key_buffer, size_t key_buffer_size,
         psa_algorithm_t alg)
 {
+    uint32_t key_id = *((uint32_t *)key_buffer);
+    (void)key_buffer_size;
+
     return cc3xx_internal_cipher_setup_init(operation,
-                      attributes,
-                      key_buffer, key_buffer_size,
+                      attributes, key_id,
                       alg, PSA_CRYPTO_DRIVER_ENCRYPT);
 }
 
@@ -287,9 +214,11 @@ psa_status_t cc3xx_aead_decrypt_setup(
         const uint8_t *key_buffer, size_t key_buffer_size,
         psa_algorithm_t alg)
 {
+    uint32_t key_id = *((uint32_t *)key_buffer);
+    (void)key_buffer_size;
+
     return cc3xx_internal_cipher_setup_init(operation,
-                        attributes,
-                        key_buffer, key_buffer_size,
+                        attributes, key_id,
                         alg, PSA_CRYPTO_DRIVER_DECRYPT);
 }
 
@@ -311,13 +240,6 @@ psa_status_t cc3xx_aead_set_lengths(
 
     /* cc3xx_aead_operation_t is just an alias to cc3xx_cipher_operation_t */
     switch (operation->key_type) {
-#if defined(PSA_WANT_KEY_TYPE_CHACHA20) && defined(PSA_WANT_ALG_CHACHA20_POLY1305)
-    case PSA_KEY_TYPE_CHACHA20:
-        /* Chacha20-Poly1305 does not require to set the lengths
-         * in advance nor setting the tag length which is fixed
-         */
-        return PSA_SUCCESS;
-#endif /* PSA_WANT_KEY_TYPE_CHACHA20 && PSA_WANT_ALG_CHACHA20_POLY1305 */
 #if defined(PSA_WANT_KEY_TYPE_AES)
     case PSA_KEY_TYPE_AES:
 
@@ -355,26 +277,6 @@ psa_status_t cc3xx_aead_update_ad(
 
     /* cc3xx_aead_operation_t is just an alias to cc3xx_cipher_operation_t */
     switch (operation->key_type) {
-#if defined(PSA_WANT_KEY_TYPE_CHACHA20) && defined(PSA_WANT_ALG_CHACHA20_POLY1305)
-    case PSA_KEY_TYPE_CHACHA20:
-
-#if defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER)
-        cc3xx_lowlevel_poly1305_update(input, input_size);
-#else
-        cc3xx_lowlevel_chacha20_update_authed_data(input, input_size);
-#endif /* CC3XX_CONFIG_ENABLE_STREAM_CIPHER */
-
-        cc3xx_lowlevel_chacha20_get_state(&operation->chacha);
-
-#if defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER)
-        /* Manually increment the authed length counter */
-        operation->chacha.authed_len += input_size;
-        cc3xx_lowlevel_poly1305_get_state(&(operation->chacha.poly_state));
-#endif /* CC3XX_CONFIG_ENABLE_STREAM_CIPHER */
-
-        cc3xx_lowlevel_chacha20_uninit();
-        return PSA_SUCCESS;
-#endif /* PSA_WANT_KEY_TYPE_CHACHA20 && PSA_WANT_ALG_CHACHA20_POLY1305 */
 #if defined(PSA_WANT_KEY_TYPE_AES)
     case PSA_KEY_TYPE_AES:
 
@@ -419,85 +321,6 @@ psa_status_t cc3xx_aead_update(
     /* cc3xx_aead_operation_t is just an alias to cc3xx_cipher_operation_t */
     last_output_num_bytes = operation->last_output_num_bytes;
     switch (operation->key_type) {
-#if defined(PSA_WANT_KEY_TYPE_CHACHA20) && defined(PSA_WANT_ALG_CHACHA20_POLY1305)
-    case PSA_KEY_TYPE_CHACHA20:
-    {
-        size_t processed_length;
-
-#if defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER)
-        const uint8_t *bufs[2] = {input, output};
-        /* If stream cipher behaviour is enabled, process with any available keystream */
-        status = cc3xx_internal_cipher_stream_pre_update(
-            &(operation->stream), input, input_length,
-                output, output_size, output_length);
-
-	if (status != PSA_SUCCESS) {
-            goto out_chacha20;
-        }
-
-        input += *output_length;
-        input_length -= *output_length;
-        output_size -= *output_length;
-        output += *output_length;
-
-        processed_length = (input_length / CC3XX_CHACHA_BLOCK_SIZE) * CC3XX_CHACHA_BLOCK_SIZE;
-#else
-        processed_length = input_length;
-#endif /* defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER) */
-
-        cc3xx_lowlevel_chacha20_set_output_buffer(output, output_size);
-
-#if defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER)
-        if ((operation->chacha.authed_len % 16) && !operation->chacha.crypted_len) {
-            const uint8_t pad[15] = {0};
-            cc3xx_lowlevel_poly1305_update(pad, 16 - operation->chacha.authed_len % 16);
-        }
-#endif /* defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER) */
-
-        err = cc3xx_lowlevel_chacha20_update(input, processed_length);
-        if (err != CC3XX_ERR_SUCCESS) {
-            status = cc3xx_to_psa_err(err);
-            goto out_chacha20;
-        }
-
-#if defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER)
-        *output_length += processed_length;
-
-        status = cc3xx_internal_cipher_stream_post_update(
-            &(operation->stream), processed_length, input, input_length,
-                output, output_size, output_length);
-        if (status != PSA_SUCCESS) {
-            goto out_chacha20;
-        }
-#else
-        current_output_size = cc3xx_lowlevel_chacha20_get_current_output_size();
-
-        *output_length = current_output_size - last_output_num_bytes;
-
-        operation->last_output_num_bytes = current_output_size;
-#endif /* defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER) */
-
-        cc3xx_lowlevel_chacha20_get_state(&operation->chacha);
-
-#if defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER)
-        if (operation->chacha.direction == CC3XX_CHACHA_DIRECTION_ENCRYPT) {
-            cc3xx_lowlevel_poly1305_update(bufs[1], *output_length);
-        } else {
-            /* input_length and output_length are the same by construction */
-            cc3xx_lowlevel_poly1305_update(bufs[0], *output_length);
-        }
-        /* Manually increment the encrypted length counter */
-        operation->chacha.crypted_len += *output_length;
-        cc3xx_lowlevel_poly1305_get_state(&(operation->chacha.poly_state));
-#endif /* defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER) */
-
-        status = PSA_SUCCESS;
-
-out_chacha20:
-        cc3xx_lowlevel_chacha20_uninit();
-        return status;
-    }
-#endif /* PSA_WANT_KEY_TYPE_CHACHA20 && PSA_WANT_ALG_CHACHA20_POLY1350 */
 #if defined(PSA_WANT_KEY_TYPE_AES)
     case PSA_KEY_TYPE_AES:
 
@@ -564,54 +387,6 @@ psa_status_t cc3xx_aead_finish(
 
     /* cc3xx_aead_operation_t is just an alias to cc3xx_cipher_operation_t */
     switch (operation->key_type) {
-#if defined(PSA_WANT_KEY_TYPE_CHACHA20) && defined(PSA_WANT_ALG_CHACHA20_POLY1305)
-    case PSA_KEY_TYPE_CHACHA20:
-#if defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER)
-        cc3xx_lowlevel_poly1305_set_state(&(operation->chacha.poly_state));
-
-        if (operation->chacha.crypted_len % 16) {
-            const uint8_t pad[15] = {0};
-            cc3xx_lowlevel_poly1305_update(pad, 16 - operation->chacha.crypted_len % 16);
-        }
-
-        uint32_t last_block[16 / sizeof(uint32_t)];
-        /* Assumes the size_t are LE stored */
-        last_block[0] = operation->chacha.authed_len;
-        last_block[1] = 0;
-        last_block[2] = operation->chacha.crypted_len;
-        last_block[3] = 0;
-
-        cc3xx_lowlevel_poly1305_update((uint8_t *)last_block, sizeof(last_block));
-
-        cc3xx_lowlevel_poly1305_finish(local_tag);
-
-        *tag_length = POLY1305_TAG_LEN;
-        memcpy(tag, local_tag, *tag_length);
-        return PSA_SUCCESS;
-#else
-        cc3xx_lowlevel_chacha20_set_state(&(operation->chacha));
-
-        cc3xx_lowlevel_chacha20_set_output_buffer(ciphertext, ciphertext_size);
-
-        err = cc3xx_lowlevel_chacha20_finish(local_tag, &bytes_produced_on_finish);
-        if (err != CC3XX_ERR_SUCCESS) {
-            status = cc3xx_to_psa_err(err);
-            goto out_chacha20;
-        }
-
-        *ciphertext_length = bytes_produced_on_finish - operation->last_output_num_bytes;
-
-        operation->last_output_num_bytes = bytes_produced_on_finish;
-
-        *tag_length = POLY1305_TAG_LEN;
-        memcpy(tag, local_tag, *tag_length);
-        return PSA_SUCCESS;
-
-out_chacha20:
-        cc3xx_lowlevel_chacha20_uninit();
-#endif /* !defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER) */
-        return status;
-#endif /* PSA_WANT_KEY_TYPE_CHACHA20 && PSA_WANT_ALG_CHACHA20_POLY1305 */
 #if defined(PSA_WANT_KEY_TYPE_AES)
     case PSA_KEY_TYPE_AES:
 
@@ -678,72 +453,6 @@ psa_status_t cc3xx_aead_verify(
 
     /* cc3xx_aead_operation_t is just an alias to cc3xx_cipher_operation_t */
     switch (operation->key_type) {
-#if defined(PSA_WANT_KEY_TYPE_CHACHA20) && defined(PSA_WANT_ALG_CHACHA20_POLY1305)
-    case PSA_KEY_TYPE_CHACHA20:
-    {
-#if defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER)
-        uint8_t diff, idx;
-        const uint32_t tag_word_size = 4;
-        uint8_t permutation_buf[tag_word_size];
-
-        if (tag_size != POLY1305_TAG_LEN) {
-            return PSA_ERROR_INVALID_SIGNATURE;
-        }
-        cc3xx_lowlevel_poly1305_set_state(&(operation->chacha.poly_state));
-
-        if (operation->chacha.crypted_len % 16) {
-            const uint8_t pad[15] = {0};
-            cc3xx_lowlevel_poly1305_update(pad, 16 - operation->chacha.crypted_len % 16);
-        }
-
-        uint32_t last_block[16 / sizeof(uint32_t)];
-        /* Assumes the size_t are LE stored */
-        last_block[0] = operation->chacha.authed_len;
-        last_block[1] = 0;
-        last_block[2] = operation->chacha.crypted_len;
-        last_block[3] = 0;
-
-        cc3xx_lowlevel_poly1305_update((uint8_t *)last_block, sizeof(last_block));
-
-        cc3xx_lowlevel_poly1305_finish(local_tag);
-
-        /* Generate a random permutation */
-        cc3xx_lowlevel_rng_get_random_permutation(permutation_buf, tag_word_size,
-                                                  CC3XX_RNG_FAST);
-
-        /* Check tag in "constant-time" */
-        for (diff = 0, idx = 0; idx < tag_word_size; idx++) {
-            diff |= ((uint32_t *)tag)[permutation_buf[idx]] ^ local_tag[permutation_buf[idx]];
-        }
-
-        if (diff != 0) {
-            status = PSA_ERROR_INVALID_SIGNATURE;
-        } else {
-            status = PSA_SUCCESS;
-        }
-#else
-        cc3xx_lowlevel_chacha20_set_state(&(operation->chacha));
-
-        cc3xx_lowlevel_chacha20_set_output_buffer(plaintext, plaintext_size);
-
-        err = cc3xx_lowlevel_chacha20_finish(local_tag, &bytes_produced_on_finish);
-        if (err != CC3XX_ERR_SUCCESS) {
-            status = cc3xx_to_psa_err(err);
-            goto out_chacha20;
-        }
-
-        *plaintext_length = bytes_produced_on_finish - operation->last_output_num_bytes;
-
-        operation->last_output_num_bytes = bytes_produced_on_finish;
-
-        status = PSA_SUCCESS;
-
-out_chacha20:
-        cc3xx_lowlevel_chacha20_uninit();
-#endif /* !defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER) */
-        return status;
-    }
-#endif /* PSA_WANT_KEY_TYPE_CHACHA20 && PSA_WANT_ALG_CHACHA20_POLY1305 */
 #if defined(PSA_WANT_KEY_TYPE_AES)
     case PSA_KEY_TYPE_AES:
 
@@ -793,8 +502,11 @@ psa_status_t cc3xx_aead_encrypt(
         size_t plaintext_length, uint8_t *ciphertext,
         size_t ciphertext_size, size_t *ciphertext_length)
 {
+    uint32_t key_id = *((uint32_t *)key_buffer);
+    (void)key_buffer_size;
+
     return aead_crypt(
-        attributes, key_buffer, key_buffer_size, alg,
+        attributes, key_id, alg,
         nonce, nonce_length, additional_data, additional_data_length,
         plaintext, plaintext_length, ciphertext, ciphertext_size, ciphertext_length,
         PSA_CRYPTO_DRIVER_ENCRYPT);
@@ -809,8 +521,11 @@ psa_status_t cc3xx_aead_decrypt(
         size_t ciphertext_length, uint8_t *plaintext,
         size_t plaintext_size, size_t *plaintext_length)
 {
+    uint32_t key_id = *((uint32_t *)key_buffer);
+    (void)key_buffer_size;
+
     return aead_crypt(
-        attributes, key_buffer, key_buffer_size, alg,
+        attributes, key_id, alg,
         nonce, nonce_length, additional_data, additional_data_length,
         ciphertext, ciphertext_length, plaintext, plaintext_size, plaintext_length,
         PSA_CRYPTO_DRIVER_DECRYPT);
