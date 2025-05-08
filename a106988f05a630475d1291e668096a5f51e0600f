@@ -22,6 +22,30 @@
       },
       "revId": "a106988f05a630475d1291e668096a5f51e0600f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5b7d3e2_bbeed636",
+        "filename": "platform/include/tfm_plat_shared_measurement_data.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-05-08T08:08:07Z",
+      "side": 1,
+      "message": "A couple reasons for not doing this:\n- This function is also used for the MCUBOOT_SHARED_DATA_BASE which has the type `struct sahred_boot_data`\n- I would also like to avoid adding an explicit dependency on tfm_boot_data here. It doesn\u0027t feel necessary to me and can just lead to things getting tangled",
+      "parentUuid": "c9499f44_a0cb263d",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 10
+      },
+      "revId": "a106988f05a630475d1291e668096a5f51e0600f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
