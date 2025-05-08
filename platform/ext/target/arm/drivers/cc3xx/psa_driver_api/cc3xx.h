@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021-2024, The TrustedFirmware-M Contributors. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -91,5 +91,14 @@
 #include "cc3xx_psa_key_agreement.h"
 #include "cc3xx_psa_key_generation.h"
 #include "cc3xx_psa_aead.h"
+
+#if defined(CC3XX_DRIVER_OPAQUE)
+#include "cc3xx_builtin_keys.h"
+#endif
+
+#define CC3XX_BUILTIN_KEY_LOADER_KEY_LOCATION 0x74000
+
+#define CC3XX_BUILTIN_KEY_LOADER_LIFETIME \
+    PSA_KEY_LIFETIME_FROM_PERSISTENCE_AND_LOCATION(PSA_KEY_LIFETIME_PERSISTENT, CC3XX_BUILTIN_KEY_LOADER_KEY_LOCATION)
 
 #endif /* __CC3XX_H__ */

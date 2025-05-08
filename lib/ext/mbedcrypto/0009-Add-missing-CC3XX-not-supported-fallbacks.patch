@@ -1,0 +1,249 @@
+From 07a33edd36fd4140217ba824dc043bf2ce1f8f6d Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Gergely=20Korcs=C3=A1k?= <gergely.korcsak@arm.com>
+Date: Thu, 19 Dec 2024 08:29:11 +0000
+Subject: [PATCH] Add missing CC3XX not supported fallbacks
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Gergely Korcsák <gergely.korcsak@arm.com>
+---
+ library/psa_crypto_driver_wrappers.h          | 88 ++++++++++++++-----
+ .../psa_crypto_driver_wrappers_no_static.c    |  4 +-
+ 2 files changed, 68 insertions(+), 23 deletions(-)
+
+diff --git a/library/psa_crypto_driver_wrappers.h b/library/psa_crypto_driver_wrappers.h
+index fb05e74a..22e11c07 100644
+--- a/library/psa_crypto_driver_wrappers.h
++++ b/library/psa_crypto_driver_wrappers.h
+@@ -290,7 +292,9 @@ static inline psa_status_t psa_driver_wrapper_verify_message(
+                         input_length,
+                         signature,
+                         signature_length );
+-            return( status );
++            /* Declared with fallback == true */
++            if( status != PSA_ERROR_NOT_SUPPORTED )
++                return( status );
+ #endif /* PSA_CRYPTO_DRIVER_CC3XX */
+ #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
+             return( psa_verify_message_builtin( attributes,
+@@ -390,7 +394,9 @@ static inline psa_status_t psa_driver_wrapper_sign_hash(
+                                       signature,
+                                       signature_size,
+                                       signature_length );
+-            return( status );
++            /* Declared with fallback == true */
++            if( status != PSA_ERROR_NOT_SUPPORTED )
++                return( status );
+ #endif /* PSA_CRYPTO_DRIVER_CC3XX */
+ #if defined (MBEDTLS_PSA_P256M_DRIVER_ENABLED)
+             if( PSA_KEY_TYPE_IS_ECC( psa_get_key_type(attributes) ) &&
+@@ -508,7 +514,9 @@ static inline psa_status_t psa_driver_wrapper_verify_hash(
+                                         hash_length,
+                                         signature,
+                                         signature_length );
+-            return( status );
++            /* Declared with fallback == true */
++            if( status != PSA_ERROR_NOT_SUPPORTED )
++                return( status );
+ #endif /* PSA_CRYPTO_DRIVER_CC3XX */
+ #if defined (MBEDTLS_PSA_P256M_DRIVER_ENABLED)
+             if( PSA_KEY_TYPE_IS_ECC( psa_get_key_type(attributes) ) &&
+@@ -907,7 +915,9 @@ static inline psa_status_t psa_driver_wrapper_generate_key(
+                 status = cc3xx_generate_key(
+                     attributes, key_buffer, key_buffer_size,
+                     key_buffer_length );
+-                break;
++                /* Declared with fallback == true */
++                if( status != PSA_ERROR_NOT_SUPPORTED )
++                    break;
+ #endif /* PSA_CRYPTO_DRIVER_CC3XX */
+ #if defined(MBEDTLS_PSA_P256M_DRIVER_ENABLED)
+                 if( PSA_KEY_TYPE_IS_ECC( psa_get_key_type(attributes) ) &&
+@@ -1245,7 +1255,9 @@ static inline psa_status_t psa_driver_wrapper_cipher_encrypt(
+                                            output,
+                                            output_size,
+                                            output_length );
+-            return( status );
++            /* Declared with fallback == true */
++            if( status != PSA_ERROR_NOT_SUPPORTED )
++                return( status );
+ #endif /* PSA_CRYPTO_DRIVER_CC3XX */
+ #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
+ 
+@@ -1349,7 +1361,9 @@ static inline psa_status_t psa_driver_wrapper_cipher_decrypt(
+                                            output,
+                                            output_size,
+                                            output_length );
+-            return( status );
++            /* Declared with fallback == true */
++            if( status != PSA_ERROR_NOT_SUPPORTED )
++                return( status );
+ #endif /* PSA_CRYPTO_DRIVER_CC3XX */
+ #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
+ 
+@@ -1439,8 +1453,12 @@ static inline psa_status_t psa_driver_wrapper_cipher_encrypt_setup(
+                 key_buffer,
+                 key_buffer_size,
+                 alg );
+-            operation->id = PSA_CRYPTO_CC3XX_DRIVER_ID;
+-            return( status );
++            /* Declared with fallback == true */
++            if( status == PSA_SUCCESS )
++                operation->id = PSA_CRYPTO_CC3XX_DRIVER_ID;
++
++            if( status != PSA_ERROR_NOT_SUPPORTED )
++                return( status );
+ #endif /* PSA_CRYPTO_DRIVER_CC3XX */
+ #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
+ #if defined(MBEDTLS_PSA_BUILTIN_CIPHER)
+@@ -1526,8 +1544,12 @@ static inline psa_status_t psa_driver_wrapper_cipher_decrypt_setup(
+                 key_buffer,
+                 key_buffer_size,
+                 alg );
+-            operation->id = PSA_CRYPTO_CC3XX_DRIVER_ID;
+-            return( status );
++            /* Declared with fallback == true */
++            if( status == PSA_SUCCESS )
++                operation->id = PSA_CRYPTO_CC3XX_DRIVER_ID;
++
++            if( status != PSA_ERROR_NOT_SUPPORTED )
++                return( status );
+ #endif /* PSA_CRYPTO_DRIVER_CC3XX */
+ #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
+ #if defined(MBEDTLS_PSA_BUILTIN_CIPHER)
+@@ -2025,7 +2047,9 @@ static inline psa_status_t psa_driver_wrapper_aead_encrypt(
+                         plaintext, plaintext_length,
+                         ciphertext, ciphertext_size, ciphertext_length );
+ 
+-            return( status );
++            /* Declared with fallback == true */
++            if( status != PSA_ERROR_NOT_SUPPORTED )
++                return( status );
+ #endif /* PSA_CRYPTO_DRIVER_CC3XX */
+ #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
+ 
+@@ -2091,7 +2115,9 @@ static inline psa_status_t psa_driver_wrapper_aead_decrypt(
+                         ciphertext, ciphertext_length,
+                         plaintext, plaintext_size, plaintext_length );
+ 
+-            return( status );
++            /* Declared with fallback == true */
++            if( status != PSA_ERROR_NOT_SUPPORTED )
++                return( status );
+ #endif /* PSA_CRYPTO_DRIVER_CC3XX */
+ #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
+ 
+@@ -2151,7 +2177,9 @@ static inline psa_status_t psa_driver_wrapper_aead_encrypt_setup(
+                     attributes, key_buffer, key_buffer_size,
+                     alg );
+ 
+-            return( status );
++            /* Declared with fallback == true */
++            if( status != PSA_ERROR_NOT_SUPPORTED )
++                return( status );
+ #endif /* PSA_CRYPTO_DRIVER_CC3XX */
+ #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
+ 
+@@ -2213,7 +2241,9 @@ static inline psa_status_t psa_driver_wrapper_aead_decrypt_setup(
+                     key_buffer, key_buffer_size,
+                     alg );
+ 
+-            return( status );
++            /* Declared with fallback == true */
++            if( status != PSA_ERROR_NOT_SUPPORTED )
++                return( status );
+ #endif /* PSA_CRYPTO_DRIVER_CC3XX */
+ #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
+ 
+@@ -2598,7 +2628,9 @@ static inline psa_status_t psa_driver_wrapper_mac_compute(
+             status = cc3xx_mac_compute(attributes, key_buffer, key_buffer_size, alg,
+                 input, input_length,
+                 mac, mac_size, mac_length);
+-            return( status );
++            /* Declared with fallback == true */
++            if( status != PSA_ERROR_NOT_SUPPORTED )
++                return( status );
+ #endif /* PSA_CRYPTO_DRIVER_CC3XX */
+ #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
+ #if defined(MBEDTLS_PSA_BUILTIN_MAC)
+@@ -2677,8 +2709,12 @@ static inline psa_status_t psa_driver_wrapper_mac_sign_setup(
+                     attributes,
+                     key_buffer, key_buffer_size,
+                     alg);
+-            operation->id = PSA_CRYPTO_CC3XX_DRIVER_ID;
+-            return status;
++            /* Declared with fallback == true */
++            if( status == PSA_SUCCESS )
++                operation->id = PSA_CRYPTO_CC3XX_DRIVER_ID;
++
++            if( status != PSA_ERROR_NOT_SUPPORTED )
++                return( status );
+ #endif /* PSA_CRYPTO_DRIVER_CC3XX */
+ #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
+ #if defined(MBEDTLS_PSA_BUILTIN_MAC)
+@@ -2761,8 +2797,12 @@ static inline psa_status_t psa_driver_wrapper_mac_verify_setup(
+                 attributes,
+                 key_buffer, key_buffer_size,
+                 alg);
+-            operation->id = PSA_CRYPTO_CC3XX_DRIVER_ID;
+-            return status;
++            /* Declared with fallback == true */
++            if( status == PSA_SUCCESS )
++                operation->id = PSA_CRYPTO_CC3XX_DRIVER_ID;
++
++            if( status != PSA_ERROR_NOT_SUPPORTED )
++                return( status );
+ #endif /* PSA_CRYPTO_DRIVER_CC3XX */
+ #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
+ #if defined(MBEDTLS_PSA_BUILTIN_MAC)
+@@ -2994,7 +3034,9 @@ static inline psa_status_t psa_driver_wrapper_asymmetric_encrypt(
+                                                output,
+                                                output_size,
+                                                output_length );
+-            return( status );
++            /* Declared with fallback == true */
++            if( status != PSA_ERROR_NOT_SUPPORTED )
++                return( status );
+ #endif  /* PSA_CRYPTO_DRIVER_CC3XX */
+ #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
+             return( mbedtls_psa_asymmetric_encrypt( attributes,
+@@ -3069,7 +3111,9 @@ static inline psa_status_t psa_driver_wrapper_asymmetric_decrypt(
+                                                output,
+                                                output_size,
+                                                output_length );
+-            return( status );
++            /* Declared with fallback == true */
++            if( status != PSA_ERROR_NOT_SUPPORTED )
++                return( status );
+ #endif /* PSA_CRYPTO_DRIVER_CC3XX */
+ #endif /* PSA_CRYPTO_ACCELERATOR_DRIVER_PRESENT */
+             return( mbedtls_psa_asymmetric_decrypt( attributes,
+@@ -3148,7 +3192,8 @@ static inline psa_status_t psa_driver_wrapper_key_agreement(
+                                           shared_secret_size,
+                                           shared_secret_length,
+                                           alg );
+-            return( status );
++            if( status != PSA_ERROR_NOT_SUPPORTED )
++                return( status );
+ #endif /* PSA_CRYPTO_DRIVER_CC3XX */
+ #if defined(MBEDTLS_PSA_P256M_DRIVER_ENABLED)
+             if( PSA_KEY_TYPE_IS_ECC( psa_get_key_type(attributes) ) &&
+diff --git a/library/psa_crypto_driver_wrappers_no_static.c b/library/psa_crypto_driver_wrappers_no_static.c
+index fd49f8ab..108cbeef 100644
+--- a/library/psa_crypto_driver_wrappers_no_static.c
++++ b/library/psa_crypto_driver_wrappers_no_static.c
+@@ -222,7 +222,9 @@ psa_status_t psa_driver_wrapper_export_public_key(
+                          data,
+                          data_size,
+                          data_length );
+-            return( status );
++
++            if( status != PSA_ERROR_NOT_SUPPORTED )
++                return( status );
+ #endif /* PSA_CRYPTO_DRIVER_CC3XX */
+ 
+ #if (defined(MBEDTLS_PSA_P256M_DRIVER_ENABLED) )
+-- 
+2.34.1
+
