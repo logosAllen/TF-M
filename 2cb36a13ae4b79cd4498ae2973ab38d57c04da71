@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be6b836e_ca9989d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-08T12:27:46Z",
+      "side": 1,
+      "message": "```\n11:45:39  /home/buildslave/compiler/gcc-10-3/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/bin/ld: bl2/ext/mcuboot/bootutil/libbootutil.a(loader.o): in function `boot_load_and_validate_images\u0027:\n11:45:39  /home/buildslave/workspace/tf-m-build-config/mcuboot/boot/bootutil/src/loader.c:3039: undefined reference to `boot_load_image_to_sram\u0027\n11:45:39  /home/buildslave/compiler/gcc-10-3/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/bin/ld: /home/buildslave/workspace/tf-m-build-config/mcuboot/boot/bootutil/src/loader.c:3042: undefined reference to `boot_remove_image_from_flash\u0027\n11:45:39  /home/buildslave/compiler/gcc-10-3/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/bin/ld: /home/buildslave/workspace/tf-m-build-config/mcuboot/boot/bootutil/src/loader.c:3053: undefined reference to `boot_remove_image_from_sram\u0027\n11:45:39  Memory region         Used Size  Region Size  %age Used\n11:45:39             FLASH:       58940 B     144256 B     40.86%\n11:45:39               RAM:       30400 B        48 KB     61.85%\n11:45:39  collect2: error: ld returned 1 exit status\n```",
+      "revId": "2cb36a13ae4b79cd4498ae2973ab38d57c04da71",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
