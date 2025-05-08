@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14745d47_0b80e760",
+        "filename": "secure_fw/spm/core/tfm_boot_data.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-05-08T09:09:34Z",
+      "side": 1,
+      "message": "still think it\u0027s best to check this in release builds as well",
+      "range": {
+        "startLine": 129,
+        "startChar": 4,
+        "endLine": 129,
+        "endChar": 10
+      },
+      "revId": "be4e788142aa8f2f21934d61a7c81b95d291b029",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
