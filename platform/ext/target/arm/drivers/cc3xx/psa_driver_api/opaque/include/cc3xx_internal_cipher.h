@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023-2024, The TrustedFirmware-M Contributors. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -32,8 +32,7 @@ extern "C" {
  *
  * @param[out] operation  Pointer to a cc3xx_cipher_operation_t or cc3xx_aead_operation_t
  * @param[in]  attributes Attributes of the key to be set up on the context
- * @param[in]  key        Buffer containing the key
- * @param[in]  key_length Size in bytes of the key
+ * @param[in]  key_id     The ID of the key, used for encryption or decryption
  * @param[in]  alg        Algorithm to be used with the key
  * @param[in]  dir        Ciphering direction, i.e. encrypt or decrypt
  * @return psa_status_t
@@ -41,7 +40,7 @@ extern "C" {
 psa_status_t cc3xx_internal_cipher_setup_init(
         cc3xx_cipher_operation_t *operation,
         const psa_key_attributes_t *attributes,
-        const uint8_t *key, size_t key_length,
+        const uint32_t key_id,
         psa_algorithm_t alg,
         psa_encrypt_or_decrypt_t dir);
 
@@ -71,47 +70,6 @@ psa_status_t cc3xx_internal_cipher_setup_set_iv(
  */
 psa_status_t cc3xx_internal_cipher_setup_complete(
         cc3xx_cipher_operation_t *operation);
-
-/**
- * @brief When CC3XX_CONFIG_ENABLE_STREAM_CIPHER is set, this function is used to process
- *        any outstanding keystream not yet consumed before requesting another keystream
- *        block from the underlying block cipher
- *
- * @param[in, out] stream        Object containing the state of the keystream
- * @param[in]      input         Buffer containing the input to be processed
- * @param[in]      input_length  Size in bytes of the \ref input buffer
- * @param[out]     output        Buffer containing the output
- * @param[in]      output_size   Size in bytes of the \ref output buffer
- * @param[out]     output_length Size of the output produced by the pre_update step
- *
- * @return psa_status_t
- */
-psa_status_t cc3xx_internal_cipher_stream_pre_update(
-        struct cc3xx_internal_cipher_stream_t *stream,
-        const uint8_t *input, size_t input_length,
-        uint8_t *output, size_t output_size, size_t *output_length);
-/**
- * @brief When CC3XX_CONFIG_ENABLE_STREAM_CIPHER is set, this function is used to process
- *        any outstanding input that was not aligned to the underlying block cipher size,
- *        and eventually requests one more keystream block to be kept as a state for the
- *        next update call
- *
- * @param[in, out] stream           Object containing the state of the keystream
- * @param[in]      processed_length The block aligned size that has been processed before this call
- * @param[in]      input            Buffer containing the input to be processed
- * @param[in]      input_length     Size in bytes of the \ref input buffer
- * @param[out]     output           Buffer containing the output
- * @param[in]      output_size      Size in bytes of the \ref output buffer
- * @param[in, out] output_length    Total size produced including the post_update. It must be
- *                                  set to the correct value of bytes produced so far before calling
- *                                  this function
- * @return psa_status_t
- */
-psa_status_t cc3xx_internal_cipher_stream_post_update(
-        struct cc3xx_internal_cipher_stream_t *stream,
-        size_t processed_length,
-        const uint8_t *input, size_t input_length,
-        uint8_t *output, size_t output_size, size_t *output_length);
 
 #ifdef __cplusplus
 }
