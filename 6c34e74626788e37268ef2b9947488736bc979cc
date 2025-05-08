@@ -63,6 +63,30 @@
       },
       "revId": "6c34e74626788e37268ef2b9947488736bc979cc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "973009c9_1efa37e6",
+        "filename": "platform/ext/target/arm/rse/common/otp_lcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-05-08T14:31:58Z",
+      "side": 1,
+      "message": "That should be better",
+      "parentUuid": "af82483a_e3d17fc1",
+      "range": {
+        "startLine": 609,
+        "startChar": 27,
+        "endLine": 609,
+        "endChar": 53
+      },
+      "revId": "6c34e74626788e37268ef2b9947488736bc979cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
