@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023-2024, The TrustedFirmware-M Contributors. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -25,7 +25,6 @@
 #include "cc3xx_hash.h"
 #include "cc3xx_drbg.h"
 #include "cc3xx_hmac.h"
-#include "cc3xx_chacha.h"
 #include "cc3xx_aes.h"
 
 #ifdef __cplusplus
@@ -97,12 +96,7 @@ struct cc3xx_mac_operation_s {
 struct cc3xx_cipher_operation_s {
     union {
         struct cc3xx_aes_state_t aes; /*!< Underlying state of AES related cipher modes */
-        struct cc3xx_chacha_state_t chacha; /*!< Underlying state of CHACHA related cipher modes */
     };
-
-#if defined(CC3XX_CONFIG_ENABLE_STREAM_CIPHER)
-    struct cc3xx_internal_cipher_stream_t stream; /*!< Holds the keystream if alg is PSA_ALG_STREAM_CIPHER */
-#endif /* CC3XX_CONFIG_ENABLE_STREAM_CIPHER */
 
 #if defined(PSA_WANT_ALG_CBC_PKCS7)
     uint8_t pkcs7_last_block[AES_BLOCK_SIZE]; /*!< In multipart decryption, PKCS#7 needs to cache the last block */
