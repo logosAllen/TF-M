@@ -800,6 +800,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "541740f1_2f6b316c",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/tfm_spe_mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2025-05-08T19:52:13Z",
+      "side": 1,
+      "message": "I don\u0027t think that\u0027s right.\n\nset_spe_queue_empty_status() is only called from mailbox_clean_queue_slot().\nThat function is called from tfm_mailbox_handle_msg() if there\u0027s an error validating or dispatching the request, and also from mailbox_direct_reply() when the result has been written out.\n\nSo \"not pending but not empty\" indicates that we have dispatched a request to the appropriate partition but the response has not yet been picked up by this partition, in which case we are free to return an error to the NSPE by calling mailbox_direct_reply().",
+      "parentUuid": "862f44e5_dfb54136",
+      "revId": "f2cff10fec8ba84373bc979e1e90ecb6ec8621a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc3732c1_82e7cccf",
         "filename": "secure_fw/partitions/ns_agent_mailbox/tfm_spe_mailbox.c",
         "patchSetId": 3
