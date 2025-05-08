@@ -16,6 +16,24 @@
       "message": "does bl1/bl1_2/bl1_dummy_rotpk.prv need to be in the patch?",
       "revId": "93ffe4e3480c0c652cbe45b52a0bbd3433131737",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af08420f_25ac02cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-08T16:44:18Z",
+      "side": 1,
+      "message": "will remove it later, it\u0027s the usual mistake with git add -u",
+      "parentUuid": "f4cb76db_8314c782",
+      "revId": "93ffe4e3480c0c652cbe45b52a0bbd3433131737",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
