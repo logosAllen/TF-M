@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d71b8791_22f2ddc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-05-08T07:25:18Z",
+      "side": 1,
+      "message": "Put it in WIP.\n\nMost of those platforms which disable RSE_LOAD_NS_IMAGE still define a non-zero NS_DATA_SIZE value. It causes a redefined warning.\n\nNeed another patch to clean up those dummy NS_DATA_SIZE and check if a zeroed NS_DATA_SIZE affects these platforms.",
+      "revId": "f7ce7a0e3855ac57cfb77ea5ae851e602c3df345",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
