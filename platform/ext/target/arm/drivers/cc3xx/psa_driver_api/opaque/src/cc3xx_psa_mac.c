@@ -15,7 +15,6 @@
 
 #include "cc3xx_psa_mac.h"
 #include "cc3xx_crypto_primitives_private.h"
-#include "cc3xx_hmac.h"
 #include "cc3xx_stdlib.h"
 #include "cc3xx_misc.h"
 #include "cc3xx_aes.h"
@@ -36,29 +35,21 @@
  *        the low level driver APIs
  */
 static psa_status_t cmac_compute(size_t tag_len,
-                                 const uint8_t *key_buffer,
-                                 size_t key_buffer_size,
+                                 const uint32_t key_id,
                                  const uint8_t *input, size_t input_length,
                                  uint8_t *mac, size_t mac_size,
                                  size_t *mac_length)
 {
     cc3xx_err_t err;
-    cc3xx_aes_keysize_t key_size;
 
-    *mac_length = 0;
-
-    key_size = (key_buffer_size == 16) ? CC3XX_AES_KEYSIZE_128 :
-               (key_buffer_size == 24) ? CC3XX_AES_KEYSIZE_192 :
-               (key_buffer_size == 32) ? CC3XX_AES_KEYSIZE_256 : -1;
-
-    if (key_size == -1 || mac_size < 16) {
+    if (mac_size < 16) {
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
     err = cc3xx_lowlevel_aes_init(CC3XX_AES_DIRECTION_ENCRYPT,
                                   CC3XX_AES_MODE_CMAC,
-                                  CC3XX_AES_KEY_ID_USER_KEY,
-                                  (const uint32_t *)key_buffer, key_size,
+                                  key_id,
+                                  NULL, 0,
                                   NULL, 0);
     if (err != CC3XX_ERR_SUCCESS) {
         return cc3xx_to_psa_err(err);
@@ -87,25 +78,15 @@ static psa_status_t cmac_compute(size_t tag_len,
  */
 static psa_status_t cmac_setup(struct cc3xx_aes_state_t *state,
                                const psa_key_attributes_t *attributes,
-                               const uint8_t *key_buffer,
-                               size_t key_buffer_size,
+                               const uint32_t key_id,
                                size_t tag_len)
 {
     cc3xx_err_t err;
-    cc3xx_aes_keysize_t key_size;
-
-    key_size = (key_buffer_size == 16) ? CC3XX_AES_KEYSIZE_128 :
-               (key_buffer_size == 24) ? CC3XX_AES_KEYSIZE_192 :
-               (key_buffer_size == 32) ? CC3XX_AES_KEYSIZE_256 : -1;
-
-    if (key_size == -1) {
-        return PSA_ERROR_INVALID_ARGUMENT;
-    }
 
     err = cc3xx_lowlevel_aes_init(CC3XX_AES_DIRECTION_ENCRYPT,
                                   CC3XX_AES_MODE_CMAC,
-                                  CC3XX_AES_KEY_ID_USER_KEY,
-                                  (const uint32_t *)key_buffer, key_size,
+                                  key_id,
+                                  NULL, 0,
                                   NULL, 0);
     if (err != CC3XX_ERR_SUCCESS) {
         return cc3xx_to_psa_err(err);
@@ -162,127 +143,30 @@ static psa_status_t cmac_finish(struct cc3xx_aes_state_t *state,
 }
 #endif /* PSA_WANT_ALG_CMAC */
 
-#if defined(PSA_WANT_ALG_HMAC)
-/**
- * @brief Perform HMAC in integrated way directly calling
- *        the low level driver APIs
- */
-static psa_status_t hmac_compute(size_t tag_len, const uint8_t *key_buffer,
-                                 size_t key_buffer_size, psa_algorithm_t hash_alg,
-                                 const uint8_t *input, size_t input_length,
-                                 uint8_t *mac, size_t mac_size,
-                                 size_t *mac_length)
-{
-    cc3xx_err_t err;
-    cc3xx_hash_alg_t hash_alg_cc;
-
-    switch (hash_alg) {
-#if defined(PSA_WANT_ALG_SHA_1)
-    case PSA_ALG_SHA_1:
-        hash_alg_cc = CC3XX_HASH_ALG_SHA1;
-        break;
-#endif /* PSA_WANT_ALG_SHA_1 */
-#if defined(PSA_WANT_ALG_SHA_224)
-    case PSA_ALG_SHA_224:
-        hash_alg_cc = CC3XX_HASH_ALG_SHA224;
-        break;
-#endif /* PSA_WANT_ALG_SHA_224 */
-#if defined(PSA_WANT_ALG_SHA_256)
-    case PSA_ALG_SHA_256:
-        hash_alg_cc = CC3XX_HASH_ALG_SHA256;
-        break;
-#endif /* PSA_WANT_ALG_SHA_256 */
-#if defined(PSA_WANT_ALG_SHA_384)
-    case PSA_ALG_SHA_384:
-#endif /* PSA_WANT_ALG_SHA_384 */
-#if defined(PSA_WANT_ALG_SHA_512)
-    case PSA_ALG_SHA_512:
-#endif /* PSA_WANT_ALG_SHA_512 */
-    default:
-        return PSA_ERROR_NOT_SUPPORTED;
-    }
-
-    err = cc3xx_lowlevel_hmac_compute(tag_len, key_buffer, key_buffer_size, hash_alg_cc,
-                                      input, input_length,
-                                      (uint32_t *)mac, mac_size, mac_length);
-    return cc3xx_to_psa_err(err);
-}
-
-/** @brief Setup an HMAC operation context with a given key and hash
- *         algorithm
- */
-static psa_status_t hmac_setup(struct cc3xx_hmac_state_t *state,
-                               const uint8_t *key_buffer,
-                               size_t key_buffer_size,
-                               psa_algorithm_t hash_alg,
-                               size_t tag_len)
-{
-    cc3xx_err_t err;
-    cc3xx_hash_alg_t hash_alg_cc;
-
-    switch (hash_alg) {
-#if defined(PSA_WANT_ALG_SHA_1)
-    case PSA_ALG_SHA_1:
-        hash_alg_cc = CC3XX_HASH_ALG_SHA1;
-        break;
-#endif /* PSA_WANT_ALG_SHA_1 */
-#if defined(PSA_WANT_ALG_SHA_224)
-    case PSA_ALG_SHA_224:
-        hash_alg_cc = CC3XX_HASH_ALG_SHA224;
-        break;
-#endif /* PSA_WANT_ALG_SHA_224 */
-#if defined(PSA_WANT_ALG_SHA_256)
-    case PSA_ALG_SHA_256:
-        hash_alg_cc = CC3XX_HASH_ALG_SHA256;
-        break;
-#endif /* PSA_WANT_ALG_SHA_256 */
-#if defined(PSA_WANT_ALG_SHA_384)
-    case PSA_ALG_SHA_384:
-#endif /* PSA_WANT_ALG_SHA_384 */
-#if defined(PSA_WANT_ALG_SHA_512)
-    case PSA_ALG_SHA_512:
-#endif /* PSA_WANT_ALG_SHA_512 */
-    default:
-        return PSA_ERROR_NOT_SUPPORTED;
-    }
-
-    err = cc3xx_lowlevel_hmac_set_key(state, key_buffer, key_buffer_size, hash_alg_cc);
-    if (err != CC3XX_ERR_SUCCESS) {
-        return cc3xx_to_psa_err(err);
-    }
-
-    cc3xx_lowlevel_hmac_set_tag_length(state, tag_len);
-
-    return PSA_SUCCESS;
-}
-#endif /* PSA_WANT_ALG_HMAC */
-
 /** @brief Setup a multipart MAC operation context with given key and algorithm
  *
  */
 static psa_status_t mac_setup(cc3xx_mac_operation_t *operation,
                               const psa_key_attributes_t *attributes,
-                              const uint8_t *key_buffer, size_t key_buffer_size,
+                              const uint32_t key_id,
                               psa_algorithm_t alg)
 {
     psa_status_t status = PSA_ERROR_CORRUPTION_DETECTED;
 
     CC3XX_ASSERT(operation != NULL);
     CC3XX_ASSERT(attributes != NULL);
-    CC3XX_ASSERT(!key_buffer_size ^ (key_buffer != NULL));
 
 #if defined(PSA_WANT_ALG_CMAC)
     if (PSA_ALG_FULL_LENGTH_MAC(alg) == PSA_ALG_CMAC) {
         psa_key_type_t key_type = psa_get_key_type(attributes);
         size_t key_bits = psa_get_key_bits(attributes);
-        status = cmac_setup(&(operation->cmac), attributes, key_buffer,
-                    key_buffer_size, PSA_MAC_LENGTH(key_type, key_bits, alg));
+        status = cmac_setup(&(operation->cmac), attributes, key_id,
+                    PSA_MAC_LENGTH(key_type, key_bits, alg));
     } else
 #endif /* PSA_WANT_ALG_CMAC */
 #if defined(PSA_WANT_ALG_HMAC)
     if (PSA_ALG_IS_HMAC(alg)) {
-        status = hmac_setup(&(operation->hmac), key_buffer, key_buffer_size,
-                    PSA_ALG_HMAC_GET_HASH(alg), PSA_MAC_LENGTH(PSA_KEY_TYPE_NONE, 0, alg));
+        return PSA_ERROR_NOT_SUPPORTED;
     } else
 #endif /* PSA_WANT_ALG_HMAC */
     {
@@ -309,7 +193,10 @@ psa_status_t cc3xx_mac_sign_setup(cc3xx_mac_operation_t *operation,
                                   const uint8_t *key_buffer,
                                   size_t key_buffer_size, psa_algorithm_t alg)
 {
-    return mac_setup(operation, attributes, key_buffer, key_buffer_size, alg);
+    uint32_t key_id = *((uint32_t *)key_buffer);
+    (void)key_buffer_size;
+
+    return mac_setup(operation, attributes, key_id, alg);
 }
 
 psa_status_t cc3xx_mac_verify_setup(cc3xx_mac_operation_t *operation,
@@ -317,7 +204,10 @@ psa_status_t cc3xx_mac_verify_setup(cc3xx_mac_operation_t *operation,
                                     const uint8_t *key_buffer,
                                     size_t key_buffer_size, psa_algorithm_t alg)
 {
-    return mac_setup(operation, attributes, key_buffer, key_buffer_size, alg);
+    uint32_t key_id = *((uint32_t *)key_buffer);
+    (void)key_buffer_size;
+
+    return mac_setup(operation, attributes, key_id, alg);
 }
 
 psa_status_t cc3xx_mac_update(cc3xx_mac_operation_t *operation,
@@ -334,10 +224,7 @@ psa_status_t cc3xx_mac_update(cc3xx_mac_operation_t *operation,
 #endif /* PSA_WANT_ALG_CMAC */
 #if defined(PSA_WANT_ALG_HMAC)
     if (PSA_ALG_IS_HMAC(operation->alg)) {
-        err = cc3xx_lowlevel_hmac_update(&(operation->hmac), input, input_length);
-
-        return cc3xx_to_psa_err(err);
-
+        return PSA_ERROR_NOT_SUPPORTED;
     } else
 #endif /* PSA_WANT_ALG_HMAC */
     {
@@ -363,7 +250,7 @@ psa_status_t cc3xx_mac_sign_finish(cc3xx_mac_operation_t *operation,
 #endif /* PSA_WANT_ALG_CMAC */
 #if defined(PSA_WANT_ALG_HMAC)
     if (PSA_ALG_IS_HMAC(operation->alg)) {
-        status = cc3xx_lowlevel_hmac_finish(&(operation->hmac), (uint32_t *)mac, mac_size, mac_length);
+        return PSA_ERROR_NOT_SUPPORTED;
     } else
 #endif /* PSA_WANT_ALG_HMAC */
     {
@@ -404,7 +291,7 @@ psa_status_t cc3xx_mac_verify_finish(cc3xx_mac_operation_t *operation,
 #endif /* PSA_WANT_ALG_CMAC */
 #if defined(PSA_WANT_ALG_HMAC)
     if (PSA_ALG_IS_HMAC(operation->alg)) {
-        status = cc3xx_lowlevel_hmac_finish(&(operation->hmac), actual_mac, mac_length, &produced_mac_length);
+        status = PSA_ERROR_NOT_SUPPORTED;
     } else
 #endif /* PSA_WANT_ALG_HMAC */
     {
@@ -449,6 +336,9 @@ psa_status_t cc3xx_mac_compute(const psa_key_attributes_t *attributes,
                                uint8_t *mac, size_t mac_size,
                                size_t *mac_length)
 {
+    uint32_t key_id = *((uint32_t *)key_buffer);
+    (void)key_buffer_size;
+
 #if defined(CC3XX_CONFIG_ENABLE_MAC_INTEGRATED_API)
 
 #if defined(PSA_WANT_ALG_CMAC)
@@ -456,17 +346,14 @@ psa_status_t cc3xx_mac_compute(const psa_key_attributes_t *attributes,
         psa_key_type_t key_type = psa_get_key_type(attributes);
         size_t key_bits = psa_get_key_bits(attributes);
         size_t tag_len = PSA_MAC_LENGTH(key_type, key_bits, alg);
-        return cmac_compute(tag_len, key_buffer, key_buffer_size,
+        return cmac_compute(tag_len, key_id,
                             input, input_length,
                             mac, mac_size, mac_length);
     } else
 #endif /* PSA_WANT_ALG_CMAC */
 #if defined(PSA_WANT_ALG_HMAC)
     if (PSA_ALG_IS_HMAC(alg)) {
-        return hmac_compute(PSA_MAC_LENGTH(PSA_KEY_TYPE_NONE, 0, alg),
-                            key_buffer, key_buffer_size, PSA_ALG_HMAC_GET_HASH(alg),
-                            input, input_length,
-                            mac, mac_size, mac_length);
+        return PSA_ERROR_NOT_SUPPORTED;
     } else
 #endif /* PSA_WANT_ALG_HMAC */
     {
@@ -477,8 +364,7 @@ psa_status_t cc3xx_mac_compute(const psa_key_attributes_t *attributes,
     psa_status_t status = PSA_ERROR_CORRUPTION_DETECTED;
     cc3xx_mac_operation_t operation;
 
-    status = cc3xx_mac_sign_setup(&operation, attributes, key_buffer,
-                                  key_buffer_size, alg);
+    status = cc3xx_mac_sign_setup(&operation, attributes, key_id, 0, alg);
     if (status != PSA_SUCCESS) {
         goto out;
     }

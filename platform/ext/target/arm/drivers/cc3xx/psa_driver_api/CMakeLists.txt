@@ -31,6 +31,13 @@ target_sources(${CC3XX_PSA_TARGET_NAME}
         ${CC3XX_DRIVER_VAR_DIR}/src/cc3xx_psa_aead.c
         ${CC3XX_DRIVER_VAR_DIR}/src/cc3xx_psa_asymmetric_encryption.c
         ${CC3XX_DRIVER_VAR_DIR}/src/cc3xx_internal_cipher.c
+        $<$<STREQUAL:${CC3XX_DRIVER_VAR_DIR},opaque>:${CC3XX_DRIVER_VAR_DIR}/src/cc3xx_builtin_keys.c>
+)
+
+target_compile_definitions(${CC3XX_PSA_TARGET_NAME}
+    PRIVATE
+        $<$<STREQUAL:${CC3XX_DRIVER_VAR_DIR},opaque>:PSA_DRIVER_OPAQUE>
+        $<$<STREQUAL:${CC3XX_DRIVER_VAR_DIR},transparent>:PSA_DRIVER_TRANSPARENT>
 )
 
 target_include_directories(${CC3XX_PSA_TARGET_NAME}
@@ -38,6 +45,7 @@ target_include_directories(${CC3XX_PSA_TARGET_NAME}
         ${CMAKE_CURRENT_SOURCE_DIR}
         common/include
         ${CC3XX_DRIVER_VAR_DIR}/include
+        $<$<STREQUAL:${CC3XX_DRIVER_VAR_DIR},opaque>:${CMAKE_CURRENT_SOURCE_DIR}/../../kmu>
 )
 
 target_link_libraries(${CC3XX_PSA_TARGET_NAME}
@@ -45,3 +53,8 @@ target_link_libraries(${CC3XX_PSA_TARGET_NAME}
         ${CC3XX_TARGET_NAME}
         ${CC3XX_PLATFORM_INTERFACE}
 )
+
+if (CC3XX_DRIVER_OPAQUE)
+install(DIRECTORY   ${PLATFORM_DIR}/ext/target/arm/drivers/cc3xx/psa_driver_api/opaque/include/public
+        DESTINATION ${INSTALL_PLATFORM_NS_DIR}/ext/target/arm/drivers/cc3xx/psa_driver_api/opaque/include)
+endif()
