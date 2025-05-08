@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5563b5f4_2e842e0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-08T14:27:55Z",
+      "side": 1,
+      "message": "Good refactor, but the name of the function is quite confusing...",
+      "revId": "6c34e74626788e37268ef2b9947488736bc979cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29ed0a81_a0381038",
+        "filename": "platform/ext/target/arm/rse/common/otp_lcm.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-08T14:27:55Z",
+      "side": 1,
+      "message": "This name is quite... confusing 😊",
+      "range": {
+        "startLine": 609,
+        "startChar": 27,
+        "endLine": 609,
+        "endChar": 53
+      },
+      "revId": "6c34e74626788e37268ef2b9947488736bc979cc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
