@@ -16,6 +16,8 @@
 extern "C" {
 #endif
 
+bool rse_soc_uid_is_generated(void);
+
 enum tfm_plat_err_t rse_generate_soc_uid(void);
 
 enum tfm_plat_err_t rse_lock_soc_uid(void);
