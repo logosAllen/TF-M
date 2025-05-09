@@ -80,6 +80,7 @@ int32_t count_zero_bits_external(uint8_t *, size_t, uint32_t *);
 #ifdef CC3XX_CONFIG_RNG_ENABLE
 #if defined(CC3XX_CONFIG_RNG_CONTINUOUS_HEALTH_TESTS_ENABLE)
 /* Static context of the TRNG continuous health tests */
+CC3XX_CONFIG_GLOBAL_DATA_ATTRIBUTE
 static struct health_tests_ctx_t {
     size_t total_bits_count;        /*!< Number of total bits observed for the Adaptive Proportion Test window */
     size_t number_of_0s;            /*!< Number of zeros observed in the Adaptive Proportion Test window */
@@ -250,6 +251,7 @@ typedef cc3xx_err_t (*drbg_reseed_fn_t)(
 /* Static context of the LFSR */
 static cc3xx_err_t lfsr_get_random(uint32_t* buf, size_t word_count);
 
+CC3XX_CONFIG_GLOBAL_DATA_ATTRIBUTE
 static struct {
     uint32_t buf[sizeof(uint64_t) / sizeof(uint32_t)];
     size_t buf_used_idx;
@@ -261,6 +263,7 @@ static struct {
     .fn = lfsr_get_random};
 
 /* Static state context of DRBG */
+CC3XX_CONFIG_GLOBAL_DATA_ATTRIBUTE
 static struct {
     drbg_state_t state;
     bool seed_done;
@@ -301,6 +304,7 @@ struct rosc_config_t {
  *        for the ROSC config, and \a cc3xx_lowlevel_rng_set_debug_control to set
  *        the \a TRNG_DEBUG_CONTROL
  */
+CC3XX_CONFIG_GLOBAL_DATA_ATTRIBUTE
 static struct {
     struct rosc_config_t rosc;   /*!< The Ring OSCillator configuration    */
     uint32_t debug_control;      /*!< The TRNG_DEBUG_CONTROL configuration */
@@ -461,7 +465,7 @@ static cc3xx_err_t trng_get_random(uint32_t *buf, size_t word_count)
 static cc3xx_err_t xorshift_plus_128_lfsr(uint64_t *res)
 {
     cc3xx_err_t err;
-    static union {
+    CC3XX_CONFIG_GLOBAL_DATA_ATTRIBUTE static union {
         uint64_t state[2];
         uint32_t entropy[sizeof(P_CC3XX->rng.ehr_data) / sizeof(uint32_t)];
     } lfsr = {0};
