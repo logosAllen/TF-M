@@ -38,6 +38,10 @@
 extern uint32_t __INITIAL_SP;
 extern uint32_t __STACK_LIMIT;
 
+extern uint32_t __pre_main_data_start__;
+extern uint32_t __pre_main_data_end__;
+extern uint32_t __pre_main_data_load_start__;
+
 extern __NO_RETURN void __PROGRAM_START(void);
 
 /*----------------------------------------------------------------------------
@@ -277,6 +281,26 @@ static void __attribute__ ((noinline)) setup_tram_encryption(void) {
 };
 #endif /* RSE_ENABLE_TRAM */
 
+__STATIC_FORCEINLINE void initialise_pre_main_data(void)
+{
+    __ASM volatile (
+        "ldr    r0 = __pre_main_data_load_start    \n"
+        "ldr    r1 = __pre_main_data_start__       \n"
+        "ldr    r2 = __pre_main_data_end__         \n"
+        "1:                                        \n"
+        "cmp    r1, r2                             \n"
+        "BCS    2f                                 \n"
+        "ldrd   r3, r4, [r0], #8                   \n"
+        "sdrd   r3, r4, [r1], #8                   \n"
+        "b      1b                                 \n"
+        "2:                                        \n"
+        "bx lr                                     \n"
+        :
+        :
+        : "r0", "r1", "r2", "r3", "r4", "memory"
+    );
+}
+
 /*----------------------------------------------------------------------------
   Reset Handler called on controller reset
  *----------------------------------------------------------------------------*/
@@ -303,6 +327,8 @@ void Reset_Handler(void)
     /* Set MSP to be in VM0 to start with */
     __set_MSP(CM_PROVISIONING_BUNDLE_START);
     __set_MSPLIM(VM0_BASE_S);
+
+    initialise_pre_main_data();
 
     setup_tram_encryption();
 
