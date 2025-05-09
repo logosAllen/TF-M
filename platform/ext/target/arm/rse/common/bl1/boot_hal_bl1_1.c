@@ -29,7 +29,6 @@
 #ifdef RSE_ENABLE_BRINGUP_HELPERS
 #include "rse_bringup_helpers.h"
 #endif /* RSE_ENABLE_BRINGUP_HELPERS */
-#include "trng.h"
 #include "rse_sam_config.h"
 #include "tfm_log.h"
 #include "bl1_1_debug.h"

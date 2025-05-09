@@ -4,8 +4,7 @@
  * SPDX-License-Identifier: BSD-3-Clause
  *
  */
-
-#include "trng.h"
+#include <stdint.h>
 #include "cc3xx_rng.h"
 #include "tfm_plat_defs.h"
 #include "device_definition.h"

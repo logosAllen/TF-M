@@ -26,7 +26,6 @@
 #include "region_defs.h"
 #include "rse_kmu_slot_ids.h"
 #include "rse_persistent_data.h"
-#include "trng.h"
 #if defined(RSE_ENABLE_TRAM)
 #include "uart_stdout.h"
 #endif

@@ -13,7 +13,6 @@
 #include "device_definition.h"
 #include "dpa_hardened_word_copy.h"
 #include "cc3xx_drv.h"
-#include "trng.h"
 #include "fatal_error.h"
 
 static const struct kmu_key_export_config_t aes_key0_export_config = {
