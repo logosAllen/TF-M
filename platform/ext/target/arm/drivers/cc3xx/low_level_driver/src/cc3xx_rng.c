@@ -261,6 +261,7 @@ static struct {
     .fn = lfsr_get_random};
 
 /* Static state context of DRBG */
+CC3XX_CONFIG_GLOBAL_DATA_ATTRIBUTE
 static struct {
     drbg_state_t state;
     bool seed_done;
@@ -301,6 +302,7 @@ struct rosc_config_t {
  *        for the ROSC config, and \a cc3xx_lowlevel_rng_set_debug_control to set
  *        the \a TRNG_DEBUG_CONTROL
  */
+CC3XX_CONFIG_GLOBAL_DATA_ATTRIBUTE
 static struct {
     struct rosc_config_t rosc;   /*!< The Ring OSCillator configuration    */
     uint32_t debug_control;      /*!< The TRNG_DEBUG_CONTROL configuration */
