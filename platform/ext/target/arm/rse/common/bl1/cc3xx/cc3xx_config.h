@@ -13,6 +13,11 @@
 #define CC3XX_CONFIG_BASE_ADDRESS (CC3XX_BASE_S)
 #endif /* CC3XX_CONFIG_BASE_ADDRESS */
 
+/* Whether to place critical global data in a special data sub-section */
+#define CC3XX_CONFIG_GLOBAL_DATA_ATTRIBUTE  __attribute__((used, \
+                                                           section(".pre_main_required_data"), \
+                                                           aligned(8)))
+
 /* Whether uint32_t accesses must be strictly 4-byte aligned */
 /* CC3XX_CONFIG_STRICT_UINT32_T_ALIGNMENT */
 
