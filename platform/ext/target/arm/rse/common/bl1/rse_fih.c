@@ -12,7 +12,7 @@
 #include "kmu_drv.h"
 #include "device_definition.h"
 #else
-#include "cc3xx_rng.h"
+#include "bl1_random.h"
 #endif
 #endif /* FIH_ENABLE_DELAY */
 
@@ -110,8 +110,8 @@ int fih_delay_platform(void)
     volatile uint32_t delay = FIH_NEGATIVE_VALUE;
     volatile uint32_t counter = 0;
 
-    err = cc3xx_lowlevel_rng_get_random(&random, sizeof(random), CC3XX_RNG_FAST);
-    if (err != CC3XX_ERR_SUCCESS) {
+    /* Generate random bytes fast from which we will extract a delay */
+    if (bl1_random_generate_fast((uint8_t *)&random, sizeof(random))) {
         FIH_PANIC;
     }
 
