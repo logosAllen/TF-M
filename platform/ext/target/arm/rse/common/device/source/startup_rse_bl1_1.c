@@ -38,6 +38,10 @@
 extern uint32_t __INITIAL_SP;
 extern uint32_t __STACK_LIMIT;
 
+extern uint32_t __pre_main_data_start__;
+extern uint32_t __pre_main_data_end__;
+extern uint32_t __pre_main_data_load_start__;
+
 extern __NO_RETURN void __PROGRAM_START(void);
 
 /*----------------------------------------------------------------------------
@@ -277,6 +281,25 @@ static void __attribute__ ((noinline)) setup_tram_encryption(void) {
 };
 #endif /* RSE_ENABLE_TRAM */
 
+__STATIC_FORCEINLINE void initialise_pre_main_data(void)
+{
+    __ASM volatile (
+        "ldr    r0, =__pre_main_data_load_start__  \n"
+        "ldr    r1, =__pre_main_data_start__       \n"
+        "ldr    r2, =__pre_main_data_end__         \n"
+        "1:                                        \n"
+        "cmp    r1, r2                             \n"
+        "bcs    2f                                 \n"
+        "ldrd   r3, r4, [r0], #8                   \n"
+        "strd   r3, r4, [r1], #8                   \n"
+        "b      1b                                 \n"
+        "2:                                        \n"
+        :
+        :
+        : "r0", "r1", "r2", "r3", "r4", "memory"
+    );
+}
+
 /*----------------------------------------------------------------------------
   Reset Handler called on controller reset
  *----------------------------------------------------------------------------*/
@@ -289,6 +312,9 @@ void Reset_Handler(void)
      */
     __asm volatile("ldr    r9, =__etext \n");
 #endif /* RSE_SUPPORT_ROM_LIB_RELOCATION */
+
+    /* Initialise required global data */
+    initialise_pre_main_data();
 
     /* Enable caching, particularly to avoid ECC errors in VM0/1 */
     SCB_EnableICache();

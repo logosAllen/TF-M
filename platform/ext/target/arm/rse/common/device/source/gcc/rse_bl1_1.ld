@@ -150,6 +150,13 @@ SECTIONS
         *(vtable)
         *(.data*)
 
+        . = ALIGN(8);
+        __pre_main_data_start__ = .;
+        __pre_main_data_load_start__ = LOADADDR(.data) + (__pre_main_data_start__ - ADDR(.data));
+        *(.pre_main_required_data*)
+        . = ALIGN(8);
+        __pre_main_data_end__ = .;
+
         KEEP(*(.jcr*))
         . = ALIGN(4);
         /* All data end */
@@ -157,6 +164,9 @@ SECTIONS
 
     } > RAM AT> FLASH
     Image$$ER_DATA$$Base = ADDR(.data);
+
+    ASSERT(__pre_main_data_start__ % 8 == 0, "Start address is not 8-byte aligned")
+    ASSERT(__pre_main_data_end__ % 8 == 0, "End address is not 8-byte aligned")
 
     .bss :
     {
