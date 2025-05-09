@@ -61,10 +61,20 @@ SECTIONS
     .data : AT (__etext)
     {
         *(.data*)
+
+        . = ALIGN(8);
+        __pre_main_data_start__ = .;
+        __pre_main_data_load_start__ = LOADADDR(.data) + (__pre_main_data_start__ - ADDR(.data));
+        *(.pre_main_required_data*)
+        . = ALIGN(8);
+        __pre_main_data_end__ = .;
 	} > RAM
     __data_start = ADDR(.data);
     __data_source = LOADADDR(.data);
     __data_size = SIZEOF(.data);
+
+    ASSERT(__pre_main_data_start__ % 8 == 0, "Start address is not 8-byte aligned")
+    ASSERT(__pre_main_data_end__ % 8 == 0, "End address is not 8-byte aligned")
 
     .bss (NOLOAD) : ALIGN(4)
     {
