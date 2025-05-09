@@ -206,6 +206,24 @@
       "parentUuid": "fcd61fed_dc0584cf",
       "revId": "9499363c731a0ed908f350c3c43742d6fa75c1f8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34287ec8_9bf3c2f2",
+        "filename": "platform/ext/target/arm/rse/common/plat_def_fip_uuid.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-05-09T11:19:39Z",
+      "side": 1,
+      "message": "Alternatively, if we think this is always going to be platform specific we can add a uuid header to each platform. Initially, this can just include a common file but then eventually platforms can define their own - what do you think or that solution?",
+      "parentUuid": "13c4693a_3ee33a28",
+      "revId": "9499363c731a0ed908f350c3c43742d6fa75c1f8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
