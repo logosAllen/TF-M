@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1731bdeb_efd5430c",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/psa_driver_api/src/cc3xx_psa_mac.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-05-12T10:44:46Z",
+      "side": 1,
+      "message": "I think this needs to be two separate cases:\nNULL/0 is a success\nNULL/!0 is a failure due to invalid pointer",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 2
+      },
+      "revId": "2c76c4ec8cb2b575bdb65e7bca087f6345a087ea",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
