@@ -46,6 +46,30 @@
       },
       "revId": "c7e4b7dc857c4ac8171be073dd8f7ab54d32ece1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9c44359_97ba8920",
+        "filename": "platform/ext/target/arm/rse/tc/common/host_base_address.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-05-12T08:58:49Z",
+      "side": 1,
+      "message": "Aren\u0027t these used as the logical addresses and therefore we should be able to update them without effecting the FIP physical addresses?",
+      "parentUuid": "11b0f710_da4ecc6e",
+      "range": {
+        "startLine": 74,
+        "startChar": 63,
+        "endLine": 74,
+        "endChar": 64
+      },
+      "revId": "c7e4b7dc857c4ac8171be073dd8f7ab54d32ece1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
