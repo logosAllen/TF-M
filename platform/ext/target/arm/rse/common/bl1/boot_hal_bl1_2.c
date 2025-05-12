@@ -139,7 +139,10 @@ static void copy_rom_library_into_sram(void)
 
 static enum tfm_plat_err_t image_load_validate_failure(void)
 {
-    if (!tfm_plat_provisioning_is_required()) {
+    bool provisioning_required;
+
+    if (tfm_plat_provisioning_is_required(&provisioning_required) == TFM_PLAT_ERR_SUCCESS &&
+        !provisioning_required) {
         return TFM_PLAT_ERR_BL1_2_PROVISIONING_NOT_REQUIRED;
     }
 
