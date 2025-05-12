@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "537eff93_7814b71c",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2025-05-12T17:37:27Z",
+      "side": 1,
+      "message": "Agreed.\n\nDone here and in all the other calls to the \"tfm_inter_core_comm_*\" functions, including those that were otherwise unchanged by this patch",
+      "parentUuid": "2d975469_dc4cf053",
+      "range": {
+        "startLine": 63,
+        "startChar": 16,
+        "endLine": 63,
+        "endChar": 42
+      },
+      "revId": "6560839947b3fe0700880c93d5cab94a9c9f71e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a5e536e_63effc1b",
         "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
         "patchSetId": 7
@@ -37,6 +61,30 @@
       "writtenOn": "2025-05-12T10:37:59Z",
       "side": 1,
       "message": "missing return value check\nsame above",
+      "range": {
+        "startLine": 77,
+        "startChar": 12,
+        "endLine": 77,
+        "endChar": 38
+      },
+      "revId": "6560839947b3fe0700880c93d5cab94a9c9f71e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec0afb42_c14f87fa",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2025-05-12T17:37:27Z",
+      "side": 1,
+      "message": "There\u0027s no return value to check.\n\nNote that mailbox_disable_interrupts() actually discards the value returned by psa_irq_disable() because that isn\u0027t a \"success/failure\" but rather the previous state of the interrupt, which I don\u0027t think we care about here (this means that it\u0027s fine to call mailbox_disable_interrupts() at any time, even when mailbox interrupts are not enabled. I think that\u0027s reasonable, but there is an argument that it isn\u0027t)\n\nI have made that explicit in that function in the latest version of the patch.",
+      "parentUuid": "7a5e536e_63effc1b",
       "range": {
         "startLine": 77,
         "startChar": 12,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ffe322e8_0792e654",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2025-05-12T17:37:27Z",
+      "side": 1,
+      "message": "This is outside the switch statement, so it handles both the default case and the \"invalid state transition\" case. This was the flow that was suggested by David at https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/37444/comment/92b3d253_7e59075c/",
+      "parentUuid": "3a8ba210_4b323c32",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 16
+      },
+      "revId": "6560839947b3fe0700880c93d5cab94a9c9f71e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b122fe9d_d5d651a3",
         "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
         "patchSetId": 7
@@ -83,6 +155,30 @@
       "writtenOn": "2025-05-12T10:37:59Z",
       "side": 1,
       "message": "IIUC all we need to do here is to either change the handle status or free the connection, right? Sorry, \"drop_reply\" does not tell me that unfortunately. Can we try find a better name? tfm_rpc_client_call_cleanup()?",
+      "range": {
+        "startLine": 136,
+        "startChar": 31,
+        "endLine": 136,
+        "endChar": 41
+      },
+      "revId": "6560839947b3fe0700880c93d5cab94a9c9f71e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d231f02e_1a696ffe",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/ns_agent_mailbox.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2025-05-12T17:37:27Z",
+      "side": 1,
+      "message": "We are explicitly discarding the result of the operation (which would be passed in to the RPC reply callback if the mailbox was still enabled).\n\nFrom the point-of-view of the caller here, I do think that we\u0027re both discarding the reply and cleaning up. also, I do think the similarity of \"call_reply\" and \"drop_reply\" is useful. If we changed the name as suggested, then surely you would expect to call *both* \"call reply\" and \"cleanup\"?",
+      "parentUuid": "b122fe9d_d5d651a3",
       "range": {
         "startLine": 136,
         "startChar": 31,
