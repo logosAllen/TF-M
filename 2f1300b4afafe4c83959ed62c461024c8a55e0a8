@@ -22,6 +22,30 @@
       },
       "revId": "2f1300b4afafe4c83959ed62c461024c8a55e0a8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aca0e92c_00395f0a",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/psa_driver_api/src/cc3xx_psa_mac.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-05-12T15:37:33Z",
+      "side": 1,
+      "message": "This only holds true if CC3XX_CONFIG_ASSERT_DISABLE is not enabled. Otherwise, the check is a no op.",
+      "parentUuid": "fb17ab8e_4a7be16d",
+      "range": {
+        "startLine": 334,
+        "startChar": 0,
+        "endLine": 338,
+        "endChar": 68
+      },
+      "revId": "2f1300b4afafe4c83959ed62c461024c8a55e0a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
