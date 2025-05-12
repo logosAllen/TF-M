@@ -118,7 +118,7 @@ enum mhu_error_t mhu_init_sender(void *mhu_sender_dev)
     enum mhu_v2_x_error_t err;
     struct mhu_v2_x_dev_t *dev = mhu_sender_dev;
 
-    if (dev == NULL) {
+    if (dev == NULL || dev->base == 0) {
         return MHU_ERR_INIT_SENDER_INVALID_ARG;
     }
 
@@ -141,7 +141,7 @@ enum mhu_error_t mhu_init_receiver(void *mhu_receiver_dev)
     struct mhu_v2_x_dev_t *dev = mhu_receiver_dev;
     uint32_t num_channels, i;
 
-    if (dev == NULL) {
+    if (dev == NULL || dev->base == 0) {
         return MHU_ERR_INIT_RECEIVER_INVALID_ARG;
     }
 
@@ -191,7 +191,7 @@ enum mhu_error_t mhu_send_data(void *mhu_sender_dev,
     uint32_t i;
     uint32_t *p;
 
-    if (dev == NULL || send_buffer == NULL) {
+    if (send_buffer == NULL) {
         return MHU_ERR_SEND_DATA_INVALID_ARG;
     } else if (size == 0) {
         return MHU_ERR_NONE;
@@ -275,7 +275,7 @@ enum mhu_error_t mhu_receive_data(void *mhu_receiver_dev,
     uint32_t i;
     uint32_t *p;
 
-    if (dev == NULL || receive_buffer == NULL) {
+    if (receive_buffer == NULL) {
         return MHU_ERR_RECEIVE_DATA_INVALID_ARG;
     }
 
