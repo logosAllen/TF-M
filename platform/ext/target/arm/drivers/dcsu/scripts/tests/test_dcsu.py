@@ -88,7 +88,7 @@ def test_invalid_command(backend, ctx, args):
     dummy_data = bytes([0xEF])
     backend.write_register(ctx, "DIAG_RX_LARGE_PARAM", 0x0)
     status = tx_command_send(backend, ctx, invalid_dcsu_rx_command.DCSU_RX_INVALID_COMMAND,
-                             dummy_data, len(dummy_data), 'little', False)
+                             dummy_data, 1, 'little', False)
     return status == dcsu_tx_message_error.DCSU_TX_MSG_RESP_INVALID_COMMAND
 
 class dcsu_rx_command_override_checksum(Enum):
@@ -101,7 +101,7 @@ def test_invalid_checksum(backend, ctx, args):
     backend.write_register(ctx, "DIAG_RX_LARGE_PARAM", 0x0)
     status = tx_command_send(backend, ctx,
                              dcsu_rx_command_override_checksum.DCSU_RX_COMMAND_OVERRIDE_CHECKSUM,
-                             data, len(data), 'little', True)
+                             data, 4, 'little', True)
     if status != dcsu_tx_message_error.DCSU_TX_MSG_RESP_BAD_INTEGRITY_VALUE:
         return False
 
