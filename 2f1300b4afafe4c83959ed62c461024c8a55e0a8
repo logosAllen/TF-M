@@ -70,6 +70,30 @@
       },
       "revId": "2f1300b4afafe4c83959ed62c461024c8a55e0a8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "741af67f_aab116c3",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/psa_driver_api/src/cc3xx_psa_mac.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-12T15:55:33Z",
+      "side": 1,
+      "message": "See for example what the Mbed TLS PSA Crypto core might do: https://github.com/Mbed-TLS/TF-PSA-Crypto/blob/development/core/psa_crypto.c#L9415\n\nIn a threat model where the driver is integrated with Mbed TLS in the Crypto partition without trust boundaries (or even with the SPM, for example, in isolation level 1 or 2), an integrator might decide to disable those checks in the driver.",
+      "parentUuid": "5f9c20c8_1950f12c",
+      "range": {
+        "startLine": 334,
+        "startChar": 0,
+        "endLine": 338,
+        "endChar": 68
+      },
+      "revId": "2f1300b4afafe4c83959ed62c461024c8a55e0a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
