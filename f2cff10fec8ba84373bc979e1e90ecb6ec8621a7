@@ -818,6 +818,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8725d10e_a02f697d",
+        "filename": "secure_fw/partitions/ns_agent_mailbox/tfm_spe_mailbox.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-05-12T21:35:34Z",
+      "side": 1,
+      "message": "Ah yes. I mixed the NS queue flags and SPE queue flags.\n\nBut it could be more complex:\n\n  - In IPC backend, `mailbox_reply()` is called after `tfm_mailbox_handle_msg()`, which means `empty` flag is set after `pending` flag is cleared. So \"no pending but no empty\" indicates the message is still being handled in the target partition. However, if line 463 is called after https://review.trustedfirmware.org/plugins/gitiles/TF-M/trusted-firmware-m/+/refs/heads/main/secure_fw/partitions/ns_agent_mailbox/tfm_spe_mailbox.c#458, it may still cause conflict.\n  - In SFN backend, `mailbox_direct_reply()` is called inside message dispatch, which means `empty` flag is set before `pending` flag is cleared. The result may have already been relied to NSPE while the pending flag is still set. See https://review.trustedfirmware.org/plugins/gitiles/TF-M/trusted-firmware-m/+/refs/heads/main/secure_fw/partitions/ns_agent_mailbox/tfm_spe_mailbox.c#347.",
+      "parentUuid": "541740f1_2f6b316c",
+      "revId": "f2cff10fec8ba84373bc979e1e90ecb6ec8621a7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc3732c1_82e7cccf",
         "filename": "secure_fw/partitions/ns_agent_mailbox/tfm_spe_mailbox.c",
         "patchSetId": 3
