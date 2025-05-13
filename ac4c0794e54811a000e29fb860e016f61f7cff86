@@ -16,6 +16,24 @@
       "message": "I should miss those code while I don\u0027t see Kronos or TC2 set those 2 path in their include directory via `target_include_directories()`.\n\nShould we ask Kronos and TC code owners to review this change?\n\nMaybe, it needs a more explicit config to point to platform specific UUID file.\nI\u0027m thinking about different options.\n\nWe can request RSE platform to specify the file path of `plat_def_fip_uuid.h` and include it in RSE common CMakefile for BL1 and BL2.\n\nAlternatively, what about following `PROJECT_CONFIG_HEADER_FILE` (https://review.trustedfirmware.org/plugins/gitiles/TF-M/trusted-firmware-m/+/refs/heads/main/secure_fw/include/config_tfm.h#23). The file, such as naming, then can be more flexible.",
       "revId": "ac4c0794e54811a000e29fb860e016f61f7cff86",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ace81439_3601e03c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000721
+      },
+      "writtenOn": "2025-05-13T08:04:46Z",
+      "side": 1,
+      "message": "I\u0027ve checked the kronos locally, and it seems to be building. (After hotfixing some other, unrelated build issues.)\n\nMy thought was that this dir is already on the include path for most of the cmake targets, because there are other headers there too. \nThe `plat_def_fip_uuid.h` is included in the following files:\n- `host_flash_atu.c`: It already includes the host_base_address.h, which is in the same directory as the new header.\n- (rse common) `boot_hal_bl1_2.c`: Also includes the host_base_address.h.\n- (platform specific) `boot_hal_bl2.c`: Both of them include host_base_address.h.\n- `sic_boot.c` includes the `region_defs.h` that includes `rse_memory_sizes.h`.\n\nIf this `plat_def_fip_uuid.h` has an explicit config, then should the other headers also be included with a PROJECT_CONFIG_HEADER_FILE-like way?",
+      "parentUuid": "b80cb982_f3c2fee0",
+      "revId": "ac4c0794e54811a000e29fb860e016f61f7cff86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
