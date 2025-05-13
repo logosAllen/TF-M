@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cbcc785_685c4f59",
+        "filename": "platform/ext/target/arm/rse/common/partition/region_defs.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-05-13T10:31:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a91783d_9dc4fdac",
+      "range": {
+        "startLine": 322,
+        "startChar": 0,
+        "endLine": 325,
+        "endChar": 43
+      },
+      "revId": "b8a9d0b6890613f466eb44c936689e9b7588d6e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f26df1cd_49c77aa7",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-05-13T09:50:35Z",
       "side": 1,
       "message": "typo",
+      "range": {
+        "startLine": 33,
+        "startChar": 29,
+        "endLine": 33,
+        "endChar": 39
+      },
+      "revId": "b8a9d0b6890613f466eb44c936689e9b7588d6e4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fd4f2f4_118220a3",
+        "filename": "platform/ext/target/arm/rse/common/rse_persistent_data.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-05-13T10:31:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f26df1cd_49c77aa7",
       "range": {
         "startLine": 33,
         "startChar": 29,
