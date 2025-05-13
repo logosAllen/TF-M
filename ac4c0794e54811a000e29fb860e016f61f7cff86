@@ -34,6 +34,24 @@
       "parentUuid": "b80cb982_f3c2fee0",
       "revId": "ac4c0794e54811a000e29fb860e016f61f7cff86",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70c0258d_b299dc49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-05-13T08:30:10Z",
+      "side": 1,
+      "message": "I don\u0027t think this needs to be specified with a macro or CMake config, as it is RSE internal (same as `rse_memeory_sizes.h`). The platform just needs to have this file in one of the directories that are in the include path (which `tc/common` is fine). It can then just be included directly in the source file that requires it. Best to keep things simple",
+      "parentUuid": "ace81439_3601e03c",
+      "revId": "ac4c0794e54811a000e29fb860e016f61f7cff86",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
