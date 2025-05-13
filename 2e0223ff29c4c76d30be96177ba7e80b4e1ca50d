@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b3e5bf5_d6c4146d",
+        "filename": "platform/ext/target/arm/drivers/dcsu/scripts/tests/test_dcsu.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-13T16:12:45Z",
+      "side": 1,
+      "message": "it would be clearer to avoid hardcoding, i.e.\n```\nmath.ceil(len(dummy_data) / WORD_SIZE)\n```\nwhere word_size is constant defined in the script. Similar consideration applies below",
+      "range": {
+        "startLine": 91,
+        "startChar": 41,
+        "endLine": 91,
+        "endChar": 42
+      },
+      "revId": "2e0223ff29c4c76d30be96177ba7e80b4e1ca50d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
