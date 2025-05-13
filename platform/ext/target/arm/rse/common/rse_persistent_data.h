@@ -13,6 +13,7 @@
  * the last boot was successful.
  */
 
+#include <assert.h>
 #include <stdint.h>
 #include <stdbool.h>
 #include <stddef.h>
