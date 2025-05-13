@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dd0f27a_99ab35ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-05-13T08:49:32Z",
+      "side": 1,
+      "message": "What\u0027s the reason for doing this? In my mind these definitions are harmless if we aren\u0027t loading the NS image and wrapping them in `#ifdefs` just adds significant complexity. I would like to avoid `#ifdeffing` things unless absolutely necessary as it increases the number of possible code paths and the testing effort required",
+      "revId": "5138c2e1e27bfece92c4b6ad7efdbbefb834a730",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
