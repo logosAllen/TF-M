@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ca2cd4d_286021ba",
+        "filename": "platform/ext/target/arm/rse/common/rse_otp_dev.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-14T21:01:03Z",
+      "side": 1,
+      "message": "Why including \u003cassert.h\u003e in the header? I\u0027d expect \u003cassert.h\u003e to be included only in source code which actually calls assert()",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 19
+      },
+      "revId": "c79c45c5393a28aa47e6375f4297d91db036657b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b19037e_ad2483b1",
+        "filename": "platform/ext/target/arm/rse/common/rse_persistent_data.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-14T21:01:03Z",
+      "side": 1,
+      "message": "Why including \u003cassert.h\u003e in the header? I\u0027d expect \u003cassert.h\u003e to be included only in source code which actually calls assert()",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 19
+      },
+      "revId": "c79c45c5393a28aa47e6375f4297d91db036657b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
