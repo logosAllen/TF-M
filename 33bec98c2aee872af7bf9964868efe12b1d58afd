@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a9fff60_e983f03f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-14T09:15:33Z",
+      "side": 1,
+      "message": "```\n17:14:11  /home/buildslave/compiler/gcc-10-3/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/bin/ld: bin/bl1_1.axf section `.data\u0027 will not fit in region `FLASH\u0027\n17:14:11  /home/buildslave/compiler/gcc-10-3/bin/../lib/gcc/arm-none-eabi/10.3.1/../../../../arm-none-eabi/bin/ld: region `FLASH\u0027 overflowed by 144 bytes\n17:14:11  Memory region         Used Size  Region Size  %age Used\n17:14:11             FLASH:       94352 B        92 KB    100.15%\n```",
+      "revId": "33bec98c2aee872af7bf9964868efe12b1d58afd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
