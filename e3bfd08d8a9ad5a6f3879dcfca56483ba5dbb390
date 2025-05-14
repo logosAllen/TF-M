@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c42094a5_8313427e",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/include/cc3xx_drbg_ctr.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-14T18:15:12Z",
+      "side": 1,
+      "message": "I understand the issue, but the proper fix would be to replace the usage of inline \\param with \\p instead of `` quotes ``",
+      "range": {
+        "startLine": 70,
+        "startChar": 70,
+        "endLine": 70,
+        "endChar": 81
+      },
+      "revId": "e3bfd08d8a9ad5a6f3879dcfca56483ba5dbb390",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
