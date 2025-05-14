@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f8d6052_2b47f591",
+        "filename": "lib/fih/src/fih.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-14T11:05:07Z",
+      "side": 1,
+      "message": "you can put the attributes in the same line like this:\n\n```\n__attribute__((used, noinline, noreturn))\n```\n\nThis is a good catch as well that I spotted before. For example, the compiler without noreturn would normally generate code like this in the callers of fih_panic_loop:\n\n```\n   8:   f7ff fffe       bl      0 \u003cfih_panic_loop\u003e\n                        8: R_ARM_THM_CALL       fih_panic_loop\n   c:   bf00            nop\n   e:   3708            adds    r7, #8\n  10:   46bd            mov     sp, r7\n  12:   bd80            pop     {r7, pc}\n```\ni.e. it would be an easy one-instruction glitch that just cause a return from the call. By marking fih_panic_loop as noreturn, no istructions would have been created afterwards the call to it, I\u0027d expect",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 25
+      },
+      "revId": "cb85eabdaa31998ccdee4fd050d50185dbd8a105",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
