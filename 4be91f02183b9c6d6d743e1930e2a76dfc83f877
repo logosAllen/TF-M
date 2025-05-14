@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2c052bd_8255d441",
+        "filename": "bl2/ext/mcuboot/keys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-05-14T21:11:43Z",
+      "side": 1,
+      "message": "nit: can you also add a `/* MCUBOOT_BUILTIN_KEY */` after `#else`?",
+      "revId": "4be91f02183b9c6d6d743e1930e2a76dfc83f877",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eee1b99_a554ed4c",
+        "filename": "bl2/ext/mcuboot/mcuboot_default_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-05-14T21:11:43Z",
+      "side": 1,
+      "message": "This conditional branch can be skipped.\n\n`TFM_S_KEY_ID` and `TFM_NS_KEY_ID` are used by checking MCUBOOT_BUILTIN_KEY anyway.",
+      "revId": "4be91f02183b9c6d6d743e1930e2a76dfc83f877",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b03b63a1_5e2e56e0",
+        "filename": "config/spe_config.cmake.in",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-05-14T21:11:43Z",
+      "side": 1,
+      "message": "Shall `MCUBOOT_BUILTIN_KEY` value be exported as well?\n\nAnd I think it is why the conditional branch should be removed.\nOtherwise, the output could be `set(TFM_NS_KEY_ID                 )` if `MCUBOOT_BUILTIN_KEY` is OFF. Not sure if such a set command is valid.",
+      "revId": "4be91f02183b9c6d6d743e1930e2a76dfc83f877",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
