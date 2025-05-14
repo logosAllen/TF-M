@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7eb6904_754be547",
+        "filename": "bl2/ext/mcuboot/bl2_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-05-14T09:51:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42f3dcd5_03e6963c",
+      "range": {
+        "startLine": 155,
+        "startChar": 22,
+        "endLine": 155,
+        "endChar": 54
+      },
+      "revId": "79f972d74bf0d9911f56a0c1325339427bacf268",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27a70354_130570c6",
@@ -112,6 +136,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43cab9c6_fc8d6260",
+        "filename": "bl2/src/provisioning.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-05-14T09:51:38Z",
+      "side": 1,
+      "message": "Fixed them. Also included stddef.h in some files to access the NULL macro.",
+      "parentUuid": "faf77521_ad1cc756",
+      "range": {
+        "startLine": 281,
+        "startChar": 4,
+        "endLine": 281,
+        "endChar": 35
+      },
+      "revId": "79f972d74bf0d9911f56a0c1325339427bacf268",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c5c0bc6_d38e7447",
@@ -125,6 +173,30 @@
       "writtenOn": "2025-05-14T08:44:09Z",
       "side": 1,
       "message": "Check for if (provisioning_required !\u003d NULL)",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 149,
+        "endChar": 35
+      },
+      "revId": "79f972d74bf0d9911f56a0c1325339427bacf268",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d86bfc9_4e1853be",
+        "filename": "platform/ext/common/provisioning.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-05-14T09:51:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c5c0bc6_d38e7447",
       "range": {
         "startLine": 149,
         "startChar": 4,
@@ -158,6 +230,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd6fa276_88281b66",
+        "filename": "platform/ext/common/provisioning_bundle/bl2_provisioning.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-05-14T09:51:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23694384_02c22610",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 35
+      },
+      "revId": "79f972d74bf0d9911f56a0c1325339427bacf268",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b150755a_4b7cd8d0",
@@ -171,6 +267,30 @@
       "writtenOn": "2025-05-14T08:44:09Z",
       "side": 1,
       "message": "Check for NULL pointer",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 35
+      },
+      "revId": "79f972d74bf0d9911f56a0c1325339427bacf268",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b22d22e0_316cd643",
+        "filename": "platform/ext/common/provisioning_bundle/runtime_stub_provisioning.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-05-14T09:51:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b150755a_4b7cd8d0",
       "range": {
         "startLine": 16,
         "startChar": 4,
