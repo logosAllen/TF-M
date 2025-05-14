@@ -90,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "faf77521_ad1cc756",
+        "filename": "bl2/src/provisioning.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-14T08:53:56Z",
+      "side": 1,
+      "message": "Agree, I left the same comment in some of the implementations, then I rely on Gabor to make sure they all have the check.",
+      "parentUuid": "543b4875_39f264e2",
+      "range": {
+        "startLine": 281,
+        "startChar": 4,
+        "endLine": 281,
+        "endChar": 35
+      },
+      "revId": "79f972d74bf0d9911f56a0c1325339427bacf268",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c5c0bc6_d38e7447",
         "filename": "platform/ext/common/provisioning.c",
         "patchSetId": 3
