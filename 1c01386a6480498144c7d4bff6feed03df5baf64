@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "926ccc00_d665ef80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-14T08:46:38Z",
+      "side": 1,
+      "message": "The change is acceptable, but RSE platforms have multicore topology always defined and I do not think there is any case where it could be off. Anyway it\u0027s good to accept this change as additional hardening of the build config",
+      "revId": "1c01386a6480498144c7d4bff6feed03df5baf64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
