@@ -16,6 +16,24 @@
       "message": "What\u0027s the reason for doing this? In my mind these definitions are harmless if we aren\u0027t loading the NS image and wrapping them in `#ifdefs` just adds significant complexity. I would like to avoid `#ifdeffing` things unless absolutely necessary as it increases the number of possible code paths and the testing effort required",
       "revId": "5138c2e1e27bfece92c4b6ad7efdbbefb834a730",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc1db4ef_d13d6dd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-05-14T20:51:53Z",
+      "side": 1,
+      "message": "When RSE_LOAD_NS_IMAGE\u003dOFF, platforms should not be worried about NS image configurations.\n\nOn the contrary, platforms still have to configure 4 NS image/data definitions. Otherwise, build will fail.\n\nEven although RSE_LOAD_NS_IMAGE\u003dOFF, some platforms reserve NS partitions to pass build, which are not used at all. Some platform even reserve 20KB NS data section, which is totally wasted.\n\nSo I\u0027d like define common dummy NS definitions when RSE_LOAD_NS_IMAGE\u003dOFF, to help platforms get rid of them.",
+      "parentUuid": "6dd0f27a_99ab35ef",
+      "revId": "5138c2e1e27bfece92c4b6ad7efdbbefb834a730",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
