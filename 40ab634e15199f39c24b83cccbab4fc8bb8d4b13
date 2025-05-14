@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f049314_b20fc637",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/mhu_wrapper_v2_x.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-14T19:36:43Z",
+      "side": 1,
+      "message": "Should we check the size pointer as well for validity?",
+      "range": {
+        "startLine": 307,
+        "startChar": 8,
+        "endLine": 307,
+        "endChar": 20
+      },
+      "revId": "40ab634e15199f39c24b83cccbab4fc8bb8d4b13",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
