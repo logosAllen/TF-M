@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36c66d8f_ebba3f6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-14T08:44:09Z",
+      "side": 1,
+      "message": "Better to check for pointer validity in each implementation of the function with the new prototype",
+      "revId": "79f972d74bf0d9911f56a0c1325339427bacf268",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42f3dcd5_03e6963c",
+        "filename": "bl2/ext/mcuboot/bl2_main.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-14T08:44:09Z",
+      "side": 1,
+      "message": "I would rewrite as\n\n\"Provisioning required check failed\"",
+      "range": {
+        "startLine": 155,
+        "startChar": 22,
+        "endLine": 155,
+        "endChar": 54
+      },
+      "revId": "79f972d74bf0d9911f56a0c1325339427bacf268",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27a70354_130570c6",
+        "filename": "bl2/src/provisioning.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-14T08:44:09Z",
+      "side": 1,
+      "message": "This is a public function, it would be better to check if (provisioning_required !\u003d NULL)",
+      "range": {
+        "startLine": 281,
+        "startChar": 4,
+        "endLine": 281,
+        "endChar": 35
+      },
+      "revId": "79f972d74bf0d9911f56a0c1325339427bacf268",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c5c0bc6_d38e7447",
+        "filename": "platform/ext/common/provisioning.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-14T08:44:09Z",
+      "side": 1,
+      "message": "Check for if (provisioning_required !\u003d NULL)",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 149,
+        "endChar": 35
+      },
+      "revId": "79f972d74bf0d9911f56a0c1325339427bacf268",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23694384_02c22610",
+        "filename": "platform/ext/common/provisioning_bundle/bl2_provisioning.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-14T08:44:09Z",
+      "side": 1,
+      "message": "Check for NULL pointer",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 35
+      },
+      "revId": "79f972d74bf0d9911f56a0c1325339427bacf268",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b150755a_4b7cd8d0",
+        "filename": "platform/ext/common/provisioning_bundle/runtime_stub_provisioning.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-14T08:44:09Z",
+      "side": 1,
+      "message": "Check for NULL pointer",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 35
+      },
+      "revId": "79f972d74bf0d9911f56a0c1325339427bacf268",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
