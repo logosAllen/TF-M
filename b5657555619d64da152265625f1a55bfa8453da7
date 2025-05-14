@@ -22,6 +22,30 @@
       },
       "revId": "b5657555619d64da152265625f1a55bfa8453da7",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "270b0893_16340871",
+        "filename": "platform/ext/target/arm/rse/common/rse_dcsu_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-05-14T08:53:31Z",
+      "side": 1,
+      "message": "Sorry, slightly unclear ordering of the patches here - this function is existing in the HAL file and will be used by the SoC commands when they are added in a subsequent patch. I\u0027ve inlined it here to avoid undefined function errors (even in the future patch it will not necessarily be used), but it should remain in this file as it is RSE specific and will only be used here",
+      "parentUuid": "ebba4eee_e02024ef",
+      "range": {
+        "startLine": 13,
+        "startChar": 42,
+        "endLine": 13,
+        "endChar": 67
+      },
+      "revId": "b5657555619d64da152265625f1a55bfa8453da7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
