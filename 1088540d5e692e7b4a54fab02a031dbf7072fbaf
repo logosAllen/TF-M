@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "606f5fb8_a643f550",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-05-14T11:07:01Z",
+      "side": 1,
+      "message": "I see your point. As they would be programming error, shouldn\u0027t they be assert() checks instead of runtime checks in prod ?",
+      "parentUuid": "3115cd92_0ebedd21",
+      "range": {
+        "startLine": 12,
+        "startChar": 25,
+        "endLine": 13,
+        "endChar": 48
+      },
+      "revId": "1088540d5e692e7b4a54fab02a031dbf7072fbaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "013940ee_f9154796",
         "filename": "platform/ext/target/arm/rse/common/native_drivers/mhu_wrapper_v2_x.c",
         "patchSetId": 1
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2d6e5d8_53a7a786",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/mhu_wrapper_v2_x.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-05-14T11:07:01Z",
+      "side": 1,
+      "message": "Agreed.",
+      "parentUuid": "013940ee_f9154796",
+      "range": {
+        "startLine": 121,
+        "startChar": 8,
+        "endLine": 121,
+        "endChar": 38
+      },
+      "revId": "1088540d5e692e7b4a54fab02a031dbf7072fbaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f07eab85_7ea629bd",
         "filename": "platform/ext/target/arm/rse/common/native_drivers/mhu_wrapper_v2_x.c",
         "patchSetId": 1
@@ -60,6 +108,24 @@
       "writtenOn": "2025-05-13T06:26:04Z",
       "side": 1,
       "message": "Better to check size as well.",
+      "revId": "1088540d5e692e7b4a54fab02a031dbf7072fbaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03193790_7e2c12a8",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/mhu_wrapper_v2_x.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-05-14T11:07:01Z",
+      "side": 1,
+      "message": "Will do.",
+      "parentUuid": "f07eab85_7ea629bd",
       "revId": "1088540d5e692e7b4a54fab02a031dbf7072fbaf",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
