@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef3d625a_41504108",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/mhu_wrapper_v2_x.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-05-15T13:32:56Z",
+      "side": 1,
+      "message": "will do.",
+      "parentUuid": "2f049314_b20fc637",
+      "range": {
+        "startLine": 307,
+        "startChar": 8,
+        "endLine": 307,
+        "endChar": 20
+      },
+      "revId": "40ab634e15199f39c24b83cccbab4fc8bb8d4b13",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f88736de_b3d40608",
         "filename": "platform/ext/target/arm/rse/common/native_drivers/mhu_wrapper_v2_x.c",
         "patchSetId": 1
@@ -37,6 +61,24 @@
       "writtenOn": "2025-05-14T20:34:37Z",
       "side": 1,
       "message": "Perhaps `if (size \u003d\u003d NULL)` ?\n\nThis size is an output parameter.\n\nThe check of `*size` value is covered by line 327. Suppose we don\u0027t need to repeat the check here.",
+      "revId": "40ab634e15199f39c24b83cccbab4fc8bb8d4b13",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68751811_739ea3b7",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/mhu_wrapper_v2_x.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-05-15T13:32:56Z",
+      "side": 1,
+      "message": "(size \u003d\u003d NULL) is useful, I will add it.\n\n*size check is different from 327, the latter checks if buffer is small while this line aims to bail out early if the len is null, avoiding unnecessary MHU calls.",
+      "parentUuid": "f88736de_b3d40608",
       "revId": "40ab634e15199f39c24b83cccbab4fc8bb8d4b13",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
