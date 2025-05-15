@@ -46,6 +46,30 @@
       },
       "revId": "e3bfd08d8a9ad5a6f3879dcfca56483ba5dbb390",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1cfb0ac_1b31b652",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/include/cc3xx_drbg_ctr.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-15T08:26:17Z",
+      "side": 1,
+      "message": "In general we should use \\p for referring parameters inline and quotes when we just want to give a generic enphasis. Ideally other places that should use \\p and are instead using quotes should be aligned, but it can be quite an effort at this stage",
+      "parentUuid": "1f3c9c9c_4e193410",
+      "range": {
+        "startLine": 70,
+        "startChar": 70,
+        "endLine": 70,
+        "endChar": 81
+      },
+      "revId": "e3bfd08d8a9ad5a6f3879dcfca56483ba5dbb390",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
