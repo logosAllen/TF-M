@@ -345,6 +345,10 @@ uint32_t dcsu_hal_checksum_data(uint32_t *data, uint32_t word_count)
     uint32_t word;
     uint8_t *bytes = (uint8_t *)&word;
 
+    if (!data) {
+        return DCSU_ERROR_INVALID_POINTER;
+    }
+
     for (idx = 0; idx < word_count; idx++) {
         word = data[idx];
         sum += bytes[0] + bytes[1] + bytes[2] + bytes[3];
@@ -357,6 +361,10 @@ uint32_t dcsu_hal_checksum_data(uint32_t *data, uint32_t word_count)
 
 enum dcsu_error_t dcsu_hal_complete_import_data(enum dcsu_rx_msg_response_t *response)
 {
+    if (!response) {
+        return DCSU_ERROR_INVALID_POINTER;
+    }
+
     /* Use no response to delay response to after import verification */
     *response = DCSU_RX_MSG_RESP_SUCCESS;
     return DCSU_ERROR_NONE;
@@ -364,6 +372,10 @@ enum dcsu_error_t dcsu_hal_complete_import_data(enum dcsu_rx_msg_response_t *res
 
 enum dcsu_error_t dcsu_hal_cancel_import_data(enum dcsu_rx_msg_response_t *response)
 {
+    if (!response) {
+        return DCSU_ERROR_INVALID_POINTER;
+    }
+
     *response = DCSU_RX_MSG_RESP_SUCCESS;
     return 0;
 }
