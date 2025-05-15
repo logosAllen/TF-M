@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc166b6d_3719a86e",
+        "filename": "bl1/bl1_2/scripts/create_bl2_img.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-15T14:57:54Z",
+      "side": 1,
+      "message": "Scripts should have the +x attribute set, a few of them in the existing codebase do not have it set (like this file, for example)",
+      "revId": "e9b5dea42939b81f4e058e5ff84cbb12219686b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "518cc0b1_20b86f43",
+        "filename": "platform/ext/target/arm/rse/common/scripts/create_blob_message.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-15T14:57:54Z",
+      "side": 1,
+      "message": "Do we have some guidance on how to import modules when writing new python scripts for the project? I.e. a document, or a section in a document, that describes the idiomatic way of writing/adding a python scripts correctly following the infrastructure we set here. If we don\u0027t have it, it\u0027s a good idea to write one as part of this patch,",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 31
+      },
+      "revId": "e9b5dea42939b81f4e058e5ff84cbb12219686b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
