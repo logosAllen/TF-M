@@ -22,6 +22,30 @@
       },
       "revId": "c80748c99cbdbe48707639a3ecbf8976a6653576",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b7464d5_cff4bb2f",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bl1_2_provisioning.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-05-15T09:02:22Z",
+      "side": 0,
+      "message": "Yes sorry, I removed the setting and did not return this part to the original state. Fixed",
+      "parentUuid": "5c856846_b664e714",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 34
+      },
+      "revId": "c80748c99cbdbe48707639a3ecbf8976a6653576",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
