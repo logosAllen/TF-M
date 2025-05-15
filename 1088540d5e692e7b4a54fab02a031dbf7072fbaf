@@ -72,6 +72,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56da843b_4cda8884",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-05-15T16:07:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9a369a6_584c49fb",
+      "range": {
+        "startLine": 12,
+        "startChar": 25,
+        "endLine": 13,
+        "endChar": 48
+      },
+      "revId": "1088540d5e692e7b4a54fab02a031dbf7072fbaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "013940ee_f9154796",
@@ -109,6 +133,30 @@
       "side": 1,
       "message": "Agreed.",
       "parentUuid": "013940ee_f9154796",
+      "range": {
+        "startLine": 121,
+        "startChar": 8,
+        "endLine": 121,
+        "endChar": 38
+      },
+      "revId": "1088540d5e692e7b4a54fab02a031dbf7072fbaf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51bd2371_0657e084",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/mhu_wrapper_v2_x.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-05-15T16:07:25Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e2d6e5d8_53a7a786",
       "range": {
         "startLine": 121,
         "startChar": 8,
