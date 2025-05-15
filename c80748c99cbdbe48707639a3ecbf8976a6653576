@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c856846_b664e714",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bl1_2_provisioning.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-05-15T08:30:55Z",
+      "side": 0,
+      "message": "Need to set the provisioning_required to false if not `RSE_BOOT_IN_DM_LCS`",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 34
+      },
+      "revId": "c80748c99cbdbe48707639a3ecbf8976a6653576",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
