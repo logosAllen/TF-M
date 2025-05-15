@@ -70,6 +70,30 @@
       },
       "revId": "d49eb05554cd8c0cc0045c74cc1dba7161b04c6f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6344a6d_6b4dcf4d",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/mhu_wrapper_v3_x.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-05-15T13:55:49Z",
+      "side": 1,
+      "message": "Fixed, I removed the colon to stick to Doxy style.",
+      "parentUuid": "d3e8c60c_e793fc3c",
+      "range": {
+        "startLine": 156,
+        "startChar": 9,
+        "endLine": 156,
+        "endChar": 10
+      },
+      "revId": "d49eb05554cd8c0cc0045c74cc1dba7161b04c6f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
