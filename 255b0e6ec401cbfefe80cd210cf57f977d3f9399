@@ -22,6 +22,30 @@
       },
       "revId": "255b0e6ec401cbfefe80cd210cf57f977d3f9399",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc026426_bf92c453",
+        "filename": "platform/ext/target/arm/rse/common/rse_dcsu_hal.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-05-15T16:08:00Z",
+      "side": 1,
+      "message": "Fair point, I added this just to match the existing function checks above in this file",
+      "parentUuid": "d2cc8b6e_b9fe7b08",
+      "range": {
+        "startLine": 348,
+        "startChar": 9,
+        "endLine": 348,
+        "endChar": 13
+      },
+      "revId": "255b0e6ec401cbfefe80cd210cf57f977d3f9399",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
