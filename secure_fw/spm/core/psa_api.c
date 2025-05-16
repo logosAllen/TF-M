@@ -157,24 +157,23 @@ psa_status_t tfm_spm_partition_psa_get(psa_signal_t signal, psa_msg_t *msg)
         tfm_core_panic();
     }
 
+    /* NS Mailbox Agent shall not call psa_get() to retrieve async message */
     if (signal == ASYNC_MSG_REPLY) {
-        handle = spm_get_async_replied_handle(partition);
-        ret = handle->replied_value;
-        msg->rhandle = handle;
-    } else {
-        /*
-         * Get message by signal from partition. It is a fatal error if getting
-         * failed, which means the input signal does not correspond to an RoT service.
-         */
-        handle = spm_get_handle_by_signal(partition, signal);
-        if (handle) {
-            ret = PSA_SUCCESS;
-        } else {
-            return PSA_ERROR_DOES_NOT_EXIST;
-        }
-
-        spm_memcpy(msg, &handle->msg, sizeof(psa_msg_t));
+        tfm_core_panic();
     }
+
+    /*
+     * Get message by signal from partition. It is a fatal error if getting
+     * failed, which means the input signal does not correspond to an RoT service.
+     */
+    handle = spm_get_handle_by_signal(partition, signal);
+    if (handle) {
+        ret = PSA_SUCCESS;
+    } else {
+        return PSA_ERROR_DOES_NOT_EXIST;
+    }
+
+    spm_memcpy(msg, &handle->msg, sizeof(psa_msg_t));
 
     return ret;
 }

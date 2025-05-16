@@ -230,6 +230,14 @@ psa_status_t agent_psa_close_thread_fn_call(psa_handle_t handle, int32_t ns_clie
     TFM_THREAD_FN_CALL_ENTRY(tfm_spm_agent_psa_close);
 }
 #endif /* CONFIG_TFM_CONNECTION_BASED_SERVICE_API == 1 */
+
+#if CONFIG_TFM_SPM_BACKEND_IPC == 1
+__naked
+psa_status_t agent_get_async_reply_thread_fn_call(psa_msg_t *msg)
+{
+    TFM_THREAD_FN_CALL_ENTRY(tfm_spm_agent_get_async_reply);
+}
+#endif /* CONFIG_TFM_SPM_BACKEND_IPC == 1 */
 #endif /* TFM_PARTITION_NS_AGENT_MAILBOX */
 
 const struct psa_api_tbl_t psa_api_thread_fn_call = {
@@ -275,5 +283,8 @@ const struct psa_api_tbl_t psa_api_thread_fn_call = {
                                 agent_psa_connect_thread_fn_call,
                                 agent_psa_close_thread_fn_call,
 #endif /* CONFIG_TFM_CONNECTION_BASED_SERVICE_API == 1 */
+#if CONFIG_TFM_SPM_BACKEND_IPC == 1
+                                agent_get_async_reply_thread_fn_call,
+#endif /* CONFIG_TFM_SPM_BACKEND_IPC == 1 */
 #endif /* TFM_PARTITION_NS_AGENT_MAILBOX */
                             };
