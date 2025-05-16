@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc779326_24b4e58d",
+        "filename": "bl2/ext/mcuboot/keys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2025-05-16T06:17:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e2c052bd_8255d441",
+      "revId": "4be91f02183b9c6d6d743e1930e2a76dfc83f877",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5eee1b99_a554ed4c",
@@ -35,6 +53,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccc18517_f890126d",
+        "filename": "bl2/ext/mcuboot/mcuboot_default_config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2025-05-16T06:17:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5eee1b99_a554ed4c",
+      "revId": "4be91f02183b9c6d6d743e1930e2a76dfc83f877",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b03b63a1_5e2e56e0",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-05-14T21:11:43Z",
       "side": 1,
       "message": "Shall `MCUBOOT_BUILTIN_KEY` value be exported as well?\n\nAnd I think it is why the conditional branch should be removed.\nOtherwise, the output could be `set(TFM_NS_KEY_ID                 )` if `MCUBOOT_BUILTIN_KEY` is OFF. Not sure if such a set command is valid.",
+      "revId": "4be91f02183b9c6d6d743e1930e2a76dfc83f877",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3db4825b_1eec14a8",
+        "filename": "config/spe_config.cmake.in",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2025-05-16T06:17:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b03b63a1_5e2e56e0",
       "revId": "4be91f02183b9c6d6d743e1930e2a76dfc83f877",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
