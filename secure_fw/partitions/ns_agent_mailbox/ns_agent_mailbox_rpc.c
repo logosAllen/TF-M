@@ -5,7 +5,6 @@
 
 #include <stdbool.h>
 
-#include "async.h"
 #include "config_impl.h"
 #include "ns_agent_mailbox_rpc.h"
 #include "spm.h"
@@ -126,7 +125,7 @@ void tfm_rpc_client_call_reply(void)
 {
     psa_msg_t msg;
     struct connection_t *handle;
-    psa_status_t status = psa_get(ASYNC_MSG_REPLY, &msg);
+    psa_status_t status = agent_get_async_reply(&msg);
 
     handle = (struct connection_t *)msg.rhandle;
 

@@ -1,4 +1,5 @@
 /*
+ * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
  * Copyright (c) 2023 Cypress Semiconductor Corporation (an Infineon company)
  * or an affiliate of Cypress Semiconductor Corporation. All rights reserved.
  *
@@ -91,5 +92,19 @@ psa_status_t agent_psa_close(psa_handle_t handle, int32_t ns_client_id);
 #define agent_psa_connect    NULL
 #define agent_psa_close      NULL
 #endif /* CONFIG_TFM_CONNECTION_BASED_SERVICE_API == 1 */
+
+#if CONFIG_TFM_SPM_BACKEND_IPC == 1
+/**
+ * \brief Retrieve the reply of asynchronous messages for NS agents.
+ *
+ * \param[out] msg              Pointer to \ref psa_msg_t object for receiving
+ *                              the message.
+ *
+ * \retval PSA status code      The result of handling the mailbox message
+ */
+psa_status_t agent_get_async_reply(psa_msg_t *msg);
+#else /* CONFIG_TFM_SPM_BACKEND_IPC == 1 */
+#define agent_get_async_reply    NULL
+#endif /* CONFIG_TFM_SPM_BACKEND_IPC == 1 */
 
 #endif /* __AGENT_API_H__ */
