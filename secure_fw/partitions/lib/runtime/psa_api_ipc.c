@@ -182,4 +182,11 @@ psa_status_t agent_psa_close(psa_handle_t handle, int32_t ns_client_id)
     return PART_METADATA()->psa_fns->agent_psa_close(handle, ns_client_id);
 }
 #endif /* CONFIG_TFM_CONNECTION_BASED_SERVICE_API == 1 */
+
+#if CONFIG_TFM_SPM_BACKEND_IPC == 1
+psa_status_t agent_get_async_reply(psa_msg_t *msg)
+{
+    return PART_METADATA()->psa_fns->agent_get_async_reply(msg);
+}
+#endif /* CONFIG_TFM_SPM_BACKEND_IPC */
 #endif /* TFM_PARTITION_NS_AGENT_MAILBOX */

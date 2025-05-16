@@ -7,6 +7,8 @@
  *
  */
 
+#include "async.h"
+#include "bitops.h"
 #include "current.h"
 #include "fih.h"
 #include "internal_status_code.h"
@@ -101,3 +103,62 @@ psa_status_t tfm_spm_agent_psa_close(psa_handle_t handle,
     return spm_psa_close_client_id_associated(handle, ns_client_id);
 }
 #endif /* CONFIG_TFM_CONNECTION_BASED_SERVICE_API == 1 */
+
+#if CONFIG_TFM_SPM_BACKEND_IPC == 1
+psa_status_t tfm_spm_agent_get_async_reply(psa_msg_t *msg)
+{
+    struct connection_t *handle = NULL;
+    struct partition_t *partition = NULL;
+    fih_int fih_rc = FIH_FAILURE;
+
+    /*
+     * Only one message could be retrieved every time for psa_get(). It is a
+     * fatal error if the input signal has more than a signal bit set.
+     */
+    if (!IS_ONLY_ONE_BIT_IN_UINT32(ASYNC_MSG_REPLY)) {
+        tfm_core_panic();
+    }
+
+    partition = GET_CURRENT_COMPONENT();
+
+    /*
+     * Write the message to the service buffer. It is a fatal error if the
+     * input msg pointer is not a valid memory reference or not read-write.
+     */
+    FIH_CALL(tfm_hal_memory_check, fih_rc,
+             partition->boundary, (uintptr_t)msg,
+             sizeof(psa_msg_t), TFM_HAL_ACCESS_READWRITE);
+    if (fih_not_eq(fih_rc, fih_int_encode(PSA_SUCCESS))) {
+        tfm_core_panic();
+    }
+
+    /*
+     * It is a fatal error if the caller call psa_get() when no message has
+     * been set. The caller must call this function after an RoT Service signal
+     * is returned by psa_wait().
+     */
+    if (partition->signals_asserted == 0) {
+        tfm_core_panic();
+    }
+
+    /*
+     * It is a fatal error if the RoT Service signal is not currently asserted.
+     */
+    if ((partition->signals_asserted & ASYNC_MSG_REPLY) == 0) {
+        tfm_core_panic();
+    }
+
+    handle = spm_get_async_replied_handle(partition);
+    /*
+     * Unable to find a handle for asserted ASYNC_MSG_REPLY.
+     * It will confuse NS Mailbox Agent if any error code is returned.
+     * Trapped in panic() instead.
+     */
+    if (handle == NULL) {
+        tfm_core_panic();
+    }
+    msg->rhandle = handle;
+
+    return handle->replied_value;;
+}
+#endif /* CONFIG_TFM_SPM_BACKEND_IPC = 1 */
