@@ -93,6 +93,30 @@
       },
       "revId": "09485fdfac027f5812f2e0e43618e9ee935bb5bb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cda08d5_6170ea3d",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/mhu_wrapper_v2_x.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-16T11:35:02Z",
+      "side": 1,
+      "message": "Fixed as part of the main fix",
+      "parentUuid": "d39c8151_e9c18cf3",
+      "range": {
+        "startLine": 222,
+        "startChar": 4,
+        "endLine": 222,
+        "endChar": 41
+      },
+      "revId": "09485fdfac027f5812f2e0e43618e9ee935bb5bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ],
   "submitRequirementResults": []
