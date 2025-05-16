@@ -185,6 +185,15 @@ __naked psa_status_t agent_psa_close_svc(psa_handle_t handle, int32_t ns_client_
 }
 
 #endif /* CONFIG_TFM_CONNECTION_BASED_SERVICE_API == 1 */
+
+#if CONFIG_TFM_SPM_BACKEND_IPC == 1
+__naked psa_status_t agent_get_async_reply_svc(psa_msg_t *msg)
+{
+    __asm volatile("svc     "M2S(TFM_SVC_AGENT_GET_ASYNC_REPLY)"     \n"
+                   "bx      lr                                       \n");
+}
+#endif /* CONFIG_TFM_SPM_BACKEND_IPC == 1 */
+
 #endif /* TFM_PARTITION_NS_AGENT_MAILBOX */
 
 const struct psa_api_tbl_t psa_api_svc = {
@@ -224,5 +233,8 @@ const struct psa_api_tbl_t psa_api_svc = {
                                 agent_psa_connect_svc,
                                 agent_psa_close_svc,
 #endif /* CONFIG_TFM_CONNECTION_BASED_SERVICE_API == 1 */
+#if CONFIG_TFM_SPM_BACKEND_IPC == 1
+                                agent_get_async_reply_svc,
+#endif /* CONFIG_TFM_SPM_BACKEND_IPC == 1 */
 #endif /* TFM_PARTITION_NS_AGENT_MAILBOX */
                             };
