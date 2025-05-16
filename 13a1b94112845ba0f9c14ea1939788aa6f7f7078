@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ebd1aec_68d6098b",
+        "filename": "bl2/ext/mcuboot/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2025-05-16T06:16:54Z",
+      "side": 1,
+      "message": "Yes, I have updated now it so only pass key id argument if MCUBOOT_BUILTIN_KEY",
+      "parentUuid": "2010d6c9_857a7c1b",
+      "revId": "13a1b94112845ba0f9c14ea1939788aa6f7f7078",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cc01225_b343d7af",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-05-14T12:01:22Z",
       "side": 1,
       "message": "This is a concept that exists only for PSA, hence it should be named probably as --psa-key-ids)",
+      "range": {
+        "startLine": 89,
+        "startChar": 17,
+        "endLine": 89,
+        "endChar": 24
+      },
+      "revId": "13a1b94112845ba0f9c14ea1939788aa6f7f7078",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7160571_4be42d63",
+        "filename": "bl2/ext/mcuboot/scripts/wrapper/wrapper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2025-05-16T06:16:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7cc01225_b343d7af",
       "range": {
         "startLine": 89,
         "startChar": 17,
