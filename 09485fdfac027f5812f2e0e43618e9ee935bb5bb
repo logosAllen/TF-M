@@ -1,4 +1,51 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7655ed7e_345797ec",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/mhu_wrapper_v2_x.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-05-16T10:12:52Z",
+      "side": 1,
+      "message": "I don\u0027t think this is right, we are using the struct mhu_v3_x_dev_t in the MHU v2 wrapper - I think we should keep this as using `struct mhu_v2_x_dev_t`",
+      "range": {
+        "startLine": 215,
+        "startChar": 4,
+        "endLine": 215,
+        "endChar": 73
+      },
+      "revId": "09485fdfac027f5812f2e0e43618e9ee935bb5bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d39c8151_e9c18cf3",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/mhu_wrapper_v2_x.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-05-16T10:12:52Z",
+      "side": 1,
+      "message": "In RSE platforms with MHU v2 enabled, we fail to build here as `struct mhu_v3_x_dev_t` is an incomplete type",
+      "range": {
+        "startLine": 222,
+        "startChar": 4,
+        "endLine": 222,
+        "endChar": 41
+      },
+      "revId": "09485fdfac027f5812f2e0e43618e9ee935bb5bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ],
   "submitRequirementResults": []
 }
