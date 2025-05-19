@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8b5157c_035330ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001514
+      },
+      "writtenOn": "2025-05-19T10:19:29Z",
+      "side": 1,
+      "message": "Its better to add the long call option for bl1_1_shared_lib target too as it gets compiled seperately. \nSuggested change:\n\n```\ndiff --git a/bl1/bl1_1/shared_lib/CMakeLists.txt b/bl1/bl1_1/shared_lib/CMakeLists.txt\nindex fc977fd4c..2bd3bb5fd 100644\n--- a/bl1/bl1_1/shared_lib/CMakeLists.txt\n+++ b/bl1/bl1_1/shared_lib/CMakeLists.txt\n@@ -8,6 +8,13 @@\n add_library(bl1_1_shared_lib STATIC)\n add_library(bl1_1_shared_lib_interface INTERFACE)\n\n+target_compile_options(bl1_1_shared_lib\n+    PUBLIC\n+        # Forces indirect jumps through GOT instead\n+        # of short-range BL (Branch and Link) instructions\n+        -mlong-calls\n+)\n+\n```",
+      "revId": "0b7b4296abdfc8045e2ae8166b90df3b9ff52681",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
