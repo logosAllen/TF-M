@@ -69,6 +69,24 @@
       "parentUuid": "fc843b5b_ec75b1ea",
       "revId": "93ffe4e3480c0c652cbe45b52a0bbd3433131737",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7095736_a2ee1a36",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_fih.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-05-20T19:48:42Z",
+      "side": 1,
+      "message": "Tbh I don\u0027t have a solid suggestion.\n\nIt could be enhanced a bit if all the variables, such as `random`, can be set with `FIH_NEGATIVE_VALUE`.\nBesides, those checks can be duplicated, to mitigate single instruction skip. But I\u0027m not sure if compiler will optimize them.",
+      "parentUuid": "e6d96064_c8305072",
+      "revId": "93ffe4e3480c0c652cbe45b52a0bbd3433131737",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
