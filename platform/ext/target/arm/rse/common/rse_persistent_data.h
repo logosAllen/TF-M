@@ -20,6 +20,26 @@
 
 #define RSE_PERSISTENT_DATA ((struct rse_persistent_data *)PERSISTENT_DATA_BASE)
 
+#define GET_RSE_BOOT_FLAGS_PERSISTENT_DATA(_field) (rse_get_boot_flags_persistent_data()._field)
+#define SET_RSE_BOOT_FLAGS_PERSISTENT_DATA(_field, _value)                                \
+    do {                                                                                  \
+        struct rse_boot_flags_persistent_data tmp = rse_get_boot_flags_persistent_data(); \
+        tmp._field = (_value);                                                            \
+        rse_set_boot_flags_persistent_data(tmp);                                          \
+    } while (0)
+
+/*
+ * Data in this struct is expected to persist until PoR resets it.
+ * The values are stored in a different location to struct rse_persistent_data.
+ * It is intended to be used only for boot specific flags and can only be
+ * a maximum of 8 bytes in size
+ */
+struct rse_boot_flags_persistent_data {
+    struct {
+        uint32_t _dummy_flag : 1;
+    };
+};
+
 /* Data in this struct is expected to persist over multiple RSE cold resets */
 struct rse_persistent_data {
     /* Data in this part of the struct is used by ROM */
@@ -38,5 +58,9 @@ struct rse_persistent_data {
 };
 
 void rse_setup_persistent_data(void);
+
+struct rse_boot_flags_persistent_data rse_get_boot_flags_persistent_data(void);
+
+void rse_set_boot_flags_persistent_data(struct rse_boot_flags_persistent_data boot_flags);
 
 #endif /* __RSE_PERSISTENT_DATA_H__ */
