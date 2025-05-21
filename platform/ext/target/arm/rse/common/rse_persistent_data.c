@@ -38,7 +38,7 @@ void rse_setup_persistent_data(void)
     assert(sizeof(struct rse_persistent_data) <= PERSISTENT_DATA_SIZE);
     assert(PERSISTENT_DATA_BASE % __alignof__(struct rse_persistent_data) == 0);
 
-    rse_get_persistent_data(&rse_persistent_data);
+    rse_persistent_data = rse_get_persistent_data();
 
     /*
      * If initialization magic is wrong then assume the persistent data is not
@@ -49,7 +49,7 @@ void rse_setup_persistent_data(void)
     }
 }
 
-void rse_get_persistent_data(struct rse_persistent_data **persistent_data)
+struct rse_persistent_data *rse_get_persistent_data(void)
 {
-    *persistent_data = (struct rse_persistent_data *)PERSISTENT_DATA_BASE;
+    return (struct rse_persistent_data *)PERSISTENT_DATA_BASE;
 }
