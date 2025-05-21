@@ -65,6 +65,8 @@ enum runtime_provisioning_error_t runtime_provisioning_hal_process_message(void)
     }
 
     if (received_full_message) {
+        SET_RSE_BOOT_FLAGS_PERSISTENT_DATA(provisioning_comms_message_status,
+                                           PROVISIONING_COMMS_MESSAGE_STATUS_RUNTIME_MESSAGE);
         /* Reset and let BL1 provision the blob */
         tfm_hal_system_reset();
     }

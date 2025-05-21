@@ -33,7 +33,7 @@ static void initialize_rse_persistent_data(struct rse_persistent_data *persisten
 
     /* Setup required boot flags before setting magic so that they are
      * only setup once */
-    SET_RSE_BOOT_FLAGS_PERSISTENT_DATA(_dummy_flag, 0);
+    SET_RSE_BOOT_FLAGS_PERSISTENT_DATA(provisioning_comms_message_status, 0);
 
     persistent_data->bl1_data.initialized_magic = RSE_PERSISTENT_DATA_MAGIC;
 }

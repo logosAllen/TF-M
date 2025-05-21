@@ -20,6 +20,36 @@ extern "C" {
 #endif
 
 /**
+ * @enum provisioning_comms_message_status
+ * @brief Represents the current provisioning message state.
+ *
+ * This enumeration defines which component has received
+ * the current provisioning message. It will be stored in persistent data
+ *
+ * @var PROVISIONING_COMMS_MESSAGE_STATUS_NO_MESSAGE
+ * Indicates that there is no message present.
+ *
+ * @var PROVISIONING_COMMS_MESSAGE_STATUS_BL1_1_MESSAGE
+ * Indicates a message received by BL1_1.
+ *
+ * @var PROVISIONING_COMMS_MESSAGE_STATUS_BL1_2_MESSAGE
+ * Indicates a message received by BL1_2.
+ *
+ * @var PROVISIONING_COMMS_MESSAGE_STATUS_RUNTIME_MESSAGE
+ * Indicates a message received by the runtime.
+ *
+ * @var PROVISIONING_COMMS_MESSAGE_STATUS_DM_CHAINED
+ * Indicates a message received by a DM chained provisioning blob.
+ */
+enum provisioning_comms_message_status {
+    PROVISIONING_COMMS_MESSAGE_STATUS_NO_MESSAGE = 0b00,
+    PROVISIONING_COMMS_MESSAGE_STATUS_BL1_1_MESSAGE = 0b01,
+    PROVISIONING_COMMS_MESSAGE_STATUS_BL1_2_MESSAGE = 0b10,
+    PROVISIONING_COMMS_MESSAGE_STATUS_RUNTIME_MESSAGE = 0b11,
+    PROVISIONING_COMMS_MESSAGE_STATUS_DM_CHAINED = 0b100,
+};
+
+/**
  * @brief Initialize provisioning communications.
  *
  * This function sets up the provisioning_comms HAL

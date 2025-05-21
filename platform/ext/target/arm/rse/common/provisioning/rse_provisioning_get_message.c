@@ -12,13 +12,19 @@
 #include "rse_provisioning_comms.h"
 #include "rse_provisioning_get_message.h"
 #include "rse_provisioning_message_handler.h"
+#include "rse_persistent_data.h"
 
 enum tfm_plat_err_t
 rse_provisioning_get_message(const struct rse_provisioning_message_t *message_buf,
-                             size_t message_buf_size)
+                             size_t message_buf_size,
+                             enum provisioning_comms_message_status expected_status)
 {
 #ifdef RSE_ENABLE_DCSU_PROVISIONING_COMMS
     enum tfm_plat_err_t err;
+
+    if (GET_RSE_BOOT_FLAGS_PERSISTENT_DATA(provisioning_comms_message_status) == expected_status) {
+        return TFM_PLAT_ERR_SUCCESS;
+    }
 
     err = provisioning_comms_init(message_buf, message_buf_size);
     if (err != TFM_PLAT_ERR_SUCCESS) {
@@ -29,6 +35,8 @@ rse_provisioning_get_message(const struct rse_provisioning_message_t *message_bu
     if (err != TFM_PLAT_ERR_SUCCESS) {
         return err;
     }
+
+    SET_RSE_BOOT_FLAGS_PERSISTENT_DATA(provisioning_comms_message_status, expected_status);
 #else
     if (!rse_provisioning_message_is_valid(message_buf)) {
         return TFM_PLAT_ERR_PROVISIONING_MESSAGE_NOT_FOUND;

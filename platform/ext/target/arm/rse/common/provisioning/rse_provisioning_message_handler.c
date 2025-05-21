@@ -21,6 +21,7 @@
 #include "tfm_plat_otp.h"
 #include "rse_otp_dev.h"
 #include "rse_provisioning_comms.h"
+#include "rse_persistent_data.h"
 
 #include <string.h>
 
@@ -575,6 +576,9 @@ enum tfm_plat_err_t blob_provisioning_finished(void)
         .report_step = PROVISIONING_REPORT_STEP_RUN_BLOB,
         .error_code = 0,
     };
+
+    SET_RSE_BOOT_FLAGS_PERSISTENT_DATA(provisioning_comms_message_status,
+                                       PROVISIONING_COMMS_MESSAGE_STATUS_NO_MESSAGE);
 
     return provisioning_comms_send_status_blocking((uint32_t *)&status_report,
                                                    sizeof(status_report));
