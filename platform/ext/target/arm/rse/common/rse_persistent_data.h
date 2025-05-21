@@ -36,7 +36,7 @@
  */
 struct rse_boot_flags_persistent_data {
     struct {
-        uint32_t _dummy_flag : 1;
+        uint32_t provisioning_staging_status : 3;
     };
 };
 
