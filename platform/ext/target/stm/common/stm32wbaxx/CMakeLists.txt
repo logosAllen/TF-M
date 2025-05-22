@@ -23,7 +23,14 @@ target_compile_definitions(platform_region_defs
         $<$<BOOL:${TFM_OTP_DEFAULT_PROVIONNING}>:TFM_OTP_DEFAULT_PROVIONNING>
         $<$<BOOL:${DEFAULT_SHARED_DATA}>:DEFAULT_SHARED_DATA>
         $<$<OR:$<BOOL:${TEST_NS}>,$<BOOL:${TEST_S}>>:FLASH_LAYOUT_FOR_TEST>
+        STM32_FLASH_LAYOUT_BEGIN_OFFSET=${STM32_FLASH_LAYOUT_BEGIN_OFFSET}
 )
+
+if(STM32_FLASH_LAYOUT_BEGIN_OFFSET)
+add_compile_definitions(
+    STM32_FLASH_LAYOUT_BEGIN_OFFSET=${STM32_FLASH_LAYOUT_BEGIN_OFFSET}
+)
+endif()
 
 #========================= Platform common defs ===============================#
 target_add_scatter_file(tfm_s
@@ -50,6 +57,8 @@ target_compile_definitions(platform_s
     PUBLIC
         $<$<BOOL:${TFM_OTP_DEFAULT_PROVIONNING}>:TFM_OTP_DEFAULT_PROVIONNING>
         $<$<BOOL:${DEFAULT_SHARED_DATA}>:DEFAULT_SHARED_DATA>
+        STM32_FLASH_LAYOUT_BEGIN_OFFSET=${STM32_FLASH_LAYOUT_BEGIN_OFFSET}
+
 )
 
 target_sources(platform_s
