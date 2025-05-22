@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95f1f95e_8e704143",
+        "filename": "platform/ext/target/stm/stm32wba65i_dk/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000269
+      },
+      "writtenOn": "2025-05-22T15:40:53Z",
+      "side": 1,
+      "message": "s/DMCUBOOT_UPGRADE_STRATEGY/MCUBOOT_UPGRADE_STRATEGY/\n\n(remove the heading \u0027D\u0027 character)",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 29
+      },
+      "revId": "0244587e888720df6e53b5a058d660d93ce0b45e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
