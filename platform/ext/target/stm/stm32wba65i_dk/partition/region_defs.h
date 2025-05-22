@@ -72,13 +72,6 @@
  * for the image header and trailer introduced by the bootloader.
  */
 
-#ifndef BL2_HEADER_SIZE
-#define BL2_HEADER_SIZE                     (0x400) /*!< Appli image header size */
-#endif
-#ifndef BL2_TRAILER_SIZE
-#define BL2_TRAILER_SIZE                    (0x400)
-#endif
-
 #define BL2_DATA_HEADER_SIZE                (0x20)  /*!< Data image header size */
 
 #define NS_IMAGE_PRIMARY_PARTITION_OFFSET FLASH_AREA_1_OFFSET
