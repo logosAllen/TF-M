@@ -123,6 +123,54 @@
       },
       "revId": "5138c2e1e27bfece92c4b6ad7efdbbefb834a730",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c101bc88_1f796e40",
+        "filename": "platform/ext/target/arm/rse/common/partition/region_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-05-22T21:15:56Z",
+      "side": 1,
+      "message": "Yeah. But other 2 platforms, such as Kronos and RDV3, defines a 0x5000 NS data size, even though they don\u0027t load NS image.",
+      "parentUuid": "cbc4ac34_ec9adeed",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 20
+      },
+      "revId": "5138c2e1e27bfece92c4b6ad7efdbbefb834a730",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7939d374_b99e0336",
+        "filename": "platform/ext/target/arm/rse/common/partition/region_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-05-22T21:15:56Z",
+      "side": 1,
+      "message": "Yeah. But other 2 platforms, RDV3 and Kronos, define 0x5000 NS data size, even though they don\u0027t load NS image.\n\nIf RDV3 is covered in open CI (not only build but also running FVP), I can add another patch to set its size to 0x0. Otherwise, it is difficult to prove it.",
+      "parentUuid": "cbc4ac34_ec9adeed",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 20
+      },
+      "revId": "5138c2e1e27bfece92c4b6ad7efdbbefb834a730",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
