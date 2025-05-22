@@ -30,7 +30,7 @@ BINPATH_NSPE="$SCRIPTPATH/image_signing/scripts"
 
 PATH="/C/Program Files/STMicroelectronics/STM32Cube/STM32CubeProgrammer/bin/":$PATH
 stm32programmercli="STM32_Programmer_CLI"
-# part ot be updated according to flash_layout.h
+# part to be updated according to flash_layout.h
 slot0=
 slot1=
 slot2=
