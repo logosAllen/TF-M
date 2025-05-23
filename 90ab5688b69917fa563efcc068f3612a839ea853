@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cfef70f4_fd75eb5c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000269
+      },
+      "writtenOn": "2025-05-23T14:30:51Z",
+      "side": 1,
+      "message": "Suggestion:\n\n    Update regression.sh script accordingly with related added tooling in\n    postbuild.sh and CMakeLists.txt files.",
+      "parentUuid": "9d4dd3f9_e734245c",
+      "revId": "90ab5688b69917fa563efcc068f3612a839ea853",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f5cf855_c44201e5",
         "filename": "platform/ext/target/stm/common/stm32wbaxx/CMakeLists.txt",
         "patchSetId": 5
