@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e0d75b1_dbfe0d8d",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000269
+      },
+      "writtenOn": "2025-05-23T10:36:53Z",
+      "side": 1,
+      "message": "Defining this generic compilation directive from this CMakeLists.txt does not work.\nIt seems some target does not take it into account.\n\nTo have the directive considered by all build targets, I need to add these line in `platform/ext/target/stm/stm32wba65i_dk/cpuarch.cmake` that is installed in the build dir and used for all builds.",
+      "revId": "adfc843139ce2d946b2567b2e8ae6b4d73fbd959",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
