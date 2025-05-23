@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37a61717_7d0c2158",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/CMakeLists.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1000269
+      },
+      "writtenOn": "2025-05-23T16:31:53Z",
+      "side": 1,
+      "message": "For regression.sh to properly consider the value passed in STM32_FLASH_LAYOUT_BEGIN_OFFSET when building TF-M with CMake, we must also inject this config here: please add the below before `flash_layout.h` is included:\n\n\n         set(CONTENT_FOR_PREPROCESSING\n    +        \"#define STM32_FLASH_LAYOUT_BEGIN_OFFSET (${STM32_FLASH_LAYOUT_BEGIN_OFFSET})\\n\\n\"\n             \"#include \\\"flash_layout.h\\\"\\n\\n\"\n             \"enum image_attributes {\\n\"\n             (...)",
+      "revId": "d31a01e4c2bafd8cd9dcff63968426839906ef7a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}

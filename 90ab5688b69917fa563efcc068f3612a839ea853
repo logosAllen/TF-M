@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ebcc669_344e1bcb",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000269
+      },
+      "writtenOn": "2025-05-23T16:31:53Z",
+      "side": 1,
+      "message": "You\u0027ve removed the 2 lines! \nPlease restore the define definition:\n\n        STM32_FLASH_LAYOUT_BEGIN_OFFSET\u003d${STM32_FLASH_LAYOUT_BEGIN_OFFSET}",
+      "parentUuid": "8cba6dc5_5a451fba",
+      "revId": "90ab5688b69917fa563efcc068f3612a839ea853",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d5a9ae7f_4f9d9222",
         "filename": "platform/ext/target/stm/common/stm32wbaxx/scripts/postbuild.sh",
         "patchSetId": 5
@@ -206,6 +224,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "755bdaf0_82d24d84",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/scripts/regression.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000269
+      },
+      "writtenOn": "2025-05-23T16:31:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0d09acbd_835ac666",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 158
+      },
+      "revId": "90ab5688b69917fa563efcc068f3612a839ea853",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26b713dc_afc8341d",
@@ -219,6 +261,24 @@
       "writtenOn": "2025-05-23T14:16:07Z",
       "side": 1,
       "message": "s/no-secure/non-secure/\n\n    echo \"Set default OB 1 (dual bank, swap bank, sram2 reset, secure entry point, bank 1 full non-secure)\"",
+      "revId": "90ab5688b69917fa563efcc068f3612a839ea853",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09a6e910_6928b901",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/scripts/regression.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000269
+      },
+      "writtenOn": "2025-05-23T16:31:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26b713dc_afc8341d",
       "revId": "90ab5688b69917fa563efcc068f3612a839ea853",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
