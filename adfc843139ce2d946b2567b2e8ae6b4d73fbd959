@@ -16,6 +16,24 @@
       "message": "Defining this generic compilation directive from this CMakeLists.txt does not work.\nIt seems some target does not take it into account.\n\nTo have the directive considered by all build targets, I need to add these line in `platform/ext/target/stm/stm32wba65i_dk/cpuarch.cmake` that is installed in the build dir and used for all builds.",
       "revId": "adfc843139ce2d946b2567b2e8ae6b4d73fbd959",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "562da876_843bcc08",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000269
+      },
+      "writtenOn": "2025-05-23T11:08:35Z",
+      "side": 1,
+      "message": "Actually, the directive needs to be passed to both `platform_s` and `platform_region_defs`. \n\nI would propose the following change instead:\n\nFirst clearly declare the CMake configuration directive in the platform, with 0 as default value: in `platform/ext/target/stm/stm32wba65i_dk/config.cmake`:\n\n     set(PLATFORM_HAS_FIRMWARE_UPDATE_SUPPORT   ON           CACHE BOOL      \"Wheter the platform has firmware update support\")\n     set(TFM_OTP_DEFAULT_PROVIONNING            ON           CACHE BOOL      \"OTP AREA provisionning by TFM\")\n     set(DEFAULT_SHARED_DATA                    ON           CACHE BOOL       \"SHARED_DATA provisionning by TFM\")\n    +set(STM32_FLASH_LAYOUT_BEGIN_OFFSET        0            CACHE STRING    \"Byte offset gap from flash begin TF-M resources are located\")\n     ################################## LOG LEVEL #############################################################\n     set(TFM_SPM_LOG_LEVEL                      TFM_SPM_LOG_LEVEL_DEBUG         CACHE STRING    \"Set default SPM log level as INFO level\")\n     set(TFM_PARTITION_LOG_LEVEL                TFM_PARTITION_LOG_LEVEL_DEBUG   CACHE STRING    \"Set default Secure Partition log level as INFO level\")\n\nThen, add the define to `platform_s` and `platform_region_defs` targets, in this `platform/ext/target/stm/common/stm32wbaxx/CMakeLists.txt` file:\n\n     target_compile_definitions(platform_region_defs\n         INTERFACE\n             $\u003c$\u003cBOOL:${TFM_OTP_DEFAULT_PROVIONNING}\u003e:TFM_OTP_DEFAULT_PROVIONNING\u003e\n             $\u003c$\u003cBOOL:${DEFAULT_SHARED_DATA}\u003e:DEFAULT_SHARED_DATA\u003e\n             $\u003c$\u003cOR:$\u003cBOOL:${TEST_NS}\u003e,$\u003cBOOL:${TEST_S}\u003e\u003e:FLASH_LAYOUT_FOR_TEST\u003e\n    +        STM32_FLASH_LAYOUT_BEGIN_OFFSET\u003d${STM32_FLASH_LAYOUT_BEGIN_OFFSET}\n     )\n\nand \n\n     target_compile_definitions(platform_s\n         PUBLIC\n             $\u003c$\u003cBOOL:${TFM_OTP_DEFAULT_PROVIONNING}\u003e:TFM_OTP_DEFAULT_PROVIONNING\u003e\n             $\u003c$\u003cBOOL:${DEFAULT_SHARED_DATA}\u003e:DEFAULT_SHARED_DATA\u003e\n    +        STM32_FLASH_LAYOUT_BEGIN_OFFSET\u003d${STM32_FLASH_LAYOUT_BEGIN_OFFSET}\n     )",
+      "parentUuid": "4e0d75b1_dbfe0d8d",
+      "revId": "adfc843139ce2d946b2567b2e8ae6b4d73fbd959",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
