@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "726e69b7_30502513",
+        "filename": "platform/ext/target/stm/stm32wba65i_dk/partition/flash_layout.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2025-05-23T15:11:59Z",
+      "side": 0,
+      "message": "I suggest we leave the changes in this commit",
+      "parentUuid": "3ae5034e_cb09f599",
+      "revId": "bced652f07cfd6a75004439496ac4b7b5b896bb9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ed5006f0_8e79bb7d",
         "filename": "platform/ext/target/stm/stm32wba65i_dk/partition/flash_layout.h",
         "patchSetId": 5
@@ -31,6 +49,24 @@
       "writtenOn": "2025-05-23T14:16:07Z",
       "side": 0,
       "message": "Removal of these macros is rather related to commit \"STM32WBA6 : remove unused BL2 macros\" (addressed in Change https://review.trustedfirmware.org/c/38611).\n\nCould you move this change to that commit?",
+      "revId": "bced652f07cfd6a75004439496ac4b7b5b896bb9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "700f0000_177f9acb",
+        "filename": "platform/ext/target/stm/stm32wba65i_dk/partition/flash_layout.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2025-05-23T15:11:59Z",
+      "side": 0,
+      "message": "I suggest we leave the changes in this commit",
+      "parentUuid": "ed5006f0_8e79bb7d",
       "revId": "bced652f07cfd6a75004439496ac4b7b5b896bb9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "23cfd74d_7cbfb3c9",
+        "filename": "platform/ext/target/stm/stm32wba65i_dk/partition/flash_layout.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2025-05-23T15:11:59Z",
+      "side": 0,
+      "message": "I suggest we leave the changes in this commit",
+      "parentUuid": "dec56e5c_8038a89f",
+      "revId": "bced652f07cfd6a75004439496ac4b7b5b896bb9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d2ce8a5_4c9050cd",
         "filename": "platform/ext/target/stm/stm32wba65i_dk/partition/region_defs.h",
         "patchSetId": 5
@@ -65,6 +119,24 @@
       "writtenOn": "2025-05-23T14:16:07Z",
       "side": 0,
       "message": "Note needed since this header file include \"flash_layout.h\" that defines these macros.",
+      "revId": "bced652f07cfd6a75004439496ac4b7b5b896bb9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a120f0a0_2f7f0ef6",
+        "filename": "platform/ext/target/stm/stm32wba65i_dk/partition/region_defs.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2025-05-23T15:11:59Z",
+      "side": 0,
+      "message": "okay",
+      "parentUuid": "3d2ce8a5_4c9050cd",
       "revId": "bced652f07cfd6a75004439496ac4b7b5b896bb9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }

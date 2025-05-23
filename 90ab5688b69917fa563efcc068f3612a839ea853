@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f8440ba_f2240657",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2025-05-23T15:11:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfef70f4_fd75eb5c",
+      "revId": "90ab5688b69917fa563efcc068f3612a839ea853",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f5cf855_c44201e5",
@@ -49,6 +67,24 @@
       "writtenOn": "2025-05-23T14:16:07Z",
       "side": 1,
       "message": "Please remove these lines (line 29 to 33). Useless now the directive is passed straight to the targets.",
+      "revId": "90ab5688b69917fa563efcc068f3612a839ea853",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5544da62_cf781dfe",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2025-05-23T15:11:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f5cf855_c44201e5",
       "revId": "90ab5688b69917fa563efcc068f3612a839ea853",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -70,6 +106,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cba6dc5_5a451fba",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2025-05-23T15:11:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7efc5cb4_957674f5",
+      "revId": "90ab5688b69917fa563efcc068f3612a839ea853",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5a9ae7f_4f9d9222",
@@ -87,6 +141,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "667381dd_68fff738",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/scripts/postbuild.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2025-05-23T15:11:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5a9ae7f_4f9d9222",
+      "revId": "90ab5688b69917fa563efcc068f3612a839ea853",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e976cfb_9b55765f",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-05-23T14:16:07Z",
       "side": 1,
       "message": "You don\u0027t stricyly need to end the string before variable and reopen it after:\n\n    default_ob1\u003d\"-ob SRAM2_RST\u003d1 SECBOOTADD0\u003d$secbootadd0 DBANK\u003d1 SWAP_BANK\u003d0 SECWM1_PSTRT\u003d0x0 SECWM1_PEND\u003d$sec_pend_offset SECWM2_PSTRT\u003d0x7f SECWM2_PEND\u003d0x0\"\n\nis fine.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 158
+      },
+      "revId": "90ab5688b69917fa563efcc068f3612a839ea853",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d09acbd_835ac666",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/scripts/regression.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2025-05-23T15:11:59Z",
+      "side": 1,
+      "message": "didn\u0027t work in Windows",
+      "parentUuid": "7e976cfb_9b55765f",
       "range": {
         "startLine": 31,
         "startChar": 0,
