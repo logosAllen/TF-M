@@ -70,6 +70,52 @@
       "parentUuid": "36f2439c_a8482ec2",
       "revId": "028b92e2838b19d695323d00ea013d9cb7d49a90",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a224a10_1091d49c",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/scripts/regression.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000269
+      },
+      "writtenOn": "2025-05-23T10:43:09Z",
+      "side": 1,
+      "message": "I missed something here. `SECWM1_PEND` value should also depend on the build config. We need something the same way `secbootadd0` is setby `postbuild.sh` script.",
+      "range": {
+        "startLine": 35,
+        "startChar": 95,
+        "endLine": 35,
+        "endChar": 99
+      },
+      "revId": "028b92e2838b19d695323d00ea013d9cb7d49a90",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c117bf2_30ad21c5",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/scripts/regression.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000269
+      },
+      "writtenOn": "2025-05-23T10:43:09Z",
+      "side": 1,
+      "message": "`SECWM2_PSTRT\u003d0x0 SECWM2_PEND\u003d0x7f` set the full bank1 as secure but TF-M does not use it. Could bank1 be set as non-secure to let non-secure firmware do whatever it needs with this persistent storage space:\n`SECWM2_PSTRT\u003d0x7f SECWM2_PEND\u003d0`",
+      "range": {
+        "startLine": 35,
+        "startChar": 113,
+        "endLine": 35,
+        "endChar": 133
+      },
+      "revId": "028b92e2838b19d695323d00ea013d9cb7d49a90",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
