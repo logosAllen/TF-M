@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7977f11_ff6cb36a",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/CMakeLists.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2025-05-26T07:09:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a2b85a1_31415689",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 8
+      },
+      "revId": "d31a01e4c2bafd8cd9dcff63968426839906ef7a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37a61717_7d0c2158",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-05-23T16:31:53Z",
       "side": 1,
       "message": "For regression.sh to properly consider the value passed in STM32_FLASH_LAYOUT_BEGIN_OFFSET when building TF-M with CMake, we must also inject this config here: please add the below before `flash_layout.h` is included:\n\n\n         set(CONTENT_FOR_PREPROCESSING\n    +        \"#define STM32_FLASH_LAYOUT_BEGIN_OFFSET (${STM32_FLASH_LAYOUT_BEGIN_OFFSET})\\n\\n\"\n             \"#include \\\"flash_layout.h\\\"\\n\\n\"\n             \"enum image_attributes {\\n\"\n             (...)",
+      "revId": "d31a01e4c2bafd8cd9dcff63968426839906ef7a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95913578_76e273c3",
+        "filename": "platform/ext/target/stm/common/stm32wbaxx/CMakeLists.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1001113
+      },
+      "writtenOn": "2025-05-26T07:09:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37a61717_7d0c2158",
       "revId": "d31a01e4c2bafd8cd9dcff63968426839906ef7a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
