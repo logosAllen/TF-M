@@ -117,7 +117,7 @@ Prepare the tf-m-tests repository inside the TF-M base folder.
             -DTEST_S=OFF                \
             -DTEST_NS=ON               \
             -DTFM_NS_REG_TEST=ON        \
-            -DMCUBOOT_LOG_LEVEL="INFO"  \
+            -DTFM_BL2_LOG_LEVEL=LOG_LEVEL_INFO  \
             -DTFM_ISOLATION_LEVEL=1
     cmake --build build_spe -- install
 
