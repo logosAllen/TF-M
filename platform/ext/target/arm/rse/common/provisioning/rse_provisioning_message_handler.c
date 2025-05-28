@@ -262,10 +262,12 @@ static enum tfm_plat_err_t aes_generic_blob_operation(cc3xx_aes_mode_t mode,
         data_size_to_decrypt += blob->secret_values_size;
     }
 
-    err = setup_aes_key(blob, (uint32_t *)&kmu_slot);
-    if (err != TFM_PLAT_ERR_SUCCESS) {
-        ERROR("Provisioning key setup failed\n");
-        return err;
+    if (setup_aes_key != NULL) {
+        err = setup_aes_key(blob, (uint32_t *)&kmu_slot);
+        if (err != TFM_PLAT_ERR_SUCCESS) {
+            ERROR("Provisioning key setup failed\n");
+            return err;
+        }
     }
 
     if ((mode == CC3XX_AES_MODE_CCM) || (data_size_to_decrypt != 0)) {
@@ -304,25 +306,59 @@ static enum tfm_plat_err_t aes_generic_blob_operation(cc3xx_aes_mode_t mode,
     }
 
     if (blob_needs_code_data_decryption(blob)) {
-        err = decrypt_code_data(blob,
-                                code_output, code_output_size,
-                                data_output, data_output_size);
+#ifndef CC3XX_CONFIG_AES_TUNNELLING_ENABLE
+        if (mode == CC3XX_AES_MODE_CCM) {
+            /* Code and Data are already decrypted by AES CTR */
+            cc_err = cc3xx_lowlevel_aes_update(code_output, blob->code_size);
+            if (cc_err != CC3XX_ERR_SUCCESS) {
+                return (enum tfm_plat_err_t)cc_err;
+            }
+
+            cc_err = cc3xx_lowlevel_aes_update(data_output, blob->data_size);
+            if (cc_err != CC3XX_ERR_SUCCESS) {
+                return (enum tfm_plat_err_t)cc_err;
+            }
+        } else
+#endif /* CC3XX_CONFIG_AES_TUNNELLING_ENABLE */
+        {
+            err = decrypt_code_data(blob,
+                                    code_output, code_output_size,
+                                    data_output, data_output_size);
+            if (err != TFM_PLAT_ERR_SUCCESS) {
+                return err;
+            }
+        }
     } else {
         err = copy_auth_code_data(blob,
                                   code_output, code_output_size,
                                   data_output, data_output_size);
-    }
-    if (err != TFM_PLAT_ERR_SUCCESS) {
-        return err;
+        if (err != TFM_PLAT_ERR_SUCCESS) {
+            return err;
+        }
     }
 
+
     if (blob_needs_secret_decryption(blob)) {
-        err = decrypt_secret_values(blob, values_output, values_output_size);
+#ifndef CC3XX_CONFIG_AES_TUNNELLING_ENABLE
+        if (mode == CC3XX_AES_MODE_CCM) {
+            /* Code and Data are already decrypted by AES CTR */
+            cc_err = cc3xx_lowlevel_aes_update(values_output, blob->secret_values_size);
+            if (cc_err != CC3XX_ERR_SUCCESS) {
+                return (enum tfm_plat_err_t)cc_err;
+            }
+        } else
+#endif /* CC3XX_CONFIG_AES_TUNNELLING_ENABLE */
+        {
+            err = decrypt_secret_values(blob, values_output, values_output_size);
+            if (err != TFM_PLAT_ERR_SUCCESS) {
+               return err;
+            }
+        }
     } else {
         err = copy_auth_secret_values(blob, values_output, values_output_size);
-    }
-    if (err != TFM_PLAT_ERR_SUCCESS) {
-        return err;
+        if (err != TFM_PLAT_ERR_SUCCESS) {
+            return err;
+        }
     }
 
     if ((mode == CC3XX_AES_MODE_CCM) || (data_size_to_decrypt != 0)) {
@@ -342,16 +378,48 @@ static enum tfm_plat_err_t aes_validate_and_unpack_blob(const struct rse_provisi
                                                         void *values_output, size_t values_output_size,
                                                         setup_aes_key_func_t setup_aes_key)
 {
+    enum tfm_plat_err_t err;
     uint8_t iv[AES_IV_LEN] = {0};
+    uint32_t q = 15 - sizeof(blob->iv);
+
+#ifndef CC3XX_CONFIG_AES_TUNNELLING_ENABLE
+    /* The maximum size of the counter is determined by the size of the IV
+     * (since they must both fit into one block (with a byte of padding).
+     * Shorter IVs allow more data to be processed by the cipher before the
+     * counter overflows (which is unacceptable).
+     */
+    iv[0] = (q - 1) & 0b111;
+
+    /* Copy the nonce */
+    memcpy(iv + 1, (uint8_t*)blob->iv, sizeof(blob->iv));
+
+    /* Increment and set the counter */
+    iv[AES_IV_LEN - 1] = 0x1;
+
+    /* Decrypt the blob */
+    err = aes_generic_blob_operation(CC3XX_AES_MODE_CTR, blob,
+                                     iv, AES_IV_LEN,
+                                     code_output, code_output_size,
+                                     data_output, data_output_size,
+                                     values_output, values_output_size,
+                                     setup_aes_key);
+    if (err != TFM_PLAT_ERR_SUCCESS) {
+        return err;
+    }
+
+    /* The key is already exported at this stage */
+    setup_aes_key = NULL;
+#endif /* !CC3XX_CONFIG_AES_TUNNELLING_ENABLE */
 
     memcpy(iv, (uint8_t*)blob->iv, sizeof(blob->iv));
-
     return aes_generic_blob_operation(CC3XX_AES_MODE_CCM, blob,
                                       iv, 8,
                                       code_output, code_output_size,
                                       data_output, data_output_size,
                                       values_output, values_output_size,
                                       setup_aes_key);
+
+    return err;
 }
 
 #ifdef RSE_PROVISIONING_ENABLE_ECDSA_SIGNATURES
