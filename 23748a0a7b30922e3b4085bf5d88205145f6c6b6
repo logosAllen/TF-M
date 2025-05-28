@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b96b12e6_30f0dbb5",
+        "filename": "platform/ext/target/arm/rse/common/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-28T10:25:53Z",
+      "side": 1,
+      "message": "The component is actually called ``OTPW`` in the documentation so I prefer to keep that naming. The description expands to OTP wrapper so it\u0027s easy to understand what we are enabling here.",
+      "parentUuid": "bca8f321_1dd2c34e",
+      "revId": "23748a0a7b30922e3b4085bf5d88205145f6c6b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c31a9611_f2d83e52",
@@ -82,6 +100,24 @@
       "writtenOn": "2025-05-27T21:43:42Z",
       "side": 1,
       "message": "It looks a bit overkilling to define macros, which are just used once or twice in the code.",
+      "revId": "23748a0a7b30922e3b4085bf5d88205145f6c6b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e6dce20_4303a559",
+        "filename": "platform/ext/target/arm/rse/common/rse_persistent_data.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-28T10:25:53Z",
+      "side": 1,
+      "message": "integration might require to use these differently, I\u0027d prefer to keep the macro available in case they\u0027re needed. Also it makes sure that the callers do not need to understand the details of how the persistent storage is implemented to set or get its values.",
+      "parentUuid": "521b7b47_b2ce41ad",
       "revId": "23748a0a7b30922e3b4085bf5d88205145f6c6b6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
