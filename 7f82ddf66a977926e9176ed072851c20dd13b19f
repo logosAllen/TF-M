@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6b5f7ef_4b96d515",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-05-29T08:09:56Z",
+      "side": 1,
+      "message": "I\u0027m not sure this is the right place for this - in future, I\u0027m expecting we\u0027ll switch BL1 to use the thin PSA crypto core, in which case all of this will need to be stripped out. Replacing the cc3xx calls with calls to psa is simple, but removing the logic of this will be trickier\n\nI think better would be to move this logic into the bl1 crypto HAL with some new APIs. That way, we can keep the provisioning code neater and make the switch to PSA more reasonable.",
+      "revId": "7f82ddf66a977926e9176ed072851c20dd13b19f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4edf3e14_d254d841",
