@@ -41,6 +41,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94673e87_582394e1",
+        "filename": "docs/platform/arm/musca_s1/readme.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-05-29T08:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d37e3ba_ce731c68",
+      "range": {
+        "startLine": 27,
+        "startChar": 12,
+        "endLine": 27,
+        "endChar": 32
+      },
+      "revId": "ab79b21241b1136ed4ccfeba90f69a18012b163a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d2e88eb_d02d865d",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-05-29T08:23:07Z",
       "side": 1,
       "message": "I would rephrase like this:\n\nAn additional benefit to switching the default core is that CPU1 can access SRAM3 as Tightly Coupled Memory (TCM), while CPU0 can\u0027t.",
+      "range": {
+        "startLine": 28,
+        "startChar": 47,
+        "endLine": 29,
+        "endChar": 72
+      },
+      "revId": "ab79b21241b1136ed4ccfeba90f69a18012b163a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a151b14a_edba3b49",
+        "filename": "docs/platform/arm/musca_s1/readme.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-05-29T08:42:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d2e88eb_d02d865d",
       "range": {
         "startLine": 28,
         "startChar": 47,
