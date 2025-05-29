@@ -70,6 +70,42 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc087eac_57fde12c",
+        "filename": "platform/ext/target/arm/rse/common/rse_persistent_data.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-05-29T08:09:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9664fff_12672af5",
+      "revId": "23748a0a7b30922e3b4085bf5d88205145f6c6b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ee9c413_13595337",
+        "filename": "platform/ext/target/arm/rse/common/rse_persistent_data.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-05-29T08:09:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c31a9611_f2d83e52",
+      "revId": "23748a0a7b30922e3b4085bf5d88205145f6c6b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a808a86b_eb131d0c",
@@ -83,6 +119,24 @@
       "writtenOn": "2025-05-27T21:43:42Z",
       "side": 1,
       "message": "You don\u0027t use this ptr to access data. It is unnecessary to implement it as a volatile.",
+      "revId": "23748a0a7b30922e3b4085bf5d88205145f6c6b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f3a72a7_7e1e700a",
+        "filename": "platform/ext/target/arm/rse/common/rse_persistent_data.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-05-29T08:09:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a808a86b_eb131d0c",
       "revId": "23748a0a7b30922e3b4085bf5d88205145f6c6b6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -118,6 +172,24 @@
       "side": 1,
       "message": "integration might require to use these differently, I\u0027d prefer to keep the macro available in case they\u0027re needed. Also it makes sure that the callers do not need to understand the details of how the persistent storage is implemented to set or get its values.",
       "parentUuid": "521b7b47_b2ce41ad",
+      "revId": "23748a0a7b30922e3b4085bf5d88205145f6c6b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "671c98ad_5c231202",
+        "filename": "platform/ext/target/arm/rse/common/rse_persistent_data.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-05-29T08:09:50Z",
+      "side": 1,
+      "message": "Yes, the macros will be used by later patches to set and get fields in the structure. It makes the whole implementation clean and prevents users from having to do this manually each time",
+      "parentUuid": "7e6dce20_4303a559",
       "revId": "23748a0a7b30922e3b4085bf5d88205145f6c6b6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
