@@ -52,6 +52,24 @@
       "parentUuid": "9c15aff6_2a334075",
       "revId": "5a775a254f42fcbde555c6aeac22e444608463aa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "277576f5_371582ed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-05-29T08:42:06Z",
+      "side": 1,
+      "message": "I agree in general and would probably prefer functions. We have the macro pointers for the OTP areas so this broadly follows the same approach and in general it makes usage of the pointer clearer (I prefer just doing `RSE_PERSISTENT_DATA-\u003e`)",
+      "parentUuid": "2e0da5e4_3c6f0f03",
+      "revId": "5a775a254f42fcbde555c6aeac22e444608463aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
