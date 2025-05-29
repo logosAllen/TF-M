@@ -45,6 +45,30 @@
       },
       "revId": "9c49ec1d7a6ba157a069202c8293a27ff7ed492c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1125872_74112dfc",
+        "filename": "platform/ext/target/arm/rse/common/rse_persistent_data.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-05-29T08:40:03Z",
+      "side": 1,
+      "message": "Yep, we could do that - I kept this like this to hide the implementation. But I can\u0027t see any case where we would want to change the implementation really, so happy to just give the pointer - as you said it would be more optimised",
+      "parentUuid": "075f4d44_c98e4bd1",
+      "range": {
+        "startLine": 21,
+        "startChar": 29,
+        "endLine": 21,
+        "endChar": 52
+      },
+      "revId": "9c49ec1d7a6ba157a069202c8293a27ff7ed492c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
