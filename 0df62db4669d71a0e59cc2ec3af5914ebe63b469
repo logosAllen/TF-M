@@ -70,6 +70,24 @@
       "parentUuid": "fcb25264_535db459",
       "revId": "0df62db4669d71a0e59cc2ec3af5914ebe63b469",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68268132_2d9494e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-05-29T08:42:54Z",
+      "side": 1,
+      "message": "Agree. this is a temporary measure to get the CI working while we figure out what exactly the cause is. From a quick debugging experiment, it does not seem trivial to pinpoint without disturbing the optimizations decisions.",
+      "parentUuid": "dc6ba4f9_71b46408",
+      "revId": "0df62db4669d71a0e59cc2ec3af5914ebe63b469",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
