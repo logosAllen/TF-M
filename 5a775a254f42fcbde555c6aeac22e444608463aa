@@ -16,6 +16,24 @@
       "message": "It makes sense to me to not pass a pointer as input parameter to rse_get_persistent_data(). On the other hand, what\u0027s the benefit to introduce a new macro?\n\nThis new function definition looks good to me.\n```\nstruct rse_persistent_data *rse_get_persistent_data(void);\n```\nAny particular reason to take a step forward to wrap it as a macro?",
       "revId": "5a775a254f42fcbde555c6aeac22e444608463aa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c15aff6_2a334075",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-05-29T08:00:31Z",
+      "side": 1,
+      "message": "Just for convenience and to make it easier to use directly without having to call the function first - we already do something similar in `trusted-firmware-m/platform/ext/target/arm/rse/common/rse_otp_dev.h`",
+      "parentUuid": "276e91f8_fc021667",
+      "revId": "5a775a254f42fcbde555c6aeac22e444608463aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
