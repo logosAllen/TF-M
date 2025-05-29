@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e06c65c1_d4e2424d",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/rse_provisioning_get_message.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-05-29T15:35:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78348b2d_d28672ae",
+      "revId": "a63efc956421e249401e18186b7e9edaa906d5f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "add1aab8_536a3d8a",
@@ -58,6 +76,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a32f8021_76a8811e",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/rse_provisioning_get_message.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-05-29T15:35:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "add1aab8_536a3d8a",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 54
+      },
+      "revId": "a63efc956421e249401e18186b7e9edaa906d5f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f52cdb31_249568db",
@@ -71,6 +113,24 @@
       "writtenOn": "2025-05-29T14:23:05Z",
       "side": 1,
       "message": "#ifdef __cplusplus\n}\n#endif",
+      "revId": "a63efc956421e249401e18186b7e9edaa906d5f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cf7cdae_dec38508",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/rse_provisioning_get_message.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-05-29T15:35:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f52cdb31_249568db",
       "revId": "a63efc956421e249401e18186b7e9edaa906d5f6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
