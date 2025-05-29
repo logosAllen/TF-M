@@ -52,6 +52,24 @@
       "parentUuid": "03d92223_cecbea6d",
       "revId": "0df62db4669d71a0e59cc2ec3af5914ebe63b469",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc6ba4f9_71b46408",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-29T08:37:40Z",
+      "side": 1,
+      "message": "It\u0027s fine to move to 13.2. But if this is hiding an issue related to how our code behaves when aggressive size optimisations are used, it might pop back again in the future. Just to keep in mind.",
+      "parentUuid": "fcb25264_535db459",
+      "revId": "0df62db4669d71a0e59cc2ec3af5914ebe63b469",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
