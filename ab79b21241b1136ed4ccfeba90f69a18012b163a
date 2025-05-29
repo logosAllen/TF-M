@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04cdfb88_7cfd6a44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-29T08:23:07Z",
+      "side": 1,
+      "message": "A couple of rephrasing suggestions, otherwise LGTM",
+      "revId": "ab79b21241b1136ed4ccfeba90f69a18012b163a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d37e3ba_ce731c68",
+        "filename": "docs/platform/arm/musca_s1/readme.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-29T08:23:07Z",
+      "side": 1,
+      "message": "I would rephrase to:\n\na dual core platform (being based on the SSE-200 subsystem),\n\nWe can also add a link to the SSE-200 introduction, e.g.\n\nhttps://developer.arm.com/documentation/101104/0200/introduction/about-the-sse-200",
+      "range": {
+        "startLine": 27,
+        "startChar": 12,
+        "endLine": 27,
+        "endChar": 32
+      },
+      "revId": "ab79b21241b1136ed4ccfeba90f69a18012b163a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d2e88eb_d02d865d",
+        "filename": "docs/platform/arm/musca_s1/readme.rst",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-05-29T08:23:07Z",
+      "side": 1,
+      "message": "I would rephrase like this:\n\nAn additional benefit to switching the default core is that CPU1 can access SRAM3 as Tightly Coupled Memory (TCM), while CPU0 can\u0027t.",
+      "range": {
+        "startLine": 28,
+        "startChar": 47,
+        "endLine": 29,
+        "endChar": 72
+      },
+      "revId": "ab79b21241b1136ed4ccfeba90f69a18012b163a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
