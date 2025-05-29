@@ -20,6 +20,17 @@ The service uses the IOCTL API of TF-M's Platform Service, which allows the
 non-secure application to make pin service requests on Musca S1 based on a
 generic service request delivery mechanism.
 
+********************
+Musca S1 Default CPU
+********************
+
+Musca S1 is a dual core platform, boot ROM code uses CPU0 running on 50MHz,
+while TF-M switches to CPU1 running on 200MHz. An additional benefit to
+switching cores, is CPU1 having a TCM, named SRAM3, while CPU0 does not.
+When the core switch happens, CPU0 sleeps in a WFI loop to save power.
+
+More information can be found in the following `patchset <https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/38198/3>` __
+
 --------------
 
 *Copyright (c) 2023, Arm Limited. All rights reserved.*
