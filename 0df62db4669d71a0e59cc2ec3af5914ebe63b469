@@ -34,6 +34,24 @@
       "parentUuid": "dd1bad50_cc4cffd0",
       "revId": "0df62db4669d71a0e59cc2ec3af5914ebe63b469",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcb25264_535db459",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-05-29T08:14:18Z",
+      "side": 1,
+      "message": "@Antonio.deAngelis\n\nI\u0027m inclined to abandon this change and instead have the following in place: https://review.trustedfirmware.org/c/ci/tf-m-ci-scripts/+/38766",
+      "parentUuid": "03d92223_cecbea6d",
+      "revId": "0df62db4669d71a0e59cc2ec3af5914ebe63b469",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
