@@ -13,17 +13,20 @@
 #include "tfm_log.h"
 #include "rse_provisioning_message_handler.h"
 
+/* Non secret provisioning values are placed directly after the
+ * blob code DATA section */
+extern uint32_t Image$$DATA$$Limit[];
 
 #ifndef RSE_COMBINED_PROVISIONING_BUNDLES
-static const struct rse_dm_provisioning_values_t *values =
-    (const struct rse_dm_provisioning_values_t *)PROVISIONING_BUNDLE_VALUES_START;
+static const struct rse_non_secret_dm_provisioning_values_t *values =
+    (const struct rse_non_secret_dm_provisioning_values_t *)Image$$DATA$$Limit;
 
 /* This is a stub to make the linker happy */
 void __Vectors(){}
 #else
 
-static const struct rse_dm_provisioning_values_t *values =
-    &((const struct rse_combined_provisioning_values_t *)PROVISIONING_BUNDLE_VALUES_START)->dm;
+static const struct rse_non_secret_dm_provisioning_values_t *values =
+    &((const struct rse_non_secret_combined_provisioning_values_t *)Image$$DATA$$Limit)->dm;
 #endif
 
 #ifndef RSE_COMBINED_PROVISIONING_BUNDLES

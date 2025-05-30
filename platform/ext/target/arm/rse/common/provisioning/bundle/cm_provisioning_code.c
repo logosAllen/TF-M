@@ -16,16 +16,20 @@
 #include "rse_permanently_disable_device.h"
 #include "rse_provisioning_message_handler.h"
 
+/* Non secret provisioning values are placed directly after the
+ * blob code DATA section */
+extern uint32_t Image$$DATA$$Limit[];
+
 #ifndef RSE_COMBINED_PROVISIONING_BUNDLES
-static const struct rse_cm_provisioning_values_t *values =
-    (const struct rse_cm_provisioning_values_t *)PROVISIONING_BUNDLE_VALUES_START;
+static const struct rse_non_secret_cm_provisioning_values_t *values =
+    (const struct rse_non_secret_cm_provisioning_values_t *)Image$$DATA$$Limit;
 
 /* This is a stub to make the linker happy */
 void __Vectors(){}
 #else
 
-static const struct rse_cm_provisioning_values_t *values =
-    &((const struct rse_combined_provisioning_values_t *)PROVISIONING_BUNDLE_VALUES_START)->cm;
+static const struct rse_non_secret_cm_provisioning_values_t *values =
+    &((const struct rse_non_secret_combined_provisioning_values_t *)Image$$DATA$$Limit)->cm;
 #endif
 
 #if !defined(RSE_CM_PROVISION_GUK) || !defined(RSE_CM_PROVISION_KP_CM) || !defined(RSE_CM_PROVISION_KCE_CM)
