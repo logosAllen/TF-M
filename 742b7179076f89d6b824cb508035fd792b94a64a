@@ -94,6 +94,30 @@
       },
       "revId": "742b7179076f89d6b824cb508035fd792b94a64a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fd55f94_989b097d",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bundle/dm_provisioning_code.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-06-02T14:02:52Z",
+      "side": 1,
+      "message": "Actually we always need to provision the KCE_DM and KP_DM, so those will still be provisioned in NON endorsed",
+      "parentUuid": "ab9ec224_956ade84",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 2
+      },
+      "revId": "742b7179076f89d6b824cb508035fd792b94a64a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
