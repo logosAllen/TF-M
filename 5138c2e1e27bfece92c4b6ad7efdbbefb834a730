@@ -171,6 +171,30 @@
       },
       "revId": "5138c2e1e27bfece92c4b6ad7efdbbefb834a730",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17f3b849_c0dce590",
+        "filename": "platform/ext/target/arm/rse/common/partition/region_defs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-06-02T10:07:09Z",
+      "side": 1,
+      "message": "Yes ok, so in that case don\u0027t we want to override the NS data size when we aren\u0027t using the NS partition (as in we want to do an `#undef`)",
+      "parentUuid": "c101bc88_1f796e40",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 20
+      },
+      "revId": "5138c2e1e27bfece92c4b6ad7efdbbefb834a730",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
