@@ -36,11 +36,9 @@ include(config/post_config.cmake)
 ############################### Compiler configuration #########################
 
 include(${TFM_TOOLCHAIN_FILE})
-
 set(CMAKE_C_COMPILER_FORCED true)
-set(CMAKE_CXX_COMPILER_FORCED true)
 
-project("Trusted Firmware M" VERSION ${TFM_VERSION} LANGUAGES C CXX ASM)
+project("Trusted Firmware M" VERSION ${TFM_VERSION} LANGUAGES C ASM)
 
 add_subdirectory(lib/backtrace)
 add_subdirectory(lib/ext)
