@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb49f65c_26d96fbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-06-03T14:06:04Z",
+      "side": 1,
+      "message": "I think we need a patch on the docker image as well?\n```\n22:41:17  Traceback (most recent call last):\n22:41:17    File \"/home/buildslave/agent/workspace/tf-m-build-config/trusted-firmware-m/bl1/bl1_2/scripts/modules/bl2_image_config.py\", line 10, in \u003cmodule\u003e\n22:41:17      from tfm_tools.c_struct import C_struct\n22:41:17  ModuleNotFoundError: No module named \u0027tfm_tools\u0027\n```",
+      "revId": "db4deafc09a14e9b01dfd683541f0101e811ad1b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
