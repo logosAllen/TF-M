@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8892c2d2_af146073",
+        "filename": "platform/ext/target/arm/rse/common/device/source/startup_rse_bl1_1.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-06-03T20:48:37Z",
+      "side": 1,
+      "message": "We can deduct the size of the TRAM key from the tram_key_export_config structure contents, in particular data_width_code and data_writes_code. This would ensure that the two are always consistent:\n```\n/**\n * @brief Computes the size of key from the relevant configuration values\n *        of the KMUKSC\u003cn\u003e register, e.g. Destination Port Data Width (DPDW)\n *        and Num Destination Port Writes (NDPW)\n *\n * @note  DPDW 00b -\u003e 8 bits, 01b -\u003e 16 bits, 10b -\u003e 32 bits\n *        NDPW 00b -\u003e 4 writes, 01b -\u003e 8 writes, 10b -\u003e 16 writes, 11b -\u003e 32 writes\n *        key size in bytes is then: 2^(DPDW) * 2^(2 + NDPW)\n *\n * @param[in] cfg  Pointer to the configuration structure holding DPDW and NDPW\n *\n * @return size_t  Size in bytes of the configured key\n */\nstatic inline size_t key_size_from_export_config(const struct kmu_key_export_config_t *cfg)\n{\n    const uint32_t DPDW \u003d cfg-\u003edestination_port_data_width_code;\n    const uint32_t NDPW \u003d cfg-\u003edestination_port_data_writes_code;\n\n    return ((1 \u003c\u003c DPDW) * (1 \u003c\u003c (2 + NDPW)));\n}\n```",
+      "range": {
+        "startLine": 215,
+        "startChar": 20,
+        "endLine": 215,
+        "endChar": 34
+      },
+      "revId": "0f12213bd462b10a232b84361f90ee73d506a4f6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6de43e8e_bdd203ad",
         "filename": "platform/ext/target/arm/rse/common/device/source/startup_rse_bl1_1.c",
         "patchSetId": 1
