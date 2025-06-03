@@ -30,6 +30,59 @@
  */
 #include "mbedtls/build_info.h"
 
+#if !defined(CC3XX_CONFIG_AES_TUNNELLING_ENABLE) && defined(PSA_WANT_ALG_CCM)
+static void ccm_calc_ctr1(uint8_t *ctr, const uint8_t *nonce, size_t nonce_length)
+{
+    const uint32_t q = 15 - nonce_length;
+
+    /* Write a function to do this */
+    ctr[0] = (q - 1) & 0b111;
+
+    /* Copy the nonce */
+    memcpy(ctr + 1, nonce, nonce_length);
+
+    /* Increment the counter */
+    ctr[AES_IV_LEN - 1] = 0x1;
+}
+
+static cc3xx_err_t aead_crypt_ccm_ctr(
+        const uint8_t *key_buffer, size_t key_size,
+        const uint8_t *nonce, size_t nonce_length,
+        const uint8_t *input, size_t input_length,
+        uint8_t *output, size_t output_size,
+        size_t *output_length, size_t tag_len,
+        psa_encrypt_or_decrypt_t dir)
+{
+        uint8_t ctr[AES_IV_LEN] = {0};
+        cc3xx_err_t err;
+
+        ccm_calc_ctr1(ctr, nonce, nonce_length);
+
+        err = cc3xx_lowlevel_aes_init((dir == PSA_CRYPTO_DRIVER_ENCRYPT) ?
+                    CC3XX_AES_DIRECTION_ENCRYPT : CC3XX_AES_DIRECTION_DECRYPT,
+                    CC3XX_AES_MODE_CTR, CC3XX_AES_KEY_ID_USER_KEY,
+                    (uint32_t *)key_buffer, key_size,
+                    (uint32_t *)ctr, sizeof(ctr));
+        if (err != CC3XX_ERR_SUCCESS) {
+            return CC3XX_ERR_SUCCESS;
+        }
+
+        cc3xx_lowlevel_aes_set_output_buffer(output, output_size);
+
+        err = cc3xx_lowlevel_aes_update(input, input_length);
+        if (err != CC3XX_ERR_SUCCESS) {
+            return CC3XX_ERR_SUCCESS;
+        }
+
+        err = cc3xx_lowlevel_aes_finish(NULL, output_length);
+        if (err != CC3XX_ERR_SUCCESS) {
+            return CC3XX_ERR_SUCCESS;
+        }
+
+        return CC3XX_ERR_SUCCESS;
+}
+#endif /* !CC3XX_CONFIG_AES_TUNNELLING_ENABLE && PSA_WANT_ALG_CCM */
+
 /**
  * @brief Integrated authenticated ciphering with associated data (single-part)
  *
@@ -49,7 +102,7 @@
  * @param[in] dir                     Ciphering direction (encryption or decryption)
  * @return psa_status_t
  */
-static psa_status_t aead_crypt(
+static __attribute__((noinline)) psa_status_t aead_crypt(
         const psa_key_attributes_t *attributes,
         const uint8_t *key_buffer, size_t key_buffer_size,
         psa_algorithm_t alg, const uint8_t *nonce,
@@ -197,6 +250,25 @@ static psa_status_t aead_crypt(
             return PSA_ERROR_INVALID_ARGUMENT;
         }
 
+#if !defined(CC3XX_CONFIG_AES_TUNNELLING_ENABLE) && defined(PSA_WANT_ALG_CCM)
+    if (mode == CC3XX_AES_MODE_CCM) {
+        err = aead_crypt_ccm_ctr(key_buffer, key_size,
+                                 nonce, nonce_length,
+                                 input, data_minus_tag,
+                                 output, output_size,
+                                 output_length, tag_len,
+                                 dir);
+        if (err != CC3XX_ERR_SUCCESS) {
+            return cc3xx_to_psa_err(err);
+        }
+
+        if (dir == PSA_CRYPTO_DRIVER_DECRYPT) {
+            /* CBC-MAC computes the tag on decrypted data */
+            input = output;
+        }
+    }
+#endif /* !CC3XX_CONFIG_AES_TUNNELLING_ENABLE && PSA_WANT_ALG_CCM */
+
         err = cc3xx_lowlevel_aes_init((dir == PSA_CRYPTO_DRIVER_ENCRYPT) ?
                 CC3XX_AES_DIRECTION_ENCRYPT : CC3XX_AES_DIRECTION_DECRYPT,
                 mode, CC3XX_AES_KEY_ID_USER_KEY,
@@ -246,7 +318,7 @@ static psa_status_t aead_crypt(
     }
 
     /* Bytes produced on finish will take into account all bytes up to finish, minus the tag */
-    *output_length = bytes_produced_on_finish;
+    *output_length += bytes_produced_on_finish;
 
     if (dir == PSA_CRYPTO_DRIVER_ENCRYPT) {
         /* Put the tag in the correct place in output */
