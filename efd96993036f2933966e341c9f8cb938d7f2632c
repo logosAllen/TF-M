@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ab94b65_29661205",
+        "filename": "bl2/ext/mcuboot/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-06-03T08:24:57Z",
+      "side": 1,
+      "message": "See comment on later patches, but the 0 key id is usually reserved as PSA_KEY_ID_NULL (an invalid key), and I think we should keep to this convention.\n\nWe should also allocate these within the TF-M builtin key ID space (\u003e 0x7FFF815Bu, see tfm_builtin_key_ids.h) so that they both are usable with \"full\" PSA crypto implementation which require that keys are within the builtin keys allocation, and to avoid clases with other TF-M keys",
+      "range": {
+        "startLine": 217,
+        "startChar": 12,
+        "endLine": 217,
+        "endChar": 24
+      },
+      "revId": "efd96993036f2933966e341c9f8cb938d7f2632c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19f0843a_ffd2b204",
+        "filename": "bl2/ext/mcuboot/CMakeLists.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-06-03T08:24:57Z",
+      "side": 1,
+      "message": "I think this should be removed - debugging this should be via the standard cmake VERBOSE\u003d1 path where all commands are echoed",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 2
+      },
+      "revId": "efd96993036f2933966e341c9f8cb938d7f2632c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
