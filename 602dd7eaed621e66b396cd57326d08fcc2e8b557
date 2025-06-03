@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d15f55d4_6841e0da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-06-03T08:26:18Z",
+      "side": 1,
+      "message": "I think our expected \"default\" usecase for multi-sig would be that the secure image is also signed by the non-secure key, so we could maybe avoid adding these new keys.",
+      "revId": "602dd7eaed621e66b396cd57326d08fcc2e8b557",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
