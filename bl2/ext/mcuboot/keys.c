@@ -580,7 +580,7 @@ static const image_key_id_mapping_t tfm_image_key_map[] = {
 };
 #endif /* MCUBOOT_IMAGE_MULTI_SIG_SUPPORT */
 
-static int get_key_id(uint8_t img_idx, uint8_t key_idx)
+static uint32_t get_key_id(uint8_t img_idx, uint8_t key_idx)
 {
     assert(img_idx < MCUBOOT_IMAGE_NUMBER);
     assert(key_idx < MAX_KEYS_PER_IMAGE);
