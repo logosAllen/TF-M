@@ -16,6 +16,24 @@
       "message": "`CAMKE_C_FLAGS` is checked in https://review.trustedfirmware.org/plugins/gitiles/TF-M/trusted-firmware-m/+/refs/heads/main/config/cp_check.cmake#49.\n\nIt looks like cmse-cve-2021-35465 is hard coded in the new implementation. Shall we remove GNU check from cp_check.cmake (https://review.trustedfirmware.org/plugins/gitiles/TF-M/trusted-firmware-m/+/refs/heads/main/config/cp_check.cmake)?",
       "revId": "2a5b75a3b8af237c52fee8236dcb6b7bc62b8364",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0055e89_1cfbac22",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2025-06-04T09:49:16Z",
+      "side": 0,
+      "message": "Acknowledged.\nAll toolchains in minimal version support cmse-cve-2021-35465. Removal of the entire check is in TODO list but in a separate patch.",
+      "parentUuid": "cecac64c_313e90bf",
+      "revId": "2a5b75a3b8af237c52fee8236dcb6b7bc62b8364",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
