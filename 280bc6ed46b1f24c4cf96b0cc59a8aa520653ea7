@@ -88,6 +88,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84ef56e8_eccdab38",
+        "filename": "secure_fw/spm/core/backend_ipc.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-06-05T14:29:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "64d5e580_a69d8f23",
+      "range": {
+        "startLine": 329,
+        "startChar": 62,
+        "endLine": 329,
+        "endChar": 63
+      },
+      "revId": "280bc6ed46b1f24c4cf96b0cc59a8aa520653ea7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "833b2adb_e81dca9c",
@@ -135,6 +159,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a69365c_607253b4",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-06-05T14:29:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b2b3f1c0_5317da23",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 38
+      },
+      "revId": "280bc6ed46b1f24c4cf96b0cc59a8aa520653ea7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d899071_4aa91a33",
@@ -148,6 +196,30 @@
       "writtenOn": "2023-11-15T06:36:08Z",
       "side": 1,
       "message": "Should the other two vals sp_base and exec_ret be initialized?",
+      "range": {
+        "startLine": 106,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 31
+      },
+      "revId": "280bc6ed46b1f24c4cf96b0cc59a8aa520653ea7",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7c6a35b_e0b233e3",
+        "filename": "secure_fw/spm/core/tfm_svcalls.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-06-05T14:29:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5d899071_4aa91a33",
       "range": {
         "startLine": 106,
         "startChar": 4,
