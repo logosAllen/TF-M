@@ -289,6 +289,8 @@ if (TFM_DUMMY_PROVISIONING)
         --non_secret_cm:cm.rotpk_areas_0.rotpk_policy_1 RSE_ROTPK_POLICY_SIG_REQUIRED
         --non_secret_cm:cm.rotpk_areas_0.rotpk_type_1 RSE_ROTPK_TYPE_${MCUBOOT_ROTPK_TYPE}
         --non_secret_cm:cm.rotpk_areas_0.rotpk_hash_alg_1 RSE_ROTPK_HASH_ALG_${MCUBOOT_ROTPK_HASH_ALG}
+
+        $<$<BOOL:${RSE_OTP_HAS_ROUTING_TABLES}>:--routing_tables=${CMAKE_CURRENT_BINARY_DIR}/../../config/routing_tables.pickle>
     )
 
     if (${RSE_PROVISIONING_DM_SIGNATURE_CONFIG} STREQUAL "ROTPK_NOT_IN_ROM" OR RSE_NON_ENDORSED_DM_PROVISIONING)
@@ -307,6 +309,8 @@ if (TFM_DUMMY_PROVISIONING)
         ${CMAKE_BINARY_DIR}/bin/bl1_2_padded.bin
         ${CMAKE_BINARY_DIR}/bin/otp_dma_ics.bin
         ${TFM_BL2_ENCRYPTION_KEY_PATH}
+        $<$<BOOL:${RSE_OTP_HAS_ROUTING_TABLES}>:${CMAKE_CURRENT_BINARY_DIR}/../../config/routing_tables.pickle>
+        $<$<BOOL:${RSE_OTP_HAS_ROUTING_TABLES}>:routing_tables_pickle>
     )
 
     set(DM_BUNDLE_SCRIPT_ARGS
@@ -331,41 +335,80 @@ if (TFM_DUMMY_PROVISIONING)
         endif()
     endif()
 
-    generate_provisioning_bundle(
-        cm_provisioning
-        ${CMAKE_CURRENT_SOURCE_DIR}/../../scripts/create_cm_provisioning_bundle.py
-        cm_provisioning_code
-        "${RSE_CM_BLOB_VERSION}"
-        "CM"
-        "${RSE_SYMMETRIC_PROVISIONING}"
-        "${RSE_PROVISIONING_CM_SIGNATURE_CONFIG}"
-        "${RSE_CM_PROVISIONING_SIGNING_KEY}"
-        ${CMAKE_BINARY_DIR}/bin/keys/kprov_cm.bin
-        ""
-        ""
-        "${RSE_PROVISIONING_CM_ENCRYPT_CODE_DATA}"
-        ON
-        "${CM_BUNDLE_SCRIPT_ARGS}"
-        "${CM_BUNDLE_SCRIPT_DEPS}"
-    )
+    if (NOT RSE_OTP_HAS_RSE_ID AND NOT RSE_OTP_HAS_ROUTING_TABLES)
+        set(RSE_REQUIRES_UNIQUE_BUNDLES OFF)
+        set(RSE_AMOUNT_LOOP_RANGE 0)
+    else()
+        set(RSE_REQUIRES_UNIQUE_BUNDLES ON)
+        math(EXPR RSE_AMOUNT_LOOP_RANGE "${RSE_AMOUNT} - 1")
+    endif()
 
-    generate_provisioning_bundle(
-        dm_provisioning
-        ${CMAKE_CURRENT_SOURCE_DIR}/../../scripts/create_dm_provisioning_bundle.py
-        dm_provisioning_code
-        "${RSE_DM_BLOB_VERSION}"
-        "DM"
-        "${RSE_SYMMETRIC_PROVISIONING}"
-        "${MAIN_DM_BUNDLE_SIGNATURE_CONFIG}"
-        "${RSE_CM_PROVISIONING_SIGNING_KEY}"
-        ${CMAKE_BINARY_DIR}/bin/keys/kprov_dm.bin
-        "${MAIN_DM_BUNDLE_NOT_IN_ROM_SIGNATURE_CONFIG}"
-        "${RSE_PROVISIONING_DM_SIGN_KEY_CM_ROTPK_IDX}"
-        "${RSE_PROVISIONING_DM_ENCRYPT_CODE_DATA}"
-        ON
-        "${DM_BUNDLE_SCRIPT_ARGS}"
-        ""
-    )
+    foreach(RSE_ID RANGE ${RSE_AMOUNT_LOOP_RANGE})
+        if (RSE_REQUIRES_UNIQUE_BUNDLES)
+            set(BUNDLE_SUFFIX "_${RSE_ID}")
+        else()
+            set(BUNDLE_SUFFIX "")
+        endif()
+        set(CM_BUNDLE_SCRIPT_ARGS_TEMP
+            ${CM_BUNDLE_SCRIPT_ARGS}
+            $<$<BOOL:${RSE_OTP_HAS_RSE_ID}>:--non_secret_cm:cm.rse_id=${RSE_ID}>
+            $<$<BOOL:${RSE_OTP_HAS_ROUTING_TABLES}>:--routing_tables_idx=${RSE_ID}>
+        )
+
+        generate_provisioning_bundle(
+            cm_provisioning
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../scripts/create_cm_provisioning_bundle.py
+            cm_provisioning_code
+            "${RSE_CM_BLOB_VERSION}"
+            "CM"
+            "${RSE_SYMMETRIC_PROVISIONING}"
+            "${RSE_PROVISIONING_CM_SIGNATURE_CONFIG}"
+            "${RSE_CM_PROVISIONING_SIGNING_KEY}"
+            ${CMAKE_BINARY_DIR}/bin/keys/kprov_cm.bin
+            ""
+            ""
+            "${RSE_PROVISIONING_CM_ENCRYPT_CODE_DATA}"
+            ON
+            "${CM_BUNDLE_SCRIPT_ARGS}"
+            "${CM_BUNDLE_SCRIPT_DEPS}"
+        )
+
+        generate_provisioning_bundle(
+            dm_provisioning
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../scripts/create_dm_provisioning_bundle.py
+            dm_provisioning_code
+            "${RSE_DM_BLOB_VERSION}"
+            "DM"
+            "${RSE_SYMMETRIC_PROVISIONING}"
+            "${MAIN_DM_BUNDLE_SIGNATURE_CONFIG}"
+            "${RSE_CM_PROVISIONING_SIGNING_KEY}"
+            ${CMAKE_BINARY_DIR}/bin/keys/kprov_dm.bin
+            "${MAIN_DM_BUNDLE_NOT_IN_ROM_SIGNATURE_CONFIG}"
+            "${RSE_PROVISIONING_DM_SIGN_KEY_CM_ROTPK_IDX}"
+            "${RSE_PROVISIONING_DM_ENCRYPT_CODE_DATA}"
+            ON
+            "${DM_BUNDLE_SCRIPT_ARGS}"
+            ""
+        )
+
+        generate_provisioning_bundle(
+            combined_provisioning
+            ${CMAKE_CURRENT_SOURCE_DIR}/../../scripts/create_combined_provisioning_bundle.py
+            combined_provisioning_code
+            "${RSE_CM_BLOB_VERSION}"
+            "CM;DM"
+            "${RSE_SYMMETRIC_PROVISIONING}"
+            "${RSE_PROVISIONING_DM_SIGNATURE_CONFIG}"
+            "${RSE_CM_PROVISIONING_SIGNING_KEY}"
+            ${CMAKE_BINARY_DIR}/bin/keys/kprov_cm.bin
+            "CM_ROTPK"
+            "${RSE_PROVISIONING_DM_SIGN_KEY_CM_ROTPK_IDX}"
+            "${RSE_PROVISIONING_CM_ENCRYPT_CODE_DATA}"
+            ON
+            "${CM_BUNDLE_SCRIPT_ARGS};${DM_BUNDLE_SCRIPT_ARGS}"
+            "${CM_BUNDLE_SCRIPT_DEPS}"
+        )
+    endforeach()
 
     if (RSE_DM_CHAINED_PROVISIONING)
         generate_provisioning_bundle(
@@ -386,24 +429,6 @@ if (TFM_DUMMY_PROVISIONING)
             ""
         )
     endif()
-
-    generate_provisioning_bundle(
-        combined_provisioning
-        ${CMAKE_CURRENT_SOURCE_DIR}/../../scripts/create_combined_provisioning_bundle.py
-        combined_provisioning_code
-        "${RSE_CM_BLOB_VERSION}"
-        "CM;DM"
-        "${RSE_SYMMETRIC_PROVISIONING}"
-        "${RSE_PROVISIONING_DM_SIGNATURE_CONFIG}"
-        "${RSE_CM_PROVISIONING_SIGNING_KEY}"
-        ${CMAKE_BINARY_DIR}/bin/keys/kprov_cm.bin
-        "CM_ROTPK"
-        "${RSE_PROVISIONING_DM_SIGN_KEY_CM_ROTPK_IDX}"
-        "${RSE_PROVISIONING_CM_ENCRYPT_CODE_DATA}"
-        ON
-        "${CM_BUNDLE_SCRIPT_ARGS};${DM_BUNDLE_SCRIPT_ARGS}"
-        "${CM_BUNDLE_SCRIPT_DEPS}"
-    )
 
     if (RSE_NON_ENDORSED_DM_PROVISIONING)
         generate_provisioning_bundle(
