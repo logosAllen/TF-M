@@ -15,6 +15,7 @@
 
 #include "cc3xx_psa_aead.h"
 #include "cc3xx_crypto_primitives_private.h"
+#include "cc3xx_endian_helpers.h"
 #include "cc3xx_misc.h"
 #include "cc3xx_stdlib.h"
 #include "cc3xx_internal_cipher.h"
@@ -31,9 +32,9 @@
 #include "mbedtls/build_info.h"
 
 #if !defined(CC3XX_CONFIG_AES_TUNNELLING_ENABLE) && defined(PSA_WANT_ALG_CCM)
-static void ccm_calc_ctr1(uint8_t *ctr, const uint8_t *nonce, size_t nonce_length)
+static void ccm_init_ctr(uint8_t *ctr, const uint8_t *nonce, size_t nonce_length)
 {
-    const uint32_t q = 15 - nonce_length;
+    const uint32_t q = AES_IV_LEN - 1 - nonce_length;
 
     /* Write a function to do this */
     ctr[0] = (q - 1) & 0b111;
@@ -43,6 +44,20 @@ static void ccm_calc_ctr1(uint8_t *ctr, const uint8_t *nonce, size_t nonce_lengt
 
     /* Increment the counter */
     ctr[AES_IV_LEN - 1] = 0x1;
+}
+
+static void ccm_incr_ctr(uint8_t *ctr, const size_t incr_val)
+{
+    const size_t q = (ctr[0] & 0b111) + 1;
+    const size_t ctr_idx = AES_IV_LEN - q;
+    uint64_t ctr_val = *((uint64_t *)(ctr + AES_IV_LEN - sizeof(uint64_t)));
+
+    /* Increment the counter in BE */
+    ctr_val = bswap_64(ctr_val) + incr_val;
+    ctr_val = bswap_64(ctr_val);
+
+    /* writeback the counter */
+    memcpy(ctr + ctr_idx, ((uint8_t *)&ctr_val) + sizeof(uint64_t) - q, q);
 }
 
 static cc3xx_err_t aead_crypt_ccm_ctr(
@@ -55,26 +70,26 @@ static cc3xx_err_t aead_crypt_ccm_ctr(
         uint8_t ctr[AES_IV_LEN] = {0};
         cc3xx_err_t err;
 
-        ccm_calc_ctr1(ctr, nonce, nonce_length);
+        ccm_init_ctr(ctr, nonce, nonce_length);
 
         err = cc3xx_lowlevel_aes_init(CC3XX_AES_DIRECTION_ENCRYPT,
                                       CC3XX_AES_MODE_CTR, CC3XX_AES_KEY_ID_USER_KEY,
                                       (uint32_t *)key_buffer, key_size,
                                       (uint32_t *)ctr, sizeof(ctr));
         if (err != CC3XX_ERR_SUCCESS) {
-            return CC3XX_ERR_SUCCESS;
+            return err;
         }
 
         cc3xx_lowlevel_aes_set_output_buffer(output, output_size);
 
         err = cc3xx_lowlevel_aes_update(input, input_length);
         if (err != CC3XX_ERR_SUCCESS) {
-            return CC3XX_ERR_SUCCESS;
+            return err;
         }
 
         err = cc3xx_lowlevel_aes_finish(NULL, output_length);
         if (err != CC3XX_ERR_SUCCESS) {
-            return CC3XX_ERR_SUCCESS;
+            return err;
         }
 
         return CC3XX_ERR_SUCCESS;
@@ -479,6 +494,81 @@ psa_status_t cc3xx_aead_update(
     CC3XX_ASSERT(output != NULL);
     CC3XX_ASSERT(output_length != NULL);
 
+    /* Initialize this length to a safe value that might be overridden */
+    *output_length = 0;
+
+#if !defined(CC3XX_CONFIG_AES_TUNNELLING_ENABLE) && defined(PSA_WANT_ALG_CCM)
+    if ((operation->key_type == PSA_KEY_TYPE_AES) &&
+        (operation->aes.mode == CC3XX_AES_MODE_CCM)) {
+        struct cc3xx_aes_state_t *state = &operation->aes;
+        struct cc3xx_dma_state_t *dma_state = &state->dma_state;
+        size_t block_buf_size_in_use = (state->crypted_length > 0) ?
+                                       dma_state->block_buf_size_in_use : 0;
+        size_t ctr_incr_val = (block_buf_size_in_use + input_length) / AES_BLOCK_SIZE;
+        size_t processed_bytes = 0;
+
+        err = cc3xx_lowlevel_aes_init(CC3XX_AES_DIRECTION_ENCRYPT,
+                                      CC3XX_AES_MODE_CTR, CC3XX_AES_KEY_ID_USER_KEY,
+                                      (uint32_t *)state->key_buf, state->key_size,
+                                      (uint32_t *)state->ctr, AES_IV_LEN);
+        if (err != CC3XX_ERR_SUCCESS) {
+            return cc3xx_to_psa_err(err);
+        }
+
+        if (block_buf_size_in_use > 0) {
+            size_t partial_len = ((block_buf_size_in_use + input_length) < AES_BLOCK_SIZE) ?
+                                            input_length :
+                                            AES_BLOCK_SIZE - block_buf_size_in_use;
+            uint8_t scratch_block[AES_BLOCK_SIZE] = {0};
+
+            cc3xx_lowlevel_aes_set_output_buffer(scratch_block, AES_BLOCK_SIZE);
+
+            err = cc3xx_lowlevel_aes_update(scratch_block, block_buf_size_in_use);
+            if (err != CC3XX_ERR_SUCCESS) {
+                return cc3xx_to_psa_err(err);
+            }
+
+            err = cc3xx_lowlevel_aes_update(input, partial_len);
+            if (err != CC3XX_ERR_SUCCESS) {
+                return cc3xx_to_psa_err(err);
+            }
+
+            /* Write-back the partially-encrypted data */
+            memcpy(output, scratch_block + block_buf_size_in_use, partial_len);
+
+            processed_bytes += partial_len;
+        }
+
+        if ((input_length - processed_bytes) > 0) {
+            size_t remaining_input = input + processed_bytes;
+            size_t remaining_input_length = input_length - processed_bytes;
+            size_t remaining_output = output + processed_bytes;
+            size_t remaining_output_size = output_size - processed_bytes;
+
+            cc3xx_lowlevel_aes_set_output_buffer(remaining_output, remaining_output_size);
+
+            err = cc3xx_lowlevel_aes_update(remaining_input, remaining_input_length);
+            if (err != CC3XX_ERR_SUCCESS) {
+                return cc3xx_to_psa_err(err);
+            }
+
+            /* Flush any remaining data */
+            cc3xx_lowlevel_dma_flush_buffer(false);
+        }
+
+        *output_length = cc3xx_lowlevel_aes_get_current_output_size() - block_buf_size_in_use;
+
+        if (ctr_incr_val > 0) {
+            ccm_incr_ctr(state->ctr, ctr_incr_val);
+        }
+
+        if (state->direction == CC3XX_AES_DIRECTION_DECRYPT) {
+            /* CBC-MAC computes the tag on decrypted data */
+            input = output;
+        }
+    }
+#endif
+
     /* This either restores the state or completes the init */
     status = cc3xx_internal_cipher_setup_complete(operation);
     if (status != PSA_SUCCESS) {
@@ -579,7 +669,7 @@ out_chacha20:
         }
         current_output_size = cc3xx_lowlevel_aes_get_current_output_size();
 
-        *output_length = current_output_size - last_output_num_bytes;
+        *output_length += current_output_size - last_output_num_bytes;
 
         operation->last_output_num_bytes = current_output_size;
 

@@ -298,6 +298,22 @@ psa_status_t cc3xx_internal_cipher_setup_init(
     return PSA_ERROR_CORRUPTION_DETECTED;
 }
 
+#if !defined(CC3XX_CONFIG_AES_TUNNELLING_ENABLE) && defined(PSA_WANT_ALG_CCM)
+static void ccm_calc_ctr1(uint8_t *ctr, const uint8_t *nonce, size_t nonce_length)
+{
+    const uint32_t q = 15 - nonce_length;
+
+    /* Write a function to do this */
+    ctr[0] = (q - 1) & 0b111;
+
+    /* Copy the nonce */
+    memcpy(ctr + 1, nonce, nonce_length);
+
+    /* Increment the counter */
+    ctr[AES_IV_LEN - 1] = 0x1;
+}
+#endif /* !CC3XX_CONFIG_AES_TUNNELLING_ENABLE && PSA_WANT_ALG_CCM */
+
 psa_status_t cc3xx_internal_cipher_setup_set_iv(
         cc3xx_cipher_operation_t *operation,
         const uint8_t *iv, size_t iv_length)
@@ -364,6 +380,14 @@ psa_status_t cc3xx_internal_cipher_setup_set_iv(
         }
 
         operation->iv_length = iv_length;
+
+#if !defined(CC3XX_CONFIG_AES_TUNNELLING_ENABLE) && defined(PSA_WANT_ALG_CCM)
+        if ((operation->key_type == PSA_KEY_TYPE_AES) &&
+            (operation->aes.mode == CC3XX_AES_MODE_CCM)) {
+            ccm_calc_ctr1((uint8_t *)operation->aes.ctr, iv, iv_length);
+        }
+#endif /* !CC3XX_CONFIG_AES_TUNNELLING_ENABLE && PSA_WANT_ALG_CCM */
+
         return PSA_SUCCESS;
 #endif /* PSA_WANT_KEY_TYPE_AES */
 
