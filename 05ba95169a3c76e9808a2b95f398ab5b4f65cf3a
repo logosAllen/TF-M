@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "52460d76_1770b841",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/psa_driver_api/src/cc3xx_psa_aead.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-06-05T15:43:26Z",
+      "side": 1,
+      "message": "Correct, will amend this in V2.",
+      "parentUuid": "2a1109a2_8526dfde",
+      "range": {
+        "startLine": 54,
+        "startChar": 8,
+        "endLine": 54,
+        "endChar": 36
+      },
+      "revId": "05ba95169a3c76e9808a2b95f398ab5b4f65cf3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fde27645_c4e13d97",
         "filename": "platform/ext/target/arm/drivers/cc3xx/psa_driver_api/src/cc3xx_psa_aead.c",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2025-06-05T11:42:41Z",
       "side": 1,
       "message": "one leve of indentation more for the whole block",
+      "range": {
+        "startLine": 254,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 37
+      },
+      "revId": "05ba95169a3c76e9808a2b95f398ab5b4f65cf3a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "686f01af_c1452139",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/psa_driver_api/src/cc3xx_psa_aead.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-06-05T15:43:26Z",
+      "side": 1,
+      "message": "Agreed",
+      "parentUuid": "fde27645_c4e13d97",
       "range": {
         "startLine": 254,
         "startChar": 0,
