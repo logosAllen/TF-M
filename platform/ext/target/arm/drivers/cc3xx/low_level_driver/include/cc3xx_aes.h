@@ -257,6 +257,45 @@ cc3xx_err_t cc3xx_lowlevel_aes_finish(uint32_t *tag, size_t *size);
  */
 void cc3xx_lowlevel_aes_uninit(void);
 
+#if !defined(CC3XX_CONFIG_AES_TUNNELLING_ENABLE) && defined(CC3XX_CONFIG_AES_CCM_ENABLE)
+/**
+ * @brief                         Initialize an AES-CCM counter block from the IV.
+ *                                This function sets up the AES-CCM initial counter
+ *                                block (CTR) based on the provided IV (nonce).
+ *                                The first byte encodes the Q field, which is
+ *                                calculated from the nonce length and determines
+ *                                the length of the message length field.
+ *                                The nonce is copied into the CTR block, and the
+ *                                initial counter value is set to 1.
+ *
+ * @param[in,out] ctr             Pointer to the 16-byte counter block to initialize.
+ * @param[in]  iv                 Pointer to the IV/nonce to use for counter initialization.
+ * @param[in]  iv_size            Size of the IV in bytes. This is the nonce length used
+ *                                to compute Q as `15 - nonce_length`.
+ *
+ */
+void c3xx_lowlevel_aes_ccm_init_ctr_from_iv(uint8_t *ctr, const uint8_t *iv, size_t iv_size);
+
+/**
+ * @brief                         Increment the AES-CCM counter block by a specified
+                                  amount. The counter field is stored in the least
+                                  significant bytes of the block, in big-endian format,
+                                  and its position is derived from the Q value encoded
+                                  in the first byte of the block.
+ *
+ * @param[in,out] ctr             Pointer to the 16-byte counter block to increment.
+ * @param[in]     incr_val        The amount to increment the counter by.
+ *
+ * @note                          The counter field is up to 8 bytes wide, located at the
+ *                                end of the block. The increment is applied in big-endian
+ *                                byte order and written back to the correct offset.
+ */
+void c3xx_lowlevel_aes_ccm_incr_ctr(uint8_t *ctr, const size_t incr_val);
+
+
+#endif /* !CC3XX_CONFIG_AES_TUNNELLING_ENABLE && CC3XX_CONFIG_AES_CCM_ENABLE */
+
+
 #ifdef __cplusplus
 }
 #endif

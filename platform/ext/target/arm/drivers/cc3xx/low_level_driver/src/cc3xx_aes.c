@@ -727,6 +727,36 @@ static void ccm_calc_iv(bool from_auth)
     b0_block[15] = 0x1;
     set_ctr((uint32_t *) b0_block);
 }
+
+#ifndef CC3XX_CONFIG_AES_TUNNELLING_ENABLE
+void c3xx_lowlevel_aes_ccm_init_ctr_from_iv(uint8_t *ctr, const uint8_t *iv, size_t iv_size)
+{
+    const uint32_t q = AES_BLOCK_SIZE - 1 - iv_size;
+
+    ctr[0] = (q - 1) & 0b111;
+
+    /* Copy the nonce */
+    memcpy(ctr + 1, iv, iv_size);
+
+    /* Increment the counter */
+    ctr[AES_BLOCK_SIZE - 1] = 0x1;
+}
+
+void c3xx_lowlevel_aes_ccm_incr_ctr(uint8_t *ctr, const size_t incr_val)
+{
+    const size_t q = (ctr[0] & 0b111) + 1;
+    const size_t ctr_pos = AES_BLOCK_SIZE - q;
+    /* Counter size can be up to 8 bytes, positioned at the end of the buffer */
+    uint64_t ctr_val = *((uint64_t *)(ctr + AES_BLOCK_SIZE - sizeof(uint64_t)));
+
+    /* Increment the counter in BE */
+    ctr_val = bswap_64(ctr_val) + incr_val;
+    ctr_val = bswap_64(ctr_val);
+
+    /* counter write-back */
+    memcpy(ctr + ctr_pos, ((uint8_t *)&ctr_val) + sizeof(uint64_t) - q, q);
+}
+#endif /* !CC3XX_CONFIG_AES_TUNNELLING_ENABLE */
 #endif /* CC3XX_CONFIG_AES_CCM_ENABLE */
 
 static void configure_engine_for_authed_data(bool *write_output)
