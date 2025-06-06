@@ -130,6 +130,8 @@ void SystemInit(void)
     MXC_SYS_SetClockDiv(MXC_SYS_CLOCK_DIV_1);
     SystemCoreClockUpdate();
 
+    MXC_SYS_ClockEnable(MXC_SYS_PERIPH_CLOCK_TRNG);
+
 #if CONFIG_TRUSTED_EXECUTION_SECURE
     /* Init peripherals */
     PeripheralInit();
