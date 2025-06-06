@@ -14,6 +14,7 @@
  */
 
 #include "cc3xx_psa_aead.h"
+#include "cc3xx_psa_cipher.h"
 #include "cc3xx_crypto_primitives_private.h"
 #include "cc3xx_misc.h"
 #include "cc3xx_stdlib.h"
@@ -197,6 +198,30 @@ static psa_status_t aead_crypt(
             return PSA_ERROR_INVALID_ARGUMENT;
         }
 
+#if !defined(CC3XX_CONFIG_AES_TUNNELLING_ENABLE) && defined(PSA_WANT_ALG_CCM)
+        if ((mode == CC3XX_AES_MODE_CCM) && (data_minus_tag > 0) && (output_length > 0)) {
+            uint8_t ctr[AES_IV_LEN] = {0};
+
+            c3xx_lowlevel_aes_ccm_init_ctr_from_iv(ctr, nonce, nonce_length);
+
+            status = cc3xx_cipher_encrypt(attributes,
+                                        key_buffer, key_buffer_size,
+                                        PSA_ALG_CTR,
+                                        ctr, sizeof(ctr),
+                                        input, data_minus_tag,
+                                        output, output_size,
+                                        output_length);
+            if (status != PSA_SUCCESS) {
+                return status;
+            }
+
+            if (dir == PSA_CRYPTO_DRIVER_DECRYPT) {
+                /* CBC-MAC computes the tag on the decrypted data */
+                input = output;
+            }
+        }
+#endif /* !CC3XX_CONFIG_AES_TUNNELLING_ENABLE && PSA_WANT_ALG_CCM */
+
         err = cc3xx_lowlevel_aes_init((dir == PSA_CRYPTO_DRIVER_ENCRYPT) ?
                 CC3XX_AES_DIRECTION_ENCRYPT : CC3XX_AES_DIRECTION_DECRYPT,
                 mode, CC3XX_AES_KEY_ID_USER_KEY,
@@ -246,7 +271,7 @@ static psa_status_t aead_crypt(
     }
 
     /* Bytes produced on finish will take into account all bytes up to finish, minus the tag */
-    *output_length = bytes_produced_on_finish;
+    *output_length += bytes_produced_on_finish;
 
     if (dir == PSA_CRYPTO_DRIVER_ENCRYPT) {
         /* Put the tag in the correct place in output */
