@@ -162,6 +162,10 @@ uint8_t ns_periph_arr[] = {
 #if defined(ADI_NS_PRPH_WDT)
     SPC_WDT,
 #endif
+/*
+ * TRNG and AES by default is handled by TF-M
+ * crypto partition.
+ */
 #if defined(ADI_NS_PRPH_AES)
     SPC_AES,
 #endif
