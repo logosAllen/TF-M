@@ -16,6 +16,24 @@
       "message": "I think our expected \"default\" usecase for multi-sig would be that the secure image is also signed by the non-secure key, so we could maybe avoid adding these new keys.",
       "revId": "602dd7eaed621e66b396cd57326d08fcc2e8b557",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "407ca832_cd8daecf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2025-06-08T21:32:20Z",
+      "side": 1,
+      "message": "We could default to reusing the NS key, but I think it’s much clearer to add a dedicated key for signing secure images and reserve the NS key strictly for non-secure use",
+      "parentUuid": "d15f55d4_6841e0da",
+      "revId": "602dd7eaed621e66b396cd57326d08fcc2e8b557",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
