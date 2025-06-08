@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0ae6779_21a6fca4",
+        "filename": "platform/ext/target/arm/rse/common/bl2/rse_bl2_rotpk.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2025-06-08T21:33:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8e64f905_96b124ad",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 2
+      },
+      "revId": "5aa985ef9e3df11e028079c90b9f32c3171b52e2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4871aae8_bfad4342",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24a72986_4804727e",
+        "filename": "platform/ext/target/arm/rse/common/bl2/rse_bl2_rotpk.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2025-06-08T21:33:02Z",
+      "side": 1,
+      "message": "Acknowledged. Will remove platform specific logic here to MCUboot tries both CM and DM keys.",
+      "parentUuid": "4871aae8_bfad4342",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 2
+      },
+      "revId": "5aa985ef9e3df11e028079c90b9f32c3171b52e2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1618b57d_7a58763f",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-06-03T10:32:40Z",
       "side": 1,
       "message": "This function shouldn\u0027t contain any special-casing, it should be handled inside `RSE_DM_OTP_ID_FOR_BL2_IMAGE()`",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 2
+      },
+      "revId": "5aa985ef9e3df11e028079c90b9f32c3171b52e2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d728415d_a17c8f2d",
+        "filename": "platform/ext/target/arm/rse/common/rse_rotpk_mapping.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2025-06-08T21:33:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1618b57d_7a58763f",
       "range": {
         "startLine": 159,
         "startChar": 0,
