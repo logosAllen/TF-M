@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38510c5b_f21fdd68",
+        "filename": "docs/platform/arm/rse/rom_releases/2024-04/readme.rst",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-06-08T21:07:37Z",
+      "side": 1,
+      "message": "It would be clearer to put \"Or\" outside code blocks.\n\n```\nThe RSE ROM image should be generated with the following build commands:\n\n.. code-block:: bash\n\n    source .venv/bin/activate\n    pip install .\n\nOr\n    \n.. code-block:: bash\n\n    source .venv/bin/activate\n    uv pip install . \n```",
+      "revId": "a47a8c671944e11e756b797290f28654aee42972",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
