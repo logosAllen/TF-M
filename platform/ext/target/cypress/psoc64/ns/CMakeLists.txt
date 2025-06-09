@@ -87,3 +87,7 @@ target_include_directories(platform_region_defs
     INTERFACE
         partition
 )
+
+if (TFM_PARTITION_NS_AGENT_MAILBOX)
+    target_link_libraries(tfm_api_ns_mailbox PUBLIC platform_ns)
+endif()
