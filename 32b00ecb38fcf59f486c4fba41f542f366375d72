@@ -34,6 +34,24 @@
       "parentUuid": "09a44596_00aa1e33",
       "revId": "32b00ecb38fcf59f486c4fba41f542f366375d72",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "008f4c92_b09fbcb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-06-09T14:38:03Z",
+      "side": 1,
+      "message": "Nit: the word ordering should preferably be homogeneous. PSA layer uses \"get_entropy\" while lowlevel is renamed to \"entropy_get\". I think the former is more natural. In any case, having a homogeneous naming across PSA and lowlevel drivers is better.",
+      "parentUuid": "15ff6e1d_5b52202c",
+      "revId": "32b00ecb38fcf59f486c4fba41f542f366375d72",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
