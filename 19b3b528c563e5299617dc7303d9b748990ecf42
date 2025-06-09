@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "87e7b2b2_5826e4c2",
+        "filename": "platform/ext/target/arm/rse/common/bl1/cc3xx/cc3xx_rom_random.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-06-09T15:43:10Z",
+      "side": 1,
+      "message": "the point is this is not secure for keys, so we shouldn\u0027t call it secure. It\u0027s fine for TRAM because it\u0027s not used for encryption. I am up for better names though!",
+      "parentUuid": "42e0558f_c4b76a4b",
+      "revId": "19b3b528c563e5299617dc7303d9b748990ecf42",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0612fa25_379952ed",
         "filename": "platform/ext/target/arm/rse/common/bl1/cc3xx/cc3xx_rom_random.c",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2025-06-09T15:04:43Z",
       "side": 1,
       "message": "Do we ever bail out of the while if the TRNG fails to return successfully ?",
+      "revId": "19b3b528c563e5299617dc7303d9b748990ecf42",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de0bfe34_e91a8f57",
+        "filename": "platform/ext/target/arm/rse/common/bl1/cc3xx/cc3xx_rom_random.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-06-09T15:43:10Z",
+      "side": 1,
+      "message": "no, but we don\u0027t have any recovery action in firmware if TRAM fails to be initialised, I thought this was the safer approach.",
+      "parentUuid": "0612fa25_379952ed",
       "revId": "19b3b528c563e5299617dc7303d9b748990ecf42",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
