@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34e86904_7cf804d9",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_fih.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-06-09T14:01:03Z",
+      "side": 1,
+      "message": "Extra space between accolades.",
+      "revId": "551a8a070d44b7d66022b63579d52a4665a22385",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "027ca5f5_b9824bb1",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_fih.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-06-09T14:01:03Z",
+      "side": 1,
+      "message": "I think we can remove this comment or move it after #else.",
+      "revId": "551a8a070d44b7d66022b63579d52a4665a22385",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "780dfad9_8affa731",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_fih.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-06-09T14:01:03Z",
+      "side": 1,
+      "message": "Variable assignment should not be done inside a condition.",
+      "revId": "551a8a070d44b7d66022b63579d52a4665a22385",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
