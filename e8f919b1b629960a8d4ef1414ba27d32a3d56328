@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8faa728a_37ad9be3",
+        "filename": "bl1/bl1_1/shared_lib/interface/bl1_random.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-06-09T13:49:42Z",
+      "side": 1,
+      "message": "The previous wording was more correct \"generate random\". \"random generate secure\" does not feel as ordered.\nAlso, \"secure\" is abstract, it may seem that other similar APIs are \"non-secure\" which can misleading to its true nature.",
+      "revId": "e8f919b1b629960a8d4ef1414ba27d32a3d56328",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
