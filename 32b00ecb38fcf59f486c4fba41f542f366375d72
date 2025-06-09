@@ -16,6 +16,24 @@
       "message": "From an organisational point of view, it\u0027s quite confusing to have three drivers under cc3xx doing similar things:\ncc3xx_rng.h\ncc3xx_entropy.h\ncc3xx_trng.h\n\nIs there really a need to introduce cc3xx_entropy.h while its APIs make more sense to be defined in cc3xx_trng.h ?",
       "revId": "32b00ecb38fcf59f486c4fba41f542f366375d72",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15ff6e1d_5b52202c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-06-09T14:35:35Z",
+      "side": 1,
+      "message": "Also \"sample\" adds more confusion in cc3xx_lowlevel_trng_get_sample(), the sample notion is internal to the TRNG driver and IMHO should be hidden by the API.\nLastly, having both cc3xx_lowlevel_trng_get_sample() and cc3xx_lowlevel_entropy_get() makes it confusing on which to use from an API perspective.",
+      "parentUuid": "09a44596_00aa1e33",
+      "revId": "32b00ecb38fcf59f486c4fba41f542f366375d72",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
