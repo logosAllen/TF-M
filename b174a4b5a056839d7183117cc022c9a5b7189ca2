@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2d52406_d6a3aace",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2025-06-10T17:19:23Z",
+      "side": 1,
+      "message": "Thanks for the comments.",
+      "revId": "b174a4b5a056839d7183117cc022c9a5b7189ca2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fbf7775_220fbcfa",
@@ -49,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "37a49490_f6137e33",
+        "filename": "platform/ns/toolchain_ns_GNUARM.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2025-06-10T17:19:23Z",
+      "side": 1,
+      "message": "Right, that was the intention. Those files are the final output and their generation is very quick so my preference was remove complexity in favor of complexity.",
+      "parentUuid": "9146c85f_991e29c9",
+      "range": {
+        "startLine": 186,
+        "startChar": 4,
+        "endLine": 191,
+        "endChar": 0
+      },
+      "revId": "b174a4b5a056839d7183117cc022c9a5b7189ca2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c14ec1e_271977ed",
         "filename": "toolchain_GNUARM.cmake",
         "patchSetId": 9
@@ -60,6 +101,30 @@
       "writtenOn": "2025-06-10T16:36:29Z",
       "side": 1,
       "message": "Same here",
+      "range": {
+        "startLine": 184,
+        "startChar": 4,
+        "endLine": 188,
+        "endChar": 90
+      },
+      "revId": "b174a4b5a056839d7183117cc022c9a5b7189ca2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6693b364_7fd80772",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2025-06-10T17:19:23Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "2c14ec1e_271977ed",
       "range": {
         "startLine": 184,
         "startChar": 4,

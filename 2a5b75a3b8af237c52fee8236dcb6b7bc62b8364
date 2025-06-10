@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f7a0e3b_5764a2eb",
+        "filename": "bl1/bl1_2/CMakeLists.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2025-06-10T17:19:23Z",
+      "side": 0,
+      "message": "Do not think so. \u0027bl2_bin\u0027 is CMake target (with dependency above) to produce bl2.bin. Effectively this is a duplicated dependency.\nWith this patch \u0027bl2_bin\u0027 target generates all 3 *.bin, *.elf, *.hex files unconditionally.",
+      "parentUuid": "00dd70f4_d2e7b52c",
+      "range": {
+        "startLine": 115,
+        "startChar": 3,
+        "endLine": 115,
+        "endChar": 43
+      },
+      "revId": "2a5b75a3b8af237c52fee8236dcb6b7bc62b8364",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a217f1ae_6efeacf6",
         "filename": "cmake/spe-CMakeLists.cmake",
         "patchSetId": 9
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c76fff98_dcebf6e0",
+        "filename": "cmake/spe-CMakeLists.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2025-06-10T17:19:23Z",
+      "side": 0,
+      "message": "As above comment. ${NS_TARGET_NAME}_bin is required to produce *.bin.",
+      "parentUuid": "a217f1ae_6efeacf6",
+      "range": {
+        "startLine": 218,
+        "startChar": 42,
+        "endLine": 218,
+        "endChar": 100
+      },
+      "revId": "2a5b75a3b8af237c52fee8236dcb6b7bc62b8364",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ed47840_3d8c5c82",
         "filename": "platform/ext/target/arm/rse/common/ns/common.cmake",
         "patchSetId": 9
@@ -60,6 +108,30 @@
       "writtenOn": "2025-06-10T16:36:29Z",
       "side": 0,
       "message": "Same here, we explicitly use this below so should depend on it",
+      "range": {
+        "startLine": 79,
+        "startChar": 16,
+        "endLine": 79,
+        "endChar": 74
+      },
+      "revId": "2a5b75a3b8af237c52fee8236dcb6b7bc62b8364",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82bd8857_7cea6572",
+        "filename": "platform/ext/target/arm/rse/common/ns/common.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2025-06-10T17:19:23Z",
+      "side": 0,
+      "message": "as above.",
+      "parentUuid": "0ed47840_3d8c5c82",
       "range": {
         "startLine": 79,
         "startChar": 16,
