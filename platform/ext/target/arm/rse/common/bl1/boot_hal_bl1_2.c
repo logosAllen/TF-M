@@ -103,12 +103,36 @@ static int32_t init_atu_regions(void)
 {
 #ifdef RSE_USE_HOST_UART
     enum atu_error_t atu_err;
+    uint8_t region = get_supported_region_count(&ATU_DEV_S) - 1;
+
+    /* Host UART is currently placed in the "External RAM" range of the default
+     * System Memory Map, whose memory attribute is "Normal Memory".
+     * Use the ATU to enforce "Device Memory" cacheability: AxCACHE[3:0]=0b0001.
+     * These must be set before the region is enabled.
+     */
+    atu_err = set_axcache0(&ATU_DEV_S, ATU_ROBA_SET_1, region);
+    if (atu_err != ATU_ERR_NONE) {
+        return atu_err;
+    }
+
+    atu_err = set_axcache1(&ATU_DEV_S, ATU_ROBA_SET_0, region);
+    if (atu_err != ATU_ERR_NONE) {
+        return atu_err;
+    }
+
+    atu_err = set_axcache2(&ATU_DEV_S, ATU_ROBA_SET_0, region);
+    if (atu_err != ATU_ERR_NONE) {
+        return atu_err;
+    }
+
+    atu_err = set_axcache3(&ATU_DEV_S, ATU_ROBA_SET_0, region);
+    if (atu_err != ATU_ERR_NONE) {
+        return atu_err;
+    }
 
     /* Initialize UART region */
-    atu_err = atu_initialize_region(&ATU_DEV_S,
-                                get_supported_region_count(&ATU_DEV_S) - 1,
-                                HOST_UART0_BASE_NS, HOST_UART_BASE,
-                                HOST_UART_SIZE);
+    atu_err = atu_initialize_region(&ATU_DEV_S, region, HOST_UART0_BASE_NS, HOST_UART_BASE,
+                                    HOST_UART_SIZE);
     if (atu_err != ATU_ERR_NONE) {
         return atu_err;
     }

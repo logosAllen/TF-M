@@ -5,6 +5,10 @@ INTEGRITY_CHECKER_DEV_S
 LCM_DEV_S
 SAM_DEV_S
 atu_initialize_region
+set_axcache0
+set_axcache1
+set_axcache2
+set_axcache3
 bl1_aes_256_ctr_decrypt
 bl1_derive_key
 bl1_otp_read_key
