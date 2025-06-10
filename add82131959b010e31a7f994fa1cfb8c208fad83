@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "771a40b2_2e239a2e",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/include/cc3xx_aes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-06-10T15:38:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b638f87_0f70fecc",
+      "range": {
+        "startLine": 264,
+        "startChar": 72,
+        "endLine": 264,
+        "endChar": 77
+      },
+      "revId": "add82131959b010e31a7f994fa1cfb8c208fad83",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "372c54f4_5458cb24",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-06-08T22:56:08Z",
       "side": 1,
       "message": "The first byte of each counter block, defined as the \"Flags\" byte, encodes the value of q.",
+      "range": {
+        "startLine": 265,
+        "startChar": 38,
+        "endLine": 265,
+        "endChar": 48
+      },
+      "revId": "add82131959b010e31a7f994fa1cfb8c208fad83",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6bba5af_98cc777b",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/include/cc3xx_aes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-06-10T15:38:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "372c54f4_5458cb24",
       "range": {
         "startLine": 265,
         "startChar": 38,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0be5887f_4140b0c5",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/include/cc3xx_aes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-06-10T15:38:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "598f869f_3d085495",
+      "range": {
+        "startLine": 266,
+        "startChar": 34,
+        "endLine": 266,
+        "endChar": 66
+      },
+      "revId": "add82131959b010e31a7f994fa1cfb8c208fad83",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "286f69c5_cf321e96",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-06-08T22:56:08Z",
       "side": 1,
       "message": "counter value for the encryption starts with [Flags, Nonce, [1]q]",
+      "range": {
+        "startLine": 269,
+        "startChar": 42,
+        "endLine": 269,
+        "endChar": 55
+      },
+      "revId": "add82131959b010e31a7f994fa1cfb8c208fad83",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5f71398_c917d634",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/include/cc3xx_aes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-06-10T15:38:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "286f69c5_cf321e96",
       "range": {
         "startLine": 269,
         "startChar": 42,
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73e9de32_b4717191",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_aes.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-06-10T15:38:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f15c233_4035d15f",
+      "range": {
+        "startLine": 734,
+        "startChar": 4,
+        "endLine": 734,
+        "endChar": 52
+      },
+      "revId": "add82131959b010e31a7f994fa1cfb8c208fad83",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d08afda_ff74ec0c",
@@ -129,6 +249,30 @@
       "writtenOn": "2025-06-08T22:56:08Z",
       "side": 1,
       "message": "Initialise the counter value for encryption to 1",
+      "range": {
+        "startLine": 741,
+        "startChar": 7,
+        "endLine": 741,
+        "endChar": 16
+      },
+      "revId": "add82131959b010e31a7f994fa1cfb8c208fad83",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "373440f9_60509547",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_aes.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-06-10T15:38:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d08afda_ff74ec0c",
       "range": {
         "startLine": 741,
         "startChar": 7,
@@ -162,6 +306,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c6f97de_b98c7a56",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_aes.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-06-10T15:38:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b026b870_ac1aeb92",
+      "range": {
+        "startLine": 752,
+        "startChar": 7,
+        "endLine": 752,
+        "endChar": 34
+      },
+      "revId": "add82131959b010e31a7f994fa1cfb8c208fad83",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f90c4f0_ad8d87cf",
@@ -175,6 +343,30 @@
       "writtenOn": "2025-06-08T22:56:08Z",
       "side": 1,
       "message": "I\u0027d write this as a single line for clarity bswap_64( bswap_64(ctr_val) + 1 );",
+      "range": {
+        "startLine": 753,
+        "startChar": 4,
+        "endLine": 754,
+        "endChar": 32
+      },
+      "revId": "add82131959b010e31a7f994fa1cfb8c208fad83",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b281532_c53ea7b7",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_aes.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-06-10T15:38:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f90c4f0_ad8d87cf",
       "range": {
         "startLine": 753,
         "startChar": 4,
