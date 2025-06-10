@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b619d7b4_71f744d6",
+        "filename": "cmake/mcpu_features.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000812
+      },
+      "writtenOn": "2025-06-10T18:06:53Z",
+      "side": 1,
+      "message": "Do we need both mcpu and march definitions?",
+      "revId": "b174a4b5a056839d7183117cc022c9a5b7189ca2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7fbf7775_220fbcfa",
         "filename": "platform/ns/toolchain_ns_GNUARM.cmake",
         "patchSetId": 9
