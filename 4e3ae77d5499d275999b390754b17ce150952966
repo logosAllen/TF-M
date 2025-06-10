@@ -45,6 +45,30 @@
       },
       "revId": "4e3ae77d5499d275999b390754b17ce150952966",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a63215eb_5bb48f86",
+        "filename": "platform/ext/target/arm/rse/common/scripts/modules/provisioning_config.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-06-10T12:26:08Z",
+      "side": 1,
+      "message": "We could, but it\u0027s nice to add helper functions to the python class as well. It also adds some scope for expansion of the class for new functionality (unsure what that might be at the moment). It should still be pretty easy to inspect the value if you want to, but you would just need to unpickle it first",
+      "parentUuid": "67b9cca0_33905036",
+      "range": {
+        "startLine": 403,
+        "startChar": 94,
+        "endLine": 403,
+        "endChar": 115
+      },
+      "revId": "4e3ae77d5499d275999b390754b17ce150952966",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
