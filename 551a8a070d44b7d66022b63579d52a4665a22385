@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abde9e60_4954a73c",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_fih.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-06-10T14:24:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34e86904_7cf804d9",
+      "revId": "551a8a070d44b7d66022b63579d52a4665a22385",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "027ca5f5_b9824bb1",
@@ -35,6 +53,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d8b7124_01a198f8",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_fih.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-06-10T14:24:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "027ca5f5_b9824bb1",
+      "revId": "551a8a070d44b7d66022b63579d52a4665a22385",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "780dfad9_8affa731",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-06-09T14:01:03Z",
       "side": 1,
       "message": "Variable assignment should not be done inside a condition.",
+      "revId": "551a8a070d44b7d66022b63579d52a4665a22385",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d274300_c75eb43b",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_fih.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-06-10T14:24:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "780dfad9_8affa731",
       "revId": "551a8a070d44b7d66022b63579d52a4665a22385",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
