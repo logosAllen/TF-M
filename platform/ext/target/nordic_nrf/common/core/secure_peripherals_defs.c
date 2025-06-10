@@ -21,6 +21,7 @@
 #include "utilities.h"
 #include "region.h"
 #include "array.h"
+#include <nrfx.h>
 
 #if TFM_PERIPHERAL_DCNF_SECURE
 struct platform_data_t tfm_peripheral_dcnf = {
@@ -665,3 +666,4 @@ struct platform_data_t tfm_peripheral_gpiote30 = {
     NRF_GPIOTE30_S_BASE + (sizeof(NRF_GPIOTE_Type) - 1),
 };
 #endif
+
