@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fbf7775_220fbcfa",
+        "filename": "platform/ns/toolchain_ns_GNUARM.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-06-10T16:36:29Z",
+      "side": 1,
+      "message": "A suggestion that we could query the compiler to determine which MCPUs it supports instead of hardcoding this into the toolchain file",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 48
+      },
+      "revId": "b174a4b5a056839d7183117cc022c9a5b7189ca2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9146c85f_991e29c9",
+        "filename": "platform/ns/toolchain_ns_GNUARM.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-06-10T16:36:29Z",
+      "side": 1,
+      "message": "I think this should be kept as a separate `add_custom_command` and `add_custom_target`, otherwise CMake will run this command on every build, even if nothing has changed",
+      "range": {
+        "startLine": 186,
+        "startChar": 4,
+        "endLine": 191,
+        "endChar": 0
+      },
+      "revId": "b174a4b5a056839d7183117cc022c9a5b7189ca2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c14ec1e_271977ed",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-06-10T16:36:29Z",
+      "side": 1,
+      "message": "Same here",
+      "range": {
+        "startLine": 184,
+        "startChar": 4,
+        "endLine": 188,
+        "endChar": 90
+      },
+      "revId": "b174a4b5a056839d7183117cc022c9a5b7189ca2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}

@@ -3,6 +3,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00dd70f4_d2e7b52c",
+        "filename": "bl1/bl1_2/CMakeLists.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-06-10T16:36:29Z",
+      "side": 0,
+      "message": "I think we should keep this given that we pass it to the `--bl2_bin` argument below",
+      "range": {
+        "startLine": 115,
+        "startChar": 3,
+        "endLine": 115,
+        "endChar": 43
+      },
+      "revId": "2a5b75a3b8af237c52fee8236dcb6b7bc62b8364",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a217f1ae_6efeacf6",
+        "filename": "cmake/spe-CMakeLists.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-06-10T16:36:29Z",
+      "side": 0,
+      "message": "Again we use this in the arguments below, we can probably remove the `${NS_TARGET_NAME}_bin` though as we don\u0027t use that but I don\u0027t see any harm in it",
+      "range": {
+        "startLine": 218,
+        "startChar": 42,
+        "endLine": 218,
+        "endChar": 100
+      },
+      "revId": "2a5b75a3b8af237c52fee8236dcb6b7bc62b8364",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ed47840_3d8c5c82",
+        "filename": "platform/ext/target/arm/rse/common/ns/common.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-06-10T16:36:29Z",
+      "side": 0,
+      "message": "Same here, we explicitly use this below so should depend on it",
+      "range": {
+        "startLine": 79,
+        "startChar": 16,
+        "endLine": 79,
+        "endChar": 74
+      },
+      "revId": "2a5b75a3b8af237c52fee8236dcb6b7bc62b8364",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cecac64c_313e90bf",
         "filename": "toolchain_GNUARM.cmake",
         "patchSetId": 1
