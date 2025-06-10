@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad478fec_e4b5fc46",
+        "filename": "bl2/ext/mcuboot/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-06-10T14:12:02Z",
+      "side": 1,
+      "message": "This should be gated behind PLATFORM_DEFAULT_ROTPK as well, so that platforms can avoid this if they want to",
+      "range": {
+        "startLine": 84,
+        "startChar": 8,
+        "endLine": 84,
+        "endChar": 124
+      },
+      "revId": "ddd9c96fca23ee3b688cf8de32a3cd071e63c1f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f83c786_6ae57475",
+        "filename": "bl2/ext/mcuboot/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-06-10T14:12:02Z",
+      "side": 1,
+      "message": "I don\u0027t think we want to be auto-generating keys - I think the default for this feature should be to sign the TF-M S image with the NS key (rotpk_1). Anything further can be handled by the platform",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 2
+      },
+      "revId": "ddd9c96fca23ee3b688cf8de32a3cd071e63c1f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "520d7207_7b827d4f",
+        "filename": "bl2/ext/mcuboot/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-06-10T14:12:02Z",
+      "side": 1,
+      "message": "Actually I think we can get rid of TFM_S_KEY_ID_2 and just use TFM_NS_KEY_ID here (gated behind PLATFORM_DEFAULT_ROTPK still)",
+      "range": {
+        "startLine": 250,
+        "startChar": 61,
+        "endLine": 250,
+        "endChar": 75
+      },
+      "revId": "ddd9c96fca23ee3b688cf8de32a3cd071e63c1f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2c63e7f_a0fd5bb4",
+        "filename": "bl2/ext/mcuboot/keys.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-06-10T14:12:02Z",
+      "side": 1,
+      "message": "To align with the other sig schemes, this should be using TFM_S_KEY_ID as well. Same for Image 3",
+      "range": {
+        "startLine": 651,
+        "startChar": 20,
+        "endLine": 651,
+        "endChar": 34
+      },
+      "revId": "ddd9c96fca23ee3b688cf8de32a3cd071e63c1f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98fbf883_f8e00b82",
+        "filename": "bl2/ext/mcuboot/mcuboot_default_config.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-06-10T14:12:02Z",
+      "side": 1,
+      "message": "Then we can remove this as well",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 28
+      },
+      "revId": "ddd9c96fca23ee3b688cf8de32a3cd071e63c1f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fedd8418_b887dac8",
+        "filename": "bl2/src/provisioning.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-06-10T14:12:02Z",
+      "side": 1,
+      "message": "Then we can skip this as well",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 2
+      },
+      "revId": "ddd9c96fca23ee3b688cf8de32a3cd071e63c1f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
