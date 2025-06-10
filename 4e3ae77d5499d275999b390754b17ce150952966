@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f68dc39_b27eea0c",
+        "filename": "platform/ext/target/arm/rse/common/scripts/create_combined_provisioning_bundle.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-06-10T11:25:46Z",
+      "side": 1,
+      "message": "Could likely remove one of these two",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 2
+      },
+      "revId": "4e3ae77d5499d275999b390754b17ce150952966",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67b9cca0_33905036",
+        "filename": "platform/ext/target/arm/rse/common/scripts/modules/provisioning_config.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-06-10T11:25:46Z",
+      "side": 1,
+      "message": "I think potentially we could just export the routing table as a pure bytes object, since those are easier to externally inspect, as long as there\u0027s no need to embed functions along with the table (which is where pickle objects are useful).",
+      "range": {
+        "startLine": 403,
+        "startChar": 94,
+        "endLine": 403,
+        "endChar": 115
+      },
+      "revId": "4e3ae77d5499d275999b390754b17ce150952966",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
