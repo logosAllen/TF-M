@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c484ae7_fc795dc5",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bundle/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-06-10T14:50:23Z",
+      "side": 1,
+      "message": "I\u0027m generally not a fan of cmake functions - given the lack of types they tend to end up being really quite hard to use, particularly when the have this many arguments\n\nThe blob code is however pretty huge, so maybe it makes sense in this case. Possibly some comments in the calls would be useful.",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 2
+      },
+      "revId": "a39afbba782d1593a7d7aae9e90ab44b7de767a2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
