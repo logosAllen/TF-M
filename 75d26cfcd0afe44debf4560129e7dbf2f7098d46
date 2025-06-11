@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47205b63_26df05c0",
+        "filename": "bl2/ext/mcuboot/mcuboot_default_config.cmake",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2025-06-11T09:03:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fd5dab95_9aef32c8",
+      "range": {
+        "startLine": 62,
+        "startChar": 8,
+        "endLine": 62,
+        "endChar": 32
+      },
+      "revId": "75d26cfcd0afe44debf4560129e7dbf2f7098d46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c0d370b_c829ac6f",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-06-10T14:28:48Z",
       "side": 1,
       "message": "Again, I think this can be removed",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 2
+      },
+      "revId": "75d26cfcd0afe44debf4560129e7dbf2f7098d46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7715da82_da0a0906",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bundle/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2025-06-11T09:03:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1c0d370b_c829ac6f",
       "range": {
         "startLine": 224,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dde5196_35001052",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bundle/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2025-06-11T09:03:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5c6962ed_2cb6b659",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 2
+      },
+      "revId": "75d26cfcd0afe44debf4560129e7dbf2f7098d46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a878bf1_68de979c",
@@ -93,6 +165,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff1370ff_adff5237",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bundle/CMakeLists.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2025-06-11T09:03:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1a878bf1_68de979c",
+      "range": {
+        "startLine": 340,
+        "startChar": 0,
+        "endLine": 340,
+        "endChar": 2
+      },
+      "revId": "75d26cfcd0afe44debf4560129e7dbf2f7098d46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1129261f_d31d53e7",
@@ -106,6 +202,30 @@
       "writtenOn": "2025-06-10T14:28:48Z",
       "side": 1,
       "message": "I think this is no-longer needed. In this case we can instead alter the `id \u003d\u003d 1` check",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 2
+      },
+      "revId": "75d26cfcd0afe44debf4560129e7dbf2f7098d46",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2da12e59_2da984b9",
+        "filename": "platform/ext/target/arm/rse/common/subplatform_pal_default_config/rse_rotpk_config.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2025-06-11T09:03:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1129261f_d31d53e7",
       "range": {
         "startLine": 54,
         "startChar": 0,
