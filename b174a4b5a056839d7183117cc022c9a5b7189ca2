@@ -237,6 +237,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb9e6a69_e15bba0c",
+        "filename": "platform/ns/toolchain_ns_GNUARM.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-06-11T12:24:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "384f97a7_cf31242d",
+      "range": {
+        "startLine": 186,
+        "startChar": 4,
+        "endLine": 191,
+        "endChar": 0
+      },
+      "revId": "b174a4b5a056839d7183117cc022c9a5b7189ca2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c14ec1e_271977ed",
@@ -274,6 +298,30 @@
       "side": 1,
       "message": "ditto",
       "parentUuid": "2c14ec1e_271977ed",
+      "range": {
+        "startLine": 184,
+        "startChar": 4,
+        "endLine": 188,
+        "endChar": 90
+      },
+      "revId": "b174a4b5a056839d7183117cc022c9a5b7189ca2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "844082f9_272e3088",
+        "filename": "toolchain_GNUARM.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-06-11T12:24:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6693b364_7fd80772",
       "range": {
         "startLine": 184,
         "startChar": 4,
