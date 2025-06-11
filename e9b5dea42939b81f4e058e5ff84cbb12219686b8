@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4577f8db_9a59dabe",
+        "filename": "bl1/bl1_2/scripts/create_bl2_img.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-06-11T14:52:36Z",
+      "side": 1,
+      "message": "With the new packaging scheme all scripts should have an entry point in pyproject.toml. In that case, when we `pip install` the project in a `.venv`, an execution script with the required permissions will be generated. Hence, there won\u0027t be a need to set permissions individually for any script. \n\nThis patch set does not add entry point for all the scripts in TF-M and I believe they can be added gradually as we switch our CMakelists.txt to use entry points rather than abs paths.",
+      "parentUuid": "cc166b6d_3719a86e",
+      "revId": "e9b5dea42939b81f4e058e5ff84cbb12219686b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "518cc0b1_20b86f43",
         "filename": "platform/ext/target/arm/rse/common/scripts/create_blob_message.py",
         "patchSetId": 2
@@ -31,6 +49,30 @@
       "writtenOn": "2025-05-15T14:57:54Z",
       "side": 1,
       "message": "Do we have some guidance on how to import modules when writing new python scripts for the project? I.e. a document, or a section in a document, that describes the idiomatic way of writing/adding a python scripts correctly following the infrastructure we set here. If we don\u0027t have it, it\u0027s a good idea to write one as part of this patch,",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 31
+      },
+      "revId": "e9b5dea42939b81f4e058e5ff84cbb12219686b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "235cf0ea_f05b7c24",
+        "filename": "platform/ext/target/arm/rse/common/scripts/create_blob_message.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-06-11T14:52:36Z",
+      "side": 1,
+      "message": "I don\u0027t see a necessity for import guidelines as what we\u0027re currently doing is pretty standard. I do see value in having python coding guidelines however that will require us spending some time to make the existing scripts consistent with the agreed upon guidelines",
+      "parentUuid": "518cc0b1_20b86f43",
       "range": {
         "startLine": 12,
         "startChar": 0,
