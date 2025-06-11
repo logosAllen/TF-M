@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6297a54_c36eb047",
+        "filename": "platform/ext/target/arm/rse/common/bl1/boot_hal_bl1_1.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001326
+      },
+      "writtenOn": "2025-06-11T12:10:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe8f355f_7417af78",
+      "revId": "0bd74364da5fc892de966b6b4dacf8c0a88461dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b51c46e_2826323d",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-06-11T12:07:45Z",
       "side": 1,
       "message": "ATUROBA needs to be set before enabling the ATU regions, so these shall be put before atu_initialize_region. Here and in the other file.",
+      "revId": "0bd74364da5fc892de966b6b4dacf8c0a88461dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c28b4453_a208466b",
+        "filename": "platform/ext/target/arm/rse/common/bl1/boot_hal_bl1_1.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001326
+      },
+      "writtenOn": "2025-06-11T12:10:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b51c46e_2826323d",
       "revId": "0bd74364da5fc892de966b6b4dacf8c0a88461dd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
