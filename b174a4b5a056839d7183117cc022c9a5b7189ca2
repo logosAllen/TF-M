@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "92cf2948_76ea24bf",
+        "filename": "cmake/mcpu_features.cmake",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-06-11T09:47:02Z",
+      "side": 1,
+      "message": "Looking at what we currently do it seems that we only pass the one with all of the architectural features (for RSE for example we pass `-mcpu\u003dcortex-m55+nofp+nomve+nomve.fp`)",
+      "parentUuid": "6e96e665_1242b1f3",
+      "revId": "b174a4b5a056839d7183117cc022c9a5b7189ca2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7fbf7775_220fbcfa",
         "filename": "platform/ns/toolchain_ns_GNUARM.cmake",
         "patchSetId": 9
