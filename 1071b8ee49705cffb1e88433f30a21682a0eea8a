@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0985189_b3add137",
+        "filename": "platform/ext/target/arm/rse/common/scripts/create_cm_provisioning_bundle.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-06-12T12:57:34Z",
+      "side": 1,
+      "message": "Can we leave this defined above `main` as it makes more logical sense to me to have it declared before it\u0027s used",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 3
+      },
+      "revId": "1071b8ee49705cffb1e88433f30a21682a0eea8a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33ed636e_904741d4",
+        "filename": "pyproject.toml",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-06-12T12:57:34Z",
+      "side": 1,
+      "message": "Can we separate these out into some sort of platform specific definition? It doesn\u0027t feel right for these to be defined globally as they are only designed to be used by RSE",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 0
+      },
+      "revId": "1071b8ee49705cffb1e88433f30a21682a0eea8a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
