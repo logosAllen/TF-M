@@ -129,6 +129,30 @@
       },
       "revId": "e9b5dea42939b81f4e058e5ff84cbb12219686b8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ee275dc_31b55518",
+        "filename": "platform/ext/target/arm/rse/common/scripts/create_blob_message.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-06-13T13:24:40Z",
+      "side": 1,
+      "message": "I\u0027ve added python scripting and module docs as part of the other commit in the relation chain https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/38358/6/docs/contributing/python_scripting.rst\n\nResolving this thread, happy to discuss this in the other review.",
+      "parentUuid": "5bbb35e8_70dfc73a",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 31
+      },
+      "revId": "e9b5dea42939b81f4e058e5ff84cbb12219686b8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
