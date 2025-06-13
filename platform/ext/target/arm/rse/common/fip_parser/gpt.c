@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022-2023, Arm Limited. All rights reserved.
+ * Copyright (c) 2022-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -78,7 +78,7 @@ enum tfm_plat_err_t gpt_get_list_entry_by_name(uint32_t list_base, uint32_t list
         sizeof(uint16_t),
         sizeof(uint32_t),
     };
-    size_t data_width = data_width_byte[DriverCapabilities.data_width];
+    size_t data_width = data_width_byte[DriverCapabilities.data_width], gpt_maxlen;
     int rc;
     uint64_t idx;
 
@@ -105,8 +105,10 @@ enum tfm_plat_err_t gpt_get_list_entry_by_name(uint32_t list_base, uint32_t list
             return TFM_PLAT_ERR_GPT_ENTRY_INVALID_READ;
         }
 
+        gpt_maxlen = gpt_maxlen = (list_entry_size - offsetof(gpt_entry_t, name)) /
+             sizeof(((gpt_entry_t *)0)->name[0]);
         if (gpt_strncmp(entry->name,
-                        list_entry_size - offsetof(gpt_entry_t, name),
+                        gpt_maxlen,
                         name, name_size) == TFM_PLAT_ERR_SUCCESS) {
             return TFM_PLAT_ERR_SUCCESS;
         }
