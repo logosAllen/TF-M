@@ -5,6 +5,7 @@
  *
  */
 
+#include <string.h>
 
 #include "cc3xx_test_ecc.h"
 #include "cc3xx_ec.h"
