@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ccfe9f59_99d9c4bd",
+        "filename": "interface/src/multi_core/tfm_ns_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-06-13T08:47:28Z",
+      "side": 1,
+      "message": "Thanks, I see your point.\nIt could be a good idea, but only till the point where the sequence is preserved across the two. if not, then we end up with duplication in either side, which is the main motivation of this change.\nI imagine we need to pay a price somewhere :)\n\nPersonally, I prefer to keep the mailbox_set_queue_ptr(), it\u0027s simple and does what it says on the tin, so not really an overkill IMO.\nNot a strong opinion either way, so happy to go with your suggestion if you feel is definitely a better choice.",
+      "parentUuid": "489a7a01_86e77866",
+      "revId": "00e05c3893f522b21ccfc79bbba4de501ab68de9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "749801a1_a82c88d7",
         "filename": "interface/src/multi_core/tfm_ns_mailbox.c",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2025-06-12T21:29:54Z",
       "side": 1,
       "message": "Keep the newline?",
+      "revId": "00e05c3893f522b21ccfc79bbba4de501ab68de9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5123a463_e4ee2bd1",
+        "filename": "interface/src/multi_core/tfm_ns_mailbox.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-06-13T08:47:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "749801a1_a82c88d7",
       "revId": "00e05c3893f522b21ccfc79bbba4de501ab68de9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
