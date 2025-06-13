@@ -39,6 +39,30 @@
       },
       "revId": "8659f47d4be9bdd4a17af29ca5871874e49b97fa",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f82e018a_c22eb017",
+        "filename": "platform/ext/target/arm/rse/common/bl1/boot_hal_bl1_1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-06-13T08:55:28Z",
+      "side": 1,
+      "message": "Sure, good point. Only gotcha with that is I would need to move the `LOGGING_ENABLED` macro definition before the includes which feels a bit messy",
+      "parentUuid": "6a2cf31c_c920f973",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 27
+      },
+      "revId": "8659f47d4be9bdd4a17af29ca5871874e49b97fa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
