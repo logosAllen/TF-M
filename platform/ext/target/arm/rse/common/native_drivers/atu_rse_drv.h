@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021-2024 Arm Limited. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -46,9 +46,9 @@ enum atu_error_t {
     ATU_ERR_INIT_REGION_INVALID_ADDRESS,
     ATU_ERR_INIT_REGION_INVALID_ARG,
     ATU_ERR_UNINIT_REGION_INVALID_ARG,
-    /* Slot allocation related error*/
+    /* Slot allocation related error */
     ATU_ERR_SLOT_NOT_AVAIL,
-    /* Memory allocation related error*/
+    /* Memory allocation related error */
     ATU_ERR_MEM_INIT,
     ATU_ERR_MEM_SEC_TYPE,
     ATU_ERR_MEM_SIZE_NOT_AVAILABLE,
@@ -59,7 +59,7 @@ enum atu_error_t {
     /* Static configuration */
     ATU_ERR_STAT_CFG_OVRLP,
     ATU_ERR_STAT_CFG_COUNT,
-    /* Unknown Error scenario*/
+    /* Unknown Error scenario */
     ATU_ERR_UNKNWON,
     ATU_ERR_FORCE_UINT_SIZE = UINT_MAX,
 };
@@ -545,7 +545,7 @@ enum atu_error_t atu_uninitialize_region(struct atu_dev_t *dev, uint8_t region);
  *
  * @param[in] dev       Pointer to the ATU hardware base register address
  *
- * @return atu_error_t- On success ATU_ERR_NONE is returned, On failure
+ * @return atu_error_t  On success ATU_ERR_NONE is returned, On failure
  *                      appropriate error code is returned
  */
 enum atu_error_t atu_drv_init(struct atu_dev_t* dev);
@@ -555,7 +555,7 @@ enum atu_error_t atu_drv_init(struct atu_dev_t* dev);
  *
  * @param[in] addr_req  Pointer with address request info
  *
- * @return atu_error_t- On success, ATU_ERR_NONE is returned.
+ * @return atu_error_t  On success, ATU_ERR_NONE is returned.
  *                      On failure, appropriate error code is returned.
  */
 enum atu_error_t atu_map_addr(struct atu_region_map_t* addr_req);
@@ -565,7 +565,7 @@ enum atu_error_t atu_map_addr(struct atu_region_map_t* addr_req);
  *
  * @param[in] log_addr  corresponding Logical address to release the mapping
  *
- * @return atu_error_t- On success, ATU_ERR_NONE is returned.
+ * @return atu_error_t  On success, ATU_ERR_NONE is returned.
  *                      On failure, appropriate error code is returned.
  */
 enum atu_error_t atu_free_addr(uint32_t log_addr);
@@ -573,7 +573,7 @@ enum atu_error_t atu_free_addr(uint32_t log_addr);
 /********************************************************************************
  * @brief API to De-initialize the ATU driver
  *
- * @return atu_error_t- On success, ATU_ERR_NONE is returned.
+ * @return atu_error_t  On success, ATU_ERR_NONE is returned.
  *                      On failure, appropriate error code is returned.
  */
 enum atu_error_t atu_drv_deinit(void);
