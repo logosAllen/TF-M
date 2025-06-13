@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a86b4c20_145d4cc1",
+        "filename": "platform/ext/target/arm/rse/common/scripts/create_cm_provisioning_bundle.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-06-13T08:46:48Z",
+      "side": 1,
+      "message": "Can you change the other instances of this as well?",
+      "parentUuid": "b40af897_1c35c9aa",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 3
+      },
+      "revId": "1071b8ee49705cffb1e88433f30a21682a0eea8a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "33ed636e_904741d4",
         "filename": "pyproject.toml",
         "patchSetId": 5
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Given the existing structure of the project, I found this to be the most convenient way to setup namespace packages. I could potentially setup multiple pyproject.toml for each platform, but that\u0027ll require individually installing packages for each of them",
       "parentUuid": "33ed636e_904741d4",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 0
+      },
+      "revId": "1071b8ee49705cffb1e88433f30a21682a0eea8a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1048feb4_943827a3",
+        "filename": "pyproject.toml",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-06-13T08:46:48Z",
+      "side": 1,
+      "message": "Fair enough, I suppose they\u0027re still namespaced to RSE so should be pretty clear what they\u0027re for. Dropping",
+      "parentUuid": "2cc261b7_d569aeae",
       "range": {
         "startLine": 51,
         "startChar": 0,
