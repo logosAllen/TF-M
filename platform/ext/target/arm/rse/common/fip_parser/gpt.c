@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022-2023, Arm Limited. All rights reserved.
+ * Copyright (c) 2022-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -18,12 +18,12 @@ extern ARM_DRIVER_FLASH FLASH_DEV_NAME;
  * are always labelled using ANSI characters, so this function compares the
  * digits of the UTF-16LE string to an ANSI string.
  */
-static enum tfm_plat_err_t gpt_strncmp(uint16_t *gpt_str, size_t gpt_maxlen,
+static enum tfm_plat_err_t gpt_strncmp(uint16_t *gpt_str, size_t gpt_maxlen_bytes,
                                        uint8_t *str, size_t str_len)
 {
     size_t idx;
 
-    if (str_len > gpt_maxlen) {
+    if (str_len > gpt_maxlen_bytes / sizeof(uint16_t)) {
         return TFM_PLAT_ERR_GPT_STRNCMP_INVALID_INPUT;
     }
 
