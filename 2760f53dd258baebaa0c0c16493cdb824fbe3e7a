@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4657164a_272f734f",
+        "filename": ".gitignore",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-06-13T13:20:37Z",
+      "side": 1,
+      "message": "The install path is personal preference. This change is for users looking to setup virtual env in to root of TF-M and use UV (UV sets up virtual env as .venv by default). Also, Virtual env directory is conventionally called .venv or venv in the project directory https://docs.python.org/3/library/venv.html",
+      "parentUuid": "20a12fc4_4433a567",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 5
+      },
+      "revId": "2760f53dd258baebaa0c0c16493cdb824fbe3e7a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11712263_18e23044",
@@ -77,6 +101,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "053a7061_17a20ee8",
+        "filename": ".gitignore",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-06-13T13:20:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5b638e0_90a4f34a",
+      "revId": "2760f53dd258baebaa0c0c16493cdb824fbe3e7a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "512d238b_903ad898",
@@ -90,6 +132,24 @@
       "writtenOn": "2025-06-12T12:53:13Z",
       "side": 1,
       "message": "Can we not get rid of the requirements.txt files as part of this?",
+      "revId": "2760f53dd258baebaa0c0c16493cdb824fbe3e7a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d58f9c8_bd35b4b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-06-13T13:20:37Z",
+      "side": 1,
+      "message": "I believe the CI still uses the requirements.txt. Once CI is venv friendly, we can drop requirements.txt",
+      "parentUuid": "512d238b_903ad898",
       "revId": "2760f53dd258baebaa0c0c16493cdb824fbe3e7a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
