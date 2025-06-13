@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021-2023 Arm Limited. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -80,7 +80,7 @@ struct _atu_reg_map_t {
 };
 
 /*
- * Global variable to hold the ATU hardware Base address internally for ATU driver
+ * Static variable to hold the ATU hardware Base address internally for ATU driver
  */
 static struct atu_dev_t* G_ATU_DEV = NULL;
 
@@ -117,7 +117,7 @@ static enum atu_error_t _set_bus_attribute(struct atu_dev_t* dev,
  * @param[in] val       Out bus attribute value
  * @param[in] region    ATU Region number
  *
- * @return atu_error_t- On success, ATU_ERR_NONE is returned.
+ * @return atu_error_t  On success, ATU_ERR_NONE is returned.
  *                      On failure, appropriate error code is returned.
  *
  */
@@ -131,7 +131,7 @@ static enum atu_error_t _set_bus_attribute_all(struct atu_dev_t* dev, uint32_t v
         return err;
     }
 
-    p_atu->aturoba[region] = (val && ATU_REGION_ROBA_MASK);
+    p_atu->aturoba[region] = (val & ATU_REGION_ROBA_MASK);
 
     return ATU_ERR_NONE;
 }
@@ -174,7 +174,7 @@ static enum atu_log_type_t get_sec_type(uint32_t out_bus_attr)
  *
  * @param[in] dev       Pointer to ATU device structure
  *
- * @return atu_error_t- On success, ATU_ERR_NONE is returned.
+ * @return atu_error_t  On success, ATU_ERR_NONE is returned.
  *                      On failure, appropriate error code is returned.
  *
  */
@@ -217,7 +217,7 @@ static enum atu_error_t atu_dyn_cfg_init(struct atu_dev_t *dev)
  * @param[in] region    Pointer to region list
  * @param[in] reg_count Number of regions in the list
  *
- * @return atu_error_t- On success, ATU_ERR_NONE is returned.
+ * @return atu_error_t  On success, ATU_ERR_NONE is returned.
  *                      On failure, appropriate error code is returned.
  *
  */
@@ -277,7 +277,7 @@ static enum atu_error_t atu_check_addr_overlap(const struct atu_region_map_t *re
  *
  * @param[in] dev       Pointer to ATU device structure
  *
- * @return atu_error_t- On success, ATU_ERR_NONE is returned.
+ * @return atu_error_t  On success, ATU_ERR_NONE is returned.
  *                      On failure, appropriate error code is returned.
  *
  */
@@ -303,7 +303,7 @@ static enum atu_error_t atu_static_cfg_init(struct atu_dev_t *dev, const struct 
             break;
         }
 
-        for(idx =0; idx < stat_count; idx++) {
+        for(idx = 0; idx < stat_count; idx++) {
             /*
              * Pass each entry of static configuration to ATU intialize
              */
@@ -315,12 +315,12 @@ static enum atu_error_t atu_static_cfg_init(struct atu_dev_t *dev, const struct 
 
             ret_sts = _set_bus_attribute_all(dev, ptr_reg[idx].out_bus_attr, (idx + ATU_STATIC_SLOT_START));
 
-            if(ATU_ERR_NONE !=ret_sts) {
+            if(ATU_ERR_NONE != ret_sts) {
                 break;
             }
 
         }
-    } while(0);
+    } while (0);
 
     return ret_sts;
 }
@@ -329,7 +329,7 @@ static enum atu_error_t atu_static_cfg_init(struct atu_dev_t *dev, const struct 
  * @brief API to perform static configuration De Initialization. Un-Initialize the ATU hardware
  *      based on the static region count
  *
- * @return atu_error_t- On success, ATU_ERR_NONE is returned.
+ * @return atu_error_t  On success, ATU_ERR_NONE is returned.
  *                      On failure, appropriate error code is returned.
  *
  */
@@ -345,7 +345,7 @@ static enum atu_error_t atu_static_cfg_deinit()
             break;
         }
 
-        for(idx =0; idx < atu_stat_count; idx++) {
+        for(idx = 0; idx < atu_stat_count; idx++) {
             /*
              * Pass each entry of static configuration to ATU unintialize
              */
@@ -355,7 +355,7 @@ static enum atu_error_t atu_static_cfg_deinit()
                 break;
             }
         }
-    } while(0);
+    } while (0);
 
     return ret_sts;
 }
@@ -638,24 +638,24 @@ enum atu_error_t atu_uninitialize_region(struct atu_dev_t *dev, uint8_t region)
  *
  * @param[in] dev       Pointer to the ATU hardware base register address
  *
- * @return atu_error_t- On success, ATU_ERR_NONE is returned.
+ * @return atu_error_t  On success, ATU_ERR_NONE is returned.
  *                      On failure, appropriate error code is returned.
  */
 enum atu_error_t atu_drv_init(struct atu_dev_t *dev)
 {
     enum atu_error_t ret_sts = ATU_ERR_NONE;
 
-    do{
+    do {
         if (dev == NULL) {
             ret_sts = ATU_ERR_INIT_REGION_INVALID_ARG;
             break;
         }
-        else {
-            /* Store the ATU base address in the global data structure
-             * for the ATU driver
-             */
-            G_ATU_DEV = dev;
-        }
+
+        /* Store the ATU base address in the global data structure
+         * for the ATU driver
+         */
+        G_ATU_DEV = dev;
+
 #if (defined ATU_STATIC_SLOT_COUNT) && (ATU_STATIC_SLOT_COUNT > 0)
         /*
          * STATIC configuration Initialization
@@ -676,7 +676,7 @@ enum atu_error_t atu_drv_init(struct atu_dev_t *dev)
         ret_sts = atu_dyn_cfg_init(dev);
 
 #endif
-    }while(0);
+    } while (0);
 
     return ret_sts;
 }
@@ -684,14 +684,14 @@ enum atu_error_t atu_drv_init(struct atu_dev_t *dev)
 /********************************************************************************
  * @brief API to De-initialize the ATU driver
  *
- * @return atu_error_t- On success, ATU_ERR_NONE is returned.
+ * @return atu_error_t  On success, ATU_ERR_NONE is returned.
  *                      On failure, appropriate error code is returned.
  */
 enum atu_error_t atu_drv_deinit(void)
 {
     enum atu_error_t ret_sts = ATU_ERR_NONE;
 
-    do{
+    do {
 
 #if (defined ATU_STATIC_SLOT_COUNT) && (ATU_STATIC_SLOT_COUNT > 0)
         /*
@@ -713,13 +713,14 @@ enum atu_error_t atu_drv_deinit(void)
         ret_sts = atu_resource_deinit();
 #endif
 
-        /* Clear the ATU base address in the global data structure
+        /*
+         * Clear the ATU base address in the global data structure
          * for the ATU driver
          */
 
         G_ATU_DEV = NULL;
 
-    }while(0);
+    } while (0);
 
     return ret_sts;
 }
@@ -730,7 +731,7 @@ enum atu_error_t atu_drv_deinit(void)
  *
  * @param[in] addr_req  Pointer with address request info
  *
- * @return atu_error_t- On success, ATU_ERR_NONE is returned.
+ * @return atu_error_t  On success, ATU_ERR_NONE is returned.
  *                      On failure, appropriate error code is returned.
  */
 enum atu_error_t atu_map_addr(struct atu_region_map_t* addr_req)
@@ -758,8 +759,8 @@ enum atu_error_t atu_map_addr(struct atu_region_map_t* addr_req)
      *  - Initialize the region to the ATU hardware
      */
 
-    uint32_t log_addr=0, page_aligned_size =0;
-    uint8_t dyn_slot_idx=0;
+    uint32_t log_addr = 0, page_aligned_size = 0;
+    uint8_t dyn_slot_idx = 0;
     enum atu_error_t ret_sts = ATU_ERR_UNKNWON;
     enum atu_log_type_t sec_type = ATU_LOG_ADDR_TYPE_MAX;
     struct atu_region_map_t dyn_cfg = {0};
@@ -787,7 +788,7 @@ enum atu_error_t atu_map_addr(struct atu_region_map_t* addr_req)
         }
 
         ret_sts = atu_slot_alloc(&dyn_slot_idx);
-        if(ATU_ERR_NONE !=ret_sts) {
+        if(ATU_ERR_NONE != ret_sts) {
             break;
         }
 
@@ -798,7 +799,7 @@ enum atu_error_t atu_map_addr(struct atu_region_map_t* addr_req)
 
         ret_sts = atu_mem_alloc_addr(addr_req->size, dyn_slot_idx, sec_type, &log_addr, &page_aligned_size);
 
-        if(ATU_ERR_NONE !=ret_sts) {
+        if(ATU_ERR_NONE != ret_sts) {
             /*
              * Release the blocked ATU slot, if the subsequent memory allocation step failed
              */
@@ -809,7 +810,7 @@ enum atu_error_t atu_map_addr(struct atu_region_map_t* addr_req)
         addr_req->log_addr = log_addr;
         addr_req->region_idx = (ATU_DYN_SLOT_START + dyn_slot_idx);
         ret_sts = atu_initialize_region(G_ATU_DEV, addr_req->region_idx, addr_req->log_addr, addr_req->phys_addr, page_aligned_size);
-        if(ATU_ERR_NONE !=ret_sts) {
+        if(ATU_ERR_NONE != ret_sts) {
             /*
              * Release the blocked ATU slot, if the atu initialize step failed
              */
@@ -818,7 +819,7 @@ enum atu_error_t atu_map_addr(struct atu_region_map_t* addr_req)
         }
 
         ret_sts = _set_bus_attribute_all(G_ATU_DEV, addr_req->out_bus_attr, addr_req->region_idx);
-        if(ATU_ERR_NONE !=ret_sts) {
+        if(ATU_ERR_NONE != ret_sts) {
             break;
         }
 
@@ -840,7 +841,7 @@ enum atu_error_t atu_map_addr(struct atu_region_map_t* addr_req)
  *
  * @param[in] log_addr  corresponding Logical address to release the mapping
  *
- * @return atu_error_t- On success, ATU_ERR_NONE is returned.
+ * @return atu_error_t  On success, ATU_ERR_NONE is returned.
  *                      On failure, appropriate error code is returned.
  */
 enum atu_error_t atu_free_addr(uint32_t log_addr)
