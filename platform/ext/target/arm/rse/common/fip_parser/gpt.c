@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022-2023, Arm Limited. All rights reserved.
+ * Copyright (c) 2022-2025, Arm Limited. All rights reserved.
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -106,7 +106,7 @@ enum tfm_plat_err_t gpt_get_list_entry_by_name(uint32_t list_base, uint32_t list
         }
 
         if (gpt_strncmp(entry->name,
-                        list_entry_size - offsetof(gpt_entry_t, name),
+                        sizeof(((gpt_entry_t*)0)->name) / sizeof(((gpt_entry_t*)0)->name[0]),
                         name, name_size) == TFM_PLAT_ERR_SUCCESS) {
             return TFM_PLAT_ERR_SUCCESS;
         }
