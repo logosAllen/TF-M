@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023-2024, Arm Limited. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -22,10 +22,10 @@ extern const uint8_t atu_stat_count;
 #define ARRAY_SIZE(arr) (sizeof(arr)/sizeof((arr)[0]))
 
 /*
-Referred from platform base address
-Approximately 80 MB of logical address space is used for mapping the Host flash image.
-1 MB of logical address space is used for mapping the RSE COMMS requirement.
-*/
+ * Referred from platform base address
+ * Approximately 80 MB of logical address space is used for mapping the Host flash image.
+ * 1 MB of logical address space is used for mapping the RSE COMMS requirement.
+ */
 
 /* ATU Hardware usage for the platform */
 #define ATU_STATIC_SLOT_START               11

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021-2023 Arm Limited. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -194,7 +194,7 @@ static inline uint32_t get_log_addr_start(enum atu_log_type_t sec_type)
  *
  * @param[in] dev       Pointer to ATU device structure
  *
- * @return atu_error_t- On success, ATU_ERR_NONE is returned.
+ * @return atu_error_t  On success, ATU_ERR_NONE is returned.
  *                      On failure, appropriate error code is returned.
  */
 enum atu_error_t atu_slot_init(struct atu_dev_t* dev)
@@ -223,12 +223,12 @@ enum atu_error_t atu_slot_init(struct atu_dev_t* dev)
  *
  * @param[in] slot_idx      Pointer to store the slot index, if slot is available
  *
- * @return atu_error_t- On success, ATU_ERR_NONE is returned.
+ * @return atu_error_t  On success, ATU_ERR_NONE is returned.
  *                      On failure, appropriate error code is returned.
  */
 enum atu_error_t atu_slot_alloc(uint8_t* slot_idx)
 {
-    uint8_t idx = 0, mask_value=0;
+    uint8_t idx = 0, mask_value = 0;
     uint32_t temp_sts = 0;
     enum atu_error_t ret_sts = ATU_ERR_SLOT_NOT_AVAIL;
     /*
@@ -265,7 +265,7 @@ enum atu_error_t atu_slot_alloc(uint8_t* slot_idx)
  *
  * @param[in] idx       ATU slot index to free
  *
- * @return atu_error_t- On success, ATU_ERR_NONE is returned.
+ * @return atu_error_t  On success, ATU_ERR_NONE is returned.
  *                      On failure, appropriate error code is returned.
  */
 enum atu_error_t atu_slot_free(uint8_t idx)
@@ -317,7 +317,7 @@ enum atu_error_t atu_slot_free(uint8_t idx)
  *
  * @param[in] dev       Pointer to ATU device structure
  *
- * @return atu_error_t- On success, ATU_ERR_NONE is returned.
+ * @return atu_error_t  On success, ATU_ERR_NONE is returned.
  *                      On failure, appropriate error code is returned.
  *
  */
@@ -378,7 +378,7 @@ enum atu_error_t atu_mem_alloc_init(struct atu_dev_t* dev)
  * @param[in] log_addr      Pointer to store the logical address, on successful memory allocation
  * @param[in] aligned_bank_size Pointer to store the aligned memory size, on successful memory allocation
  *
- * @return atu_error_t- On success, ATU_ERR_NONE is returned.
+ * @return atu_error_t  On success, ATU_ERR_NONE is returned.
  *                      On failure, appropriate error code is returned.
  *
  */
@@ -396,10 +396,10 @@ enum atu_error_t atu_mem_alloc_addr(uint32_t req_size, uint8_t slot_idx, enum at
     - Return the logical address
     */
 
-    uint32_t temp_var = 0, bank_offset=0, temp_log_addr = 0, temp_bank_size = 0;
-    uint8_t bank_align_bits = 0, req_bank_idx=0;
+    uint32_t temp_var = 0, bank_offset = 0, temp_log_addr = 0, temp_bank_size = 0;
+    uint8_t bank_align_bits = 0, req_bank_idx = 0;
     enum atu_error_t ret_sts = ATU_ERR_UNKNWON;
-    struct atu_bank_ctx_t* cur_bank=NULL;
+    struct atu_bank_ctx_t* cur_bank = NULL;
 
 
     do {
@@ -449,7 +449,7 @@ enum atu_error_t atu_mem_alloc_addr(uint32_t req_size, uint8_t slot_idx, enum at
  */
 enum atu_map_sts_t atu_check_mapping(struct atu_region_map_t* addr_req)
 {
-    uint8_t idx=0;
+    uint8_t idx = 0;
     uint32_t addr_off = 0;
     uint64_t start_addr_1 = 0, start_addr_2 = 0, end_addr_1 = 0, end_addr_2 = 0;
     enum atu_map_sts_t ret_sts = ATU_MAPPING_NOT_AVAIL;
@@ -477,7 +477,7 @@ enum atu_map_sts_t atu_check_mapping(struct atu_region_map_t* addr_req)
         return ret_sts;
     }
 
-    for(idx =0; idx < ATU_DYN_SLOT_COUNT; idx ++) {
+    for(idx = 0; idx < ATU_DYN_SLOT_COUNT; idx ++) {
 
         if(((dyn_slot_avail_sts >> idx) & 1) == 1){
             continue;
@@ -522,7 +522,7 @@ enum atu_map_sts_t atu_check_mapping(struct atu_region_map_t* addr_req)
  * @param[in] slot_idx      dynamic slot to store the atu configuration
  * @param[in] atu_region    Pointer holding the atu region configuration
  *
- * @return atu_error_t- On success, ATU_ERR_NONE is returned.
+ * @return atu_error_t  On success, ATU_ERR_NONE is returned.
  *                      On failure, appropriate error code is returned.
  *
  */
@@ -542,7 +542,7 @@ enum atu_error_t atu_save_config(uint8_t slot_idx, struct atu_region_map_t* atu_
  *
  * @param[in] slot_idx      dynamic slot index to clear the atu configuration
  *
- * @return atu_error_t- On success, ATU_ERR_NONE is returned.
+ * @return atu_error_t  On success, ATU_ERR_NONE is returned.
  *                      On failure, appropriate error code is returned.
  *
  */
@@ -563,17 +563,17 @@ enum atu_error_t atu_clear_config(uint8_t slot_idx)
  * @param[in] slot_idx      Pointer to store the dynamic slot idx, if we get a logical
  *                          address match
  *
- * @return atu_error_t- On success, ATU_ERR_NONE is returned.
+ * @return atu_error_t  On success, ATU_ERR_NONE is returned.
  *                      On failure, appropriate error code is returned.
  *
  */
 enum atu_error_t get_dyn_cfg_slot_idx(uint32_t log_addr, uint8_t* slot_idx)
 {
-    uint8_t idx=0;
+    uint8_t idx = 0;
     enum atu_error_t ret_sts = ATU_ERR_INVALID_LOGICAL_ADDRESS;
     *slot_idx = 0xFF;
 
-    for(idx =0; idx<ATU_DYN_SLOT_COUNT; idx++) {
+    for(idx = 0; idx < ATU_DYN_SLOT_COUNT; idx++) {
         if ((log_addr >= atu_regions_dyn[idx].log_addr) &&
              (log_addr < (atu_regions_dyn[idx].log_addr + atu_regions_dyn[idx].size))) {
             *slot_idx = idx;
@@ -588,7 +588,7 @@ enum atu_error_t get_dyn_cfg_slot_idx(uint32_t log_addr, uint8_t* slot_idx)
 /********************************************************************************
  * @brief API to de-initialize the data structure for ATU resource allocation
  *
- * @return atu_error_t- ATU_ERR_NONE is returned.
+ * @return atu_error_t  ATU_ERR_NONE is returned.
  */
 enum atu_error_t atu_resource_deinit(void)
 {
