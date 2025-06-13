@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b59f77a2_8242087c",
+        "filename": "docs/contributing/python_scripting.rst",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-06-13T13:45:18Z",
+      "side": 1,
+      "message": "Worth a comment here I think saying that this isn\u0027t recommended for most users as it results in the scripts being copied into the venv and therefore will not be version controlled",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 43
+      },
+      "revId": "ec3feaa06f1058f2527c57ce2177d46afb004368",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
