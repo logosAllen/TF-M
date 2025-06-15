@@ -10,7 +10,10 @@
 #include "psa_manifest/pid.h"
 #include "tfm_plat_crypto_keys.h"
 #include "crypto_library.h"
-#include "mbedtls/memory_buffer_alloc.h"
+
+#if(ITS_ENCRYPTION)
+    #include "mbedtls/memory_buffer_alloc.h"
+#endif
 
 #ifndef TFM_BUILTIN_MAX_KEY_LEN
 #define TFM_BUILTIN_MAX_KEY_LEN (48)
@@ -206,6 +209,7 @@ static psa_status_t builtin_key_copy_to_buffer(
 /*!@{*/
 psa_status_t tfm_builtin_key_loader_init(void)
 {
+#if(ITS_ENCRYPTION)
     /*
     * The function mbedtls_memory_buffer_alloc_init initializes the memory buffer allocator,
     * which sets the internal function pointers buffer_alloc_calloc and buffer_alloc_free
@@ -220,8 +224,9 @@ psa_status_t tfm_builtin_key_loader_init(void)
     */
    
     static uint8_t mbedtls_mem_buf[CRYPTO_ENGINE_BUF_SIZE] = {0};
-    mbedtls_memory_buffer_alloc_init(mbedtls_mem_buf,
-+                                     CRYPTO_ENGINE_BUF_SIZE);
+    mbedtls_memory_buffer_alloc_init(mbedtls_mem_buf, CRYPTO_ENGINE_BUF_SIZE);
+#endif // ITS_ENCRYPTION
+
     psa_status_t err = PSA_ERROR_CORRUPTION_DETECTED;
     const tfm_plat_builtin_key_descriptor_t *desc_table = NULL;
     size_t number_of_keys = tfm_plat_builtin_key_get_desc_table_ptr(&desc_table);
