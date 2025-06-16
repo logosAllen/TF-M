@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "203e169f_392c227c",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/gpt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-06-16T21:09:23Z",
+      "side": 1,
+      "message": "I\u0027m wondering if we should continue to check if remaining bytes in `gpt_str[]` are 0, in case 2 different strings have the same first `str_len` bytes.",
+      "revId": "1deedba1966c66c41e9a795be344a3eed747ca09",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
