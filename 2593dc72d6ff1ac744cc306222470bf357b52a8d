@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a811b2fa_6e8c864d",
+        "filename": ".readthedocs.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-06-16T11:09:38Z",
+      "side": 1,
+      "message": "Amended",
+      "parentUuid": "f5743778_b001d219",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 55
+      },
+      "revId": "2593dc72d6ff1ac744cc306222470bf357b52a8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8699cca_76db7678",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-06-13T16:25:49Z",
       "side": 1,
       "message": "typo",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 16
+      },
+      "revId": "2593dc72d6ff1ac744cc306222470bf357b52a8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d7beb1a_89c55dc3",
+        "filename": "docs/building/documentation_generation.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-06-16T11:09:38Z",
+      "side": 1,
+      "message": "Amended",
+      "parentUuid": "e8699cca_76db7678",
       "range": {
         "startLine": 24,
         "startChar": 6,
@@ -96,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2940fe1c_842fd847",
+        "filename": "docs/building/documentation_generation.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-06-16T11:09:38Z",
+      "side": 1,
+      "message": "One can still install deps and scripts globally. In this case, the project is going to imply that this is the recommended way.",
+      "parentUuid": "2cb56e17_7d729663",
+      "range": {
+        "startLine": 55,
+        "startChar": 12,
+        "endLine": 55,
+        "endChar": 33
+      },
+      "revId": "2593dc72d6ff1ac744cc306222470bf357b52a8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0261176_bc3cea8b",
         "filename": "docs/contributing/python_scripting.rst",
         "patchSetId": 8
@@ -107,6 +179,30 @@
       "writtenOn": "2025-06-13T16:25:49Z",
       "side": 1,
       "message": "few too many",
+      "range": {
+        "startLine": 3,
+        "startChar": 26,
+        "endLine": 3,
+        "endChar": 29
+      },
+      "revId": "2593dc72d6ff1ac744cc306222470bf357b52a8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cb4172b_e81b0766",
+        "filename": "docs/contributing/python_scripting.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-06-16T11:09:38Z",
+      "side": 1,
+      "message": "Amended",
+      "parentUuid": "d0261176_bc3cea8b",
       "range": {
         "startLine": 3,
         "startChar": 26,
@@ -142,6 +238,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fbbadd29_e30e58d8",
+        "filename": "docs/contributing/python_scripting.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-06-16T11:09:38Z",
+      "side": 1,
+      "message": "Example updated to use `foo` and `bar`",
+      "parentUuid": "6ef881b4_d9d307a7",
+      "range": {
+        "startLine": 66,
+        "startChar": 6,
+        "endLine": 66,
+        "endChar": 29
+      },
+      "revId": "2593dc72d6ff1ac744cc306222470bf357b52a8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "851f1b88_2d4d4900",
         "filename": "docs/getting_started/tfm_getting_started.rst",
         "patchSetId": 8
@@ -153,6 +273,30 @@
       "writtenOn": "2025-06-13T16:25:49Z",
       "side": 1,
       "message": "typo\nsame below",
+      "range": {
+        "startLine": 122,
+        "startChar": 38,
+        "endLine": 122,
+        "endChar": 50
+      },
+      "revId": "2593dc72d6ff1ac744cc306222470bf357b52a8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "647c2028_b327b3d9",
+        "filename": "docs/getting_started/tfm_getting_started.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-06-16T11:09:38Z",
+      "side": 1,
+      "message": "Amended",
+      "parentUuid": "851f1b88_2d4d4900",
       "range": {
         "startLine": 122,
         "startChar": 38,
@@ -188,6 +332,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f5980f2_d8f10f9a",
+        "filename": "pylock.toml",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-06-16T11:09:38Z",
+      "side": 1,
+      "message": "Everytime we add a dependency or update it\u0027s version",
+      "parentUuid": "d1d5d48c_3ce3c3b1",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 62
+      },
+      "revId": "2593dc72d6ff1ac744cc306222470bf357b52a8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a73b75c8_c0466785",
         "filename": "pyproject.toml",
         "patchSetId": 8
@@ -211,6 +379,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "81cd3465_503793aa",
+        "filename": "pyproject.toml",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-06-16T11:09:38Z",
+      "side": 1,
+      "message": "Yes we\u0027ll need this for the local scripts and modules we install.",
+      "parentUuid": "a73b75c8_c0466785",
+      "range": {
+        "startLine": 7,
+        "startChar": 11,
+        "endLine": 7,
+        "endChar": 17
+      },
+      "revId": "2593dc72d6ff1ac744cc306222470bf357b52a8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37c91d69_257423e2",
         "filename": "uv.lock",
         "patchSetId": 8
@@ -222,6 +414,30 @@
       "writtenOn": "2025-06-13T16:25:49Z",
       "side": 1,
       "message": "same comment as for pylock.toml",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 26
+      },
+      "revId": "2593dc72d6ff1ac744cc306222470bf357b52a8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb22fcf4_7bc728b0",
+        "filename": "uv.lock",
+        "patchSetId": 8
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-06-16T11:09:38Z",
+      "side": 1,
+      "message": "We can drop uv.lock as soon as pip natively supports install from the pylock.toml. pip already has pylock.toml generation as an experimental feature https://pip.pypa.io/en/stable/cli/pip_lock/",
+      "parentUuid": "37c91d69_257423e2",
       "range": {
         "startLine": 1,
         "startChar": 0,
