@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df964bcf_435e96fd",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 10
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-06-16T22:35:24Z",
+      "side": 1,
+      "message": "Should CONFIG_TFM_REENTRANCY_CHECK only be enabled when both TZ and Mailbox are enabled?",
+      "revId": "52783911658f4e0f7cec9d15e987a39b461dae07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd99b794_ebf0a6d7",
+        "filename": "config/config_base.cmake",
+        "patchSetId": 10
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-06-16T22:35:24Z",
+      "side": 1,
+      "message": "nit: reentrancy checks already exist on TrustZone-based (only) platforms. Can this new config naming be tweaked to distinguish it from existing reentrancy checks?\n\nI wonder if it could be renamed as `CONFIG_TFM_NS_TRY_REENTRANCY`. *NS* highlights it is called from NS. *TRY* implies that it won\u0027t be trapped in system fault even if it is a reentrancy.",
+      "range": {
+        "startLine": 162,
+        "startChar": 4,
+        "endLine": 162,
+        "endChar": 40
+      },
+      "revId": "52783911658f4e0f7cec9d15e987a39b461dae07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f347a770_d7d5e2df",
+        "filename": "docs/design_docs/dual-cpu/hybrid_platform_solution.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-06-16T22:35:24Z",
+      "side": 1,
+      "message": "Please ignore me if I misunderstand it. I\u0027m wondering if `tfm_ns_check_safe_entry()` could be bypassed.\nWhat if the remote NSPE assert a mailbox interrupt between line 396 and line 398? We may have to eventually rely on `tfm_psa_test_reentrancy_flag()` (https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/36068/10/secure_fw/partitions/ns_agent_tz/psa_api_veneers.c#70).\n\nCan we only rely on `tfm_psa_test_reentrancy_flag()`? If a mailbox message is already being handled, `tfm_psa_test_reentrancy_flag()` can return `PSA_ERROR_CONNECTION_BUSY` to fail `psa_call()`.",
+      "revId": "52783911658f4e0f7cec9d15e987a39b461dae07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87ca6426_552ffc17",
+        "filename": "interface/include/tfm_ns_interface.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-06-16T22:35:24Z",
+      "side": 1,
+      "message": "If the limit is set to INT32_MAX, would it still be able to check the validness?",
+      "revId": "52783911658f4e0f7cec9d15e987a39b461dae07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b75541f_531e9048",
+        "filename": "interface/src/tfm_tz_psa_ns_api.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-06-16T22:35:24Z",
+      "side": 1,
+      "message": "I wonder if it makes more sense to implement those TF-M specific API in a separate file. This file is dedicated for standard PSA APIs.",
+      "revId": "52783911658f4e0f7cec9d15e987a39b461dae07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac9450ff_671c2292",
+        "filename": "secure_fw/partitions/ns_agent_tz/psa_api_veneers_v80m.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-06-16T22:35:24Z",
+      "side": 1,
+      "message": "Can you remove extra blank lines?",
+      "revId": "52783911658f4e0f7cec9d15e987a39b461dae07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
