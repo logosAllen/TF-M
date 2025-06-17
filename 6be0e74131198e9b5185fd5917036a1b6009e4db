@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f945a34c_c3052318",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/psa_driver_api/src/cc3xx_psa_aead.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-06-17T08:12:24Z",
+      "side": 1,
+      "message": "Nit: It might be worth explaining why this function exists in a comment (basically how the non-tunnelling mode works), but I\u0027m happy to merge as-is if you disagree",
+      "range": {
+        "startLine": 397,
+        "startChar": 0,
+        "endLine": 397,
+        "endChar": 2
+      },
+      "revId": "6be0e74131198e9b5185fd5917036a1b6009e4db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
