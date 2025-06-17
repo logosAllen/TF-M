@@ -37,4 +37,7 @@
 /* Maximum RSE Comms payload size using Embed protocol */
 #define RSE_COMMS_PAYLOAD_MAX_SIZE (0x40 + 0x800)
 
+#undef CRYPTO_ENGINE_BUF_SIZE
+#define CRYPTO_ENGINE_BUF_SIZE 0
+
 #endif /* __CONFIG_TFM_TARGET_COMMON_H__ */
