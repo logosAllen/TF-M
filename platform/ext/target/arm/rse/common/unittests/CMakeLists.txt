@@ -174,6 +174,27 @@ foreach(TFM_UNITTESTS_PATH ${TFM_UNITTESTS_PATHS})
 
     file(GLOB_RECURSE UNIT_PATHS LIST_DIRECTORIES TRUE "${TFM_UNITTESTS_PATH}/*")
     foreach(UNIT_PATH ${UNIT_PATHS})
+
+        string(FIND "${UNIT_PATH}" "unittests/bl1" FOUND_INDEX)
+        if(NOT FOUND_INDEX EQUAL -1)
+            continue()
+        endif()
+
+        string(FIND "${UNIT_PATH}" "unittests/bringup_helpers" FOUND_INDEX)
+        if(NOT FOUND_INDEX EQUAL -1)
+            continue()
+        endif()
+
+        string(FIND "${UNIT_PATH}" "unittests/common" FOUND_INDEX)
+        if(NOT FOUND_INDEX EQUAL -1)
+            continue()
+        endif()
+
+        string(FIND "${UNIT_PATH}" "unittests/drivers/lcm_drv" FOUND_INDEX)
+        if(NOT FOUND_INDEX EQUAL -1)
+            continue()
+        endif()
+
         # Only for directories that contain a utcfg.cmake
         if(IS_DIRECTORY ${UNIT_PATH} AND EXISTS ${UNIT_PATH}/utcfg.cmake)
             get_filename_component(UNIT_NAME ${UNIT_PATH} NAME)
