@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbf4cbfb_1bb84e6e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-06-17T08:56:30Z",
+      "side": 1,
+      "message": "I think if we\u0027ve got this comment, we should just call the TRNG module the `noise_source` module. If you check out 90B section 2.2 (the nice picture) then they use this terminology / hierarchy, so I think we should adopt it.",
+      "range": {
+        "startLine": 11,
+        "startChar": 19,
+        "endLine": 12,
+        "endChar": 26
+      },
+      "revId": "4883812e3cf7fdc6e1aacd6425814b01bbeef008",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ad41b5d_568b9913",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/include/cc3xx_entropy.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-06-17T08:56:30Z",
+      "side": 1,
+      "message": "I think if the whole point of entropy is that it\u0027s 90B layered on top of a noise source, we should avoid making it optional (since otherwise we have a layer which is unused). This is a performance hit on platforms which have HW tests (like CC), but we expect the TRNG to be _slow_, so having two sets of tests is likely acceptable.",
+      "range": {
+        "startLine": 40,
+        "startChar": 12,
+        "endLine": 40,
+        "endChar": 49
+      },
+      "revId": "4883812e3cf7fdc6e1aacd6425814b01bbeef008",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36100950_20f8f5ea",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_rng.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-06-17T08:56:30Z",
+      "side": 1,
+      "message": "I think this should be configurable (via config param) in case we have an entropy source with a different block size",
+      "range": {
+        "startLine": 128,
+        "startChar": 21,
+        "endLine": 128,
+        "endChar": 69
+      },
+      "revId": "4883812e3cf7fdc6e1aacd6425814b01bbeef008",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "812c393e_196a9167",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_rng.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-06-17T08:56:30Z",
+      "side": 1,
+      "message": "And these updated",
+      "range": {
+        "startLine": 132,
+        "startChar": 15,
+        "endLine": 132,
+        "endChar": 34
+      },
+      "revId": "4883812e3cf7fdc6e1aacd6425814b01bbeef008",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "034b7884_aa889a0c",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_trng.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-06-17T08:56:30Z",
+      "side": 1,
+      "message": "I think this should follow the same pattern as the secure copy where if we have an external TRNG we include a sensible \"trng\" header which defines a compatible interface and reroutes the call into it.",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 2
+      },
+      "revId": "4883812e3cf7fdc6e1aacd6425814b01bbeef008",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
