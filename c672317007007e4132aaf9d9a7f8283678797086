@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a066df8_75f13b26",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_rng.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-06-17T08:28:11Z",
+      "side": 1,
+      "message": "I think we should avoid hardcoding this size, since in future we might again have a different entropy source inside the RSE and they\u0027ll almost certainly have different sampling sizes. Could be a config define for an entropy source module. \n\nIMO, the stacking should be:\n1. Entropy source (might the ehr_data, might not be in future, variable size output)\n2. TRNG - Entropy source + 90B tests\n3. RNG - DRBG/LFSR seeded by TRNG",
+      "range": {
+        "startLine": 404,
+        "startChar": 74,
+        "endLine": 404,
+        "endChar": 95
+      },
+      "revId": "c672317007007e4132aaf9d9a7f8283678797086",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "284f1c01_0b7e88cc",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_rng.c",
+        "patchSetId": 15
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-06-17T08:28:11Z",
+      "side": 1,
+      "message": "We should probably just put a function in the stdlib which does this memcpy or word copy, since it happens all over the driver",
+      "range": {
+        "startLine": 461,
+        "startChar": 0,
+        "endLine": 461,
+        "endChar": 2
+      },
+      "revId": "c672317007007e4132aaf9d9a7f8283678797086",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
