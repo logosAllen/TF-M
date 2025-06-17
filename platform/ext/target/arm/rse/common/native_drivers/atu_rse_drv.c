@@ -225,49 +225,44 @@ static enum atu_error_t atu_check_addr_overlap(const struct atu_region_map_t *re
 {
     uint8_t idx_1 = 0, idx_2 = 0;
     uint32_t start_addr_1 = 0, start_addr_2 = 0, end_addr_1 = 0, end_addr_2 = 0;
-    enum atu_error_t ret_sts = ATU_ERR_NONE;
 
-    if(region == NULL || region[0].size == 0){
+    if(region == NULL || reg_count == 0) {
         return ATU_ERR_MEM_INVALID_ARG;
     }
 
-    if (reg_count > 1) {
+    for (idx_1 = 0; idx_1 < reg_count; idx_1++) {
+        if((region[idx_1].size == 0)
+            || ((UINT32_MAX - region[idx_1].log_addr) < region[idx_1].size)){
+            return ATU_ERR_MEM_INVALID_ARG;
+        }
+    }
 
-        /*
-         *         idx_1  idx_2
-         *           V      V
-         *      +-------+-------+-------+
-         *      |    0  |   1   |   Max |
-         *      +-------+-------+-------+
-         */
-        for (idx_1 = 0; idx_1 < (reg_count -1); idx_1++) {
-            for(idx_2 = idx_1 + 1; idx_2 < (reg_count); idx_2++) {
+    /*
+     *         idx_1  idx_2
+     *           V      V
+     *      +-------+-------+-------+
+     *      |    0  |   1   |   Max |
+     *      +-------+-------+-------+
+     */
+    for (idx_1 = 0; idx_1 < (reg_count - 1); idx_1++) {
 
-                if((region[idx_2].size == 0)
-                    || ((UINT32_MAX - region[idx_1].log_addr) < region[idx_1].size)
-                    || ((UINT32_MAX - region[idx_2].log_addr) < region[idx_2].size)){
-                    return ATU_ERR_MEM_INVALID_ARG;
-                }
+        for(idx_2 = idx_1 + 1; idx_2 < reg_count; idx_2++) {
 
-                start_addr_1 = region[idx_1].log_addr;
-                end_addr_1 = ((region[idx_1].log_addr + region[idx_1].size) - 1U );
-                start_addr_2 = region[idx_2].log_addr;
-                end_addr_2 = ((region[idx_2].log_addr + region[idx_2].size) - 1U );
+            start_addr_1 = region[idx_1].log_addr;
+            end_addr_1 = ((region[idx_1].log_addr + region[idx_1].size) - 1U );
+            start_addr_2 = region[idx_2].log_addr;
+            end_addr_2 = ((region[idx_2].log_addr + region[idx_2].size) - 1U );
 
-                /*
-                 * Validate whether two address regions overlap
-                 */
-                if ((start_addr_1 <= end_addr_2) && (start_addr_2 <= end_addr_1)) {
-                    /*
-                     * Condition is true, If two regions overlap
-                     */
-                    ret_sts = ATU_ERR_STAT_CFG_OVRLP;
-                    break;
-                }
+            /*
+             * Validate whether two address regions overlap
+             */
+            if ((start_addr_1 <= end_addr_2) && (start_addr_2 <= end_addr_1)) {
+                return ATU_ERR_STAT_CFG_OVRLP;
             }
         }
     }
-    return ret_sts;
+
+    return ATU_ERR_NONE;
 }
 
 /********************************************************************************
