@@ -1,0 +1,29 @@
+From c52e607a1e99ce7e6113fe3534e5a1a269eb4316 Mon Sep 17 00:00:00 2001
+From: Gabor Toth <gabor.toth2@arm.com>
+Date: Tue, 17 Jun 2025 08:13:57 +0200
+Subject: [PATCH] Add missing declarations to header
+
+This change adds UnityStringArgumentMatches and IsStringInBiggerString
+to the public header.
+
+Signed-off-by: Gabor Toth <gabor.toth2@arm.com>
+---
+ src/unity.h | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/src/unity.h b/src/unity.h
+index 265e548..b59eb6a 100644
+--- a/src/unity.h
++++ b/src/unity.h
+@@ -23,7 +23,8 @@ extern "C"
+ /*-------------------------------------------------------
+  * Test Setup / Teardown
+  *-------------------------------------------------------*/
+-
++int IsStringInBiggerString(const char* longstring, const char* shortstring);
++int UnityStringArgumentMatches(const char* str);
+ /* These functions are intended to be called before and after each test.
+  * If using unity directly, these will need to be provided for each test
+  * executable built. If you are using the test runner generator and/or
+--
+2.34.1
