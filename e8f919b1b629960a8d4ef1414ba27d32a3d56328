@@ -52,6 +52,24 @@
       "parentUuid": "2db2ea9b_c47bfd2c",
       "revId": "e8f919b1b629960a8d4ef1414ba27d32a3d56328",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1de89c5_d305d575",
+        "filename": "bl1/bl1_1/shared_lib/interface/bl1_random.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-06-17T08:42:47Z",
+      "side": 1,
+      "message": "Ah possibly we keep the LFSR in the cryptocell driver, but move it into get_random_permutation as a stdlib function. That way the CC driver can still do permutations standalone, but the LFSR code would be disabled if the permutation/copy functions were overridden as they are in RSE",
+      "parentUuid": "69ead836_a3fdde8b",
+      "revId": "e8f919b1b629960a8d4ef1414ba27d32a3d56328",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
