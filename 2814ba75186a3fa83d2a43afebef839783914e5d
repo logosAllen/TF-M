@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1f7eddc_92f4d6b9",
+        "filename": "platform/ext/target/adi/max32657/accelerator/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001688
+      },
+      "writtenOn": "2025-06-17T14:20:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "30421d65_0364b14a",
+      "revId": "2814ba75186a3fa83d2a43afebef839783914e5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf3678b4_7b3ad2a2",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-06-12T06:43:33Z",
       "side": 1,
       "message": "Follow up same format for include guard,\n__XXX\nAnd apply it for all new files.",
+      "revId": "2814ba75186a3fa83d2a43afebef839783914e5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "449f338b_5dafb8ab",
+        "filename": "platform/ext/target/adi/max32657/accelerator/include/crypto_accelerator_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1001688
+      },
+      "writtenOn": "2025-06-17T14:20:20Z",
+      "side": 1,
+      "message": "The reason I had this is that all the other vendors are using CRYPTO_ACCELERATOR_CONF_H, including stm, cc312. How do you think?",
+      "parentUuid": "cf3678b4_7b3ad2a2",
       "revId": "2814ba75186a3fa83d2a43afebef839783914e5d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -52,6 +88,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e47977a7_54b19dca",
+        "filename": "platform/ext/target/adi/max32657/config.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001688
+      },
+      "writtenOn": "2025-06-17T14:20:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5276dd69_5b2d3938",
+      "revId": "2814ba75186a3fa83d2a43afebef839783914e5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87efc432_a0d3664c",
@@ -69,6 +123,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d6228b7_89440b9e",
+        "filename": "platform/ext/target/adi/max32657/s_ns_access.cmake",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001688
+      },
+      "writtenOn": "2025-06-17T14:20:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "87efc432_a0d3664c",
+      "revId": "2814ba75186a3fa83d2a43afebef839783914e5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01a4e31e_97ca0e69",
@@ -82,6 +154,24 @@
       "writtenOn": "2025-06-12T06:43:33Z",
       "side": 1,
       "message": "I think this comment block shall be deleted.",
+      "revId": "2814ba75186a3fa83d2a43afebef839783914e5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b707f8a_2771977c",
+        "filename": "platform/ext/target/adi/max32657/target_cfg.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1001688
+      },
+      "writtenOn": "2025-06-17T14:20:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "01a4e31e_97ca0e69",
       "revId": "2814ba75186a3fa83d2a43afebef839783914e5d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
