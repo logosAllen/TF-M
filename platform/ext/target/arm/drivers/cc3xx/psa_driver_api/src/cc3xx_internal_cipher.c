@@ -41,6 +41,7 @@
  *
  * @param[out] state           Low level driver state object for AES
  * @param[in]  attributes      Key attributes structure
+ * @param[in]  key_id          Which user/hardware key should be used.
  * @param[in]  key_buffer      Buffer containing the key material
  * @param[in]  key_buffer_size Size in bytes containing the key material
  * @param[in]  alg             Algorithm to be used with AES
@@ -50,6 +51,7 @@
 static psa_status_t cc3xx_internal_aes_setup(
     struct cc3xx_aes_state_t *state,
     const psa_key_attributes_t *attributes,
+    size_t key_id,
     const uint8_t *key_buffer,
     size_t key_buffer_size,
     psa_algorithm_t alg,
@@ -118,8 +120,12 @@ static psa_status_t cc3xx_internal_aes_setup(
                 CC3XX_AES_DIRECTION_ENCRYPT : CC3XX_AES_DIRECTION_DECRYPT;
     state->key_size = key_size;
 
-    cc3xx_dpa_hardened_word_copy(state->key_buf, (uint32_t *)key_buffer,
-                                 key_buffer_size / sizeof(uint32_t));
+    if (key_id == (size_t)CC3XX_AES_KEY_ID_USER_KEY) {
+        cc3xx_dpa_hardened_word_copy(state->key_buf, (uint32_t *)key_buffer,
+                                     key_buffer_size / sizeof(uint32_t));
+    } else {
+        state->key_id = (cc3xx_aes_key_id_t)key_id;
+    }
     return PSA_SUCCESS;
 }
 #endif /* PSA_WANT_KEY_TYPE_AES */
@@ -246,12 +252,26 @@ psa_status_t cc3xx_internal_cipher_setup_init(
         psa_algorithm_t alg,
         psa_encrypt_or_decrypt_t dir)
 {
+#ifdef PSA_WANT_KEY_TYPE_AES
+#ifdef PSA_CRYPTO_OPAQUE_VENDOR_KEYS
+    psa_key_location_t location =
+                        PSA_KEY_LIFETIME_GET_LOCATION(psa_get_key_lifetime(attributes));
+    bool is_user_key = (location != PSA_CRYPTO_OPAQUE_VENDOR_KEY_LOCATION) ? true : false;
+    size_t key_id = is_user_key ? (size_t)CC3XX_AES_KEY_ID_USER_KEY :
+                                  (size_t)psa_get_key_id(attributes);
+#else /* PSA_CRYPTO_OPAQUE_VENDOR_KEYS */
+    size_t key_id = (size_t)CC3XX_AES_KEY_ID_USER_KEY;
+    bool is_user_key = true;
+#endif /* PSA_CRYPTO_OPAQUE_VENDOR_KEYS */
+#else /* PSA_WANT_KEY_TYPE_AES */
+    bool is_user_key = true;
+#endif /* PSA_WANT_KEY_TYPE_AES */
     psa_key_type_t key_type = PSA_KEY_TYPE_NONE;
     size_t key_bits = 0;
 
     CC3XX_ASSERT(operation != NULL);
     CC3XX_ASSERT(attributes != NULL);
-    CC3XX_ASSERT(key != NULL);
+    CC3XX_ASSERT((is_user_key == (size_t)CC3XX_AES_KEY_ID_USER_KEY) ^ (key == NULL));
 
     key_type = psa_get_key_type(attributes);
     key_bits = psa_get_key_bits(attributes);
@@ -288,7 +308,7 @@ psa_status_t cc3xx_internal_cipher_setup_init(
 #if defined(PSA_WANT_KEY_TYPE_AES)
     case PSA_KEY_TYPE_AES:
         return cc3xx_internal_aes_setup(&(operation->aes),
-                            attributes, key, key_length, alg, dir);
+                            attributes, key_id, key, key_length, alg, dir);
 #endif /* PSA_WANT_KEY_TYPE_AES */
 
     default:
