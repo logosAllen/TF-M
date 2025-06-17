@@ -23,6 +23,7 @@
 #include "rse_provisioning_comms.h"
 #include "rse_provisioning_message_handler.h"
 #include "rse_provisioning_blob_handler.h"
+#include "psa/crypto.h"
 
 #include <string.h>
 
@@ -254,6 +255,8 @@ static enum tfm_plat_err_t aes_generic_blob_operation(cc3xx_aes_mode_t mode,
     uint32_t authed_header_offset = offsetof(struct rse_provisioning_message_blob_t, metadata);
     size_t authed_header_size = offsetof(struct rse_provisioning_message_blob_t, code_and_data_and_secret_values) - authed_header_offset;
     cc3xx_aes_key_id_t kmu_slot;
+    psa_aead_operation_t operation = psa_aead_operation_init();
+    psa_status_t status;
 
     if (blob_needs_code_data_decryption(blob)) {
         data_size_to_decrypt += blob->code_size;
@@ -268,6 +271,12 @@ static enum tfm_plat_err_t aes_generic_blob_operation(cc3xx_aes_mode_t mode,
     if (err != TFM_PLAT_ERR_SUCCESS) {
         ERROR("Provisioning key setup failed\n");
         return err;
+    }
+
+    status = psa_aead_encrypt_setup(&operation, (mbedtls_svc_key_id_t)kmu_slot, PSA_ALG_CCM);
+    if (status != PSA_SUCCESS) {
+        ERROR("PSA AEAD setup failed\n");
+        return (enum tfm_plat_err_t)status;
     }
 
     if ((mode == CC3XX_AES_MODE_CCM) || (data_size_to_decrypt != 0)) {
