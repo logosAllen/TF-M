@@ -580,6 +580,11 @@ enum atu_error_t atu_initialize_region(struct atu_dev_t *dev, uint8_t region,
     p_atu = (struct _atu_reg_map_t*)dev->cfg->base;
 
     ps = ATU_GET_ATUPS(p_atu);
+
+    if (log_addr > UINT32_MAX - (size - 1)) {
+        return ATU_ERR_INIT_REGION_INVALID_ARG;
+    }
+
     end_log_addr = log_addr + size - 1;
     add_value = (phys_addr - log_addr) >> ps;
 
@@ -862,6 +867,11 @@ enum atu_error_t atu_free_addr(uint32_t log_addr)
         ret_sts = get_dyn_cfg_slot_idx(log_addr, &dyn_slot_idx);
 
         if(ATU_ERR_NONE != ret_sts) {
+            break;
+        }
+
+        if(dyn_slot_idx > ATU_DYN_SLOT_COUNT) {
+            ret_sts = ATU_ERR_STAT_CFG_COUNT;
             break;
         }
 
