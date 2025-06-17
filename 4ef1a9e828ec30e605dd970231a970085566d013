@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b1118dc_207db484",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-06-17T08:54:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0606e657_889dd5ec",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 42
+      },
+      "revId": "4ef1a9e828ec30e605dd970231a970085566d013",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2d56ceb_35ef4c80",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d928fce_5b89f032",
+        "filename": "platform/ext/target/arm/rse/common/unittests/framework/unity/0002-Add-missing-declarations-to-header.patch",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-06-17T08:54:49Z",
+      "side": 1,
+      "message": "I tried to solve the issue below, because I saw that cmsis needs these functions. Now I just realized, that the cmsis has it\u0027s own implementation, so that was just a misunderstanding from my side. Switching to the latest version (2.6.0 » 2.6.1) of unity solves this issue, because as you mentioned there it is changed to be static.\nCreated a separate change for this: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/39447\n\n\n\n/home/parallels/workspace/build_ut/unittests/unity-src/src/unity.c:2353:5: error: no previous declaration for ‘IsStringInBiggerString’ [-Werror\u003dmissing-declarations]\n 2353 | int IsStringInBiggerString(const char* longstring, const char* shortstring)\n      |     ^~~~~~~~~~~~~~~~~~~~~~\n/home/parallels/workspace/build_ut/unittests/unity-src/src/unity.c:2398:5: error: no previous declaration for ‘UnityStringArgumentMatches’ [-Werror\u003dmissing-declarations]\n 2398 | int UnityStringArgumentMatches(const char* str)",
+      "parentUuid": "e2d56ceb_35ef4c80",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 27
+      },
+      "revId": "4ef1a9e828ec30e605dd970231a970085566d013",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "013c29dd_1c35816f",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-06-17T08:22:42Z",
       "side": 1,
       "message": "Same for the function above",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 31
+      },
+      "revId": "4ef1a9e828ec30e605dd970231a970085566d013",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b446fd1_fcbfede9",
+        "filename": "platform/ext/target/arm/rse/common/unittests/framework/unity/0002-Add-missing-declarations-to-header.patch",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-06-17T08:54:49Z",
+      "side": 1,
+      "message": "Please check this answer: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/39438/comment/e2d56ceb_35ef4c80/",
+      "parentUuid": "013c29dd_1c35816f",
       "range": {
         "startLine": 24,
         "startChar": 5,
@@ -107,6 +179,30 @@
       "side": 1,
       "message": "Also I was wondering if this is a unity issue, is this tracked somewhere upstream?",
       "parentUuid": "4f1d10f8_633ae16d",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 6
+      },
+      "revId": "4ef1a9e828ec30e605dd970231a970085566d013",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b83bc51b_6fda1e1d",
+        "filename": "platform/ext/target/arm/rse/common/unittests/framework/unity/0002-Add-missing-declarations-to-header.patch",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-06-17T08:54:49Z",
+      "side": 1,
+      "message": "Please check this answer: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/39438/comment/e2d56ceb_35ef4c80/",
+      "parentUuid": "acdddbd0_ce59381f",
       "range": {
         "startLine": 1,
         "startChar": 0,
