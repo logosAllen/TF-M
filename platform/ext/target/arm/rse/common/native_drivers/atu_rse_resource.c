@@ -101,14 +101,20 @@ static inline uint8_t log2_bitwise(uint32_t value)
  */
 static uint8_t find_bank_idx(uint32_t size, uint32_t bank_align)
 {
-    uint8_t bank_idx = 0;
     uint32_t bank_width = 0;
-    bank_width = ((size + bank_align - 1) / bank_align);
+    uint8_t bank_idx = 0;
 
-    /* Iterate throught the index, to find the index that fits the bank width */
-    while ((1 << bank_idx) < bank_width) {
-        bank_idx += 1;
-    }
+    if (size == 0 || bank_align == 0)
+        return 0;
+
+    bank_width = (size + bank_align - 1) / bank_align;
+
+    if (bank_width <= 1)
+        return 0;
+
+    /* Calculate leading zeroes with 32-bit intrinsic function */
+    bank_idx = 32 - __builtin_clz(bank_width - 1);
+
     return bank_idx;
 }
 
