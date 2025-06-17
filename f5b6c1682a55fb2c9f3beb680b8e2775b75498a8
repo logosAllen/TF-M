@@ -213,6 +213,30 @@
       },
       "revId": "f5b6c1682a55fb2c9f3beb680b8e2775b75498a8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bff6861_9113865f",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/gpt.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-06-17T11:50:38Z",
+      "side": 1,
+      "message": "Yep good point, I must have misunderstood the spec when writing this. We should probably have fix the name size in the header, and then add the reserved section as a flexible array member at the end",
+      "parentUuid": "9e888619_8105994f",
+      "range": {
+        "startLine": 108,
+        "startChar": 7,
+        "endLine": 108,
+        "endChar": 33
+      },
+      "revId": "f5b6c1682a55fb2c9f3beb680b8e2775b75498a8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
