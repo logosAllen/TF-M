@@ -42,4 +42,7 @@ extern const uint8_t atu_stat_count;
 #define ATU_DYN_SEC_LOG_ADDR_START          (HOST_ACCESS_BASE_S     + (0x8000000))
 #define ATU_DYN_SEC_LOG_ADDR_SIZE           (0x4000000)
 
+_Static_assert(ATU_STATIC_SLOT_COUNT <= UINT32_MAX - ATU_STATIC_SLOT_START, "Exceeded maximum number of static slots");
+_Static_assert(ATU_DYN_SLOT_START <= UINT32_MAX - ATU_DYN_SLOT_COUNT, "Exceeded maximum number of dynamic slots");
+
 #endif /* _ATU_CONFIG_H_ */
