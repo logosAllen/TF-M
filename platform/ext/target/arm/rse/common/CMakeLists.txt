@@ -153,6 +153,43 @@ set(CC3XX_TARGET_PREFIX bl1_)
 
 add_subdirectory(${PLATFORM_DIR}/ext/target/arm/drivers/cc3xx cc3xx)
 
+add_library(bl1_psa_crypto STATIC)
+add_library(bl1_psa_crypto_config INTERFACE)
+
+target_compile_definitions(bl1_psa_crypto_config
+    INTERFACE
+        #Configure settings related to Mbed TLS cryptographic accelerators.
+        MBEDTLS_ACCELERATOR_CONFIG_FILE="${CMAKE_CURRENT_SOURCE_DIR}/bl1/mbedtls/mbedtls_accelerator_config.h"
+
+        # PSA Crypto-specific configuration file.
+        MBEDTLS_PSA_CRYPTO_CONFIG_FILE="${CMAKE_CURRENT_SOURCE_DIR}/bl1/mbedtls/psa_crypto_config.h"
+        # PSA Crypto accelerator configurations.
+        MBEDTLS_ACCELERATOR_PSA_CRYPTO_CONFIG_FILE="${CMAKE_CURRENT_SOURCE_DIR}/bl1/mbedtls/psa_accelerator_config.h"
+)
+
+target_include_directories(bl1_psa_crypto_config
+    INTERFACE
+        ${MBEDCRYPTO_PATH}/library
+        ${CMAKE_SOURCE_DIR}/lib/psa
+        ${CMAKE_SOURCE_DIR}/interface/include
+)
+
+target_link_libraries(bl1_cc3xx_psa_driver_api
+    PUBLIC
+        bl1_psa_crypto_config
+)
+
+target_sources(bl1_psa_crypto
+    PRIVATE
+        ${CMAKE_SOURCE_DIR}/lib/psa/thin_psa_crypto_core.c
+        ${CMAKE_CURRENT_SOURCE_DIR}/bl1/mbedtls/crypto_opaque_keys.c
+)
+
+target_link_libraries(bl1_psa_crypto
+    PUBLIC
+        bl1_cc3xx_psa_driver_api
+)
+
 target_include_directories(platform_s
     PUBLIC
         .
@@ -543,6 +580,7 @@ target_compile_definitions(platform_bl1_1_interface
 target_link_libraries(platform_bl1_1
     PRIVATE
         bl1_cc3xx
+        bl1_psa_crypto
         bl1_1_shared_lib_interface
 )
 
