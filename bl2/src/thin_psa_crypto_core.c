@@ -211,6 +211,20 @@ static psa_status_t get_key_sign_policy(psa_key_id_t key_id,
     return PSA_SUCCESS;
 }
 
+#ifdef MCUBOOT_ROTPK_SIGN_POLICY
+#define POLICY_CHECK(key, policy) get_key_sign_policy(key, policy)
+#else
+static inline psa_status_t POLICY_CHECK(psa_key_id_t key,
+                                        enum tfm_bl2_key_policy_t *policy) {
+
+    (void)key; /* Unused parameter */
+    /* By default key policy is a MUST SIGN */
+    *policy = TFM_BL2_KEY_MUST_SIGN;
+
+    return PSA_SUCCESS;
+}
+#endif /* MCUBOOT_ROTPK_SIGN_POLICY */
+
 /**
  * @brief Check the key policy for a given key ID based on signature validity.
  *
@@ -234,26 +248,20 @@ int boot_plat_check_key_policy(bool valid_sig, psa_key_id_t key,
                                bool *key_might_sign, bool *key_must_sign,
                                uint8_t *key_must_sign_count)
 {
-    enum tfm_bl2_key_policy_t key_policy;
-#ifdef MCUBOOT_ROTPK_SIGN_POLICY
-    psa_status_t status;
+    enum tfm_bl2_key_policy_t policy;
 
-    status = get_key_sign_policy(key, &key_policy);
-    if (status != PSA_SUCCESS) {
+    if (POLICY_CHECK(key, &policy) != PSA_SUCCESS) {
         return -1;
     }
-#else
-    /* By default key policy is a MUST SIGN */
-    key_policy = TFM_BL2_KEY_MUST_SIGN;
-#endif /* MCUBOOT_ROTPK_SIGN_POLICY */
 
-    if (key_policy == TFM_BL2_KEY_MIGHT_SIGN) {
+    if (policy == TFM_BL2_KEY_MIGHT_SIGN) {
         *key_might_sign |= valid_sig;
     } else {
         *key_must_sign_count += 1;
         *key_might_sign |= valid_sig;
         *key_must_sign  &= valid_sig;
     }
+
     return 0;
 }
 #endif /* MCUBOOT_BUILTIN_KEY */
