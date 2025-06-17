@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92d0c2c0_7b518303",
+        "filename": "platform/ext/target/arm/rse/common/bl2/rse_bl2_rotpk.c",
+        "patchSetId": 9
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-06-17T12:05:23Z",
+      "side": 1,
+      "message": "Nit: I think this might be better as a switch/case with a default error value for key_index \u003e 1, just to be clear that 0 and 1 are the only valid values",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 5
+      },
+      "revId": "31b5812c8406666ae562cbaa5eed09041d461b4a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
