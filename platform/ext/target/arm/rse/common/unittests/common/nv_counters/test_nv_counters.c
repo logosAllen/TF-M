@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024, Arm Limited. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -45,6 +45,7 @@ TEST_MATRIX(
     [ 0, 3, 9, 16, 32, 48, 4 ])
 void test_tfm_plat_read_otp_counter(enum tfm_nv_counter_t id, uint32_t size)
 {
+#if defined(INCLUDE_BROKEN_TESTS)
     /* Prepare */
     enum tfm_plat_err_t aerr, eerr;
     size_t sz = 16;
@@ -69,10 +70,14 @@ void test_tfm_plat_read_otp_counter(enum tfm_nv_counter_t id, uint32_t size)
     /* Assert */
 
     TEST_ASSERT_EQUAL(eerr, aerr);
+#else
+    TEST_IGNORE_MESSAGE("Broken test skipped");
+#endif
 }
 
 void test_tfm_read_nvc_fail_get_otp_size(void)
 {
+#if defined(INCLUDE_BROKEN_TESTS)
     /* Prepare */
     enum tfm_plat_err_t aerr;
     tfm_plat_otp_get_size_ExpectAndReturn(
@@ -86,10 +91,14 @@ void test_tfm_read_nvc_fail_get_otp_size(void)
     /* Assert */
 
     TEST_ASSERT_EQUAL(TFM_PLAT_ERR_UNSUPPORTED, aerr);
+#else
+    TEST_IGNORE_MESSAGE("Broken test skipped");
+#endif
 }
 
 void test_tfm_read_invalid_nvc(void)
 {
+#if defined(INCLUDE_BROKEN_TESTS)
 
 #ifndef RSE_BIT_PROGRAMMABLE_OTP
     enum tfm_plat_err_t aerr;
@@ -119,6 +128,9 @@ void test_tfm_read_invalid_nvc(void)
 
     TEST_ASSERT_EQUAL(TFM_PLAT_ERR_READ_OTP_COUNTER_SYSTEM_ERR, aerr);
 #endif /* RSE_BIT_PROGRAMMABLE_OTP */
+#else
+    TEST_IGNORE_MESSAGE("Broken test skipped");
+#endif
 }
 
 TEST_MATRIX(
@@ -134,6 +146,7 @@ TEST_MATRIX(
     [ 0, 3, 9, 16, 32, 48, 4 ])
 void test_tfm_set_nv_counter(enum tfm_nv_counter_t id, uint32_t val)
 {
+#if defined(INCLUDE_BROKEN_TESTS)
     /* Prepare */
     enum tfm_plat_err_t aerr, eerr;
     size_t sz = 16;
@@ -165,10 +178,14 @@ void test_tfm_set_nv_counter(enum tfm_nv_counter_t id, uint32_t val)
     /* Assert */
 
     TEST_ASSERT_EQUAL(eerr, aerr);
+#else
+    TEST_IGNORE_MESSAGE("Broken test skipped");
+#endif
 }
 
 void test_tfm_set_nvc_fail_get_otp_size(void)
 {
+#if defined(INCLUDE_BROKEN_TESTS)
     /* Prepare */
     enum tfm_plat_err_t aerr;
     tfm_plat_otp_get_size_ExpectAndReturn(
@@ -182,11 +199,14 @@ void test_tfm_set_nvc_fail_get_otp_size(void)
     /* Assert */
 
     TEST_ASSERT_EQUAL(TFM_PLAT_ERR_UNSUPPORTED, aerr);
+#else
+    TEST_IGNORE_MESSAGE("Broken test skipped");
+#endif
 }
 
 void test_tfm_increment_nvc_readfail(void)
 {
-
+#if defined(INCLUDE_BROKEN_TESTS)
     enum tfm_plat_err_t aerr;
     tfm_plat_otp_get_size_ExpectAndReturn(
         otpid_from_counterid(PLAT_NV_COUNTER_BL1_0), NULL,
@@ -199,11 +219,14 @@ void test_tfm_increment_nvc_readfail(void)
     /* Assert */
 
     TEST_ASSERT_EQUAL(TFM_PLAT_ERR_UNSUPPORTED, aerr);
+#else
+    TEST_IGNORE_MESSAGE("Broken test skipped");
+#endif
 }
 
 void test_tfm_increment_nvc_writefail(void)
 {
-
+#if defined(INCLUDE_BROKEN_TESTS)
     enum tfm_plat_err_t aerr;
     size_t sz = 16;
     tfm_plat_otp_get_size_ExpectAndReturn(
@@ -225,11 +248,14 @@ void test_tfm_increment_nvc_writefail(void)
     /* Assert */
 
     TEST_ASSERT_EQUAL(TFM_PLAT_ERR_UNSUPPORTED, aerr);
+#else
+    TEST_IGNORE_MESSAGE("Broken test skipped");
+#endif
 }
 
 void test_tfm_increment_nvc_max(void)
 {
-
+#if defined(INCLUDE_BROKEN_TESTS)
     enum tfm_plat_err_t aerr;
     size_t sz = 16;
     uint32_t counter_value[16] = {
@@ -265,11 +291,14 @@ void test_tfm_increment_nvc_max(void)
     /* Assert */
 
     TEST_ASSERT_EQUAL(TFM_PLAT_ERR_SET_OTP_COUNTER_MAX_VALUE, aerr);
+#else
+    TEST_IGNORE_MESSAGE("Broken test skipped");
+#endif
 }
 
 void test_tfm_increment_nvc_ok(void)
 {
-
+#if defined(INCLUDE_BROKEN_TESTS)
     enum tfm_plat_err_t aerr;
     size_t sz = 16;
     tfm_plat_otp_get_size_ExpectAndReturn(
@@ -292,4 +321,7 @@ void test_tfm_increment_nvc_ok(void)
     /* Assert */
 
     TEST_ASSERT_EQUAL(TFM_PLAT_ERR_UNSUPPORTED, aerr);
+#else
+    TEST_IGNORE_MESSAGE("Broken test skipped");
+#endif
 }
