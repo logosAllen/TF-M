@@ -428,7 +428,9 @@ uint32_t tfm_spm_init(void)
         if (fih_not_eq(fih_rc, fih_int_encode(TFM_HAL_SUCCESS))) {
             tfm_core_panic();
         }
+    }
 
+    UNI_LIST_FOREACH(partition, PARTITION_LIST_ADDR, next) {
         backend_init_comp_assuredly(partition, service_setting);
     }
 
