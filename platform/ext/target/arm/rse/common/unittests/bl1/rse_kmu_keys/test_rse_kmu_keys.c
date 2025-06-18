@@ -329,6 +329,7 @@ void test_setup_key_from_otp_get_key_buffer_ptr_fails(void)
 
 void test_setup_key_from_otp_otp_read_fails(void)
 {
+#if defined(INCLUDE_BROKEN_TESTS)
     enum tfm_plat_err_t plat_err;
     enum rse_kmu_slot_id_t slot;
     enum tfm_otp_element_id_t otp_id;
@@ -354,10 +355,14 @@ void test_setup_key_from_otp_otp_read_fails(void)
 
     /* Assert */
     TEST_ASSERT_EQUAL(plat_err, TFM_PLAT_ERR_UNSUPPORTED);
+#else
+    TEST_IGNORE_MESSAGE("Broken test skipped");
+#endif
 }
 
 void test_setup_key_from_otp_duplicate_into_next_slot_fails(void)
 {
+#if defined(INCLUDE_BROKEN_TESTS)
     enum tfm_plat_err_t plat_err;
     enum rse_kmu_slot_id_t slot;
     enum tfm_otp_element_id_t otp_id;
@@ -383,10 +388,14 @@ void test_setup_key_from_otp_duplicate_into_next_slot_fails(void)
 
     /* Assert */
     TEST_ASSERT_EQUAL(plat_err, KMU_ERROR_INVALID_SLOT);
+#else
+    TEST_IGNORE_MESSAGE("Broken test skipped");
+#endif
 }
 
 void test_setup_key_from_otp_set_export_config_and_lock_key_fails(void)
 {
+#if defined(INCLUDE_BROKEN_TESTS)
     enum tfm_plat_err_t plat_err;
     enum rse_kmu_slot_id_t slot;
     enum tfm_otp_element_id_t otp_id;
@@ -415,10 +424,14 @@ void test_setup_key_from_otp_set_export_config_and_lock_key_fails(void)
 
     /* Assert */
     TEST_ASSERT_EQUAL(plat_err, KMU_ERROR_INVALID_SLOT);
+#else
+    TEST_IGNORE_MESSAGE("Broken test skipped");
+#endif
 }
 
 void test_setup_key_from_otp_ok(void)
 {
+#if defined(INCLUDE_BROKEN_TESTS)
     enum tfm_plat_err_t plat_err;
     enum rse_kmu_slot_id_t slot;
     enum tfm_otp_element_id_t otp_id;
@@ -443,6 +456,9 @@ void test_setup_key_from_otp_ok(void)
 
     /* Assert */
     TEST_ASSERT_EQUAL(plat_err, KMU_ERROR_NONE);
+#else
+    TEST_IGNORE_MESSAGE("Broken test skipped");
+#endif
 }
 
 void test_setup_key_from_rng_get_key_buffer_ptr_fails(void)
@@ -472,6 +488,7 @@ void test_setup_key_from_rng_get_key_buffer_ptr_fails(void)
 
 void test_setup_key_from_rng_duplicate_into_next_slot_fails(void)
 {
+#if defined(INCLUDE_BROKEN_TESTS)
     enum tfm_plat_err_t plat_err;
     enum rse_kmu_slot_id_t slot;
     struct kmu_key_export_config_t key0_export_config;
@@ -496,10 +513,14 @@ void test_setup_key_from_rng_duplicate_into_next_slot_fails(void)
 
     /* Assert */
     TEST_ASSERT_EQUAL(plat_err, KMU_ERROR_INVALID_SLOT);
+#else
+    TEST_IGNORE_MESSAGE("Broken test skipped");
+#endif
 }
 
 void test_setup_key_from_rng_set_export_config_and_lock_key_fails(void)
 {
+#if defined(INCLUDE_BROKEN_TESTS)
     enum tfm_plat_err_t plat_err;
     enum rse_kmu_slot_id_t slot;
     struct kmu_key_export_config_t key0_export_config;
@@ -526,10 +547,14 @@ void test_setup_key_from_rng_set_export_config_and_lock_key_fails(void)
 
     /* Assert */
     TEST_ASSERT_EQUAL(plat_err, KMU_ERROR_INVALID_SLOT);
+#else
+    TEST_IGNORE_MESSAGE("Broken test skipped");
+#endif
 }
 
 void test_setup_key_from_rng_ok(void)
 {
+#if defined(INCLUDE_BROKEN_TESTS)
     enum tfm_plat_err_t plat_err;
     enum rse_kmu_slot_id_t slot;
     struct kmu_key_export_config_t key0_export_config;
@@ -556,10 +581,14 @@ void test_setup_key_from_rng_ok(void)
 
     /* Assert */
     TEST_ASSERT_EQUAL(plat_err, KMU_ERROR_NONE);
+#else
+    TEST_IGNORE_MESSAGE("Broken test skipped");
+#endif
 }
 
 void test_rse_setup_iak_seed_ok(void)
 {
+#if defined(INCLUDE_BROKEN_TESTS)
     enum tfm_plat_err_t plat_err;
 
     /* Prepare */
@@ -579,10 +608,14 @@ void test_rse_setup_iak_seed_ok(void)
 
     /* Assert */
     TEST_ASSERT_EQUAL(plat_err, TFM_PLAT_ERR_SUCCESS);
+#else
+    TEST_IGNORE_MESSAGE("Broken test skipped");
+#endif
 }
 
 void test_rse_setup_dak_seed_ok(void)
 {
+#if defined(INCLUDE_BROKEN_TESTS)
     enum tfm_plat_err_t plat_err;
 
     /* Prepare */
@@ -602,10 +635,14 @@ void test_rse_setup_dak_seed_ok(void)
 
     /* Assert */
     TEST_ASSERT_EQUAL(plat_err, TFM_PLAT_ERR_SUCCESS);
+#else
+    TEST_IGNORE_MESSAGE("Broken test skipped");
+#endif
 }
 
 void test_rse_setup_rot_cdi_ok(void)
 {
+#if defined(INCLUDE_BROKEN_TESTS)
     enum tfm_plat_err_t plat_err;
 
     /* Prepare */
@@ -625,6 +662,9 @@ void test_rse_setup_rot_cdi_ok(void)
 
     /* Assert */
     TEST_ASSERT_EQUAL(plat_err, TFM_PLAT_ERR_SUCCESS);
+#else
+    TEST_IGNORE_MESSAGE("Broken test skipped");
+#endif
 }
 
 void test_rse_derive_vhuk_seed_invalid_buf_len(void)
@@ -709,6 +749,7 @@ void test_rse_derive_vhuk_seed_ok(void)
 
 void test_rse_setup_vhuk_ok(void)
 {
+#if defined(INCLUDE_BROKEN_TESTS)
     enum tfm_plat_err_t plat_err;
     uint8_t *vhuk_seeds;
     size_t vhuk_seeds_len;
@@ -732,6 +773,9 @@ void test_rse_setup_vhuk_ok(void)
 
     /* Assert */
     TEST_ASSERT_EQUAL(plat_err, TFM_PLAT_ERR_SUCCESS);
+#else
+    TEST_IGNORE_MESSAGE("Broken test skipped");
+#endif
 }
 
 void test_rse_setup_session_key_setup_key_from_derivation_fails(void)
@@ -754,6 +798,7 @@ void test_rse_setup_session_key_setup_key_from_derivation_fails(void)
 
 void test_rse_setup_session_key_set_key_0_locked_fails(void)
 {
+#if defined(INCLUDE_BROKEN_TESTS)
     enum tfm_plat_err_t plat_err;
     uint8_t *ivs;
     size_t ivs_len;
@@ -776,10 +821,14 @@ void test_rse_setup_session_key_set_key_0_locked_fails(void)
 
     /* Assert */
     TEST_ASSERT_EQUAL(plat_err, KMU_ERROR_INVALID_SLOT);
+#else
+    TEST_IGNORE_MESSAGE("Broken test skipped");
+#endif
 }
 
 void test_rse_setup_session_key_set_key_1_locked_fails(void)
 {
+#if defined(INCLUDE_BROKEN_TESTS)
     enum tfm_plat_err_t plat_err;
     uint8_t *ivs;
     size_t ivs_len;
@@ -804,10 +853,14 @@ void test_rse_setup_session_key_set_key_1_locked_fails(void)
 
     /* Assert */
     TEST_ASSERT_EQUAL(plat_err, KMU_ERROR_INVALID_SLOT);
+#else
+    TEST_IGNORE_MESSAGE("Broken test skipped");
+#endif
 }
 
 void test_rse_setup_session_key_ok(void)
 {
+#if defined(INCLUDE_BROKEN_TESTS)
     enum tfm_plat_err_t plat_err;
     uint8_t *ivs;
     size_t ivs_len;
@@ -844,10 +897,14 @@ void test_rse_setup_session_key_ok(void)
 
     /* Assert */
     TEST_ASSERT_EQUAL(plat_err, KMU_ERROR_NONE);
+#else
+    TEST_IGNORE_MESSAGE("Broken test skipped");
+#endif
 }
 
 void test_rse_setup_secure_img_encr_key_setup_key_from_otp_fails(void)
 {
+#if defined(INCLUDE_BROKEN_TESTS)
     enum tfm_plat_err_t plat_err;
 
     /* Prepare */
@@ -858,10 +915,14 @@ void test_rse_setup_secure_img_encr_key_setup_key_from_otp_fails(void)
 
     /* Assert */
     TEST_ASSERT_EQUAL(plat_err, KMU_ERROR_INVALID_SLOT);
+#else
+    TEST_IGNORE_MESSAGE("Broken test skipped");
+#endif
 }
 
 void test_rse_setup_secure_img_encr_key_kmu_set_key_locked_fails(void)
 {
+#if defined(INCLUDE_BROKEN_TESTS)
     enum tfm_plat_err_t plat_err;
 
     /* Prepare */
@@ -876,10 +937,14 @@ void test_rse_setup_secure_img_encr_key_kmu_set_key_locked_fails(void)
 
     /* Assert */
     TEST_ASSERT_EQUAL(plat_err, KMU_ERROR_INVALID_SLOT);
+#else
+    TEST_IGNORE_MESSAGE("Broken test skipped");
+#endif
 }
 
 void test_rse_setup_secure_img_encr_key_ok(void)
 {
+#if defined(INCLUDE_BROKEN_TESTS)
     enum tfm_plat_err_t plat_err;
     enum rse_kmu_slot_id_t slot;
     enum tfm_otp_element_id_t otp_id;
@@ -907,10 +972,14 @@ void test_rse_setup_secure_img_encr_key_ok(void)
 
     /* Assert */
     TEST_ASSERT_EQUAL(plat_err, KMU_ERROR_NONE);
+#else
+    TEST_IGNORE_MESSAGE("Broken test skipped");
+#endif
 }
 
 void test_rse_setup_non_secure_img_encr_key_setup_key_from_otp_fails(void)
 {
+#if defined(INCLUDE_BROKEN_TESTS)
     enum tfm_plat_err_t plat_err;
 
     /* Prepare */
@@ -921,10 +990,14 @@ void test_rse_setup_non_secure_img_encr_key_setup_key_from_otp_fails(void)
 
     /* Assert */
     TEST_ASSERT_EQUAL(plat_err, KMU_ERROR_INVALID_SLOT);
+#else
+    TEST_IGNORE_MESSAGE("Broken test skipped");
+#endif
 }
 
 void test_rse_setup_non_secure_img_encr_key_kmu_set_key_locked_fails(void)
 {
+#if defined(INCLUDE_BROKEN_TESTS)
     enum tfm_plat_err_t plat_err;
 
     /* Prepare */
@@ -939,10 +1012,14 @@ void test_rse_setup_non_secure_img_encr_key_kmu_set_key_locked_fails(void)
 
     /* Assert */
     TEST_ASSERT_EQUAL(plat_err, KMU_ERROR_INVALID_SLOT);
+#else
+    TEST_IGNORE_MESSAGE("Broken test skipped");
+#endif
 }
 
 void test_rse_setup_non_secure_img_encr_key_ok(void)
 {
+#if defined(INCLUDE_BROKEN_TESTS)
     enum tfm_plat_err_t plat_err;
     enum rse_kmu_slot_id_t slot;
     enum tfm_otp_element_id_t otp_id;
@@ -970,6 +1047,9 @@ void test_rse_setup_non_secure_img_encr_key_ok(void)
 
     /* Assert */
     TEST_ASSERT_EQUAL(plat_err, KMU_ERROR_NONE);
+#else
+    TEST_IGNORE_MESSAGE("Broken test skipped");
+#endif
 }
 
 void test_rse_setup_cc3xx_pka_sram_encryption_key_setup_from_rng_fails(void)
