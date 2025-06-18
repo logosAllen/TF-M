@@ -16,6 +16,24 @@
       "message": "I would also mention ``PICO_SDK_FETCH_FROM_GIT_TAG`` variable. With that, you can specify a git tag to be fetched, then patching is automatic.",
       "revId": "e11b2e6fa30e761a728757cf12391e366f3105e0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e17b90e7_0922c71e",
+        "filename": "docs/platform/rpi/rp2350/readme.rst",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001407
+      },
+      "writtenOn": "2025-06-18T10:18:40Z",
+      "side": 1,
+      "message": "The issue with this is that the patch file required depends on the SDK version, so for example if you took TF-M 2.1.1 and set `-DPICO_SDK_FETCH_FROM_GIT_TAG\u003d2.1.1`, you would get an error when the patch is applied.",
+      "parentUuid": "d266ff84_8c214f5f",
+      "revId": "e11b2e6fa30e761a728757cf12391e366f3105e0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
