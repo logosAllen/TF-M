@@ -702,4 +702,47 @@ psa_status_t mbedtls_psa_external_get_random(
     return PSA_ERROR_NOT_SUPPORTED;
 }
 #endif /* MBEDTLS_PSA_CRYPTO_EXTERNAL_RNG */
-/*!@}*/
+
+#ifdef PSA_CRYPTO_OPAQUE_VENDOR_KEYS
+#define PSA_CRYPTO_OPAQUE_VENDOR_KEY_LIFETIME \
+            PSA_KEY_LIFETIME_FROM_PERSISTENCE_AND_LOCATION(PSA_KEY_LIFETIME_PERSISTENT, \
+                                                           PSA_CRYPTO_OPAQUE_VENDOR_KEY_LOCATION)
+
+/* KMU key size is fixed to 256-bits */
+#define FIXED_KEYSIZE   ((size_t) 32)
+
+static inline void psa_set_vendor_key_id(psa_key_attributes_t *attributes,
+                                        psa_key_id_t key_id,
+                                        psa_algorithm_t alg)
+{
+    psa_key_type_t key_type;
+
+    psa_set_key_lifetime(attributes, PSA_CRYPTO_OPAQUE_VENDOR_KEY_LIFETIME);
+    psa_set_key_bits(attributes, FIXED_KEYSIZE);
+    psa_set_key_id(attributes, key_id);
+
+    switch (alg) {
+    case PSA_ALG_CCM:
+        key_type = PSA_KEY_TYPE_AES;
+        break;
+    }
+
+    psa_set_key_type(attributes, key_type);
+}
+
+/* Set the key for a multipart authenticated encryption operation. */
+psa_status_t psa_aead_encrypt_setup(psa_aead_operation_t *operation,
+                                    psa_key_id_t key_id,
+                                    psa_algorithm_t alg)
+{
+    psa_key_attributes_t attributes = {0};
+
+    psa_set_vendor_key_id(&attributes, key_id, alg);
+
+    return psa_driver_wrapper_aead_encrypt_setup(operation,
+                                                    &attributes,
+                                                    NULL,
+                                                    FIXED_KEYSIZE,
+                                                    alg);
+}
+#endif /* PSA_CRYPTO_OPAQUE_VENDOR_KEYS */
