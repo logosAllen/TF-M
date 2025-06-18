@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ecef11c9_3e266e2e",
+        "filename": "platform/ext/target/adi/max32657/accelerator/include/crypto_accelerator_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1001554
+      },
+      "writtenOn": "2025-06-18T07:23:42Z",
+      "side": 1,
+      "message": "Even if there is no a restricted rules for include guard in tf-m project, we should be consistent on our side, please follow same format for each file in \"platform/ext/target/adi/\" folder.",
+      "parentUuid": "449f338b_5dafb8ab",
+      "revId": "2814ba75186a3fa83d2a43afebef839783914e5d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5276dd69_5b2d3938",
         "filename": "platform/ext/target/adi/max32657/config.cmake",
         "patchSetId": 1
