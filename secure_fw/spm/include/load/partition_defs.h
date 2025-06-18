@@ -102,6 +102,7 @@ struct partition_load_info_t {
     uint32_t        nirqs;              /* Number of IRQ owned by Partition */
     int32_t         client_id_base;     /* The min translated client ID     */
     int32_t         client_id_limit;    /* The max translated client ID     */
+    uint16_t        boot_order;         /* Boot order                       */
 } __attribute__((aligned(4)));
 
 #endif /* __PARTITION_DEFS_H__ */
