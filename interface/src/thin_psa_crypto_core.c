@@ -213,6 +213,7 @@ psa_status_t psa_crypto_init(void)
     return status;
 }
 
+__attribute__((weak))
 psa_status_t psa_hash_abort(psa_hash_operation_t *operation)
 {
     /* Aborting a non-active operation is allowed */
@@ -227,6 +228,7 @@ psa_status_t psa_hash_abort(psa_hash_operation_t *operation)
     return status;
 }
 
+__attribute__((weak))
 psa_status_t psa_hash_setup(psa_hash_operation_t *operation,
                             psa_algorithm_t alg)
 {
@@ -248,6 +250,7 @@ psa_status_t psa_hash_setup(psa_hash_operation_t *operation,
     return status;
 }
 
+__attribute__((weak))
 psa_status_t psa_hash_update(psa_hash_operation_t *operation,
                              const uint8_t *input,
                              size_t input_length)
@@ -270,6 +273,7 @@ psa_status_t psa_hash_update(psa_hash_operation_t *operation,
     return status;
 }
 
+__attribute__((weak))
 psa_status_t psa_hash_finish(psa_hash_operation_t *operation,
                              uint8_t *hash,
                              size_t hash_size,
@@ -285,6 +289,7 @@ psa_status_t psa_hash_finish(psa_hash_operation_t *operation,
     return status;
 }
 
+__attribute__((weak))
 psa_status_t psa_hash_verify(psa_hash_operation_t *operation,
                              const uint8_t *hash,
                              size_t hash_length)
@@ -435,12 +440,16 @@ psa_status_t psa_import_key(const psa_key_attributes_t *attributes,
      */
     assert(data[0] == 0x04);
     const size_t bits = PSA_BYTES_TO_BITS((data_length - 1)/2);
+
+#else
+    const size_t bits = PSA_BYTES_TO_BITS(data_length);
 #endif
 
     g_key_slot.buf = (uint8_t *)data;
     g_key_slot.len = data_length;
 
     memcpy(&g_key_slot.attr, attributes, sizeof(psa_key_attributes_t));
+
     g_key_slot.attr.bits = (psa_key_bits_t)bits;
 
     /* This signals that a new key has been imported */
@@ -588,6 +597,7 @@ psa_status_t mbedtls_to_psa_error(int ret)
     }
 }
 
+__attribute__((weak))
 psa_status_t psa_generate_random(uint8_t *output,
                                  size_t output_size)
 {
