@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d32d42aa_1aedbe1e",
+        "filename": "interface/include/tfm_ns_interface.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-06-18T15:05:40Z",
+      "side": 1,
+      "message": "will add, thanks",
+      "parentUuid": "ead7c5d0_c871e003",
+      "revId": "cbfc2d3c6515b1aa0fc546563d60e957b549e12e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0365fe42_979b75ca",
         "filename": "interface/include/tfm_ns_interface.h",
         "patchSetId": 9
@@ -31,6 +49,30 @@
       "writtenOn": "2025-06-11T16:45:39Z",
       "side": 1,
       "message": "I think it would be clearer to state the error that will be returned if this option is not enabled (also below and in the veneers header)",
+      "range": {
+        "startLine": 82,
+        "startChar": 10,
+        "endLine": 82,
+        "endChar": 67
+      },
+      "revId": "cbfc2d3c6515b1aa0fc546563d60e957b549e12e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b9002ce_adfdec98",
+        "filename": "interface/include/tfm_ns_interface.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-06-18T15:05:40Z",
+      "side": 1,
+      "message": "will do, thanks",
+      "parentUuid": "0365fe42_979b75ca",
       "range": {
         "startLine": 82,
         "startChar": 10,
