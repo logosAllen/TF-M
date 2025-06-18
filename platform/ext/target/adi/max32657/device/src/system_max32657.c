@@ -131,6 +131,8 @@ void SystemInit(void)
     SystemCoreClockUpdate();
 
 #if CONFIG_TRUSTED_EXECUTION_SECURE
+    MXC_SYS_ClockEnable(MXC_SYS_PERIPH_CLOCK_TRNG);
+
     /* Init peripherals */
     PeripheralInit();
 #endif
@@ -138,7 +140,7 @@ void SystemInit(void)
     /*
      * FPCA bit of CONTROL register can be enabled while
      * performing floating point operation in Secure domain.
-     * It will trigger fault if it is not  cleared before
+     * It will trigger fault if it is not cleared before
      * switching to Non-secure domain.
      * Hence, clearing FPCA bit during initialization firmware
      */
