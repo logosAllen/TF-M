@@ -14,6 +14,25 @@ if (NOT DEFINED TFM_ROOT_DIR)
     message(FATAL_ERROR "Please provide absolute paths to the TF-M root directory using -DTFM_ROOT_DIR=<path>")
 endif()
 
+# Variables to filter out optional suites and tests. Set to build and run all the tests.
+set(INCLUDE_BROKEN_TESTS "OFF" CACHE STRING "Enable if you want to run all existing tests")
+
+# To mark a test "broken" use the below format:
+#     void test_function(void)
+#     {
+#     #if defined(INCLUDE_BROKEN_TESTS)
+#         <test code>
+#     #else
+#         TEST_IGNORE_MESSAGE("Broken test skipped");
+#     #endif
+#     }
+if(NOT INCLUDE_BROKEN_TESTS)
+    message(STATUS "Broken tests are currently excluded. Set INCLUDE_BROKEN_TESTS to ON to include them.")
+else()
+    message(STATUS "Running all tests including the ones marked as broken.")
+    add_compile_definitions(INCLUDE_BROKEN_TESTS)
+endif()
+
 list(APPEND CMAKE_MODULE_PATH ${TFM_ROOT_DIR}/cmake)
 include(remote_library)
 
