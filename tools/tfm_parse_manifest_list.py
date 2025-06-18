@@ -238,6 +238,81 @@ def validate_dependency_chain(partition,
         validate_dependency_chain(dependency, dependency_table, dependency_chain)
     dependency_table[partition]['validated'] = True
 
+def calc_partition_dependency_score(idx, score_list, partitions):
+
+    """
+    Calculate the dependency score of the current Secure Partition.
+    - A Secure Partition dependency score = sum(Dependencies' dependency sores)
+    - A Secure Partition dependency score = 1 if it has no dependency.
+
+    Parameters
+    ----------
+    idx:
+        The index of the current Secure Partition in partitions
+    score_list:
+        The list to collect dependency scores
+    partitions:
+        The list of Secure Partitions
+
+    Return
+    ------
+    score:
+        The dependency score of the current Secure Partition
+    """
+
+    load_part = score_list[idx]
+    partition = partitions[idx]
+
+    if load_part['calc_done'] == True:
+        return load_part['score']
+
+    manifest = partition['manifest']
+    dependencies = manifest['dependencies'].copy() \
+                   if 'dependencies' in manifest else []
+    dependencies += manifest['weak_dependencies'].copy() \
+                    if 'weak_dependencies' in manifest else []
+
+    score = 1
+    for dependency in dependencies:
+        dep_idx = next((i for i, dep_part in enumerate(partitions) \
+                        if any(svc['name'] == dependency for svc in dep_part['manifest']['services'])), -1)
+        if dep_idx == -1:
+            continue
+        score += calc_partition_dependency_score(dep_idx, score_list, partitions)
+
+    load_part['score'] = score
+    load_part['calc_done'] = True
+
+    return score
+
+def calc_partitions_priorities(partitions):
+    """
+    Sort Secure Partition boot order according to their dependencies and
+    priority.
+    Boot order value = (priority value << 8) | (dependency score & 0xFF)
+    Secure Partitions will smaller boot order value will be loaded and
+    initialized earlier.
+
+    Parameters
+    ----------
+    partitions:
+        A list of Secure Partition
+    """
+
+    boot_order_priority_map = {
+        'LOWEST'              : (0xFF << 8),
+        'LOW'                 : (0x7F << 8),
+        'NORMAL'              : (0x1F << 8),
+        'HIGH'                : (0xF << 8),
+        'HIGHEST'             : (0x0 << 8),
+    }
+
+    score_list = [{'score':0, 'calc_done':False} for _ in partitions]
+
+    for i, partition in enumerate(partitions):
+        partition['boot_order'] = (calc_partition_dependency_score(i, score_list, partitions) & 0xFF) + \
+                                  boot_order_priority_map[partition['manifest']['priority']]
+
 def manifest_attribute_check(manifest, manifest_item):
     """
     Check whether there is any invalid attribute in manifests.
@@ -496,6 +571,9 @@ def process_partition_manifests(manifest_lists, configs):
 
     check_circular_dependency(partition_list, service_partition_map)
 
+    # Calculate the priorities of each partition
+    calc_partitions_priorities(partition_list)
+
     # Automatically assign PIDs for partitions without 'pid' attribute
     pid = max(pid_list, default = TFM_PID_BASE - 1)
     for idx in no_pid_manifest_idx:
@@ -560,6 +638,7 @@ def gen_per_partition_files(context):
         partition_context['attr'] = one_partition['attr']
         partition_context['manifest_out_basename'] = one_partition['manifest_out_basename']
         partition_context['numbered_priority'] = one_partition['numbered_priority']
+        partition_context['boot_order'] = one_partition['boot_order']
 
         logging.info ('Generating {} in {}'.format(one_partition['attr']['description'],
                                             one_partition['output_dir']))
