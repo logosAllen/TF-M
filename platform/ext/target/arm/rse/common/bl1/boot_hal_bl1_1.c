@@ -76,22 +76,6 @@ static int32_t init_mpu_region_for_atu(void)
 
     return mpu_armv8m_enable(&dev_mpu_s, PRIVILEGED_DEFAULT_ENABLE, HARDFAULT_NMI_ENABLE);
 }
-
-static enum tfm_plat_err_t init_atu_region_for_uart(void)
-{
-    enum atu_error_t atu_err;
-
-    /* Initialize UART region */
-    atu_err = atu_initialize_region(&ATU_DEV_S,
-                                    get_supported_region_count(&ATU_DEV_S) - 1,
-                                    HOST_UART0_BASE_NS, HOST_UART_BASE,
-                                    HOST_UART_SIZE);
-    if (atu_err != ATU_ERR_NONE) {
-        return (enum tfm_plat_err_t)atu_err;
-    }
-
-    return TFM_PLAT_ERR_SUCCESS;
-}
 #endif /* defined(LOGGING_ENABLED) && defined(RSE_USE_HOST_UART) */
 
 /* bootloader platform-specific hw initialization */
@@ -165,11 +149,6 @@ int32_t boot_platform_init(void)
     err = init_mpu_region_for_atu();
     if (err != 0) {
         return err;
-    }
-
-    plat_err = init_atu_region_for_uart();
-    if (plat_err != TFM_PLAT_ERR_SUCCESS) {
-        return plat_err;
     }
 #endif /* defined(LOGGING_ENABLED) && defined(RSE_USE_HOST_UART) */
 
