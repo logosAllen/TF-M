@@ -199,9 +199,9 @@ enum atu_map_sts_t {
         ATU_ROBA_SET_0, \
         ATU_ROBA_SET_0, \
         ATU_ROBA_SET_0, \
-        ATU_ROBA_SET_0, \
-        ATU_ROBA_SET_0, \
         ATU_ROBA_SET_1, \
+        ATU_ROBA_SET_0, \
+        ATU_ROBA_SET_0, \
         ATU_ROBA_SET_0))
 
 /*
