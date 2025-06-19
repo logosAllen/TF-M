@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad0f87dd_0fb53473",
+        "filename": "config/check_config.cmake",
+        "patchSetId": 10
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-06-19T21:26:02Z",
+      "side": 1,
+      "message": "Yep.",
+      "parentUuid": "36d66df1_61fbacc9",
+      "revId": "52783911658f4e0f7cec9d15e987a39b461dae07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd99b794_ebf0a6d7",
         "filename": "config/config_base.cmake",
         "patchSetId": 10
@@ -118,6 +136,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "796c673d_efe817aa",
+        "filename": "config/config_base.cmake",
+        "patchSetId": 10
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-06-19T21:26:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac8dcfd7_37a245f7",
+      "range": {
+        "startLine": 162,
+        "startChar": 4,
+        "endLine": 162,
+        "endChar": 40
+      },
+      "revId": "52783911658f4e0f7cec9d15e987a39b461dae07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f347a770_d7d5e2df",
@@ -149,6 +191,24 @@
       "side": 1,
       "message": "thanks.\nthe case you described is valid but should not be a problem in the context of this reentrancy check. the remote NSPE can interrupt between L:396 and L:398 as you said, but then the S-side will take over execution until completion, then, upon returning here, reenter_status is still valid.\nhope that helps.",
       "parentUuid": "f347a770_d7d5e2df",
+      "revId": "52783911658f4e0f7cec9d15e987a39b461dae07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4edcabb8_9c300b85",
+        "filename": "docs/design_docs/dual-cpu/hybrid_platform_solution.rst",
+        "patchSetId": 10
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-06-19T21:26:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f39e700f_af26ad55",
       "revId": "52783911658f4e0f7cec9d15e987a39b461dae07",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -205,6 +265,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72173886_e9f33a43",
+        "filename": "interface/src/tfm_tz_psa_ns_api.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-06-19T21:26:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "37e34d01_87077ef2",
+      "revId": "52783911658f4e0f7cec9d15e987a39b461dae07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac9450ff_671c2292",
@@ -236,6 +314,24 @@
       "side": 1,
       "message": "sure",
       "parentUuid": "ac9450ff_671c2292",
+      "revId": "52783911658f4e0f7cec9d15e987a39b461dae07",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1571de91_ae94b5ac",
+        "filename": "secure_fw/partitions/ns_agent_tz/psa_api_veneers_v80m.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-06-19T21:26:02Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9c9181b0_48bd3a76",
       "revId": "52783911658f4e0f7cec9d15e987a39b461dae07",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
