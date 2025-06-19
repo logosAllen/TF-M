@@ -34,6 +34,24 @@
       "parentUuid": "31713589_f5d24850",
       "revId": "2d7bbc5b6f60e1ece78b6ef5a73e0d7739495b64",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecd20ab9_9c4de3a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-06-19T10:23:55Z",
+      "side": 1,
+      "message": "It\u0027s in the recent models, but the FVP version in CI needs is outdated. We should request a dedicated FVP drop once some of the pending issues are solved, so that we can finally enable this.",
+      "parentUuid": "d835fa2d_ae803169",
+      "revId": "2d7bbc5b6f60e1ece78b6ef5a73e0d7739495b64",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
