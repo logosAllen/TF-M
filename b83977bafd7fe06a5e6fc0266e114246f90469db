@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e451c18_4c79ddd4",
+        "filename": "platform/ext/target/arm/rse/common/device/include/atu_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-06-20T10:38:27Z",
+      "side": 1,
+      "message": "We currently use C99, so static assert is not technically supported by the C standard even though many compilers allow it. Best to use `#if \u003c\u003e #error`",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 14
+      },
+      "revId": "b83977bafd7fe06a5e6fc0266e114246f90469db",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
