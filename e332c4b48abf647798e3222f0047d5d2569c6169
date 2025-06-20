@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "758046d4_2e5fecfa",
+        "filename": "platform/ext/target/adi/max32657/accelerator/include/crypto_accelerator_config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1001688
+      },
+      "writtenOn": "2025-06-20T15:17:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cc81191a_0f86fb39",
+      "revId": "e332c4b48abf647798e3222f0047d5d2569c6169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3133e1e4_b618861b",
@@ -35,6 +53,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "146fefec_7dfe4e5b",
+        "filename": "platform/ext/target/adi/max32657/accelerator/include/mbedtls_accelerator_config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1001688
+      },
+      "writtenOn": "2025-06-20T15:17:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3133e1e4_b618861b",
+      "revId": "e332c4b48abf647798e3222f0047d5d2569c6169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a5e1c79_bb46c7d2",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-06-20T08:17:44Z",
       "side": 1,
       "message": "This shall be called only for secure app due to TRNG only be controlled by S app. if it be here it will be called for both S-NS applications. Like tf-m-tests.\n\nIt shall be moved under below\n\n#if CONFIG_TRUSTED_EXECUTION_SECURE\n\n#endif",
+      "revId": "e332c4b48abf647798e3222f0047d5d2569c6169",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da899237_20dd690a",
+        "filename": "platform/ext/target/adi/max32657/device/src/system_max32657.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1001688
+      },
+      "writtenOn": "2025-06-20T15:17:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9a5e1c79_bb46c7d2",
       "revId": "e332c4b48abf647798e3222f0047d5d2569c6169",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
