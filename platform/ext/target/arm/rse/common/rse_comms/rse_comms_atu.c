@@ -11,11 +11,9 @@
 #include "device_definition.h"
 #include "platform_base_address.h"
 
-struct comms_atu_region_params_t {
-    uint32_t log_addr;
-    uint64_t phys_addr;
-    uint32_t size;
-    uint8_t region;
+struct comms_atu_region_params_t
+{
+    struct atu_region_map_t atu_region;
     uint32_t ref_count;
 };
 
@@ -50,8 +48,8 @@ static enum tfm_plat_err_t get_region_idx_from_host_buf(uint64_t host_addr,
         region = &atu_regions[idx];
 
         if (atu_regions[idx].ref_count > 0 &&
-            host_addr >= region->phys_addr &&
-            host_addr + size <= region->phys_addr + region->size) {
+            host_addr >= region->atu_region.phys_addr &&
+            host_addr + size <= region->atu_region.phys_addr + region->atu_region.size) {
             *region_idx = idx;
             return TFM_PLAT_ERR_SUCCESS;
         }
@@ -72,8 +70,8 @@ enum tfm_plat_err_t comms_atu_get_rse_ptr_from_host_addr(uint8_t region,
 
 
     region_params = &atu_regions[region];
-    *rse_ptr = (uint8_t *)((uint32_t)(host_addr - region_params->phys_addr)
-                           + region_params->log_addr);
+    *rse_ptr = (uint8_t *)((uint32_t)(host_addr - region_params->atu_region.phys_addr)
+                           + region_params->atu_region.log_addr);
 
     return TFM_PLAT_ERR_SUCCESS;
 }
@@ -104,29 +102,20 @@ static enum tfm_plat_err_t setup_region_for_host_buf(uint64_t host_addr,
     }
 
     region_params = &atu_regions[region_idx];
-    region_params->region = region_idx + RSE_COMMS_ATU_REGION_MIN;
+    region_params->atu_region.dynamically_allocate_logical_address = true;
+    region_params->atu_region.phys_addr = round_down(host_addr, RSE_COMMS_ATU_PAGE_SIZE);
+    region_params->atu_region.size = RSE_COMMS_ATU_REGION_SIZE;
 
-    region_params->log_addr = HOST_COMMS_MAPPABLE_BASE_S
-                              + (RSE_COMMS_ATU_REGION_SIZE * region_idx);
-
-    region_params->phys_addr = round_down(host_addr, RSE_COMMS_ATU_PAGE_SIZE);
-    region_params->size = RSE_COMMS_ATU_REGION_SIZE;
-
-    if (host_buf_end > region_params->phys_addr + region_params->size) {
+    if (host_buf_end > region_params->atu_region.phys_addr + region_params->atu_region.size) {
         return TFM_PLAT_ERR_INVALID_INPUT;
     }
 
-    atu_err = atu_initialize_region(&ATU_DEV_S, region_params->region,
-                                    region_params->log_addr,
-                                    region_params->phys_addr,
-                                    region_params->size);
-    if (atu_err) {
-        return TFM_PLAT_ERR_SYSTEM_ERR;
-    }
+    region_params->atu_region.out_bus_attr = ATU_ENCODE_ATTRIBUTES_SECURE_PAS;
+    atu_err = atu_map_addr(&ATU_DEV_S, &region_params->atu_region);
 
     VERBOSE_RAW("[COMMS ATU] Mapping new region: 0x%08x\n", region_idx);
-    VERBOSE_RAW("[COMMS ATU] Region start: 0x%08x\n", region_params->phys_addr);
-    VERBOSE_RAW("[COMMS ATU] Region end:   0x%08x\n", region_params->phys_addr + region_params->size);
+    VERBOSE_RAW("[COMMS ATU] Region start: 0x%08x\n", region_params->atu_region.phys_addr);
+    VERBOSE_RAW("[COMMS ATU] Region end:   0x%08x\n", region_params->atu_region.phys_addr + region_params->atu_region.size);
 
     return TFM_PLAT_ERR_SUCCESS;
 }
@@ -170,7 +159,7 @@ enum tfm_plat_err_t comms_atu_free_region(uint8_t region)
     region_params = &atu_regions[region];
 
     if (atu_regions[region].ref_count == 0) {
-        atu_err = atu_uninitialize_region(&ATU_DEV_S, region_params->region);
+        atu_err = atu_free_addr(&ATU_DEV_S, region_params->atu_region.log_addr);
         if (atu_err) {
             return TFM_PLAT_ERR_SYSTEM_ERR;
         }
@@ -192,8 +181,7 @@ enum tfm_plat_err_t comms_atu_free_regions(comms_atu_region_set_t regions)
             region_params = &atu_regions[region_idx];
 
             if (atu_regions[region_idx].ref_count == 0) {
-                atu_err = atu_uninitialize_region(&ATU_DEV_S,
-                                                  region_params->region);
+                atu_err = atu_free_addr(&ATU_DEV_S, region_params->atu_region.log_addr);
                 if (atu_err) {
                     return TFM_PLAT_ERR_SYSTEM_ERR;
                 }

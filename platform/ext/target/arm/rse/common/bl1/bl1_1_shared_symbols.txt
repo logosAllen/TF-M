@@ -4,7 +4,9 @@ KMU_DEV_S
 INTEGRITY_CHECKER_DEV_S
 LCM_DEV_S
 SAM_DEV_S
-atu_initialize_region
+atu_drv_init
+atu_map_addr
+atu_free_addr
 bl1_aes_256_ctr_decrypt
 bl1_derive_key
 bl1_otp_read_key
@@ -27,7 +29,7 @@ dpa_hardened_word_copy
 get_supported_region_count
 host_flash_atu_setup_image_input_slots
 host_flash_atu_setup_image_input_slots_by_type_uuid
-host_flash_atu_uninit_regions
+host_flash_atu_free_input_image_regions
 kmu_init
 kmu_get_key_buffer_ptr
 kmu_set_key_locked
