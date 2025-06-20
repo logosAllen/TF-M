@@ -9,21 +9,21 @@
 #include "host_base_address.h"
 
 /* TODO: Make these configurable */
-#define SCP_SHARED_MEMORY_ATU_REGION 16U
 #define SCP_MHU_DOORBELL_CHANNEL 2U
-
-#define RSE_ATU_PAGE_SIZE 0x2000U
 
 #define ALIGN_UP(num, align) (((num) + ((align) - 1)) & ~((align) - 1))
 
 scmi_comms_err_t scmi_hal_shared_memory_init(void)
 {
     enum atu_error_t err;
+    struct atu_region_map_t atu_region =
+    {
+        .phys_addr = SCP_SHARED_MEMORY_PHYS_BASE,
+        .log_addr = SCP_SHARED_MEMORY_BASE,
+        .size = ALIGN_UP(SCP_SHARED_MEMORY_SIZE, RSE_ATU_PAGE_SIZE)
+    };
 
-    err = atu_initialize_region(&ATU_DEV_S, SCP_SHARED_MEMORY_ATU_REGION,
-                                SCP_SHARED_MEMORY_BASE,
-                                SCP_SHARED_MEMORY_PHYS_BASE,
-                                ALIGN_UP(SCP_SHARED_MEMORY_SIZE, RSE_ATU_PAGE_SIZE));
+    err = atu_map_addr(&ATU_DEV_S, &atu_region);
     if (err != ATU_ERR_NONE) {
         return SCMI_COMMS_HARDWARE_ERROR;
     }
