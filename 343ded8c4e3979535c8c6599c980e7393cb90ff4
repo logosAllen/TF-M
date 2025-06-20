@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8072843_56b3ea27",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-06-20T10:40:35Z",
+      "side": 1,
+      "message": "Do we need an underflow check here?",
+      "range": {
+        "startLine": 589,
+        "startChar": 15,
+        "endLine": 589,
+        "endChar": 39
+      },
+      "revId": "343ded8c4e3979535c8c6599c980e7393cb90ff4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
