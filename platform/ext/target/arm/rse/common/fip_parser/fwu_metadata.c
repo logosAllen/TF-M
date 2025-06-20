@@ -10,6 +10,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include <string.h>
+#include "atu_config.h"
 #include "atu_rse_drv.h"
 #include "cmsis_compiler.h"
 #include "device_definition.h"
@@ -21,7 +22,6 @@
 #include "platform_base_address.h"
 #include "soft_crc.h"
 
-#define RSE_ATU_REGION_TEMP_SLOT           2
 #define BANK_INVALID    0xffu  /* One or more images corrupted or partially written */
 #define BANK_VALID      0xfeu  /* Valid images, but some are in unaccepted state */
 #define BANK_ACCEPTED   0xfcu  /* All images valid and accepted */
@@ -105,8 +105,8 @@ static int read_entire_region_from_host_flash(uint64_t offset,
 {
     int rc;
     enum atu_error_t atu_err;
-    uint32_t log_addr = HOST_FLASH0_TEMP_BASE_S;
     uint64_t physical_address = HOST_FLASH0_BASE + offset;
+    struct atu_region_map_t atu_region;
 
     ARM_FLASH_CAPABILITIES DriverCapabilities =
         FLASH_DEV_NAME.GetCapabilities();
@@ -116,37 +116,35 @@ static int read_entire_region_from_host_flash(uint64_t offset,
         return -1;
     }
 
-    atu_err = atu_initialize_region(&ATU_DEV_S,
-                                    RSE_ATU_REGION_TEMP_SLOT,
-                                    log_addr,
-                                    physical_address,
-                                    region_size);
-    if (atu_err != ATU_ERR_NONE) {
+    atu_region.dynamically_allocate_logical_address = true;
+    atu_region.phys_addr = physical_address;
+    atu_region.size = region_size;
+    atu_err = atu_map_addr(&ATU_DEV_S, &atu_region);
+    if (atu_err != 0) {
         return -1;
     }
 
     /* Read entire metadata */
-    rc = FLASH_DEV_NAME.ReadData(log_addr - FLASH_BASE_ADDRESS, (void *)data_buf,
+    rc = FLASH_DEV_NAME.ReadData(atu_region.log_addr - FLASH_BASE_ADDRESS, (void *)data_buf,
                                  METADATA_SIZE / data_width);
     if (rc != (METADATA_SIZE / data_width)) {
         return -1;
     }
 
-    atu_err = atu_uninitialize_region(&ATU_DEV_S,
-                                      RSE_ATU_REGION_TEMP_SLOT);
-    if (atu_err != ATU_ERR_NONE) {
+    atu_err = atu_free_addr(&ATU_DEV_S, atu_region.log_addr);
+    if (atu_err != 0) {
         return -1;
     }
 
     return 0;
 }
 
-static int read_from_host_flash(uint64_t offset,
+static int read_from_host_flash(uint32_t log_addr,
+                                uint64_t offset,
                                 uint32_t block_size,
                                 uint8_t *data_buf)
 {
     int rc;
-    uint32_t log_addr = HOST_FLASH0_TEMP_BASE_S;
 
     ARM_FLASH_CAPABILITIES DriverCapabilities =
         FLASH_DEV_NAME.GetCapabilities();
@@ -208,8 +206,8 @@ static int write_fwu_private_metadadata(
 
     int rc;
     enum atu_error_t atu_err;
-    uint32_t log_addr = HOST_FLASH0_TEMP_BASE_S;
     uint64_t physical_address = HOST_FLASH0_BASE + offset;
+    struct atu_region_map_t atu_region;
 
     ARM_FLASH_CAPABILITIES DriverCapabilities =
         FLASH_DEV_NAME.GetCapabilities();
@@ -219,31 +217,29 @@ static int write_fwu_private_metadadata(
         return -1;
     }
 
-    atu_err = atu_initialize_region(&ATU_DEV_S,
-                                    RSE_ATU_REGION_TEMP_SLOT,
-                                    log_addr,
-                                    physical_address,
-                                    PRIVATE_METADATA_REGION_SIZE);
-    if (atu_err != ATU_ERR_NONE) {
+    atu_region.dynamically_allocate_logical_address = true;
+    atu_region.phys_addr = physical_address;
+    atu_region.size = PRIVATE_METADATA_REGION_SIZE
+    atu_err = atu_map_addr(&ATU_DEV_S, &atu_region);
+    if (atu_err != 0) {
         return -1;
     }
 
-    rc = FLASH_DEV_NAME.EraseSector(log_addr - FLASH_BASE_ADDRESS);
+    rc = FLASH_DEV_NAME.EraseSector(atu_region.log_addr - FLASH_BASE_ADDRESS);
     if (rc != ARM_DRIVER_OK) {
         return -1;
     }
 
     /* Write private metadata */
-    rc = FLASH_DEV_NAME.ProgramData(log_addr - FLASH_BASE_ADDRESS,
+    rc = FLASH_DEV_NAME.ProgramData(atu_region.log_addr - FLASH_BASE_ADDRESS,
                                     (void *)private_metadata,
                                     sizeof(*private_metadata));
     if (rc < 0 || rc != sizeof(*private_metadata)) {
         return -1;
     }
 
-    atu_err = atu_uninitialize_region(&ATU_DEV_S,
-                                      RSE_ATU_REGION_TEMP_SLOT);
-    if (atu_err != ATU_ERR_NONE) {
+    atu_err = atu_free_addr(&ATU_DEV_S, atu_region.log_addr);
+    if (atu_err != 0) {
         return -1;
     }
 
@@ -330,8 +326,8 @@ int get_active_image_uuid_by_type_uuid(uint64_t md_offset,
     static uint8_t metadata[METADATA_SIZE];
     struct metadata_header_t metadata_header;
     struct metadata_fw_store_desc_t fw_store_desc;
+    struct atu_region_map_t atu_region;
 
-    uint32_t log_addr = HOST_FLASH0_TEMP_BASE_S;
     uint64_t physical_address = HOST_FLASH0_BASE + md_offset;
     int rc = 0;
     int idx = 0;
@@ -348,18 +344,18 @@ int get_active_image_uuid_by_type_uuid(uint64_t md_offset,
     }
     /* WORKAROUND: Init ATU region over metadata, removed from read_from_host_flash
                    until aligned access is implemented */
-    rc = atu_initialize_region(&ATU_DEV_S,
-                               RSE_ATU_REGION_TEMP_SLOT,
-                               log_addr,
-                               physical_address,
-                               METADATA_REGION_SIZE);
-    if (rc != 0) {
+    atu_region.dynamically_allocate_logical_address = true;
+    atu_region.phys_addr = physical_address;
+    atu_region.size = METADATA_REGION_SIZE
+    atu_err = atu_map_addr(&ATU_DEV_S, &atu_region);
+    if (atu_err != 0) {
         return -1;
     }
 
 
     /* Read fw_store_desc */
-    rc = read_from_host_flash(metadata_header.descriptor_offset,
+    rc = read_from_host_flash(atu_region.log_addr,
+                              metadata_header.descriptor_offset,
                               sizeof(fw_store_desc),
                               (uint8_t *)&fw_store_desc);
     if (rc != 0) {
@@ -381,8 +377,8 @@ int get_active_image_uuid_by_type_uuid(uint64_t md_offset,
 
     /* WORKAROUND: Init ATU region over metadata, removed from read_from_host_flash
                    until aligned access is implemented */
-    if (atu_uninitialize_region(&ATU_DEV_S, RSE_ATU_REGION_TEMP_SLOT) !=
-        ATU_ERR_NONE) {
+    atu_err = atu_free_addr(&ATU_DEV_S, atu_region.log_addr);
+    if (atu_err != 0) {
         return -1;
     }
 
