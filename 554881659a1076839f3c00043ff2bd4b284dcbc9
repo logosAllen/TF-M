@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "035faf2a_11939d2d",
+        "filename": "platform/ext/target/arm/rse/common/device/source/atu_config.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-06-20T13:57:11Z",
+      "side": 1,
+      "message": "Prefer to pass this into the driver as pointer instead of just defining the symbol. It can still be defined here, but stick an extern in one of the RSE headers",
+      "range": {
+        "startLine": 27,
+        "startChar": 30,
+        "endLine": 27,
+        "endChar": 48
+      },
+      "revId": "554881659a1076839f3c00043ff2bd4b284dcbc9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9278a9e0_1d1c4ea5",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_drv.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-06-20T13:57:11Z",
+      "side": 1,
+      "message": "I don\u0027t think we should stash this, but rather have every function take the `struct atu_dev_t* dev` as an argument for consistency with other drivers",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 42
+      },
+      "revId": "554881659a1076839f3c00043ff2bd4b284dcbc9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ea3b55b_68e54d5b",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_drv.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-06-20T13:57:11Z",
+      "side": 1,
+      "message": "Can we remove any of the functions in this header which are not used? I think for example the set attribute will now be done by passing the `out_bus_attribute` etc.",
+      "range": {
+        "startLine": 417,
+        "startChar": 0,
+        "endLine": 419,
+        "endChar": 57
+      },
+      "revId": "554881659a1076839f3c00043ff2bd4b284dcbc9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
