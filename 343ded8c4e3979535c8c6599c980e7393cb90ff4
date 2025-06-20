@@ -22,6 +22,30 @@
       },
       "revId": "343ded8c4e3979535c8c6599c980e7393cb90ff4",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "340eeff4_fdd6d62e",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_drv.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-06-20T11:11:37Z",
+      "side": 1,
+      "message": "No, because ATURAV registers accept even negative values. As strange as it is, the negative offsets are the normal behavior:\nhttps://developer.arm.com/documentation/107714/0000/Programmers-model-for-the-ATU/ATU-register-summary/ATURAV-L-n---Region-AddValue-Low-n-the-register",
+      "parentUuid": "c8072843_56b3ea27",
+      "range": {
+        "startLine": 589,
+        "startChar": 15,
+        "endLine": 589,
+        "endChar": 39
+      },
+      "revId": "343ded8c4e3979535c8c6599c980e7393cb90ff4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
