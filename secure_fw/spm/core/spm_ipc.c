@@ -41,6 +41,7 @@
 #include "load/asset_defs.h"
 #include "load/spm_load_api.h"
 #include "tfm_nspm.h"
+#include "tfm_log.h"
 
 /* Partition and service runtime data list head/runtime data table */
 static struct service_head_t services_listhead;
@@ -426,11 +427,15 @@ uint32_t tfm_spm_init(void)
         FIH_CALL(tfm_hal_bind_boundary, fih_rc, partition->p_ldinf,
                  &partition->boundary);
         if (fih_not_eq(fih_rc, fih_int_encode(TFM_HAL_SUCCESS))) {
+            ERROR("panic at 430");
             tfm_core_panic();
         }
     }
 
+    NOTICE("Complete partition loop\n");
+
     UNI_LIST_FOREACH(partition, PARTITION_LIST_ADDR, next) {
+        NOTICE("init part pid %d\n", partition->p_ldinf->pid);
         backend_init_comp_assuredly(partition, service_setting);
     }
 

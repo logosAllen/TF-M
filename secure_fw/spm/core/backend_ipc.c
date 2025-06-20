@@ -376,9 +376,11 @@ uint32_t backend_system_run(void)
 
     FIH_CALL(tfm_hal_activate_boundary, fih_rc, p_cur_pt->p_ldinf, p_cur_pt->boundary);
     if (fih_not_eq(fih_rc, fih_int_encode(TFM_HAL_SUCCESS))) {
+        ERROR("panic 379\n");
         tfm_core_panic();
     }
 
+    NOTICE("done\n");
     return control;
 }
 

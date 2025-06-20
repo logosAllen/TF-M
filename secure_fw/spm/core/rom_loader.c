@@ -22,6 +22,7 @@
 #include "load/spm_load_api.h"
 #include "load/service_defs.h"
 #include "psa/client.h"
+#include "tfm_log.h"
 
 static uintptr_t ldinf_sa     = PART_INFOLIST_START;
 static uintptr_t ldinf_ea     = PART_INFOLIST_END;
@@ -71,23 +72,31 @@ static void insert_a_partition_load_list(struct partition_head_t *head,
 {
     struct partition_t *p_part, *p_part_prev;
 
+    NOTICE("part pid %d bo 0x%x\n", partition->p_ldinf->pid,
+           partition->p_ldinf->boot_order);
     if (UNI_LIST_IS_EMPTY(head, next)) {
+        NOTICE("Insert after head\n");
         UNI_LIST_INSERT_AFTER(head, partition, next);
         return;
     }
 
     p_part_prev = NULL;
     UNI_LIST_FOREACH(p_part, head, next) {
+        NOTICE("curr iter pid %d bo 0x%x\n", p_part->p_ldinf->pid,
+               p_part->p_ldinf->boot_order);
         if (p_part->p_ldinf->boot_order > partition->p_ldinf->boot_order) {
             if (p_part_prev == NULL) {
+                NOTICE("Insert after head\n");
                 UNI_LIST_INSERT_AFTER(head, partition, next);
             } else {
+                NOTICE("Insert after pid %d\n", p_part_prev->p_ldinf->pid);
                 UNI_LIST_INSERT_AFTER(p_part_prev, partition, next);
             }
             return;
         }
         p_part_prev = p_part;
     }
+    NOTICE("Insert after pid %d\n", p_part_prev->p_ldinf->pid);
     UNI_LIST_INSERT_AFTER(p_part_prev, partition, next);
 }
 
