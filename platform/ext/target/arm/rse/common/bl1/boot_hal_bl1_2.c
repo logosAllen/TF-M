@@ -51,6 +51,10 @@
 #define LOGGING_ENABLED
 #endif /* (LOG_LEVEL > LOG_LEVEL_NONE) || defined(TEST_BL1_1) || defined(TEST_BL1_2) */
 
+#if !(defined(LOGGING_ENABLED) && defined(RSE_USE_HOST_UART))
+#include "atu_config.h"
+#endif
+
 static struct mpu_armv8m_dev_t dev_mpu_s = { MPU_BASE };
 
 /* Needed to store the offset of primary and secondary slot of the BL2 firmware */
@@ -274,6 +278,12 @@ int32_t boot_platform_init(void)
     result = init_mpu_region_for_atu();
     if (result != 0) {
         return result;
+    }
+
+    /* Initialize ATU driver */
+    plat_err = atu_drv_init(&ATU_DEV_S, atu_regions_static, atu_stat_count);
+    if (plat_err != 0) {
+        return plat_err;
     }
 
 #if defined(RSE_USE_HOST_UART)
