@@ -263,6 +263,12 @@ int32_t boot_platform_init(void)
         return plat_err;
     }
 
+    /* Initialize ATU driver */
+    plat_err = atu_drv_init(&ATU_DEV_S);
+    if (plat_err != 0) {
+        return plat_err;
+    }
+
 #if !(defined(LOGGING_ENABLED) && defined(RSE_USE_HOST_UART))
     /**
      * If logging is disabled, or the RSE is not using a UART
