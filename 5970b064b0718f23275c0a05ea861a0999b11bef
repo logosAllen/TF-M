@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a485fea4_881983cd",
+        "filename": "platform/ext/target/arm/rse/common/unittests/bl1/rse_kmu_keys/test_rse_kmu_keys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-06-23T12:38:01Z",
+      "side": 1,
+      "message": "I\u0027m not sure about having an `#ifdef` which explicitly specifies that tests are broken. I would prefer that if a module has a couple failing tests then we remove the individual tests, and if it\u0027s more than that we just disable the whole test suite for that module\n\nBut happy to go with consensus here if people feel like this is a better solution",
+      "range": {
+        "startLine": 332,
+        "startChar": 0,
+        "endLine": 332,
+        "endChar": 33
+      },
+      "revId": "5970b064b0718f23275c0a05ea861a0999b11bef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
