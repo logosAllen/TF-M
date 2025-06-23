@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c4fdb2f_1b99f4c7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-06-23T13:29:16Z",
+      "side": 1,
+      "message": "Sorted in the new patches on top",
+      "parentUuid": "fbf4cbfb_1bb84e6e",
+      "range": {
+        "startLine": 11,
+        "startChar": 19,
+        "endLine": 12,
+        "endChar": 26
+      },
+      "revId": "4883812e3cf7fdc6e1aacd6425814b01bbeef008",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ad41b5d_568b9913",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-06-17T08:56:30Z",
       "side": 1,
       "message": "I think if the whole point of entropy is that it\u0027s 90B layered on top of a noise source, we should avoid making it optional (since otherwise we have a layer which is unused). This is a performance hit on platforms which have HW tests (like CC), but we expect the TRNG to be _slow_, so having two sets of tests is likely acceptable.",
+      "range": {
+        "startLine": 40,
+        "startChar": 12,
+        "endLine": 40,
+        "endChar": 49
+      },
+      "revId": "4883812e3cf7fdc6e1aacd6425814b01bbeef008",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7095a44a_b511bfb8",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/include/cc3xx_entropy.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-06-23T13:29:16Z",
+      "side": 1,
+      "message": "Made it non-optional in the patches on top",
+      "parentUuid": "2ad41b5d_568b9913",
       "range": {
         "startLine": 40,
         "startChar": 12,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46920deb_cac60592",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_rng.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-06-23T13:29:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36100950_20f8f5ea",
+      "range": {
+        "startLine": 128,
+        "startChar": 21,
+        "endLine": 128,
+        "endChar": 69
+      },
+      "revId": "4883812e3cf7fdc6e1aacd6425814b01bbeef008",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "812c393e_196a9167",
@@ -93,6 +165,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1a01c42_a684e773",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_rng.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-06-23T13:29:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "812c393e_196a9167",
+      "range": {
+        "startLine": 132,
+        "startChar": 15,
+        "endLine": 132,
+        "endChar": 34
+      },
+      "revId": "4883812e3cf7fdc6e1aacd6425814b01bbeef008",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "034b7884_aa889a0c",
@@ -106,6 +202,54 @@
       "writtenOn": "2025-06-17T08:56:30Z",
       "side": 1,
       "message": "I think this should follow the same pattern as the secure copy where if we have an external TRNG we include a sensible \"trng\" header which defines a compatible interface and reroutes the call into it.",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 2
+      },
+      "revId": "4883812e3cf7fdc6e1aacd6425814b01bbeef008",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eca69b85_496f2ec8",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_trng.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-06-23T13:29:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "034b7884_aa889a0c",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 2
+      },
+      "revId": "4883812e3cf7fdc6e1aacd6425814b01bbeef008",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "641ef5d5_c7ca6f31",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_trng.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-06-23T13:29:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "034b7884_aa889a0c",
       "range": {
         "startLine": 256,
         "startChar": 0,
