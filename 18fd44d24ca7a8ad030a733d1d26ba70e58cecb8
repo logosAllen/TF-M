@@ -22,6 +22,30 @@
       },
       "revId": "18fd44d24ca7a8ad030a733d1d26ba70e58cecb8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6f09df3_7e19e1e7",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_fih.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-06-23T12:09:25Z",
+      "side": 1,
+      "message": "just to confirm, you prefer removing the double reading here and the reading at line 120?",
+      "parentUuid": "4dceac69_7338359c",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 2
+      },
+      "revId": "18fd44d24ca7a8ad030a733d1d26ba70e58cecb8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
