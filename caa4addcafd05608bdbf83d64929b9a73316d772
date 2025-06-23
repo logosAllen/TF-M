@@ -22,6 +22,30 @@
       },
       "revId": "caa4addcafd05608bdbf83d64929b9a73316d772",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e285b7b6_6f302c89",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/include/cc3xx_trng.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-06-23T12:24:08Z",
+      "side": 1,
+      "message": "Done also following offline discussion, in the latest two commits",
+      "parentUuid": "1bbeb0a1_175a1713",
+      "range": {
+        "startLine": 117,
+        "startChar": 12,
+        "endLine": 117,
+        "endChar": 52
+      },
+      "revId": "caa4addcafd05608bdbf83d64929b9a73316d772",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
