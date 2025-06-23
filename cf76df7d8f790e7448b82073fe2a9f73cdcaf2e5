@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24d88325_a4ce0a19",
+        "filename": "platform/ext/target/arm/rse/common/bl1/boot_hal_bl1_1.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-06-23T11:00:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41035a08_106fa961",
+      "range": {
+        "startLine": 135,
+        "startChar": 4,
+        "endLine": 140,
+        "endChar": 0
+      },
+      "revId": "cf76df7d8f790e7448b82073fe2a9f73cdcaf2e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3efeebe2_ff65af6b",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-06-20T13:46:20Z",
       "side": 1,
       "message": "We should only need to do this if we don\u0027t do it in BL1_1 (move inside `#ifdef`)",
+      "range": {
+        "startLine": 267,
+        "startChar": 0,
+        "endLine": 271,
+        "endChar": 0
+      },
+      "revId": "cf76df7d8f790e7448b82073fe2a9f73cdcaf2e5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ae9abb4_4f7c09de",
+        "filename": "platform/ext/target/arm/rse/common/bl1/boot_hal_bl1_2.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-06-23T11:00:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3efeebe2_ff65af6b",
       "range": {
         "startLine": 267,
         "startChar": 0,
