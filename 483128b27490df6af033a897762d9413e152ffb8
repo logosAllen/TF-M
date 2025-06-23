@@ -78,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "afa2461a_3d3c07dd",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-06-23T22:31:10Z",
+      "side": 1,
+      "message": "Hmmm, actually I mean this is a sum() function and those scores are function input.",
+      "parentUuid": "b272d8cf_cfb4f5f6",
+      "range": {
+        "startLine": 245,
+        "startChar": 47,
+        "endLine": 245,
+        "endChar": 78
+      },
+      "revId": "483128b27490df6af033a897762d9413e152ffb8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5725fb4f_4a1a6c4e",
         "filename": "tools/tfm_parse_manifest_list.py",
         "patchSetId": 9
@@ -113,6 +137,30 @@
       "side": 1,
       "message": "I meant \"BUILD PROCESS\" not \"BOOT PROCESS\"... Sorry, monday morning.",
       "parentUuid": "5725fb4f_4a1a6c4e",
+      "range": {
+        "startLine": 593,
+        "startChar": 4,
+        "endLine": 593,
+        "endChar": 46
+      },
+      "revId": "483128b27490df6af033a897762d9413e152ffb8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09ebee07_2029a763",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-06-23T22:31:10Z",
+      "side": 1,
+      "message": "I added a debug dump for the loading order results.\nIf manifest file logging is set to DEBUG, it will dump the following inforamtion:\n\n```\nCalculating Secure Partition loading order...\n------------------- Loading order --------------------\n  Non-Secure Mailbox Agent                  0x7f01\n  Protected Storage Partition               0x1f05\n  TF-M Internal Trusted Storage Partition   0x1f01\n  TFM Crypto Partition                      0x1f02\n  TFM Platform Partition                    0x1f01\n------------------------------------------------------\n```\n\nDo you prefer dumping the information always?",
+      "parentUuid": "15de358b_b83b3147",
       "range": {
         "startLine": 593,
         "startChar": 4,
