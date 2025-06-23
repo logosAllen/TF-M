@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb2cde1d_16b20c68",
+        "filename": "platform/ext/target/arm/rse/common/platform_nv_counters_ids.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-06-23T12:34:33Z",
+      "side": 1,
+      "message": "If we want to fix this unittest, we should probably update the test to use the new definitions instead of conditionally defining the old ones. In other words, the test should be updated to use `PLAT_NV_COUNTER_BL1_0` etc.\n\nIf too much work, we can always just disable this test",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 36
+      },
+      "revId": "5b9483dae0bf7b01d3966b64384bed2e999d0632",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bac36b0_049f0859",
+        "filename": "platform/ext/target/arm/rse/common/platform_otp_ids.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-06-23T12:34:33Z",
+      "side": 1,
+      "message": "Same with these, let\u0027s update them to the new `PLAT_OTP_ID_NV_COUNTER_BANK_0_COUNTER` type definitions from above",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 32
+      },
+      "revId": "5b9483dae0bf7b01d3966b64384bed2e999d0632",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
