@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022-2024, Arm Limited. All rights reserved.
+ * SPDX-License-Identifier: BSD-3-Clause
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -229,7 +229,6 @@ enum sic_boot_err_t sic_boot_post_load(uint32_t image_id, uint32_t image_load_of
     }
 
     rc = host_flash_atu_setup_image_input_slots_from_fip(fip_offset,
-                                                         atu_region,
                                                          xip_region_base_addr,
                                                          image_uuid,
                                                          image_offset,
