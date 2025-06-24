@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee153da9_f3f19c95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-06-24T21:23:37Z",
+      "side": 1,
+      "message": "\u003e Can I have a few days to test this?\nSure.\n\n\u003e Also can you please add a brief description of this nice feature in https://review.trustedfirmware.org/plugins/gitiles/TF-M/trusted-firmware-m.git/+/refs/heads/main/docs/integration_guide/services/tfm_secure_partition_addition.rst#93 or somewhere around?\n\nI will upload a separate commit to update documents later.",
+      "parentUuid": "728ab764_64a5ce94",
+      "revId": "02516fa102d7737f8a8edc5d3e19a51239d7dc93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64b12f85_e9dd418b",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-06-24T08:32:27Z",
       "side": 1,
       "message": "this happens regardless the backend IIUC. do we need this?",
+      "range": {
+        "startLine": 66,
+        "startChar": 3,
+        "endLine": 66,
+        "endChar": 17
+      },
+      "revId": "02516fa102d7737f8a8edc5d3e19a51239d7dc93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e172e5e_4328538f",
+        "filename": "secure_fw/spm/core/rom_loader.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-06-24T21:23:37Z",
+      "side": 1,
+      "message": "Because IPC backend loads SP in a different way.\n\nDuring initialization, IPC backend inserts each SP in a `LIST_HEAD` list according to priority: https://git.trustedfirmware.org/plugins/gitiles/TF-M/trusted-firmware-m.git/+/refs/heads/main/secure_fw/spm/core/thread.c#91.\n\nWhen IPC backend then selects a thread during scheduling, it selects the first thread in the list: https://git.trustedfirmware.org/plugins/gitiles/TF-M/trusted-firmware-m.git/+/refs/heads/main/secure_fw/spm/core/thread.c#107.\n\nSo this `load_list` in this function only takes effect in SFN backend.",
+      "parentUuid": "64b12f85_e9dd418b",
       "range": {
         "startLine": 66,
         "startChar": 3,
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8106b40_8cef4ad9",
+        "filename": "secure_fw/spm/core/thread.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-06-24T21:23:37Z",
+      "side": 1,
+      "message": "Hmmm, I should write details down in a document.\n\n`priority` is now set as the `load_order` value.\n`load_order` \u003d (manifest priority \u003c\u003c 0x8) | (dependency score \u0026 0xFF), which is a 16-bit.\n\nI still want to comply with PSA FF-M to rely on manifest priority for scheduling, at the same time with dependency information as more fine priority setting.",
+      "parentUuid": "62665dab_68380c36",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 12
+      },
+      "revId": "02516fa102d7737f8a8edc5d3e19a51239d7dc93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c706f116_5826a562",
         "filename": "secure_fw/spm/core/thread.h",
         "patchSetId": 10
@@ -77,6 +143,30 @@
       "writtenOn": "2025-06-24T08:32:27Z",
       "side": 1,
       "message": "what do other 8 bits do?",
+      "range": {
+        "startLine": 83,
+        "startChar": 25,
+        "endLine": 83,
+        "endChar": 47
+      },
+      "revId": "02516fa102d7737f8a8edc5d3e19a51239d7dc93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6889a022_3efe180f",
+        "filename": "secure_fw/spm/core/thread.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-06-24T21:23:37Z",
+      "side": 1,
+      "message": "Sorry. I missed this. Will change it. Thanks for spotting it.",
+      "parentUuid": "c706f116_5826a562",
       "range": {
         "startLine": 83,
         "startChar": 25,
