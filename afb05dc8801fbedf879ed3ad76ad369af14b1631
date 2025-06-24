@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e904b6bd_66973660",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-06-24T16:32:23Z",
+      "side": 1,
+      "message": "The better place for this would be lib, there is where we usually place components that are meant to be shared between stages and are not platform specific. interface is more for interaction from clients towards the secure world",
+      "revId": "afb05dc8801fbedf879ed3ad76ad369af14b1631",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
