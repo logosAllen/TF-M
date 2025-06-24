@@ -102,6 +102,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "655da69c_85e2c5dd",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-06-24T14:42:39Z",
+      "side": 1,
+      "message": "yes, I think it would probably read better in full textual format:\n\n```\n- A Secure Partition dependency score is 1 if it has no dependencies, otherwise\n  is the sum of all the dependency scores of its dependencies.\n```\n\nbut feel free to ignore the comment",
+      "parentUuid": "afa2461a_3d3c07dd",
+      "range": {
+        "startLine": 245,
+        "startChar": 47,
+        "endLine": 245,
+        "endChar": 78
+      },
+      "revId": "483128b27490df6af033a897762d9413e152ffb8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5725fb4f_4a1a6c4e",
         "filename": "tools/tfm_parse_manifest_list.py",
         "patchSetId": 9
@@ -161,6 +185,30 @@
       "side": 1,
       "message": "I added a debug dump for the loading order results.\nIf manifest file logging is set to DEBUG, it will dump the following inforamtion:\n\n```\nCalculating Secure Partition loading order...\n------------------- Loading order --------------------\n  Non-Secure Mailbox Agent                  0x7f01\n  Protected Storage Partition               0x1f05\n  TF-M Internal Trusted Storage Partition   0x1f01\n  TFM Crypto Partition                      0x1f02\n  TFM Platform Partition                    0x1f01\n------------------------------------------------------\n```\n\nDo you prefer dumping the information always?",
       "parentUuid": "15de358b_b83b3147",
+      "range": {
+        "startLine": 593,
+        "startChar": 4,
+        "endLine": 593,
+        "endChar": 46
+      },
+      "revId": "483128b27490df6af033a897762d9413e152ffb8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e65fb5a2_fc38c6df",
+        "filename": "tools/tfm_parse_manifest_list.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-06-24T14:42:39Z",
+      "side": 1,
+      "message": "This is a nice print with useful information. How do I set the manifest file logging to DEBUG?",
+      "parentUuid": "09ebee07_2029a763",
       "range": {
         "startLine": 593,
         "startChar": 4,
