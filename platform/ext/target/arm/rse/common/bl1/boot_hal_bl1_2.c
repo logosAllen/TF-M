@@ -403,12 +403,12 @@ void boot_platform_start_next_image(struct boot_arm_vector_table *vt)
     static struct boot_arm_vector_table *vt_cpy;
     int32_t result;
 
-#ifdef RSE_USE_HOST_FLASH
-    result = host_flash_atu_uninit_regions();
-    if (result) {
-        while(1){}
-    }
-#endif
+// #ifdef RSE_USE_HOST_FLASH
+//     result = host_flash_atu_uninit_regions();
+//     if (result) {
+//         while(1){}
+//     }
+// #endif
 
 #ifdef CRYPTO_HW_ACCELERATOR
     result = cc3xx_lowlevel_uninit();

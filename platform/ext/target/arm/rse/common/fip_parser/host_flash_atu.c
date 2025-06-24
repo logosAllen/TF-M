@@ -38,11 +38,38 @@ extern ARM_DRIVER_FLASH FLASH_DEV_NAME;
 #define IMAGE_INPUT_BASE_PHYSICAL HOST_FLASH0_BASE
 #endif /* RSE_BL2_ENABLE_IMAGE_STAGING */
 
+/* Slots 0-1 are reserved for SIC boot */
 #define RSE_ATU_REGION_TEMP_SLOT           2
 #define RSE_ATU_REGION_INPUT_IMAGE_SLOT_0  3
 #define RSE_ATU_REGION_INPUT_IMAGE_SLOT_1  4
 #define RSE_ATU_REGION_OUTPUT_IMAGE_SLOT   5
 #define RSE_ATU_REGION_OUTPUT_HEADER_SLOT  6
+
+/* Keep synchronized with the number of slots used */
+static uint32_t atu_address_store[7] = {
+    ATU_INVALID_LOG_ADDRESS,
+    ATU_INVALID_LOG_ADDRESS,
+    ATU_INVALID_LOG_ADDRESS,
+    ATU_INVALID_LOG_ADDRESS,
+    ATU_INVALID_LOG_ADDRESS,
+    ATU_INVALID_LOG_ADDRESS,
+    ATU_INVALID_LOG_ADDRESS
+};
+
+static enum tfm_plat_err_t free_region(uint8_t index) {
+    enum tfm_plat_err_t atu_err;
+
+    if(ATU_INVALID_LOG_ADDRESS != atu_address_store[index]) {
+        atu_err = atu_free_addr(&ATU_DEV_S, atu_address_store[index]);
+        if (atu_err != ATU_ERR_NONE) {
+            return atu_err;
+        }
+
+        atu_address_store[index] = ATU_INVALID_LOG_ADDRESS;
+    }
+
+    return ATU_ERR_NONE;
+}
 
 static inline uint32_t round_down(uint32_t num, uint32_t boundary)
 {
@@ -86,8 +113,15 @@ enum tfm_plat_err_t setup_aligned_atu_slot(uint64_t physical_address, uint32_t s
         return TFM_PLAT_ERR_HOST_FLASH_SETUP_ATU_SLOT_INVALID_INPUT;
     }
 
-    atu_err = atu_initialize_region(&ATU_DEV_S, atu_slot, logical_address,
-                                    aligned_physical_address, *atu_slot_size);
+	struct atu_region_map_t atu_region;
+
+	/* Initialize ATU header region */
+	atu_region.log_addr = logical_address;
+	atu_region.phys_addr = aligned_physical_address;
+	atu_region.size = *atu_slot_size;
+	atu_region.out_bus_attr = ATU_ENCODE_ATTRIBUTES_SECURE_PAS;
+    atu_address_store[atu_slot] = atu_region.log_addr;
+	atu_err = atu_map_addr(&ATU_DEV_S, &atu_region);
     if (atu_err != ATU_ERR_NONE) {
         return atu_err;
     }
@@ -126,11 +160,15 @@ int host_flash_atu_setup_image_input_slots_from_fip(uint64_t fip_offset,
                 HOST_FLASH0_TEMP_BASE_S - IMAGE_INPUT_FLASH_BASE_ADDRESS + alignment_offset,
                 atu_slot_size - alignment_offset,
                 image_uuid, &region_offset, &region_size);
+
+    /* Deinit the region anyways */
+    atu_err = atu_free_addr(&ATU_DEV_S, atu_address_store[RSE_ATU_REGION_TEMP_SLOT]);
+    atu_address_store[RSE_ATU_REGION_TEMP_SLOT] = ATU_INVALID_LOG_ADDRESS;
+
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {
         return plat_err;
     }
 
-    atu_err = atu_uninitialize_region(&ATU_DEV_S, RSE_ATU_REGION_TEMP_SLOT);
     if (atu_err != ATU_ERR_NONE) {
         return atu_err;
     }
@@ -426,27 +464,30 @@ int host_flash_atu_setup_image_output_slots(uint64_t image_load_phy_addr,
                                             uint64_t header_phy_addr)
 {
     enum atu_error_t atu_err;
+    struct atu_region_map_t atu_region;
 
     if (image_max_size < HOST_IMAGE_HEADER_SIZE) {
         return -1;
     }
 
     /* Initialize ATU header region */
-    atu_err = atu_initialize_region(&ATU_DEV_S,
-                                    RSE_ATU_REGION_OUTPUT_HEADER_SLOT,
-                                    image_load_logical_addr,
-                                    header_phy_addr,
-                                    HOST_IMAGE_HEADER_SIZE);
+    atu_region.log_addr = image_load_logical_addr;
+    atu_region.phys_addr = header_phy_addr;
+    atu_region.size = HOST_IMAGE_HEADER_SIZE;
+    atu_region.out_bus_attr = ATU_ENCODE_ATTRIBUTES_SECURE_PAS;
+    atu_address_store[RSE_ATU_REGION_OUTPUT_HEADER_SLOT] = atu_region.log_addr;
+    atu_err = atu_map_addr(&ATU_DEV_S, &atu_region);
     if (atu_err != ATU_ERR_NONE) {
         return atu_err;
     }
 
     /* Initialize ATU output region */
-    atu_err = atu_initialize_region(&ATU_DEV_S,
-                                    RSE_ATU_REGION_OUTPUT_IMAGE_SLOT,
-                                    image_load_logical_addr + HOST_IMAGE_HEADER_SIZE,
-                                    image_load_phy_addr,
-                                    image_max_size - HOST_IMAGE_HEADER_SIZE);
+    atu_region.log_addr = image_load_logical_addr + HOST_IMAGE_HEADER_SIZE;
+    atu_region.phys_addr = image_load_phy_addr;
+    atu_region.size = image_max_size - HOST_IMAGE_HEADER_SIZE;
+    atu_region.out_bus_attr = ATU_ENCODE_ATTRIBUTES_SECURE_PAS;
+    atu_address_store[RSE_ATU_REGION_OUTPUT_IMAGE_SLOT] = atu_region.log_addr;
+    atu_err = atu_map_addr(&ATU_DEV_S, &atu_region);
     if (atu_err != ATU_ERR_NONE) {
         return atu_err;
     }
@@ -693,26 +734,22 @@ int host_flash_atu_uninit_regions(void)
 {
     enum atu_error_t atu_err;
 
-    atu_err = atu_uninitialize_region(&ATU_DEV_S,
-                                      RSE_ATU_REGION_INPUT_IMAGE_SLOT_0);
+    atu_err = free_region(RSE_ATU_REGION_INPUT_IMAGE_SLOT_0);
     if (atu_err != ATU_ERR_NONE) {
         return atu_err;
     }
 
-    atu_err = atu_uninitialize_region(&ATU_DEV_S,
-                                      RSE_ATU_REGION_INPUT_IMAGE_SLOT_1);
+    atu_err = free_region(RSE_ATU_REGION_INPUT_IMAGE_SLOT_1);
     if (atu_err != ATU_ERR_NONE) {
         return atu_err;
     }
 
-    atu_err = atu_uninitialize_region(&ATU_DEV_S,
-                                      RSE_ATU_REGION_OUTPUT_IMAGE_SLOT);
+    atu_err = free_region(RSE_ATU_REGION_OUTPUT_IMAGE_SLOT);
     if (atu_err != ATU_ERR_NONE) {
         return atu_err;
     }
 
-    atu_err = atu_uninitialize_region(&ATU_DEV_S,
-                                      RSE_ATU_REGION_OUTPUT_HEADER_SLOT);
+    atu_err = free_region(RSE_ATU_REGION_OUTPUT_HEADER_SLOT);
     if (atu_err != ATU_ERR_NONE) {
         return atu_err;
     }

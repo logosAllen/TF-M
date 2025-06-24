@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024 Arm Limited. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -278,8 +278,6 @@ enum rse_atu_ids {
 #define HOST_AP_FLASH_PHY_BASE  HOST_AP_MEM_EXP_1_PHYS_BASE
 #define HOST_AP_FLASH_ATU_ID    RSE_ATU_AP_FLASH_ID
 
-/* Safety Island GIC view 0 region logical address start */
-#define HOST_SI_GIC_VIEW_0_BASE_S       (HOST_ACCESS_BASE_S + 0x8000000U)
 /* Safety Island GIC View 0 region physical address start */
 #define HOST_SI_GIC_VIEW_0_PHYS_BASE    0x8000030000000ULL
 /* Safety Island GIC region ATU size */
