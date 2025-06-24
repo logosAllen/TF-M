@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024, Arm Limited. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -732,102 +732,4 @@ void test_get_gp_value_ok(void)
 
     /* Assert */
     TEST_ASSERT_EQUAL_UINT8(regmap.aturgp[region], val);
-}
-
-void test_atu_initialize_region_invalid_atu_dev(void)
-{
-    enum atu_error_t atu_err;
-    uint32_t size;
-    uint8_t region;
-
-    /* Prepare */
-    size = ATU_DUMMY_SLOT_SIZE;
-    region = 0x1;
-
-    /* Act */
-    atu_err = atu_initialize_region(NULL, region, ATU_DUMMY_SLOT_LOG_ADDR,
-                                    ATU_DUMMY_SLOT_PHY_ADDR, size);
-
-    /* Assert */
-    TEST_ASSERT_EQUAL(atu_err, ATU_ERR_INIT_REGION_INVALID_ARG);
-}
-
-void test_atu_initialize_region_invalid_size(void)
-{
-    enum atu_error_t atu_err;
-    uint32_t size;
-    uint8_t region;
-
-    /* Prepare */
-    size = 0xDEAD;
-    region = 0x1;
-
-    /* Act */
-    atu_err = atu_initialize_region(&ATU_DEV_S, region, ATU_DUMMY_SLOT_LOG_ADDR,
-                                    ATU_DUMMY_SLOT_PHY_ADDR, size);
-
-    /* Assert */
-    TEST_ASSERT_EQUAL(atu_err, ATU_ERR_INIT_REGION_INVALID_ADDRESS);
-}
-
-void test_atu_initialize_region_ok(void)
-{
-    enum atu_error_t atu_err;
-    uint8_t region;
-
-    /* Prepare */
-    region = 0x1;
-
-    /* Act */
-    atu_err =
-        atu_initialize_region(&ATU_DEV_S, region, ATU_DUMMY_SLOT_LOG_ADDR,
-                              ATU_DUMMY_SLOT_PHY_ADDR, ATU_DUMMY_SLOT_SIZE);
-
-    /* Assert */
-    TEST_ASSERT_EQUAL(atu_err, ATU_ERR_NONE);
-}
-
-void test_atu_uninitialize_region_invalid_atu_dev(void)
-{
-    enum atu_error_t atu_err;
-    uint8_t region;
-
-    /* Prepare */
-    region = 0x1;
-
-    /* Act */
-    atu_err = atu_uninitialize_region(NULL, region);
-
-    /* Assert */
-    TEST_ASSERT_EQUAL(atu_err, ATU_ERR_UNINIT_REGION_INVALID_ARG);
-}
-
-void test_atu_uninitialize_region_disable_atu_region_fails(void)
-{
-    enum atu_error_t atu_err;
-    uint8_t region;
-
-    /* Prepare */
-    region = 0xff;
-
-    /* Act */
-    atu_err = atu_uninitialize_region(&ATU_DEV_S, region);
-
-    /* Assert */
-    TEST_ASSERT_EQUAL(atu_err, ATU_ERR_INVALID_REGION);
-}
-
-void test_atu_uninitialize_region_ok(void)
-{
-    enum atu_error_t atu_err;
-    uint8_t region;
-
-    /* Prepare */
-    region = 0x1;
-
-    /* Act */
-    atu_err = atu_uninitialize_region(&ATU_DEV_S, region);
-
-    /* Assert */
-    TEST_ASSERT_EQUAL(atu_err, ATU_ERR_NONE);
 }

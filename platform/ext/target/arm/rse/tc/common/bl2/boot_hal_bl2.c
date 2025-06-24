@@ -28,6 +28,7 @@
 #include "bl2_image_id.h"
 #include "Driver_Flash.h"
 #include "host_flash_atu.h"
+#include "atu_config.h"
 #include "sic_boot.h"
 #include "plat_def_fip_uuid.h"
 #include "flash_map/flash_map.h"
@@ -50,22 +51,24 @@ extern const int flash_map_entry_num;
 static int clear_ap_sds_region(void)
 {
     enum atu_error_t err;
+    struct atu_region_map_t atu_region = {
+        .region_idx = TEMPORARY_ATU_MAPPING_REGION_ID,
+        .out_bus_attr = ATU_ENCODE_ATTRIBUTES_SECURE_PAS,
+        .phys_addr = PLAT_RSE_AP_SDS_ATU_MAPPING_BASE,
+        .size = PLAT_RSE_AP_SDS_ATU_MAPPING_SIZE,
+        .log_addr = ATU_INVALID_LOG_ADDRESS,
+    };
 
-    err = atu_initialize_region(&ATU_DEV_S,
-                                TEMPORARY_ATU_MAPPING_REGION_ID,
-                                TEMPORARY_ATU_MAPPING_BASE,
-                                PLAT_RSE_AP_SDS_ATU_MAPPING_BASE,
-                                PLAT_RSE_AP_SDS_ATU_MAPPING_SIZE);
+    err = atu_map_addr(&ATU_DEV_S, &atu_region);
     if (err != ATU_ERR_NONE) {
         return err;
     }
 
-    memset((void *)(TEMPORARY_ATU_MAPPING_BASE +
+    memset((void *)(atu_region.log_addr +
             (PLAT_RSE_AP_SDS_BASE - PLAT_RSE_AP_SDS_ATU_MAPPING_BASE)),
             0, PLAT_RSE_AP_SDS_SIZE);
 
-    err = atu_uninitialize_region(&ATU_DEV_S,
-                                TEMPORARY_ATU_MAPPING_REGION_ID);
+    err = atu_free_addr(&ATU_DEV_S, atu_region.log_addr);
     if (err != ATU_ERR_NONE) {
         return err;
     }
@@ -81,6 +84,7 @@ int32_t boot_platform_post_init(void)
     enum tfm_plat_err_t plat_err;
 #endif /* PLATFORM_HAS_BOOT_DMA */
     int32_t result;
+    enum atu_error_t atu_err;
 
     result = rse_sam_init(RSE_SAM_INIT_SETUP_FULL);
     if (result != 0) {
@@ -125,6 +129,11 @@ int32_t boot_platform_post_init(void)
         return result;
     }
 #endif /* RSE_XIP */
+
+    atu_err = atu_drv_init(&ATU_DEV_S, atu_regions_static, atu_stat_count);
+    if (atu_err != 0) {
+            return 1;
+    }
 
 #ifdef RSE_USE_SDS_LIB
     result = clear_ap_sds_region();
@@ -242,26 +251,28 @@ int boot_platform_pre_load(uint32_t image_id)
 static int tc_scp_release_reset(void)
 {
     struct rse_sysctrl_t *sysctrl;
-
     int err;
+    struct atu_region_map_t atu_region =
+    {
+        .region_idx = TEMPORARY_ATU_MAPPING_REGION_ID,
+        .out_bus_attr = ATU_ENCODE_ATTRIBUTES_SECURE_PAS,
+        .phys_addr = SCP_SYSTEM_CONTROL_REGS_PHYS_BASE,
+        .size = SCP_SYSTEM_CONTROL_REGS_SIZE,
+        .log_addr = ATU_INVALID_LOG_ADDRESS,
+    };
 
-    err = atu_initialize_region(&ATU_DEV_S,
-                                TEMPORARY_ATU_MAPPING_REGION_ID,
-                                TEMPORARY_ATU_MAPPING_BASE,
-                                SCP_SYSTEM_CONTROL_REGS_PHYS_BASE,
-                                SCP_SYSTEM_CONTROL_REGS_SIZE);
+    err = atu_map_addr(&ATU_DEV_S, &atu_region);
     if (err != ATU_ERR_NONE) {
         return err;
     }
 
     /* SCP SSE-310 System Control Block same as RSE System Control
      * Registers */
-    sysctrl = (struct rse_sysctrl_t *)(TEMPORARY_ATU_MAPPING_BASE +
+    sysctrl = (struct rse_sysctrl_t *)(atu_region.log_addr +
         SCP_SYSTEM_CONTROL_BLOCK_OFFSET);
     sysctrl->cpuwait = 0;
 
-    err = atu_uninitialize_region(&ATU_DEV_S,
-                                TEMPORARY_ATU_MAPPING_REGION_ID);
+    err = atu_free_addr(&ATU_DEV_S, atu_region.log_addr);
     if (err != ATU_ERR_NONE) {
         return err;
     }
