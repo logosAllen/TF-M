@@ -33,6 +33,9 @@
 #include "uart_stdout.h"
 #include "tfm_plat_otp.h"
 #include "tfm_plat_provisioning.h"
+#include "device_definition.h"
+#include "atu_config.h"
+#include "atu_rse_drv.h"
 #ifdef TEST_BL2
 #include "mcuboot_suites.h"
 #endif /* TEST_BL2 */
@@ -117,6 +120,7 @@ int main(void)
     enum tfm_plat_err_t plat_err;
     int32_t image_id;
     bool provisioning_required;
+    enum atu_error_t atu_err;
 
     /* Initialise the mbedtls static memory allocator so that mbedtls allocates
      * memory from the provided static buffer instead of from the heap.
@@ -134,6 +138,11 @@ int main(void)
     (void)stdio_output_string("\r\n", 2);
 #endif /* defined(TEST_BL2) */
 #endif /* (LOG_LEVEL > LOG_LEVEL_NONE) || defined(TEST_BL2) */
+
+    atu_err = atu_drv_init(&ATU_DEV_S, atu_regions_static, atu_stat_count);
+    if (atu_err != 0) {
+            return 1;
+    }
 
     /* Perform platform specific initialization */
     err = boot_platform_init();

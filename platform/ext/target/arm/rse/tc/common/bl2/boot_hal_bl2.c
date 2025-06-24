@@ -46,16 +46,21 @@ extern struct boot_rsp rsp;
 extern struct flash_area flash_map[];
 extern const int flash_map_entry_num;
 
+struct atu_region_map_t atu_region =
+{
+    .region_idx = 0,
+    .phys_addr = PLAT_RSE_AP_SDS_ATU_MAPPING_BASE,
+    .log_addr = TEMPORARY_ATU_MAPPING_BASE,
+    .size = PLAT_RSE_AP_SDS_ATU_MAPPING_SIZE,
+	.out_bus_attr = ATU_ENCODE_ATTRIBUTES_SECURE_PAS
+};
+
 #ifdef RSE_USE_SDS_LIB
 static int clear_ap_sds_region(void)
 {
     enum atu_error_t err;
 
-    err = atu_initialize_region(&ATU_DEV_S,
-                                TEMPORARY_ATU_MAPPING_REGION_ID,
-                                TEMPORARY_ATU_MAPPING_BASE,
-                                PLAT_RSE_AP_SDS_ATU_MAPPING_BASE,
-                                PLAT_RSE_AP_SDS_ATU_MAPPING_SIZE);
+    err = atu_map_addr(&ATU_DEV_S, &atu_region);
     if (err != ATU_ERR_NONE) {
         return err;
     }
@@ -64,8 +69,7 @@ static int clear_ap_sds_region(void)
             (PLAT_RSE_AP_SDS_BASE - PLAT_RSE_AP_SDS_ATU_MAPPING_BASE)),
             0, PLAT_RSE_AP_SDS_SIZE);
 
-    err = atu_uninitialize_region(&ATU_DEV_S,
-                                TEMPORARY_ATU_MAPPING_REGION_ID);
+    err = atu_free_addr(&ATU_DEV_S, atu_region.log_addr);
     if (err != ATU_ERR_NONE) {
         return err;
     }
@@ -245,11 +249,10 @@ static int tc_scp_release_reset(void)
 
     int err;
 
-    err = atu_initialize_region(&ATU_DEV_S,
-                                TEMPORARY_ATU_MAPPING_REGION_ID,
-                                TEMPORARY_ATU_MAPPING_BASE,
-                                SCP_SYSTEM_CONTROL_REGS_PHYS_BASE,
-                                SCP_SYSTEM_CONTROL_REGS_SIZE);
+    atu_region.phys_addr = SCP_SYSTEM_CONTROL_REGS_PHYS_BASE;
+    atu_region.log_addr = TEMPORARY_ATU_MAPPING_BASE;
+    atu_region.size = SCP_SYSTEM_CONTROL_REGS_SIZE;
+    err = atu_map_addr(&ATU_DEV_S, &atu_region);
     if (err != ATU_ERR_NONE) {
         return err;
     }
@@ -260,8 +263,7 @@ static int tc_scp_release_reset(void)
         SCP_SYSTEM_CONTROL_BLOCK_OFFSET);
     sysctrl->cpuwait = 0;
 
-    err = atu_uninitialize_region(&ATU_DEV_S,
-                                TEMPORARY_ATU_MAPPING_REGION_ID);
+    err = atu_free_addr(&ATU_DEV_S, atu_region.log_addr);
     if (err != ATU_ERR_NONE) {
         return err;
     }
