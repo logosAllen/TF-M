@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022, Arm Limited. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -14,7 +14,7 @@
 #define RSE_COMMS_ATU_REGION_MIN        2
 #endif /* !RSE_XIP */
 
-#define RSE_COMMS_ATU_REGION_MAX        15
+#define RSE_COMMS_ATU_REGION_MAX        4
 /* There must be at least one region */
 #define RSE_COMMS_ATU_REGION_AM         (RSE_COMMS_ATU_REGION_MAX - \
                                          RSE_COMMS_ATU_REGION_MIN + 1)
