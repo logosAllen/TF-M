@@ -11,6 +11,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "atu_rse_drv.h"
+#include "atu_config.h"
 #include "cmsis_compiler.h"
 #include "device_definition.h"
 #include "Driver_Flash.h"
@@ -21,7 +22,7 @@
 #include "platform_base_address.h"
 #include "soft_crc.h"
 
-#define RSE_ATU_REGION_TEMP_SLOT           2
+#define RSE_ATU_REGION_TEMP_SLOT        0
 #define BANK_INVALID    0xffu  /* One or more images corrupted or partially written */
 #define BANK_VALID      0xfeu  /* Valid images, but some are in unaccepted state */
 #define BANK_ACCEPTED   0xfcu  /* All images valid and accepted */
@@ -99,6 +100,11 @@ static const uint32_t data_width_byte[] = {
     sizeof(uint32_t),
 };
 
+struct atu_region_map_t atu_region =
+{
+    .region_idx = RSE_ATU_REGION_TEMP_SLOT
+};
+
 static int read_entire_region_from_host_flash(uint64_t offset,
                                               uint32_t region_size,
                                               uint8_t *data_buf)
@@ -116,12 +122,11 @@ static int read_entire_region_from_host_flash(uint64_t offset,
         return -1;
     }
 
-    atu_err = atu_initialize_region(&ATU_DEV_S,
-                                    RSE_ATU_REGION_TEMP_SLOT,
-                                    log_addr,
-                                    physical_address,
-                                    region_size);
-    if (atu_err != ATU_ERR_NONE) {
+    atu_region.phys_addr = physical_address;
+    atu_region.log_addr = log_addr;
+    atu_region.size = region_size;
+    atu_err = atu_map_addr(&ATU_DEV_S, &atu_region);
+    if (atu_err != 0) {
         return -1;
     }
 
@@ -132,9 +137,8 @@ static int read_entire_region_from_host_flash(uint64_t offset,
         return -1;
     }
 
-    atu_err = atu_uninitialize_region(&ATU_DEV_S,
-                                      RSE_ATU_REGION_TEMP_SLOT);
-    if (atu_err != ATU_ERR_NONE) {
+    atu_err = atu_free_addr(&ATU_DEV_S, &atu_region);
+    if (atu_err != 0) {
         return -1;
     }
 
@@ -219,12 +223,11 @@ static int write_fwu_private_metadadata(
         return -1;
     }
 
-    atu_err = atu_initialize_region(&ATU_DEV_S,
-                                    RSE_ATU_REGION_TEMP_SLOT,
-                                    log_addr,
-                                    physical_address,
-                                    PRIVATE_METADATA_REGION_SIZE);
-    if (atu_err != ATU_ERR_NONE) {
+    atu_region.phys_addr = physical_address;
+    atu_region.log_addr = log_addr;
+    atu_region.size = PRIVATE_METADATA_REGION_SIZE
+    atu_err = atu_map_addr(&ATU_DEV_S, &atu_region);
+    if (atu_err != 0) {
         return -1;
     }
 
@@ -241,9 +244,8 @@ static int write_fwu_private_metadadata(
         return -1;
     }
 
-    atu_err = atu_uninitialize_region(&ATU_DEV_S,
-                                      RSE_ATU_REGION_TEMP_SLOT);
-    if (atu_err != ATU_ERR_NONE) {
+    atu_err = atu_free_addr(&ATU_DEV_S, &atu_region);
+    if (atu_err != 0) {
         return -1;
     }
 
@@ -348,12 +350,11 @@ int get_active_image_uuid_by_type_uuid(uint64_t md_offset,
     }
     /* WORKAROUND: Init ATU region over metadata, removed from read_from_host_flash
                    until aligned access is implemented */
-    rc = atu_initialize_region(&ATU_DEV_S,
-                               RSE_ATU_REGION_TEMP_SLOT,
-                               log_addr,
-                               physical_address,
-                               METADATA_REGION_SIZE);
-    if (rc != 0) {
+    atu_region.phys_addr = physical_address;
+    atu_region.log_addr = log_addr;
+    atu_region.size = METADATA_REGION_SIZE
+    atu_err = atu_map_addr(&ATU_DEV_S, &atu_region);
+    if (atu_err != 0) {
         return -1;
     }
 
@@ -381,8 +382,8 @@ int get_active_image_uuid_by_type_uuid(uint64_t md_offset,
 
     /* WORKAROUND: Init ATU region over metadata, removed from read_from_host_flash
                    until aligned access is implemented */
-    if (atu_uninitialize_region(&ATU_DEV_S, RSE_ATU_REGION_TEMP_SLOT) !=
-        ATU_ERR_NONE) {
+    atu_err = atu_free_addr(&ATU_DEV_S, &atu_region);
+    if (atu_err != 0) {
         return -1;
     }
 
