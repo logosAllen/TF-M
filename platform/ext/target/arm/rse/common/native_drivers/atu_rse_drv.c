@@ -812,7 +812,8 @@ enum atu_error_t atu_map_addr(struct atu_dev_t* dev, struct atu_region_map_t* ad
             break;
         }
 
-        addr_req->log_addr = log_addr;
+        page_aligned_size = addr_req->size;
+        //addr_req->log_addr = log_addr;
         addr_req->region_idx = (ATU_DYN_SLOT_START + dyn_slot_idx);
         ret_sts = atu_initialize_region(dev, addr_req->region_idx, addr_req->log_addr, addr_req->phys_addr, page_aligned_size);
         if(ATU_ERR_NONE != ret_sts) {
