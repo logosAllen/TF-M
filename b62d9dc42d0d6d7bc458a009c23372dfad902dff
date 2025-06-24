@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e868b241_fad8d56a",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/mhu_wrapper_v3_x.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-06-24T14:36:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "55f097fd_6bacdd48",
+      "range": {
+        "startLine": 306,
+        "startChar": 33,
+        "endLine": 306,
+        "endChar": 39
+      },
+      "revId": "b62d9dc42d0d6d7bc458a009c23372dfad902dff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bfc5228_00596c08",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "true. and I think it\u0027s because with \"(msg_len - i) \u003e 4)\" we assume a message to be multiple of 4 bytes.\nAgain, IMO we should remove the assumption and deal with the size of 4x behind the mhu_v3_x_doorbell_xyz (or somewhere else).\n\nThere\u0027s a bit of hidden assumption implied by this driver that is not transferred to the consumer, at least from what I see.",
       "parentUuid": "7bfc5228_00596c08",
+      "range": {
+        "startLine": 409,
+        "startChar": 44,
+        "endLine": 409,
+        "endChar": 61
+      },
+      "revId": "b62d9dc42d0d6d7bc458a009c23372dfad902dff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14b6ea05_7dd2abed",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/mhu_wrapper_v3_x.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-06-24T14:36:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d0127ce3_84a34c4a",
       "range": {
         "startLine": 409,
         "startChar": 44,
