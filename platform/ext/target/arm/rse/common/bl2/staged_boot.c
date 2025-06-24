@@ -14,6 +14,7 @@
 #include <string.h>
 
 #include "atu_rse_drv.h"
+#include "atu_config.h"
 #include "bootutil/bootutil_log.h"
 #include "device_definition.h"
 #include "flash_map/flash_map.h"
@@ -27,6 +28,12 @@
 #else
 #define FIP_COUNT 2
 #endif
+
+/* ATU Slot Configuration */
+#define STAGING_AREA_FIP_A_ATU_SLOT          0
+#define STAGING_AREA_FIP_B_ATU_SLOT          STAGING_AREA_FIP_A_ATU_SLOT + 1
+#define HOST_FLASH_FIP_A_ATU_SLOT            STAGING_AREA_FIP_B_ATU_SLOT + 1
+#define HOST_FLASH_FIP_B_ATU_SLOT            HOST_FLASH_FIP_A_ATU_SLOT + 1
 
 extern ARM_DRIVER_FLASH FLASH_DEV_NAME;
 
@@ -43,89 +50,6 @@ static uint32_t fip_logical_addr[FIP_COUNT] = {
         HOST_FLASH_FIP_B_BASE_S
 #endif /* FIP_COUNT > 1 */
 };
-
-static int init_staging_area_atu(void)
-{
-    enum atu_error_t atu_err;
-
-    atu_err = atu_initialize_region(&ATU_DEV_S,
-                                    STAGING_AREA_FIP_A_ATU_SLOT,
-                                    STAGING_AREA_FIP_A_BASE_S,
-                                    STAGING_AREA_FIP_A_BASE_S_PHYSICAL,
-                                    HOST_FIP_MAX_SIZE);
-    if (atu_err != ATU_ERR_NONE) {
-        return -1;
-    }
-
-#if FIP_COUNT > 1
-    atu_err = atu_initialize_region(&ATU_DEV_S,
-                                    STAGING_AREA_FIP_B_ATU_SLOT,
-                                    STAGING_AREA_FIP_B_BASE_S,
-                                    STAGING_AREA_FIP_B_BASE_S_PHYSICAL,
-                                    HOST_FIP_MAX_SIZE);
-    if (atu_err != ATU_ERR_NONE) {
-        return -1;
-    }
-#endif /* FIP_COUNT > 1 */
-
-    return 0;
-}
-
-static int init_host_flash_atu(void)
-{
-    enum atu_error_t atu_err;
-
-    atu_err = atu_initialize_region(&ATU_DEV_S,
-                                    HOST_FLASH_FIP_A_ATU_SLOT,
-                                    HOST_FLASH_FIP_A_BASE_S,
-                                    HOST_FLASH_FIP_A_BASE_S_PHYSICAL,
-                                    HOST_FIP_MAX_SIZE);
-    if (atu_err != ATU_ERR_NONE) {
-        return -1;
-    }
-
-#if FIP_COUNT > 1
-    atu_err = atu_initialize_region(&ATU_DEV_S,
-                                    HOST_FLASH_FIP_B_ATU_SLOT,
-                                    HOST_FLASH_FIP_B_BASE_S,
-                                    HOST_FLASH_FIP_B_BASE_S_PHYSICAL,
-                                    HOST_FIP_MAX_SIZE);
-    if (atu_err != ATU_ERR_NONE) {
-        return -1;
-    }
-#endif /* FIP_COUNT > 1 */
-
-    return 0;
-}
-
-static int deinit_all_mapped_atu(void) {
-    enum atu_error_t atu_err;
-
-
-    atu_err = atu_uninitialize_region(&ATU_DEV_S, STAGING_AREA_FIP_A_ATU_SLOT);
-    if (atu_err != ATU_ERR_NONE) {
-        return -1;
-    }
-
-    atu_err = atu_uninitialize_region(&ATU_DEV_S, HOST_FLASH_FIP_A_ATU_SLOT);
-    if (atu_err != ATU_ERR_NONE) {
-        return -1;
-    }
-
-#if FIP_COUNT > 1
-    atu_err = atu_uninitialize_region(&ATU_DEV_S, STAGING_AREA_FIP_B_ATU_SLOT);
-    if (atu_err != ATU_ERR_NONE) {
-        return -1;
-    }
-
-    atu_err = atu_uninitialize_region(&ATU_DEV_S, HOST_FLASH_FIP_B_ATU_SLOT);
-    if (atu_err != ATU_ERR_NONE) {
-        return -1;
-    }
-#endif /* FIP_COUNT > 1 */
-
-    return 0;
-}
 
 static struct flash_area fip_flash_map[FIP_COUNT] = {
     {
@@ -146,21 +70,60 @@ static struct flash_area fip_flash_map[FIP_COUNT] = {
 #endif /* FIP_COUNT > 1 */
 };
 
+const struct atu_region_map_t atu_regions_dynamic[] =
+{
+    {
+        .region_idx = STAGING_AREA_FIP_A_ATU_SLOT,
+        .phys_addr = STAGING_AREA_FIP_A_BASE_S_PHYSICAL,
+        .log_addr = STAGING_AREA_FIP_A_BASE_S,
+        .size = HOST_FIP_MAX_SIZE,
+        .out_bus_attr = 0,
+    },
+#if FIP_COUNT > 1
+    {
+        .region_idx = STAGING_AREA_FIP_B_ATU_SLOT,
+        .phys_addr = STAGING_AREA_FIP_B_BASE_S_PHYSICAL,
+        .log_addr = STAGING_AREA_FIP_B_BASE_S,
+        .size = HOST_FIP_MAX_SIZE,
+        .out_bus_attr = 0,
+    },
+#endif
+    {
+        .region_idx = HOST_FLASH_FIP_A_ATU_SLOT,
+        .phys_addr = HOST_FLASH_FIP_A_BASE_S_PHYSICAL,
+        .log_addr = HOST_FLASH_FIP_A_BASE_S,
+        .size = HOST_FIP_MAX_SIZE,
+        .out_bus_attr = 0,
+    },
+#if FIP_COUNT > 1
+    {
+        .region_idx = HOST_FLASH_FIP_A_ATU_SLOT,
+        .phys_addr = HOST_FLASH_FIP_B_BASE_S_PHYSICAL,
+        .log_addr = HOST_FLASH_FIP_B_BASE_S,
+        .size = HOST_FIP_MAX_SIZE,
+        .out_bus_attr = 0,
+    }
+#endif
+};
+
 int32_t run_staged_boot(void)
 {
     int i, rc;
     struct flash_area *fap_src;
+    enum atu_error_t atu_err;
 
-    rc = init_host_flash_atu();
-    if (rc != 0) {
-        BOOT_LOG_ERR("Failed to map FIP area in flash");
+    atu_err = atu_drv_init(ATU_DEV_S, atu_regions_static, atu_stat_count);
+    if (atu_err != 0) {
+        BOOT_LOG_ERR("Failed to initialize ATU");
         return -1;
     }
 
-    rc = init_staging_area_atu();
-    if (rc != 0) {
-        BOOT_LOG_ERR("Failed to map staging area");
-        return -1;
+    for (i = 0; i < ARRAY_SIZE(atu_regions_dynamic), i++) {
+        atu_err = atu_map_addr(&ATU_DEV_S, &atu_regions_dynamic[i]);
+        if (atu_err != 0) {
+            BOOT_LOG_ERR("Failed to create ATU dynamic configs");
+            return -1;
+        }
     }
 
     for (i = 0; i < FIP_COUNT; i++) {
@@ -182,8 +145,17 @@ int32_t run_staged_boot(void)
         BOOT_LOG_INF("FIP: %d relocated to address 0x%x", i, fip_reloc_addr[i]);
     }
 
-    rc = deinit_all_mapped_atu();
-    if (rc != 0) {
+    for (i = 0; i < ARRAY_SIZE(atu_regions_dynamic), i++) {
+        atu_err = atu_free_addr(&ATU_DEV_S, atu_regions_dynamic[i].log_addr);
+        if (atu_err != 0) {
+            BOOT_LOG_ERR("Failed to clear ATU dynamic configs");
+            return -1;
+        }
+    }
+
+    atu_err = atu_drv_deinit(ATU_DEV_S, atu_stat_count);
+    if (atu_err != 0) {
+        BOOT_LOG_ERR("Failed to deinitialize ATU");
         return -1;
     }
 
