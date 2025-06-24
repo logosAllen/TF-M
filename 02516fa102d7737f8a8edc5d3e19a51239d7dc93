@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "728ab764_64a5ce94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-06-24T08:32:27Z",
+      "side": 1,
+      "message": "Very nice, thank you.\nCan I have a few days to test this?\n\nAlso can you please add a brief description of this nice feature in https://review.trustedfirmware.org/plugins/gitiles/TF-M/trusted-firmware-m.git/+/refs/heads/main/docs/integration_guide/services/tfm_secure_partition_addition.rst#93 or somewhere around?",
+      "revId": "02516fa102d7737f8a8edc5d3e19a51239d7dc93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64b12f85_e9dd418b",
+        "filename": "secure_fw/spm/core/rom_loader.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-06-24T08:32:27Z",
+      "side": 1,
+      "message": "this happens regardless the backend IIUC. do we need this?",
+      "range": {
+        "startLine": 66,
+        "startChar": 3,
+        "endLine": 66,
+        "endChar": 17
+      },
+      "revId": "02516fa102d7737f8a8edc5d3e19a51239d7dc93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62665dab_68380c36",
+        "filename": "secure_fw/spm/core/thread.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-06-24T08:32:27Z",
+      "side": 1,
+      "message": "sorry, I\u0027m a bit confused on why we need more bits. is it to squeeze in the load order?",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 12
+      },
+      "revId": "02516fa102d7737f8a8edc5d3e19a51239d7dc93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c706f116_5826a562",
+        "filename": "secure_fw/spm/core/thread.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-06-24T08:32:27Z",
+      "side": 1,
+      "message": "what do other 8 bits do?",
+      "range": {
+        "startLine": 83,
+        "startChar": 25,
+        "endLine": 83,
+        "endChar": 47
+      },
+      "revId": "02516fa102d7737f8a8edc5d3e19a51239d7dc93",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
