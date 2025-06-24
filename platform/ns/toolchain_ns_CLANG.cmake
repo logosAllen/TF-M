@@ -14,6 +14,7 @@ set(CMAKE_C_COMPILER_FORCED TRUE)
 set(CMAKE_C_STANDARD 99)
 
 set(CMAKE_ASM_COMPILER clang)
+set(CMAKE_ASM_COMPILER_FORCED TRUE)
 
 set(CMAKE_CXX_COMPILER clang++)
 set(CMAKE_CXX_COMPILER_FORCED TRUE)
@@ -73,17 +74,22 @@ add_link_options(
     LINKER:-fatal-warnings
     LINKER:--gc-sections
     LINKER:--print-memory-usage
-    LINKER:-lcrt0 -ldummyhost
+    LINKER:-ldummyhost
     LINKER:--Map=bin/tfm_ns.map
 )
 
 if (CONFIG_TFM_FLOAT_ABI)
     add_compile_options(-mfloat-abi=${CONFIG_TFM_FLOAT_ABI})
-    add_link_options(-mfloat-abi=${CONFIG_TFM_FLOAT_ABI})
 endif()
+
 if (CONFIG_TFM_ENABLE_FP OR CONFIG_TFM_ENABLE_MVE_FP)
     add_compile_options(-mfpu=${CONFIG_TFM_FP_ARCH})
-    add_link_options(-mfpu=${CONFIG_TFM_FP_ARCH})
+else()
+    add_compile_options(-mfpu=none)
+endif()
+
+if (CMAKE_C_COMPILER_VERSION VERSION_LESS 20.0.0)
+    add_link_options(LINKER:-lcrt0)
 endif()
 
 # Specify the scatter file used to link `target`.
