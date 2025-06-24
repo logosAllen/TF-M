@@ -31,16 +31,16 @@ extern const uint8_t atu_stat_count;
 #define ATU_STATIC_SLOT_START               11
 #define ATU_STATIC_SLOT_COUNT               4
 #define ATU_STATIC_NON_SEC_LOG_ADDR_START   (HOST_ACCESS_BASE_NS    + (0xC000000))
-#define ATU_STATIC_NON_SEC_LOG_ADDR_SIZE    (0x4000000)
+#define ATU_STATIC_NON_SEC_LOG_ADDR_SIZE    (0x7000000)
 #define ATU_STATIC_SEC_LOG_ADDR_START       (HOST_ACCESS_BASE_S     + (0xC000000))
-#define ATU_STATIC_SEC_LOG_ADDR_SIZE        (0x4000000)
+#define ATU_STATIC_SEC_LOG_ADDR_SIZE        (0x7000000)
 
 #define ATU_DYN_SLOT_START                  7
 #define ATU_DYN_SLOT_COUNT                  4
-#define ATU_DYN_NON_SEC_LOG_ADDR_START      (HOST_ACCESS_BASE_NS    + (0x8000000))
-#define ATU_DYN_NON_SEC_LOG_ADDR_SIZE       (0x4000000)
-#define ATU_DYN_SEC_LOG_ADDR_START          (HOST_ACCESS_BASE_S     + (0x8000000))
-#define ATU_DYN_SEC_LOG_ADDR_SIZE           (0x4000000)
+#define ATU_DYN_NON_SEC_LOG_ADDR_START      (HOST_ACCESS_BASE_NS)
+#define ATU_DYN_NON_SEC_LOG_ADDR_SIZE       (0x7000000)
+#define ATU_DYN_SEC_LOG_ADDR_START          (HOST_ACCESS_BASE_S)
+#define ATU_DYN_SEC_LOG_ADDR_SIZE           (0x7000000)
 
 #if ATU_STATIC_SLOT_COUNT > (UINT32_MAX - ATU_STATIC_SLOT_START)
 #error "Exceeded maximum number of static slots"
@@ -49,6 +49,5 @@ extern const uint8_t atu_stat_count;
 #if ATU_DYN_SLOT_START > (UINT32_MAX - ATU_DYN_SLOT_COUNT)
 #error "Exceeded maximum number of dynamic slots"
 #endif
-
 
 #endif /* _ATU_CONFIG_H_ */
