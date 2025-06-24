@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c07ac6f3_43b7f052",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-06-24T08:25:18Z",
+      "side": 1,
+      "message": "Updated to now only override the `NS_DATA_SIZE` macro when we define `RSE_LOAD_NS_IMAGE`. Otherwise, regardless of what the platform sets for this macro, we would always be setting the size to non-zero in non-XIP builds",
+      "revId": "15c55b98ea7bb4d131987d43ba338e11cdf7f554",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
