@@ -13,6 +13,7 @@
 #include "host_system.h"
 #include "tfm_hal_device_header.h"
 #include "noc_s3_lib.h"
+#include "atu_rse_drv.h"
 
 #define NOC_S3_SYSCTRL_SYSTOP_PARENT_TYPE      NOC_S3_VD
 #define NOC_S3_SYSCTRL_SYSTOP_PARENT_ID        (0)
@@ -29,25 +30,16 @@ static int noc_s3_pre_init(uint64_t noc_s3_phys_address)
 {
     enum atu_error_t atu_err;
     enum atu_roba_t roba_value;
+    struct atu_region_map_t atu_region;
 
-    atu_err = atu_initialize_region(
-                &ATU_DEV_S,
-                HOST_NOC_S3_ATU_ID,
-                HOST_NOC_S3_BASE,
-                noc_s3_phys_address,
-                HOST_NOC_S3_SIZE);
-    if (atu_err != ATU_ERR_NONE) {
-        return -1;
-    }
-
-    roba_value = ATU_ROBA_SET_1;
-    atu_err = set_axnsc(&ATU_DEV_S, roba_value, HOST_NOC_S3_ATU_ID);
-    if (atu_err != ATU_ERR_NONE) {
-        return -1;
-    }
-
-    roba_value = ATU_ROBA_SET_0;
-    atu_err = set_axprot1(&ATU_DEV_S, roba_value, HOST_NOC_S3_ATU_ID);
+    atu_region.region_idx = HOST_NOC_S3_ATU_ID;
+    atu_region.log_addr = HOST_NOC_S3_BASE;
+    atu_region.phys_addr = noc_s3_phys_address;
+    atu_region.size = HOST_NOC_S3_SIZE;
+    atu_region.out_bus_attr = ATU_ENCODE_ATTRIBUTES_SECURE_PAS |
+        ATU_ROBA_SET_1 << ATU_ATUROBA_AXNSE_OFF |
+        ATU_ROBA_SET_0 << ATU_ATUROBA_AXPROT1_OFF;
+    atu_err = atu_map_addr(&ATU_DEV_S, &atu_region);
     if (atu_err != ATU_ERR_NONE) {
         return -1;
     }
@@ -60,7 +52,7 @@ static int noc_s3_post_init(void)
 {
     enum atu_error_t atu_err;
 
-    atu_err = atu_uninitialize_region(&ATU_DEV_S, HOST_NOC_S3_ATU_ID);
+    atu_err = atu_free_addr(&ATU_DEV_S, HOST_NOC_S3_BASE);
     if (atu_err != ATU_ERR_NONE) {
         return -1;
     }
