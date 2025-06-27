@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c1744e1_1217e11c",
+        "filename": "platform/ext/target/arm/rse/common/bl1/rse_fih.c",
+        "patchSetId": 19
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-06-27T08:00:13Z",
+      "side": 1,
+      "message": "Return value is not boolean",
+      "revId": "e1552ab28f6a70b0f62716205aea769b47ed2a19",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
