@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "762b6cca_9f39a95a",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_rng.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-06-27T14:23:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee1ee6bb_1fac69b6",
+      "revId": "6e9c1b03cb893f6b20eeebe7294fdcbd0ef885d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "feee20ea_e1ec9aa5",
@@ -53,6 +71,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eb5f3e8_6cca7f57",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_rng.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-06-27T14:23:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "feee20ea_e1ec9aa5",
+      "revId": "6e9c1b03cb893f6b20eeebe7294fdcbd0ef885d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63387f24_ba76a539",
@@ -66,6 +102,24 @@
       "writtenOn": "2025-06-27T07:36:58Z",
       "side": 1,
       "message": "Variable definitions should come before function calls such as assert(). Since we don\u0027t dereference dst and src, it\u0027s safe to do this before assert().",
+      "revId": "6e9c1b03cb893f6b20eeebe7294fdcbd0ef885d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fff7383_25b90978",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_rng.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-06-27T14:23:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63387f24_ba76a539",
       "revId": "6e9c1b03cb893f6b20eeebe7294fdcbd0ef885d6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
