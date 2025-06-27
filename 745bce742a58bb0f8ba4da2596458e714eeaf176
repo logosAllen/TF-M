@@ -22,6 +22,29 @@
       },
       "revId": "745bce742a58bb0f8ba4da2596458e714eeaf176",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae82ec92_18d67e1a",
+        "filename": "lib/ext/mcuboot/0005-BL2-Fix-TFM-CI-failure-due-to-FIH-call.patch",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-06-27T12:35:57Z",
+      "side": 1,
+      "message": "Prefer usage of FIH_RET_TYPE(int).\n\nAlso, ideally would be better if we can just amend the patch which introduces this prototype, without having a separate patch for the fix, if possible.",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 37
+      },
+      "revId": "745bce742a58bb0f8ba4da2596458e714eeaf176",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
