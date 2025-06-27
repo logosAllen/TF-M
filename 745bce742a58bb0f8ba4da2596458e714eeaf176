@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e83cfaa_0cdbe23e",
+        "filename": "bl2/ext/mcuboot/keys_builtin.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2025-06-27T13:29:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6337eda5_7eb52206",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 7
+      },
+      "revId": "745bce742a58bb0f8ba4da2596458e714eeaf176",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae82ec92_18d67e1a",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-06-27T12:35:57Z",
       "side": 1,
       "message": "Prefer usage of FIH_RET_TYPE(int).\n\nAlso, ideally would be better if we can just amend the patch which introduces this prototype, without having a separate patch for the fix, if possible.",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 37
+      },
+      "revId": "745bce742a58bb0f8ba4da2596458e714eeaf176",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "686101df_a2f72b2e",
+        "filename": "lib/ext/mcuboot/0005-BL2-Fix-TFM-CI-failure-due-to-FIH-call.patch",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2025-06-27T13:29:26Z",
+      "side": 1,
+      "message": "\u0027FIH_RET_TYPE\u0027 macro is defined in fih.h which is not available in mcuboot repo.\n\nSince mcuboot has progressed too much from v2.2.0, after rebase of mcuboot PR, patches in tf-m will be different from mcuboot PR commits. So eventually we will update to version removing all patches, hence not amend the patch which introduced the prototype.",
+      "parentUuid": "ae82ec92_18d67e1a",
       "range": {
         "startLine": 36,
         "startChar": 1,
