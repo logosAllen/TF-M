@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021-2024, The TrustedFirmware-M Contributors. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -11,6 +11,10 @@
 #include "cc3xx_engine_state.h"
 #include <assert.h>
 #include "cc3xx_rng.h"
+#include "cc3xx_drv.h"
+
+#define ARRAY_SIZE(arr) (sizeof(arr)/sizeof((arr)[0]))
+
 
 static void check_features(void)
 {
@@ -126,6 +130,26 @@ static cc3xx_err_t setup_dpa_countermeasures(void)
 
 cc3xx_err_t cc3xx_lowlevel_init(void)
 {
+#ifdef CC3XX_DMA_REMAP_REGIONS_DECLARE
+    CC3XX_DMA_REMAP_REGIONS_DECLARE
+
+    uint32_t idx;
+    for (idx = 0; idx < ARRAY_SIZE(remap_regions); idx++) {
+        cc3xx_lowlevel_dma_remap_region_init(idx, &remap_regions[idx]);
+    }
+#endif
+
+#ifdef CC3XX_CONFIG_DMA_BURST_RESTRICTED_ENABLE
+#ifdef CC3XX_DMA_BURST_RESTRICTED_REGIONS_DECLARE
+    CC3XX_DMA_BURST_RESTRICTED_REGIONS_DECLARE
+#endif
+    uint32_t idx2;
+    for (idx2 = 0; idx2 < ARRAY_SIZE(burst_restricted_regions); idx2++) {
+        cc3xx_lowlevel_dma_burst_restricted_region_init(idx2,
+            &burst_restricted_regions[idx2]);
+    }
+#endif
+
     cc3xx_err_t err;
 
     /* If on a debug build, check that the CC3XX has all the features that have

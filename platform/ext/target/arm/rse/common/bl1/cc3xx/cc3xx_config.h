@@ -66,6 +66,15 @@
 /* Whether DMA Check for Burst Restricted addresses is enabled */
 #define CC3XX_CONFIG_DMA_BURST_RESTRICTED_ENABLE
 
+/* Only has an effect if CC3XX_CONFIG_DMA_BURST_RESTRICED_ENABLE is defined.
+ * Defines DMA burst restricted regions.
+ * See cc3xx_low_level_init for further details.
+ */
+#define CC3XX_DMA_BURST_RESTRICTED_REGIONS_DECLARE \
+     const cc3xx_dma_burst_restricted_region_t burst_restricted_regions[] = { \
+        {KMU_BASE_S + 0x130, 0x400}, /* KMU Key Slot Registers */ \
+    };
+
 /* Whether DMA supports working on cached memories */
 #define CC3XX_CONFIG_DMA_CACHE_FLUSH_ENABLE
 
@@ -238,5 +247,16 @@
 
 /* Whether the present hardware is a CC310 */
 /* #define CC3XX_CONFIG_HW_VERSION_CC310 */
+
+/* Defines DMA remapping regions.
+ * See cc3xx_lowlevel_init for further details.
+ */
+#define CC3XX_DMA_REMAP_REGIONS_DECLARE \
+    const cc3xx_dma_remap_region_t remap_regions[] = { \
+        {ITCM_BASE_S, ITCM_SIZE, ITCM_CPU0_BASE_S, 0x01000000}, \
+        {ITCM_BASE_NS, ITCM_SIZE, ITCM_CPU0_BASE_NS, 0x01000000}, \
+        {DTCM_BASE_S, DTCM_SIZE, DTCM_CPU0_BASE_S, 0x01000000}, \
+        {DTCM_BASE_NS, DTCM_SIZE, DTCM_CPU0_BASE_NS, 0x01000000}, \
+    };
 
 #endif /* CC3XX_CONFIG_H */
