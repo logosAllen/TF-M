@@ -51,6 +51,23 @@
       "message": "(src !\u003d NULL) \u0026\u0026 (dst !\u003d NULL) instead. \nAdditionally, I suggest separating them into two asserts",
       "revId": "6e9c1b03cb893f6b20eeebe7294fdcbd0ef885d6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63387f24_ba76a539",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_rng.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-06-27T07:36:58Z",
+      "side": 1,
+      "message": "Variable definitions should come before function calls such as assert(). Since we don\u0027t dereference dst and src, it\u0027s safe to do this before assert().",
+      "revId": "6e9c1b03cb893f6b20eeebe7294fdcbd0ef885d6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
