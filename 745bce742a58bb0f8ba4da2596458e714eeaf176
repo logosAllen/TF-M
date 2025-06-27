@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6337eda5_7eb52206",
+        "filename": "bl2/ext/mcuboot/keys_builtin.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-06-27T12:34:35Z",
+      "side": 1,
+      "message": "Prefer to use FIH_RET_TYPE(int) as it make it clearaer",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 303,
+        "endChar": 7
+      },
+      "revId": "745bce742a58bb0f8ba4da2596458e714eeaf176",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
