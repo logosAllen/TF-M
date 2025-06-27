@@ -93,6 +93,30 @@
       },
       "revId": "745bce742a58bb0f8ba4da2596458e714eeaf176",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83810357_1acfadb4",
+        "filename": "lib/ext/mcuboot/0005-BL2-Fix-TFM-CI-failure-due-to-FIH-call.patch",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-06-27T13:58:14Z",
+      "side": 1,
+      "message": "I see, thanks. The fact that the two headers have diverged is an headache... 😊",
+      "parentUuid": "686101df_a2f72b2e",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 37
+      },
+      "revId": "745bce742a58bb0f8ba4da2596458e714eeaf176",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
