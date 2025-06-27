@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a95ef21_ef46f629",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/gpt.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-06-27T09:41:39Z",
+      "side": 1,
+      "message": "Nit: easier to just so `sizeof(entry-\u003ename)`",
+      "range": {
+        "startLine": 27,
+        "startChar": 13,
+        "endLine": 27,
+        "endChar": 32
+      },
+      "revId": "877def1932b86bd0e5af56d3bd62c301377c57f2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
