@@ -53,7 +53,7 @@ struct atu_region_map_t atu_region =
     .phys_addr = PLAT_RSE_AP_SDS_ATU_MAPPING_BASE,
     .log_addr = TEMPORARY_ATU_MAPPING_BASE,
     .size = PLAT_RSE_AP_SDS_ATU_MAPPING_SIZE,
-	.out_bus_attr = ATU_ENCODE_ATTRIBUTES_SECURE_PAS
+    .out_bus_attr = ATU_ENCODE_ATTRIBUTES_SECURE_PAS
 };
 
 #ifdef RSE_USE_SDS_LIB

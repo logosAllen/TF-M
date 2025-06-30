@@ -50,7 +50,4 @@ extern const uint8_t atu_stat_count;
 #error "Exceeded maximum number of dynamic slots"
 #endif
 
-// TODO: ATU_DYN_SLOT_COUNT max 32!!!!
-
-
 #endif /* _ATU_CONFIG_H_ */
