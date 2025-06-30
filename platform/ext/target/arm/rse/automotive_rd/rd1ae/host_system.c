@@ -36,20 +36,10 @@ static int noc_s3_pre_init(uint64_t noc_s3_phys_address)
     atu_region.log_addr = HOST_NOC_S3_BASE;
     atu_region.phys_addr = noc_s3_phys_address;
     atu_region.size = HOST_NOC_S3_SIZE;
-    atu_region.out_bus_attr = ATU_ENCODE_ATTRIBUTES_SECURE_PAS;
+    atu_region.out_bus_attr = ATU_ENCODE_ATTRIBUTES_SECURE_PAS |
+        ATU_ROBA_SET_1 << ATU_ATUROBA_AXNSE_OFF |
+        ATU_ROBA_SET_0 << ATU_ATUROBA_AXPROT1_OFF;
     atu_err = atu_map_addr(&ATU_DEV_S, &atu_region);
-    if (atu_err != ATU_ERR_NONE) {
-        return -1;
-    }
-
-    roba_value = ATU_ROBA_SET_1;
-    atu_err = set_axnsc(&ATU_DEV_S, roba_value, HOST_NOC_S3_ATU_ID);
-    if (atu_err != ATU_ERR_NONE) {
-        return -1;
-    }
-
-    roba_value = ATU_ROBA_SET_0;
-    atu_err = set_axprot1(&ATU_DEV_S, roba_value, HOST_NOC_S3_ATU_ID);
     if (atu_err != ATU_ERR_NONE) {
         return -1;
     }
