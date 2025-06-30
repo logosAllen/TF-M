@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e733bc0_0f8af31a",
+        "filename": "lib/psa/thin_psa_crypto_core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-06-30T12:54:03Z",
+      "side": 1,
+      "message": "This is definitely a driver specific function, should not be here. Could be made available in the cc3xx.h related headers though, i.e. the one specified in the psa_driver_api",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 69
+      },
+      "revId": "3eb0cee0f27d1311aaecf41a6a60287346cf4136",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
