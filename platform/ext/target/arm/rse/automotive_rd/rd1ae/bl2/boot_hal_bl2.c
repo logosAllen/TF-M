@@ -474,23 +474,11 @@ static int boot_platform_pre_load_ap_bl2(void)
     atu_region.log_addr = HOST_AP_BL2_HDR_ATU_WINDOW_BASE_S;
     atu_region.phys_addr = HOST_AP_BL2_HDR_PHYS_BASE;
     atu_region.size = RSE_IMG_HDR_ATU_WINDOW_SIZE;
-    atu_region.out_bus_attr = ATU_ENCODE_ATTRIBUTES_SECURE_PAS;
+    atu_region.out_bus_attr = ATU_ENCODE_ATTRIBUTES_SECURE_PAS |
+        ATU_ROBA_SET_1 << ATU_ATUROBA_AXNSE_OFF |
+        ATU_ROBA_SET_0 << ATU_ATUROBA_AXPROT1_OFF;
     atu_err = atu_map_addr(&ATU_DEV_S, &atu_region);
     if (atu_err != ATU_ERR_NONE) {
-        return 1;
-    }
-
-    roba_value = ATU_ROBA_SET_1;
-    atu_err = set_axnsc(&ATU_DEV_S, roba_value, RSE_ATU_IMG_HDR_LOAD_ID);
-    if (atu_err != ATU_ERR_NONE) {
-        BOOT_LOG_INF("BL2: Unable to modify AxNSE");
-        return 1;
-    }
-
-    roba_value = ATU_ROBA_SET_0;
-    atu_err = set_axprot1(&ATU_DEV_S, roba_value, RSE_ATU_IMG_HDR_LOAD_ID);
-    if (atu_err != ATU_ERR_NONE) {
-        BOOT_LOG_INF("BL2: Unable to modify AxPROT1");
         return 1;
     }
 
@@ -499,23 +487,11 @@ static int boot_platform_pre_load_ap_bl2(void)
     atu_region.log_addr = HOST_AP_BL2_IMG_CODE_BASE_S;
     atu_region.phys_addr = HOST_AP_BL2_PHYS_BASE;
     atu_region.size = HOST_AP_BL2_ATU_SIZE;
-    atu_region.out_bus_attr = ATU_ENCODE_ATTRIBUTES_SECURE_PAS;
+    atu_region.out_bus_attr = ATU_ENCODE_ATTRIBUTES_SECURE_PAS |
+        ATU_ROBA_SET_1 << ATU_ATUROBA_AXNSE_OFF |
+        ATU_ROBA_SET_0 << ATU_ATUROBA_AXPROT1_OFF;
     atu_err = atu_map_addr(&ATU_DEV_S, &atu_region);
     if (atu_err != ATU_ERR_NONE) {
-        return 1;
-    }
-
-    roba_value = ATU_ROBA_SET_1;
-    atu_err = set_axnsc(&ATU_DEV_S, roba_value, RSE_ATU_IMG_CODE_LOAD_ID);
-    if (atu_err != ATU_ERR_NONE) {
-        BOOT_LOG_INF("BL2: Unable to modify AxNSE");
-        return 1;
-    }
-
-    roba_value = ATU_ROBA_SET_0;
-    atu_err = set_axprot1(&ATU_DEV_S, roba_value, RSE_ATU_IMG_CODE_LOAD_ID);
-    if (atu_err != ATU_ERR_NONE) {
-        BOOT_LOG_INF("BL2: Unable to modify AxPROT1");
         return 1;
     }
 
