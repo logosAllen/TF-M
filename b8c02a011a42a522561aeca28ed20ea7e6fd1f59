@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fb06b8a_7feab898",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-06-30T13:41:19Z",
+      "side": 1,
+      "message": "Can anybody have a look at the build failures so that we can get this closed?\n\n```\n13:56:15  /home/buildslave/compiler/gcc-13-2/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld: platform/libplatform_bl1_1.a(tfm_mcuboot_fwu.o): in function `private_metadata_write\u0027:\n13:56:15  /home/buildslave/agent/workspace/tf-m-build-config/trusted-firmware-m/platform/ext/target/arm/corstone1000/bootloader/mcuboot/tfm_mcuboot_fwu.c:451:(.text.private_metadata_write+0x34): undefined reference to `get_partition_entry_by_type\u0027\n13:56:15  /home/buildslave/compiler/gcc-13-2/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld: platform/libplatform_bl1_1.a(tfm_mcuboot_fwu.o): in function `private_metadata_read\u0027:\n13:56:15  /home/buildslave/agent/workspace/tf-m-build-config/trusted-firmware-m/platform/ext/target/arm/corstone1000/bootloader/mcuboot/tfm_mcuboot_fwu.c:376:(.text.private_metadata_read+0x20): undefined reference to `get_partition_entry_by_type\u0027\n13:56:15  /home/buildslave/compiler/gcc-13-2/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld: platform/libplatform_bl1_1.a(tfm_mcuboot_fwu.o): in function `metadata_write\u0027:\n13:56:15  /home/buildslave/agent/workspace/tf-m-build-config/trusted-firmware-m/platform/ext/target/arm/corstone1000/bootloader/mcuboot/tfm_mcuboot_fwu.c:742:(.text.metadata_write+0x20): undefined reference to `get_partition_replica_by_type\u0027\n13:56:15  /home/buildslave/compiler/gcc-13-2/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld: /home/buildslave/agent/workspace/tf-m-build-config/trusted-firmware-m/platform/ext/target/arm/corstone1000/bootloader/mcuboot/tfm_mcuboot_fwu.c:740:(.text.metadata_write+0xa8): undefined reference to `get_partition_entry_by_type\u0027\n13:56:15  /home/buildslave/compiler/gcc-13-2/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld: platform/libplatform_bl1_1.a(tfm_mcuboot_fwu.o): in function `metadata_read\u0027:\n13:56:15  /home/buildslave/agent/workspace/tf-m-build-config/trusted-firmware-m/platform/ext/target/arm/corstone1000/bootloader/mcuboot/tfm_mcuboot_fwu.c:638:(.text.metadata_read+0x2a): undefined reference to `get_partition_replica_by_type\u0027\n13:56:15  /home/buildslave/compiler/gcc-13-2/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld: /home/buildslave/agent/workspace/tf-m-build-config/trusted-firmware-m/platform/ext/target/arm/corstone1000/bootloader/mcuboot/tfm_mcuboot_fwu.c:636:(.text.metadata_read+0xae): undefined reference to `get_partition_entry_by_type\u0027\n13:56:15  /home/buildslave/compiler/gcc-13-2/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld: platform/libplatform_bl1_1.a(tfm_mcuboot_fwu.o): in function `fwu_metadata_init\u0027:\n13:56:15  /home/buildslave/agent/workspace/tf-m-build-config/trusted-firmware-m/platform/ext/target/arm/corstone1000/bootloader/mcuboot/tfm_mcuboot_fwu.c:831:(.text.fwu_metadata_init+0x10): undefined reference to `plat_io_storage_init\u0027\n13:56:15  /home/buildslave/compiler/gcc-13-2/bin/../lib/gcc/arm-none-eabi/13.2.1/../../../../arm-none-eabi/bin/ld: /home/buildslave/agent/workspace/tf-m-build-config/trusted-firmware-m/platform/ext/target/arm/corstone1000/bootloader/mcuboot/tfm_mcuboot_fwu.c:832:(.text.fwu_metadata_init+0x16): undefined reference to `partition_init\u0027\n```",
+      "revId": "b8c02a011a42a522561aeca28ed20ea7e6fd1f59",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
