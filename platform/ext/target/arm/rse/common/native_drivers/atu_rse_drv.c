@@ -189,11 +189,7 @@ static enum atu_error_t atu_check_addr_overlap(const struct atu_region_map_t *re
  *                      On failure, appropriate error code is returned.
  *
  */
-#ifdef UNIT_TEST
-enum atu_error_t atu_static_cfg_init(struct atu_dev_t *dev, const struct atu_region_map_t *ptr_reg, const uint8_t stat_count)
-#else
 static enum atu_error_t atu_static_cfg_init(struct atu_dev_t *dev, const struct atu_region_map_t *ptr_reg, const uint8_t stat_count)
-#endif
 {
     uint8_t idx = 0;
     enum atu_error_t ret_sts = ATU_ERR_UNKNWON;
@@ -291,7 +287,7 @@ static enum atu_error_t enable_atu_region(struct atu_dev_t* dev, uint8_t region)
     return ATU_ERR_NONE;
 }
 
-enum atu_error_t disable_atu_region(struct atu_dev_t* dev, uint8_t region)
+static enum atu_error_t disable_atu_region(struct atu_dev_t* dev, uint8_t region)
 {
     struct _atu_reg_map_t* p_atu = (struct _atu_reg_map_t*)dev->cfg->base;
     enum atu_error_t err;
@@ -306,35 +302,7 @@ enum atu_error_t disable_atu_region(struct atu_dev_t* dev, uint8_t region)
     return ATU_ERR_NONE;
 }
 
-bool me_interrupt_is_waiting(struct atu_dev_t* dev)
-{
-    struct _atu_reg_map_t* p_atu = (struct _atu_reg_map_t*)dev->cfg->base;
-
-    return (bool)(p_atu->atuis & ATU_ATUIS_ME_MASK);
-}
-
-void enable_me_interrupt(struct atu_dev_t* dev)
-{
-    struct _atu_reg_map_t* p_atu = (struct _atu_reg_map_t*)dev->cfg->base;
-
-    p_atu->atuie |= ATU_ATUIE_ME_MASK;
-}
-
-void clear_me_interrupt(struct atu_dev_t* dev)
-{
-    struct _atu_reg_map_t* p_atu = (struct _atu_reg_map_t*)dev->cfg->base;
-
-    p_atu->atuic |= ATU_ATUIC_ME_MASK;
-}
-
-uint32_t get_mismatch_address(struct atu_dev_t* dev)
-{
-    struct _atu_reg_map_t* p_atu = (struct _atu_reg_map_t*)dev->cfg->base;
-
-    return p_atu->atuma;
-}
-
-enum atu_error_t set_start_logical_address(struct atu_dev_t* dev,
+static enum atu_error_t set_start_logical_address(struct atu_dev_t* dev,
                     uint32_t address, uint8_t region)
 {
     struct _atu_reg_map_t* p_atu = (struct _atu_reg_map_t*)dev->cfg->base;
@@ -354,7 +322,7 @@ enum atu_error_t set_start_logical_address(struct atu_dev_t* dev,
     return ATU_ERR_NONE;
 }
 
-enum atu_error_t set_end_logical_address(struct atu_dev_t* dev,
+static enum atu_error_t set_end_logical_address(struct atu_dev_t* dev,
                     uint32_t address, uint8_t region)
 {
     struct _atu_reg_map_t* p_atu = (struct _atu_reg_map_t*)dev->cfg->base;
@@ -378,7 +346,7 @@ enum atu_error_t set_end_logical_address(struct atu_dev_t* dev,
     return ATU_ERR_NONE;
 }
 
-enum atu_error_t set_add_value(struct atu_dev_t* dev,
+static enum atu_error_t set_add_value(struct atu_dev_t* dev,
                     uint64_t offset_address, uint8_t region)
 {
     struct _atu_reg_map_t* p_atu = (struct _atu_reg_map_t*)dev->cfg->base;
@@ -396,78 +364,7 @@ enum atu_error_t set_add_value(struct atu_dev_t* dev,
     return ATU_ERR_NONE;
 }
 
-enum atu_error_t set_axnsc(struct atu_dev_t* dev,
-                    enum atu_roba_t val, uint8_t region)
-{
-    return _set_bus_attribute(dev, val, region, ATU_ATUROBA_AXNSE_OFF);
-}
-
-enum atu_error_t set_axcache3(struct atu_dev_t* dev,
-                    enum atu_roba_t val, uint8_t region)
-{
-    return _set_bus_attribute(dev, val, region, ATU_ATUROBA_AXCACHE3_OFF);
-}
-
-enum atu_error_t set_axcache2(struct atu_dev_t* dev,
-                    enum atu_roba_t val, uint8_t region)
-{
-    return _set_bus_attribute(dev, val, region, ATU_ATUROBA_AXCACHE2_OFF);
-}
-
-enum atu_error_t set_axcache1(struct atu_dev_t* dev,
-                    enum atu_roba_t val, uint8_t region)
-{
-    return _set_bus_attribute(dev, val, region, ATU_ATUROBA_AXCACHE1_OFF);
-}
-
-enum atu_error_t set_axcache0(struct atu_dev_t* dev,
-                    enum atu_roba_t val, uint8_t region)
-{
-    return _set_bus_attribute(dev, val, region, ATU_ATUROBA_AXCACHE0_OFF);
-}
-
-enum atu_error_t set_axprot2(struct atu_dev_t* dev,
-                    enum atu_roba_t val, uint8_t region)
-{
-    return _set_bus_attribute(dev, val, region, ATU_ATUROBA_AXPROT2_OFF);
-}
-
-enum atu_error_t set_axprot1(struct atu_dev_t* dev,
-                    enum atu_roba_t val, uint8_t region)
-{
-    return _set_bus_attribute(dev, val, region, ATU_ATUROBA_AXPROT1_OFF);
-}
-
-enum atu_error_t set_axprot0(struct atu_dev_t* dev,
-                    enum atu_roba_t val, uint8_t region)
-{
-    return _set_bus_attribute(dev, val, region, ATU_ATUROBA_AXPROT0_OFF);
-}
-
-enum atu_error_t set_gp_value(struct atu_dev_t* dev,
-                    uint8_t val, uint8_t region)
-{
-    struct _atu_reg_map_t* p_atu = (struct _atu_reg_map_t*)dev->cfg->base;
-    enum atu_error_t err;
-
-    err = check_supported_region(dev, region);
-    if (err != ATU_ERR_NONE) {
-        return err;
-    }
-
-    p_atu->aturgp[region] = (uint32_t)val;
-
-    return ATU_ERR_NONE;
-}
-
-uint8_t get_gp_value(struct atu_dev_t* dev, uint8_t region)
-{
-    struct _atu_reg_map_t* p_atu = (struct _atu_reg_map_t*)dev->cfg->base;
-
-    return (uint8_t)(p_atu->aturgp[region] & 0xFF);
-}
-
-enum atu_error_t atu_initialize_region(struct atu_dev_t *dev, uint8_t region,
+static enum atu_error_t atu_initialize_region(struct atu_dev_t *dev, uint8_t region,
                                        uint32_t log_addr, uint64_t phys_addr,
                                        uint32_t size)
 {
@@ -521,7 +418,7 @@ enum atu_error_t atu_initialize_region(struct atu_dev_t *dev, uint8_t region,
     return ATU_ERR_NONE;
 }
 
-enum atu_error_t atu_uninitialize_region(struct atu_dev_t *dev, uint8_t region)
+static enum atu_error_t atu_uninitialize_region(struct atu_dev_t *dev, uint8_t region)
 {
     enum atu_error_t err;
 
