@@ -22,6 +22,176 @@
 #include "atu_rse_resource.h"
 #include "atu_config.h"
 
+uint16_t get_page_size(struct atu_dev_t* dev)
+{
+    struct _atu_reg_map_t* p_atu = (struct _atu_reg_map_t*)dev->cfg->base;
+
+    return (uint16_t)(0x1u << ATU_GET_ATUPS(p_atu));
+}
+
+static enum atu_error_t enable_atu_region(struct atu_dev_t* dev, uint8_t region)
+{
+    struct _atu_reg_map_t* p_atu = (struct _atu_reg_map_t*)dev->cfg->base;
+    enum atu_error_t err;
+
+    err = check_supported_region(dev, region);
+    if (err != ATU_ERR_NONE) {
+        return err;
+    }
+
+    p_atu->atuc |= (1u << region);
+
+    return ATU_ERR_NONE;
+}
+
+static enum atu_error_t disable_atu_region(struct atu_dev_t* dev, uint8_t region)
+{
+    struct _atu_reg_map_t* p_atu = (struct _atu_reg_map_t*)dev->cfg->base;
+    enum atu_error_t err;
+
+    err = check_supported_region(dev, region);
+    if (err != ATU_ERR_NONE) {
+        return err;
+    }
+
+    p_atu->atuc &= ~(1u << region);
+
+    return ATU_ERR_NONE;
+}
+
+static enum atu_error_t set_start_logical_address(struct atu_dev_t* dev,
+                    uint32_t address, uint8_t region)
+{
+    struct _atu_reg_map_t* p_atu = (struct _atu_reg_map_t*)dev->cfg->base;
+    enum atu_error_t err;
+
+    uint8_t ps = ATU_GET_ATUPS(p_atu);
+
+    err = check_supported_region(dev, region);
+    if (err != ATU_ERR_NONE) {
+        return err;
+    }
+
+    /* The value stored in this field is the start logical address
+     * right shifted by the value of the PS */
+    p_atu->atursla[region] = (address >> ps);
+
+    return ATU_ERR_NONE;
+}
+
+static enum atu_error_t set_end_logical_address(struct atu_dev_t* dev,
+                    uint32_t address, uint8_t region)
+{
+    struct _atu_reg_map_t* p_atu = (struct _atu_reg_map_t*)dev->cfg->base;
+    enum atu_error_t err;
+
+    uint8_t ps = ATU_GET_ATUPS(p_atu);
+
+    err = check_supported_region(dev, region);
+    if (err != ATU_ERR_NONE) {
+        return err;
+    }
+
+    /* The end page should be greater than or equal to the start page */
+    if((address >> ps) < p_atu->atursla[region])
+        return ATU_ERR_INVALID_LOGICAL_ADDRESS;
+
+    /* The value stored in this field is the start logical address
+     * right shifted by the value of the PS */
+    p_atu->aturela[region] = (address >> ps);
+
+    return ATU_ERR_NONE;
+}
+
+static enum atu_error_t set_add_value(struct atu_dev_t* dev,
+                    uint64_t offset_address, uint8_t region)
+{
+    struct _atu_reg_map_t* p_atu = (struct _atu_reg_map_t*)dev->cfg->base;
+    enum atu_error_t err;
+
+    err = check_supported_region(dev, region);
+    if (err != ATU_ERR_NONE) {
+        return err;
+    }
+
+    p_atu->aturav_l[region] = (uint32_t)(offset_address);
+
+    p_atu->aturav_m[region] = (uint32_t)(offset_address >> 32);
+
+    return ATU_ERR_NONE;
+}
+
+static enum atu_error_t atu_initialize_region(struct atu_dev_t *dev, uint8_t region,
+                                       uint32_t log_addr, uint64_t phys_addr,
+                                       uint32_t size)
+{
+    enum atu_error_t err;
+    struct _atu_reg_map_t* p_atu;
+    uint8_t ps;
+    uint32_t end_log_addr;
+    uint64_t add_value;
+
+    if (dev == NULL) {
+        /* Invalid parameters */
+        return ATU_ERR_INIT_REGION_INVALID_ARG;
+    }
+
+    p_atu = (struct _atu_reg_map_t*)dev->cfg->base;
+
+    ps = ATU_GET_ATUPS(p_atu);
+
+    if (log_addr > UINT32_MAX - (size - 1)) {
+        return ATU_ERR_INIT_REGION_INVALID_ARG;
+    }
+
+    end_log_addr = log_addr + size - 1;
+    add_value = (phys_addr - log_addr) >> ps;
+
+    if ((phys_addr & ((1 << ps) - 1)) != 0 || (log_addr & ((1 << ps) - 1)) != 0
+         || (size & ((1 << ps) - 1)) != 0) {
+        return ATU_ERR_INIT_REGION_INVALID_ADDRESS;
+    }
+
+    err = set_start_logical_address(dev, log_addr, region);
+    if (err != ATU_ERR_NONE) {
+        return err;
+    }
+
+    err = set_end_logical_address(dev, end_log_addr, region);
+    if (err != ATU_ERR_NONE) {
+        return err;
+    }
+
+    err = set_add_value(dev, add_value, region);
+    if (err != ATU_ERR_NONE) {
+        return err;
+    }
+
+    err = enable_atu_region(dev, region);
+    if (err != ATU_ERR_NONE) {
+        return err;
+    }
+
+    return ATU_ERR_NONE;
+}
+
+static enum atu_error_t atu_uninitialize_region(struct atu_dev_t *dev, uint8_t region)
+{
+    enum atu_error_t err;
+
+    if (dev == NULL) {
+        /* Invalid parameters */
+        return ATU_ERR_UNINIT_REGION_INVALID_ARG;
+    }
+
+    err = disable_atu_region(dev, region);
+    if (err != ATU_ERR_NONE) {
+        return err;
+    }
+
+    return ATU_ERR_NONE;
+}
+
 #if (defined ATU_DYN_SLOT_COUNT) && (ATU_DYN_SLOT_COUNT > 0)
 /********************************************************************************
  * @brief API to program Out bus attributes in single shot
@@ -189,11 +359,7 @@ static enum atu_error_t atu_check_addr_overlap(const struct atu_region_map_t *re
  *                      On failure, appropriate error code is returned.
  *
  */
-#ifdef UNIT_TEST
-enum atu_error_t atu_static_cfg_init(struct atu_dev_t *dev, const struct atu_region_map_t *ptr_reg, const uint8_t stat_count)
-#else
 static enum atu_error_t atu_static_cfg_init(struct atu_dev_t *dev, const struct atu_region_map_t *ptr_reg, const uint8_t stat_count)
-#endif
 {
     uint8_t idx = 0;
     enum atu_error_t ret_sts = ATU_ERR_UNKNWON;
@@ -268,275 +434,6 @@ static enum atu_error_t atu_static_cfg_deinit(struct atu_dev_t* dev, const uint8
     return ret_sts;
 }
 #endif
-
-uint16_t get_page_size(struct atu_dev_t* dev)
-{
-    struct _atu_reg_map_t* p_atu = (struct _atu_reg_map_t*)dev->cfg->base;
-
-    return (uint16_t)(0x1u << ATU_GET_ATUPS(p_atu));
-}
-
-static enum atu_error_t enable_atu_region(struct atu_dev_t* dev, uint8_t region)
-{
-    struct _atu_reg_map_t* p_atu = (struct _atu_reg_map_t*)dev->cfg->base;
-    enum atu_error_t err;
-
-    err = check_supported_region(dev, region);
-    if (err != ATU_ERR_NONE) {
-        return err;
-    }
-
-    p_atu->atuc |= (1u << region);
-
-    return ATU_ERR_NONE;
-}
-
-enum atu_error_t disable_atu_region(struct atu_dev_t* dev, uint8_t region)
-{
-    struct _atu_reg_map_t* p_atu = (struct _atu_reg_map_t*)dev->cfg->base;
-    enum atu_error_t err;
-
-    err = check_supported_region(dev, region);
-    if (err != ATU_ERR_NONE) {
-        return err;
-    }
-
-    p_atu->atuc &= ~(1u << region);
-
-    return ATU_ERR_NONE;
-}
-
-bool me_interrupt_is_waiting(struct atu_dev_t* dev)
-{
-    struct _atu_reg_map_t* p_atu = (struct _atu_reg_map_t*)dev->cfg->base;
-
-    return (bool)(p_atu->atuis & ATU_ATUIS_ME_MASK);
-}
-
-void enable_me_interrupt(struct atu_dev_t* dev)
-{
-    struct _atu_reg_map_t* p_atu = (struct _atu_reg_map_t*)dev->cfg->base;
-
-    p_atu->atuie |= ATU_ATUIE_ME_MASK;
-}
-
-void clear_me_interrupt(struct atu_dev_t* dev)
-{
-    struct _atu_reg_map_t* p_atu = (struct _atu_reg_map_t*)dev->cfg->base;
-
-    p_atu->atuic |= ATU_ATUIC_ME_MASK;
-}
-
-uint32_t get_mismatch_address(struct atu_dev_t* dev)
-{
-    struct _atu_reg_map_t* p_atu = (struct _atu_reg_map_t*)dev->cfg->base;
-
-    return p_atu->atuma;
-}
-
-enum atu_error_t set_start_logical_address(struct atu_dev_t* dev,
-                    uint32_t address, uint8_t region)
-{
-    struct _atu_reg_map_t* p_atu = (struct _atu_reg_map_t*)dev->cfg->base;
-    enum atu_error_t err;
-
-    uint8_t ps = ATU_GET_ATUPS(p_atu);
-
-    err = check_supported_region(dev, region);
-    if (err != ATU_ERR_NONE) {
-        return err;
-    }
-
-    /* The value stored in this field is the start logical address
-     * right shifted by the value of the PS */
-    p_atu->atursla[region] = (address >> ps);
-
-    return ATU_ERR_NONE;
-}
-
-enum atu_error_t set_end_logical_address(struct atu_dev_t* dev,
-                    uint32_t address, uint8_t region)
-{
-    struct _atu_reg_map_t* p_atu = (struct _atu_reg_map_t*)dev->cfg->base;
-    enum atu_error_t err;
-
-    uint8_t ps = ATU_GET_ATUPS(p_atu);
-
-    err = check_supported_region(dev, region);
-    if (err != ATU_ERR_NONE) {
-        return err;
-    }
-
-    /* The end page should be greater than or equal to the start page */
-    if((address >> ps) < p_atu->atursla[region])
-        return ATU_ERR_INVALID_LOGICAL_ADDRESS;
-
-    /* The value stored in this field is the start logical address
-     * right shifted by the value of the PS */
-    p_atu->aturela[region] = (address >> ps);
-
-    return ATU_ERR_NONE;
-}
-
-enum atu_error_t set_add_value(struct atu_dev_t* dev,
-                    uint64_t offset_address, uint8_t region)
-{
-    struct _atu_reg_map_t* p_atu = (struct _atu_reg_map_t*)dev->cfg->base;
-    enum atu_error_t err;
-
-    err = check_supported_region(dev, region);
-    if (err != ATU_ERR_NONE) {
-        return err;
-    }
-
-    p_atu->aturav_l[region] = (uint32_t)(offset_address);
-
-    p_atu->aturav_m[region] = (uint32_t)(offset_address >> 32);
-
-    return ATU_ERR_NONE;
-}
-
-enum atu_error_t set_axnsc(struct atu_dev_t* dev,
-                    enum atu_roba_t val, uint8_t region)
-{
-    return _set_bus_attribute(dev, val, region, ATU_ATUROBA_AXNSE_OFF);
-}
-
-enum atu_error_t set_axcache3(struct atu_dev_t* dev,
-                    enum atu_roba_t val, uint8_t region)
-{
-    return _set_bus_attribute(dev, val, region, ATU_ATUROBA_AXCACHE3_OFF);
-}
-
-enum atu_error_t set_axcache2(struct atu_dev_t* dev,
-                    enum atu_roba_t val, uint8_t region)
-{
-    return _set_bus_attribute(dev, val, region, ATU_ATUROBA_AXCACHE2_OFF);
-}
-
-enum atu_error_t set_axcache1(struct atu_dev_t* dev,
-                    enum atu_roba_t val, uint8_t region)
-{
-    return _set_bus_attribute(dev, val, region, ATU_ATUROBA_AXCACHE1_OFF);
-}
-
-enum atu_error_t set_axcache0(struct atu_dev_t* dev,
-                    enum atu_roba_t val, uint8_t region)
-{
-    return _set_bus_attribute(dev, val, region, ATU_ATUROBA_AXCACHE0_OFF);
-}
-
-enum atu_error_t set_axprot2(struct atu_dev_t* dev,
-                    enum atu_roba_t val, uint8_t region)
-{
-    return _set_bus_attribute(dev, val, region, ATU_ATUROBA_AXPROT2_OFF);
-}
-
-enum atu_error_t set_axprot1(struct atu_dev_t* dev,
-                    enum atu_roba_t val, uint8_t region)
-{
-    return _set_bus_attribute(dev, val, region, ATU_ATUROBA_AXPROT1_OFF);
-}
-
-enum atu_error_t set_axprot0(struct atu_dev_t* dev,
-                    enum atu_roba_t val, uint8_t region)
-{
-    return _set_bus_attribute(dev, val, region, ATU_ATUROBA_AXPROT0_OFF);
-}
-
-enum atu_error_t set_gp_value(struct atu_dev_t* dev,
-                    uint8_t val, uint8_t region)
-{
-    struct _atu_reg_map_t* p_atu = (struct _atu_reg_map_t*)dev->cfg->base;
-    enum atu_error_t err;
-
-    err = check_supported_region(dev, region);
-    if (err != ATU_ERR_NONE) {
-        return err;
-    }
-
-    p_atu->aturgp[region] = (uint32_t)val;
-
-    return ATU_ERR_NONE;
-}
-
-uint8_t get_gp_value(struct atu_dev_t* dev, uint8_t region)
-{
-    struct _atu_reg_map_t* p_atu = (struct _atu_reg_map_t*)dev->cfg->base;
-
-    return (uint8_t)(p_atu->aturgp[region] & 0xFF);
-}
-
-enum atu_error_t atu_initialize_region(struct atu_dev_t *dev, uint8_t region,
-                                       uint32_t log_addr, uint64_t phys_addr,
-                                       uint32_t size)
-{
-    enum atu_error_t err;
-    struct _atu_reg_map_t* p_atu;
-    uint8_t ps;
-    uint32_t end_log_addr;
-    uint64_t add_value;
-
-    if (dev == NULL) {
-        /* Invalid parameters */
-        return ATU_ERR_INIT_REGION_INVALID_ARG;
-    }
-
-    p_atu = (struct _atu_reg_map_t*)dev->cfg->base;
-
-    ps = ATU_GET_ATUPS(p_atu);
-
-    if (log_addr > UINT32_MAX - (size - 1)) {
-        return ATU_ERR_INIT_REGION_INVALID_ARG;
-    }
-
-    end_log_addr = log_addr + size - 1;
-    add_value = (phys_addr - log_addr) >> ps;
-
-    if ((phys_addr & ((1 << ps) - 1)) != 0 || (log_addr & ((1 << ps) - 1)) != 0
-         || (size & ((1 << ps) - 1)) != 0) {
-        return ATU_ERR_INIT_REGION_INVALID_ADDRESS;
-    }
-
-    err = set_start_logical_address(dev, log_addr, region);
-    if (err != ATU_ERR_NONE) {
-        return err;
-    }
-
-    err = set_end_logical_address(dev, end_log_addr, region);
-    if (err != ATU_ERR_NONE) {
-        return err;
-    }
-
-    err = set_add_value(dev, add_value, region);
-    if (err != ATU_ERR_NONE) {
-        return err;
-    }
-
-    err = enable_atu_region(dev, region);
-    if (err != ATU_ERR_NONE) {
-        return err;
-    }
-
-    return ATU_ERR_NONE;
-}
-
-enum atu_error_t atu_uninitialize_region(struct atu_dev_t *dev, uint8_t region)
-{
-    enum atu_error_t err;
-
-    if (dev == NULL) {
-        /* Invalid parameters */
-        return ATU_ERR_UNINIT_REGION_INVALID_ARG;
-    }
-
-    err = disable_atu_region(dev, region);
-    if (err != ATU_ERR_NONE) {
-        return err;
-    }
-
-    return ATU_ERR_NONE;
-}
 
 /********************************************************************************
  * @brief API to initialize the ATU driver. Function to be called before any ATU operations
