@@ -22,6 +22,30 @@
       },
       "revId": "3eb0cee0f27d1311aaecf41a6a60287346cf4136",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d76be836_bd288d9b",
+        "filename": "lib/psa/thin_psa_crypto_core.c",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-07-01T16:43:02Z",
+      "side": 1,
+      "message": "Good point, as the code is not really cc3xx-specific, I think the best place is:\n  - lib/psa/crypto_opaque_keys.h\n  - platform/ext/target/arm/rse/common/bl1/psa/crypto_opaque_keys.c\n  \nI moved the API there, please unresolve if you still think cc3xx.h is the best place.",
+      "parentUuid": "5e733bc0_0f8af31a",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 69
+      },
+      "revId": "3eb0cee0f27d1311aaecf41a6a60287346cf4136",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
