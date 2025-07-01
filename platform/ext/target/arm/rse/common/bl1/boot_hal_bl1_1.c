@@ -223,7 +223,7 @@ int32_t boot_platform_init(void)
         return kmu_err;
     }
 
-    cc3xx_lowlevel_pka_sram_encryption_enable();
+    cc3xx_lowlevel_pka_sram_encryption_setup();
 #endif /* CRYPTO_HW_ACCELERATOR */
 
     err = b1_1_platform_debug_init();

@@ -795,7 +795,7 @@ void cc3xx_lowlevel_pka_reduce(cc3xx_pka_reg_id_t r0);
  *
  */
 #ifdef CC3XX_CONFIG_PKA_SRAM_ENCRYPTION_SUPPORTED
-void cc3xx_lowlevel_pka_sram_encryption_enable(void);
+void cc3xx_lowlevel_pka_sram_encryption_setup(void);
 #endif
 
 #ifdef __cplusplus
