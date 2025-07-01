@@ -9,7 +9,7 @@
 #include <string.h>
 #include <assert.h>
 
-#include "rse_iak_endorsement_crt.h"
+#include "rse_asn1_encoding.h"
 #include "crypto.h"
 #include "cc3xx_drv.h"
 
@@ -33,7 +33,7 @@
 #define ASN1_BOOLEAN 0x01
 
 #define OID_SECP256R1 \
-    { 0x2A, 0x86, 0x48, 0xCE, 0x3D, 0x03, 0x01, 0x07 }; /* 1.2.840.10045.3.1.7 (P-256) */
+    { 0x2A, 0x86, 0x48, 0xCE, 0x3D, 0x03, 0x01, 0x07 } /* 1.2.840.10045.3.1.7 (P-256) */
 #define OID_SECP384R1 { 0x2B, 0x81, 0x04, 0x00, 0x22 } /* 1.3.132.0.34 (P-384) */
 #define OID_ID_EC_PUBLIC_KEY { 0x2A, 0x86, 0x48, 0xCE, 0x3D, 0x02, 0x01 } /* 1.2.840.10045.2.1 */
 #define OID_ECDSA_WITH_SHA384 \
@@ -207,6 +207,12 @@ struct subject_ecdsa384_public_key_info_alg_s {
     struct oid_5_bytes_s parameters;
 };
 
+struct subject_ecdsa256_public_key_info_alg_s {
+    struct tl_small_s tag_length;
+    struct oid_7_bytes_s algorithm;
+    struct oid_8_bytes_s parameters;
+};
+
 struct subject_ecdsa384_public_key_info_s {
     struct tl_small_s tag_length;
     struct subject_ecdsa384_public_key_info_alg_s key_info;
@@ -215,6 +221,16 @@ struct subject_ecdsa384_public_key_info_s {
     /* 0x04 | X | Y */
     uint8_t ind_char;
     uint8_t key[96];
+};
+
+struct subject_ecdsa256_public_key_info_s {
+    struct tl_small_s tag_length;
+    struct subject_ecdsa256_public_key_info_alg_s key_info;
+    struct tl_small_s key_tag_length;
+    uint8_t bit_string_unused_bits;
+    /* 0x04 | X | Y */
+    uint8_t ind_char;
+    uint8_t key[64];
 };
 
 struct extension_data_bool_s {
@@ -289,26 +305,30 @@ struct x509_v3_cert_s {
 #define SIZEOF_STRUCT_EXCLUDING_TL(_struct_name, _tl_name, _tl_struct_name) \
     (sizeof(_struct_name) - offsetof(_struct_name, _tl_name) - sizeof(_tl_struct_name))
 
-#define TL_SMALL_DEFINE(_tag, _struct_name, _field_name)                          \
-    ._field_name = { .tag = (_tag),                                               \
-                     .len = SIZEOF_STRUCT_EXCLUDING_TL(_struct_name, _field_name, \
-                                                       struct tl_small_s) }
+#define TL_SMALL_INITIALISER(_tag, _struct_name, _field_name) \
+    { .tag = (_tag),                                          \
+      .len = SIZEOF_STRUCT_EXCLUDING_TL(_struct_name, _field_name, struct tl_small_s) }
+
+#define TL_SMALL_DEFINE(_tag, _struct_name, _field_name) \
+    ._field_name = TL_SMALL_INITIALISER(_tag, _struct_name, _field_name)
+
+#define TL_MID_INITIALISER(_tag, _struct_name, _field_name) \
+    { .tag = (_tag),                                        \
+      .__ind_char = 0x81,                                   \
+      .len = SIZEOF_STRUCT_EXCLUDING_TL(_struct_name, _field_name, struct tl_mid_s) }
 
 #define TL_MID_DEFINE(_tag, _struct_name, _field_name) \
-    ._field_name = { .tag = (_tag),                    \
-                     .__ind_char = 0x81,               \
-                     .len =                            \
-                         SIZEOF_STRUCT_EXCLUDING_TL(_struct_name, _field_name, struct tl_mid_s) }
+    ._field_name = TL_MID_INITIALISER(_tag, _struct_name, _field_name)
 
-#define TL_LARGE_DEFINE(_tag, _struct_name, _field_name)                                      \
-    ._field_name = {                                                                          \
-        .tag = (_tag),                                                                        \
-        .__ind_char = 0x82,                                                                   \
-        .len_high =                                                                           \
-            (SIZEOF_STRUCT_EXCLUDING_TL(_struct_name, _field_name, struct tl_large_s) >> 8),  \
-        .len_low =                                                                            \
-            (SIZEOF_STRUCT_EXCLUDING_TL(_struct_name, _field_name, struct tl_large_s) & 0xFF) \
-    }
+#define TL_LARGE_INITIALISER(_tag, _struct_name, _field_name)                                      \
+    { .tag = (_tag),                                                                               \
+      .__ind_char = 0x82,                                                                          \
+      .len_high = (SIZEOF_STRUCT_EXCLUDING_TL(_struct_name, _field_name, struct tl_large_s) >> 8), \
+      .len_low =                                                                                   \
+          (SIZEOF_STRUCT_EXCLUDING_TL(_struct_name, _field_name, struct tl_large_s) & 0xFF) }
+
+#define TL_LARGE_DEFINE(_tag, _struct_name, _field_name) \
+    ._field_name = TL_LARGE_INITIALISER(_tag, _struct_name, _field_name)
 
 static struct x509_v3_cert_s iak_endorsement_certificate = {
     TL_LARGE_DEFINE(ASN1_SEQUENCE, struct x509_v3_cert_s, sequence_certificate_tag),
@@ -497,27 +517,27 @@ static struct x509_v3_cert_s iak_endorsement_certificate = {
 
 static enum tfm_plat_err_t
 verify_params_sizes(struct x509_v3_cert_s *crt,
-                    struct rse_iak_endorsement_crt_provisioned_params_s *provisioned_params,
-                    struct rse_iak_endorsement_crt_dynamic_params_s *dynamic_params)
+                    struct rse_asn1_iak_endorsement_crt_provisioned_params_s *provisioned_params,
+                    struct rse_asn1_iak_endorsement_crt_dynamic_params_s *dynamic_params)
 {
     if (provisioned_params->signature_size !=
         (sizeof(crt->signature.r_part.data) + sizeof(crt->signature.s_part.data))) {
-        return TFM_PLAT_ERR_IAK_ENDORSEMENT_SIGNATURE_INVALID_SIZE;
+        return TFM_PLAT_ERR_ASN1_IAK_ENDORSEMENT_SIGNATURE_INVALID_SIZE;
     }
 
     if (provisioned_params->endorsement_crt_ski_size !=
         sizeof(crt->tbs_certificate.extensions.authority_key.authority_key_bytes)) {
-        return TFM_PLAT_ERR_IAK_ENDORSEMENT_SKI_INVALID_SIZE;
+        return TFM_PLAT_ERR_ASN1_IAK_ENDORSEMENT_SKI_INVALID_SIZE;
     }
 
     /*  0x01 | SOC_INFO_REG | SoC UID */
     if ((1 + sizeof(dynamic_params->soc_info_reg_val) + dynamic_params->soc_uid_size) !=
         sizeof(crt->tbs_certificate.serial_number.data)) {
-        return TFM_PLAT_ERR_IAK_ENDORSEMENT_SERIAL_NUMBER_INVALID_SIZE;
+        return TFM_PLAT_ERR_ASN1_IAK_ENDORSEMENT_SERIAL_NUMBER_INVALID_SIZE;
     }
 
     if (dynamic_params->rak_pk_size != sizeof(crt->tbs_certificate.key_info.key)) {
-        return TFM_PLAT_ERR_IAK_ENDORSEMENT_KEY_INVALID_SIZE;
+        return TFM_PLAT_ERR_ASN1_IAK_ENDORSEMENT_KEY_INVALID_SIZE;
     }
 
     return TFM_PLAT_ERR_SUCCESS;
@@ -536,9 +556,9 @@ static void convert_to_printable_string(uint8_t *out_buf, size_t out_buf_size, u
     }
 }
 
-enum tfm_plat_err_t rse_iak_endorsement_crt_generate(
-    struct rse_iak_endorsement_crt_provisioned_params_s *provisioned_params,
-    struct rse_iak_endorsement_crt_dynamic_params_s *dynamic_params)
+enum tfm_plat_err_t rse_asn1_iak_endorsement_crt_generate(
+    struct rse_asn1_iak_endorsement_crt_provisioned_params_s *provisioned_params,
+    struct rse_asn1_iak_endorsement_crt_dynamic_params_s *dynamic_params)
 {
     enum tfm_plat_err_t plat_err;
     struct x509_v3_cert_s *crt = &iak_endorsement_certificate;
@@ -590,8 +610,7 @@ enum tfm_plat_err_t rse_iak_endorsement_crt_generate(
     return TFM_PLAT_ERR_SUCCESS;
 }
 
-enum tfm_plat_err_t
-rse_iak_endorsment_crt_verify(struct rse_iak_endorsement_crt_signing_pk_s *signing_pk)
+enum tfm_plat_err_t rse_asn1_iak_endorsment_crt_verify(struct rse_asn1_pk_s *signing_pk)
 {
     int32_t bl1_err;
     uint32_t crt_hash[48 / sizeof(uint32_t)];
@@ -619,10 +638,118 @@ rse_iak_endorsment_crt_verify(struct rse_iak_endorsement_crt_signing_pk_s *signi
     return TFM_PLAT_ERR_SUCCESS;
 }
 
-enum tfm_plat_err_t rse_iak_endorsement_crt_get(const uint8_t **crt, size_t *crt_size)
+enum tfm_plat_err_t rse_asn1_iak_endorsement_crt_get(const uint8_t **crt, size_t *crt_size)
 {
     *crt = (uint8_t *)&iak_endorsement_certificate;
     *crt_size = sizeof(iak_endorsement_certificate);
 
     return TFM_PLAT_ERR_SUCCESS;
+}
+
+static void copy_key_to_buf(uint8_t *buf, size_t key_part_size, struct rse_asn1_pk_s *public_key)
+{
+    memcpy(buf, public_key->public_key_x, public_key->public_key_x_size);
+    memcpy(buf + key_part_size, public_key->public_key_y, public_key->public_key_y_size);
+}
+
+static enum tfm_plat_err_t handle_ecdsa256_public_key(uint8_t *buf, size_t buf_size,
+                                                      struct rse_asn1_pk_s *public_key,
+                                                      size_t *out_len)
+{
+    struct subject_ecdsa256_public_key_info_s *pk_info =
+        (struct subject_ecdsa256_public_key_info_s *)buf;
+    const size_t key_part_size = sizeof(pk_info->key) / 2;
+
+    if (buf_size < sizeof(*pk_info)) {
+        return TFM_PLAT_ERR_ASN1_PUBLIC_KEY_BUFFER_INVALID_SIZE;
+    }
+
+    if ((public_key->public_key_x_size != key_part_size) ||
+        (public_key->public_key_y_size != key_part_size)) {
+        return TFM_PLAT_ERR_ASN1_PUBLIC_KEY_INVALID_KEY_SIZE;
+    }
+
+    /* Do not use compound literal for whole struct as there is
+     * no need to initalise the key field to 0 */
+    pk_info->tag_length = (struct tl_small_s)TL_SMALL_INITIALISER(
+        ASN1_SEQUENCE, struct subject_ecdsa256_public_key_info_s, tag_length);
+    pk_info->key_info = (struct subject_ecdsa256_public_key_info_alg_s) {
+                TL_SMALL_DEFINE(ASN1_SEQUENCE, struct subject_ecdsa256_public_key_info_alg_s, tag_length),
+                .algorithm = {
+                    TL_SMALL_DEFINE(ASN1_OBJECT_IDENTIFIER, struct oid_7_bytes_s, tag_length),
+                    .data = OID_ID_EC_PUBLIC_KEY,
+                },
+                .parameters = {
+                    TL_SMALL_DEFINE(ASN1_OBJECT_IDENTIFIER, struct oid_8_bytes_s, tag_length),
+                    .data = OID_SECP256R1,
+                }
+            };
+    pk_info->key_tag_length = (struct tl_small_s)TL_SMALL_INITIALISER(
+        ASN1_BIT_STRING, struct subject_ecdsa256_public_key_info_s, key_tag_length);
+    pk_info->bit_string_unused_bits = 0x00;
+    pk_info->ind_char = 0x04;
+
+    copy_key_to_buf(pk_info->key, key_part_size, public_key);
+
+    *out_len = sizeof(*pk_info);
+
+    return TFM_PLAT_ERR_SUCCESS;
+}
+
+static enum tfm_plat_err_t handle_ecdsa384_public_key(uint8_t *buf, size_t buf_size,
+                                                      struct rse_asn1_pk_s *public_key,
+                                                      size_t *out_len)
+{
+    struct subject_ecdsa384_public_key_info_s *pk_info =
+        (struct subject_ecdsa384_public_key_info_s *)buf;
+    const size_t key_part_size = sizeof(pk_info->key) / 2;
+
+    if (buf_size < sizeof(*pk_info)) {
+        return TFM_PLAT_ERR_ASN1_PUBLIC_KEY_BUFFER_INVALID_SIZE;
+    }
+
+    if ((public_key->public_key_x_size != key_part_size) ||
+        (public_key->public_key_y_size != key_part_size)) {
+        return TFM_PLAT_ERR_ASN1_PUBLIC_KEY_INVALID_KEY_SIZE;
+    }
+
+    /* Do not use compound literal for whole struct as there is
+     * no need to initalise the key field to 0 */
+    pk_info->tag_length = (struct tl_small_s)TL_SMALL_INITIALISER(
+        ASN1_SEQUENCE, struct subject_ecdsa384_public_key_info_s, tag_length);
+    pk_info->key_info = (struct subject_ecdsa384_public_key_info_alg_s) {
+                TL_SMALL_DEFINE(ASN1_SEQUENCE, struct subject_ecdsa384_public_key_info_alg_s, tag_length),
+                .algorithm = {
+                    TL_SMALL_DEFINE(ASN1_OBJECT_IDENTIFIER, struct oid_7_bytes_s, tag_length),
+                    .data = OID_ID_EC_PUBLIC_KEY,
+                },
+                .parameters = {
+                    TL_SMALL_DEFINE(ASN1_OBJECT_IDENTIFIER, struct oid_5_bytes_s, tag_length),
+                    .data = OID_SECP384R1,
+                }
+            };
+    pk_info->key_tag_length = (struct tl_small_s)TL_SMALL_INITIALISER(
+        ASN1_BIT_STRING, struct subject_ecdsa384_public_key_info_s, key_tag_length);
+    pk_info->bit_string_unused_bits = 0x00;
+    pk_info->ind_char = 0x04;
+
+    copy_key_to_buf(pk_info->key, key_part_size, public_key);
+
+    *out_len = sizeof(*pk_info);
+
+    return TFM_PLAT_ERR_SUCCESS;
+}
+
+enum tfm_plat_err_t rse_asn1_ecdsa_public_key_get(uint8_t *buf, size_t buf_size,
+                                                  enum rse_asn1_ecdsa_public_key_curve curve,
+                                                  struct rse_asn1_pk_s *public_key, size_t *out_len)
+{
+    switch (curve) {
+    case RSE_ASN1_ECDSA_PUBLIC_KEY_CURVE_SECP256R1:
+        return handle_ecdsa256_public_key(buf, buf_size, public_key, out_len);
+    case RSE_ASN1_ECDSA_PUBLIC_KEY_CURVE_SECP384R1:
+        return handle_ecdsa384_public_key(buf, buf_size, public_key, out_len);
+    default:
+        return TFM_PLAT_ERR_ASN1_PUBLIC_KEY_INVALID_CURVE;
+    }
 }
