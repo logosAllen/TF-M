@@ -1167,7 +1167,8 @@ ecdsa_key_write_otp(const struct rse_provisioning_ecdsa_gen_key_data_t *data, ui
 
     plat_err = get_asn1_from_raw_ec((const uint8_t *)data->public_key_x, data->public_key_x_len,
                                     (const uint8_t *)data->public_key_y, data->public_key_y_len,
-                                    RSE_PROVISIONING_CURVE, asn1_key, &asn1_key_len);
+                                    RSE_PROVISIONING_CURVE, asn1_key, sizeof(asn1_key),
+                                    &asn1_key_len);
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {
         return plat_err;
     }

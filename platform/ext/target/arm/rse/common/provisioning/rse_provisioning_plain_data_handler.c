@@ -11,7 +11,7 @@
 #include "rse_provisioning_plain_data_handler.h"
 #include "rse_provisioning_values.h"
 #include "rse_rotpk_revocation.h"
-#include "rse_iak_endorsement_crt.h"
+#include "rse_asn1_encoding.h"
 #include "rse_get_soc_info_reg.h"
 #include "lcm_drv.h"
 #include "device_definition.h"
@@ -62,9 +62,9 @@ handle_endorsement_certificate(const struct rse_provisioning_message_plain_t *pl
     enum tfm_plat_err_t plat_err;
     enum lcm_error_t lcm_err;
     struct rse_endorsement_certificate_provisioning_values_t *endorsement_crt_vals;
-    struct rse_iak_endorsement_crt_provisioned_params_s provisioned_params;
-    struct rse_iak_endorsement_crt_dynamic_params_s dynamic_params;
-    struct rse_iak_endorsement_crt_signing_pk_s signing_params;
+    struct rse_asn1_iak_endorsement_crt_provisioned_params_s provisioned_params;
+    struct rse_asn1_iak_endorsement_crt_dynamic_params_s dynamic_params;
+    struct rse_asn1_pk_s signing_params;
     uint32_t soc_uid[sizeof(P_RSE_OTP_SOC->soc_id_area.unique_id) / sizeof(uint32_t)];
     uint32_t rapk_pub[sizeof(P_RSE_OTP_CM->cod.rapk_pub) / sizeof(uint32_t)];
     const struct endorsement_certificate_provisioning_ctx_s *endorsement_cert_ctx = ctx;
@@ -108,7 +108,7 @@ handle_endorsement_certificate(const struct rse_provisioning_message_plain_t *pl
     dynamic_params.rak_pk = (uint8_t *)rapk_pub;
     dynamic_params.rak_pk_size = sizeof(rapk_pub);
 
-    plat_err = rse_iak_endorsement_crt_generate(&provisioned_params, &dynamic_params);
+    plat_err = rse_asn1_iak_endorsement_crt_generate(&provisioned_params, &dynamic_params);
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {
         return plat_err;
     }
@@ -120,7 +120,7 @@ handle_endorsement_certificate(const struct rse_provisioning_message_plain_t *pl
     signing_params.public_key_y = endorsement_cert_ctx->signing_pk.y;
     signing_params.public_key_y_size = endorsement_cert_ctx->signing_pk.y_size;
 
-    plat_err = rse_iak_endorsment_crt_verify(&signing_params);
+    plat_err = rse_asn1_iak_endorsment_crt_verify(&signing_params);
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {
         return plat_err;
     }
