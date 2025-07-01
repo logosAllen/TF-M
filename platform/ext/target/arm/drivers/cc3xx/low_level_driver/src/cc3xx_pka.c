@@ -1388,8 +1388,24 @@ void cc3xx_lowlevel_pka_reduce(cc3xx_pka_reg_id_t r0)
 }
 
 #ifdef CC3XX_CONFIG_PKA_SRAM_ENCRYPTION_SUPPORTED
-void cc3xx_lowlevel_pka_sram_encryption_enable(void)
+void cc3xx_lowlevel_pka_sram_encryption_setup(void)
 {
+    /* Enable PKA SRAM encryption */
     P_CC3XX->pka.pka_ram_enc = 0x1U;
+
+    /* Initialise PKA SRAM with zeroes */
+    P_CC3XX->misc.pka_clk_enable = 1;
+    P_CC3XX->pka.pka_sw_reset = 1;
+
+    while(!P_CC3XX->pka.pka_done) {}
+    P_CC3XX->pka.pka_sram_addr = 0x0;
+    while(!P_CC3XX->pka.pka_done) {}
+
+    for (size_t idx = 0; idx < PKA_SRAM_SIZE / sizeof(uint32_t); idx++) {
+        P_CC3XX->pka.pka_sram_wdata = 0x0;
+        while(!P_CC3XX->pka.pka_done) {}
+    }
+
+    P_CC3XX->misc.pka_clk_enable = 0;
 }
 #endif /* CC3XX_CONFIG_PKA_SRAM_ENCRYPTION_SUPPORTED */
