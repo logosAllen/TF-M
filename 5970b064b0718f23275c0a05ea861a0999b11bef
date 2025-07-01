@@ -22,6 +22,30 @@
       },
       "revId": "5970b064b0718f23275c0a05ea861a0999b11bef",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f993d0c_fe7826ac",
+        "filename": "platform/ext/target/arm/rse/common/unittests/bl1/rse_kmu_keys/test_rse_kmu_keys.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-07-01T07:34:59Z",
+      "side": 1,
+      "message": "My original idea was to make the whole testcases conditional, which had linking errors:\n#if defined(INCLUDE_BROKEN_TESTS)\nvoid test_tfm_plat_read_otp_counter(enum tfm_nv_counter_t id, uint32_t size){}\n#endif\n\nAs I understood, the problem is that Unity (or it\u0027s mock generation tools like Ceedling) are independent of your test source code\u0027s conditionals. These tools typically scan your source code for function prototypes or dependencies and generate mocks unconditionally—before the C preprocessor is run.\n\nI found a couple of possible solutions we can choese from\n- make the body of the test conditional (that was my chosen solution)\n- guard the test file (In this case we would eliminate a lot of working tests, leaving only a few running. I would avoid this)\n- Tell Creedling to skip specific tests. This can be done with a common yaml file. I did not like this solution, because this would compromise the current solution, where the unittests are encapsulated under a single folder.\n- Manage mock generation manually: No way...\n\nDo you still want to change the current solution or can we keep it like this?",
+      "parentUuid": "a485fea4_881983cd",
+      "range": {
+        "startLine": 332,
+        "startChar": 0,
+        "endLine": 332,
+        "endChar": 33
+      },
+      "revId": "5970b064b0718f23275c0a05ea861a0999b11bef",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
