@@ -1,0 +1,349 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66e711df_4419b5d4",
+        "filename": "platform/ext/target/arm/rse/common/rse_iak_endorsement_crt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-07-02T13:59:36Z",
+      "side": 1,
+      "message": "nit: for better readability align the values vertically",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 25
+      },
+      "revId": "e0e8b7f9eed8d137dcecf5e1d63761dade766a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edd3c32a_46bb2a2e",
+        "filename": "platform/ext/target/arm/rse/common/rse_iak_endorsement_crt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-07-02T13:59:36Z",
+      "side": 1,
+      "message": "pls add a reference from where these values are coming",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 22
+      },
+      "revId": "e0e8b7f9eed8d137dcecf5e1d63761dade766a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84755f49_b831c9fa",
+        "filename": "platform/ext/target/arm/rse/common/rse_iak_endorsement_crt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-07-02T13:59:36Z",
+      "side": 1,
+      "message": "better to explain why: 1 + 4 + 12",
+      "range": {
+        "startLine": 53,
+        "startChar": 30,
+        "endLine": 53,
+        "endChar": 32
+      },
+      "revId": "e0e8b7f9eed8d137dcecf5e1d63761dade766a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f1a4354_9e4984bc",
+        "filename": "platform/ext/target/arm/rse/common/rse_iak_endorsement_crt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-07-02T13:59:36Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 54,
+        "startChar": 34,
+        "endLine": 54,
+        "endChar": 39
+      },
+      "revId": "e0e8b7f9eed8d137dcecf5e1d63761dade766a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20a91ef8_7fc118ad",
+        "filename": "platform/ext/target/arm/rse/common/rse_iak_endorsement_crt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-07-02T13:59:36Z",
+      "side": 1,
+      "message": "what are the size limits of small/mid/large tags?",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 18
+      },
+      "revId": "e0e8b7f9eed8d137dcecf5e1d63761dade766a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01c0dbe4_d78883a6",
+        "filename": "platform/ext/target/arm/rse/common/rse_iak_endorsement_crt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-07-02T13:59:36Z",
+      "side": 1,
+      "message": "where is the 0x04 byte stored?",
+      "range": {
+        "startLine": 217,
+        "startChar": 16,
+        "endLine": 217,
+        "endChar": 18
+      },
+      "revId": "e0e8b7f9eed8d137dcecf5e1d63761dade766a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1222f3f0_370ce049",
+        "filename": "platform/ext/target/arm/rse/common/rse_iak_endorsement_crt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-07-02T13:59:36Z",
+      "side": 1,
+      "message": "I really like this definiton, but might some comment block would make it more consumable:\n- Explaining the basic structure of x509\n- list the elements\n- etc.",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 313,
+        "endChar": 60
+      },
+      "revId": "e0e8b7f9eed8d137dcecf5e1d63761dade766a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "467eb517_30a92047",
+        "filename": "platform/ext/target/arm/rse/common/rse_iak_endorsement_crt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-07-02T13:59:36Z",
+      "side": 1,
+      "message": "might worth introducing defines for these staic values and put them together a common place.",
+      "range": {
+        "startLine": 350,
+        "startChar": 24,
+        "endLine": 350,
+        "endChar": 29
+      },
+      "revId": "e0e8b7f9eed8d137dcecf5e1d63761dade766a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a17ac42a_84be706d",
+        "filename": "platform/ext/target/arm/rse/common/rse_iak_endorsement_crt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-07-02T13:59:36Z",
+      "side": 1,
+      "message": "why? AFAIK, sha384 produces a 48-byte long output.",
+      "range": {
+        "startLine": 597,
+        "startChar": 25,
+        "endLine": 597,
+        "endChar": 43
+      },
+      "revId": "e0e8b7f9eed8d137dcecf5e1d63761dade766a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f66724f_a8f8163d",
+        "filename": "platform/ext/target/arm/rse/common/rse_iak_endorsement_crt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-07-02T13:59:36Z",
+      "side": 1,
+      "message": "are these directly mapped?",
+      "range": {
+        "startLine": 607,
+        "startChar": 16,
+        "endLine": 607,
+        "endChar": 43
+      },
+      "revId": "e0e8b7f9eed8d137dcecf5e1d63761dade766a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74f7a2f5_5f7b3bcb",
+        "filename": "platform/ext/target/arm/rse/common/rse_iak_endorsement_crt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-07-02T13:59:36Z",
+      "side": 1,
+      "message": "same as above",
+      "range": {
+        "startLine": 616,
+        "startChar": 8,
+        "endLine": 616,
+        "endChar": 45
+      },
+      "revId": "e0e8b7f9eed8d137dcecf5e1d63761dade766a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b866b13_5451e191",
+        "filename": "platform/ext/target/arm/rse/common/rse_iak_endorsement_crt.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-07-02T13:59:36Z",
+      "side": 1,
+      "message": "nit: at least one place `cert` is used rather than `crt`: struct x509_v3_cert_s\n\nI would prefer `cert` everywhere.",
+      "range": {
+        "startLine": 28,
+        "startChar": 27,
+        "endLine": 28,
+        "endChar": 30
+      },
+      "revId": "e0e8b7f9eed8d137dcecf5e1d63761dade766a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d2fdc1a_bee2c644",
+        "filename": "platform/ext/target/arm/rse/common/rse_iak_endorsement_crt.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-07-02T13:59:36Z",
+      "side": 1,
+      "message": "nit: `pk` -\u003e `pub`to be aligned with terminology used in other files",
+      "range": {
+        "startLine": 47,
+        "startChar": 17,
+        "endLine": 47,
+        "endChar": 19
+      },
+      "revId": "e0e8b7f9eed8d137dcecf5e1d63761dade766a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1afc706_e89431a6",
+        "filename": "platform/ext/target/arm/rse/common/rse_iak_endorsement_crt.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-07-02T13:59:36Z",
+      "side": 1,
+      "message": "Is there a particular reason why not the 0x04 | X | Y encoding is used?",
+      "range": {
+        "startLine": 85,
+        "startChar": 7,
+        "endLine": 85,
+        "endChar": 44
+      },
+      "revId": "e0e8b7f9eed8d137dcecf5e1d63761dade766a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e53530f3_e91070b1",
+        "filename": "platform/ext/target/arm/rse/common/rse_iak_endorsement_crt.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-07-02T13:59:36Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 127,
+        "startChar": 8,
+        "endLine": 127,
+        "endChar": 18
+      },
+      "revId": "e0e8b7f9eed8d137dcecf5e1d63761dade766a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
