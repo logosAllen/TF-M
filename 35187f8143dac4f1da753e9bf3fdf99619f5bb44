@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e3a2c20_830a5c80",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bundle/plain_data_handler_provisioning_code.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-07-02T14:26:35Z",
+      "side": 1,
+      "message": "How will be these replaced? What is the intension? Platform specific version with hard coded values?",
+      "range": {
+        "startLine": 20,
+        "startChar": 29,
+        "endLine": 20,
+        "endChar": 37
+      },
+      "revId": "35187f8143dac4f1da753e9bf3fdf99619f5bb44",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e945fdd_92584d14",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bundle/plain_data_handler_provisioning_code.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-07-02T14:26:35Z",
+      "side": 1,
+      "message": "48? Do we expect a hexadecimal format?",
+      "range": {
+        "startLine": 22,
+        "startChar": 77,
+        "endLine": 22,
+        "endChar": 79
+      },
+      "revId": "35187f8143dac4f1da753e9bf3fdf99619f5bb44",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7fdc985_e6f092cd",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/rse_provisioning_plain_data_handler.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-07-02T14:26:35Z",
+      "side": 1,
+      "message": "Is this COD preserved in all lifecycle? If do so then RSE runtime also can reuse it when the endorsement certificate is re-created in SE lifecycle. I expected it will  be queried from Crypto partition because IAK is re-derived in every boot cycle.",
+      "range": {
+        "startLine": 102,
+        "startChar": 64,
+        "endLine": 102,
+        "endChar": 67
+      },
+      "revId": "35187f8143dac4f1da753e9bf3fdf99619f5bb44",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "304ea379_050e62cf",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/rse_provisioning_plain_data_handler.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-07-02T14:26:35Z",
+      "side": 1,
+      "message": "It seems SKI is missed / not provisioned.",
+      "range": {
+        "startLine": 129,
+        "startChar": 14,
+        "endLine": 129,
+        "endChar": 27
+      },
+      "revId": "35187f8143dac4f1da753e9bf3fdf99619f5bb44",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f111ea5_418c1abc",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/rse_provisioning_plain_data_handler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-07-02T14:26:35Z",
+      "side": 1,
+      "message": "Why not just uint8_t? Why is the type cast needed? Is there some alignment requirement?",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 17
+      },
+      "revId": "35187f8143dac4f1da753e9bf3fdf99619f5bb44",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
