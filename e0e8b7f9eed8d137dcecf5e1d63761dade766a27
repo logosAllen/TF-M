@@ -47,6 +47,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "635f1eac_05c6ee84",
+        "filename": "platform/ext/target/arm/rse/common/rse_iak_endorsement_crt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-03T15:50:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edd3c32a_46bb2a2e",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 22
+      },
+      "revId": "e0e8b7f9eed8d137dcecf5e1d63761dade766a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84755f49_b831c9fa",
@@ -116,6 +140,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "822a3d48_f55cb571",
+        "filename": "platform/ext/target/arm/rse/common/rse_iak_endorsement_crt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-03T15:50:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20a91ef8_7fc118ad",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 18
+      },
+      "revId": "e0e8b7f9eed8d137dcecf5e1d63761dade766a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01c0dbe4_d78883a6",
@@ -129,6 +177,30 @@
       "writtenOn": "2025-07-02T13:59:36Z",
       "side": 1,
       "message": "where is the 0x04 byte stored?",
+      "range": {
+        "startLine": 217,
+        "startChar": 16,
+        "endLine": 217,
+        "endChar": 18
+      },
+      "revId": "e0e8b7f9eed8d137dcecf5e1d63761dade766a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b36cc630_d2fbe097",
+        "filename": "platform/ext/target/arm/rse/common/rse_iak_endorsement_crt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-03T15:50:19Z",
+      "side": 1,
+      "message": "Have updated to have it in the array",
+      "parentUuid": "01c0dbe4_d78883a6",
       "range": {
         "startLine": 217,
         "startChar": 16,
@@ -162,6 +234,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d292ca6c_b71de3ef",
+        "filename": "platform/ext/target/arm/rse/common/rse_iak_endorsement_crt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-03T15:50:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1222f3f0_370ce049",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 313,
+        "endChar": 60
+      },
+      "revId": "e0e8b7f9eed8d137dcecf5e1d63761dade766a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "467eb517_30a92047",
@@ -175,6 +271,30 @@
       "writtenOn": "2025-07-02T13:59:36Z",
       "side": 1,
       "message": "might worth introducing defines for these staic values and put them together a common place.",
+      "range": {
+        "startLine": 350,
+        "startChar": 24,
+        "endLine": 350,
+        "endChar": 29
+      },
+      "revId": "e0e8b7f9eed8d137dcecf5e1d63761dade766a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29626917_51682303",
+        "filename": "platform/ext/target/arm/rse/common/rse_iak_endorsement_crt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-03T15:50:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "467eb517_30a92047",
       "range": {
         "startLine": 350,
         "startChar": 24,
@@ -210,6 +330,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f96e2e0_73706eee",
+        "filename": "platform/ext/target/arm/rse/common/rse_iak_endorsement_crt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-03T15:50:19Z",
+      "side": 1,
+      "message": "Yep, this is just to ensure the crt_hash buffer is 4 byte aligned, not sure if it\u0027s explicitly required but we generally use this formulation whenever we call the `bl1_hash_compute` function",
+      "parentUuid": "a17ac42a_84be706d",
+      "range": {
+        "startLine": 597,
+        "startChar": 25,
+        "endLine": 597,
+        "endChar": 43
+      },
+      "revId": "e0e8b7f9eed8d137dcecf5e1d63761dade766a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f66724f_a8f8163d",
         "filename": "platform/ext/target/arm/rse/common/rse_iak_endorsement_crt.c",
         "patchSetId": 3
@@ -221,6 +365,30 @@
       "writtenOn": "2025-07-02T13:59:36Z",
       "side": 1,
       "message": "are these directly mapped?",
+      "range": {
+        "startLine": 607,
+        "startChar": 16,
+        "endLine": 607,
+        "endChar": 43
+      },
+      "revId": "e0e8b7f9eed8d137dcecf5e1d63761dade766a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65dc102c_5e572bbf",
+        "filename": "platform/ext/target/arm/rse/common/rse_iak_endorsement_crt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-03T15:50:19Z",
+      "side": 1,
+      "message": "Yep this is the standard way we pass error codes up through the stack - take a look at any of the rest of the provisioning code. The error codes are unique to each driver so we can see exactly what went wrong",
+      "parentUuid": "0f66724f_a8f8163d",
       "range": {
         "startLine": 607,
         "startChar": 16,
@@ -256,6 +424,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f12ee215_9a949516",
+        "filename": "platform/ext/target/arm/rse/common/rse_iak_endorsement_crt.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-03T15:50:19Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "74f7a2f5_5f7b3bcb",
+      "range": {
+        "startLine": 616,
+        "startChar": 8,
+        "endLine": 616,
+        "endChar": 45
+      },
+      "revId": "e0e8b7f9eed8d137dcecf5e1d63761dade766a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b866b13_5451e191",
         "filename": "platform/ext/target/arm/rse/common/rse_iak_endorsement_crt.h",
         "patchSetId": 3
@@ -267,6 +459,30 @@
       "writtenOn": "2025-07-02T13:59:36Z",
       "side": 1,
       "message": "nit: at least one place `cert` is used rather than `crt`: struct x509_v3_cert_s\n\nI would prefer `cert` everywhere.",
+      "range": {
+        "startLine": 28,
+        "startChar": 27,
+        "endLine": 28,
+        "endChar": 30
+      },
+      "revId": "e0e8b7f9eed8d137dcecf5e1d63761dade766a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d955d31a_9b067d1a",
+        "filename": "platform/ext/target/arm/rse/common/rse_iak_endorsement_crt.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-03T15:50:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b866b13_5451e191",
       "range": {
         "startLine": 28,
         "startChar": 27,
@@ -290,6 +506,30 @@
       "writtenOn": "2025-07-02T13:59:36Z",
       "side": 1,
       "message": "nit: `pk` -\u003e `pub`to be aligned with terminology used in other files",
+      "range": {
+        "startLine": 47,
+        "startChar": 17,
+        "endLine": 47,
+        "endChar": 19
+      },
+      "revId": "e0e8b7f9eed8d137dcecf5e1d63761dade766a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "063a6e8a_369db5b0",
+        "filename": "platform/ext/target/arm/rse/common/rse_iak_endorsement_crt.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-03T15:50:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d2fdc1a_bee2c644",
       "range": {
         "startLine": 47,
         "startChar": 17,
@@ -325,6 +565,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6723ff75_5eb12937",
+        "filename": "platform/ext/target/arm/rse/common/rse_iak_endorsement_crt.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-03T15:50:19Z",
+      "side": 1,
+      "message": "Just because these key pointers are passed directly into the ECDSA signature calculation function and therefore it would add another decoding step",
+      "parentUuid": "f1afc706_e89431a6",
+      "range": {
+        "startLine": 85,
+        "startChar": 7,
+        "endLine": 85,
+        "endChar": 44
+      },
+      "revId": "e0e8b7f9eed8d137dcecf5e1d63761dade766a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e53530f3_e91070b1",
         "filename": "platform/ext/target/arm/rse/common/rse_iak_endorsement_crt.h",
         "patchSetId": 3
@@ -336,6 +600,30 @@
       "writtenOn": "2025-07-02T13:59:36Z",
       "side": 1,
       "message": "typo",
+      "range": {
+        "startLine": 127,
+        "startChar": 8,
+        "endLine": 127,
+        "endChar": 18
+      },
+      "revId": "e0e8b7f9eed8d137dcecf5e1d63761dade766a27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de3d7609_59c8f85e",
+        "filename": "platform/ext/target/arm/rse/common/rse_iak_endorsement_crt.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-03T15:50:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e53530f3_e91070b1",
       "range": {
         "startLine": 127,
         "startChar": 8,
