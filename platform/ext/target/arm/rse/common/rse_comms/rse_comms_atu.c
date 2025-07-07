@@ -103,10 +103,7 @@ static enum tfm_plat_err_t setup_region_for_host_buf(uint64_t host_addr,
 
     region_params = &atu_regions[region_idx];
     region_params->atu_region.region_idx = region_idx + RSE_COMMS_ATU_REGION_MIN;
-
-    region_params->atu_region.log_addr = HOST_COMMS_MAPPABLE_BASE_S
-                              + (RSE_COMMS_ATU_REGION_SIZE * region_idx);
-
+    region_params->atu_region.log_addr = ATU_INVALID_LOG_ADDRESS;
     region_params->atu_region.phys_addr = round_down(host_addr, RSE_COMMS_ATU_PAGE_SIZE);
     region_params->atu_region.size = RSE_COMMS_ATU_REGION_SIZE;
 

@@ -7,8 +7,6 @@ SAM_DEV_S
 atu_drv_init
 atu_map_addr
 atu_free_addr
-atu_regions_static
-atu_stat_count
 bl1_aes_256_ctr_decrypt
 bl1_derive_key
 bl1_otp_read_key

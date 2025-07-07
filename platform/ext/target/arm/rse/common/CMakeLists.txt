@@ -341,7 +341,7 @@ target_sources(platform_bl2
         $<$<BOOL:${PLATFORM_HAS_BOOT_DMA}>:${PLATFORM_DIR}/ext/target/arm/drivers/dma/dma350/dma350_lib.c>
         native_drivers/atu_rse_drv.c
         native_drivers/atu_rse_resource.c
-        device/source/atu_config.c
+        device/source/atu_config_bl2.c
         $<$<BOOL:${PLATFORM_HAS_BOOT_DMA}>:${PLATFORM_DIR}/ext/target/arm/drivers/dma/dma350/dma350_ch_drv.c>
         $<$<BOOL:${PLATFORM_HAS_BOOT_DMA}>:${PLATFORM_DIR}/ext/target/arm/drivers/dma/dma350/dma350_drv.c>
         ${PLATFORM_DIR}/ext/target/arm/drivers/kmu/kmu_drv.c
@@ -627,6 +627,9 @@ target_sources(platform_bl1_2
         ${PLATFORM_DIR}/ext/target/arm/drivers/mpu/armv8m/mpu_armv8m_drv.c
         ./bl1/bl1_2_debug.c
         ./sam_interrupts.c
+        ./native_drivers/atu_rse_drv.c
+        ./native_drivers/atu_rse_resource.c
+        ./device/source/atu_config.c
 )
 
 add_dependencies(platform_bl1_2 bl1_1_shared_symbols)
@@ -640,6 +643,7 @@ target_include_directories(platform_bl1_2
         ${PLATFORM_DIR}/ext/target/arm/drivers/dcsu/include
         ${PLATFORM_DIR}/ext/target/arm/drivers/dcsu/default_config
         ./tests/rse_test_executable
+        ./native_drivers
 )
 
 target_compile_definitions(platform_bl1_2
