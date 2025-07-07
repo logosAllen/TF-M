@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024, Arm Limited. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -49,7 +49,6 @@ static int32_t gic_multiple_view_init(void)
     struct atu_region_map_t atu_region;
 
     atu_region.region_idx = RSE_ATU_GIC_ID;
-    atu_region.log_addr = HOST_SI_GIC_VIEW_0_BASE_S;
     atu_region.phys_addr = HOST_SI_GIC_VIEW_0_PHYS_BASE;
     atu_region.size = HOST_SI_GIC_VIEW_SIZE;
     atu_region.out_bus_attr = ATU_ENCODE_ATTRIBUTES_SECURE_PAS;
@@ -58,7 +57,7 @@ static int32_t gic_multiple_view_init(void)
         return 1;
     }
 
-    err = gic_multiple_view_probe(HOST_SI_GIC_VIEW_0_BASE_S);
+    err = gic_multiple_view_probe(atu_region.log_addr);
     if (err != 0) {
         BOOT_LOG_ERR("BL2: Error probing GIC Multiple Views device");
         goto free_atu;
@@ -71,7 +70,7 @@ static int32_t gic_multiple_view_init(void)
     }
 
 free_atu:
-    atu_err = atu_free_addr(&ATU_DEV_S, HOST_SI_GIC_VIEW_0_BASE_S);
+    atu_err = atu_free_addr(&ATU_DEV_S, atu_region.log_addr);
     if (atu_err != ATU_ERR_NONE) {
         return 1;
     }
@@ -331,35 +330,6 @@ static int boot_platform_pre_load_scp(void)
         return 1;
     }
 
-    /* Configure ATUs for loading to areas not directly addressable by RSE. */
-
-    /*
-     * Configure RSE ATU to access header region for SCP. The header part of
-     * the image is loaded at the end of the ITCM to allow the code part of the
-     * image to be placed at the start of the ITCM. For this, setup a separate
-     * ATU region for the image header.
-     */
-    atu_region.region_idx = RSE_ATU_IMG_HDR_LOAD_ID;
-    atu_region.log_addr = HOST_SCP_HDR_ATU_WINDOW_BASE_S;
-    atu_region.phys_addr = HOST_SCP_HDR_PHYS_BASE;
-    atu_region.size = RSE_IMG_HDR_ATU_WINDOW_SIZE;
-    atu_region.out_bus_attr = ATU_ENCODE_ATTRIBUTES_SECURE_PAS;
-    atu_err = atu_map_addr(&ATU_DEV_S, &atu_region);
-    if (atu_err != ATU_ERR_NONE) {
-        return 1;
-    }
-
-    /* Configure RSE ATU to access SCP ITCM region */
-    atu_region.region_idx = RSE_ATU_IMG_CODE_LOAD_ID;
-    atu_region.log_addr = HOST_SCP_IMG_CODE_BASE_S;
-    atu_region.phys_addr = HOST_SCP_PHYS_BASE;
-    atu_region.size = HOST_SCP_ATU_SIZE;
-    atu_region.out_bus_attr = ATU_ENCODE_ATTRIBUTES_SECURE_PAS;
-    atu_err = atu_map_addr(&ATU_DEV_S, &atu_region);
-    if (atu_err != ATU_ERR_NONE) {
-        return 1;
-    }
-
     /* Initialize RSE to SCP and SCP to RSE MHUs */
     mhu_err = initialize_rse_scp_mhu();
     if (mhu_err) {
@@ -391,43 +361,12 @@ static int boot_platform_post_load_scp(void)
     /* Enable SCP's ATU Access Permission (ATU AP) */
     integ_layer->atu_ap |= RSE_INTEG_ATU_AP_SCP_ATU;
 
-    /* Configure RSE ATU to access SCP INIT_CTRL region */
-    atu_region.region_idx = HOST_SCP_INIT_CTRL_ATU_ID;
-    atu_region.log_addr = HOST_SCP_INIT_CTRL_BASE_S;
-    atu_region.phys_addr = HOST_SCP_INIT_CTRL_PHYS_BASE;
-    atu_region.size = HOST_SCP_INIT_CTRL_SIZE;
-    atu_region.out_bus_attr = ATU_ENCODE_ATTRIBUTES_SECURE_PAS;
-    atu_err = atu_map_addr(&ATU_DEV_S, &atu_region);
-    if (atu_err != ATU_ERR_NONE) {
-        return 1;
-    }
-
     mscp_err = mscp_driver_release_cpu(&HOST_SCP_DEV);
     if (mscp_err != MSCP_ERR_NONE) {
         BOOT_LOG_ERR("BL2: SCP release failed");
         return 1;
     }
     BOOT_LOG_INF("BL2: SCP is released out of reset");
-
-    /* Close RSE ATU region configured to access SCP INIT_CTRL region */
-    atu_err = atu_free_addr(&ATU_DEV_S, HOST_SCP_INIT_CTRL_BASE_S);
-    if (atu_err != ATU_ERR_NONE) {
-        return 1;
-    }
-
-    /* Close RSE ATU region configured to access RSE header region for SCP */
-    atu_err = atu_free_addr(&ATU_DEV_S, HOST_SCP_HDR_ATU_WINDOW_BASE_S);
-    if (atu_err != ATU_ERR_NONE) {
-        return 1;
-    }
-
-    /* Close RSE ATU region configured to access SCP ITCM region */
-    atu_err = atu_free_addr(&ATU_DEV_S, HOST_SCP_IMG_CODE_BASE_S);
-    if (atu_err != ATU_ERR_NONE) {
-        return 1;
-    }
-
-    BOOT_LOG_INF("BL2: SCP post load complete");
 
     return 0;
 }
@@ -457,43 +396,6 @@ static int boot_platform_pre_load_ap_bl2(void)
     }
 
     BOOT_LOG_INF("BL2: Doorbell received from SCP!");
-
-    /* Configure RSE ATU to access AP Secure Flash for AP BL2 */
-    atu_region.region_idx = HOST_AP_FLASH_ATU_ID;
-    atu_region.log_addr = HOST_AP_FLASH_BASE;
-    atu_region.phys_addr = HOST_AP_FLASH_PHY_BASE;
-    atu_region.size = HOST_AP_FLASH_SIZE;
-    atu_region.out_bus_attr = ATU_ENCODE_ATTRIBUTES_SECURE_PAS;
-    atu_err = atu_map_addr(&ATU_DEV_S, &atu_region);
-    if (atu_err != ATU_ERR_NONE) {
-        return 1;
-    }
-
-    /* Configure RSE ATU to access RSE header region for AP BL2 */
-    atu_region.region_idx = RSE_ATU_IMG_HDR_LOAD_ID;
-    atu_region.log_addr = HOST_AP_BL2_HDR_ATU_WINDOW_BASE_S;
-    atu_region.phys_addr = HOST_AP_BL2_HDR_PHYS_BASE;
-    atu_region.size = RSE_IMG_HDR_ATU_WINDOW_SIZE;
-    atu_region.out_bus_attr = ATU_ENCODE_ATTRIBUTES_SECURE_PAS |
-        ATU_ROBA_SET_1 << ATU_ATUROBA_AXNSE_OFF |
-        ATU_ROBA_SET_0 << ATU_ATUROBA_AXPROT1_OFF;
-    atu_err = atu_map_addr(&ATU_DEV_S, &atu_region);
-    if (atu_err != ATU_ERR_NONE) {
-        return 1;
-    }
-
-    /* Configure RSE ATU to access AP BL2 Shared SRAM region */
-    atu_region.region_idx = RSE_ATU_IMG_CODE_LOAD_ID;
-    atu_region.log_addr = HOST_AP_BL2_IMG_CODE_BASE_S;
-    atu_region.phys_addr = HOST_AP_BL2_PHYS_BASE;
-    atu_region.size = HOST_AP_BL2_ATU_SIZE;
-    atu_region.out_bus_attr = ATU_ENCODE_ATTRIBUTES_SECURE_PAS |
-        ATU_ROBA_SET_1 << ATU_ATUROBA_AXNSE_OFF |
-        ATU_ROBA_SET_0 << ATU_ATUROBA_AXPROT1_OFF;
-    atu_err = atu_map_addr(&ATU_DEV_S, &atu_region);
-    if (atu_err != ATU_ERR_NONE) {
-        return 1;
-    }
 
     if (fill_secure_flash_map_with_data() != 0) {
         BOOT_LOG_ERR("BL2: Unable to extract AP BL2 from FIP");
@@ -526,24 +428,6 @@ static int boot_platform_post_load_ap_bl2(void)
      */
     memset(HOST_AP_BL2_IMG_HDR_BASE_S, 0, BL2_HEADER_SIZE);
 
-    /* Close RSE ATU to access AP Secure Flash for AP BL2 */
-    atu_err = atu_free_addr(&ATU_DEV_S, HOST_AP_FLASH_BASE);
-    if (atu_err != ATU_ERR_NONE) {
-        return 1;
-    }
-
-    /* Close RSE ATU region configured to access RSE header region for AP BL2 */
-    atu_err = atu_free_addr(&ATU_DEV_S, HOST_AP_BL2_HDR_ATU_WINDOW_BASE_S);
-    if (atu_err != ATU_ERR_NONE) {
-        return 1;
-    }
-
-    /* Close RSE ATU region configured to access AP BL2 Shared SRAM region */
-    atu_err = atu_free_addr(&ATU_DEV_S, HOST_AP_BL2_IMG_CODE_BASE_S);
-    if (atu_err != ATU_ERR_NONE) {
-        return 1;
-    }
-
     BOOT_LOG_INF("BL2: AP BL2 post load complete");
 
     return 0;
@@ -567,28 +451,6 @@ static int boot_platform_pre_load_si_cl0(void)
         return result;
     }
 
-    /* Configure RSE ATU to access RSE header region for SI CL0 */
-    atu_region.region_idx = RSE_ATU_IMG_HDR_LOAD_ID;
-    atu_region.log_addr = HOST_SI_CL0_HDR_ATU_WINDOW_BASE_S;
-    atu_region.phys_addr = HOST_SI_CL0_HDR_PHYS_BASE;
-    atu_region.size = RSE_IMG_HDR_ATU_WINDOW_SIZE;
-    atu_region.out_bus_attr = ATU_ENCODE_ATTRIBUTES_SECURE_PAS;
-    atu_err = atu_map_addr(&ATU_DEV_S, &atu_region);
-    if (atu_err != ATU_ERR_NONE) {
-        return 1;
-    }
-
-    /* Configure RSE ATU to access SI CL0 Shared SRAM region */
-    atu_region.region_idx = RSE_ATU_IMG_CODE_LOAD_ID;
-    atu_region.log_addr = HOST_SI_CL0_IMG_CODE_BASE_S;
-    atu_region.phys_addr = HOST_SI_CL0_PHYS_BASE;
-    atu_region.size = HOST_SI_CL0_ATU_SIZE;
-    atu_region.out_bus_attr = ATU_ENCODE_ATTRIBUTES_SECURE_PAS;
-    atu_err = atu_map_addr(&ATU_DEV_S, &atu_region);
-    if (atu_err != ATU_ERR_NONE) {
-        return 1;
-    }
-
     BOOT_LOG_INF("BL2: SI CL0 pre load complete");
 
     return 0;
@@ -607,18 +469,6 @@ static int boot_platform_post_load_si_cl0(void)
      */
     memset(HOST_SI_CL0_IMG_HDR_BASE_S, 0, BL2_HEADER_SIZE);
 
-    /* Close RSE ATU region configured to access RSE header region for SI CL0 */
-    atu_err = atu_free_addr(&ATU_DEV_S, HOST_SI_CL0_HDR_ATU_WINDOW_BASE_S);
-    if (atu_err != ATU_ERR_NONE) {
-        return 1;
-    }
-
-    /* Close RSE ATU region configured to access SI CL0 Shared SRAM region */
-    atu_err = atu_free_addr(&ATU_DEV_S, HOST_SI_CL0_IMG_CODE_BASE_S);
-    if (atu_err != ATU_ERR_NONE) {
-        return 1;
-    }
-
     BOOT_LOG_INF("BL2: SI CL0 post load complete");
 
     return 0;
@@ -635,29 +485,6 @@ static int boot_platform_pre_load_si_cl1(void)
     struct atu_region_map_t atu_region;
 
     BOOT_LOG_INF("BL2: SI CL1 pre load start");
-
-    /* Configure RSE ATU to access RSE header region for SI CL1 */
-    atu_region.region_idx = RSE_ATU_IMG_HDR_LOAD_ID;
-    atu_region.log_addr = HOST_SI_CL1_HDR_ATU_WINDOW_BASE_S;
-    atu_region.phys_addr = HOST_SI_CL1_HDR_PHYS_BASE;
-    atu_region.size = RSE_IMG_HDR_ATU_WINDOW_SIZE;
-    atu_region.out_bus_attr = ATU_ENCODE_ATTRIBUTES_SECURE_PAS;
-    atu_err = atu_map_addr(&ATU_DEV_S, &atu_region);
-    if (atu_err != ATU_ERR_NONE) {
-        return 1;
-    }
-
-    /* Configure RSE ATU to access SI CL1 Shared SRAM region */
-    atu_region.region_idx = RSE_ATU_IMG_CODE_LOAD_ID;
-    atu_region.log_addr = HOST_SI_CL1_IMG_CODE_BASE_S;
-    atu_region.phys_addr = HOST_SI_CL1_PHYS_BASE;
-    atu_region.size = HOST_SI_CL1_ATU_SIZE;
-    atu_region.out_bus_attr = ATU_ENCODE_ATTRIBUTES_SECURE_PAS;
-    atu_err = atu_map_addr(&ATU_DEV_S, &atu_region);
-    if (atu_err != ATU_ERR_NONE) {
-        return 1;
-    }
-
     BOOT_LOG_INF("BL2: SI CL1 pre load complete");
 
     return 0;
@@ -676,18 +503,6 @@ static int boot_platform_post_load_si_cl1(void)
      */
     memset(HOST_SI_CL1_IMG_HDR_BASE_S, 0, BL2_HEADER_SIZE);
 
-    /* Close RSE ATU region configured to access RSE header region for SI CL1 */
-    atu_err = atu_free_addr(&ATU_DEV_S, HOST_SI_CL1_HDR_ATU_WINDOW_BASE_S);
-    if (atu_err != ATU_ERR_NONE) {
-        return 1;
-    }
-
-    /* Close RSE ATU region configured to access SI CL1 Shared SRAM region */
-    atu_err = atu_free_addr(&ATU_DEV_S, HOST_SI_CL1_IMG_CODE_BASE_S);
-    if (atu_err != ATU_ERR_NONE) {
-        return 1;
-    }
-
     BOOT_LOG_INF("BL2: SI CL1 post load complete");
 
     return 0;
@@ -704,28 +519,6 @@ static int boot_platform_pre_load_si_cl2(void)
     struct atu_region_map_t atu_region;
 
     BOOT_LOG_INF("BL2: SI CL2 pre load start");
-
-    /* Configure RSE ATU to access RSE header region for SI CL2 */
-    atu_region.region_idx = RSE_ATU_IMG_HDR_LOAD_ID;
-    atu_region.log_addr = HOST_SI_CL2_HDR_ATU_WINDOW_BASE_S;
-    atu_region.phys_addr = HOST_SI_CL2_HDR_PHYS_BASE;
-    atu_region.size = RSE_IMG_HDR_ATU_WINDOW_SIZE;
-    atu_region.out_bus_attr = ATU_ENCODE_ATTRIBUTES_SECURE_PAS;
-    atu_err = atu_map_addr(&ATU_DEV_S, &atu_region);
-    if (atu_err != ATU_ERR_NONE) {
-        return 1;
-    }
-
-    /* Configure RSE ATU to access SI CL2 Shared SRAM region */
-    atu_region.region_idx = RSE_ATU_IMG_CODE_LOAD_ID;
-    atu_region.log_addr = HOST_SI_CL2_IMG_CODE_BASE_S;
-    atu_region.phys_addr = HOST_SI_CL2_PHYS_BASE;
-    atu_region.size = HOST_SI_CL2_ATU_SIZE;
-    atu_region.out_bus_attr = ATU_ENCODE_ATTRIBUTES_SECURE_PAS;
-    atu_err = atu_map_addr(&ATU_DEV_S, &atu_region);
-    if (atu_err != ATU_ERR_NONE) {
-        return 1;
-    }
 
     BOOT_LOG_INF("BL2: SI CL2 pre load complete");
 
@@ -744,18 +537,6 @@ static int boot_platform_post_load_si_cl2(void)
      * header part in the Shared SRAM before releasing SI CL2 out of reset.
      */
     memset(HOST_SI_CL2_IMG_HDR_BASE_S, 0, BL2_HEADER_SIZE);
-
-    /* Close RSE ATU region configured to access RSE header region for SI CL2 */
-    atu_err = atu_free_addr(&ATU_DEV_S, HOST_SI_CL2_HDR_ATU_WINDOW_BASE_S);
-    if (atu_err != ATU_ERR_NONE) {
-        return 1;
-    }
-
-    /* Close RSE ATU region configured to access SI CL2 Shared SRAM region */
-    atu_err = atu_free_addr(&ATU_DEV_S, HOST_SI_CL2_IMG_CODE_BASE_S);
-    if (atu_err != ATU_ERR_NONE) {
-        return 1;
-    }
 
     BOOT_LOG_INF("BL2: SI CL2 post load complete");
 
