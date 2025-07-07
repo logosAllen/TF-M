@@ -36,6 +36,8 @@ extern "C" {
 #define ATU_ERROR_BASE 0x1u
 #endif /* TFM_UNIQUE_ERROR_CODES */
 
+#define ATU_INVALID_LOG_ADDRESS (UINT32_MAX)
+
 /**
  * \brief Arm ATU error enumeration types
  */

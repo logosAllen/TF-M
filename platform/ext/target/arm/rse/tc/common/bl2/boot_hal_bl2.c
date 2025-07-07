@@ -49,10 +49,7 @@ extern const int flash_map_entry_num;
 
 struct atu_region_map_t atu_region =
 {
-    .region_idx = 0,
-    .phys_addr = PLAT_RSE_AP_SDS_ATU_MAPPING_BASE,
-    .log_addr = TEMPORARY_ATU_MAPPING_BASE,
-    .size = PLAT_RSE_AP_SDS_ATU_MAPPING_SIZE,
+    .region_idx = TEMPORARY_ATU_MAPPING_REGION_ID,
     .out_bus_attr = ATU_ENCODE_ATTRIBUTES_SECURE_PAS
 };
 
@@ -61,12 +58,15 @@ static int clear_ap_sds_region(void)
 {
     enum atu_error_t err;
 
+    atu_region.phys_addr = PLAT_RSE_AP_SDS_ATU_MAPPING_BASE,
+    atu_region.size = PLAT_RSE_AP_SDS_ATU_MAPPING_SIZE,
+    atu_region.log_addr = ATU_INVALID_LOG_ADDRESS;
     err = atu_map_addr(&ATU_DEV_S, &atu_region);
     if (err != ATU_ERR_NONE) {
         return err;
     }
 
-    memset((void *)(TEMPORARY_ATU_MAPPING_BASE +
+    memset((void *)(atu_region.log_addr +
             (PLAT_RSE_AP_SDS_BASE - PLAT_RSE_AP_SDS_ATU_MAPPING_BASE)),
             0, PLAT_RSE_AP_SDS_SIZE);
 
@@ -257,8 +257,8 @@ static int tc_scp_release_reset(void)
     int err;
 
     atu_region.phys_addr = SCP_SYSTEM_CONTROL_REGS_PHYS_BASE;
-    atu_region.log_addr = TEMPORARY_ATU_MAPPING_BASE;
     atu_region.size = SCP_SYSTEM_CONTROL_REGS_SIZE;
+    atu_region.log_addr = ATU_INVALID_LOG_ADDRESS;
     err = atu_map_addr(&ATU_DEV_S, &atu_region);
     if (err != ATU_ERR_NONE) {
         return err;
@@ -266,7 +266,7 @@ static int tc_scp_release_reset(void)
 
     /* SCP SSE-310 System Control Block same as RSE System Control
      * Registers */
-    sysctrl = (struct rse_sysctrl_t *)(TEMPORARY_ATU_MAPPING_BASE +
+    sysctrl = (struct rse_sysctrl_t *)(atu_region.log_addr +
         SCP_SYSTEM_CONTROL_BLOCK_OFFSET);
     sysctrl->cpuwait = 0;
 
