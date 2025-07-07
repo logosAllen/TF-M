@@ -29,7 +29,7 @@ extern const uint8_t atu_stat_count;
 
 /* ATU Hardware usage for the platform */
 #define ATU_STATIC_SLOT_START               11
-#define ATU_STATIC_SLOT_COUNT               4
+#define ATU_STATIC_SLOT_COUNT               6
 #define ATU_STATIC_NON_SEC_LOG_ADDR_START   (HOST_ACCESS_BASE_NS    + (0xC000000))
 #define ATU_STATIC_NON_SEC_LOG_ADDR_SIZE    (0x7000000)
 #define ATU_STATIC_SEC_LOG_ADDR_START       (HOST_ACCESS_BASE_S     + (0xC000000))

@@ -14,9 +14,6 @@
 #include "rse_clocks.h"
 #include "rse_sam_config.h"
 #include "atu_config.h"
-#ifdef TFM_PARTITION_PROTECTED_STORAGE
-#include "host_base_address.h"
-#endif /* TFM_PARTITION_PROTECTED_STORAGE */
 
 #ifdef TFM_PARTITION_PROTECTED_STORAGE
 #define RSE_ATU_REGION_PS_SLOT  1
@@ -76,22 +73,6 @@ enum tfm_hal_status_t tfm_hal_platform_init(void)
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {
         return TFM_HAL_ERROR_GENERIC;
     }
-
-#ifdef TFM_PARTITION_PROTECTED_STORAGE
-    /* Initialize PS region */
-    struct atu_region_map_t atu_region =
-    {
-        .region_idx = RSE_ATU_REGION_PS_SLOT,
-        .log_addr = HOST_ACCESS_PS_BASE_S,
-        .phys_addr = HOST_FLASH0_PS_BASE,
-        .size = HOST_FLASH0_PS_SIZE
-    };
-
-    err = atu_map_addr(&ATU_DEV_S, &atu_region);
-    if (err != ATU_ERR_NONE) {
-        return TFM_HAL_ERROR_GENERIC;
-    }
-#endif /* TFM_PARTITION_PROTECTED_STORAGE */
 
     return TFM_HAL_SUCCESS;
 }
