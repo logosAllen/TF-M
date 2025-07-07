@@ -75,6 +75,35 @@ def parse_size(command, key, reference_string):
 def parse_base_address(command, key, reference_string):
     return location_base_addresses[reference_string]
 
+def parse_register_offset(reference_string):
+    reg_offset = data['common']['reg_offset']
+    if "dma_channel_" in reference_string:
+        reg = reference_string.replace("dma_channel_","")
+        return reg_offset['dma_channel'][reg]
+    elif "system_control_" in reference_string:
+        reg = reference_string.replace("system_control_","")
+        return reg_offset['system_control'][reg]
+    elif "sam_" in reference_string:
+        reg = reference_string.replace("sam_","")
+        return reg_offset['sam'][reg]
+    elif "integrity_checker_" in reference_string:
+        reg = reference_string.replace("integrity_checker_","")
+        return reg_offset['integrity_checker'][reg]
+    elif "dcsu_" in reference_string:
+        reg = reference_string.replace("dcsu_","")
+        return reg_offset['dcsu'][reg]
+    elif "kmu_" in reference_string:
+        reg = reference_string.replace("kmu_","")
+        return reg_offset['kmu'][reg]
+    elif "tram_" in reference_string:
+        reg = reference_string.replace("tram_","")
+        return reg_offset['tram'][reg]
+    elif "ilcu_" in reference_string:
+        reg = reference_string.replace("ilcu_","")
+        return reg_offset['ilcu'][reg]
+    else:
+        assert False, "PARSE REGISTER OFFSET: Invalid register block name"
+
 def parse(command, key, reference_string):
     if "-" in reference_string:
         split = reference_string.split(" - ", maxsplit=1)
@@ -100,6 +129,8 @@ def parse(command, key, reference_string):
         value = parse_size(command, key, reference_string.replace("_size", ""))
     elif "_base_address" in reference_string:
         value = parse_base_address(command, key, reference_string.replace("_base_address", ""))
+    elif "reg_offset_" in reference_string:
+        value = parse_register_offset(reference_string.replace("reg_offset_", ""))
     else:
         value = int(reference_string, 0)
 
