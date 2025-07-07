@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024, Arm Limited. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -49,7 +49,6 @@ static int32_t gic_multiple_view_init(void)
     struct atu_region_map_t atu_region;
 
     atu_region.region_idx = RSE_ATU_GIC_ID;
-    atu_region.log_addr = HOST_SI_GIC_VIEW_0_BASE_S;
     atu_region.phys_addr = HOST_SI_GIC_VIEW_0_PHYS_BASE;
     atu_region.size = HOST_SI_GIC_VIEW_SIZE;
     atu_region.out_bus_attr = ATU_ENCODE_ATTRIBUTES_SECURE_PAS;
@@ -58,7 +57,7 @@ static int32_t gic_multiple_view_init(void)
         return 1;
     }
 
-    err = gic_multiple_view_probe(HOST_SI_GIC_VIEW_0_BASE_S);
+    err = gic_multiple_view_probe(atu_region.log_addr);
     if (err != 0) {
         BOOT_LOG_ERR("BL2: Error probing GIC Multiple Views device");
         goto free_atu;
@@ -71,7 +70,7 @@ static int32_t gic_multiple_view_init(void)
     }
 
 free_atu:
-    atu_err = atu_free_addr(&ATU_DEV_S, HOST_SI_GIC_VIEW_0_BASE_S);
+    atu_err = atu_free_addr(&ATU_DEV_S, atu_region.log_addr);
     if (atu_err != ATU_ERR_NONE) {
         return 1;
     }

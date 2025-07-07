@@ -44,10 +44,6 @@
                                                     RSE_ATU_PAGE_SIZE)) -     \
                                           PLAT_RSE_AP_SDS_ATU_MAPPING_BASE)
 
-/* Temporary ATU mapping location. Placed directly after the last address
- * currently used for logical mapping in the RSE */
-#define TEMPORARY_ATU_MAPPING_BASE (HOST_ACCESS_BASE_S + 5 * HOST_IMAGE_MAX_SIZE)
-
 #define TEMPORARY_ATU_MAPPING_REGION_ID (0)
 
 #define RSE_ATU_AP_BASE             (0x00000000000000UL)
