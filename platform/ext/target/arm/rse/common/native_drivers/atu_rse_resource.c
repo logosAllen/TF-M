@@ -34,12 +34,6 @@
 /************************ Global Data **********************************/
 
 /*
- * Global structure holding the information about the ATU dynamic configuration values
- *
-*/
-static struct atu_region_map_t atu_regions_dyn[ATU_DYN_SLOT_COUNT];
-
-/*
  * Global structure to store the context of memory bank
  * Number of atu memory bank context depends on the Security type (Secure/Non-Secure)
  */
@@ -196,6 +190,129 @@ static inline uint32_t get_log_addr_start(enum atu_log_type_t sec_type)
 }
 
 /********************************************************************************
+ * @brief API to get the logical address of a region
+ *
+ * @param[in]  dev      device
+ * @param[in]  region   defines which region's data to read
+ * @param[out] address  logical address of the region
+ *
+ * @return Returns whether error occured
+ *
+ */
+static enum atu_error_t get_start_logical_address(struct atu_dev_t* dev,
+                    uint8_t region, uint32_t* address)
+{
+    struct _atu_reg_map_t* p_atu = (struct _atu_reg_map_t*)dev->cfg->base;
+    enum atu_error_t err;
+
+    uint8_t ps = ATU_GET_ATUPS(p_atu);
+
+    err = check_supported_region(dev, region);
+    if (err != ATU_ERR_NONE) {
+        return err;
+    }
+
+    *address = p_atu->atursla[region] << ps;
+
+    return ATU_ERR_NONE;
+}
+
+/********************************************************************************
+ * @brief API to get the size of a region
+ *
+ * @param[in]  dev      device
+ * @param[in]  region   defines which region's data to read
+ * @param[out] size     size of the region
+ *
+ * @return Returns whether error occured
+ *
+ */
+static enum atu_error_t get_region_size(struct atu_dev_t* dev,
+                    uint8_t region, uint32_t* size)
+{
+    struct _atu_reg_map_t* p_atu = (struct _atu_reg_map_t*)dev->cfg->base;
+    enum atu_error_t err;
+
+    uint8_t ps = ATU_GET_ATUPS(p_atu);
+
+    err = check_supported_region(dev, region);
+    if (err != ATU_ERR_NONE) {
+        return err;
+    }
+
+    *size = ((p_atu->aturela[region] - p_atu->atursla[region]) << ps) + 1;
+
+    return ATU_ERR_NONE;
+}
+
+/********************************************************************************
+ * @brief API to get the offset of the pysical region
+ *
+ * @param[in]  dev      device
+ * @param[in]  region   defines which region's data to read
+ * @param[out] offset   size of the region
+ *
+ * @return Returns whether error occured
+ *
+ */
+static enum atu_error_t get_add_value(struct atu_dev_t* dev,
+                    uint8_t region, uint64_t* offset)
+{
+    struct _atu_reg_map_t* p_atu = (struct _atu_reg_map_t*)dev->cfg->base;
+    enum atu_error_t err;
+
+    err = check_supported_region(dev, region);
+    if (err != ATU_ERR_NONE) {
+        return err;
+    }
+
+    *offset = ((uint64_t)p_atu->aturav_m[region] << 32) | p_atu->aturav_l[region];
+
+    return ATU_ERR_NONE;
+}
+
+/********************************************************************************
+ * @brief API to get the bus attributes of a region
+ *
+ * @param[in] dev       Pointer to ATU device structure
+ * @param[in] val       Out bus attribute value
+ * @param[in] region    ATU Region number
+ *
+ * @return atu_error_t  On success, ATU_ERR_NONE is returned.
+ *                      On failure, appropriate error code is returned.
+ *
+ */
+static enum atu_error_t get_bus_attributes(struct atu_dev_t* dev, uint8_t region, uint32_t* val)
+{
+    struct _atu_reg_map_t* p_atu = (struct _atu_reg_map_t*)dev->cfg->base;
+    enum atu_error_t err;
+
+    err = check_supported_region(dev, region);
+    if (err != ATU_ERR_NONE) {
+        return err;
+    }
+
+    *val = p_atu->aturoba[region] & ATU_REGION_ROBA_MASK;
+
+    return ATU_ERR_NONE;
+}
+
+uint8_t get_supported_region_count(struct atu_dev_t* dev)
+{
+    struct _atu_reg_map_t* p_atu = (struct _atu_reg_map_t*)dev->cfg->base;
+
+    return (uint8_t)(0x1u << (p_atu->atubc & ATU_ATUBC_RC_MASK));
+}
+
+enum atu_error_t check_supported_region(struct atu_dev_t* dev, uint8_t region)
+{
+    if(region >= get_supported_region_count(dev))
+        return ATU_ERR_INVALID_REGION;
+
+    return ATU_ERR_NONE;
+}
+
+/********************************************************************************
  * @brief API to initialize the ATU Slot management
  *
  * @param[in] dev       Pointer to ATU device structure
@@ -340,7 +457,6 @@ enum atu_error_t atu_mem_alloc_init(struct atu_dev_t* dev)
     enum atu_log_type_t sec_type = ATU_LOG_ADDR_TYPE_MAX;
     enum atu_error_t ret_sts = ATU_ERR_UNKNWON;
 
-    memset(atu_regions_dyn, 0, sizeof(atu_regions_dyn));
     memset(atu_bank_ctx, 0, sizeof(atu_bank_ctx));
 
     for(sec_type = ATU_LOG_ADDR_TYPE_NON_SECURE; sec_type < ATU_LOG_ADDR_TYPE_MAX; sec_type++) {
@@ -448,16 +564,19 @@ enum atu_error_t atu_mem_alloc_addr(uint32_t req_size, uint8_t slot_idx, enum at
 /********************************************************************************
  * @brief API to check whether requested physical address region already mapped
  *
+ * @param[in] dev           Pointer to the ATU hardware base register address
  * @param[in] addr_req      Pointer holding the address request
  *
  * @return atu_map_sts_t    Returns Mapping available or not status
  *
  */
-enum atu_map_sts_t atu_check_mapping(struct atu_region_map_t* addr_req)
+enum atu_map_sts_t atu_check_mapping(struct atu_dev_t* dev, struct atu_region_map_t* addr_req)
 {
+    enum atu_error_t atu_err = ATU_ERR_NONE;
     uint8_t idx = 0;
     uint32_t addr_off = 0;
     uint64_t start_addr_1 = 0, start_addr_2 = 0, end_addr_1 = 0, end_addr_2 = 0;
+    uint32_t out_bus_attr_1 = 0;
     enum atu_map_sts_t ret_sts = ATU_MAPPING_NOT_AVAIL;
     uint32_t bit_map = (1 << ATU_DYN_SLOT_COUNT) - 1;
 
@@ -489,13 +608,26 @@ enum atu_map_sts_t atu_check_mapping(struct atu_region_map_t* addr_req)
             continue;
         }
 
-        start_addr_1 = atu_regions_dyn[idx].phys_addr;
-
-        if((atu_regions_dyn[idx].phys_addr == 0) && (atu_regions_dyn[idx].size == 0)){
-            end_addr_1 = 0;
+        atu_err = get_add_value(dev, idx, &start_addr_1);
+        if(ATU_ERR_NONE != atu_err) {
+            return ATU_MAPPING_NOT_AVAIL;
         }
-        else{
-            end_addr_1 = ((atu_regions_dyn[idx].phys_addr + atu_regions_dyn[idx].size) - 1U);
+
+        atu_err = get_region_size(dev, idx, &end_addr_1);
+        if(ATU_ERR_NONE != atu_err) {
+            return ATU_MAPPING_NOT_AVAIL;
+        }
+
+        atu_err = get_bus_attributes(dev, idx, &out_bus_attr_1);
+        if(ATU_ERR_NONE != atu_err) {
+            return ATU_MAPPING_NOT_AVAIL;
+        }
+
+        if(end_addr_1 != 0 || start_addr_1 != 0) {
+            end_addr_1 += start_addr_1 - 1;
+        }
+        else {
+            end_addr_1 = 0;
         }
 
         start_addr_2 = addr_req->phys_addr;
@@ -508,10 +640,16 @@ enum atu_map_sts_t atu_check_mapping(struct atu_region_map_t* addr_req)
         }
 
         if((start_addr_2 >= start_addr_1) && (end_addr_2 <= end_addr_1) && (start_addr_2 <= end_addr_2)) {
-            if (atu_regions_dyn[idx].out_bus_attr == addr_req->out_bus_attr) {
+            if (out_bus_attr_1 == addr_req->out_bus_attr) {
 
                 addr_off = start_addr_2 - start_addr_1;
-                addr_req->log_addr = atu_regions_dyn[idx].log_addr + addr_off;
+
+                atu_err = get_start_logical_address(dev, idx, &addr_req->log_addr);
+                addr_req->log_addr += addr_off;
+
+                if(ATU_ERR_NONE != atu_err) {
+                    return ATU_MAPPING_NOT_AVAIL;
+                }
                 addr_req->region_idx = idx;
                 ret_sts = ATU_MAPPING_AVAIL;
                 break;
@@ -523,48 +661,9 @@ enum atu_map_sts_t atu_check_mapping(struct atu_region_map_t* addr_req)
 }
 
 /********************************************************************************
- * @brief API to save the atu region configuration.
- *
- * @param[in] slot_idx      dynamic slot to store the atu configuration
- * @param[in] atu_region    Pointer holding the atu region configuration
- *
- * @return atu_error_t  On success, ATU_ERR_NONE is returned.
- *                      On failure, appropriate error code is returned.
- *
- */
-enum atu_error_t atu_save_config(uint8_t slot_idx, struct atu_region_map_t* atu_region)
-{
-    enum atu_error_t ret_sts = ATU_ERR_DYN_CFG_SAVE;
-
-    if(slot_idx < (ATU_DYN_SLOT_COUNT)) {
-        memcpy(&atu_regions_dyn[slot_idx], atu_region, sizeof(struct atu_region_map_t));
-        ret_sts = ATU_ERR_NONE;
-    }
-    return ret_sts;
-}
-
-/********************************************************************************
- * @brief API to clear the existing atu region configuration stored
- *
- * @param[in] slot_idx      dynamic slot index to clear the atu configuration
- *
- * @return atu_error_t  On success, ATU_ERR_NONE is returned.
- *                      On failure, appropriate error code is returned.
- *
- */
-enum atu_error_t atu_clear_config(uint8_t slot_idx)
-{
-    enum atu_error_t ret_sts = ATU_ERR_DYN_CFG_CLEAR;
-    if(slot_idx < (ATU_DYN_SLOT_COUNT)) {
-        memset(&atu_regions_dyn[slot_idx], 0, sizeof(struct atu_region_map_t));
-        ret_sts = ATU_ERR_NONE;
-    }
-    return ret_sts;
-}
-
-/********************************************************************************
  * @brief API to get the dynamic slot index based on input logical address
  *
+ * @param[in] dev           Pointer to ATU device structure
  * @param[in] log_addr      Logical address to free the mapping
  * @param[in] slot_idx      Pointer to store the dynamic slot idx, if we get a logical
  *                          address match
@@ -573,16 +672,28 @@ enum atu_error_t atu_clear_config(uint8_t slot_idx)
  *                      On failure, appropriate error code is returned.
  *
  */
-enum atu_error_t get_dyn_cfg_slot_idx(uint32_t log_addr, uint8_t* slot_idx)
+enum atu_error_t get_dyn_cfg_slot_idx(struct atu_dev_t* dev, uint32_t log_addr, uint8_t* slot_idx)
 {
     uint8_t idx = 0;
     enum atu_error_t ret_sts = ATU_ERR_INVALID_LOGICAL_ADDRESS;
+    uint32_t logical_address, size;
     *slot_idx = 0xFF;
 
-    for(idx = 0; idx < ATU_DYN_SLOT_COUNT; idx++) {
-        if ((log_addr >= atu_regions_dyn[idx].log_addr) &&
-             (log_addr < (atu_regions_dyn[idx].log_addr + atu_regions_dyn[idx].size))) {
-            *slot_idx = idx;
+    for(idx = ATU_DYN_SLOT_START; idx < ATU_DYN_SLOT_START + ATU_DYN_SLOT_COUNT; idx++) {
+        ret_sts = get_start_logical_address(dev, idx, &logical_address);
+        if(ATU_ERR_NONE != ret_sts) {
+            return ret_sts;
+        }
+
+        ret_sts = get_region_size(dev, idx, &size);
+        if(ATU_ERR_NONE != ret_sts) {
+            return ret_sts;
+        }
+
+        if ((log_addr >= logical_address) &&
+             (log_addr < (logical_address + size))) {
+            /* For loop indexing protects from underflow */
+            *slot_idx = idx - ATU_DYN_SLOT_START;
             ret_sts = ATU_ERR_NONE;
             break;
         }
@@ -605,7 +716,6 @@ enum atu_error_t atu_resource_deinit(void)
      */
     dyn_slot_avail_sts = 0;
 
-    memset(atu_regions_dyn, 0, sizeof(atu_regions_dyn));
     memset(atu_bank_ctx, 0, sizeof(atu_bank_ctx));
 
     return ret_sts;
