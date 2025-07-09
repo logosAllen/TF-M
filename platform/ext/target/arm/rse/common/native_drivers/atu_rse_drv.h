@@ -246,6 +246,7 @@ struct atu_region_map_t {
     uint32_t size;                              /*!< Size to request */
     uint32_t out_bus_attr;                      /*!< Output bus attributes */
     uint8_t region_idx;                         /*!< ATU slot index */
+    bool dynamically_allocate_logical_address;  /*!< Let the driver chose logical address */
 };
 
 /**
