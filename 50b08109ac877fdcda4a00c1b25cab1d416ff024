@@ -16,6 +16,24 @@
       "message": "This sounds too picky, but I would appreciate if you can add the includes in alphabetical order similar to the ones above.",
       "revId": "50b08109ac877fdcda4a00c1b25cab1d416ff024",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "535eea83_6aa6222b",
+        "filename": "platform/ext/target/arm/rse/automotive_rd/rd1ae/bl2/boot_hal_bl2.c",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-07-10T06:06:11Z",
+      "side": 1,
+      "message": "Hi Ziad,\n\nAs I see the include order is not in alphabetical order (there are some includes in wrong order), but I put the atu related ones on top to make it nicer as you asked.",
+      "parentUuid": "e27acc96_82291537",
+      "revId": "50b08109ac877fdcda4a00c1b25cab1d416ff024",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
