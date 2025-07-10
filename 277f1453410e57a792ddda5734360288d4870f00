@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fe0dbd77_ff3a903f",
+        "filename": "platform/ext/common/gcc/tfm_isolation_s.ld.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1001683
+      },
+      "writtenOn": "2025-07-10T12:00:29Z",
+      "side": 1,
+      "message": "In the current implementation, there are two for loops. In your proposal, there would be a single for loop with an if-else condition, where the body remains the same except for deciding whether to place the partition in RAM or DTCM.\n\nThe issue with this approach is that we would need to explicitly update the location counter every time, regardless of whether the partition is placed in RAM or DTCM, to keep track of the current position in memory. IMHO, it\u0027s simpler to manage this when using separate memory regions, i.e., having two distinct sections: one for RAM and one for DTCM, as in the current implementation.",
+      "parentUuid": "ed2f15db_431d1136",
+      "range": {
+        "startLine": 590,
+        "startChar": 3,
+        "endLine": 607,
+        "endChar": 12
+      },
+      "revId": "277f1453410e57a792ddda5734360288d4870f00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "465ff1e7_d0a1df57",
         "filename": "platform/ext/target/arm/rse/common/partition/region_defs.h",
         "patchSetId": 1
