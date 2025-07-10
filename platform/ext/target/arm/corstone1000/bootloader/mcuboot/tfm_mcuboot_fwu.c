@@ -827,7 +827,7 @@ psa_status_t fwu_metadata_init(void)
         return PSA_SUCCESS;
     }
 
-    #ifndef BL1_BUILD
+    #if !BL1
     plat_io_storage_init();
     partition_init(PLATFORM_GPT_IMAGE);
     #endif
