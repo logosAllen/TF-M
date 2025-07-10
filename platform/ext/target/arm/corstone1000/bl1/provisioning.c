@@ -98,7 +98,7 @@ enum tfm_plat_err_t provision_assembly_and_test(void)
     }
 
     err = fwu_metadata_provision();
-    if (err != PSA_SUCCESS) {
+    if (err != FWU_AGENT_SUCCESS) {
         return 1;
     }
 
