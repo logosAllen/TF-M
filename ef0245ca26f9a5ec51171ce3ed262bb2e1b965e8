@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dd11b82_9aa19fdd",
+        "filename": "secure_fw/partitions/crypto/psa_driver_api/tfm_builtin_key_loader.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-07-10T19:53:24Z",
+      "side": 1,
+      "message": "Why do we re-initialise this here? the Mbed TLS allocator is initialised during tfm_crypto_engine_init():\n\n```\nstatic psa_status_t tfm_crypto_engine_init(void)\n{\n    psa_status_t status \u003d PSA_ERROR_GENERIC_ERROR;\n    char *library_info \u003d NULL;\n\n#if CRYPTO_NV_SEED\n    INFO(\"[Crypto] Provision entropy seed...\\n\");\n    if (tfm_plat_crypto_provision_entropy_seed() !\u003d TFM_CRYPTO_NV_SEED_SUCCESS) {\n        return PSA_ERROR_GENERIC_ERROR;\n    }\n    INFO(\"[Crypto] Provision entropy seed... \\033[0;32mcomplete\\033[0m.\\n\");\n#endif /* CRYPTO_NV_SEED */\n\n    /* Initialise the underlying Cryptographic library that provides the\n     * PSA Crypto core layer\n     */\n    library_info \u003d tfm_crypto_library_get_info();\n    VERBOSE(\"[Crypto] Init \\033[0;32m%s\\033[0m...\\n\", library_info);\n    status \u003d tfm_crypto_core_library_init();\n    if (status !\u003d PSA_SUCCESS) {\n        return status;\n    }\n    VERBOSE(\"[Crypto] Init \\033[0;32m%s\\033[0m... \\033[0;32mcomplete\\033[0m.\\n\", library_info);\n\n    /* Initialise the crypto accelerator if one is enabled. If the driver API is\n     * the one defined by the PSA Unified Driver interface, the initialisation is\n     * performed directly through psa_crypto_init() while the PSA subsystem is\n     * initialised\n     */\n#if defined(CRYPTO_HW_ACCELERATOR) \u0026\u0026 defined(LEGACY_DRIVER_API_ENABLED)\n    INFO(\"[Crypto] Init HW accelerator...\\n\");\n    if (crypto_hw_accelerator_init() !\u003d 0) {\n        return PSA_ERROR_HARDWARE_FAILURE;\n    }\n    INFO(\"[Crypto] Init HW accelerator... \\033[0;32mcomplete\\033[0m.\\n\");\n#endif /* CRYPTO_HW_ACCELERATOR */\n\n    /* Perform the initialisation of the PSA subsystem available through the chosen\n     * Cryptographic library. If a driver is built using the PSA Driver interface,\n     * the function below will perform also the same operations done by the HAL init\n     * crypto_hw_accelerator_init()\n     */\n    return psa_crypto_init();\n}\n```\n\nThe drivers are initialised during the call to `psa_crypto_init()` (last call of the previous block). So unless I am missing something, by the time we reach here we have already initialised the Mbed TLS allocator.",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 62
+      },
+      "revId": "ef0245ca26f9a5ec51171ce3ed262bb2e1b965e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
