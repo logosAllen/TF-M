@@ -334,27 +334,27 @@ extern ARM_DRIVER_FLASH FWU_METADATA_FLASH_DEV;
 static psa_status_t private_metadata_read(
         struct fwu_private_metadata* priv_metadata)
 {
-    FWU_LOG_MSG("%s: enter\n\r", __func__);
+    INFO("%s: enter\n\r", __func__);
 
     if (!priv_metadata) {
-        FWU_LOG_MSG("%s: ERROR - Null pointer received\n\r", __func__);
+        INFO("%s: ERROR - Null pointer received\n\r", __func__);
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
     int ret = FWU_METADATA_FLASH_DEV.ReadData(FWU_PRIVATE_METADATA_REPLICA_1_OFFSET, priv_metadata,
                                           sizeof(*priv_metadata));
     if (ret < 0) {
-        FWU_LOG_MSG("%s: ERROR - Flash read failed (ret = %d)\n\r", __func__, ret);
+        INFO("%s: ERROR - Flash read failed (ret = %d)\n\r", __func__, ret);
         return PSA_ERROR_STORAGE_FAILURE;
     }
 
     if (ret != sizeof(*priv_metadata)) {
-        FWU_LOG_MSG("%s: ERROR - Incomplete metadata read (expected %zu, got %d)\n\r", 
+        INFO("%s: ERROR - Incomplete metadata read (expected %zu, got %d)\n\r", 
                     __func__, sizeof(*priv_metadata), ret);
         return PSA_ERROR_INSUFFICIENT_DATA;
     }
 
-    FWU_LOG_MSG("%s: success: boot_index = %u\n\r", __func__,
+    INFO("%s: success: boot_index = %u\n\r", __func__,
                         priv_metadata->boot_index);
 
     return PSA_SUCCESS;
@@ -366,33 +366,33 @@ static psa_status_t private_metadata_read(
     partition_entry_t *part;
     uuid_t private_uuid = PRIVATE_METADATA_TYPE_UUID;
 
-    FWU_LOG_MSG("%s: enter\n\r", __func__);
+    INFO("%s: enter\n\r", __func__);
 
     if (!priv_metadata) {
-        FWU_LOG_MSG("%s: ERROR - Null pointer received\n\r", __func__);
+        INFO("%s: ERROR - Null pointer received\n\r", __func__);
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
     part = get_partition_entry_by_type(&private_uuid);
     if (!part) {
-        FWU_LOG_MSG("Private metadata partition not found\n\r");
+        INFO("Private metadata partition not found\n\r");
         return PSA_ERROR_GENERIC_ERROR;
     }
 
     int ret = FWU_METADATA_FLASH_DEV.ReadData(part->start, priv_metadata,
                                           sizeof(*priv_metadata));
     if (ret < 0) {
-        FWU_LOG_MSG("%s: ERROR - Flash read failed (ret = %d)\n\r", __func__, ret);
+        INFO("%s: ERROR - Flash read failed (ret = %d)\n\r", __func__, ret);
         return PSA_ERROR_STORAGE_FAILURE;
     }
 
     if (ret != sizeof(*priv_metadata)) {
-        FWU_LOG_MSG("%s: ERROR - Incomplete metadata read (expected %zu, got %d)\n\r", 
+        INFO("%s: ERROR - Incomplete metadata read (expected %zu, got %d)\n\r", 
                     __func__, sizeof(*priv_metadata), ret);
         return PSA_ERROR_INSUFFICIENT_DATA;
     }
 
-    FWU_LOG_MSG("%s: success: boot_index = %u\n\r", __func__,
+    INFO("%s: success: boot_index = %u\n\r", __func__,
                         priv_metadata->boot_index);
 
     return PSA_SUCCESS;
@@ -403,34 +403,34 @@ static psa_status_t private_metadata_read(
 static psa_status_t private_metadata_write(
         struct fwu_private_metadata* priv_metadata)
 {
-    FWU_LOG_MSG("%s: enter: boot_index = %u\n\r", __func__,
+    INFO("%s: enter: boot_index = %u\n\r", __func__,
                         priv_metadata->boot_index);
 
     if (!priv_metadata) {
-        FWU_LOG_MSG("%s: ERROR - Null pointer received\n\r", __func__);
+        INFO("%s: ERROR - Null pointer received\n\r", __func__);
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
     int ret = FWU_METADATA_FLASH_DEV.EraseSector(FWU_PRIVATE_METADATA_REPLICA_1_OFFSET);
     if (ret != ARM_DRIVER_OK) {
-        FWU_LOG_MSG("%s: ERROR - Flash erase failed (ret = %d)\n\r", __func__, ret);
+        INFO("%s: ERROR - Flash erase failed (ret = %d)\n\r", __func__, ret);
         return PSA_ERROR_STORAGE_FAILURE;
     }
 
     ret = FWU_METADATA_FLASH_DEV.ProgramData(FWU_PRIVATE_METADATA_REPLICA_1_OFFSET,
                                 priv_metadata, sizeof(*priv_metadata));
     if (ret < 0) {
-        FWU_LOG_MSG("%s: ERROR - Flash write failed (ret = %d)\n\r", __func__, ret);
+        INFO("%s: ERROR - Flash write failed (ret = %d)\n\r", __func__, ret);
         return PSA_ERROR_STORAGE_FAILURE;
     }
 
     if (ret != sizeof(*priv_metadata)) {
-        FWU_LOG_MSG("%s: ERROR - Incomplete metadata write (expected %zu, written %d)\n\r", 
+        INFO("%s: ERROR - Incomplete metadata write (expected %zu, written %d)\n\r", 
                     __func__, sizeof(*priv_metadata), ret);
         return PSA_ERROR_INSUFFICIENT_DATA;
     }
 
-    FWU_LOG_MSG("%s: success\n\r", __func__);
+    INFO("%s: success\n\r", __func__);
     return PSA_SUCCESS;
 }
 #else
@@ -440,50 +440,50 @@ static psa_status_t private_metadata_write(
     uuid_t private_uuid = PRIVATE_METADATA_TYPE_UUID;
     partition_entry_t *part;
 
-    FWU_LOG_MSG("%s: enter: boot_index = %u\n\r", __func__,
+    INFO("%s: enter: boot_index = %u\n\r", __func__,
                         priv_metadata->boot_index);
 
     if (!priv_metadata) {
-        FWU_LOG_MSG("%s: ERROR - Null pointer received\n\r", __func__);
+        INFO("%s: ERROR - Null pointer received\n\r", __func__);
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
     part = get_partition_entry_by_type(&private_uuid);
     if (!part) {
-        FWU_LOG_MSG("Private metadata partition not found\n\r");
+        INFO("Private metadata partition not found\n\r");
         return PSA_ERROR_GENERIC_ERROR;
     }
 
     int ret = FWU_METADATA_FLASH_DEV.EraseSector(part->start);
     if (ret != ARM_DRIVER_OK) {
-        FWU_LOG_MSG("%s: ERROR - Flash erase failed (ret = %d)\n\r", __func__, ret);
+        INFO("%s: ERROR - Flash erase failed (ret = %d)\n\r", __func__, ret);
         return PSA_ERROR_STORAGE_FAILURE;
     }
 
     ret = FWU_METADATA_FLASH_DEV.ProgramData(part->start,
                                 priv_metadata, sizeof(*priv_metadata));
     if (ret < 0) {
-        FWU_LOG_MSG("%s: ERROR - Flash write failed (ret = %d)\n\r", __func__, ret);
+        INFO("%s: ERROR - Flash write failed (ret = %d)\n\r", __func__, ret);
         return PSA_ERROR_STORAGE_FAILURE;
     }
 
     if (ret != sizeof(*priv_metadata)) {
-        FWU_LOG_MSG("%s: ERROR - Incomplete metadata write (expected %zu, written %d)\n\r", 
+        INFO("%s: ERROR - Incomplete metadata write (expected %zu, written %d)\n\r", 
                     __func__, sizeof(*priv_metadata), ret);
         return PSA_ERROR_INSUFFICIENT_DATA;
     }
 
-    FWU_LOG_MSG("%s: success\n\r", __func__);
+    INFO("%s: success\n\r", __func__);
     return PSA_SUCCESS;
 }
 #endif
 
 static psa_status_t metadata_validate(struct fwu_metadata *metadata)
 {
-    FWU_LOG_MSG("%s: enter:\n\r", __func__);
+    INFO("%s: enter:\n\r", __func__);
 
     if (!metadata) {
-        FWU_LOG_MSG("%s: ERROR - Null pointer received\n\r", __func__);
+        INFO("%s: ERROR - Null pointer received\n\r", __func__);
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
@@ -491,12 +491,12 @@ static psa_status_t metadata_validate(struct fwu_metadata *metadata)
                                       sizeof(*metadata) - sizeof(uint32_t));
 
     if (metadata->crc_32 != calculated_crc32) {
-        FWU_LOG_MSG("%s: failed: crc32 calculated: 0x%x, given: 0x%x\n\r", __func__,
+        INFO("%s: failed: crc32 calculated: 0x%x, given: 0x%x\n\r", __func__,
                     calculated_crc32, metadata->crc_32);
         return PSA_ERROR_GENERIC_ERROR;
     }
 
-    FWU_LOG_MSG("%s: success\n\r", __func__);
+    INFO("%s: success\n\r", __func__);
 
     return PSA_SUCCESS;
 }
@@ -504,28 +504,28 @@ static psa_status_t metadata_validate(struct fwu_metadata *metadata)
 #ifdef BL1_BUILD
 static psa_status_t metadata_read_without_validation(struct fwu_metadata *metadata)
 {
-    FWU_LOG_MSG("%s: enter: flash addr = %u, size = %d\n\r", __func__,
+    INFO("%s: enter: flash addr = %u, size = %d\n\r", __func__,
                   FWU_METADATA_REPLICA_1_OFFSET, sizeof(*metadata));
 
     if (!metadata) {
-        FWU_LOG_MSG("%s: ERROR - Null pointer received\n\r", __func__);
+        INFO("%s: ERROR - Null pointer received\n\r", __func__);
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
     int ret = FWU_METADATA_FLASH_DEV.ReadData(FWU_METADATA_REPLICA_1_OFFSET,
                                 metadata, sizeof(*metadata));
     if (ret < 0) {
-        FWU_LOG_MSG("%s: ERROR - Flash read failed (ret = %d)\n\r", __func__, ret);
+        INFO("%s: ERROR - Flash read failed (ret = %d)\n\r", __func__, ret);
         return PSA_ERROR_STORAGE_FAILURE;
     }
 
     if (ret != sizeof(*metadata)) {
-        FWU_LOG_MSG("%s: ERROR - Incomplete metadata read (expected %zu, got %d)\n\r", 
+        INFO("%s: ERROR - Incomplete metadata read (expected %zu, got %d)\n\r", 
                     __func__, sizeof(*metadata), ret);
         return PSA_ERROR_INSUFFICIENT_DATA;
     }
 
-    FWU_LOG_MSG("%s: success: active = %u, previous = %d\n\r", __func__,
+    INFO("%s: success: active = %u, previous = %d\n\r", __func__,
                   metadata->active_index, metadata->previous_active_index);
 
     return PSA_SUCCESS;
@@ -537,34 +537,34 @@ static psa_status_t metadata_read_without_validation(struct fwu_metadata *metada
     partition_entry_t *part;
 
     if (!metadata) {
-        FWU_LOG_MSG("%s: ERROR - Null pointer received\n\r", __func__);
+        INFO("%s: ERROR - Null pointer received\n\r", __func__);
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
     part = get_partition_entry_by_type(&metadata_uuid);
     if (!part) {
-        FWU_LOG_MSG("%s: FWU metadata partition not found\n\r", __func__);
+        INFO("%s: FWU metadata partition not found\n\r", __func__);
         return PSA_ERROR_GENERIC_ERROR;
     }
 
-    FWU_LOG_MSG("%s: enter: flash addr = %u, size = %d\n\r", __func__,
+    INFO("%s: enter: flash addr = %u, size = %d\n\r", __func__,
                   part->start, sizeof(*metadata));
 
 
     int ret = FWU_METADATA_FLASH_DEV.ReadData(part->start,
                                 metadata, sizeof(*metadata));
     if (ret < 0) {
-        FWU_LOG_MSG("%s: ERROR - Flash read failed (ret = %d)\n\r", __func__, ret);
+        INFO("%s: ERROR - Flash read failed (ret = %d)\n\r", __func__, ret);
         return PSA_ERROR_STORAGE_FAILURE;
     }
 
     if (ret != sizeof(*metadata)) {
-        FWU_LOG_MSG("%s: ERROR - Incomplete metadata read (expected %zu, got %d)\n\r", 
+        INFO("%s: ERROR - Incomplete metadata read (expected %zu, got %d)\n\r", 
                     __func__, sizeof(*metadata), ret);
         return PSA_ERROR_INSUFFICIENT_DATA;
     }
 
-    FWU_LOG_MSG("%s: success: active = %u, previous = %d\n\r", __func__,
+    INFO("%s: success: active = %u, previous = %d\n\r", __func__,
                   metadata->active_index, metadata->previous_active_index);
 
     return PSA_SUCCESS;
@@ -576,10 +576,10 @@ static psa_status_t metadata_read(struct fwu_metadata *metadata, uint8_t replica
 {
     uint32_t replica_offset = 0;
 
-    FWU_LOG_MSG("%s: enter\n\r", __func__);
+    INFO("%s: enter\n\r", __func__);
 
     if (!metadata) {
-        FWU_LOG_MSG("%s: ERROR - Null pointer received\n\r", __func__);
+        INFO("%s: ERROR - Null pointer received\n\r", __func__);
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
@@ -588,33 +588,33 @@ static psa_status_t metadata_read(struct fwu_metadata *metadata, uint8_t replica
     } else if (replica_num == 2) {
         replica_offset = FWU_METADATA_REPLICA_2_OFFSET;
     } else {
-        FWU_LOG_MSG("%s: replica_num must be 1 or 2\n\r", __func__);
+        INFO("%s: replica_num must be 1 or 2\n\r", __func__);
         return PSA_ERROR_GENERIC_ERROR;
     }
 
-    FWU_LOG_MSG("%s: flash addr = %u, size = %d\n\r", __func__,
+    INFO("%s: flash addr = %u, size = %d\n\r", __func__,
                   replica_offset, sizeof(*metadata));
 
 
     int ret = FWU_METADATA_FLASH_DEV.ReadData(replica_offset,
                                 metadata, sizeof(*metadata));
     if (ret < 0) {
-        FWU_LOG_MSG("%s: ERROR - Flash read failed (ret = %d)\n\r", __func__, ret);
+        INFO("%s: ERROR - Flash read failed (ret = %d)\n\r", __func__, ret);
         return PSA_ERROR_STORAGE_FAILURE;
     }
 
     if (ret != sizeof(*metadata)) {
-        FWU_LOG_MSG("%s: ERROR - Incomplete metadata read (expected %zu, got %d)\n\r", 
+        INFO("%s: ERROR - Incomplete metadata read (expected %zu, got %d)\n\r", 
                     __func__, sizeof(*metadata), ret);
         return PSA_ERROR_INSUFFICIENT_DATA;
     }
 
     if (metadata_validate(metadata) != PSA_SUCCESS) {
-        FWU_LOG_MSG("%s: ERROR - Metadata validation failed\n\r", __func__);
+        INFO("%s: ERROR - Metadata validation failed\n\r", __func__);
         return PSA_ERROR_GENERIC_ERROR;
     }
 
-    FWU_LOG_MSG("%s: success: active = %u, previous = %d\n\r", __func__,
+    INFO("%s: success: active = %u, previous = %d\n\r", __func__,
                   metadata->active_index, metadata->previous_active_index);
 
     return PSA_SUCCESS;
@@ -625,10 +625,10 @@ static psa_status_t metadata_read(struct fwu_metadata *metadata, uint8_t replica
     uuid_t metadata_uuid = FWU_METADATA_TYPE_UUID;
     partition_entry_t *part;
 
-    FWU_LOG_MSG("%s: enter\n\r", __func__);
+    INFO("%s: enter\n\r", __func__);
 
     if (!metadata) {
-        FWU_LOG_MSG("%s: ERROR - Null pointer received\n\r", __func__);
+        INFO("%s: ERROR - Null pointer received\n\r", __func__);
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
@@ -637,37 +637,37 @@ static psa_status_t metadata_read(struct fwu_metadata *metadata, uint8_t replica
     } else if (replica_num == 2) {
         part = get_partition_replica_by_type(&metadata_uuid);
     } else {
-        FWU_LOG_MSG("%s: replica_num must be 1 or 2\n\r", __func__);
+        INFO("%s: replica_num must be 1 or 2\n\r", __func__);
         return PSA_ERROR_GENERIC_ERROR;
     }
 
     if (!part) {
-        FWU_LOG_MSG("%s: FWU metadata partition not found\n\r", __func__);
+        INFO("%s: FWU metadata partition not found\n\r", __func__);
         return PSA_ERROR_GENERIC_ERROR;
     }
 
-    FWU_LOG_MSG("%s: enter: flash addr = %u, size = %d\n\r", __func__,
+    INFO("%s: enter: flash addr = %u, size = %d\n\r", __func__,
                   part->start, sizeof(*metadata));
 
     int ret = FWU_METADATA_FLASH_DEV.ReadData(part->start,
                                 metadata, sizeof(*metadata));
     if (ret < 0) {
-        FWU_LOG_MSG("%s: ERROR - Flash read failed (ret = %d)\n\r", __func__, ret);
+        INFO("%s: ERROR - Flash read failed (ret = %d)\n\r", __func__, ret);
         return PSA_ERROR_STORAGE_FAILURE;
     }
 
     if (ret != sizeof(*metadata)) {
-        FWU_LOG_MSG("%s: ERROR - Incomplete metadata read (expected %zu, got %d)\n\r", 
+        INFO("%s: ERROR - Incomplete metadata read (expected %zu, got %d)\n\r", 
                     __func__, sizeof(*metadata), ret);
         return PSA_ERROR_INSUFFICIENT_DATA;
     }
 
     if (metadata_validate(metadata) != PSA_SUCCESS) {
-        FWU_LOG_MSG("%s: ERROR - Metadata validation failed\n\r", __func__);
+        INFO("%s: ERROR - Metadata validation failed\n\r", __func__);
         return PSA_ERROR_GENERIC_ERROR;
     }
 
-    FWU_LOG_MSG("%s: success: active = %u, previous = %d\n\r", __func__,
+    INFO("%s: success: active = %u, previous = %d\n\r", __func__,
                   metadata->active_index, metadata->previous_active_index);
 
     return PSA_SUCCESS;
@@ -681,10 +681,10 @@ static psa_status_t metadata_write(
 {
     uint32_t replica_offset = 0;
 
-    FWU_LOG_MSG("%s: enter\n\r", __func__);
+    INFO("%s: enter\n\r", __func__);
 
     if (!metadata) {
-        FWU_LOG_MSG("%s: ERROR - Null pointer received\n\r", __func__);
+        INFO("%s: ERROR - Null pointer received\n\r", __func__);
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
@@ -693,34 +693,34 @@ static psa_status_t metadata_write(
     } else if (replica_num == 2) {
         replica_offset = FWU_METADATA_REPLICA_2_OFFSET;
     } else {
-        FWU_LOG_MSG("%s: replica_num must be 1 or 2\n\r", __func__);
+        INFO("%s: replica_num must be 1 or 2\n\r", __func__);
         return PSA_ERROR_GENERIC_ERROR;
     }
 
-    FWU_LOG_MSG("%s: enter: flash addr = %u, size = %d\n\r", __func__,
+    INFO("%s: enter: flash addr = %u, size = %d\n\r", __func__,
                   replica_offset, sizeof(*metadata));
 
 
     int ret = FWU_METADATA_FLASH_DEV.EraseSector(replica_offset);
     if (ret != ARM_DRIVER_OK) {
-        FWU_LOG_MSG("%s: ERROR - Flash erase failed (ret = %d)\n\r", __func__, ret);
+        INFO("%s: ERROR - Flash erase failed (ret = %d)\n\r", __func__, ret);
         return PSA_ERROR_STORAGE_FAILURE;
     }
 
     ret = FWU_METADATA_FLASH_DEV.ProgramData(replica_offset,
                                 metadata, sizeof(*metadata));
     if (ret < 0) {
-        FWU_LOG_MSG("%s: ERROR - Flash write failed (ret = %d)\n\r", __func__, ret);
+        INFO("%s: ERROR - Flash write failed (ret = %d)\n\r", __func__, ret);
         return PSA_ERROR_STORAGE_FAILURE;
     }
 
     if (ret != sizeof(*metadata)) {
-        FWU_LOG_MSG("%s: ERROR - Incomplete metadata write (expected %zu, written %d)\n\r", 
+        INFO("%s: ERROR - Incomplete metadata write (expected %zu, written %d)\n\r", 
                     __func__, sizeof(*metadata), ret);
         return PSA_ERROR_INSUFFICIENT_DATA;
     }
 
-    FWU_LOG_MSG("%s: success: active = %u, previous = %d\n\r", __func__,
+    INFO("%s: success: active = %u, previous = %d\n\r", __func__,
                   metadata->active_index, metadata->previous_active_index);
     return PSA_SUCCESS;
 }
@@ -732,7 +732,7 @@ static psa_status_t metadata_write(
     partition_entry_t *part;
 
     if (!metadata) {
-        FWU_LOG_MSG("%s: ERROR - Null pointer received\n\r", __func__);
+        INFO("%s: ERROR - Null pointer received\n\r", __func__);
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
@@ -741,38 +741,38 @@ static psa_status_t metadata_write(
     } else if (replica_num == 2) {
         part = get_partition_replica_by_type(&metadata_uuid);
     } else {
-        FWU_LOG_MSG("%s: replica_num must be 1 or 2\n\r", __func__);
+        INFO("%s: replica_num must be 1 or 2\n\r", __func__);
         return PSA_ERROR_GENERIC_ERROR;
     }
 
     if (!part) {
-        FWU_LOG_MSG("%s: FWU metadata partition not found\n\r", __func__);
+        INFO("%s: FWU metadata partition not found\n\r", __func__);
         return PSA_ERROR_GENERIC_ERROR;
     }
 
-    FWU_LOG_MSG("%s: enter: flash addr = %u, size = %d\n\r", __func__,
+    INFO("%s: enter: flash addr = %u, size = %d\n\r", __func__,
                   part->start, sizeof(*metadata));
 
     int ret = FWU_METADATA_FLASH_DEV.EraseSector(part->start);
     if (ret != ARM_DRIVER_OK) {
-        FWU_LOG_MSG("%s: ERROR - Flash erase failed (ret = %d)\n\r", __func__, ret);
+        INFO("%s: ERROR - Flash erase failed (ret = %d)\n\r", __func__, ret);
         return PSA_ERROR_STORAGE_FAILURE;
     }
 
     ret = FWU_METADATA_FLASH_DEV.ProgramData(part->start,
                                 metadata, sizeof(*metadata));
     if (ret < 0) {
-        FWU_LOG_MSG("%s: ERROR - Flash write failed (ret = %d)\n\r", __func__, ret);
+        INFO("%s: ERROR - Flash write failed (ret = %d)\n\r", __func__, ret);
         return PSA_ERROR_STORAGE_FAILURE;
     }
 
     if (ret != sizeof(*metadata)) {
-        FWU_LOG_MSG("%s: ERROR - Incomplete metadata write (expected %zu, written %d)\n\r", 
+        INFO("%s: ERROR - Incomplete metadata write (expected %zu, written %d)\n\r", 
                     __func__, sizeof(*metadata), ret);
         return PSA_ERROR_INSUFFICIENT_DATA;
     }
 
-    FWU_LOG_MSG("%s: success: active = %u, previous = %d\n\r", __func__,
+    INFO("%s: success: active = %u, previous = %d\n\r", __func__,
                   metadata->active_index, metadata->previous_active_index);
     return PSA_SUCCESS;
 }
@@ -915,7 +915,7 @@ static psa_status_t fwu_metadata_configure(void)
     if (ret) {
         return ret;
     }
-    FWU_LOG_MSG("%s: provisioned values: active = %u, previous = %d\n\r",
+    INFO("%s: provisioned values: active = %u, previous = %d\n\r",
              __func__, _metadata.active_index, _metadata.previous_active_index);
     return PSA_SUCCESS;
 
@@ -949,7 +949,7 @@ static psa_status_t fwu_private_metadata_configure(void)
     if (ret) {
         return ret;
     }
-    FWU_LOG_MSG("%s: provisioned values: boot_index = %u\n\r", __func__,
+    INFO("%s: provisioned values: boot_index = %u\n\r", __func__,
                         priv_metadata.boot_index);
     return PSA_SUCCESS;
 }
@@ -958,11 +958,11 @@ psa_status_t fwu_metadata_provision(void)
 {
     psa_status_t ret;
 
-    FWU_LOG_MSG("%s: enter\n\r", __func__);
+    INFO("%s: enter\n\r", __func__);
 
     ret = fwu_metadata_init();
     if (ret) {
-        FWU_LOG_MSG("%s: ERROR FWU Metadata init failed \n\r", __func__);
+        INFO("%s: ERROR FWU Metadata init failed \n\r", __func__);
         return ret;
     }
 
@@ -972,23 +972,23 @@ psa_status_t fwu_metadata_provision(void)
      * metadata
      */
     if(skip_metadata_provision()) {
-        FWU_LOG_MSG("%s: Skipping Metadata provisioning  \n\r", __func__);
+        INFO("%s: Skipping Metadata provisioning  \n\r", __func__);
         return PSA_SUCCESS;
     }
 
     ret = fwu_metadata_configure();
     if(ret) {
-        FWU_LOG_MSG("%s: ERROR FWU Metadata configure failed \n\r", __func__);
+        INFO("%s: ERROR FWU Metadata configure failed \n\r", __func__);
         return ret;
     }
 
     ret = fwu_private_metadata_configure();
     if(ret) {
-        FWU_LOG_MSG("%s: ERROR FWU Private Metadata configure failed \n\r", __func__);
+        INFO("%s: ERROR FWU Private Metadata configure failed \n\r", __func__);
         return ret;
     }
 
-    FWU_LOG_MSG("%s: FWU METADATA PROVISIONED.\n\r", __func__);
+    INFO("%s: FWU METADATA PROVISIONED.\n\r", __func__);
     return PSA_SUCCESS;
 }
 
@@ -997,15 +997,15 @@ static uint8_t get_fwu_image_state(
         struct fwu_private_metadata *priv_metadata,
 	uint32_t fwu_image_index)
 {
-    FWU_LOG_MSG("%s: enter\n\r", __func__);
+    INFO("%s: enter\n\r", __func__);
 
     if ((metadata->fw_desc.img_entry[fwu_image_index].img_props[metadata->active_index].accepted)
             == (IMAGE_NOT_ACCEPTED)) {
-        FWU_LOG_MSG("%s: exit: Image %d PSA_FWU_TRIAL\n\r", __func__, fwu_image_index);
+        INFO("%s: exit: Image %d PSA_FWU_TRIAL\n\r", __func__, fwu_image_index);
         return PSA_FWU_TRIAL;
     }
 
-    FWU_LOG_MSG("%s: exit: Image %d PSA_FWU_READY\n\r", __func__, fwu_image_index);
+    INFO("%s: exit: Image %d PSA_FWU_READY\n\r", __func__, fwu_image_index);
     return PSA_FWU_READY;
 }
 
@@ -1013,21 +1013,21 @@ static uint8_t get_fwu_agent_state(
         struct fwu_metadata *metadata,
         struct fwu_private_metadata *priv_metadata)
 {
-    FWU_LOG_MSG("%s: enter\n\r", __func__);
+    INFO("%s: enter\n\r", __func__);
 
     if (priv_metadata->boot_index != metadata->active_index) {
-        FWU_LOG_MSG("%s: exit: FWU Agent PSA_FWU_TRIAL (index mismatch)\n\r", __func__);
+        INFO("%s: exit: FWU Agent PSA_FWU_TRIAL (index mismatch)\n\r", __func__);
         return PSA_FWU_TRIAL;
     }
 
     for (int i=0; i < NR_OF_IMAGES_IN_FW_BANK; i++) {
         if(get_fwu_image_state(metadata, priv_metadata, i) == PSA_FWU_TRIAL) {
-            FWU_LOG_MSG("%s: exit: FWU Agent PSA_FWU_TRIAL (an image still is in trial state)\n\r", __func__);
+            INFO("%s: exit: FWU Agent PSA_FWU_TRIAL (an image still is in trial state)\n\r", __func__);
             return PSA_FWU_TRIAL;
         }
     }
 
-    FWU_LOG_MSG("%s: exit: FWU Agent PSA_FWU_READY\n\r", __func__);
+    INFO("%s: exit: FWU Agent PSA_FWU_READY\n\r", __func__);
     return PSA_FWU_READY;
 }
 
@@ -1036,7 +1036,7 @@ static psa_status_t erase_image(uint32_t image_offset, uint32_t image_size)
     int ret;
     uint32_t sectors;
 
-    FWU_LOG_MSG("%s: enter\n\r", __func__);
+    INFO("%s: enter\n\r", __func__);
 
     if ((image_offset % FWU_METADATA_FLASH_SECTOR_SIZE) != 0) {
         return PSA_ERROR_INVALID_ARGUMENT;
@@ -1048,7 +1048,7 @@ static psa_status_t erase_image(uint32_t image_offset, uint32_t image_size)
 
     sectors = image_size / FWU_METADATA_FLASH_SECTOR_SIZE;
 
-    FWU_LOG_MSG("%s: erasing sectors = %u, from offset = %u\n\r", __func__,
+    INFO("%s: erasing sectors = %u, from offset = %u\n\r", __func__,
                      sectors, image_offset);
 
     for (int i = 0; i < sectors; i++) {
@@ -1059,7 +1059,7 @@ static psa_status_t erase_image(uint32_t image_offset, uint32_t image_size)
         }
     }
 
-    FWU_LOG_MSG("%s: exit\n\r", __func__);
+    INFO("%s: exit\n\r", __func__);
     return PSA_SUCCESS;
 }
 
@@ -1071,7 +1071,7 @@ static psa_status_t fwu_select_previous(
     uint8_t current_state;
     uint32_t index;
 
-    FWU_LOG_MSG("%s: enter\n\r", __func__);
+    INFO("%s: enter\n\r", __func__);
 
     /* it is expected to receive this call only when
        in trial state */
@@ -1086,7 +1086,7 @@ static psa_status_t fwu_select_previous(
         return PSA_ERROR_GENERIC_ERROR;
     }
 
-    FWU_LOG_MSG("%s: trial state: active index = %u, previous active = %u\n\r",
+    INFO("%s: trial state: active index = %u, previous active = %u\n\r",
             __func__, metadata->active_index, metadata->previous_active_index);
 
     index = metadata->previous_active_index;
@@ -1116,10 +1116,10 @@ static psa_status_t fwu_select_previous(
         return ret;
     }
 
-    FWU_LOG_MSG("%s: in regular state by choosing previous active bank\n\r",
+    INFO("%s: in regular state by choosing previous active bank\n\r",
                  __func__);
 
-    FWU_LOG_MSG("%s: exit: ret = %d\n\r", __func__, ret);
+    INFO("%s: exit: ret = %d\n\r", __func__, ret);
     return ret;
 
 }
@@ -1131,7 +1131,7 @@ void bl1_get_active_bl2_image(uint32_t *offset)
     uint32_t boot_attempted;
     uint32_t boot_index;
 
-    FWU_LOG_MSG("%s: enter\n\r", __func__);
+    INFO("%s: enter\n\r", __func__);
 
     if (fwu_metadata_init()) {
         FWU_ASSERT(0);
@@ -1153,19 +1153,19 @@ void bl1_get_active_bl2_image(uint32_t *offset)
         boot_attempted = 0;
     } else if (current_state == PSA_FWU_TRIAL) {
         boot_attempted = (++priv_metadata.boot_attempted);
-        FWU_LOG_MSG("%s: attempting boot number = %u\n\r",
+        INFO("%s: attempting boot number = %u\n\r",
                                         __func__, boot_attempted);
         if (boot_attempted <= MAX_BOOT_ATTEMPTS_PER_BANK) {
             boot_index = _metadata.active_index;
-            FWU_LOG_MSG("%s: booting from trial bank: %u\n\r",
+            INFO("%s: booting from trial bank: %u\n\r",
                                         __func__, boot_index);
         } else if (boot_attempted <= (2 * MAX_BOOT_ATTEMPTS_PER_BANK)) {
             boot_index = _metadata.previous_active_index;
-            FWU_LOG_MSG("%s: gave up booting from trial bank\n\r", __func__);
-            FWU_LOG_MSG("%s: booting from previous active bank: %u\n\r",
+            INFO("%s: gave up booting from trial bank\n\r", __func__);
+            INFO("%s: booting from previous active bank: %u\n\r",
                                         __func__, boot_index);
         } else {
-            FWU_LOG_MSG("%s: cannot boot system from any bank, halting...\n\r", __func__);
+            INFO("%s: cannot boot system from any bank, halting...\n\r", __func__);
             FWU_ASSERT(0);
         }
     } else {
@@ -1185,7 +1185,7 @@ void bl1_get_active_bl2_image(uint32_t *offset)
         FWU_ASSERT(0);
     }
 
-    FWU_LOG_MSG("%s: exit: booting from bank = %u, offset = 0x%x\n\r", __func__,
+    INFO("%s: exit: booting from bank = %u, offset = 0x%x\n\r", __func__,
                         boot_index, *offset);
 
     return;
@@ -1195,7 +1195,7 @@ uint8_t bl2_get_boot_bank(void)
 {
     uint8_t boot_index;
     struct fwu_private_metadata priv_metadata;
-    FWU_LOG_MSG("%s: enter", __func__);
+    INFO("%s: enter", __func__);
     if (fwu_metadata_init()) {
         FWU_ASSERT(0);
     }
@@ -1203,13 +1203,13 @@ uint8_t bl2_get_boot_bank(void)
         FWU_ASSERT(0);
     }
     boot_index = priv_metadata.boot_index;
-    FWU_LOG_MSG("%s: exit: booting from bank = %u", __func__, boot_index);
+    INFO("%s: exit: booting from bank = %u", __func__, boot_index);
     return boot_index;
 }
 
 static void disable_host_ack_timer(void)
 {
-    FWU_LOG_MSG("%s: timer to reset is disabled\n\r", __func__);
+    INFO("%s: timer to reset is disabled\n\r", __func__);
     SysTick->CTRL &= (~SysTick_CTRL_ENABLE_Msk);
 }
 
@@ -1220,7 +1220,7 @@ static psa_status_t update_nv_counters(
     uint32_t security_cnt;
     enum tfm_nv_counter_t tfm_nv_counter_i;
 
-    FWU_LOG_MSG("%s: enter\n\r", __func__);
+    INFO("%s: enter\n\r", __func__);
 
     /* The FWU_BL2_NV_COUNTER (0) is not mirrored in the private metadata. It is
      * directly updated in the bl1_2_validate_image_at_addr() function, in
@@ -1243,28 +1243,28 @@ static psa_status_t update_nv_counters(
         err = tfm_plat_read_nv_counter(tfm_nv_counter_i,
                         sizeof(security_cnt), (uint8_t *)&security_cnt);
         if (err != TFM_PLAT_ERR_SUCCESS) {
-            FWU_LOG_MSG("%s: couldn't read NV counter\n\r", __func__);
+            INFO("%s: couldn't read NV counter\n\r", __func__);
             return PSA_ERROR_GENERIC_ERROR;
         }
 
         if (priv_metadata->nv_counter[i] < security_cnt) {
-            FWU_LOG_MSG("%s: staged NV counter is smaller than current value\n\r", __func__);
+            INFO("%s: staged NV counter is smaller than current value\n\r", __func__);
             return PSA_ERROR_GENERIC_ERROR;
         } else if (priv_metadata->nv_counter[i] > security_cnt) {
-            FWU_LOG_MSG("%s: updating index = %u nv counter = %u->%u\n\r",
+            INFO("%s: updating index = %u nv counter = %u->%u\n\r",
                         __func__, i, security_cnt,
                         priv_metadata->nv_counter[i]);
             err = tfm_plat_set_nv_counter(tfm_nv_counter_i,
                                     priv_metadata->nv_counter[i]);
             if (err != TFM_PLAT_ERR_SUCCESS) {
-                FWU_LOG_MSG("%s: couldn't write NV counter\n\r", __func__);
+                INFO("%s: couldn't write NV counter\n\r", __func__);
                 return PSA_ERROR_GENERIC_ERROR;
             }
         }
 
     }
 
-    FWU_LOG_MSG("%s: exit\n\r", __func__);
+    INFO("%s: exit\n\r", __func__);
     return PSA_SUCCESS;
 }
 
@@ -1274,7 +1274,7 @@ psa_status_t corstone1000_fwu_host_ack(void)
     struct fwu_private_metadata priv_metadata;
     uint8_t current_state;
 
-    FWU_LOG_MSG("%s: enter\n\r", __func__);
+    INFO("%s: enter\n\r", __func__);
 
     if (!is_initialized) {
         return PSA_ERROR_BAD_STATE;
@@ -1286,7 +1286,7 @@ psa_status_t corstone1000_fwu_host_ack(void)
      * called before the logging is enabled by TF-M. */
     ret = fwu_metadata_check_and_correct_integrity();
     if (ret != PSA_SUCCESS) {
-        FWU_LOG_MSG("fwu_metadata_check_and_correct_integrity failed\r\n");
+        INFO("fwu_metadata_check_and_correct_integrity failed\r\n");
         return ret;
     }
 
@@ -1347,7 +1347,7 @@ psa_status_t corstone1000_fwu_host_ack(void)
 out:
     Select_XIP_Mode_For_Shared_Flash();
 
-    FWU_LOG_MSG("%s: exit: ret = %d\n\r", __func__, ret);
+    INFO("%s: exit: ret = %d\n\r", __func__, ret);
     return ret;
 }
 
@@ -1379,7 +1379,7 @@ void host_acknowledgement_timer_to_reset(void)
     struct fwu_private_metadata priv_metadata;
     uint8_t current_state;
 
-    FWU_LOG_MSG("%s: enter\n\r", __func__);
+    INFO("%s: enter\n\r", __func__);
 
     Select_Write_Mode_For_Shared_Flash();
 
@@ -1400,19 +1400,19 @@ void host_acknowledgement_timer_to_reset(void)
     current_state = get_fwu_agent_state(&_metadata, &priv_metadata);
 
     if (current_state == PSA_FWU_TRIAL) {
-        FWU_LOG_MSG("%s: in trial state, starting host ack timer\n\r",
+        INFO("%s: in trial state, starting host ack timer\n\r",
                         __func__);
         systic_counter = 0;
         if (SysTick_Config(SysTick_LOAD_RELOAD_Msk)) {
-            FWU_LOG_MSG("%s: timer init failed\n\r", __func__);
+            INFO("%s: timer init failed\n\r", __func__);
             FWU_ASSERT(0);
         } else {
-            FWU_LOG_MSG("%s: timer started: seconds to expire : %u\n\r",
+            INFO("%s: timer started: seconds to expire : %u\n\r",
                         __func__, HOST_ACK_SYSTICK_TIMEOUT);
         }
     }
 
-    FWU_LOG_MSG("%s: exit\n\r", __func__);
+    INFO("%s: exit\n\r", __func__);
     return;
 }
 
@@ -1427,7 +1427,7 @@ psa_status_t fwu_stage_nv_counter(enum fwu_nv_counter_index_t index,
 {
     struct fwu_private_metadata priv_metadata;
 
-    FWU_LOG_MSG("%s: enter: index = %u, val = %u\n\r", __func__,
+    INFO("%s: enter: index = %u, val = %u\n\r", __func__,
                                 index, img_security_cnt);
 
     if (!is_initialized) {
@@ -1449,7 +1449,7 @@ psa_status_t fwu_stage_nv_counter(enum fwu_nv_counter_index_t index,
         }
     }
 
-    FWU_LOG_MSG("%s: exit\n\r", __func__);
+    INFO("%s: exit\n\r", __func__);
     return PSA_SUCCESS;
 }
 
@@ -1467,11 +1467,11 @@ bool is_image_index_valid(uint8_t fwu_image_index) {
 
 static psa_status_t get_esrt_data(struct fwu_esrt_data_wrapper *esrt)
 {
-    FWU_LOG_MSG("%s: enter\n\r", __func__);
+    INFO("%s: enter\n\r", __func__);
 
     if (!esrt)
     {
-        FWU_LOG_MSG("%s: ERROR - Null pointer received\n\r", __func__);
+        INFO("%s: ERROR - Null pointer received\n\r", __func__);
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
@@ -1501,7 +1501,7 @@ static psa_status_t get_esrt_data(struct fwu_esrt_data_wrapper *esrt)
 
 out:
     Select_XIP_Mode_For_Shared_Flash();
-    FWU_LOG_MSG("%s: exit: ret = %d\n\r", __func__, ret);
+    INFO("%s: exit: ret = %d\n\r", __func__, ret);
     return ret;
 }
 
@@ -1516,7 +1516,7 @@ static psa_status_t fwu_accept_image(struct fwu_metadata *metadata,
     uint32_t fwu_image_index;
     psa_status_t ret;
 
-    FWU_LOG_MSG("%s: enter\n\r", __func__);
+    INFO("%s: enter\n\r", __func__);
 
 
     /* booted from previous_active_bank, not expected
@@ -1532,7 +1532,7 @@ static psa_status_t fwu_accept_image(struct fwu_metadata *metadata,
     for (int i = 0; i < number; i++) {
 
         if (!is_image_index_valid(trials[i])) {
-            FWU_LOG_MSG("%s: Invalid image index received \n\r", __func__);
+            INFO("%s: Invalid image index received \n\r", __func__);
             continue;
         }
 
@@ -1563,7 +1563,7 @@ static psa_status_t fwu_accept_image(struct fwu_metadata *metadata,
         return ret;
     }
 
-    FWU_LOG_MSG("%s: exit: fwu state is changed to regular, ret - %d\n\r", __func__, ret);
+    INFO("%s: exit: fwu state is changed to regular, ret - %d\n\r", __func__, ret);
     return ret;
 }
 
@@ -1597,7 +1597,7 @@ static psa_status_t erase_staging_area(struct fwu_metadata* metadata, psa_fwu_co
     }
 
     if (!is_image_index_valid(component)) {
-        FWU_LOG_MSG("%s: Invalid Component received \n\r", __func__);
+        INFO("%s: Invalid Component received \n\r", __func__);
 	return PSA_ERROR_GENERIC_ERROR;
     }
 
@@ -1606,14 +1606,14 @@ static psa_status_t erase_staging_area(struct fwu_metadata* metadata, psa_fwu_co
     uint32_t image_offset;
     uint8_t fwu_image_index = component - FWU_FAKE_IMAGES_INDEX_COUNT; /* Decrement to get the correct fwu image index */
 
-    FWU_LOG_MSG("%s: enter\n\r", __func__);
+    INFO("%s: enter\n\r", __func__);
 
     if (active_index == BANK_0) {
         bank_offset = BANK_1_PARTITION_OFFSET;
     } else if (active_index == BANK_1) {
         bank_offset = BANK_0_PARTITION_OFFSET;
     } else {
-        FWU_LOG_MSG("ERROR: %s: active_index %d\n\r",__func__,active_index);
+        INFO("ERROR: %s: active_index %d\n\r",__func__,active_index);
         return PSA_ERROR_GENERIC_ERROR;
     }
 
@@ -1622,7 +1622,7 @@ static psa_status_t erase_staging_area(struct fwu_metadata* metadata, psa_fwu_co
         return PSA_ERROR_GENERIC_ERROR;
     }
 
-    FWU_LOG_MSG("%s: exit: Staging area erased succesfully \n\r", __func__);
+    INFO("%s: exit: Staging area erased succesfully \n\r", __func__);
     return PSA_SUCCESS;
 }
 
@@ -1630,7 +1630,7 @@ psa_status_t fwu_bootloader_init(void)
 {
     psa_status_t ret;
 
-    FWU_LOG_MSG("%s: enter\n\r", __func__);
+    INFO("%s: enter\n\r", __func__);
 
     ret = fwu_metadata_init();
     if (ret) {
@@ -1640,7 +1640,7 @@ psa_status_t fwu_bootloader_init(void)
     /* Initialize the fmp_header_image_info object */
     fmp_header_image_info_init();
 
-    FWU_LOG_MSG("%s: exit: Initialized\n\r", __func__);
+    INFO("%s: exit: Initialized\n\r", __func__);
 
     return PSA_SUCCESS;
 }
@@ -1659,7 +1659,7 @@ psa_status_t fwu_bootloader_staging_area_init(psa_fwu_component_t component,
 
     psa_status_t ret;
 
-    FWU_LOG_MSG("%s: enter\n\r", __func__);
+    INFO("%s: enter\n\r", __func__);
 
     Select_Write_Mode_For_Shared_Flash();
 
@@ -1673,7 +1673,7 @@ psa_status_t fwu_bootloader_staging_area_init(psa_fwu_component_t component,
 out:
     Select_XIP_Mode_For_Shared_Flash();
 
-    FWU_LOG_MSG("%s: exit: ret = %d\n\r", __func__, ret);
+    INFO("%s: exit: ret = %d\n\r", __func__, ret);
     return ret;
 }
 
@@ -1710,7 +1710,7 @@ psa_status_t fwu_bootloader_load_image(psa_fwu_component_t component,
     }
 
     if (!is_image_index_valid(component)) {
-        FWU_LOG_MSG("%s: Invalid Component received \n\r", __func__);
+        INFO("%s: Invalid Component received \n\r", __func__);
         return PSA_ERROR_GENERIC_ERROR;
     }
 
@@ -1727,7 +1727,7 @@ psa_status_t fwu_bootloader_load_image(psa_fwu_component_t component,
     uint8_t fwu_image_index = component - FWU_FAKE_IMAGES_INDEX_COUNT;
     struct fwu_private_metadata priv_metadata;
 
-    FWU_LOG_MSG("%s: enter: block_offset = %u, block = 0x%p, block_size = %u\n\r"
+    INFO("%s: enter: block_offset = %u, block = 0x%p, block_size = %u\n\r"
                 , __func__, block_offset, block, block_size);
 
     /* Parse the incoming block to make sure complete FMP header is received */
@@ -1744,12 +1744,12 @@ psa_status_t fwu_bootloader_load_image(psa_fwu_component_t component,
 
     /* Store the version of new firmare */
     fw_version = fmp_header_image_info[fwu_image_index].fmp_hdr.fw_version;
-    FWU_LOG_MSG("%s: Updated info after payload header parsing: block_offset = %u, block = 0x%p, block_size = %u\n\r"
+    INFO("%s: Updated info after payload header parsing: block_offset = %u, block = 0x%p, block_size = %u\n\r"
                 , __func__, block_offset, block, block_size);
     /* Check if it is the dummy FMP or not */
     if (!fmp_header_image_info[fwu_image_index].fmp_hdr.header_size)
     {
-       FWU_LOG_MSG("%s: Dummy FMP received \n\r", __func__);
+       INFO("%s: Dummy FMP received \n\r", __func__);
        /* Do something for dummy FMP's */
        return PSA_ERROR_GENERIC_ERROR;
     }
@@ -1769,7 +1769,7 @@ psa_status_t fwu_bootloader_load_image(psa_fwu_component_t component,
     }
 
     active_index = _metadata.active_index;
-    FWU_LOG_MSG("FMP version: 0x%d, metadata version : 0x%d\n", fw_version,
+    INFO("FMP version: 0x%d, metadata version : 0x%d\n", fw_version,
                                                                 _metadata.fw_desc.img_entry[fwu_image_index].img_props[active_index].version);
     if (fw_version <=
                 _metadata.fw_desc.img_entry[fwu_image_index].img_props[active_index].version)
@@ -1784,7 +1784,7 @@ psa_status_t fwu_bootloader_load_image(psa_fwu_component_t component,
                 priv_metadata.fmp_last_attempt_version[fwu_image_index],
                 priv_metadata.fmp_last_attempt_status[fwu_image_index]);
 
-        FWU_LOG_MSG("ERROR: %s: version error\n\r",__func__);
+        INFO("ERROR: %s: version error\n\r",__func__);
 	ret = PSA_OPERATION_INCOMPLETE;
 	goto out;
     }
@@ -1796,7 +1796,7 @@ psa_status_t fwu_bootloader_load_image(psa_fwu_component_t component,
         previous_active_index = BANK_0;
         bank_offset = BANK_0_PARTITION_OFFSET;
     } else {
-        FWU_LOG_MSG("ERROR: %s: active_index %d\n\r",__func__,active_index);
+        INFO("ERROR: %s: active_index %d\n\r",__func__,active_index);
         return PSA_ERROR_DATA_INVALID;
     }
 
@@ -1809,13 +1809,13 @@ psa_status_t fwu_bootloader_load_image(psa_fwu_component_t component,
         goto out;
     }
 
-    FWU_LOG_MSG("%s: writing image to the flash at offset = %u...\n\r",
+    INFO("%s: writing image to the flash at offset = %u...\n\r",
                       __func__, (image_offset + fmp_header_image_info[fwu_image_index].image_size_recvd));
     drv_ret = FWU_METADATA_FLASH_DEV.ProgramData(image_offset + fmp_header_image_info[fwu_image_index].image_size_recvd, block, block_size);
-    FWU_LOG_MSG("%s: images are written to bank offset = %u\n\r", __func__,
+    INFO("%s: images are written to bank offset = %u\n\r", __func__,
                      image_offset);
     if (drv_ret < 0 || drv_ret != block_size) {
-        FWU_LOG_MSG("Flashing image %d is not successful\n\r", component);
+        INFO("Flashing image %d is not successful\n\r", component);
 
         /* Version is extracted from the fmp_payload_header */
         priv_metadata.fmp_last_attempt_version[fwu_image_index] = fmp_header_image_info[fwu_image_index].fmp_hdr.fw_version;
@@ -1833,14 +1833,14 @@ psa_status_t fwu_bootloader_load_image(psa_fwu_component_t component,
     else {
         ret = PSA_SUCCESS;
     }
-    FWU_LOG_MSG("%s: images are written to bank return status = %u\n\r", __func__,
+    INFO("%s: images are written to bank return status = %u\n\r", __func__,
                      ret);
     fmp_header_image_info[fwu_image_index].image_size_recvd += block_size;
 
 out:
     Select_XIP_Mode_For_Shared_Flash();
 
-    FWU_LOG_MSG("%s: exit: ret = %d\n\r", __func__, ret);
+    INFO("%s: exit: ret = %d\n\r", __func__, ret);
     return ret;
 }
 
@@ -1852,7 +1852,7 @@ static psa_status_t fwu_update_metadata(const psa_fwu_component_t *candidates, u
     uint32_t previous_active_index;
     uint8_t fwu_image_index;
 
-    FWU_LOG_MSG("%s: enter function\n\r", __func__);
+    INFO("%s: enter function\n\r", __func__);
 
     Select_Write_Mode_For_Shared_Flash();
 
@@ -1869,7 +1869,7 @@ static psa_status_t fwu_update_metadata(const psa_fwu_component_t *candidates, u
         previous_active_index = BANK_0;
         bank_offset = BANK_0_PARTITION_OFFSET;
     } else {
-        FWU_LOG_MSG("ERROR: %s: active_index %d\n\r",__func__,active_index);
+        INFO("ERROR: %s: active_index %d\n\r",__func__,active_index);
         ret = PSA_ERROR_DATA_INVALID;
 	goto out;
     }
@@ -1882,7 +1882,7 @@ static psa_status_t fwu_update_metadata(const psa_fwu_component_t *candidates, u
     for (int i = 0; i < number; i++) {
         /* Skip image with index 0 and ESRT image */
 	if(!is_image_index_valid(candidates[i])) {
-            FWU_LOG_MSG("%s: Invalid image index received \n\r", __func__);
+            INFO("%s: Invalid image index received \n\r", __func__);
             continue;
         }
 
@@ -1905,7 +1905,7 @@ static psa_status_t fwu_update_metadata(const psa_fwu_component_t *candidates, u
 out:
     Select_XIP_Mode_For_Shared_Flash();
 
-    FWU_LOG_MSG("%s: exit: ret = %d\n\r", __func__, ret);
+    INFO("%s: exit: ret = %d\n\r", __func__, ret);
     return ret;
 }
 
@@ -1921,11 +1921,11 @@ static psa_status_t copy_image_from_other_bank(int image_index,
     size_t offset_write = bank_offset[previous_active_index] + fwu_image[image_index].image_offset;
     int data_transferred_count;
 
-    FWU_LOG_MSG("%s: Enter \n\r", __func__);
+    INFO("%s: Enter \n\r", __func__);
 
     psa_status_t ret = erase_image(offset_write, fwu_image[image_index].image_size);
     if (ret != PSA_SUCCESS) {
-        FWU_LOG_MSG("%s: ERROR - Flash erase failed for Image: %d\n\r", __func__, image_index);
+        INFO("%s: ERROR - Flash erase failed for Image: %d\n\r", __func__, image_index);
         return ret;
     }
 
@@ -1935,12 +1935,12 @@ static psa_status_t copy_image_from_other_bank(int image_index,
         /* read image data from flash */
         data_transferred_count = FWU_METADATA_FLASH_DEV.ReadData(offset_read, data, data_size);
         if (data_transferred_count < 0) {
-            FWU_LOG_MSG("%s: ERROR - Flash read failed (ret = %d)\n\r", __func__, data_transferred_count);
+            INFO("%s: ERROR - Flash read failed (ret = %d)\n\r", __func__, data_transferred_count);
             return PSA_ERROR_STORAGE_FAILURE;
         }
 
         if (data_transferred_count != data_size) {
-            FWU_LOG_MSG("%s: ERROR - Incomplete metadata read (expected %zu, got %d)\n\r",
+            INFO("%s: ERROR - Incomplete metadata read (expected %zu, got %d)\n\r",
                         __func__, data_size, data_transferred_count);
             return PSA_ERROR_INSUFFICIENT_DATA;
         }
@@ -1950,12 +1950,12 @@ static psa_status_t copy_image_from_other_bank(int image_index,
         /* write image data to flash */
         data_transferred_count = FWU_METADATA_FLASH_DEV.ProgramData(offset_write, data, data_size);
         if (data_transferred_count < 0) {
-            FWU_LOG_MSG("%s: ERROR - Flash read failed (ret = %d)\n\r", __func__, data_transferred_count);
+            INFO("%s: ERROR - Flash read failed (ret = %d)\n\r", __func__, data_transferred_count);
             return PSA_ERROR_STORAGE_FAILURE;
         }
 
         if (data_transferred_count != data_size) {
-            FWU_LOG_MSG("%s: ERROR - Incomplete metadata write (expected %zu, written %d)\n\r",
+            INFO("%s: ERROR - Incomplete metadata write (expected %zu, written %d)\n\r",
                         __func__, data_size, data_transferred_count);
             return PSA_ERROR_INSUFFICIENT_DATA;
         }
@@ -1964,7 +1964,7 @@ static psa_status_t copy_image_from_other_bank(int image_index,
 	remaining_size -= data_size;
     }
 
-    FWU_LOG_MSG("%s: exit \n\r", __func__);
+    INFO("%s: exit \n\r", __func__);
     return PSA_SUCCESS;
 }
 
@@ -1975,7 +1975,7 @@ static psa_status_t maintain_bank_consistency(void)
     uint32_t previous_active_index;
     struct fwu_private_metadata priv_metadata;
 
-    FWU_LOG_MSG("%s: Enter \n\r", __func__);
+    INFO("%s: Enter \n\r", __func__);
     Select_Write_Mode_For_Shared_Flash();
 
     if (metadata_read(&_metadata, 1) || private_metadata_read(&priv_metadata)) {
@@ -1989,7 +1989,7 @@ static psa_status_t maintain_bank_consistency(void)
     } else if (active_index == BANK_1) {
         previous_active_index = BANK_0;
     } else {
-        FWU_LOG_MSG("ERROR: %s: active_index %d\n\r",__func__,active_index);
+        INFO("ERROR: %s: active_index %d\n\r",__func__,active_index);
         ret = PSA_ERROR_DATA_INVALID;
         goto out;
     }
@@ -2003,7 +2003,7 @@ static psa_status_t maintain_bank_consistency(void)
 
         ret = copy_image_from_other_bank(i, active_index, previous_active_index);
         if(ret) {
-            FWU_LOG_MSG("ERROR: %s: copy_image_from_other_bank failed for Image : %d\n\r",__func__, i);
+            INFO("ERROR: %s: copy_image_from_other_bank failed for Image : %d\n\r",__func__, i);
        	    return ret;
 	}
 
@@ -2035,7 +2035,7 @@ static psa_status_t maintain_bank_consistency(void)
 
 out:
     Select_XIP_Mode_For_Shared_Flash();
-    FWU_LOG_MSG("%s: exit: ret = %d\n\r", __func__, ret);
+    INFO("%s: exit: ret = %d\n\r", __func__, ret);
     return ret;
 
 }
@@ -2050,12 +2050,12 @@ psa_status_t fwu_bootloader_install_image(const psa_fwu_component_t *candidates,
     }
 
     psa_status_t ret;
-    FWU_LOG_MSG("%s: enter function\n\r", __func__);
+    INFO("%s: enter function\n\r", __func__);
 
     /* Copy images from other bank which are not received by FWU client */
     ret = maintain_bank_consistency();
     if(ret) {
-        FWU_LOG_MSG("%s: ERROR: Copying images from other bank failed, ret = %d\n\r", __func__, ret);
+        INFO("%s: ERROR: Copying images from other bank failed, ret = %d\n\r", __func__, ret);
         return PSA_ERROR_INSUFFICIENT_DATA;
     }
 
@@ -2066,7 +2066,7 @@ psa_status_t fwu_bootloader_install_image(const psa_fwu_component_t *candidates,
         is_installed = true;
     }
 
-    FWU_LOG_MSG("%s: exit: ret = %d\n\r", __func__, ret);
+    INFO("%s: exit: ret = %d\n\r", __func__, ret);
     return ret;
 }
 
@@ -2086,7 +2086,7 @@ psa_status_t fwu_bootloader_mark_image_accepted(const psa_fwu_component_t *trial
     uint8_t current_state;
     uint8_t fwu_image_index;
 
-    FWU_LOG_MSG("%s: enter\n\r", __func__);
+    INFO("%s: enter\n\r", __func__);
 
     Select_Write_Mode_For_Shared_Flash();
 
@@ -2094,7 +2094,7 @@ psa_status_t fwu_bootloader_mark_image_accepted(const psa_fwu_component_t *trial
      * called before the logging is enabled by TF-M. */
     ret = fwu_metadata_check_and_correct_integrity();
     if (ret != PSA_SUCCESS) {
-        FWU_LOG_MSG("fwu_metadata_check_and_correct_integrity failed\r\n");
+        INFO("fwu_metadata_check_and_correct_integrity failed\r\n");
         return ret;
     }
 
@@ -2111,7 +2111,7 @@ psa_status_t fwu_bootloader_mark_image_accepted(const psa_fwu_component_t *trial
     /* firmware update successful */
     for (int i = 0; i < number; i++) {
 	if(!is_image_index_valid(trials[i])) {
-            FWU_LOG_MSG("%s: Invalid image index received \n\r", __func__);
+            INFO("%s: Invalid image index received \n\r", __func__);
             continue;
         }
 
@@ -2148,7 +2148,7 @@ psa_status_t fwu_bootloader_mark_image_accepted(const psa_fwu_component_t *trial
         for(int i = 0; i < number; i++) {
 
             if(!is_image_index_valid(trials[i])) {
-                FWU_LOG_MSG("%s: Invalid image index received \n\r", __func__);
+                INFO("%s: Invalid image index received \n\r", __func__);
                 continue;
             }
 
@@ -2162,7 +2162,7 @@ psa_status_t fwu_bootloader_mark_image_accepted(const psa_fwu_component_t *trial
 
 out:
     Select_XIP_Mode_For_Shared_Flash();
-    FWU_LOG_MSG("%s: exit: ret = %d\n\r", __func__, ret);
+    INFO("%s: exit: ret = %d\n\r", __func__, ret);
     return ret;
 }
 
@@ -2171,7 +2171,7 @@ psa_status_t fwu_bootloader_reject_staged_image(psa_fwu_component_t component)
 {
 
     if (!is_image_index_valid(component)) {
-        FWU_LOG_MSG("%s: Invalid image index received \n\r", __func__);
+        INFO("%s: Invalid image index received \n\r", __func__);
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
@@ -2185,7 +2185,7 @@ psa_status_t fwu_bootloader_reject_staged_image(psa_fwu_component_t component)
     uint32_t image_offset;
     uint8_t image_index = component - FWU_FAKE_IMAGES_INDEX_COUNT;    /* Decrement to get the correct fwu image index */
 
-    FWU_LOG_MSG("%s: enter\n\r", __func__);
+    INFO("%s: enter\n\r", __func__);
     Select_Write_Mode_For_Shared_Flash();
 
     if (metadata_read(&_metadata, 1)) {
@@ -2199,7 +2199,7 @@ psa_status_t fwu_bootloader_reject_staged_image(psa_fwu_component_t component)
     } else if (active_index == BANK_1) {
         bank_offset = BANK_0_PARTITION_OFFSET;
     } else {
-        FWU_LOG_MSG("ERROR: %s: active_index %d\n\r",__func__,active_index);
+        INFO("ERROR: %s: active_index %d\n\r",__func__,active_index);
         ret = PSA_ERROR_GENERIC_ERROR;
 	goto out;
     }
@@ -2212,7 +2212,7 @@ psa_status_t fwu_bootloader_reject_staged_image(psa_fwu_component_t component)
 
 out:
     Select_XIP_Mode_For_Shared_Flash();
-    FWU_LOG_MSG("%s: exit: ret = %d\n\r", __func__, ret);
+    INFO("%s: exit: ret = %d\n\r", __func__, ret);
     return ret;
 }
 
@@ -2221,7 +2221,7 @@ psa_status_t fwu_bootloader_reject_trial_image(psa_fwu_component_t component)
 {
 
     if (!is_image_index_valid(component)) {
-        FWU_LOG_MSG("%s: Invalid image index received \n\r", __func__);
+        INFO("%s: Invalid image index received \n\r", __func__);
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
@@ -2229,7 +2229,7 @@ psa_status_t fwu_bootloader_reject_trial_image(psa_fwu_component_t component)
     int ret;
     uint8_t fwu_image_index = component - FWU_FAKE_IMAGES_INDEX_COUNT;    /* Decrement to get the correct fwu image index */
 
-    FWU_LOG_MSG("%s: enter\n\r", __func__);
+    INFO("%s: enter\n\r", __func__);
 
     /* Disable host ackowledgement timer */
     disable_host_ack_timer();
@@ -2250,7 +2250,7 @@ psa_status_t fwu_bootloader_reject_trial_image(psa_fwu_component_t component)
 
 out:
     Select_XIP_Mode_For_Shared_Flash();
-    FWU_LOG_MSG("%s: exit: ret = %d\n\r", __func__, ret);
+    INFO("%s: exit: ret = %d\n\r", __func__, ret);
     return ret;
 }
 
@@ -2284,7 +2284,7 @@ psa_status_t fwu_bootloader_get_image_info(psa_fwu_component_t component,
     uint8_t current_state;
     psa_status_t ret;
 
-    FWU_LOG_MSG("%s: enter\n\r", __func__);
+    INFO("%s: enter\n\r", __func__);
 
 
     Select_Write_Mode_For_Shared_Flash();
@@ -2307,7 +2307,7 @@ psa_status_t fwu_bootloader_get_image_info(psa_fwu_component_t component,
         /* Populate the ESRT */
         ret = get_esrt_data(&esrt);
         if (ret) {
-            FWU_LOG_MSG("%s: ERROR : Unable to populate ESRT \n\r", __func__);
+            INFO("%s: ERROR : Unable to populate ESRT \n\r", __func__);
 	    goto out;
         }
 
@@ -2328,14 +2328,14 @@ psa_status_t fwu_bootloader_get_image_info(psa_fwu_component_t component,
         version = _metadata.fw_desc.img_entry[fwu_image_index].img_props[_metadata.active_index].version;
         ret = uint_to_image_version(version, &info->version);
         if (ret) {
-            FWU_LOG_MSG("%s: ERROR : Image version not found \n\r", __func__);
+            INFO("%s: ERROR : Image version not found \n\r", __func__);
             goto out;
         }
     }
 
 out:
     Select_XIP_Mode_For_Shared_Flash();
-    FWU_LOG_MSG("%s: exit: ret = %d\n\r", __func__, ret);
+    INFO("%s: exit: ret = %d\n\r", __func__, ret);
     return ret;
 }
 
