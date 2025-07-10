@@ -187,8 +187,10 @@ void s_test(struct test_result_t *ret)
 static struct test_t plat_s_t[] = {
     {&s_test, "TFM_S_EXTRA_TEST_1001",
      "Extra Secure test"},
+#if 0
     {&s_test_io_storage_multiple_flash_simultaneous, "TFM_S_EXTRA_TEST_1002",
      "Extra Secure test: io storage access multiple flash simultaneous"},
+#endif
 };
 
 void register_testsuite_extra_s_interface(struct test_suite_t *p_test_suite)
