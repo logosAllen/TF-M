@@ -31,6 +31,7 @@
 #define LOG_LEVEL_WARNING   UINT8_C(30)
 #define LOG_LEVEL_INFO      UINT8_C(40)
 #define LOG_LEVEL_VERBOSE   UINT8_C(50)
+#define LOG_LEVEL_DEBUG     UINT8_C(60)
 
 /*
  * Define Log Markers corresponding to each log level which will
@@ -42,6 +43,7 @@
 #define LOG_MARKER_WARNING  "\x1e"  /* 30 */
 #define LOG_MARKER_INFO     "\x28"  /* 40 */
 #define LOG_MARKER_VERBOSE  "\x32"  /* 50 */
-#define LOG_MARKER_RAW      "\x3c"  /* 60 */
+#define LOG_MARKER_DEBUG    "\x3c"  /* 60 */
+#define LOG_MARKER_RAW      "\x46"  /* 70 */
 
 #endif /* __TF_M_VPRINTF_H__ */

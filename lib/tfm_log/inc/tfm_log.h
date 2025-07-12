@@ -69,6 +69,44 @@
 # define VERBOSE_RAW(...)   no_tfm_log(LOG_MARKER_RAW __VA_ARGS__)
 #endif
 
+#if LOG_LEVEL >= LOG_LEVEL_DEBUG
+# define DEBUG(...)       tfm_log(LOG_MARKER_DEBUG __VA_ARGS__)
+# define DEBUG_RAW(...)   tfm_log(LOG_MARKER_RAW __VA_ARGS__)
+# define DEBUG_ASSERT(condition, msg)                                          \
+    do {                                                                       \
+        if (!(condition)) {                                                    \
+            DEBUG("Assert Failed in '%s': %s\r\n", __func__, msg);             \
+            __WFI();                                                           \
+        }                                                                      \
+    } while (0)
+
+# define DEBUG_LOG_LINE     \
+        DEBUG("Line %d: %s\r\n", __LINE__, __func__)
+
+# define DEBUG_LOG_VALUE(x) \
+        DEBUG("Value(%s) = 0x%x (int:%d)\r\n", #x, (uint32_t)x, (uint32_t)x)
+
+# define DEBUG_LOG_ARRAY(arr, size)                                                     \
+    do {                                                                                \
+        DEBUG("Array '%s':", #arr);                                                     \
+        for (uint32_t _i = 0; _i < (size) / sizeof(*(arr)); ++_i) {                     \
+            if (_i % (16 / sizeof(*(arr))) == 0) DEBUG_RAW("\r\n\t");                   \
+            if (sizeof(*(arr)) == 1) DEBUG_RAW("0x%02x, ", (unsigned)((arr)[_i]));      \
+            else if (sizeof(*(arr)) == 2) DEBUG_RAW("0x%04x, ", (unsigned)((arr)[_i])); \
+            else if (sizeof(*(arr)) == 4) DEBUG_RAW("0x%08x, ", (unsigned)((arr)[_i])); \
+            else DEBUG_RAW("0x%x, ", (unsigned)((arr)[_i]));                            \
+        }                                                                               \
+        DEBUG_RAW("\r\n");                                                              \
+    } while (0)
+#else
+# define DEBUG(...)       no_tfm_log(LOG_MARKER_DEBUG __VA_ARGS__)
+# define DEBUG_RAW(...)   no_tfm_log(LOG_MARKER_RAW __VA_ARGS__)
+# define DEBUG_ASSERT(...)
+# define DEBUG_LOG_LINE
+# define DEBUG_LOG_VALUE(x)
+# define DEBUG_LOG_ARRAY(...)
+#endif
+
 #if defined(__ICCARM__)
 #pragma __printf_args
 void tfm_log(const char *fmt, ...);

@@ -16,7 +16,7 @@
 #include "tfm_vprintf.h"
 #include "tfm_vprintf_priv.h"
 
-#define LOG_RAW_VALUE UINT8_C(60)
+#define LOG_RAW_VALUE UINT8_C(70)
 
 static inline const char *get_log_prefix(uint8_t log_level)
 {
@@ -31,6 +31,8 @@ static inline const char *get_log_prefix(uint8_t log_level)
         return "[INF]";
     case LOG_LEVEL_VERBOSE:
         return "[VER]";
+    case LOG_LEVEL_DEBUG:
+        return "[DBG]";
     default:
         /* String must start with LOG_MARKER_* */
         assert(0);
