@@ -75,12 +75,73 @@ static bool rse_boot_do_cc3xx_ecdsa_self_test(void)
 }
 #endif
 
+#ifdef ENABLE_KDF_CMAC_SELF_TEST
+#define AES_CMAC_SELF_TEST_SIZE 16
+#define AES_CMAC_SELF_TEST_KEY_SIZE 32
+
+static const struct {
+    uint8_t label[AES_CMAC_SELF_TEST_SIZE];
+    uint8_t context[AES_CMAC_SELF_TEST_SIZE];
+    uint8_t key[AES_CMAC_SELF_TEST_KEY_SIZE];
+    uint8_t expected_derived_key[AES_CMAC_SELF_TEST_KEY_SIZE];
+} aes_cmac_self_test_data = {
+    {
+        0x43, 0x72, 0x79, 0x70, 0x74, 0x6f, 0x43, 0x65, 0x6c, 0x6c, 0x41, 0x45,
+        0x53, 0x6c, 0x62, 0x6c,
+    },
+    {
+        0x43, 0x72, 0x79, 0x70, 0x74, 0x6f, 0x43, 0x65, 0x6c, 0x6c, 0x41, 0x45,
+        0x53, 0x43, 0x74, 0x78,
+    },
+    {
+        0x43, 0x72, 0x79, 0x70, 0x74, 0x6f, 0x43, 0x65, 0x6c, 0x6c, 0x41, 0x45,
+        0x53, 0x43, 0x4d, 0x41, 0x43, 0x49, 0x6e, 0x70, 0x75, 0x74, 0x4b, 0x65,
+        0x79, 0x4d, 0x61, 0x74, 0x72, 0x69, 0x61, 0x6c,
+    },
+    {
+        0x3e, 0xa2, 0x9c, 0x21, 0xed, 0x06, 0x74, 0x3a, 0x81, 0x3c, 0x7e, 0x23,
+        0x76, 0x60, 0xc0, 0x8f, 0x42, 0xc6, 0x93, 0x5f, 0x64, 0xd7, 0xf0, 0x3e,
+        0xde, 0x41, 0xf4, 0x19, 0xb0, 0x12, 0x38, 0xe3, 
+    },
+};
+
+static bool rse_boot_do_cc3xx_kdf_cmac_self_test(void)
+{
+    int res = 0;
+    cc3xx_err_t cc_err;
+    uint8_t derived_key[32];
+
+    cc_err = cc3xx_lowlevel_kdf_cmac(CC3XX_AES_KEY_ID_USER_KEY,
+                (uint32_t *)aes_cmac_self_test_data.key, CC3XX_AES_KEYSIZE_256,
+                aes_cmac_self_test_data.label, AES_CMAC_SELF_TEST_SIZE,
+                aes_cmac_self_test_data.context, AES_CMAC_SELF_TEST_SIZE,
+                (uint32_t *)derived_key, AES_CMAC_SELF_TEST_KEY_SIZE);
+    if (cc_err != CC3XX_ERR_SUCCESS) {
+        goto done;
+    }
+
+    res = memcmp(aes_cmac_self_test_data.expected_derived_key,
+                    derived_key, AES_CMAC_SELF_TEST_KEY_SIZE);
+
+done:
+    if (cc_err != CC3XX_ERR_SUCCESS || res != 0) {
+        ERROR("CC3XX KDF CMAC Self-Test... FAILED\r\n");
+        return false;
+    } else {
+        return true;
+    }
+}
+#endif
+
 void rse_boot_do_boot_self_tests(void)
 {
     bool passed = true;
 
 #ifdef ENABLE_ECDSA_SELF_TEST
     passed &= rse_boot_do_cc3xx_ecdsa_self_test();
+#endif
+#ifdef ENABLE_KDF_CMAC_SELF_TEST
+    passed &= rse_boot_do_cc3xx_kdf_cmac_self_test();
 #endif
 
     if (!passed) {
