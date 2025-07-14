@@ -52,6 +52,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a055bd91_afb87f6e",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_init.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1001683
+      },
+      "writtenOn": "2025-07-14T14:02:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8296354f_6884fc3e",
+      "revId": "81ac3e8092ba1f222cee35c55b459e127e285151",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5af27067_a4f91997",
@@ -65,6 +83,24 @@
       "writtenOn": "2025-07-11T17:11:57Z",
       "side": 1,
       "message": "Nit: please add a comma at the end.",
+      "revId": "81ac3e8092ba1f222cee35c55b459e127e285151",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "846dfb62_face2ddc",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_init.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1001683
+      },
+      "writtenOn": "2025-07-14T14:02:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5af27067_a4f91997",
       "revId": "81ac3e8092ba1f222cee35c55b459e127e285151",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -86,6 +122,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed827fa6_68302512",
+        "filename": "platform/ext/target/arm/rse/common/bl1/cc3xx/cc3xx_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001683
+      },
+      "writtenOn": "2025-07-14T14:02:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41c0668c_5bc5fd09",
+      "revId": "81ac3e8092ba1f222cee35c55b459e127e285151",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33160ad1_907a26d8",
@@ -103,6 +157,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07215307_9bcf71d5",
+        "filename": "platform/ext/target/arm/rse/common/bl1/cc3xx/cc3xx_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1001683
+      },
+      "writtenOn": "2025-07-14T14:02:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33160ad1_907a26d8",
+      "revId": "81ac3e8092ba1f222cee35c55b459e127e285151",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2c2e384_18eda613",
@@ -116,6 +188,24 @@
       "writtenOn": "2025-07-11T17:11:57Z",
       "side": 1,
       "message": "Nit: please remove the comma at the end.",
+      "revId": "81ac3e8092ba1f222cee35c55b459e127e285151",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ecbb3e2_6cf3cb68",
+        "filename": "platform/ext/target/arm/rse/common/runtime/cc3xx/cc3xx_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1001683
+      },
+      "writtenOn": "2025-07-14T14:02:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2c2e384_18eda613",
       "revId": "81ac3e8092ba1f222cee35c55b459e127e285151",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
