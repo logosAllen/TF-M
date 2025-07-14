@@ -34,6 +34,24 @@
       "parentUuid": "53fb96cc_386a8c61",
       "revId": "56c721bf3e1fc23f878d720dd2d5980bd39c8c2e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32f521d1_9736ca41",
+        "filename": "platform/ext/target/arm/rse/common/mbedtls_psa_crypto_extra_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-07-14T12:51:02Z",
+      "side": 1,
+      "message": "#undef does not complain if the macro is not defined AFAIK, we can leave it like this. The safeguard is usually used to avoid re-defines.",
+      "parentUuid": "83d40b12_138e1472",
+      "revId": "56c721bf3e1fc23f878d720dd2d5980bd39c8c2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
