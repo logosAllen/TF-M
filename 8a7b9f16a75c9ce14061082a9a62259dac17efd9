@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f6bfd71_34fa7fa1",
+        "filename": "platform/ext/target/arm/rse/common/manifest/tfm_crypto.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-07-14T10:22:02Z",
+      "side": 1,
+      "message": "How is this used to place the data part in [S_RUNTIME_DTCM_START, S_RUNTIME_DTCM_START+S_RUNTIME_DTCM_SIZE[ ?",
+      "revId": "8a7b9f16a75c9ce14061082a9a62259dac17efd9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
