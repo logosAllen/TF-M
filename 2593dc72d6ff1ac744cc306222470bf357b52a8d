@@ -308,6 +308,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d57ecc6a_370e8a24",
+        "filename": "docs/contributing/python_scripting.rst",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-07-14T09:53:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbbadd29_e30e58d8",
+      "range": {
+        "startLine": 66,
+        "startChar": 6,
+        "endLine": 66,
+        "endChar": 29
+      },
+      "revId": "2593dc72d6ff1ac744cc306222470bf357b52a8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "851f1b88_2d4d4900",
@@ -402,6 +426,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "854fc569_d06fb1ba",
+        "filename": "pylock.toml",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-07-14T09:53:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f5980f2_d8f10f9a",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 62
+      },
+      "revId": "2593dc72d6ff1ac744cc306222470bf357b52a8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a73b75c8_c0466785",
@@ -449,6 +497,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b663e322_38a5c251",
+        "filename": "pyproject.toml",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-07-14T09:53:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81cd3465_503793aa",
+      "range": {
+        "startLine": 7,
+        "startChar": 11,
+        "endLine": 7,
+        "endChar": 17
+      },
+      "revId": "2593dc72d6ff1ac744cc306222470bf357b52a8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37c91d69_257423e2",
@@ -486,6 +558,30 @@
       "side": 1,
       "message": "We can drop uv.lock as soon as pip natively supports install from the pylock.toml. pip already has pylock.toml generation as an experimental feature https://pip.pypa.io/en/stable/cli/pip_lock/",
       "parentUuid": "37c91d69_257423e2",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 26
+      },
+      "revId": "2593dc72d6ff1ac744cc306222470bf357b52a8d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b879f5c_4c3973ca",
+        "filename": "uv.lock",
+        "patchSetId": 8
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-07-14T09:53:02Z",
+      "side": 1,
+      "message": "I\u0027m dropping pylock.toml from this patch until there is stable support upstream.",
+      "parentUuid": "bb22fcf4_7bc728b0",
       "range": {
         "startLine": 1,
         "startChar": 0,
