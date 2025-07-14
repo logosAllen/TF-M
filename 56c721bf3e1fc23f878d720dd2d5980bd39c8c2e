@@ -52,6 +52,24 @@
       "parentUuid": "83d40b12_138e1472",
       "revId": "56c721bf3e1fc23f878d720dd2d5980bd39c8c2e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44642f7e_89747fac",
+        "filename": "platform/ext/target/arm/rse/common/mbedtls_psa_crypto_extra_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-07-14T13:20:11Z",
+      "side": 1,
+      "message": "well, yes, I think I left out part of the comment I wanted to make. Also a #warning printed would be useful as we\u0027re undefining what the configs would be defining hence it\u0027s not obvious if you don\u0027t know what to look for:\n```\n#ifndef\n#warning \"Undefining ...\"\n#undef\n#endif\n```",
+      "parentUuid": "32f521d1_9736ca41",
+      "revId": "56c721bf3e1fc23f878d720dd2d5980bd39c8c2e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
