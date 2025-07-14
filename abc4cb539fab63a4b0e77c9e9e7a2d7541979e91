@@ -16,6 +16,24 @@
       "message": "Unfortunately this won\u0027t work for those platforms that do not provide a strong function, i.e. without a crypto accelerator...",
       "revId": "abc4cb539fab63a4b0e77c9e9e7a2d7541979e91",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33de53b1_ffcf40b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-07-14T15:33:57Z",
+      "side": 1,
+      "message": "```\n./bl2/ext/mcuboot/config/mcuboot-mbedtls-cfg.h:46:#define MBEDTLS_PSA_CRYPTO_EXTERNAL_RNG\n```\n\nProbably it can work if we make the enabling of EXTERNAL_RNG in BL2 conditional to the platform having an actual external RNG...",
+      "parentUuid": "31aee085_eb15f924",
+      "revId": "abc4cb539fab63a4b0e77c9e9e7a2d7541979e91",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
