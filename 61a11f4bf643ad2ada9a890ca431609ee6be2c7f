@@ -16,6 +16,23 @@
       "message": "Done.",
       "revId": "61a11f4bf643ad2ada9a890ca431609ee6be2c7f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "211e2c66_0443ec04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2025-07-14T17:01:02Z",
+      "side": 1,
+      "message": "I\u0027m not convinced of the value added by introducing another config file, especially given the already high and growing complexity. \nCould you share motivation and overall strategy behind this move?",
+      "revId": "61a11f4bf643ad2ada9a890ca431609ee6be2c7f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
