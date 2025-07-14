@@ -59,6 +59,7 @@ rse_derive_provisioning_key = "rse_scripts.derive_provisioning_key:main"
 rse_derive_provisioning_master_key = "rse_scripts.derive_provisioning_master_key:main"
 rse_create_non_endorsed_provisioning_plain_data_message = "rse_scripts.create_non_endorsed_provisioning_plain_data_message:main"
 rse_create_plain_data_handler_provisioning_bundle = "rse_scripts.create_plain_data_handler_provisioning_bundle:main"
+rse_create_routing_tables_source_file = "rse_scripts.create_routing_tables_source_file:main"
 
 [tool.setuptools]
 packages = ["tfm_tools", "bl2", "rse", "rse_scripts"]
