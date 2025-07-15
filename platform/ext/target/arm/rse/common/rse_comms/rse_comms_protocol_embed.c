@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022, Arm Limited. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -11,21 +11,16 @@
 
 #include "tfm_psa_call_pack.h"
 
-enum tfm_plat_err_t rse_protocol_embed_deserialize_msg(
-        struct client_request_t *req, struct rse_embed_msg_t *msg,
-        size_t msg_len)
+enum tfm_plat_err_t rse_protocol_embed_deserialize_msg(struct client_request_t *req,
+                                                       struct rse_psa_embed_msg_t *msg)
 {
     uint32_t payload_size = 0;
     uint32_t i;
 
-    if (msg_len < (sizeof(*msg) - sizeof(msg->payload))) {
-        return TFM_PLAT_ERR_INVALID_INPUT;
-    }
-
     req->in_len = PARAM_UNPACK_IN_LEN(msg->ctrl_param);
     req->out_len = PARAM_UNPACK_OUT_LEN(msg->ctrl_param);
     req->type = PARAM_UNPACK_TYPE(msg->ctrl_param);
-    req->handle = msg->handle;
+    req->handle = msg->psa_handle;
 
     /* Only support 4 iovecs */
     if (req->in_len + req->out_len > 4) {
@@ -40,9 +35,7 @@ enum tfm_plat_err_t rse_protocol_embed_deserialize_msg(
     }
 
     /* Check payload is not too big */
-    if (payload_size > sizeof(req->param_copy_buf)
-        || payload_size > sizeof(msg->payload)
-        || sizeof(*msg) - sizeof(msg->payload) +  payload_size > msg_len ) {
+    if (payload_size > sizeof(req->param_copy_buf)) {
         return TFM_PLAT_ERR_INVALID_INPUT;
     }
 
@@ -64,21 +57,19 @@ enum tfm_plat_err_t rse_protocol_embed_deserialize_msg(
     return TFM_PLAT_ERR_SUCCESS;
 }
 
-enum tfm_plat_err_t rse_protocol_embed_serialize_reply(
-        struct client_request_t *req, struct rse_embed_reply_t *reply,
-        size_t *reply_size)
+enum tfm_plat_err_t rse_protocol_embed_serialize_reply(struct client_request_t *req,
+                                                       struct rse_psa_embed_reply_t *reply,
+                                                       size_t *reply_size)
 {
     size_t payload_size = 0;
     size_t len;
     uint32_t i;
 
-    reply->return_val = req->return_val;
-
     /* Outvecs */
     for (i = 0; i < req->out_len; ++i) {
         len = req->out_vec[i].len;
 
-        if (payload_size + len > sizeof(reply->payload)) {
+        if (payload_size + len > RSE_COMMS_PAYLOAD_MAX_SIZE) {
             return TFM_PLAT_ERR_UNSUPPORTED;
         }
 
@@ -87,19 +78,13 @@ enum tfm_plat_err_t rse_protocol_embed_serialize_reply(
         payload_size += len;
     }
 
-    *reply_size = sizeof(*reply) - sizeof(reply->payload) + payload_size;
+    *reply_size = sizeof(*reply) + payload_size;
 
     return TFM_PLAT_ERR_SUCCESS;
 }
 
-enum tfm_plat_err_t rse_protocol_embed_serialize_error(
-        struct client_request_t *req, psa_status_t err,
-        struct rse_embed_reply_t *reply, size_t *reply_size)
+enum tfm_plat_err_t rse_protocol_embed_error(struct client_request_t *req)
 {
-    reply->return_val = err;
-
-    /* Return the minimum reply size, as the out_sizes are all zeroed */
-    *reply_size = sizeof(*reply) - sizeof(reply->payload);
-
+    /* Nothing internal to free */
     return TFM_PLAT_ERR_SUCCESS;
 }
