@@ -30,6 +30,11 @@ extern "C" {
 #define LCM_OTP_OFFSET 0x1000
 
 /**
+ * \note Only use this if lcm_get_sp_enabled() API cannot be used.
+ */
+#define LCM_DEV_SP_ENABLE_OFFSET   (0x014)
+
+/**
  * \brief ARM LCM LCS enumeration types
  *
  * \note These high hamming-weight constants are required by the hardware.
