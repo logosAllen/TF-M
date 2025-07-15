@@ -21,8 +21,8 @@
 /* Declared statically to avoid using huge amounts of stack space. Maybe revisit
  * if functions not being reentrant becomes a problem.
  */
-static __ALIGNED(4) struct serialized_psa_msg_t msg;
-static __ALIGNED(4) struct serialized_psa_reply_t reply;
+static __ALIGNED(4) uint8_t msg[sizeof(struct rse_msg_t) + RSE_COMMS_PSA_EMBED_PAYLOAD_MAX_SIZE];
+static __ALIGNED(4) uint8_t reply[sizeof(struct rse_reply_t) + RSE_COMMS_PSA_EMBED_PAYLOAD_MAX_SIZE];
 
 TFM_POOL_DECLARE(req_pool, sizeof(struct client_request_t),
                  RSE_COMMS_MAX_CONCURRENT_REQ);
@@ -90,7 +90,7 @@ enum tfm_plat_err_t tfm_multi_core_hal_receive(void *mhu_receiver_dev,
     memset(&reply, 0, sizeof(reply));
 
     /* Receive complete message */
-    mhu_err = mhu_receive_data(mhu_receiver_dev, (uint8_t *)&msg, &msg_len);
+    mhu_err = mhu_receive_data(mhu_receiver_dev, (uint8_t *)msg, &msg_len);
 
     /* Clear the pending interrupt for this MHU. This prevents the mailbox
      * interrupt handler from being called without the next request arriving
@@ -114,7 +114,7 @@ enum tfm_plat_err_t tfm_multi_core_hal_receive(void *mhu_receiver_dev,
     /* Record the MHU sender device to be used for the reply */
     req->mhu_sender_dev = mhu_sender_dev;
 
-    err = rse_protocol_deserialize_msg(req, &msg, msg_len);
+    err = rse_protocol_deserialize_msg(req, (struct rse_msg_t *)msg, msg_len);
     if (err != TFM_PLAT_ERR_SUCCESS) {
         /* Deserialisation failed, drop message */
         goto out_return_err;
@@ -131,11 +131,10 @@ enum tfm_plat_err_t tfm_multi_core_hal_receive(void *mhu_receiver_dev,
 
 out_return_err:
     /* Attempt to respond with a failure message */
-    if (rse_protocol_serialize_error(req, &msg.header,
-                                     PSA_ERROR_CONNECTION_BUSY,
-                                     &reply, &reply_size)
-        == TFM_PLAT_ERR_SUCCESS) {
-        mhu_err = mhu_send_data(mhu_sender_dev, (uint8_t *)&reply, reply_size);
+    if (rse_protocol_serialize_error(req, &((struct rse_msg_t *)msg)->header,
+                                     PSA_ERROR_CONNECTION_BUSY, (struct rse_reply_t *)reply,
+                                     &reply_size) == TFM_PLAT_ERR_SUCCESS) {
+        mhu_err = mhu_send_data(mhu_sender_dev, (uint8_t *)reply, reply_size);
         if (mhu_err != MHU_ERR_NONE) {
             ERROR_UNPRIV_RAW("[COMMS] Cannot send failure message: %i\n", mhu_err);
         }
@@ -165,13 +164,13 @@ enum tfm_plat_err_t tfm_multi_core_hal_reply(struct client_request_t *req)
         goto out;
     }
 
-    err = rse_protocol_serialize_reply(req, &reply, &reply_size);
+    err = rse_protocol_serialize_reply(req, (struct rse_reply_t *)reply, &reply_size);
     if (err != TFM_PLAT_ERR_SUCCESS) {
         VERBOSE_UNPRIV_RAW("[COMMS] Serialize reply failed: %i\n", err);
         goto out_free_req;
     }
 
-    mhu_err = mhu_send_data(req->mhu_sender_dev, (uint8_t *)&reply, reply_size);
+    mhu_err = mhu_send_data(req->mhu_sender_dev, (uint8_t *)reply, reply_size);
     if (mhu_err != MHU_ERR_NONE) {
         VERBOSE_UNPRIV_RAW("[COMMS] MHU send failed: %i\n", mhu_err);
         err = TFM_PLAT_ERR_SYSTEM_ERR;
