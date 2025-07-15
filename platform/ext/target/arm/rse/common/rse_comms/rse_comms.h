@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022-2023, Arm Limited. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -28,7 +28,12 @@ struct client_request_t {
     void *mhu_sender_dev; /* Pointer to MHU sender device to reply on */
     uint8_t protocol_ver;
     uint8_t seq_num;
+    bool uses_id_extension;
+    bool uses_cryptography;
     uint16_t client_id;
+    uint16_t application_id;
+    uint8_t sender_id;
+    uint8_t receiver_id;
     psa_handle_t handle;
     int32_t type;
     uint32_t in_len;
@@ -37,7 +42,7 @@ struct client_request_t {
     psa_outvec out_vec[PSA_MAX_IOVEC];
     int32_t return_val;
     uint64_t out_vec_host_addr[PSA_MAX_IOVEC];
-    uint8_t param_copy_buf[RSE_COMMS_PAYLOAD_MAX_SIZE];
+    uint8_t param_copy_buf[RSE_COMMS_PSA_EMBED_PAYLOAD_MAX_SIZE];
     comms_atu_region_set_t atu_regions;
 };
 
