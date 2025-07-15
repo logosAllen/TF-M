@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b869ee79_ce32cf47",
+        "filename": "platform/ext/common/gcc/tfm_isolation_s.ld.template",
+        "patchSetId": 1
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-15T09:21:40Z",
+      "side": 1,
+      "message": "That\u0027s a good point - I was thinking that you could just change the `\u003e DTCM` without effecting everything else, but you\u0027re right we need to have the addresses in order. It looks like you\u0027ve changed this now so perhaps you think that this was is better but I\u0027ll leave that up to you",
+      "parentUuid": "fe0dbd77_ff3a903f",
+      "range": {
+        "startLine": 590,
+        "startChar": 3,
+        "endLine": 607,
+        "endChar": 12
+      },
+      "revId": "277f1453410e57a792ddda5734360288d4870f00",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "465ff1e7_d0a1df57",
         "filename": "platform/ext/target/arm/rse/common/partition/region_defs.h",
         "patchSetId": 1
