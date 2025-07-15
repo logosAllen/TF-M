@@ -200,6 +200,14 @@ extern const VECTOR_TABLE_Type __VECTOR_TABLE[];
 #endif
 
 #ifdef RSE_ENABLE_TRAM
+static inline enum lcm_bool_t get_sp_enabled(void)
+{
+    volatile uint32_t *lcm_sp_enable =
+                    (volatile uint32_t *)(LCM_BASE_S + LCM_DEV_SP_ENABLE_OFFSET);
+
+    return (enum lcm_bool_t) *lcm_sp_enable;
+}
+
 /*
  * This can't be inlined, since the stack push to get space for the local
  * variables is done at the start of the function, and the function which calls
@@ -237,7 +245,7 @@ static void __attribute__ ((noinline)) setup_tram_encryption(void) {
     /* generate a random word to clear secret values */
     while (bl1_random_generate_noise((uint8_t *)&random_word, sizeof(random_word)));
 
-    lcm_get_sp_enabled(&lcm_dev_s, &sp_enabled);
+    sp_enabled = get_sp_enabled();
     lcm_get_lcs(&lcm_dev_s, &lcs);
 
     while (bl1_random_generate_noise(prbg_seed, sizeof(prbg_seed)));
