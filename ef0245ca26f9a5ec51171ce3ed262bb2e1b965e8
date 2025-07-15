@@ -46,6 +46,30 @@
       },
       "revId": "ef0245ca26f9a5ec51171ce3ed262bb2e1b965e8",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f752d6b8_5cd40428",
+        "filename": "secure_fw/partitions/crypto/psa_driver_api/tfm_builtin_key_loader.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-07-15T20:05:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79c983c2_59fcf57f",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 62
+      },
+      "revId": "ef0245ca26f9a5ec51171ce3ed262bb2e1b965e8",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
