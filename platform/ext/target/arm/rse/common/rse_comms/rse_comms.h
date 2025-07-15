@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022-2023, Arm Limited. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -28,7 +28,11 @@ struct client_request_t {
     void *mhu_sender_dev; /* Pointer to MHU sender device to reply on */
     uint8_t protocol_ver;
     uint8_t seq_num;
+    bool uses_client_id;
     uint16_t client_id;
+    uint8_t sender_id;
+    uint8_t receiver_id;
+    uint8_t crypto_version;
     psa_handle_t handle;
     int32_t type;
     uint32_t in_len;
