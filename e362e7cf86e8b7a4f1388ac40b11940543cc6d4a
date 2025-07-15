@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "951bc46a_192e7a50",
+        "filename": "platform/ext/target/arm/rse/common/device/source/startup_rse_bl1_1.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1001326
+      },
+      "writtenOn": "2025-07-15T13:24:34Z",
+      "side": 1,
+      "message": "get_sp_enabled(void)?",
+      "revId": "e362e7cf86e8b7a4f1388ac40b11940543cc6d4a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a43921be_9ffa25d9",
+        "filename": "platform/ext/target/arm/rse/common/device/source/startup_rse_bl1_1.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1001326
+      },
+      "writtenOn": "2025-07-15T13:24:34Z",
+      "side": 1,
+      "message": "One space is enough after the \u0027\u003d\u0027? Also, shall we break the line or is it ok to be so long?",
+      "revId": "e362e7cf86e8b7a4f1388ac40b11940543cc6d4a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
