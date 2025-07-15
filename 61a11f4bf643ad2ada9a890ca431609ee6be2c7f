@@ -51,6 +51,24 @@
       "parentUuid": "211e2c66_0443ec04",
       "revId": "61a11f4bf643ad2ada9a890ca431609ee6be2c7f",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b44ece09_e1b87add",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001683
+      },
+      "writtenOn": "2025-07-15T09:54:14Z",
+      "side": 1,
+      "message": "Originally, we added our modifications to  `platform/ext/target/arm/rse/tc/common/config_tfm_target_common.h`. But the problem with that is our modifications are rse specific, and not tc specific! Therefore we had to introduce an rse common configuration solution, this is `platform/ext/target/arm/rse/common/config_tfm_target_rse_common.h`. So what we add to this header will be applied for all rse platform.\n\n\u003eWe shouldn\u0027t need to include them via the platforms but instead just include the header in the file that uses them, or just define them in the source file \u003edirectly.\n\nWhy shouldn\u0027t we include them? They are just platform specific tfm configurations like the `config_tfm_target.h`. So where else would we put them? Based on `config_tfm_target.h` we created `config_tfm_target_rse_common.h` which is going to be used by all rse platforms. \n\nAnyways, what we implemented here is what @raef.coles@arm.com proposed. \n\n\u003eI think what we want is:\n- a `config_tfm_target_rse_common.h` in rse/common\n- a `config_tfm_target_tc_common.h` in tc/common\n- a `config_tfm_target.h` in each subplatforms, with the TC ones including TC common, and all others (including TC common) including RSE common\n\u003e",
+      "parentUuid": "ab0205ac_663bccfb",
+      "revId": "61a11f4bf643ad2ada9a890ca431609ee6be2c7f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
