@@ -21,7 +21,7 @@ extern "C" {
  * The size was chosen by monitoring the messages that are coming
  * from the Trusted Services SE Proxy partition.
  */
-#define RSE_COMMS_PAYLOAD_MAX_SIZE (0x43C0)
+#define RSE_COMMS_PSA_EMBED_PAYLOAD_MAX_SIZE (0x43C0)
 
 /*
  * Allocated for each client request.
@@ -43,7 +43,7 @@ struct client_request_t {
     psa_outvec out_vec[PSA_MAX_IOVEC];
     int32_t return_val;
     uint64_t out_vec_host_addr[PSA_MAX_IOVEC];
-    uint8_t param_copy_buf[RSE_COMMS_PAYLOAD_MAX_SIZE];
+    uint8_t param_copy_buf[RSE_COMMS_PSA_EMBED_PAYLOAD_MAX_SIZE];
 };
 
 #ifdef __cplusplus
