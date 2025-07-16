@@ -3,12 +3,15 @@
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
-#include <lib/libc/endian.h>
+#include <stddef.h>
+#include <string.h>
+#include <endian.h>
 
-#include <drivers/delay_timer.h>
-#include <drivers/tpm/tpm2.h>
-#include <drivers/tpm/tpm2_chip.h>
-#include <drivers/tpm/tpm2_interface.h>
+#include "tpm_client/tpm2.h"
+#include "tpm_client/tpm2_chip.h"
+#include "tpm_client/tpm2_interface.h"
+
+#include "tfm_log.h"
 
 #define CMD_SIZE_OFFSET	6
 

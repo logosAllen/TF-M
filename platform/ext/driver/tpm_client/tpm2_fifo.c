@@ -3,12 +3,15 @@
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
-#include <lib/libc/endian.h>
 
-#include <drivers/delay_timer.h>
-#include <drivers/tpm/tpm2.h>
-#include <drivers/tpm/tpm2_chip.h>
-#include <drivers/tpm/tpm2_interface.h>
+#include <endian.h>
+#include <stdint.h>
+
+#include "tpm_client/tpm2.h"
+#include "tpm_client/tpm2_chip.h"
+#include "tpm_client/tpm2_interface.h"
+
+#include "tfm_log.h"
 
 #define LOCALITY_START_ADDRESS(x, y) \
 	((uint16_t)(x->address + (0x1000 * y)))
@@ -39,17 +42,19 @@ static int tpm2_get_info(struct tpm_chip_data *chip_data, uint8_t locality)
 static int tpm2_wait_reg_bits(uint16_t reg, uint8_t set, unsigned long timeout, uint8_t *status)
 {
 	int err;
-	uint64_t timeout_delay = timeout_init_us(timeout * 1000);
 
-	do {
+	for(int i = 0; i < 10000; i++)
+	{
 		err = tpm2_fifo_read_byte(reg, status);
+		VERBOSE("%s: STATUS reg val %d\n", __func__, *status);
 		if (err < 0) {
+			ERROR("%s: READ BTYE FAILED\n", __func__);
 			return err;
 		}
 		if ((*status & set) == set) {
 			return TPM_SUCCESS;
 		}
-	} while (!timeout_elapsed(timeout_delay));
+	}
 
 	return TPM_ERR_TIMEOUT;
 }
@@ -121,14 +126,15 @@ static int tpm2_fifo_prepare(struct tpm_chip_data *chip_data)
 static int tpm2_fifo_get_burstcount(struct tpm_chip_data *chip_data, uint16_t *burstcount)
 {
 	uint16_t tpm_base_addr = LOCALITY_START_ADDRESS(chip_data, chip_data->locality);
-	uint64_t timeout_delay = timeout_init_us(chip_data->timeout_msec_a * 1000);
+	// uint64_t timeout_delay = timeout_init_us(chip_data->timeout_msec_a * 1000);
 	int err;
 
 	if (burstcount == NULL) {
 		return TPM_INVALID_PARAM;
 	}
 
-	do {
+	for(int i = 0; i < 10000; i++)
+	{
 		uint8_t byte0, byte1;
 
 		err = tpm2_fifo_read_byte(tpm_base_addr + TPM_FIFO_REG_BURST_COUNT_LO, &byte0);
@@ -145,7 +151,7 @@ static int tpm2_fifo_get_burstcount(struct tpm_chip_data *chip_data, uint16_t *b
 		if (*burstcount != 0U) {
 			return TPM_SUCCESS;
 		}
-	} while (!timeout_elapsed(timeout_delay));
+	}
 
 	return TPM_ERR_TIMEOUT;
 }
