@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2023-2024, Arm Limited. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,6 +25,10 @@
 #include "fatal_error.h"
 
 #include <stdbool.h>
+
+#ifdef IC_CONFIG_DMA_CACHE_FLUSH_ENABLE
+#include "cmsis.h"
+#endif
 
 struct _integrity_checker_reg_map_t {
     __IM  uint32_t icbc;
@@ -197,6 +201,10 @@ enum integrity_checker_error_t integrity_checker_compute_value(struct integrity_
     /* Set to compute mode */
     iccval |= 1 << 4;
 
+#ifdef IC_CONFIG_DMA_CACHE_FLUSH_ENABLE
+    SCB_CleanInvalidateDCache_by_Addr((void *)data, size);
+#endif
+
     /* Configure input data. Size is in words */
     p_integrity_checker->icda = remap_addr(dev, (uintptr_t)data);
     p_integrity_checker->icdl = size / INTEGRITY_CHECKER_REQUIRED_ALIGNMENT;
@@ -217,6 +225,10 @@ enum integrity_checker_error_t integrity_checker_compute_value(struct integrity_
         FATAL_ERR(INTEGRITY_CHECKER_ERROR_COMPUTE_VALUE_OPERATION_FAILED);
         return INTEGRITY_CHECKER_ERROR_COMPUTE_VALUE_OPERATION_FAILED;
     }
+
+#ifdef IC_CONFIG_DMA_CACHE_FLUSH_ENABLE
+    SCB_CleanInvalidateDCache_by_Addr(value, mode_sizes[mode]);
+#endif
 
     if (value_ptr != value) {
         for (int idx = 0; idx < mode_sizes[mode] / sizeof(uint32_t); idx++) {
@@ -276,6 +288,10 @@ enum integrity_checker_error_t integrity_checker_check_value(struct integrity_ch
 
     /* Set algorithm */
     iccval |= (mode & 0b111) << 1;
+
+#ifdef IC_CONFIG_DMA_CACHE_FLUSH_ENABLE
+    SCB_CleanInvalidateDCache_by_Addr((void *)data, size);
+#endif
 
     /* Configure input data. Size is in words */
     p_integrity_checker->icda = remap_addr(dev, (uintptr_t)data);
