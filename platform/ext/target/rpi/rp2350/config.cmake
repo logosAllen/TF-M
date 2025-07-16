@@ -62,6 +62,13 @@ set(TFM_PARTITION_MEASURED_BOOT         OFF           CACHE BOOL  "Enable Measur
 
 if (TFM_PARTITION_DTPM_CLIENT)
     set(TFM_PARTITION_MEASURED_BOOT          ON)
+    set(CS_GPIO       25  CACHE STRING "CS GPIO pin number")
+    set(MISO_GPIO     23  CACHE STRING "MISO GPIO pin number")
+    set(MOSI_GPIO     20  CACHE STRING "MOSI GPIO pin number")
+    set(SCLK_GPIO     22  CACHE STRING "SCLK GPIO pin number")
+    set(RESET_GPIO    5   CACHE STRING "RESET GPIO pin number")
+    set(SPI_MODE      0   CACHE STRING "SPI mode")
+    set(SPI_DELAY_US 1000 CACHE STRING "SPI delay (us)")
 endif()
 
 set(MEASURED_BOOT_HASH_ALG              SHA256     CACHE STRING "Hash algorithm used by Measured boot services")
