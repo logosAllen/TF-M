@@ -10,9 +10,9 @@
 #ifndef TPM2_CHIP_H
 #define TPM2_CHIP_H
 
-#define BYTE		U(0x1)
-#define WORD		U(0x2)
-#define DWORD		U(0x4)
+#define BYTE		(0x1U)
+#define WORD		(0x2U)
+#define DWORD		(0x4U)
 
 struct tpm_chip_data {
 	uint8_t locality;
