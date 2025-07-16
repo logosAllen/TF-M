@@ -113,6 +113,9 @@ if (RSE_USE_ROM_LIB_FROM_SRAM)
     endif()
 endif()
 
+set(RSE_BL1_1_DATA_SIZE                "0x4800"    CACHE STRING "BL1_1_DATA_SIZE in DTCM")
+set(RSE_BL1_2_DATA_SIZE                "0x800"     CACHE STRING "BL1_2_DATA_SIZE in DTCM")
+
 ######################### BL2 ##################################################
 
 set(MCUBOOT_IMAGE_NUMBER              4          CACHE STRING   "Number of images supported by MCUBoot")

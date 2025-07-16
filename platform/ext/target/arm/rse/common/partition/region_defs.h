@@ -256,12 +256,16 @@
 
 /* BL1 data is in DTCM */
 #define BL1_1_DATA_START  (PROVISIONING_BUNDLE_VALUES_START + PROVISIONING_BUNDLE_VALUES_SIZE)
-#define BL1_1_DATA_SIZE   (0x4800) /* 18 KiB */
+#define BL1_1_DATA_SIZE   (RSE_BL1_1_DATA_SIZE) /* Default config: 18 KiB */
 #define BL1_1_DATA_LIMIT  (BL1_1_DATA_START + BL1_1_DATA_SIZE - 1)
 
 #define BL1_2_DATA_START  (BL1_1_DATA_START + BL1_1_DATA_SIZE)
-#define BL1_2_DATA_SIZE   (0x800) /* 2 KiB */
+#define BL1_2_DATA_SIZE   (RSE_BL1_2_DATA_SIZE) /* Default config: 2 KiB */
 #define BL1_2_DATA_LIMIT  (BL1_2_DATA_START + BL1_2_DATA_SIZE - 1)
+
+#if (BL1_2_DATA_LIMIT > (DTCM_BASE_S + DTCM_SIZE))
+#error "Out of memory - DTCM"
+#endif
 
 /* XIP data goes after the BL2 image */
 #define BL2_XIP_TABLES_START (BL2_IMAGE_START + FLASH_BL2_PARTITION_SIZE)
