@@ -5,7 +5,7 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-#include <drivers/tpm/tpm2_chip.h>
+#include "tpm_client/tpm2_chip.h"
 
 /*
  * TPM timeout values
