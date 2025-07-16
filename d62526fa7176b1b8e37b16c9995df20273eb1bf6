@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e89b887_7687c615",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/integrity_checker_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-07-16T12:33:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14a27a97_0adc5be2",
+      "range": {
+        "startLine": 230,
+        "startChar": 38,
+        "endLine": 230,
+        "endChar": 43
+      },
+      "revId": "d62526fa7176b1b8e37b16c9995df20273eb1bf6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c3eb2f0_601a75a6",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-16T12:24:46Z",
       "side": 1,
       "message": "Don\u0027t we also need to flush `value_ptr` into memory before the integrity checker accesses it?",
+      "range": {
+        "startLine": 301,
+        "startChar": 60,
+        "endLine": 301,
+        "endChar": 69
+      },
+      "revId": "d62526fa7176b1b8e37b16c9995df20273eb1bf6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dab5818_1666dedb",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/integrity_checker_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-07-16T12:33:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c3eb2f0_601a75a6",
       "range": {
         "startLine": 301,
         "startChar": 60,
