@@ -46,6 +46,30 @@
       },
       "revId": "b5e190028ccd6627d360e1ef97d73d3cfb5e4ca0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b69793ca_e63f383e",
+        "filename": "secure_fw/partitions/internal_trusted_storage/tfm_internal_trusted_storage.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-07-16T20:34:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "858e280c_3ca3f3de",
+      "range": {
+        "startLine": 516,
+        "startChar": 0,
+        "endLine": 517,
+        "endChar": 72
+      },
+      "revId": "b5e190028ccd6627d360e1ef97d73d3cfb5e4ca0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
