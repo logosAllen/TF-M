@@ -3,12 +3,12 @@
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
-#include <lib/libc/endian.h>
 
-#include <drivers/delay_timer.h>
-#include <drivers/tpm/tpm2.h>
-#include <drivers/tpm/tpm2_chip.h>
-#include <drivers/tpm/tpm2_interface.h>
+#include "tpm_client/tpm2.h"
+#include "tpm_client/tpm2_chip.h"
+#include "tpm_client/tpm2_interface.h"
+
+#include "tfm_log_unpriv.h"
 
 #define LOCALITY_START_ADDRESS(x, y) \
 	((uint16_t)(x->address + (0x1000 * y)))
@@ -30,7 +30,7 @@ static int tpm2_get_info(struct tpm_chip_data *chip_data, uint8_t locality)
 		return err;
 	}
 
-	INFO("TPM Chip: vendor-id 0x%x, device-id 0x%x, revision-id: 0x%x\n",
+	INFO_UNPRIV_RAW("TPM Chip: vendor-id 0x%x, device-id 0x%x, revision-id: 0x%x\n",
 		0xFFFF & vid_did, vid_did >> 16, revision);
 
 	return TPM_SUCCESS;
@@ -39,17 +39,19 @@ static int tpm2_get_info(struct tpm_chip_data *chip_data, uint8_t locality)
 static int tpm2_wait_reg_bits(uint16_t reg, uint8_t set, unsigned long timeout, uint8_t *status)
 {
 	int err;
-	uint64_t timeout_delay = timeout_init_us(timeout * 1000);
 
-	do {
+	for(int i = 0; i < 10000; i++)
+	{
 		err = tpm2_fifo_read_byte(reg, status);
+		VERBOSE_UNPRIV_RAW("%s: STATUS reg val %d\n", __func__, *status);
 		if (err < 0) {
+			ERROR_UNPRIV_RAW("%s: READ BTYE FAILED\n", __func__);
 			return err;
 		}
 		if ((*status & set) == set) {
 			return TPM_SUCCESS;
 		}
-	} while (!timeout_elapsed(timeout_delay));
+	}
 
 	return TPM_ERR_TIMEOUT;
 }
@@ -92,7 +94,7 @@ static int tpm2_fifo_release_locality(struct tpm_chip_data *chip_data, uint8_t l
 				TPM_ACCESS_RELINQUISH_LOCALITY);
 	}
 
-	ERROR("%s: Unable to release locality\n", __func__);
+	ERROR_UNPRIV_RAW("%s: Unable to release locality\n", __func__);
 	return TPM_ERR_RESPONSE;
 }
 
@@ -111,7 +113,7 @@ static int tpm2_fifo_prepare(struct tpm_chip_data *chip_data)
 				TPM_STAT_COMMAND_READY,
 				chip_data->timeout_msec_b, &status);
 	if (err < 0) {
-		ERROR("%s: TPM Status Busy\n", __func__);
+		ERROR_UNPRIV_RAW("%s: TPM Status Busy %d\n", __func__, err);
 		return err;
 	}
 
@@ -121,31 +123,28 @@ static int tpm2_fifo_prepare(struct tpm_chip_data *chip_data)
 static int tpm2_fifo_get_burstcount(struct tpm_chip_data *chip_data, uint16_t *burstcount)
 {
 	uint16_t tpm_base_addr = LOCALITY_START_ADDRESS(chip_data, chip_data->locality);
-	uint64_t timeout_delay = timeout_init_us(chip_data->timeout_msec_a * 1000);
 	int err;
 
 	if (burstcount == NULL) {
 		return TPM_INVALID_PARAM;
 	}
 
-	do {
-		uint8_t byte0, byte1;
+	uint8_t byte0, byte1;
 
-		err = tpm2_fifo_read_byte(tpm_base_addr + TPM_FIFO_REG_BURST_COUNT_LO, &byte0);
-		if (err < 0) {
-			return err;
-		}
+	err = tpm2_fifo_read_byte(tpm_base_addr + TPM_FIFO_REG_BURST_COUNT_LO, &byte0);
+	if (err < 0) {
+		return err;
+	}
 
-		err = tpm2_fifo_read_byte(tpm_base_addr + TPM_FIFO_REG_BURST_COUNT_HI, &byte1);
-		if (err < 0) {
-			return err;
-		}
+	err = tpm2_fifo_read_byte(tpm_base_addr + TPM_FIFO_REG_BURST_COUNT_HI, &byte1);
+	if (err < 0) {
+		return err;
+	}
 
-		*burstcount = (uint16_t)((byte1 << 8) + byte0);
-		if (*burstcount != 0U) {
-			return TPM_SUCCESS;
-		}
-	} while (!timeout_elapsed(timeout_delay));
+	*burstcount = (uint16_t)((byte1 << 8) + byte0);
+	if (*burstcount != 0U) {
+		return TPM_SUCCESS;
+}
 
 	return TPM_ERR_TIMEOUT;
 }
@@ -159,7 +158,7 @@ static int tpm2_fifo_send(struct tpm_chip_data *chip_data, const tpm_cmd *buf)
 	uint32_t len, index;
 
 	if (sizeof(buf->header) != TPM_HEADER_SIZE) {
-		ERROR("%s: invalid command header size.\n", __func__);
+		INFO_UNPRIV_RAW("%s: invalid command header size.\n", __func__);
 		return TPM_INVALID_PARAM;
 	}
 
@@ -213,7 +212,7 @@ static int tpm2_fifo_send(struct tpm_chip_data *chip_data, const tpm_cmd *buf)
 	}
 
 	if (status & TPM_STAT_EXPECT) {
-		ERROR("%s: TPM is still expecting data after command buffer is sent\n", __func__);
+		INFO_UNPRIV_RAW("%s: TPM is still expecting data after command buffer is sent\n", __func__);
 		return TPM_ERR_TRANSFER;
 	}
 
@@ -255,7 +254,7 @@ static int tpm2_fifo_read_data(struct tpm_chip_data *chip_data, tpm_cmd *buf,
 	while (*size < read_size) {
 		err = tpm2_fifo_get_burstcount(chip_data, &burstcnt);
 		if (err < 0) {
-			ERROR("%s: TPM burst count error\n", __func__);
+			INFO_UNPRIV_RAW("%s: TPM burst count error\n", __func__);
 			return err;
 		}
 
@@ -286,7 +285,7 @@ static int tpm2_fifo_receive(struct tpm_chip_data *chip_data, tpm_cmd *buf)
 
 	bytes_expected = be32toh(buf->header.cmd_size);
 	if (bytes_expected > sizeof(*buf)) {
-		ERROR("%s: tpm response buffer cannot store expected response\n", __func__);
+		INFO_UNPRIV_RAW("%s: tpm response buffer cannot store expected response %d\n", __func__, bytes_expected);
 		return TPM_INVALID_PARAM;
 	}
 
@@ -300,7 +299,7 @@ static int tpm2_fifo_receive(struct tpm_chip_data *chip_data, tpm_cmd *buf)
 	}
 
 	if (size < bytes_expected) {
-		ERROR("%s: response buffer size is less than expected\n", __func__);
+		INFO_UNPRIV_RAW("%s: response buffer size is less than expected\n", __func__);
 		return TPM_ERR_RESPONSE;
 	}
 
