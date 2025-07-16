@@ -11,8 +11,12 @@
 #include <string.h>
 
 #include "atu_rse_drv.h"
+#include "test_atu_config.h"
 
 #include "unity.h"
+
+#define ATU_GET_ATUPS(atu_base) (                                     \
+    (uint8_t)(((atu_base)->atubc & ATU_ATUBC_PS_MASK) >> ATU_ATUBC_PS_OFF))
 
 /*
  * RSE ATU build configuration values (atubc):
@@ -185,4 +189,583 @@ void test_get_supported_region_count_ok(void)
 
     /* Assert */
     TEST_ASSERT_EQUAL_UINT8(expected_supported_region, supported_region);
+}
+
+void test_atu_map_addr_no_init_fail(void)
+{
+    enum atu_error_t atu_err;
+    uint32_t expected_atuc;
+    uint32_t expected_atursla;
+    uint32_t bit_mask;
+    uint8_t ps;
+    struct atu_region_map_t addr_req;
+
+    /* Prepare */
+    expected_atuc = ATU_C_RESET_VALUE;
+    expected_atursla = 0x0;
+    bit_mask = ((0x1 << ATU_DYN_SLOT_COUNT) -1 ) << ATU_DYN_SLOT_START;
+    ps = ATU_GET_ATUPS(&regmap);
+    addr_req.phys_addr = ATU_DUMMY_SLOT_PHY_ADDR;
+    addr_req.size = ATU_DUMMY_SLOT_SIZE;
+
+    /* Assert */
+    TEST_ASSERT_EQUAL_UINT32(ATU_C_RESET_VALUE, regmap.atuc);
+
+    /* Act */
+    atu_err = atu_map_addr(&ATU_DEV_S, &addr_req);
+
+    /* Assert */
+    TEST_ASSERT_EQUAL(ATU_ERR_SLOT_NOT_AVAIL, atu_err);
+    TEST_ASSERT_EQUAL_UINT32(expected_atuc, regmap.atuc & bit_mask);
+    TEST_ASSERT_EQUAL_UINT32(expected_atursla, regmap.atursla[ATU_DYN_SLOT_START]);
+}
+
+void test_atu_map_addr_ok(void)
+{
+    enum atu_error_t atu_err;
+    struct atu_region_map_t addr_req;
+
+    /* Prepare */
+    addr_req.phys_addr = ATU_DUMMY_SLOT_PHY_ADDR;
+    addr_req.size = ATU_DUMMY_SLOT_SIZE;
+
+    /* Act */
+    atu_err = atu_drv_init(&ATU_DEV_S, atu_regions_static, atu_stat_count);
+
+    /* Assert */
+    TEST_ASSERT_EQUAL(ATU_ERR_NONE, atu_err);
+
+    /* Act */
+    atu_err = atu_map_addr(&ATU_DEV_S, &addr_req);
+
+    /* Assert */
+    TEST_ASSERT_EQUAL(ATU_ERR_NONE, atu_err);
+
+    /* Act */
+    atu_err = atu_free_addr(&ATU_DEV_S, addr_req.log_addr);
+
+    /* Assert */
+    TEST_ASSERT_EQUAL(ATU_ERR_NONE, atu_err);
+}
+
+void test_atu_drv_init_ok(void)
+{
+    enum atu_error_t atu_err;
+    struct atu_region_map_t addr_req;
+
+    /* Act */
+    atu_err = atu_drv_init(&ATU_DEV_S, atu_regions_static, atu_stat_count);
+
+    /* Assert */
+    TEST_ASSERT_EQUAL(ATU_ERR_NONE, atu_err);
+}
+
+void test_atu_drv_init_fail(void)
+{
+    enum atu_error_t atu_err;
+    struct atu_region_map_t addr_req;
+
+    /* Act */
+    atu_err = atu_drv_init(NULL, NULL, 0);
+
+    /* Assert */
+    TEST_ASSERT_EQUAL_UINT16(ATU_ERR_INIT_REGION_INVALID_ARG, atu_err);
+}
+
+void test_atu_drv_deinit_ok(void)
+{
+    enum atu_error_t atu_err;
+    uint32_t expected_atuc;
+    uint32_t expected_atursla;
+    uint32_t bit_mask;
+    uint8_t ps;
+    struct atu_region_map_t addr_req;
+
+    /* Prepare */
+    expected_atuc = ATU_C_RESET_VALUE;
+    expected_atursla = 0x0;
+    bit_mask = ((0x1 << ATU_DYN_SLOT_COUNT) -1 ) << ATU_DYN_SLOT_START;
+    ps = ATU_GET_ATUPS(&regmap);
+    addr_req.phys_addr = ATU_DUMMY_SLOT_PHY_ADDR;
+    addr_req.size = ATU_DUMMY_SLOT_SIZE;
+
+    /* Assert */
+    TEST_ASSERT_EQUAL_UINT32(ATU_C_RESET_VALUE, regmap.atuc);
+
+    /* Act */
+    atu_err = atu_drv_init(&ATU_DEV_S, atu_regions_static, atu_stat_count);
+
+    /* Assert */
+    TEST_ASSERT_EQUAL(ATU_ERR_NONE, atu_err);
+
+    /* Act */
+    atu_err = atu_drv_deinit(&ATU_DEV_S, atu_stat_count);
+
+    /* Assert */
+    TEST_ASSERT_EQUAL(ATU_ERR_NONE, atu_err);
+    TEST_ASSERT_EQUAL_UINT32(ATU_C_RESET_VALUE, regmap.atuc);
+
+    /* Act */
+    atu_err = atu_map_addr(&ATU_DEV_S, &addr_req);
+
+    /* Assert */
+    TEST_ASSERT_EQUAL(ATU_ERR_SLOT_NOT_AVAIL, atu_err);
+    TEST_ASSERT_EQUAL_UINT32(expected_atuc, regmap.atuc & bit_mask);
+    TEST_ASSERT_EQUAL_UINT32(expected_atursla, regmap.atursla[ATU_DYN_SLOT_START]);
+}
+
+void test_atu_static_cfg_init_ok(void)
+{
+    enum atu_error_t atu_err;
+    struct atu_region_map_t addr_req;
+
+    /* Act */
+    atu_err = atu_static_cfg_init(&ATU_DEV_S,atu_regions_static,atu_stat_count);
+
+    /* Assert */
+    TEST_ASSERT_EQUAL(ATU_ERR_NONE, atu_err);
+}
+
+void test_atu_static_cfg_init_addr_overlap_fail(void)
+{
+    enum atu_error_t atu_err;
+    struct atu_region_map_t addr_req;
+
+    /* Prepare */
+    const struct atu_region_map_t atu_regions_static_overlap[] =
+    {
+        /* Dummy slot 0*/
+        {
+            .phys_addr = ATU_DUMMY_SLOT_PHY_ADDR,
+            .log_addr = ATU_DUMMY_SLOT_LOG_ADDR,
+            .size = ATU_DUMMY_SLOT_SIZE,
+            .out_bus_attr = ATU_ENCODE_ATTRIBUTES_NON_SECURE_PAS,
+        },
+        /* Dummy slot 1*/
+        {
+            .phys_addr = ATU_DUMMY_SLOT_PHY_ADDR + 1 * ATU_DUMMY_OFFSET,
+            .log_addr = ATU_DUMMY_SLOT_LOG_ADDR - ATU_DUMMY_SLOT_SIZE,
+            .size = 3 * ATU_DUMMY_SLOT_SIZE,
+            .out_bus_attr = ATU_ENCODE_ATTRIBUTES_NON_SECURE_PAS,
+        },
+    };
+
+    /* Act */
+    atu_err = atu_static_cfg_init(&ATU_DEV_S,atu_regions_static_overlap,2);
+
+    /* Assert */
+    TEST_ASSERT_EQUAL_UINT16(ATU_ERR_STAT_CFG_OVRLP, atu_err);
+}
+
+void test_atu_free_addr_ok(void)
+{
+    enum atu_error_t atu_err;
+    struct atu_region_map_t addr_req;
+    uint32_t expected_atuc;
+    uint32_t bit_mask;
+
+    /* Prepare */
+    expected_atuc = ATU_C_RESET_VALUE | (1u << ATU_DYN_SLOT_START);
+    bit_mask = ((0x1 << ATU_DYN_SLOT_COUNT) -1 ) << ATU_DYN_SLOT_START;
+
+    addr_req.phys_addr = ATU_DUMMY_SLOT_PHY_ADDR;
+    addr_req.size = ATU_DUMMY_SLOT_SIZE;
+
+    /* Assert */
+    TEST_ASSERT_EQUAL_UINT32(ATU_C_RESET_VALUE, regmap.atuc);
+
+    /* Act */
+    atu_err = atu_drv_init(&ATU_DEV_S, atu_regions_static, atu_stat_count);
+
+    /* Assert */
+    TEST_ASSERT_EQUAL(ATU_ERR_NONE, atu_err);
+    TEST_ASSERT_EQUAL_UINT32(ATU_C_RESET_VALUE, regmap.atuc & bit_mask);
+
+    /* Act */
+    atu_err = atu_map_addr(&ATU_DEV_S, &addr_req);
+
+    /* Assert */
+    TEST_ASSERT_EQUAL(ATU_ERR_NONE, atu_err);
+    TEST_ASSERT_EQUAL_UINT32(expected_atuc, regmap.atuc & bit_mask);
+
+
+    /* Act */
+    atu_err = atu_free_addr(&ATU_DEV_S, addr_req.log_addr);
+
+    /* Assert */
+    TEST_ASSERT_EQUAL(ATU_ERR_NONE, atu_err);
+    TEST_ASSERT_EQUAL_UINT32(ATU_C_RESET_VALUE, regmap.atuc & bit_mask);
+}
+
+void test_atu_map_addr_null_fail(void)
+{
+    enum atu_error_t atu_err;
+    struct atu_region_map_t addr_req;
+    uint32_t bit_mask;
+
+    /* Prepare */
+    bit_mask = ((0x1 << ATU_DYN_SLOT_COUNT) -1 ) << ATU_DYN_SLOT_START;
+
+    atu_err = atu_drv_init(&ATU_DEV_S, atu_regions_static, atu_stat_count);
+
+    /* Assert */
+    TEST_ASSERT_EQUAL(ATU_ERR_NONE, atu_err);
+
+    /* Act */
+    atu_err = atu_map_addr(&ATU_DEV_S, NULL);
+
+    /* Assert */
+    TEST_ASSERT_EQUAL(ATU_ERR_MEM_INVALID_ARG, atu_err);
+    TEST_ASSERT_EQUAL_UINT32(ATU_C_RESET_VALUE, regmap.atuc & bit_mask);
+}
+
+void test_atu_map_addr_size_higher_than_range_fail(void)
+{
+    enum atu_error_t atu_err;
+    struct atu_region_map_t addr_req;
+    uint32_t bit_mask;
+
+    /* Prepare */
+    bit_mask = ((0x1 << ATU_DYN_SLOT_COUNT) -1 ) << ATU_DYN_SLOT_START;
+
+    /* Prepare */
+    addr_req.phys_addr = ATU_DUMMY_SLOT_PHY_ADDR;
+    addr_req.size = ATU_DYN_NON_SEC_LOG_ADDR_SIZE;
+
+    /* Act */
+    atu_err = atu_drv_init(&ATU_DEV_S, atu_regions_static, atu_stat_count);
+
+    /* Assert */
+    TEST_ASSERT_EQUAL(ATU_ERR_NONE, atu_err);
+
+    /* Act */
+    atu_err = atu_map_addr(&ATU_DEV_S, &addr_req);
+
+    /* Assert */
+    TEST_ASSERT_EQUAL(ATU_ERR_MEM_SIZE_NOT_AVAILABLE, atu_err);
+    TEST_ASSERT_EQUAL_UINT32(ATU_C_RESET_VALUE, regmap.atuc & bit_mask);
+}
+
+void test_atu_map_addr_size_lower_than_page_size_ok(void)
+{
+    enum atu_error_t atu_err;
+    struct atu_region_map_t addr_req;
+    uint64_t expected_size;
+    uint8_t ps;
+
+    /* Prepare */
+    ps = ATU_GET_ATUPS(&regmap);
+    addr_req.phys_addr = ATU_DUMMY_SLOT_PHY_ADDR;
+    addr_req.size = 1 << (ps-1);
+    expected_size = 1;
+
+    /* Act */
+    atu_err = atu_drv_init(&ATU_DEV_S, atu_regions_static, atu_stat_count);
+
+    /* Assert */
+    TEST_ASSERT_EQUAL(ATU_ERR_NONE, atu_err);
+
+    /* Act */
+    atu_err = atu_map_addr(&ATU_DEV_S, &addr_req);
+
+    /* Assert */
+    TEST_ASSERT_EQUAL(ATU_ERR_NONE, atu_err);
+    TEST_ASSERT_EQUAL_UINT32(expected_size, regmap.aturela[ATU_DYN_SLOT_START] - regmap.atursla[ATU_DYN_SLOT_START] + 1U);
+}
+
+void test_atu_map_addr_size_zero_fail(void)
+{
+    enum atu_error_t atu_err;
+    struct atu_region_map_t addr_req;
+    uint32_t bit_mask;
+
+    /* Prepare */
+    addr_req.phys_addr = ATU_DUMMY_SLOT_PHY_ADDR;
+    addr_req.size = 0x0;
+    bit_mask = ((0x1 << ATU_DYN_SLOT_COUNT) -1 ) << ATU_DYN_SLOT_START;
+
+    /* Act */
+    atu_err = atu_drv_init(&ATU_DEV_S, atu_regions_static, atu_stat_count);
+
+    /* Assert */
+    TEST_ASSERT_EQUAL(ATU_ERR_NONE, atu_err);
+
+    /* Act */
+    atu_err = atu_map_addr(&ATU_DEV_S, &addr_req);
+
+    /* Assert */
+    TEST_ASSERT_EQUAL(ATU_ERR_MEM_INVALID_ARG, atu_err);
+    TEST_ASSERT_EQUAL_UINT32(ATU_C_RESET_VALUE, regmap.atuc & bit_mask);
+}
+
+void test_atu_map_addr_out_bus_attr_zero_ok(void)
+{
+    enum atu_error_t atu_err;
+    struct atu_region_map_t addr_req;
+    uint32_t expected_log_addr;
+    uint32_t expected_out_bus_attr;
+    uint8_t ps;
+
+    /* Prepare */
+    ps = ATU_GET_ATUPS(&regmap);
+    addr_req.phys_addr = ATU_DUMMY_SLOT_PHY_ADDR;
+    addr_req.size = ATU_DUMMY_SLOT_SIZE;
+    addr_req.out_bus_attr = 0,
+
+    /* Act */
+    atu_err = atu_drv_init(&ATU_DEV_S, atu_regions_static, atu_stat_count);
+
+    /* Assert */
+    TEST_ASSERT_EQUAL(ATU_ERR_NONE, atu_err);
+
+    /* Act */
+    atu_err = atu_map_addr(&ATU_DEV_S, &addr_req);
+
+    /* Prepare */
+    expected_log_addr = addr_req.log_addr >> ps;
+    expected_out_bus_attr = addr_req.out_bus_attr && ATU_REGION_ROBA_MASK;
+
+    /* Assert */
+    TEST_ASSERT_EQUAL(ATU_ERR_NONE, atu_err);
+    TEST_ASSERT_EQUAL_UINT32(expected_log_addr, regmap.atursla[ATU_DYN_SLOT_START]);
+    TEST_ASSERT_EQUAL_UINT32(expected_out_bus_attr, regmap.aturoba[ATU_DYN_SLOT_START]);
+}
+
+void test_atu_check_mapping_diff_addr_ok(void)
+{
+    enum atu_error_t atu_err;
+    struct atu_region_map_t addr_req;
+    uint32_t initial_log_addr;
+    uint8_t ps;
+
+    /* Prepare */
+    ps = ATU_GET_ATUPS(&regmap);
+    addr_req.phys_addr = ATU_DUMMY_SLOT_PHY_ADDR;
+    addr_req.size = ATU_DUMMY_SLOT_SIZE;
+
+    /* Act */
+    atu_err = atu_drv_init(&ATU_DEV_S, atu_regions_static, atu_stat_count);
+
+    /* Assert */
+    TEST_ASSERT_EQUAL(ATU_ERR_NONE, atu_err);
+
+    /* Act */
+    atu_err = atu_map_addr(&ATU_DEV_S, &addr_req);
+
+    /* Assert */
+    TEST_ASSERT_EQUAL(ATU_ERR_NONE, atu_err);
+
+    /* Prepare */
+    initial_log_addr = addr_req.log_addr;
+    addr_req.phys_addr = ATU_DUMMY_SLOT_PHY_ADDR + ATU_DUMMY_OFFSET;
+    addr_req.size = ATU_DUMMY_SLOT_SIZE;
+
+    /* Act */
+    atu_err = atu_map_addr(&ATU_DEV_S, &addr_req);
+
+    /* Assert */
+    TEST_ASSERT_EQUAL(ATU_ERR_NONE, atu_err);
+    TEST_ASSERT_NOT_EQUAL_UINT32(initial_log_addr, addr_req.log_addr);
+}
+
+void test_static_size_zero_fail(void)
+{
+    enum atu_error_t atu_err;
+    struct atu_region_map_t addr_req;
+
+    /* Prepare */
+    const struct atu_region_map_t atu_regions_static_size_zero[] =
+    {
+            /* Dummy slot 0*/
+            {
+                .phys_addr = ATU_DUMMY_SLOT_PHY_ADDR,
+                .log_addr = ATU_DUMMY_SLOT_LOG_ADDR,
+                .size = 0,
+                .out_bus_attr = ATU_ENCODE_ATTRIBUTES_SECURE_PAS,
+            },
+            /* Dummy slot 1*/
+            {
+                .phys_addr = ATU_DUMMY_SLOT_PHY_ADDR + 1 * ATU_DUMMY_OFFSET,
+                .log_addr = ATU_DUMMY_SLOT_LOG_ADDR + 1 * ATU_DUMMY_OFFSET,
+                .size = 0,
+                .out_bus_attr = ATU_ENCODE_ATTRIBUTES_SECURE_PAS,
+            },
+    };
+
+    /* Act */
+    atu_err = atu_static_cfg_init(&ATU_DEV_S,atu_regions_static_size_zero,1);
+
+    /* Assert */
+    TEST_ASSERT_EQUAL_UINT16(ATU_ERR_MEM_INVALID_ARG, atu_err);
+
+    /* Act */
+    atu_err = atu_static_cfg_init(&ATU_DEV_S,atu_regions_static_size_zero,2);
+
+    /* Assert */
+    TEST_ASSERT_EQUAL_UINT16(ATU_ERR_MEM_INVALID_ARG, atu_err);
+}
+
+void test_static_unsorted_log_addr_ok(void)
+{
+    enum atu_error_t atu_err;
+    struct atu_region_map_t addr_req;
+
+    /* Prepare */
+    const struct atu_region_map_t atu_regions_static_unsorted_log_addr[] =
+    {
+            /* Dummy slot 0*/
+            {
+                .phys_addr = ATU_DUMMY_SLOT_PHY_ADDR + 2 * ATU_DUMMY_OFFSET,
+                .log_addr = ATU_DUMMY_SLOT_LOG_ADDR + 2 * ATU_DUMMY_OFFSET,
+                .size = ATU_DUMMY_OFFSET,
+                .out_bus_attr = ATU_ENCODE_ATTRIBUTES_SECURE_PAS,
+            },
+            /* Dummy slot 1*/
+            {
+                .phys_addr = ATU_DUMMY_SLOT_PHY_ADDR + 1 * ATU_DUMMY_OFFSET,
+                .log_addr = ATU_DUMMY_SLOT_LOG_ADDR + 1 * ATU_DUMMY_OFFSET,
+                .size = ATU_DUMMY_OFFSET,
+                .out_bus_attr = ATU_ENCODE_ATTRIBUTES_SECURE_PAS,
+            },
+            /* Dummy slot 2*/
+            {
+                .phys_addr = ATU_DUMMY_SLOT_PHY_ADDR,
+                .log_addr = ATU_DUMMY_SLOT_LOG_ADDR,
+                .size = ATU_DUMMY_OFFSET,
+                .out_bus_attr = ATU_ENCODE_ATTRIBUTES_SECURE_PAS,
+            },
+    };
+
+    /* Act */
+    atu_err = atu_static_cfg_init(&ATU_DEV_S,atu_regions_static_unsorted_log_addr,3);
+
+    /* Assert */
+    TEST_ASSERT_EQUAL_UINT16(ATU_ERR_NONE, atu_err);
+}
+
+void test_static_phys_addr_alignment_fail(void)
+{
+    enum atu_error_t atu_err;
+    struct atu_region_map_t addr_req;
+
+    /* Prepare */
+    const struct atu_region_map_t atu_regions_static_unaligned_phys_addr[] =
+    {
+            /* Dummy slot 0*/
+            {
+                .phys_addr = ATU_DUMMY_SLOT_PHY_ADDR + 0x1,
+                .log_addr = ATU_DUMMY_SLOT_LOG_ADDR,
+                .size = 3 * ATU_DUMMY_SLOT_SIZE,
+                .out_bus_attr = ATU_ENCODE_ATTRIBUTES_SECURE_PAS,
+            },
+    };
+
+    /* Act */
+    atu_err = atu_static_cfg_init(&ATU_DEV_S,atu_regions_static_unaligned_phys_addr,1);
+
+    /* Assert */
+    TEST_ASSERT_EQUAL_UINT16(ATU_ERR_INIT_REGION_INVALID_ADDRESS, atu_err);
+}
+
+void test_static_log_addr_alignment_fail(void)
+{
+    enum atu_error_t atu_err;
+    struct atu_region_map_t addr_req;
+
+    /* Prepare */
+    const struct atu_region_map_t atu_regions_static_unaligned_log_addr[] =
+    {
+            /* Dummy slot 0*/
+            {
+                .phys_addr = ATU_DUMMY_SLOT_PHY_ADDR,
+                .log_addr = ATU_DUMMY_SLOT_LOG_ADDR + 0x1,
+                .size = 3 * ATU_DUMMY_SLOT_SIZE,
+                .out_bus_attr = ATU_ENCODE_ATTRIBUTES_SECURE_PAS,
+            },
+    };
+
+    /* Act */
+    atu_err = atu_static_cfg_init(&ATU_DEV_S,atu_regions_static_unaligned_log_addr,1);
+
+    /* Assert */
+    TEST_ASSERT_EQUAL_UINT16(ATU_ERR_INIT_REGION_INVALID_ADDRESS, atu_err);
+}
+
+void test_static_size_alignment_fail(void)
+{
+    enum atu_error_t atu_err;
+    struct atu_region_map_t addr_req;
+
+    /* Prepare */
+    const struct atu_region_map_t atu_regions_static_unaligned_size[] =
+    {
+            /* Dummy slot 0*/
+            {
+                .phys_addr = ATU_DUMMY_SLOT_PHY_ADDR,
+                .log_addr = ATU_DUMMY_SLOT_LOG_ADDR,
+                .size = 3 * ATU_DUMMY_SLOT_SIZE + 0x1,
+                .out_bus_attr = ATU_ENCODE_ATTRIBUTES_SECURE_PAS,
+            },
+    };
+
+    /* Act */
+    atu_err = atu_static_cfg_init(&ATU_DEV_S,atu_regions_static_unaligned_size,1);
+
+    /* Assert */
+    TEST_ASSERT_EQUAL_UINT16(ATU_ERR_INIT_REGION_INVALID_ADDRESS, atu_err);
+}
+
+void test_dyn_phys_addr_alignment_fail(void)
+{
+    enum atu_error_t atu_err;
+    struct atu_region_map_t addr_req;
+    uint32_t bit_mask;
+
+    /* Prepare */
+    bit_mask = ((0x1 << ATU_DYN_SLOT_COUNT) -1 ) << ATU_DYN_SLOT_START;
+
+    /* Act */
+    atu_err = atu_drv_init(&ATU_DEV_S, atu_regions_static, atu_stat_count);
+
+    /* Assert */
+    TEST_ASSERT_EQUAL(ATU_ERR_NONE, atu_err);
+
+    /* Prepare */
+    addr_req.phys_addr = ATU_DUMMY_SLOT_PHY_ADDR + 0x1;
+    addr_req.size = ATU_DUMMY_SLOT_SIZE;
+
+    /* Act */
+    atu_err = atu_map_addr(&ATU_DEV_S, &addr_req);
+
+    /* Assert */
+    TEST_ASSERT_EQUAL_UINT32(ATU_C_RESET_VALUE, regmap.atuc & bit_mask);
+    TEST_ASSERT_EQUAL_UINT16(ATU_ERR_INIT_REGION_INVALID_ADDRESS, atu_err);
+}
+
+void test_dyn_size_alignment_ok(void)
+{
+    enum atu_error_t atu_err;
+    struct atu_region_map_t addr_req;
+    uint64_t expected_size;
+    uint8_t ps;
+
+    /* Prepare */
+    ps = ATU_GET_ATUPS(&regmap);
+
+    /* Act */
+    atu_err = atu_drv_init(&ATU_DEV_S, atu_regions_static, atu_stat_count);
+
+    /* Assert */
+    TEST_ASSERT_EQUAL(ATU_ERR_NONE, atu_err);
+
+    /* Prepare */
+    addr_req.phys_addr = ATU_DUMMY_SLOT_PHY_ADDR;
+    addr_req.size = ATU_DUMMY_SLOT_SIZE + 0x1;
+    expected_size = addr_req.size >> ps;
+
+    /* Act */
+    atu_err = atu_map_addr(&ATU_DEV_S, &addr_req);
+
+    /* Assert */
+    TEST_ASSERT_EQUAL(ATU_ERR_NONE, atu_err);
 }
