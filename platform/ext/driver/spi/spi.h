@@ -4,8 +4,8 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-#ifndef GPIO_SPI_H
-#define GPIO_SPI_H
+#ifndef SPI_H
+#define SPI_H
 
 #include <stdint.h>
 
@@ -27,6 +27,6 @@ struct spi_plat {
 	const struct spi_ops *ops;
 };
 
-struct spi_plat *gpio_spi_init(struct gpio_spi_data *gpio_spi_data);
+struct spi_plat *platform_spi_init(struct gpio_spi_data *gpio_spi_data);
 
-#endif /* GPIO_SPI_H */
+#endif /* SPI_H */

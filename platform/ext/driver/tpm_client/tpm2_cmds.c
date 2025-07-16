@@ -3,7 +3,9 @@
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
-#include <lib/libc/endian.h>
+#include <stddef.h>
+#include <string.h>
+#include <endian.h>
 
 #include "tpm_client/tpm2.h"
 #include "tpm_client/tpm2_chip.h"
