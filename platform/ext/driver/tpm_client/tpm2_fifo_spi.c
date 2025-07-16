@@ -4,15 +4,16 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-#include <assert.h>
 #include <errno.h>
 #include <stdbool.h>
 #include <string.h>
 
-#include <drivers/gpio_spi.h>
-#include <drivers/tpm/tpm2.h>
-#include <drivers/tpm/tpm2_chip.h>
-#include <drivers/tpm/tpm2_interface.h>
+#include "tpm_client/tpm2.h"
+#include "tpm_client/tpm2_chip.h"
+#include "tpm_client/tpm2_interface.h"
+#include "tpm_client/gpio_spi.h"
+
+#include "tfm_log.h"
 
 #define ENCODE_LIMIT		128
 #define CS_ASSERT_OFFSET	0xD4
