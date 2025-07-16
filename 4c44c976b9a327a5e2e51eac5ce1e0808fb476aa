@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c7376cb_d1d7f5c8",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/integrity_checker_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-07-16T13:36:23Z",
+      "side": 1,
+      "message": "Do we really require this explicit include? we use __IM, __IOM below which I believe are part of core_cm55.h which should be in turn included only through cmsis.h, i.e. it should be available already here?\n\nAlso I just double checked, tfm_hal_device_header.h is already including cmsis.h like this:\n```\n/*\n * Copyright (c) 2019, Arm Limited. All rights reserved.\n *\n * SPDX-License-Identifier: BSD-3-Clause\n *\n */\n\n#ifndef __TFM_HAL_DEVICE_HEADER_H__\n#define __TFM_HAL_DEVICE_HEADER_H__\n\n#ifdef CMSIS_device_header\n#include CMSIS_device_header\n#else\n#include \"cmsis.h\"\n#endif\n\n#endif /* __TFM_HAL_DEVICE_HEADER_H__ */\n```",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 6
+      },
+      "revId": "4c44c976b9a327a5e2e51eac5ce1e0808fb476aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
