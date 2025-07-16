@@ -56,7 +56,13 @@ set(PLATFORM_DEFAULT_CRYPTO_KEYS        OFF          CACHE BOOL      "Use defaul
 
 set(PS_NS_NV_COUNTER_IN_ITS             ON           CACHE BOOL      "Use ITS for PS and NS NV counters.")
 
+set(TFM_PARTITION_DTPM_CLIENT           OFF          CACHE BOOL      "Enable dTPM client partition")
+
 set(TFM_PARTITION_MEASURED_BOOT         OFF           CACHE BOOL  "Enable Measured Boot partition")
+
+if (TFM_PARTITION_DTPM_CLIENT)
+    set(TFM_PARTITION_MEASURED_BOOT          ON)
+endif()
 
 set(MEASURED_BOOT_HASH_ALG              SHA256     CACHE STRING "Hash algorithm used by Measured boot services")
 
@@ -68,6 +74,6 @@ else()
 endif()
 set(TFM_MANIFEST_LIST                   ${TFM_RP2350_MANIFEST_LIST} CACHE PATH "Platform specific Secure Partition manifests file" FORCE)
 
-set(TFM_EXTRAS_REPO_EXTRA_MANIFEST_LIST "partitions/measured_boot/measured_boot_manifest_list.yaml" CACHE STRING "List of extra secure partition manifests")
+set(TFM_EXTRAS_REPO_EXTRA_MANIFEST_LIST "partitions/measured_boot/measured_boot_manifest_list.yaml;partitions/dtpm_client/dtpm_client_manifest_list.yaml" CACHE STRING "List of extra secure partition manifests")
 
-set(TFM_EXTRAS_REPO_EXTRA_PARTITIONS    "measured_boot" CACHE STRING "List of extra secure partition directory name(s)")
+set(TFM_EXTRAS_REPO_EXTRA_PARTITIONS    "measured_boot;dtpm_client" CACHE STRING "List of extra secure partition directory name(s)")
