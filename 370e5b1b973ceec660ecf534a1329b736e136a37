@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6920e86_053bd3b2",
+        "filename": "platform/ext/target/arm/rse/common/unittests/native_drivers/atu_rse_drv/test_atu_rse_drv.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-16T08:17:35Z",
+      "side": 0,
+      "message": "Are these also being removed because they are failing? Worth mentioning that in the commit message if so",
+      "range": {
+        "startLine": 737,
+        "startChar": 5,
+        "endLine": 737,
+        "endChar": 47
+      },
+      "revId": "370e5b1b973ceec660ecf534a1329b736e136a37",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
