@@ -4,12 +4,12 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
-#ifndef GPIO_SPI_H
-#define GPIO_SPI_H
+#ifndef SPI_H
+#define SPI_H
 
 #include <stdint.h>
 
-struct gpio_spi_data {
+struct spi_gpio_data {
 	uint8_t cs_gpio, sclk_gpio, mosi_gpio, miso_gpio, reset_gpio;
 	uint32_t spi_delay_us;
 	unsigned int spi_mode;
@@ -23,10 +23,10 @@ struct spi_ops {
 };
 
 struct spi_plat {
-	struct gpio_spi_data gpio_data;
+	struct spi_gpio_data gpio_data;
 	const struct spi_ops *ops;
 };
 
-struct spi_plat *gpio_spi_init(struct gpio_spi_data *gpio_spi_data);
+struct spi_plat *spi_platform_init(struct spi_gpio_data *gpio_spi_data);
 
-#endif /* GPIO_SPI_H */
+#endif /* SPI_H */
