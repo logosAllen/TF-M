@@ -17,6 +17,10 @@ extern "C" {
 #endif
 #endif
 
+
+/* Explicitly configure UART20 as non-secure for NS world */
+#define TFM_PERIPHERAL_UARTE20_SECURE 0
+
 /* The target_cfg.c requires this to be set */
 #define TFM_PERIPHERAL_GPIO0_PIN_MASK_SECURE 0
 
