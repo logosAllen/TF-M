@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb4ede27_2e7daedf",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_drv.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-16T08:00:20Z",
+      "side": 1,
+      "message": "Instead of this, could we define a flag in the configuration structure which specifies that the user wants to specify the address instead of have the driver allocate it? Something like `bool dynamically_allocate_logical_address`",
+      "range": {
+        "startLine": 816,
+        "startChar": 7,
+        "endLine": 820,
+        "endChar": 0
+      },
+      "revId": "367f405a8afb6e2ba66bb937dd9c9447262b4c05",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
