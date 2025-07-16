@@ -21,5 +21,5 @@ struct spi_plat {
 	struct gpio_spi_data gpio_data;
 	const struct spi_ops *ops;
 };
-struct spi_plat *gpio_spi_init(struct gpio_spi_data *gpio_spi_data);
+struct spi_plat *platform_spi_init(struct gpio_spi_data *spi_data);
 #endif /* GPIO_SPI_H */
