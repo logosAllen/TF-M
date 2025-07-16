@@ -3,12 +3,14 @@
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
-#include <lib/libc/endian.h>
+#include <stddef.h>
+#include <string.h>
 
-#include <drivers/delay_timer.h>
-#include <drivers/tpm/tpm2.h>
-#include <drivers/tpm/tpm2_chip.h>
-#include <drivers/tpm/tpm2_interface.h>
+#include <tpm_client/tpm2.h>
+#include <tpm_client/tpm2_chip.h>
+#include <tpm_client/tpm2_interface.h>
+
+#include "tfm_log_unpriv.h"
 
 #define CMD_SIZE_OFFSET	6
 
@@ -69,8 +71,8 @@ static int tpm_update_buffer(tpm_cmd *buf, uint32_t new_data, size_t new_len)
 	command_size = be32toh(buf->header.cmd_size);
 
 	if (command_size + new_len > MAX_SIZE_CMDBUF) {
-		ERROR("%s: buf size exceeded, increase MAX_SIZE_CMDBUF\n",
-			__func__);
+		ERROR_UNPRIV_RAW("%s: buf size exceeded, increase MAX_SIZE_CMDBUF %d\n",
+			__func__, command_size);
 		return TPM_INVALID_PARAM;
 	}
 	/*
@@ -94,7 +96,7 @@ static int tpm_update_buffer(tpm_cmd *buf, uint32_t new_data, size_t new_len)
 	} else if (new_len == FOUR_BYTES) {
 		tpm_new_data.var32 = htobe32(new_data);
 	} else {
-		ERROR("%s: Invalid data length\n", __func__);
+		ERROR_UNPRIV_RAW("%s: Invalid data length\n", __func__);
 		return TPM_INVALID_PARAM;
 	}
 
@@ -132,7 +134,7 @@ int tpm_startup(struct tpm_chip_data *chip_data, uint16_t mode)
 
 	tpm_rc = be32toh(startup_response.header.cmd_code);
 	if (tpm_rc != TPM_RESPONSE_SUCCESS) {
-		ERROR("%s: response code contains error = %X\n", __func__, tpm_rc);
+		ERROR_UNPRIV_RAW("%s: response code contains error = %x\n", __func__, tpm_rc);
 		return TPM_ERR_RESPONSE;
 	}
 

@@ -8,11 +8,10 @@
 #define TPM2_H
 
 #include <assert.h>
-#include <endian.h>
 #include <errno.h>
 #include <stdint.h>
 
-#include <drivers/tpm/tpm2_chip.h>
+#include "tpm_client/tpm2_chip.h"
 
 /* Return values */
 enum tpm_ret_value {
@@ -39,11 +38,11 @@ enum tpm_ret_value {
 #define TPM_FIFO_REG_DEVID		0xF02
 #define TPM_FIFO_REG_REVID		0xF04
 
-#define TPM_ST_NO_SESSIONS		U(0x8001)
-#define TPM_ST_SESSIONS			U(0x8002)
+#define TPM_ST_NO_SESSIONS		0x8001
+#define TPM_ST_SESSIONS			0x8002
 
-#define TPM_SU_CLEAR			U(0x0000)
-#define TPM_SU_STATE			U(0x0001)
+#define TPM_SU_CLEAR			0x0000
+#define TPM_SU_STATE			0x0001
 
 #define TPM_MIN_AUTH_SIZE		9
 #define TPM_RS_PW			0x40000009
@@ -53,29 +52,34 @@ enum tpm_ret_value {
 #define TPM_SINGLE_HASH_COUNT		1
 
 
-#define TPM_CMD_STARTUP			U(0x0144)
-#define TPM_CMD_PCR_READ		U(0x017E)
-#define TPM_CMD_PCR_EXTEND		U(0x0182)
+#define TPM_CMD_STARTUP			0x0144
+#define TPM_CMD_PCR_READ		0x017E
+#define TPM_CMD_PCR_EXTEND		0x0182
 
-#define TPM_RESPONSE_SUCCESS		U(0x0000)
+#define TPM_SU_CLEAR			0x0000
+#define TPM_SU_STATE			0x0001
 
-#define TPM_ACCESS_ACTIVE_LOCALITY	U(1 << 5)
-#define TPM_ACCESS_VALID		U(1 << 7)
-#define TPM_ACCESS_RELINQUISH_LOCALITY	U(1 << 5)
-#define TPM_ACCESS_REQUEST_USE		U(1 << 1)
-#define TPM_ACCESS_REQUEST_PENDING	U(1 << 2)
+#define TPM_RESPONSE_SUCCESS		0x0000
 
-#define TPM_STAT_VALID			U(1 << 7)
-#define TPM_STAT_COMMAND_READY		U(1 << 6)
-#define TPM_STAT_GO			U(1 << 5)
-#define TPM_STAT_AVAIL			U(1 << 4)
-#define TPM_STAT_EXPECT			U(1 << 3)
+#define TPM_ACCESS_ACTIVE_LOCALITY		1 << 5
+#define TPM_ACCESS_VALID				1 << 7
+#define TPM_ACCESS_RELINQUISH_LOCALITY	1 << 5
+#define TPM_ACCESS_REQUEST_USE			1 << 1
+#define TPM_ACCESS_REQUEST_PENDING		1 << 2
 
-#define TPM_READ_HEADER -1
+#define TPM_STAT_VALID			1 << 7
+#define TPM_STAT_COMMAND_READY	1 << 6
+#define TPM_STAT_GO				1 << 5
+#define TPM_STAT_AVAIL			1 << 4
+#define TPM_STAT_EXPECT			1 << 3
+
+#define TPM_READ_HEADER			-1
 
 #define TPM_HEADER_SIZE			10
 #define MAX_SIZE_CMDBUF			256
 #define MAX_CMD_DATA			(MAX_SIZE_CMDBUF - TPM_HEADER_SIZE)
+
+#define TPM_ALG_SHA256			0x000B
 
 #pragma pack(1)
 typedef struct tpm_cmd_hdr {
