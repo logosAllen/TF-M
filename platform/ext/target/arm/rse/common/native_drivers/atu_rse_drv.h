@@ -317,6 +317,10 @@ enum atu_error_t atu_free_addr(struct atu_dev_t* dev, uint32_t log_addr);
  */
 enum atu_error_t atu_drv_deinit(struct atu_dev_t* dev, const uint8_t atu_static_cfg_cnt);
 
+#ifdef UNIT_TEST
+enum atu_error_t atu_static_cfg_init(struct atu_dev_t *dev, const struct atu_region_map_t *ptr_reg, const uint8_t stat_count);
+#endif
+
 #ifdef __cplusplus
 }
 #endif

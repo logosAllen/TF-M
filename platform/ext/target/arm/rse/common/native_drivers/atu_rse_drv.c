@@ -359,7 +359,11 @@ static enum atu_error_t atu_check_addr_overlap(const struct atu_region_map_t *re
  *                      On failure, appropriate error code is returned.
  *
  */
+#ifdef UNIT_TEST
+enum atu_error_t atu_static_cfg_init(struct atu_dev_t *dev, const struct atu_region_map_t *ptr_reg, const uint8_t stat_count)
+#else
 static enum atu_error_t atu_static_cfg_init(struct atu_dev_t *dev, const struct atu_region_map_t *ptr_reg, const uint8_t stat_count)
+#endif
 {
     uint8_t idx = 0;
     enum atu_error_t ret_sts = ATU_ERR_UNKNWON;
