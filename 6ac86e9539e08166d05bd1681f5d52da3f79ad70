@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd703845_73acf1f3",
+        "filename": "platform/ext/target/arm/rse/common/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-07-16T14:55:03Z",
+      "side": 1,
+      "message": "There is no sanity check on the value of RSE_TESTS_TP_MODE, I suggest doing so at CMake to level, to make sure only TCI / PCI is provided.",
+      "revId": "6ac86e9539e08166d05bd1681f5d52da3f79ad70",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
