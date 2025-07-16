@@ -22,6 +22,30 @@
       },
       "revId": "370e5b1b973ceec660ecf534a1329b736e136a37",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3308db5_d698f697",
+        "filename": "platform/ext/target/arm/rse/common/unittests/native_drivers/atu_rse_drv/test_atu_rse_drv.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-07-16T10:04:32Z",
+      "side": 0,
+      "message": "The initialize_region/uninitialize_region became static functions, which are not accessible through the public interface of the driver. The unittest should test the functionality through the public interface except some special cases, where codeparts are not testable this way. Added comment in the commit message.",
+      "parentUuid": "c6920e86_053bd3b2",
+      "range": {
+        "startLine": 737,
+        "startChar": 5,
+        "endLine": 737,
+        "endChar": 47
+      },
+      "revId": "370e5b1b973ceec660ecf534a1329b736e136a37",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
