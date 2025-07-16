@@ -22,6 +22,30 @@
       },
       "revId": "ba506d80450ca9fbe41ef4c879e8dd7e55710d48",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bc75e5f_dfd35328",
+        "filename": "platform/ext/target/arm/rse/common/device/source/startup_rse_bl1_1.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-07-16T11:17:51Z",
+      "side": 1,
+      "message": "You are right, this is already covered by a patch made by Luca Fancellu, he will send it upstream separately.",
+      "parentUuid": "62614e3c_9f81ea89",
+      "range": {
+        "startLine": 248,
+        "startChar": 4,
+        "endLine": 248,
+        "endChar": 15
+      },
+      "revId": "ba506d80450ca9fbe41ef4c879e8dd7e55710d48",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
