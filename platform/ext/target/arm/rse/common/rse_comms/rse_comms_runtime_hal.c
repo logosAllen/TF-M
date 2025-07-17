@@ -9,6 +9,7 @@
 
 #include "rse_comms.h"
 #include "rse_comms_queue.h"
+#include "rse_comms_link_hal.h"
 #include "mhu.h"
 #include "tfm_hal_device_header.h"
 #include "device_definition.h"
@@ -21,11 +22,10 @@
 /* Declared statically to avoid using huge amounts of stack space. Maybe revisit
  * if functions not being reentrant becomes a problem.
  */
-static __ALIGNED(4) uint8_t msg[sizeof(struct rse_msg_t) + RSE_COMMS_PAYLOAD_MAX_SIZE];
-static __ALIGNED(4) uint8_t reply[sizeof(struct rse_reply_t) + RSE_COMMS_PAYLOAD_MAX_SIZE];
+static __ALIGNED(4) uint8_t msg[sizeof(struct rse_msg_t) + RSE_COMMS_PSA_EMBED_PAYLOAD_MAX_SIZE];
+static __ALIGNED(4) uint8_t reply[sizeof(struct rse_reply_t) + RSE_COMMS_PSA_EMBED_PAYLOAD_MAX_SIZE];
 
-TFM_POOL_DECLARE(req_pool, sizeof(struct client_request_t),
-                 RSE_COMMS_MAX_CONCURRENT_REQ);
+TFM_POOL_DECLARE(req_pool, sizeof(struct rse_comms_msg_def_t), RSE_COMMS_MAX_CONCURRENT_REQ);
 
 static enum tfm_plat_err_t initialize_mhu(void)
 {
@@ -103,16 +103,13 @@ enum tfm_plat_err_t tfm_multi_core_hal_receive(void *mhu_receiver_dev,
         return TFM_PLAT_ERR_SYSTEM_ERR;
     }
 
-    struct client_request_t *req = tfm_pool_alloc(req_pool);
+    struct rse_comms_msg_def_t *req = tfm_pool_alloc(req_pool);
     if (!req) {
         /* No free capacity, drop message */
         err = TFM_PLAT_ERR_SYSTEM_ERR;
         goto out_return_err;
     }
-    memset(req, 0, sizeof(struct client_request_t));
-
-    /* Record the MHU sender device to be used for the reply */
-    req->mhu_sender_dev = mhu_sender_dev;
+    memset(req, 0, sizeof(struct rse_comms_msg_def_t));
 
     err = rse_protocol_deserialize_msg(req, (struct rse_msg_t *)msg, msg_len);
     if (err != TFM_PLAT_ERR_SUCCESS) {
@@ -147,11 +144,12 @@ out_return_err:
     return err;
 }
 
-enum tfm_plat_err_t tfm_multi_core_hal_reply(struct client_request_t *req)
+enum tfm_plat_err_t tfm_multi_core_hal_reply(struct rse_comms_msg_def_t *req)
 {
     enum tfm_plat_err_t err;
     enum mhu_error_t mhu_err;
     size_t reply_size;
+    void *mhu_sender_dev;
 
     /* This function is called by the mailbox partition with Thread priority, so
      * MHU interrupts must be disabled to prevent concurrent accesses by
@@ -170,7 +168,10 @@ enum tfm_plat_err_t tfm_multi_core_hal_reply(struct client_request_t *req)
         goto out_free_req;
     }
 
-    mhu_err = mhu_send_data(req->mhu_sender_dev, (uint8_t *)reply, reply_size);
+    mhu_sender_dev =
+        (void *)rse_comms_hal_get_send_device(((struct rse_reply_t *)reply)->header.sender_id);
+
+    mhu_err = mhu_send_data(mhu_sender_dev, (uint8_t *)reply, reply_size);
     if (mhu_err != MHU_ERR_NONE) {
         VERBOSE_UNPRIV_RAW("[COMMS] MHU send failed: %i\n", mhu_err);
         err = TFM_PLAT_ERR_SYSTEM_ERR;
@@ -191,8 +192,7 @@ enum tfm_plat_err_t tfm_multi_core_hal_init(void)
     int32_t spm_err;
 
     spm_err = tfm_pool_init(req_pool, POOL_BUFFER_SIZE(req_pool),
-                            sizeof(struct client_request_t),
-                            RSE_COMMS_MAX_CONCURRENT_REQ);
+                            sizeof(struct rse_comms_msg_def_t), RSE_COMMS_MAX_CONCURRENT_REQ);
     if (spm_err) {
         return TFM_PLAT_ERR_SYSTEM_ERR;
     }

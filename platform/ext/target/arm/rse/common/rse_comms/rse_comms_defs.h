@@ -9,6 +9,7 @@
 #define __RSE_COMMS_DEFS_H__
 
 #include "cmsis_compiler.h"
+#include "rse_comms.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -17,11 +18,6 @@ extern "C" {
 /*
  * Crptography
  */
-enum rse_comms_cryptography_version {
-    RSE_COMMS_CRYPTOGRAPHY_NONE = 0,
-    RSE_COMMS_CRYPTOGRAPHY_SYMMETRIC_AEAD = 1,
-};
-
 enum rse_comms_cryptography_aead_mode_t {
     RSE_COMMS_CRYPTOGRAPHY_AEAD_MODE_AES256_CCM = 0,
     RSE_COMMS_CRYPTOGRAPHY_AEAD_MODE_AES256_GCM = 1,
@@ -108,16 +104,6 @@ __PACKED_UNION rse_comms_reply_payload_t {
     struct rse_psa_pointer_access_reply_t psa_pointer_access;
     struct rse_doorbell_reply_t doorbell;
     struct rse_structured_reply_t structured;
-};
-
-/*
- * Protocol enum
- */
-enum rse_comms_protcol_version_t {
-    RSE_COMMS_PROTOCOL_PSA_EMBED = 0,
-    RSE_COMMS_PROTOCOL_PSA_POINTER_ACCESS = 1,
-    RSE_COMMS_PROTOCOL_DOORBELL = 2,
-    RSE_COMMS_PROTOCOL_STRUCTURED = 3
 };
 
 /*

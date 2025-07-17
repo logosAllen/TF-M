@@ -150,3 +150,13 @@ enum tfm_plat_err_t rse_comms_hal_init(void)
 
     return TFM_PLAT_ERR_SUCCESS;
 }
+
+const void *rse_comms_hal_get_send_device(node_id_t node_id)
+{
+    link_id_t link_id;
+
+    link_id = rse_comms_hal_get_route(node_id);
+    assert(link_id != 0);
+
+    return rse_comms_get_mhu_send(link_id);
+}

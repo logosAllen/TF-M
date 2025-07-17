@@ -11,69 +11,71 @@
 
 #include "tfm_psa_call_pack.h"
 
-enum tfm_plat_err_t rse_protocol_embed_deserialize_msg(struct client_request_t *req,
+enum tfm_plat_err_t rse_protocol_embed_deserialize_msg(struct rse_comms_msg_def_t *req,
                                                        struct rse_psa_embed_msg_t *msg)
 {
     uint32_t payload_size = 0;
     uint32_t i;
+    struct rse_comms_psa_msg_def_t *psa_req = &req->psa;
 
-    req->in_len = PARAM_UNPACK_IN_LEN(msg->ctrl_param);
-    req->out_len = PARAM_UNPACK_OUT_LEN(msg->ctrl_param);
-    req->type = PARAM_UNPACK_TYPE(msg->ctrl_param);
-    req->handle = msg->psa_handle;
+    psa_req->in_len = PARAM_UNPACK_IN_LEN(msg->ctrl_param);
+    psa_req->out_len = PARAM_UNPACK_OUT_LEN(msg->ctrl_param);
+    psa_req->type = PARAM_UNPACK_TYPE(msg->ctrl_param);
+    psa_req->handle = msg->psa_handle;
 
     /* Only support 4 iovecs */
-    if (req->in_len + req->out_len > 4) {
+    if (psa_req->in_len + psa_req->out_len > 4) {
         return TFM_PLAT_ERR_UNSUPPORTED;
     }
 
     /* Invecs */
-    for (i = 0; i < req->in_len; ++i) {
-        req->in_vec[i].base = req->param_copy_buf + payload_size;
-        req->in_vec[i].len = msg->io_size[i];
+    for (i = 0; i < psa_req->in_len; ++i) {
+        psa_req->in_vec[i].base = psa_req->embed.param_copy_buf + payload_size;
+        psa_req->in_vec[i].len = msg->io_size[i];
         payload_size += msg->io_size[i];
     }
 
     /* Check payload is not too big */
-    if (payload_size > sizeof(req->param_copy_buf)) {
+    if (payload_size > sizeof(psa_req->embed.param_copy_buf)) {
         return TFM_PLAT_ERR_INVALID_INPUT;
     }
 
     /* Copy payload into the buffer */
-    memcpy(req->param_copy_buf, msg->payload, payload_size);
+    memcpy(psa_req->embed.param_copy_buf, msg->payload, payload_size);
 
     /* Outvecs */
-    for (i = 0; i < req->out_len; ++i) {
-        req->out_vec[i].base = req->param_copy_buf + payload_size;
-        req->out_vec[i].len = msg->io_size[req->in_len + i];
-        payload_size += msg->io_size[req->in_len + i];
+    for (i = 0; i < psa_req->out_len; ++i) {
+        psa_req->out_vec[i].base = psa_req->embed.param_copy_buf + payload_size;
+        psa_req->out_vec[i].len = msg->io_size[psa_req->in_len + i];
+        payload_size += msg->io_size[psa_req->in_len + i];
     }
 
     /* Check payload is not too big */
-    if (payload_size > sizeof(req->param_copy_buf)) {
+    if (payload_size > sizeof(psa_req->embed.param_copy_buf)) {
         return TFM_PLAT_ERR_INVALID_INPUT;
     }
 
     return TFM_PLAT_ERR_SUCCESS;
 }
 
-enum tfm_plat_err_t rse_protocol_embed_serialize_reply(struct client_request_t *req,
+enum tfm_plat_err_t rse_protocol_embed_serialize_reply(struct rse_comms_msg_def_t *req,
                                                        struct rse_psa_embed_reply_t *reply,
                                                        size_t *reply_size)
 {
     size_t payload_size = 0;
     size_t len;
     uint32_t i;
+    struct rse_comms_psa_msg_def_t *psa_req = &req->psa;
 
     /* Outvecs */
-    for (i = 0; i < req->out_len; ++i) {
-        len = req->out_vec[i].len;
+    for (i = 0; i < psa_req->out_len; ++i) {
+        len = psa_req->out_vec[i].len;
 
-        if (payload_size + len > RSE_COMMS_PAYLOAD_MAX_SIZE) {
+        if (payload_size + len > RSE_COMMS_PSA_EMBED_PAYLOAD_MAX_SIZE) {
             return TFM_PLAT_ERR_UNSUPPORTED;
         }
 
-        memcpy(reply->payload + payload_size, req->out_vec[i].base, len);
+        memcpy(reply->payload + payload_size, psa_req->out_vec[i].base, len);
         reply->out_size[i] = len;
         payload_size += len;
     }
@@ -83,7 +85,7 @@ enum tfm_plat_err_t rse_protocol_embed_serialize_reply(struct client_request_t *
     return TFM_PLAT_ERR_SUCCESS;
 }
 
-enum tfm_plat_err_t rse_protocol_embed_error(struct client_request_t *req)
+enum tfm_plat_err_t rse_protocol_embed_error(struct rse_comms_msg_def_t *req)
 {
     /* Nothing internal to free */
     return TFM_PLAT_ERR_SUCCESS;

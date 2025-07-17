@@ -47,7 +47,7 @@ enum tfm_plat_err_t tfm_multi_core_hal_receive(void *mhu_receiver_dev,
  * \retval TFM_PLAT_ERR_SUCCESS  The notification is successfully sent out.
  * \retval Other return code     Operation failed with an error code.
  */
-enum tfm_plat_err_t tfm_multi_core_hal_reply(struct client_request_t *req);
+enum tfm_plat_err_t tfm_multi_core_hal_reply(struct rse_comms_msg_def_t *req);
 
 #ifdef __cplusplus
 }
