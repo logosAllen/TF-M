@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "664b0858_8ff65d7a",
+        "filename": "lib/ext/t_cose/0007-Refining-signature-buffer-size.patch",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001683
+      },
+      "writtenOn": "2025-07-17T08:31:58Z",
+      "side": 1,
+      "message": "Suggestion taken.",
+      "parentUuid": "bf1c89d5_21910e7d",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 24
+      },
+      "revId": "572fe28301a1221578d54e8afcab74ef8ea77da4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f37cfa67_a7fc228f",
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "You need to put the code between triple \"`\" otherwise it\u0027s unreadable 😊",
       "parentUuid": "f37cfa67_a7fc228f",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 6
+      },
+      "revId": "572fe28301a1221578d54e8afcab74ef8ea77da4",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "427f268c_288da5a1",
+        "filename": "lib/ext/t_cose/0007-Refining-signature-buffer-size.patch",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001683
+      },
+      "writtenOn": "2025-07-17T08:31:58Z",
+      "side": 1,
+      "message": "Suggestion taken. Refactor done accordingly.",
+      "parentUuid": "f98a9e09_3aa67e9e",
       "range": {
         "startLine": 36,
         "startChar": 0,
