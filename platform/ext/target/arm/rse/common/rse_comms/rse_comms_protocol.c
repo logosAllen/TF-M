@@ -8,11 +8,12 @@
 #include "rse_comms_protocol.h"
 #include "rse_comms_protocol_embed.h"
 #include "rse_comms_protocol_pointer_access.h"
+#include "rse_comms_link_hal.h"
 
 #include <assert.h>
 #include <string.h>
 
-enum tfm_plat_err_t rse_protocol_deserialize_msg(struct client_request_t *req,
+enum tfm_plat_err_t rse_protocol_deserialize_msg(struct rse_comms_msg_def_t *req,
                                                  struct rse_msg_t *msg, size_t msg_len)
 {
     union rse_comms_msg_optional_client_id_payload_t *optional_client_id_payload;
@@ -24,9 +25,8 @@ enum tfm_plat_err_t rse_protocol_deserialize_msg(struct client_request_t *req,
 
     req->crypto_version = GET_METADATA_FIELD(CRYPTOGRAPHY_MODE, msg->header.metadata);
     req->uses_client_id = GET_METADATA_FIELD(USES_CLIENT_ID, msg->header.metadata);
-    req->protocol_ver = GET_METADATA_FIELD(PROTOCOL_VERSION, msg->header.metadata);
-    req->sender_id = msg->header.sender_id;
-    req->receiver_id = msg->header.receiver_id;
+    req->protocol_version = GET_METADATA_FIELD(PROTOCOL_VERSION, msg->header.metadata);
+    req->remote_id = msg->header.sender_id;
     req->seq_num = msg->header.seq_num;
 
     if (req->crypto_version != RSE_COMMS_CRYPTOGRAPHY_NONE) {
@@ -46,7 +46,7 @@ enum tfm_plat_err_t rse_protocol_deserialize_msg(struct client_request_t *req,
         payload = &optional_client_id_payload->client_id_not_used.payload;
     }
 
-    switch (req->protocol_ver) {
+    switch (req->protocol_version) {
 #ifdef RSE_COMMS_PROTOCOL_PSA_EMBED_ENABLED
     case RSE_COMMS_PROTOCOL_PSA_EMBED:
         return rse_protocol_embed_deserialize_msg(req, &payload->psa_embed);
@@ -60,18 +60,24 @@ enum tfm_plat_err_t rse_protocol_deserialize_msg(struct client_request_t *req,
     }
 }
 
-enum tfm_plat_err_t rse_protocol_serialize_reply(struct client_request_t *req,
+enum tfm_plat_err_t rse_protocol_serialize_reply(struct rse_comms_msg_def_t *req,
                                                  struct rse_reply_t *reply, size_t *reply_size)
 {
     enum tfm_plat_err_t err;
     union rse_comms_reply_optional_client_id_payload_t *optional_client_id_payload;
     union rse_comms_reply_payload_t *payload;
+    uint8_t my_node_id;
+
+    err = rse_comms_hal_get_my_node_id(&my_node_id);
+    if (err != TFM_PLAT_ERR_SUCCESS) {
+        return err;
+    }
 
     /* Header same as original message */
     reply->header.metadata |= SET_METADATA_FIELD(CRYPTOGRAPHY_MODE, req->crypto_version);
-    reply->header.metadata |= SET_METADATA_FIELD(PROTOCOL_VERSION, req->protocol_ver);
-    reply->header.sender_id = req->sender_id;
-    reply->header.receiver_id = req->receiver_id;
+    reply->header.metadata |= SET_METADATA_FIELD(PROTOCOL_VERSION, req->protocol_version);
+    reply->header.sender_id = req->remote_id;
+    reply->header.receiver_id = my_node_id;
     reply->header.seq_num = req->seq_num;
 
     if (req->crypto_version != RSE_COMMS_CRYPTOGRAPHY_NONE) {
@@ -93,7 +99,7 @@ enum tfm_plat_err_t rse_protocol_serialize_reply(struct client_request_t *req,
         optional_client_id_payload->client_id_not_used.status = req->return_val;
     }
 
-    switch (req->protocol_ver) {
+    switch (req->protocol_version) {
 #ifdef RSE_COMMS_PROTOCOL_PSA_EMBED_ENABLED
     case RSE_COMMS_PROTOCOL_PSA_EMBED:
         err = rse_protocol_embed_serialize_reply(req, &payload->psa_embed, reply_size);
@@ -120,7 +126,7 @@ enum tfm_plat_err_t rse_protocol_serialize_reply(struct client_request_t *req,
     return TFM_PLAT_ERR_SUCCESS;
 }
 
-enum tfm_plat_err_t rse_protocol_serialize_error(struct client_request_t *req,
+enum tfm_plat_err_t rse_protocol_serialize_error(struct rse_comms_msg_def_t *req,
                                                  struct rse_comms_header_t *header, uint32_t error,
                                                  struct rse_reply_t *reply, size_t *reply_size)
 {

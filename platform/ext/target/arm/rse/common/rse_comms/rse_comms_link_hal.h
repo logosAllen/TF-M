@@ -87,6 +87,12 @@ enum tfm_plat_err_t rse_comms_hal_receive_message(link_id_t link_id, uint8_t *me
  */
 enum tfm_plat_err_t rse_comms_hal_init(void);
 
+/* TODO: This is a bit of a hack as ideally all MHU device logic should
+ * live within the link layer and not propogate up. Knowledge of which device
+ * we are sending on is required by the SPM amongst other things so provide a
+ * helper function here */
+const void *rse_comms_hal_get_send_device(node_id_t node_id);
+
 #ifdef __cplusplus
 }
 #endif
