@@ -9,7 +9,7 @@
 #define __RSE_COMMS_PROTOCOL_EMBED_H__
 
 #include "cmsis_compiler.h"
-#include "rse_comms.h"
+#include "rse_comms_client_request.h"
 #include "rse_comms_defs.h"
 
 #ifdef __cplusplus
