@@ -15,6 +15,7 @@
 #include "internal_status_code.h"
 #include "rse_comms_runtime_hal.h"
 #include "rse_comms_queue.h"
+#include "rse_comms_link_hal.h"
 #include "tfm_rpc.h"
 #include "tfm_multi_core.h"
 #include "tfm_hal_multi_core.h"
@@ -22,89 +23,87 @@
 #include "tfm_log_unpriv.h"
 #include "rse_comms_permissions_hal.h"
 
-static psa_status_t message_dispatch(struct client_request_t *req)
+static psa_status_t message_dispatch(struct rse_comms_msg_def_t *req)
 {
     enum tfm_plat_err_t plat_err;
+    struct rse_comms_psa_msg_def_t *psa_req = &req->psa;
+    void *mhu_sender_dev = (void *)rse_comms_hal_get_send_device(req->remote_id);
 
     /* Create the call parameters */
     struct client_params_t params = {
-        .p_invecs = req->in_vec,
-        .p_outvecs = req->out_vec,
+        .p_invecs = psa_req->in_vec,
+        .p_outvecs = psa_req->out_vec,
     };
 
     VERBOSE_UNPRIV_RAW("[RSE-COMMS] Received message\n");
-    VERBOSE_UNPRIV_RAW("protocol_ver=%d\n", req->protocol_ver);
+    VERBOSE_UNPRIV_RAW("protocol_ver=%d\n", req->protocol_version);
     VERBOSE_UNPRIV_RAW("seq_num=%d\n", req->seq_num);
-    VERBOSE_UNPRIV_RAW("handle=0x%x\n", req->handle);
-    VERBOSE_UNPRIV_RAW("type=%d\n", req->type);
-    VERBOSE_UNPRIV_RAW("in_len=%d\n", req->in_len);
-    VERBOSE_UNPRIV_RAW("out_len=%d\n", req->out_len);
-    if (req->in_len > 0) {
-        VERBOSE_UNPRIV_RAW("in_vec[0].len=%d\n", req->in_vec[0].len);
+    VERBOSE_UNPRIV_RAW("handle=0x%x\n", psa_req->handle);
+    VERBOSE_UNPRIV_RAW("type=%d\n", psa_req->type);
+    VERBOSE_UNPRIV_RAW("in_len=%d\n", psa_req->in_len);
+    VERBOSE_UNPRIV_RAW("out_len=%d\n", psa_req->out_len);
+    if (psa_req->in_len > 0) {
+        VERBOSE_UNPRIV_RAW("in_vec[0].len=%d\n", psa_req->in_vec[0].len);
     }
-    if (req->in_len > 1) {
-        VERBOSE_UNPRIV_RAW("in_vec[1].len=%d\n", req->in_vec[1].len);
+    if (psa_req->in_len > 1) {
+        VERBOSE_UNPRIV_RAW("in_vec[1].len=%d\n", psa_req->in_vec[1].len);
     }
-    if (req->in_len > 2) {
-        VERBOSE_UNPRIV_RAW("in_vec[2].len=%d\n", req->in_vec[2].len);
+    if (psa_req->in_len > 2) {
+        VERBOSE_UNPRIV_RAW("in_vec[2].len=%d\n", psa_req->in_vec[2].len);
     }
-    if (req->in_len > 3) {
-        VERBOSE_UNPRIV_RAW("in_vec[3].len=%d\n", req->in_vec[3].len);
+    if (psa_req->in_len > 3) {
+        VERBOSE_UNPRIV_RAW("in_vec[3].len=%d\n", psa_req->in_vec[3].len);
     }
-    if (req->out_len > 0) {
-        VERBOSE_UNPRIV_RAW("out_vec[0].len=%d\n", req->out_vec[0].len);
+    if (psa_req->out_len > 0) {
+        VERBOSE_UNPRIV_RAW("out_vec[0].len=%d\n", psa_req->out_vec[0].len);
     }
-    if (req->out_len > 1) {
-        VERBOSE_UNPRIV_RAW("out_vec[1].len=%d\n", req->out_vec[1].len);
+    if (psa_req->out_len > 1) {
+        VERBOSE_UNPRIV_RAW("out_vec[1].len=%d\n", psa_req->out_vec[1].len);
     }
-    if (req->out_len > 2) {
-        VERBOSE_UNPRIV_RAW("out_vec[2].len=%d\n", req->out_vec[2].len);
+    if (psa_req->out_len > 2) {
+        VERBOSE_UNPRIV_RAW("out_vec[2].len=%d\n", psa_req->out_vec[2].len);
     }
-    if (req->out_len > 3) {
-        VERBOSE_UNPRIV_RAW("out_vec[3].len=%d\n", req->out_vec[3].len);
+    if (psa_req->out_len > 3) {
+        VERBOSE_UNPRIV_RAW("out_vec[3].len=%d\n", psa_req->out_vec[3].len);
     }
 
-    plat_err = comms_permissions_service_check(req->handle,
-                                               req->in_vec,
-                                               req->in_len,
-                                               req->type);
+    plat_err = comms_permissions_service_check(psa_req->handle, psa_req->in_vec, psa_req->in_len,
+                                               psa_req->type);
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {
         ERROR_UNPRIV_RAW("[RSE-COMMS] Call not permitted\n");
         return PSA_ERROR_NOT_PERMITTED;
     }
 
-    plat_err = tfm_multi_core_hal_client_id_translate(req->mhu_sender_dev,
-                                                      -1 * (int32_t)(req->client_id),
-                                                      &params.ns_client_id_stateless);
+    plat_err = tfm_multi_core_hal_client_id_translate(
+        mhu_sender_dev, -1 * (int32_t)(req->client_id), &params.ns_client_id_stateless);
     if (plat_err != SPM_SUCCESS) {
         ERROR_UNPRIV_RAW("[RSE-COMMS] Invalid client_id: 0x%x\n",
                     (uint32_t)(req->client_id));
         return PSA_ERROR_INVALID_ARGUMENT;
     }
 
-    return tfm_rpc_psa_call(req->handle,
-                            PARAM_PACK(req->type,
-                                       req->in_len,
-                                       req->out_len),
-                            &params,
+    return tfm_rpc_psa_call(psa_req->handle,
+                            PARAM_PACK(psa_req->type, psa_req->in_len, psa_req->out_len), &params,
                             req);
 }
 
 static void rse_comms_reply(const void *owner, int32_t ret)
 {
-    struct client_request_t *req = (struct client_request_t *)owner;
+    struct rse_comms_msg_def_t *req = (struct rse_comms_msg_def_t *)owner;
+    struct rse_comms_psa_msg_def_t *psa_req = &req->psa;
 
     req->return_val = ret;
+    req->is_reply = true;
 
     VERBOSE_UNPRIV_RAW("[RSE-COMMS] Sending reply\n");
-    VERBOSE_UNPRIV_RAW("protocol_ver=%d\n", req->protocol_ver);
+    VERBOSE_UNPRIV_RAW("protocol_ver=%d\n", req->protocol_version);
     VERBOSE_UNPRIV_RAW("seq_num=%d\n", req->seq_num);
     VERBOSE_UNPRIV_RAW("client_id=%d\n", req->client_id);
     VERBOSE_UNPRIV_RAW("return_val=%d\n", req->return_val);
-    VERBOSE_UNPRIV_RAW("out_vec[0].len=%d\n", req->out_vec[0].len);
-    VERBOSE_UNPRIV_RAW("out_vec[1].len=%d\n", req->out_vec[1].len);
-    VERBOSE_UNPRIV_RAW("out_vec[2].len=%d\n", req->out_vec[2].len);
-    VERBOSE_UNPRIV_RAW("out_vec[3].len=%d\n", req->out_vec[3].len);
+    VERBOSE_UNPRIV_RAW("out_vec[0].len=%d\n", psa_req->out_vec[0].len);
+    VERBOSE_UNPRIV_RAW("out_vec[1].len=%d\n", psa_req->out_vec[1].len);
+    VERBOSE_UNPRIV_RAW("out_vec[2].len=%d\n", psa_req->out_vec[2].len);
+    VERBOSE_UNPRIV_RAW("out_vec[3].len=%d\n", psa_req->out_vec[3].len);
 
     if (tfm_multi_core_hal_reply(req) != TFM_PLAT_ERR_SUCCESS) {
         VERBOSE_UNPRIV_RAW("[RSE-COMMS] Sending reply failed!\n");
@@ -115,7 +114,7 @@ static void rse_comms_handle_req(void)
 {
     psa_status_t status;
     void *queue_entry;
-    struct client_request_t *req;
+    struct rse_comms_msg_def_t *req;
 
     /* FIXME: consider memory limitations that may prevent dispatching all
      * messages in one go.
