@@ -48,6 +48,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b7b0518_91254826",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-18T14:22:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c5f00626_a57476dc",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 11
+      },
+      "revId": "6defc30aa15e7e86ff39f1c49c3ef54f619aba70",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81f0dc7b_923a4776",
@@ -109,6 +133,30 @@
       "side": 1,
       "message": "Pulling it in is actually quite a big change - the DMA driver isn\u0027t exactly lightweight and it\u0027d need a bunch of platform setup files. Since we\u0027re just polling a couple of registers, best to leave it like this I think",
       "parentUuid": "c660a7fd_6933b22f",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 100
+      },
+      "revId": "6defc30aa15e7e86ff39f1c49c3ef54f619aba70",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6937a4f9_a9176acc",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bl1_1_provisioning.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-18T14:22:51Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "20ea5ebe_7b2850e6",
       "range": {
         "startLine": 58,
         "startChar": 4,
