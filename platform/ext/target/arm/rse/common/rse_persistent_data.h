@@ -20,12 +20,20 @@
 
 #define RSE_PERSISTENT_DATA ((struct rse_persistent_data *)PERSISTENT_DATA_BASE)
 
+/*
+ * Magic value used to check if the persistent region is initialized.
+ *
+ * This can also be used to avoid versioning issues. If a change is made to the
+ * struct that would break compatibility with older ROMs then the magic value
+ * can be changed to make it clear that it is no longer compatible with old
+ * ROMs.
+ */
+#define RSE_PERSISTENT_DATA_MAGIC 0xDA1ABA5E
+
 /* Data in this struct is expected to persist over multiple RSE cold resets */
 struct rse_persistent_data {
     /* Data in this part of the struct is used by ROM */
     struct rse_bl1_persistent_data {
-        /* Used to verify that the data has been initialized as expected */
-        uint32_t initialized_magic;
         /* Provisioning blob buffer pointer */
         uint32_t *provisioning_blob_buf;
         size_t provisioning_blob_buf_size;
