@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79d16fed_d64dc197",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-07-18T12:05:53Z",
+      "side": 1,
+      "message": "I\u0027ll add a note to the commit message about how it was generated - quite a bit of it is hand-edited though.",
+      "parentUuid": "fe188eea_6878462a",
+      "revId": "a2ba9807381371a892baf24cac4396ccd7d17590",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0cd93fd_2605eccb",
@@ -35,6 +53,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f55465b9_27932a4f",
+        "filename": "platform/ext/target/arm/rse/common/bl1/boot_hal_bl1_1.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-07-18T12:05:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0cd93fd_2605eccb",
+      "revId": "a2ba9807381371a892baf24cac4396ccd7d17590",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6898d92a_5c4afd2f",
@@ -48,6 +84,30 @@
       "writtenOn": "2025-07-17T18:17:37Z",
       "side": 1,
       "message": "Can these be `static`",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 0
+      },
+      "revId": "a2ba9807381371a892baf24cac4396ccd7d17590",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "945e5b39_bca035fa",
+        "filename": "platform/ext/target/arm/rse/common/device/source/startup_rse_bl1_1.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-07-18T12:05:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6898d92a_5c4afd2f",
       "range": {
         "startLine": 197,
         "startChar": 0,
@@ -94,6 +154,48 @@
       "writtenOn": "2025-07-18T10:39:47Z",
       "side": 1,
       "message": "I suggest we defined MACROs for base offsets to understand better what we are doing.",
+      "revId": "a2ba9807381371a892baf24cac4396ccd7d17590",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afaf1fe6_cf049bff",
+        "filename": "platform/ext/target/arm/rse/common/device/source/startup_rse_bl1_1.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-07-18T12:05:53Z",
+      "side": 1,
+      "message": "I think while this is a bit verbose, it\u0027s also pretty recognisable that we\u0027re doing a register write this way. I find that sometimes having macros can obscure what is actually happening.",
+      "parentUuid": "8f29baf4_be6189ba",
+      "range": {
+        "startLine": 203,
+        "startChar": 4,
+        "endLine": 203,
+        "endChar": 48
+      },
+      "revId": "a2ba9807381371a892baf24cac4396ccd7d17590",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fa87554_627a713d",
+        "filename": "platform/ext/target/arm/rse/common/device/source/startup_rse_bl1_1.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-07-18T12:05:53Z",
+      "side": 1,
+      "message": "I think no matter what we do, many parts of this file will be obscure, which is fine because we don\u0027t anticipate it being edited (hopefully ever again). I think this is roughly the right level of macro-ing, since this way it\u0027s pretty easy to look up \"0x1c4\" in the CC TRM, it\u0027s actually surprisingly easy to deal with provided you have all the TRMs.",
+      "parentUuid": "b6e68992_77b4519d",
       "revId": "a2ba9807381371a892baf24cac4396ccd7d17590",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
