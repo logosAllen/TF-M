@@ -134,3 +134,9 @@ tfm_plat_increment_nv_counter
 rse_count_zero_bits
 rse_get_routing_tables
 rse_get_rse_id
+rse_comms_init
+rse_comms_send_msg
+rse_comms_send_reply
+rse_comms_wait_msg
+rse_comms_receive_msg
+rse_comms_receive_reply
