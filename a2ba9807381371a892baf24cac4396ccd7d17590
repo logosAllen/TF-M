@@ -198,6 +198,30 @@
       "parentUuid": "b6e68992_77b4519d",
       "revId": "a2ba9807381371a892baf24cac4396ccd7d17590",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d95be722_a915d078",
+        "filename": "platform/ext/target/arm/rse/common/device/source/startup_rse_bl1_1.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-18T12:32:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "afaf1fe6_cf049bff",
+      "range": {
+        "startLine": 203,
+        "startChar": 4,
+        "endLine": 203,
+        "endChar": 48
+      },
+      "revId": "a2ba9807381371a892baf24cac4396ccd7d17590",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
