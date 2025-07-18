@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4544994_446a07b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2025-07-18T11:28:42Z",
+      "side": 1,
+      "message": "To support PSA delta certification for the LTS version, we plan to backport only the vulnerability fixes from MCUBoot v2.2.0, while retaining the original version.",
+      "revId": "241da3c122a4df3b3e9e9593392ce43423a6eecd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
