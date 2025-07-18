@@ -195,17 +195,15 @@ extern const VECTOR_TABLE_Type __VECTOR_TABLE[];
 #pragma GCC diagnostic pop
 #endif
 
-static uint32_t dma_channel_amount;
-
 #ifdef RSE_ENABLE_TRAM
 static uint32_t tram_key_prefill_value;
-static uint32_t tram_key_erase_value;
 static uint32_t tram_erase_value;
 static uint32_t tram_key[8];
-static uint32_t idx;
 
 static inline void __attribute__ ((always_inline)) setup_tram_encryption(void)
 {
+    register uint32_t tram_key_erase_value;
+
     /* Set up cryptocell TRNG */
     *(volatile uint32_t *)(CC3XX_BASE_S + 0x1c4) = 0x00000001;
     *(volatile uint32_t *)(CC3XX_BASE_S + 0x140) = 0x00000001;
@@ -224,7 +222,7 @@ static inline void __attribute__ ((always_inline)) setup_tram_encryption(void)
 
     /* Randomly initialize the TRAM key words */
     tram_key_prefill_value = *((volatile uint32_t *)(CC3XX_BASE_S + 0x114));
-    for (idx = 0; idx < 7; idx++) {
+    for (register uint32_t idx = 0; idx < 7; idx++) {
         tram_key[idx] = tram_key_prefill_value;
     }
 
@@ -245,7 +243,7 @@ static inline void __attribute__ ((always_inline)) setup_tram_encryption(void)
     tram_key[7] = *((volatile uint32_t *)(CC3XX_BASE_S + 0x120));
 
     /* Write the TRAM keyslot */
-    for (idx = 0; idx < 8; idx ++) {
+    for (register uint32_t idx = 0; idx < 8; idx ++) {
         *(volatile uint32_t *)(KMU_BASE_S + 0x210 + idx * sizeof(uint32_t)) = tram_key[idx];
     }
 
@@ -254,12 +252,12 @@ static inline void __attribute__ ((always_inline)) setup_tram_encryption(void)
     *(volatile uint32_t *)(KMU_BASE_S + 0x04c) = 0x00d60100;
 
     /* Set the TRAM key */
-    for (idx = 0; idx < 8; idx ++) {
+    for (register uint32_t idx = 0; idx < 8; idx ++) {
         *(volatile uint32_t *)(TRAM_BASE_S + 0x008 + idx * sizeof(uint32_t)) = tram_key[idx];
     }
 
     /* Erase the TRAM key */
-    for (idx = 0; idx < 7; idx++) {
+    for (register uint32_t idx = 0; idx < 7; idx++) {
         tram_key[idx] = tram_key_erase_value;
     }
 
@@ -270,12 +268,12 @@ static inline void __attribute__ ((always_inline)) setup_tram_encryption(void)
     tram_erase_value = *((volatile uint32_t *)(CC3XX_BASE_S + 0x124));
 
     /* Work out how many DMA channels exist */
-    dma_channel_amount = (*((volatile uint32_t *)(DMA_350_BASE_S + 0xfb0)) >> 4 & 0xF) + 1;
+    register uint32_t dma_channel_amount = (*((volatile uint32_t *)(DMA_350_BASE_S + 0xfb0)) >> 4 & 0xF) + 1;
 
     /* Configure all DMA channels to wipe the DTCM with the random value in
      * parallel.
      */
-    for (int idx = 0; idx < dma_channel_amount; idx++) {
+    for (register uint32_t idx = 0; idx < dma_channel_amount; idx++) {
         *(volatile uint32_t *)(DMA_350_BASE_S + 0x1000 + 0x100 * idx + 0x038) = tram_erase_value;
         *(volatile uint32_t *)(DMA_350_BASE_S + 0x1000 + 0x100 * idx + 0x02c) = 0x000F0044;
         *(volatile uint32_t *)(DMA_350_BASE_S + 0x1000 + 0x100 * idx + 0x018) =
@@ -292,7 +290,7 @@ static inline void __attribute__ ((always_inline)) setup_tram_encryption(void)
     }
 
     /* Wait for all the DMA channels to finish */
-    for (int idx = 0; idx < dma_channel_amount; idx++) {
+    for (register uint32_t idx = 0; idx < dma_channel_amount; idx++) {
         while ((*((volatile uint32_t *)(DMA_350_BASE_S + 0x1000 + 0x100 * idx + 0x000)) & 0x1) != 0) {}
     }
 
@@ -302,10 +300,44 @@ static inline void __attribute__ ((always_inline)) setup_tram_encryption(void)
 };
 #endif /* RSE_ENABLE_TRAM */
 
+static inline void __attribute__ ((always_inline)) erase_vm0_and_vm1(void)
+{
+    register uint32_t vm_erase_size;
+
+    if (*(volatile uint32_t *)(RSE_SYSCTRL_BASE_S + 0x10c) != RSE_PERSISTENT_DATA_MAGIC) {
+        vm_erase_size = ((VM0_SIZE + VM1_SIZE) / sizeof(uint64_t));
+    } else {
+        vm_erase_size = ((VM0_SIZE + VM1_SIZE - RETAINED_RAM_SIZE) / sizeof(uint64_t));
+    }
+
+    if (vm_erase_size == 0) {
+        return;
+    }
+
+    register uint32_t dma_channel_amount = (*((volatile uint32_t *)(DMA_350_BASE_S + 0xfb0)) >> 4 & 0xF) + 1;
+
+    /* Start the VM erase in the background */
+    for (register uint32_t idx = 0; idx < dma_channel_amount; idx++) {
+        *(volatile uint32_t *)(DMA_350_BASE_S + 0x1000 + 0x100 * idx + 0x038) = 0x00000000;
+        *(volatile uint32_t *)(DMA_350_BASE_S + 0x1000 + 0x100 * idx + 0x02c) = 0x000F0044;
+        *(volatile uint32_t *)(DMA_350_BASE_S + 0x1000 + 0x100 * idx + 0x018) =
+            VM0_BASE_S + (vm_erase_size / dma_channel_amount * idx);
+
+        *(volatile uint32_t *)(DMA_350_BASE_S + 0x1000 + 0x100 * idx + 0x030) = 0x00010000;
+        *(volatile uint32_t *)(DMA_350_BASE_S + 0x1000 + 0x100 * idx + 0x020) =
+            (vm_erase_size / sizeof(uint64_t) / dma_channel_amount) << 16;
+
+        *(volatile uint32_t *)(DMA_350_BASE_S + 0x1000 + 0x100 * idx + 0x024) = 0x00000000;
+        *(volatile uint32_t *)(DMA_350_BASE_S + 0x1000 + 0x100 * idx + 0x00c) = 0x1200603;
+        *(volatile uint32_t *)(DMA_350_BASE_S + 0x1000 + 0x100 * idx + 0x008) = 0x00000000;
+        *(volatile uint32_t *)(DMA_350_BASE_S + 0x1000 + 0x100 * idx + 0x000) = 0x00000001;
+    }
+}
+
 /*----------------------------------------------------------------------------
   Reset Handler called on controller reset
  *----------------------------------------------------------------------------*/
-void Reset_Handler(void)
+void __NO_RETURN Reset_Handler(void)
 {
 #ifdef RSE_SUPPORT_ROM_LIB_RELOCATION
     /*
@@ -315,10 +347,6 @@ void Reset_Handler(void)
     __asm volatile("ldr    r9, =__etext \n");
 #endif /* RSE_SUPPORT_ROM_LIB_RELOCATION */
 
-    /* Enable caching, particularly to avoid ECC errors in VM0/1 */
-    SCB_EnableICache();
-    SCB_EnableDCache();
-
     /* Disable No-Write Allocate mode for the DCache to avoid DCache being
      * bypassed when streaming mode is detected, e.g. during memset()
      */
@@ -327,6 +355,8 @@ void Reset_Handler(void)
 #ifdef RSE_ENABLE_TRAM
     setup_tram_encryption();
 #endif /* RSE_ENABLE_TRAM */
+
+    erase_vm0_and_vm1();
 
     __set_MSPLIM((uint32_t)(&__STACK_LIMIT));
 
