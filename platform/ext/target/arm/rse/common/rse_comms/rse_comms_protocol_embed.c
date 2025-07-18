@@ -11,6 +11,14 @@
 
 #include "tfm_psa_call_pack.h"
 
+enum tfm_plat_err_t rse_protocol_embed_serialize_msg(struct rse_comms_msg_def_t *req,
+                                                     struct rse_psa_embed_msg_t *msg,
+                                                     size_t *msg_size)
+{
+    /* TODO: Support sending PSA embedded messages */
+    return TFM_PLAT_ERR_UNSUPPORTED;
+}
+
 enum tfm_plat_err_t rse_protocol_embed_deserialize_msg(struct rse_comms_msg_def_t *req,
                                                        struct rse_psa_embed_msg_t *msg)
 {
@@ -83,6 +91,13 @@ enum tfm_plat_err_t rse_protocol_embed_serialize_reply(struct rse_comms_msg_def_
     *reply_size = sizeof(*reply) + payload_size;
 
     return TFM_PLAT_ERR_SUCCESS;
+}
+
+enum tfm_plat_err_t rse_protocol_embed_deserialize_reply(struct rse_comms_msg_def_t *req,
+                                                         struct rse_psa_embed_reply_t *reply)
+{
+    /* TODO: Support receiving PSA embedded messages */
+    return TFM_PLAT_ERR_UNSUPPORTED;
 }
 
 enum tfm_plat_err_t rse_protocol_embed_error(struct rse_comms_msg_def_t *req)

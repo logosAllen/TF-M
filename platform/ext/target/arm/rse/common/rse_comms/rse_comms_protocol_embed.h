@@ -16,12 +16,19 @@
 extern "C" {
 #endif
 
+enum tfm_plat_err_t rse_protocol_embed_serialize_msg(struct rse_comms_msg_def_t *req,
+                                                     struct rse_psa_embed_msg_t *msg,
+                                                     size_t *msg_size);
+
 enum tfm_plat_err_t rse_protocol_embed_deserialize_msg(struct rse_comms_msg_def_t *req,
                                                        struct rse_psa_embed_msg_t *msg);
 
 enum tfm_plat_err_t rse_protocol_embed_serialize_reply(struct rse_comms_msg_def_t *req,
                                                        struct rse_psa_embed_reply_t *reply,
                                                        size_t *reply_size);
+
+enum tfm_plat_err_t rse_protocol_embed_deserialize_reply(struct rse_comms_msg_def_t *req,
+                                                         struct rse_psa_embed_reply_t *reply);
 
 enum tfm_plat_err_t rse_protocol_embed_error(struct rse_comms_msg_def_t *req);
 
