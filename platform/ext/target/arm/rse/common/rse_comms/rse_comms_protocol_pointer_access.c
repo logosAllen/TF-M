@@ -11,6 +11,13 @@
 #include "rse_comms_permissions_hal.h"
 #include "rse_comms_link_hal.h"
 
+enum tfm_plat_err_t rse_protocol_pointer_access_serialize_msg(
+    struct rse_comms_msg_def_t *req, struct rse_psa_pointer_access_msg_t *msg, size_t *msg_size)
+{
+    /* TODO: Support sending PSA pointer access messages */
+    return TFM_PLAT_ERR_UNSUPPORTED;
+}
+
 enum tfm_plat_err_t
 rse_protocol_pointer_access_deserialize_msg(struct rse_comms_msg_def_t *req,
                                             struct rse_psa_pointer_access_msg_t *msg)
@@ -110,6 +117,14 @@ rse_protocol_pointer_access_serialize_reply(struct rse_comms_msg_def_t *req,
     comms_atu_free_regions(psa_req->pointer_access.atu_regions);
 
     return TFM_PLAT_ERR_SUCCESS;
+}
+
+enum tfm_plat_err_t
+rse_protocol_pointer_access_deserialize_reply(struct rse_comms_msg_def_t *req,
+                                              struct rse_psa_pointer_access_reply_t *reply)
+{
+    /* TODO: Support receiving PSA pointer access messages */
+    return TFM_PLAT_ERR_UNSUPPORTED;
 }
 
 enum tfm_plat_err_t rse_protocol_pointer_access_error(struct rse_comms_msg_def_t *req)

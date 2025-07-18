@@ -17,6 +17,19 @@ extern "C" {
 #endif
 
 /**
+ * \brief Serializes a rse_comms_msg_def_t into a rse_msg_t.
+ *
+ * \param[in]  req       The rse_comms_msg_def_t to serialize data from.
+ * \param[out] msg       The msg to fill
+ * \param[out] msg_size  The size of the msg that was filled.
+ *
+ * \retval TFM_PLAT_ERR_SUCCESS  Operation succeeded.
+ * \retval Other return code     Operation failed with an error code.
+ */
+enum tfm_plat_err_t rse_protocol_serialize_msg(struct rse_comms_msg_def_t *req,
+                                               struct rse_msg_t *msg, size_t *msg_size);
+
+/**
  * \brief Convert a serialized message to a rse_comms_msg_def_t.
  *
  * \param[out] req               The rse_comms_msg_def_t to fill.
@@ -44,6 +57,19 @@ enum tfm_plat_err_t rse_protocol_deserialize_msg(struct rse_comms_msg_def_t *req
  */
 enum tfm_plat_err_t rse_protocol_serialize_reply(struct rse_comms_msg_def_t *req,
                                                  struct rse_reply_t *reply, size_t *reply_size);
+
+/**
+ * \brief Deserializes a serialized reply into a rse_comms_msg_def_t.
+ *
+ * \param[out] req        The rse_comms_msg_def_t to fill.
+ * \param[in]  reply      The serialized reply to extract data from.
+ * \param[in]  reply_len  The size of the reply
+ *
+ * \retval TFM_PLAT_ERR_SUCCESS  Operation succeeded.
+ * \retval Other return code     Operation failed with an error code.
+ */
+enum tfm_plat_err_t rse_protocol_deserialize_reply(struct rse_comms_msg_def_t *req,
+                                                   struct rse_reply_t *reply, size_t reply_len);
 
 /**
  * \brief Create a serialised error reply from a header and an error code.

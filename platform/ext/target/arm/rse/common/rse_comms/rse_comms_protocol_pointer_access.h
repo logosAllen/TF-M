@@ -16,6 +16,9 @@
 extern "C" {
 #endif
 
+enum tfm_plat_err_t rse_protocol_pointer_access_serialize_msg(
+    struct rse_comms_msg_def_t *req, struct rse_psa_pointer_access_msg_t *msg, size_t *msg_size);
+
 enum tfm_plat_err_t
 rse_protocol_pointer_access_deserialize_msg(struct rse_comms_msg_def_t *req,
                                             struct rse_psa_pointer_access_msg_t *msg);
@@ -24,6 +27,10 @@ enum tfm_plat_err_t
 rse_protocol_pointer_access_serialize_reply(struct rse_comms_msg_def_t *req,
                                             struct rse_psa_pointer_access_reply_t *reply,
                                             size_t *reply_size);
+
+enum tfm_plat_err_t
+rse_protocol_pointer_access_deserialize_reply(struct rse_comms_msg_def_t *req,
+                                              struct rse_psa_pointer_access_reply_t *reply);
 
 enum tfm_plat_err_t rse_protocol_pointer_access_error(struct rse_comms_msg_def_t *req);
 
