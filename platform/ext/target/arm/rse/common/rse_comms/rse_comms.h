@@ -136,6 +136,50 @@ struct rse_comms_msg_def_t {
     };
 };
 
+/**
+ * \brief Initializes the RSE communications layer.
+ *
+ * This function sets up the communication infrastructure used by the RSE communications
+ * system, including any underlying hardware or transport mechanisms.
+ *
+ * \return TFM_PLAT_ERR_SUCCESS on successful initialization, or an appropriate error code.
+ */
+enum tfm_plat_err_t rse_comms_init(void);
+
+/**
+ * \brief Sends a message using the RSE communications layer.
+ *
+ * This function transmits a message to a remote node as defined in the provided
+ * message structure.
+ *
+ * \param msg Pointer to a message definition structure containing metadata and payload.
+ * \return TFM_PLAT_ERR_SUCCESS on success, or an appropriate error code.
+ */
+enum tfm_plat_err_t rse_comms_send_msg(struct rse_comms_msg_def_t *msg);
+
+/**
+ * \brief Waits for a message from a specific remote node.
+ *
+ * This function blocks until a message is available from the specified remote node ID.
+ *
+ * \param remote_id The ID of the remote node to wait for a message from.
+ * \return TFM_PLAT_ERR_SUCCESS when a message is available, or an appropriate error code.
+ */
+enum tfm_plat_err_t rse_comms_wait_msg(uint8_t remote_id);
+
+/**
+ * \brief Receives a message from a specific remote node.
+ *
+ * This function retrieves a message sent by the specified remote node and stores it in
+ * the provided message structure. This message can be a new message or a response
+ * to a previously sent message
+ *
+ * \param remote_id The ID of the remote node to receive the message from.
+ * \param[out] msg  Pointer to a message definition structure to populate with the received data.
+ * \return TFM_PLAT_ERR_SUCCESS on successful reception, or an appropriate error code.
+ */
+enum tfm_plat_err_t rse_comms_receive_msg(uint8_t remote_id, struct rse_comms_msg_def_t *msg);
+
 #ifdef __cplusplus
 }
 #endif
