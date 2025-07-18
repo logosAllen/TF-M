@@ -188,6 +188,30 @@
       },
       "revId": "6defc30aa15e7e86ff39f1c49c3ef54f619aba70",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85726058_edec0911",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bl1_1_provisioning.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-07-18T16:00:46Z",
+      "side": 1,
+      "message": "I\u0027ve moved them to here, since it avoids a potential issue where the cache loads data before the erase is finished",
+      "parentUuid": "ef920d4c_6d09cb4c",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 23
+      },
+      "revId": "6defc30aa15e7e86ff39f1c49c3ef54f619aba70",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
