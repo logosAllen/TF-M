@@ -16,6 +16,29 @@
       "message": "Consider moving this within the #ifndef as in get_disabled_mask()",
       "revId": "4d70daec615dd4ac3d70198a9ba1182ab01d7fad",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4463612_696ce9a9",
+        "filename": "platform/ext/target/arm/rse/common/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-07-18T21:16:33Z",
+      "side": 1,
+      "message": "Why do we want to make it configurable? I assume that is because the parity choice is (if required and for how many bits) is a choice based on how RSE is integrated into platforms, and not mandated by LCM?",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 30
+      },
+      "revId": "4d70daec615dd4ac3d70198a9ba1182ab01d7fad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
