@@ -23,57 +23,28 @@
  * if functions not being reentrant becomes a problem.
  */
 static __ALIGNED(4) uint8_t msg[sizeof(struct rse_msg_t) + RSE_COMMS_PSA_EMBED_PAYLOAD_MAX_SIZE];
-static __ALIGNED(4) uint8_t reply[sizeof(struct rse_reply_t) + RSE_COMMS_PSA_EMBED_PAYLOAD_MAX_SIZE];
 
 TFM_POOL_DECLARE(req_pool, sizeof(struct rse_comms_msg_def_t), RSE_COMMS_MAX_CONCURRENT_REQ);
 
-static enum tfm_plat_err_t initialize_mhu(void)
+static enum tfm_plat_err_t handle_receive_error(void *mhu_sender_dev,
+                                                struct rse_comms_msg_def_t *req, uint32_t error)
 {
-    enum mhu_error_t err;
+    enum mhu_error_t mhu_err;
+    enum tfm_plat_err_t err;
+    /* Copy the message header so that we can safely reuse the buffer to send the reply */
+    struct rse_comms_header_t header = ((struct rse_msg_t *)msg)->header;
+    size_t reply_size;
 
-    err = mhu_init_sender(&MHU_RSE_TO_AP_MONITOR_DEV);
-    if (err != MHU_ERR_NONE) {
-        ERROR_UNPRIV_RAW("[COMMS] RSE to AP_MONITOR MHU driver init failed: %i\n",
-            err);
-        return TFM_PLAT_ERR_SYSTEM_ERR;
+    err = rse_protocol_serialize_error(req, &header, error, (struct rse_reply_t *)msg, &reply_size);
+    if (err != TFM_PLAT_ERR_SUCCESS) {
+        return err;
     }
 
-    err = mhu_init_receiver(&MHU_AP_MONITOR_TO_RSE_DEV);
-    if (err != MHU_ERR_NONE) {
-        ERROR_UNPRIV_RAW("[COMMS] AP_MONITOR to RSE MHU driver init failed: %i\n",
-            err);
-        return TFM_PLAT_ERR_SYSTEM_ERR;
+    mhu_err = mhu_send_data(mhu_sender_dev, msg, reply_size);
+    if (mhu_err != MHU_ERR_NONE) {
+        return (enum tfm_plat_err_t)mhu_err;
     }
 
-#ifdef MHU_AP_NS_TO_RSE_DEV
-    err = mhu_init_sender(&MHU_RSE_TO_AP_NS_DEV);
-    if (err != MHU_ERR_NONE) {
-        ERROR_UNPRIV_RAW("[COMMS] RSE to AP_NS MHU driver init failed: %i\n", err);
-        return TFM_PLAT_ERR_SYSTEM_ERR;
-    }
-
-    err = mhu_init_receiver(&MHU_AP_NS_TO_RSE_DEV);
-    if (err != MHU_ERR_NONE) {
-        ERROR_UNPRIV_RAW("[COMMS] AP_NS to RSE MHU driver init failed: %i\n", err);
-        return TFM_PLAT_ERR_SYSTEM_ERR;
-    }
-#endif /* MHU_AP_NS_TO_RSE_DEV */
-
-#ifdef MHU_RSE_TO_AP_S_DEV
-    err = mhu_init_sender(&MHU_RSE_TO_AP_S_DEV);
-    if (err != MHU_ERR_NONE) {
-        ERROR_UNPRIV_RAW("[COMMS] RSE to AP_S MHU driver init failed: %i\n", err);
-        return TFM_PLAT_ERR_SYSTEM_ERR;
-    }
-
-    err = mhu_init_receiver(&MHU_AP_S_TO_RSE_DEV);
-    if (err != MHU_ERR_NONE) {
-        ERROR_UNPRIV_RAW("[COMMS] AP_S to RSE MHU driver init failed: %i\n", err);
-        return TFM_PLAT_ERR_SYSTEM_ERR;
-    }
-#endif /* MHU_RSE_TO_AP_S_DEV */
-
-    VERBOSE_UNPRIV_RAW("[COMMS] MHU driver initialized successfully.\n");
     return TFM_PLAT_ERR_SUCCESS;
 }
 
@@ -84,10 +55,8 @@ enum tfm_plat_err_t tfm_multi_core_hal_receive(void *mhu_receiver_dev,
     enum mhu_error_t mhu_err;
     enum tfm_plat_err_t err;
     size_t msg_len = sizeof(msg);
-    size_t reply_size;
 
     memset(&msg, 0, sizeof(msg));
-    memset(&reply, 0, sizeof(reply));
 
     /* Receive complete message */
     mhu_err = mhu_receive_data(mhu_receiver_dev, (uint8_t *)msg, &msg_len);
@@ -128,13 +97,9 @@ enum tfm_plat_err_t tfm_multi_core_hal_receive(void *mhu_receiver_dev,
 
 out_return_err:
     /* Attempt to respond with a failure message */
-    if (rse_protocol_serialize_error(req, &((struct rse_msg_t *)msg)->header,
-                                     PSA_ERROR_CONNECTION_BUSY, (struct rse_reply_t *)reply,
-                                     &reply_size) == TFM_PLAT_ERR_SUCCESS) {
-        mhu_err = mhu_send_data(mhu_sender_dev, (uint8_t *)reply, reply_size);
-        if (mhu_err != MHU_ERR_NONE) {
-            ERROR_UNPRIV_RAW("[COMMS] Cannot send failure message: %i\n", mhu_err);
-        }
+    err = handle_receive_error(mhu_sender_dev, req, PSA_ERROR_CONNECTION_BUSY);
+    if (err != TFM_PLAT_ERR_SUCCESS) {
+        ERROR_UNPRIV_RAW("[COMMS] Cannot send failure message: %i\n", err);
     }
 
     if (req) {
@@ -147,9 +112,6 @@ out_return_err:
 enum tfm_plat_err_t tfm_multi_core_hal_reply(struct rse_comms_msg_def_t *req)
 {
     enum tfm_plat_err_t err;
-    enum mhu_error_t mhu_err;
-    size_t reply_size;
-    void *mhu_sender_dev;
 
     /* This function is called by the mailbox partition with Thread priority, so
      * MHU interrupts must be disabled to prevent concurrent accesses by
@@ -162,19 +124,9 @@ enum tfm_plat_err_t tfm_multi_core_hal_reply(struct rse_comms_msg_def_t *req)
         goto out;
     }
 
-    err = rse_protocol_serialize_reply(req, (struct rse_reply_t *)reply, &reply_size);
+    err = rse_comms_send_msg(req);
     if (err != TFM_PLAT_ERR_SUCCESS) {
-        VERBOSE_UNPRIV_RAW("[COMMS] Serialize reply failed: %i\n", err);
-        goto out_free_req;
-    }
-
-    mhu_sender_dev =
-        (void *)rse_comms_hal_get_send_device(((struct rse_reply_t *)reply)->header.sender_id);
-
-    mhu_err = mhu_send_data(mhu_sender_dev, (uint8_t *)reply, reply_size);
-    if (mhu_err != MHU_ERR_NONE) {
-        VERBOSE_UNPRIV_RAW("[COMMS] MHU send failed: %i\n", mhu_err);
-        err = TFM_PLAT_ERR_SYSTEM_ERR;
+        VERBOSE_UNPRIV_RAW("[COMMS] Sending reply failed: %i\n", err);
         goto out_free_req;
     }
 
@@ -190,6 +142,7 @@ out:
 enum tfm_plat_err_t tfm_multi_core_hal_init(void)
 {
     int32_t spm_err;
+    enum tfm_plat_err_t plat_err;
 
     spm_err = tfm_pool_init(req_pool, POOL_BUFFER_SIZE(req_pool),
                             sizeof(struct rse_comms_msg_def_t), RSE_COMMS_MAX_CONCURRENT_REQ);
@@ -197,5 +150,12 @@ enum tfm_plat_err_t tfm_multi_core_hal_init(void)
         return TFM_PLAT_ERR_SYSTEM_ERR;
     }
 
-    return initialize_mhu();
+    plat_err = rse_comms_init();
+    if (plat_err != TFM_PLAT_ERR_SUCCESS) {
+        return plat_err;
+    }
+
+    VERBOSE_UNPRIV_RAW("[COMMS] RSE comms initialized successfully\n");
+
+    return TFM_PLAT_ERR_SUCCESS;
 }
