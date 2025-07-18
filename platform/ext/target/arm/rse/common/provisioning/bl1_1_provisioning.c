@@ -52,6 +52,19 @@ enum tfm_plat_err_t tfm_plat_provisioning_is_required(bool *provisioning_require
     return TFM_PLAT_ERR_SUCCESS;
 }
 
+void wait_for_vm_erase_to_finish(void)
+{
+    /* Wait for the DMA to finish erasing VM0 and VM1 */
+    uint32_t dma_channel_amount = (*((volatile uint32_t *)(DMA_350_BASE_S + 0xfb0)) >> 4 & 0xF) + 1;
+
+    /* FIXME remove once the FVP is fixed */
+    dma_channel_amount = 1;
+
+    for (int idx = 0; idx < dma_channel_amount; idx++) {
+        while ((*((volatile uint32_t *)(DMA_350_BASE_S + 0x1000 + 0x1000 * idx + 0x000)) & 0x1) != 0) {}
+    }
+}
+
 enum tfm_plat_err_t tfm_plat_provisioning_perform(void)
 {
     INFO("Beginning RSE provisioning\n");
@@ -63,6 +76,8 @@ enum tfm_plat_err_t tfm_plat_provisioning_perform(void)
     struct provisioning_message_handler_config config = {
         .blob_handler = &default_blob_handler,
     };
+
+    wait_for_vm_erase_to_finish();
 
     struct default_blob_handler_ctx_t ctx = {
         .setup_aes_key = rse_provisioning_setup_aes_key,
