@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5f00626_a57476dc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-07-18T13:42:30Z",
+      "side": 1,
+      "message": "The issue is that the part of the SRAM which will be preserved is allocated to the end of VM1, so we need the blob to be aligned to the end as well, and as far as I know the FVPs can\u0027t end-align data loads",
+      "parentUuid": "8d88fc9d_bcf0b474",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 11
+      },
+      "revId": "6defc30aa15e7e86ff39f1c49c3ef54f619aba70",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "81f0dc7b_923a4776",
         "filename": "platform/ext/target/arm/rse/common/provisioning/bl1_1_provisioning.c",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-18T13:25:20Z",
       "side": 1,
       "message": "Do we have a DMA driver anywhere instead of these direct register writes?",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 100
+      },
+      "revId": "6defc30aa15e7e86ff39f1c49c3ef54f619aba70",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c660a7fd_6933b22f",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bl1_1_provisioning.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-07-18T13:42:30Z",
+      "side": 1,
+      "message": "I wanted to avoid pulling it in, but I guess it\u0027s okay",
+      "parentUuid": "81f0dc7b_923a4776",
       "range": {
         "startLine": 58,
         "startChar": 4,
