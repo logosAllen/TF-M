@@ -20,6 +20,8 @@
 
 #define RSE_PERSISTENT_DATA ((struct rse_persistent_data *)PERSISTENT_DATA_BASE)
 
+#define RSE_PERSISTENT_DATA_MAGIC 0xDA1ABA5E
+
 /* Data in this struct is expected to persist over multiple RSE cold resets */
 struct rse_persistent_data {
     /* Data in this part of the struct is used by ROM */
