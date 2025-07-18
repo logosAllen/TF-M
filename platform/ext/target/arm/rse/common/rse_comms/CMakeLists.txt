@@ -37,3 +37,37 @@ target_link_libraries(platform_s
         tfm_spm
         tfm_sprt
 )
+
+# Currently only used by RSE handshake
+if (RSE_AMOUNT GREATER 1)
+    target_include_directories(platform_bl1_1
+        PUBLIC
+            .
+    )
+
+    target_sources(platform_bl1_1
+        PRIVATE
+            rse_comms_protocol.c
+            rse_comms_protocol_structured.c
+            rse_comms_protocol_doorbell.c
+            rse_comms_link_hal.c
+            rse_comms.c
+    )
+
+    target_compile_definitions(platform_bl1_1
+        PUBLIC
+            RSE_COMMS_PROTOCOL_DOORBELL_ENABLED
+            RSE_COMMS_PROTOCOL_STRUCTURED_MSG_ENABLED
+    )
+
+    target_include_directories(platform_bl1_2
+        PUBLIC
+            .
+    )
+
+    target_compile_definitions(platform_bl1_2
+        PUBLIC
+            RSE_COMMS_PROTOCOL_DOORBELL_ENABLED
+            RSE_COMMS_PROTOCOL_STRUCTURED_MSG_ENABLED
+    )
+endif()

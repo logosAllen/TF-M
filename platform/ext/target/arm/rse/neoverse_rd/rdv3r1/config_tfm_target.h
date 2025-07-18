@@ -40,6 +40,9 @@
 /* Maximum RSE Comms payload size using Embed protocol */
 #define RSE_COMMS_PSA_EMBED_PAYLOAD_MAX_SIZE (0x40 + 0x1000)
 
+/* Maximum RSE Comms payload size using structured protocol */
+#define RSE_COMMS_STRUCTURED_PAYLOAD_MAX_SIZE (0x64)
+
 /* SCMI Comms SCP doorbell IRQ number and handler */
 #define SCP_DOORBELL_IRQ         CMU_MHU4_Receiver_IRQn
 #define SCP_DOORBELL_IRQ_HANDLER CMU_MHU4_Receiver_Handler
