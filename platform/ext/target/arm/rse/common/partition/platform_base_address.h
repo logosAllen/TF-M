@@ -197,6 +197,9 @@
 #define HOST_ACCESS_SIZE                 0x10000000 /* 256 MB */
 #define SIC_MAPPABLE_SIZE                0x01000000 /* 16 MB */
 
+/* The top bytes of VM1 are retained after cold reset */
+#define RETAINED_RAM_SIZE                0x00010000 /* 64 KiB */
+
 /* Defines for Driver MPC's */
 /* VM0 -- 8 MB */
 #define MPC_VM0_RANGE_BASE_NS            (VM0_BASE_NS)
