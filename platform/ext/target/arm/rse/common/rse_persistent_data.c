@@ -9,6 +9,7 @@
 #include <stdbool.h>
 #include <string.h>
 #include "region_defs.h"
+#include "device_definition.h"
 
 /*
  * Magic value used to check if the persistent region is initialized.
@@ -18,17 +19,15 @@
  * can be changed to make it clear that it is no longer compatible with old
  * ROMs.
  */
-#define RSE_PERSISTENT_DATA_MAGIC 0xDA1ABA5E
-
 static bool is_persistent_data_initialized(struct rse_persistent_data *persistent_data)
 {
-    return persistent_data->bl1_data.initialized_magic == RSE_PERSISTENT_DATA_MAGIC;
+    return ((struct rse_sysctrl_t *)RSE_SYSCTRL_BASE_S)->gretreg == RSE_PERSISTENT_DATA_MAGIC;
 }
 
 static void initialize_rse_persistent_data(struct rse_persistent_data *persistent_data)
 {
     memset(persistent_data, 0, sizeof(struct rse_persistent_data));
-    persistent_data->bl1_data.initialized_magic = RSE_PERSISTENT_DATA_MAGIC;
+    ((struct rse_sysctrl_t *)RSE_SYSCTRL_BASE_S)->gretreg = RSE_PERSISTENT_DATA_MAGIC;
 }
 
 void rse_setup_persistent_data(void)

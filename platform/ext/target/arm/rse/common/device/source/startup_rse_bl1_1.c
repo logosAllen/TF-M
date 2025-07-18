@@ -286,6 +286,43 @@ static void __attribute__ ((noinline)) setup_tram_encryption(void) {
 };
 #endif /* RSE_ENABLE_TRAM */
 
+uint32_t vm_erase_size;
+
+static inline void __attribute__ ((always_inline)) erase_vm0_and_vm1(void)
+{
+    if (*(volatile uint32_t *)(RSE_SYSCTRL_BASE_S + 0x10c) != RSE_PERSISTENT_DATA_MAGIC) {
+        vm_erase_size = ((VM0_SIZE + VM1_SIZE) / sizeof(uint64_t));
+    } else {
+        vm_erase_size = ((VM0_SIZE + VM1_SIZE - RETAINED_RAM_SIZE) / sizeof(uint64_t));
+    }
+
+    if (vm_erase_size == 0) {
+        return;
+    }
+
+    dma_channel_amount = (*((volatile uint32_t *)(DMA_350_BASE_S + 0xfb0)) >> 4 & 0xF) + 1;
+
+    /* FIXME remove once the FVP is fixed */
+    dma_channel_amount = 1;
+
+    /* Start the VM erase in the background */
+    for (int idx = 0; idx < dma_channel_amount; idx++) {
+        *(volatile uint32_t *)(DMA_350_BASE_S + 0x1000 + 0x1000 * idx + 0x038) = random_word0;
+        *(volatile uint32_t *)(DMA_350_BASE_S + 0x1000 + 0x1000 * idx + 0x02c) = 0x000F0044;
+        *(volatile uint32_t *)(DMA_350_BASE_S + 0x1000 + 0x1000 * idx + 0x018) =
+            VM0_BASE_S + (vm_erase_size / dma_channel_amount * idx);
+
+        *(volatile uint32_t *)(DMA_350_BASE_S + 0x1000 + 0x1000 * idx + 0x030) = 0x00010000;
+        *(volatile uint32_t *)(DMA_350_BASE_S + 0x1000 + 0x1000 * idx + 0x020) =
+            (vm_erase_size / sizeof(uint64_t) / dma_channel_amount) << 16;
+
+        *(volatile uint32_t *)(DMA_350_BASE_S + 0x1000 + 0x1000 * idx + 0x024) = 0x00000000;
+        *(volatile uint32_t *)(DMA_350_BASE_S + 0x1000 + 0x1000 * idx + 0x00c) = 0x1200603;
+        *(volatile uint32_t *)(DMA_350_BASE_S + 0x1000 + 0x1000 * idx + 0x008) = 0x00000000;
+        *(volatile uint32_t *)(DMA_350_BASE_S + 0x1000 + 0x1000 * idx + 0x000) = 0x00000001;
+    }
+}
+
 /*----------------------------------------------------------------------------
   Reset Handler called on controller reset
  *----------------------------------------------------------------------------*/
@@ -298,10 +335,6 @@ void Reset_Handler(void)
      */
     __asm volatile("ldr    r9, =__etext \n");
 #endif /* RSE_SUPPORT_ROM_LIB_RELOCATION */
-
-    /* Enable caching, particularly to avoid ECC errors in VM0/1 */
-    SCB_EnableICache();
-    SCB_EnableDCache();
 
     /* Disable No-Write Allocate mode for the DCache to avoid DCache being
      * bypassed when streaming mode is detected, e.g. during memset()
@@ -319,6 +352,8 @@ void Reset_Handler(void)
     __set_MSPLIM(0);
     __set_MSP((uint32_t)(&__INITIAL_SP));
 #endif /* RSE_ENABLE_TRAM */
+
+    erase_vm0_and_vm1();
 
     __set_MSPLIM((uint32_t)(&__STACK_LIMIT));
 
