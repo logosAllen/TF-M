@@ -99,6 +99,7 @@ target_sources(platform_bl1_1
         cmsis_drivers/Driver_USART.c
         device/host_device_definition.c
         device/rse_expansion_device_definition.c
+        $<$<BOOL:${TFM_MULTI_CORE_TOPOLOGY}>:${CMAKE_CURRENT_SOURCE_DIR}/rse_comms/rse_comms_get_mhu.c>
 )
 
 target_include_directories(platform_bl1_1_interface

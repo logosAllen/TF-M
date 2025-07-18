@@ -26,8 +26,7 @@
 #include "cc3xx_rng.h"
 #include "cmsis.h"
 #include "dpa_hardened_word_copy.h"
-#include "rse_routing_tables.h"
-#include "rse_get_routing_tables.h"
+#include "rse_comms.h"
 #include "rse_get_rse_id.h"
 
 #include <string.h>
@@ -81,13 +80,34 @@ struct __attribute__((__packed__)) rse_handshake_msg {
     struct rse_handshake_trailer trailer;
 };
 
-static const uint8_t *mhu_device_idxs;
+/* Can use the same buffer for the msg and reply. Specify the buffer size to the largest possible message */
+static __ALIGNED(4) uint8_t
+    rse_comms_buf[(RSE_COMMS_PROTOCOL_STRUCTURED_REPLY_SIZE(RSE_COMMS_CRYPTOGRAPHY_NONE, false) >
+                           RSE_COMMS_PROTOCOL_STRUCTURED_MSG_SIZE(RSE_COMMS_CRYPTOGRAPHY_NONE,
+                                                                  false) ?
+                       RSE_COMMS_PROTOCOL_STRUCTURED_REPLY_SIZE(RSE_COMMS_CRYPTOGRAPHY_NONE, false) :
+                       RSE_COMMS_PROTOCOL_STRUCTURED_MSG_SIZE(RSE_COMMS_CRYPTOGRAPHY_NONE, false)) +
+                  sizeof(struct rse_handshake_msg)];
 
-static inline uint8_t get_rse_mhu_device_idx(uint8_t rse_id)
+static inline struct rse_structured_msg_t *get_structured_msg(struct rse_msg_t *msg)
 {
-    /* Link ID starts from 1 but we need to index the MHU device table starting
-     * from 0 */
-    return mhu_device_idxs[rse_id] - 1;
+    return &msg->cryptography_none.optional_client_id_payload.client_id_not_used.payload.structured;
+}
+
+static inline struct rse_handshake_msg *get_handshake_msg(struct rse_msg_t *msg)
+{
+    return (struct rse_handshake_msg *)get_structured_msg(msg)->payload;
+}
+
+static inline struct rse_structured_reply_t *get_structured_reply(struct rse_reply_t *reply)
+{
+    return &reply->cryptography_none.optional_client_id_payload.client_id_not_used.payload
+                .structured;
+}
+
+static inline struct rse_handshake_msg *get_handshake_reply(struct rse_reply_t *reply)
+{
+    return (struct rse_handshake_msg *)get_structured_reply(reply)->payload;
 }
 
 static enum tfm_plat_err_t header_init(struct rse_handshake_msg *msg,
@@ -216,61 +236,131 @@ static enum tfm_plat_err_t rse_handshake_msg_crypt(cc3xx_aes_direction_t directi
     return TFM_PLAT_ERR_SUCCESS;
 }
 
-static enum tfm_plat_err_t rse_handshake_msg_send(void *mhu_sender_dev,
-                                                  struct rse_handshake_msg *msg,
-                                                  enum rse_handshake_crypt_type crypt)
+static enum tfm_plat_err_t rse_handshake_reply_send(uint8_t remote_id, uint8_t local_id,
+                                                    struct rse_reply_t *reply,
+                                                    enum rse_handshake_crypt_type crypt,
+                                                    uint8_t seq_num, uint32_t error)
 {
     enum tfm_plat_err_t plat_err;
-    enum mhu_error_t mhu_err;
+    struct rse_structured_reply_t *structured_reply = get_structured_reply(reply);
 
-    mhu_err = mhu_init_sender(mhu_sender_dev);
-    if (mhu_err != MHU_ERR_NONE) {
-        return mhu_err;
-    }
-
+    /* TODO: We should be able to use the encryption in the
+     * rse_comms module when that is available, but for now just encrypt the payload */
     if (crypt == RSE_HANDSHAKE_ENCRYPT_MESSAGE) {
-        plat_err = rse_handshake_msg_crypt(CC3XX_AES_DIRECTION_ENCRYPT, msg);
+        plat_err = rse_handshake_msg_crypt(CC3XX_AES_DIRECTION_ENCRYPT,
+                                           (struct rse_handshake_msg *)structured_reply->payload);
         if (plat_err != TFM_PLAT_ERR_SUCCESS) {
             return plat_err;
         }
     }
 
-    mhu_err = mhu_send_data(mhu_sender_dev,
-                            (uint8_t *)msg,
-                            sizeof(struct rse_handshake_msg));
-    if (mhu_err != MHU_ERR_NONE) {
-        return mhu_err;
+    reply->header = (struct rse_comms_header_t){ .metadata = SET_ALL_METADATA_FIELDS(
+                                                     RSE_COMMS_PROTOCOL_STRUCTURED, false,
+                                                     RSE_COMMS_CRYPTOGRAPHY_NONE),
+                                                 .sender_id = remote_id,
+                                                 .receiver_id = local_id,
+                                                 .seq_num = seq_num };
+    reply->cryptography_none.optional_client_id_payload.client_id_not_used.status = error;
+    structured_reply->size = sizeof(struct rse_handshake_msg);
+
+    return rse_comms_send_reply(
+        reply, RSE_COMMS_PROTOCOL_STRUCTURED_REPLY_SIZE(RSE_COMMS_CRYPTOGRAPHY_NONE, false) +
+                   structured_reply->size);
+}
+
+static enum tfm_plat_err_t rse_handshake_msg_send(uint8_t remote_id, uint8_t local_id,
+                                                  struct rse_msg_t *msg,
+                                                  enum rse_handshake_crypt_type crypt,
+                                                  uint8_t seq_num)
+{
+    enum tfm_plat_err_t plat_err;
+    struct rse_structured_msg_t *structured_msg = get_structured_msg(msg);
+
+    /* TODO: We should be able to use the encryption in the
+     * rse_comms module when that is available, but for now just encrypt the payload */
+    if (crypt == RSE_HANDSHAKE_ENCRYPT_MESSAGE) {
+        plat_err = rse_handshake_msg_crypt(CC3XX_AES_DIRECTION_ENCRYPT,
+                                           (struct rse_handshake_msg *)structured_msg->payload);
+        if (plat_err != TFM_PLAT_ERR_SUCCESS) {
+            return plat_err;
+        }
+    }
+
+    msg->header = (struct rse_comms_header_t){ .metadata = SET_ALL_METADATA_FIELDS(
+                                                   RSE_COMMS_PROTOCOL_STRUCTURED, false,
+                                                   RSE_COMMS_CRYPTOGRAPHY_NONE),
+                                               .sender_id = local_id,
+                                               .receiver_id = remote_id,
+                                               .seq_num = seq_num };
+    structured_msg->size = sizeof(struct rse_handshake_msg);
+
+    return rse_comms_send_msg(
+        msg, RSE_COMMS_PROTOCOL_STRUCTURED_MSG_SIZE(RSE_COMMS_CRYPTOGRAPHY_NONE, false) +
+                 structured_msg->size);
+}
+
+static enum tfm_plat_err_t rse_handshake_msg_receive(uint8_t node_id, struct rse_msg_t *msg,
+                                                     size_t buffer_size,
+                                                     enum rse_handshake_crypt_type crypt)
+{
+    enum tfm_plat_err_t plat_err;
+    size_t msg_size;
+    struct rse_structured_msg_t *structured_msg = get_structured_msg(msg);
+
+    plat_err = rse_comms_wait_msg(node_id);
+    if (plat_err != TFM_PLAT_ERR_SUCCESS) {
+        return plat_err;
+    }
+
+    plat_err = rse_comms_receive_msg(node_id, msg, buffer_size, &msg_size);
+    if (plat_err != TFM_PLAT_ERR_SUCCESS) {
+        return plat_err;
+    }
+
+    if (structured_msg->size != sizeof(struct rse_handshake_msg)) {
+        return TFM_PLAT_ERR_RSE_HANDSHAKE_INVALID_MESSAGE;
+    }
+
+    if (crypt == RSE_HANDSHAKE_ENCRYPT_MESSAGE) {
+        plat_err = rse_handshake_msg_crypt(CC3XX_AES_DIRECTION_DECRYPT,
+                                           (struct rse_handshake_msg *)structured_msg->payload);
+        if (plat_err != TFM_PLAT_ERR_SUCCESS) {
+            return plat_err;
+        }
     }
 
     return TFM_PLAT_ERR_SUCCESS;
 }
 
-static enum tfm_plat_err_t rse_handshake_msg_receive(void *mhu_receiver_dev,
-                                                     struct rse_handshake_msg *msg,
-                                                     enum rse_handshake_crypt_type crypt)
+static enum tfm_plat_err_t rse_handshake_reply_receive(uint8_t node_id, struct rse_reply_t *reply,
+                                                       size_t buffer_size,
+                                                       enum rse_handshake_crypt_type crypt)
 {
     enum tfm_plat_err_t plat_err;
-    enum mhu_error_t mhu_err;
-    size_t size;
+    size_t reply_size;
+    struct rse_structured_reply_t *structured_reply = get_structured_reply(reply);
 
-    mhu_err = mhu_init_receiver(mhu_receiver_dev);
-    if (mhu_err != MHU_ERR_NONE) {
-        return mhu_err;
+    plat_err = rse_comms_wait_msg(node_id);
+    if (plat_err != TFM_PLAT_ERR_SUCCESS) {
+        return plat_err;
     }
 
-    mhu_err = mhu_wait_data(mhu_receiver_dev);
-    if (mhu_err != MHU_ERR_NONE) {
-        return mhu_err;
+    plat_err = rse_comms_receive_reply(node_id, reply, buffer_size, &reply_size);
+    if (plat_err != TFM_PLAT_ERR_SUCCESS) {
+        return plat_err;
     }
 
-    size = sizeof(struct rse_handshake_msg);
-    mhu_err = mhu_receive_data(mhu_receiver_dev, (uint8_t*)msg, &size);
-    if (mhu_err != MHU_ERR_NONE) {
-        return mhu_err;
+    if (structured_reply->size != sizeof(struct rse_handshake_msg)) {
+        return TFM_PLAT_ERR_RSE_HANDSHAKE_INVALID_REPLY;
+    }
+
+    if (reply->cryptography_none.optional_client_id_payload.client_id_not_used.status != TFM_PLAT_ERR_SUCCESS) {
+        return reply->cryptography_none.optional_client_id_payload.client_id_not_used.status;
     }
 
     if (crypt == RSE_HANDSHAKE_ENCRYPT_MESSAGE) {
-        plat_err = rse_handshake_msg_crypt(CC3XX_AES_DIRECTION_DECRYPT, msg);
+        plat_err = rse_handshake_msg_crypt(CC3XX_AES_DIRECTION_DECRYPT,
+                                           (struct rse_handshake_msg *)structured_reply->payload);
         if (plat_err != TFM_PLAT_ERR_SUCCESS) {
             return plat_err;
         }
@@ -284,7 +374,10 @@ static enum tfm_plat_err_t calculate_session_key_client(uint32_t rse_id)
     enum tfm_plat_err_t plat_err;
     cc3xx_err_t cc_err;
     uint32_t session_key_iv[SESSION_KEY_IV_WORD_SIZE];
-    struct rse_handshake_msg msg;
+    struct rse_handshake_msg *rse_handshake_msg =
+        get_handshake_msg((struct rse_msg_t *)rse_comms_buf);
+    struct rse_handshake_msg *rse_handshake_reply =
+        get_handshake_reply((struct rse_reply_t *)rse_comms_buf);
 
     /* Calculate our session key */
     cc_err = cc3xx_lowlevel_rng_get_random((uint8_t *)session_key_iv,
@@ -295,33 +388,33 @@ static enum tfm_plat_err_t calculate_session_key_client(uint32_t rse_id)
     }
 
     /* Send our session key IV to the server */
-    plat_err = construct_session_key_msg(&msg, session_key_iv);
+    plat_err = construct_session_key_msg(rse_handshake_msg, session_key_iv);
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {
         return plat_err;
     }
 
-    plat_err =
-        rse_handshake_msg_send(&MHU_RSE_TO_RSE_SENDER_DEVS[get_rse_mhu_device_idx(RSE_SERVER_ID)],
-                               &msg, RSE_HANDSHAKE_DONT_ENCRYPT_MESSAGE);
+    plat_err = rse_handshake_msg_send(RSE_SERVER_ID, rse_id, (struct rse_msg_t *)rse_comms_buf,
+                                      RSE_HANDSHAKE_DONT_ENCRYPT_MESSAGE, 0x0);
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {
         return plat_err;
     }
 
     /* Receive back the session key IVs */
-    plat_err = rse_handshake_msg_receive(
-        &MHU_RSE_TO_RSE_RECEIVER_DEVS[get_rse_mhu_device_idx(RSE_SERVER_ID)], &msg,
-        RSE_HANDSHAKE_DONT_ENCRYPT_MESSAGE);
+    plat_err = rse_handshake_reply_receive(RSE_SERVER_ID, (struct rse_reply_t *)rse_comms_buf,
+                                           sizeof(rse_comms_buf),
+                                           RSE_HANDSHAKE_DONT_ENCRYPT_MESSAGE);
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {
         return plat_err;
     }
 
-    if (msg.header.type != RSE_HANDSHAKE_SESSION_KEY_REPLY) {
+    if (rse_handshake_reply->header.type != RSE_HANDSHAKE_SESSION_KEY_REPLY) {
         return TFM_PLAT_ERR_RSE_HANDSHAKE_CLIENT_SESSION_INVALID_HEADER;
     }
 
     /* Finally construct the session key */
-    plat_err = rse_setup_session_key((uint8_t *)&msg.body.session_key_reply.session_key_ivs,
-                                      SESSION_KEY_IV_SIZE * RSE_AMOUNT);
+    plat_err = rse_setup_session_key(
+        (uint8_t *)rse_handshake_reply->body.session_key_reply.session_key_ivs,
+        SESSION_KEY_IV_SIZE * RSE_AMOUNT);
 
     return plat_err;
 }
@@ -331,7 +424,10 @@ static enum tfm_plat_err_t exchange_vhuk_seeds_client(uint32_t rse_id, uint32_t 
     enum tfm_plat_err_t plat_err;
     cc3xx_err_t cc_err;
     uint32_t vhuk_seed[VHUK_SEED_WORD_SIZE];
-    struct rse_handshake_msg msg;
+    struct rse_handshake_msg *rse_handshake_msg =
+        get_handshake_msg((struct rse_msg_t *)rse_comms_buf);
+    struct rse_handshake_msg *rse_handshake_reply =
+        get_handshake_reply((struct rse_reply_t *)rse_comms_buf);
 
     /* Calculate our VHUK contribution key */
     cc_err = cc3xx_lowlevel_rng_get_random((uint8_t *)vhuk_seed,
@@ -342,31 +438,29 @@ static enum tfm_plat_err_t exchange_vhuk_seeds_client(uint32_t rse_id, uint32_t 
     }
 
     /* Send our VHUK contribution to the server */
-    plat_err = construct_vhuk_msg(&msg, vhuk_seed);
+    plat_err = construct_vhuk_msg(rse_handshake_msg, vhuk_seed);
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {
         return plat_err;
     }
 
-    plat_err =
-        rse_handshake_msg_send(&MHU_RSE_TO_RSE_SENDER_DEVS[get_rse_mhu_device_idx(RSE_SERVER_ID)],
-                               &msg, RSE_HANDSHAKE_ENCRYPT_MESSAGE);
+    plat_err = rse_handshake_msg_send(RSE_SERVER_ID, rse_id, (struct rse_msg_t *)rse_comms_buf,
+                                      RSE_HANDSHAKE_ENCRYPT_MESSAGE, 0x0);
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {
         return plat_err;
     }
 
     /* Receive back the VHUK contributions */
-    plat_err = rse_handshake_msg_receive(
-        &MHU_RSE_TO_RSE_RECEIVER_DEVS[get_rse_mhu_device_idx(RSE_SERVER_ID)], &msg,
-        RSE_HANDSHAKE_ENCRYPT_MESSAGE);
+    plat_err = rse_handshake_reply_receive(RSE_SERVER_ID, (struct rse_reply_t *)rse_comms_buf,
+                                           sizeof(rse_comms_buf), RSE_HANDSHAKE_ENCRYPT_MESSAGE);
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {
         return plat_err;
     }
 
-    if (msg.header.type != RSE_HANDSHAKE_VHUK_REPLY) {
+    if (rse_handshake_reply->header.type != RSE_HANDSHAKE_VHUK_REPLY) {
         return TFM_PLAT_ERR_RSE_HANDSHAKE_CLIENT_VHUK_INVALID_HEADER;
     }
 
-    dpa_hardened_word_copy(vhuk_seeds_buf, msg.body.vhuk_reply.vhuk_contributions,
+    dpa_hardened_word_copy(vhuk_seeds_buf, rse_handshake_reply->body.vhuk_reply.vhuk_contributions,
                            VHUK_SEED_WORD_SIZE * RSE_AMOUNT);
     /* Overwrite our VHUK contribution in the array, in case the sender has
      * overwritten it.
@@ -391,13 +485,24 @@ static enum tfm_plat_err_t rse_handshake_client(uint32_t rse_id, uint32_t *vhuk_
     return plat_err;
 }
 
-static enum tfm_plat_err_t calculate_session_key_server()
+static void server_reply_with_error(uint32_t node_idx, int32_t err)
+{
+    /* All messages require a response but given that we already have an error
+     * ignore any further errors when attempting to send this message */
+    (void)rse_handshake_reply_send(node_idx, RSE_SERVER_ID, (struct rse_reply_t *)rse_comms_buf,
+                                   RSE_HANDSHAKE_DONT_ENCRYPT_MESSAGE, 0x0, err);
+}
+
+static enum tfm_plat_err_t calculate_session_key_server(void)
 {
     enum tfm_plat_err_t plat_err;
     cc3xx_err_t cc_err;
     uint32_t idx;
     uint32_t session_key_ivs[SESSION_KEY_IV_WORD_SIZE * RSE_AMOUNT];
-    struct rse_handshake_msg msg;
+    struct rse_handshake_msg *rse_handshake_msg =
+        get_handshake_msg((struct rse_msg_t *)rse_comms_buf);
+    struct rse_handshake_msg *rse_handshake_reply =
+        get_handshake_reply((struct rse_reply_t *)rse_comms_buf);
 
     /* Calculate the session key for RSE 0 */
     cc_err = cc3xx_lowlevel_rng_get_random((uint8_t *)session_key_ivs,
@@ -413,27 +518,34 @@ static enum tfm_plat_err_t calculate_session_key_server()
             continue;
         }
 
-        memset(&msg, 0, sizeof(msg));
-        plat_err =
-            rse_handshake_msg_receive(&MHU_RSE_TO_RSE_RECEIVER_DEVS[get_rse_mhu_device_idx(idx)],
-                                      &msg, RSE_HANDSHAKE_DONT_ENCRYPT_MESSAGE);
+        memset(rse_handshake_msg, 0, sizeof(*rse_handshake_msg));
+        plat_err = rse_handshake_msg_receive(idx, (struct rse_msg_t *)rse_comms_buf,
+                                             sizeof(rse_comms_buf),
+                                             RSE_HANDSHAKE_DONT_ENCRYPT_MESSAGE);
         if (plat_err != TFM_PLAT_ERR_SUCCESS) {
             return plat_err;
         }
 
-        if (msg.header.type != RSE_HANDSHAKE_SESSION_KEY_MSG) {
+        if (rse_handshake_msg->header.type != RSE_HANDSHAKE_SESSION_KEY_MSG) {
+            server_reply_with_error(idx, plat_err);
             return TFM_PLAT_ERR_RSE_HANDSHAKE_SERVER_SESSION_INVALID_HEADER;
         }
 
         dpa_hardened_word_copy(session_key_ivs + (SESSION_KEY_IV_WORD_SIZE * idx),
-                               msg.body.session_key_msg.session_key_iv,
+                               rse_handshake_msg->body.session_key_msg.session_key_iv,
                                SESSION_KEY_IV_WORD_SIZE);
     }
 
     /* Construct the reply */
-    memset(&msg, 0, sizeof(msg));
-    plat_err = construct_session_key_reply(&msg, session_key_ivs);
+    memset(rse_handshake_reply, 0, sizeof(*rse_handshake_reply));
+    plat_err = construct_session_key_reply(rse_handshake_reply, session_key_ivs);
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {
+        /* Reply to all other RSEs with error */
+        for (idx = 0; idx < RSE_AMOUNT; idx++) {
+            if (idx != RSE_SERVER_ID) {
+                server_reply_with_error(idx, plat_err);
+            }
+        }
         return plat_err;
     }
 
@@ -443,8 +555,8 @@ static enum tfm_plat_err_t calculate_session_key_server()
             continue;
         }
 
-        plat_err = rse_handshake_msg_send(&MHU_RSE_TO_RSE_SENDER_DEVS[get_rse_mhu_device_idx(idx)],
-                                          &msg, RSE_HANDSHAKE_DONT_ENCRYPT_MESSAGE);
+        plat_err = rse_handshake_reply_send(idx, RSE_SERVER_ID, (struct rse_reply_t *)rse_comms_buf,
+                                            RSE_HANDSHAKE_DONT_ENCRYPT_MESSAGE, 0x0, 0x0);
         if (plat_err != TFM_PLAT_ERR_SUCCESS) {
             return plat_err;
         }
@@ -460,7 +572,10 @@ static enum tfm_plat_err_t exchange_vhuk_seeds_server(uint32_t *vhuk_seeds_buf)
 {
     enum tfm_plat_err_t plat_err;
     uint32_t idx;
-    struct rse_handshake_msg msg;
+    struct rse_handshake_msg *rse_handshake_msg =
+        get_handshake_msg((struct rse_msg_t *)rse_comms_buf);
+    struct rse_handshake_msg *rse_handshake_reply =
+        get_handshake_reply((struct rse_reply_t *)rse_comms_buf);
 
     /* Receive all the other vhuk seeds */
     for (idx = 0; idx < RSE_AMOUNT; idx++) {
@@ -468,27 +583,33 @@ static enum tfm_plat_err_t exchange_vhuk_seeds_server(uint32_t *vhuk_seeds_buf)
             continue;
         }
 
-        memset(&msg, 0, sizeof(msg));
-        plat_err =
-            rse_handshake_msg_receive(&MHU_RSE_TO_RSE_RECEIVER_DEVS[get_rse_mhu_device_idx(idx)],
-                                      &msg, RSE_HANDSHAKE_ENCRYPT_MESSAGE);
+        memset(rse_handshake_msg, 0, sizeof(*rse_handshake_msg));
+        plat_err = rse_handshake_msg_receive(idx, (struct rse_msg_t *)rse_comms_buf,
+                                             sizeof(rse_comms_buf), RSE_HANDSHAKE_ENCRYPT_MESSAGE);
         if (plat_err != TFM_PLAT_ERR_SUCCESS) {
             return plat_err;
         }
 
-        if (msg.header.type != RSE_HANDSHAKE_VHUK_MSG) {
+        if (rse_handshake_msg->header.type != RSE_HANDSHAKE_VHUK_MSG) {
+            server_reply_with_error(idx, plat_err);
             return TFM_PLAT_ERR_RSE_HANDSHAKE_SERVER_VHUK_INVALID_HEADER;
         }
 
         dpa_hardened_word_copy(vhuk_seeds_buf + (SESSION_KEY_IV_WORD_SIZE * idx),
-                               msg.body.vhuk_msg.vhuk_contribution,
+                               rse_handshake_msg->body.vhuk_msg.vhuk_contribution,
                                VHUK_SEED_WORD_SIZE);
     }
 
     /* Construct the reply */
-    memset(&msg, 0, sizeof(msg));
-    plat_err = construct_vhuk_reply(&msg, vhuk_seeds_buf);
+    memset(rse_handshake_reply, 0, sizeof(*rse_handshake_reply));
+    plat_err = construct_vhuk_reply(rse_handshake_reply, vhuk_seeds_buf);
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {
+        /* Reply to all other RSEs with error */
+        for (idx = 0; idx < RSE_AMOUNT; idx++) {
+            if (idx != RSE_SERVER_ID) {
+                server_reply_with_error(idx, plat_err);
+            }
+        }
         return plat_err;
     }
 
@@ -498,8 +619,8 @@ static enum tfm_plat_err_t exchange_vhuk_seeds_server(uint32_t *vhuk_seeds_buf)
             continue;
         }
 
-        plat_err = rse_handshake_msg_send(&MHU_RSE_TO_RSE_SENDER_DEVS[get_rse_mhu_device_idx(idx)],
-                                          &msg, RSE_HANDSHAKE_ENCRYPT_MESSAGE);
+        plat_err = rse_handshake_reply_send(idx, RSE_SERVER_ID, (struct rse_reply_t *)rse_comms_buf,
+                                            RSE_HANDSHAKE_ENCRYPT_MESSAGE, 0x0, 0x0);
         if (plat_err != TFM_PLAT_ERR_SUCCESS) {
             return plat_err;
         }
@@ -529,20 +650,16 @@ enum tfm_plat_err_t rse_handshake(uint32_t *vhuk_seeds_buf)
 {
     uint32_t rse_id;
     enum tfm_plat_err_t plat_err;
-    size_t routing_tables_size;
 
     plat_err = rse_get_rse_id(&rse_id);
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {
         return plat_err;
     }
 
-    plat_err = rse_get_routing_tables(&mhu_device_idxs, &routing_tables_size, rse_id);
+    plat_err = rse_comms_init();
     if (plat_err != TFM_PLAT_ERR_SUCCESS) {
         return plat_err;
     }
-
-    /* Routing tables must cover all possible RSEs */
-    assert(routing_tables_size >= RSE_AMOUNT);
 
     if (rse_id == RSE_SERVER_ID) {
 #if RSE_SERVER_ID != 0
