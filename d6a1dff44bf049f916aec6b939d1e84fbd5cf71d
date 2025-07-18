@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16c2c5d3_77570273",
+        "filename": "platform/ext/target/arm/rse/common/device/source/startup_rse_bl1_1.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-18T12:41:28Z",
+      "side": 1,
+      "message": "static?",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 8
+      },
+      "revId": "d6a1dff44bf049f916aec6b939d1e84fbd5cf71d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c52f580c_7b6e7a2b",
+        "filename": "platform/ext/target/arm/rse/common/partition/platform_base_address.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-18T12:41:28Z",
+      "side": 1,
+      "message": "Can we have a check to make sure this is larger than `PERSISTENT_DATA_SIZE + RSE_OTP_EMULATION_SRAM_SIZE`\n\nMight also be better to put this in `region_defs.h`",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 64
+      },
+      "revId": "d6a1dff44bf049f916aec6b939d1e84fbd5cf71d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40fb9235_504459c2",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/bl1_1_provisioning.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-18T12:41:28Z",
+      "side": 1,
+      "message": "static?",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 6
+      },
+      "revId": "d6a1dff44bf049f916aec6b939d1e84fbd5cf71d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e30797bd_52a2595f",
+        "filename": "platform/ext/target/arm/rse/common/rse_persistent_data.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-18T12:41:28Z",
+      "side": 1,
+      "message": "Can remove this field then",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 35
+      },
+      "revId": "d6a1dff44bf049f916aec6b939d1e84fbd5cf71d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
