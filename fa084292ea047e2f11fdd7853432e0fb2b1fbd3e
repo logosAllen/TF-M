@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0714ea0_f5890e11",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-07-21T12:47:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "872a3a2f_b922e2dc",
+      "revId": "fa084292ea047e2f11fdd7853432e0fb2b1fbd3e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47d2698b_8209f9c7",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-21T12:18:55Z",
       "side": 1,
       "message": "Nit: ((operation-\u003eaes.crypted_length % AES_BLOCK_SIZE) \u003e 0)",
+      "revId": "fa084292ea047e2f11fdd7853432e0fb2b1fbd3e",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b272072a_910d4fd0",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-07-21T12:47:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47d2698b_8209f9c7",
       "revId": "fa084292ea047e2f11fdd7853432e0fb2b1fbd3e",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
