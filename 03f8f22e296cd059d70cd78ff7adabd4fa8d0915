@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9aa00cf2_342c605c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-21T14:32:26Z",
+      "side": 1,
+      "message": "Is this copied verbatim? Worth specifying clearing if so",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 14
+      },
+      "revId": "03f8f22e296cd059d70cd78ff7adabd4fa8d0915",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5205ff3f_254329b8",
         "filename": "platform/ext/target/rpi/rp2350/dtpm_spi_wrapper/tpm2_fifo.c",
         "patchSetId": 1
