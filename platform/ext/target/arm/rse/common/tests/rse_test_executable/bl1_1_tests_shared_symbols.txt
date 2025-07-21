@@ -49,3 +49,7 @@ dcsu_handle_tx_response
 dcsu_import_ready
 soc_area_info
 rse_soc_uid_is_generated
+tfm_plat_init_nv_counter
+tfm_plat_read_nv_counter
+tfm_plat_set_nv_counter
+tfm_plat_increment_nv_counter
