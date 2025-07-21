@@ -1,4 +1,22 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d8ea593_4e59177d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-21T15:37:33Z",
+      "side": 1,
+      "message": "Spotted that some platforms (including TC) pass the `CROSS_COMPILE` argument to CMake which causes this check to fail. Can we instead change this check to\n```\nexecute_process(\n        COMMAND ${CMAKE_C_COMPILER} --version\n        OUTPUT_VARIABLE _COMPILER_VERSION\n    )\n```\nTo use the variable we\u0027ve set in CMake",
+      "revId": "cba11dc6d0ff9f62072cab252fa482d7e66ca857",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ],
   "submitRequirementResults": []
 }
