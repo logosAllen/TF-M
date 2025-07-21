@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf1409cd_784481c1",
+        "filename": "platform/ext/driver/tpm_client/tpm2.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-21T14:43:42Z",
+      "side": 1,
+      "message": "These need to be left in brackets, even if removing the `U`",
+      "range": {
+        "startLine": 64,
+        "startChar": 36,
+        "endLine": 64,
+        "endChar": 42
+      },
+      "revId": "d53f7e374d5dcf354875c5d5cc4447b4620a001f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20908a90_9dcbb378",
         "filename": "platform/ext/driver/tpm_client/tpm2.h",
         "patchSetId": 2
