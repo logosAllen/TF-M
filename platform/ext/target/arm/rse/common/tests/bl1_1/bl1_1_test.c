@@ -16,8 +16,6 @@
 #include "test_dcsu_drv.h"
 #endif /* TEST_DCSU_DRV */
 
-#define ARRAY_SIZE(arr) (sizeof(arr)/sizeof((arr)[0]))
-
 static struct conditional_test_t provisioning_tests[] = {
     {
         .any_tp_mode = true,
@@ -216,62 +214,46 @@ static struct conditional_test_t state_transitions[] = {
         .tp_mode = LCM_TP_MODE_VIRGIN,
         .any_lcs = true,
         .any_sp_state = true,
-        .test = {
-            &rse_test_virgin_to_tci_or_pci,
-            "RSE_BL1_1_TRANSITIONING_TO_TCI/PCI",
-            "Provisioning transition from Virgin TP mode to TCI or PCI mode"
-        },
+        .test = { &rse_test_virgin_to_tci_or_pci, "RSE_BL1_1_TRANSITIONING_TO_TCI/PCI",
+                  "Provisioning transition from Virgin TP mode to TCI or PCI mode" },
     },
     {
         .any_tp_mode = true,
         .lcs = LCM_LCS_CM,
         .sp_enabled = LCM_FALSE,
-        .test = {
-            &rse_test_cm_sp_enable,
-            "RSE_BL1_1_TRANSITIONING_TO_CM_SP_ENABLE",
-            "Provisioning transition to CM LCS secure provisioning enable mode"
-        },
+        .test = { &rse_test_cm_sp_enable, "RSE_BL1_1_TRANSITIONING_TO_CM_SP_ENABLE",
+                  "Provisioning transition to CM LCS secure provisioning enable mode" },
     },
     {
         .any_tp_mode = true,
         .lcs = LCM_LCS_CM,
         .sp_enabled = LCM_TRUE,
-        .test = {
-            &rse_test_cm_to_dm,
-            "RSE_BL1_1_TRANSITIONING_TO_DM",
-            "Provisioning transition to DM LCS"
-        },
+        .test = { &rse_test_cm_to_dm, "RSE_BL1_1_TRANSITIONING_TO_DM",
+                  "Provisioning transition to DM LCS" },
     },
     {
         .any_tp_mode = true,
         .lcs = LCM_LCS_DM,
         .sp_enabled = LCM_FALSE,
-        .test = {
-            &rse_test_dm_sp_enable,
-            "RSE_BL1_1_TRANSITIONING_TO_DM_SP_ENABLE",
-            "Provisioning transition to DM LCS secure provisioning enable mode"
-        },
+        .test = { &rse_test_dm_sp_enable, "RSE_BL1_1_TRANSITIONING_TO_DM_SP_ENABLE",
+                  "Provisioning transition to DM LCS secure provisioning enable mode" },
     },
+#ifndef TFM_CODE_COVERAGE
     {
         .any_tp_mode = true,
         .lcs = LCM_LCS_DM,
         .sp_enabled = LCM_TRUE,
-        .test = {
-            &rse_test_dm_to_se,
-            "RSE_BL1_1_TRANSITIONING_TO_SE",
-            "Provisioning transition to SE LCS"
-        },
+        .test = { &rse_test_dm_to_se, "RSE_BL1_1_TRANSITIONING_TO_SE",
+                  "Provisioning transition to SE LCS" },
     },
     {
         .any_tp_mode = true,
         .lcs = LCM_LCS_SE,
         .any_sp_state = true,
-        .test = {
-            &rse_test_se_to_rma,
-            "RSE_BL1_1_TRANSITIONING_TO_RMA",
-            "Provisioning transition to RMA LCS"
-        },
+        .test = { &rse_test_se_to_rma, "RSE_BL1_1_TRANSITIONING_TO_RMA",
+                  "Provisioning transition to RMA LCS" },
     },
+#endif /* TFM_CODE_COVERAGE */
 };
 
 static struct test_t bl1_1_extra_tests[100];
