@@ -29,8 +29,6 @@ extern "C" {
 #define TEST_TEARDOWN(x) TEST_ASSERT((x) == 0, "%s", "Test teardown failed")
 #define TEST_PASSED                     \
     do {                                \
-        ret->filename = __FILE__;       \
-        ret->line     = __LINE__;       \
         ret->val      = TEST_PASSED;    \
         return;                         \
     } while (0)
@@ -60,6 +58,12 @@ void add_tests_to_testsuite(struct test_t *test_list, uint32_t test_am,
 
 void add_conditional_tests_to_testsuite(struct conditional_test_t *tests, uint32_t test_am,
                                         struct test_suite_t *p_ts, uint32_t ts_size);
+
+
+
+/* common rse tests */
+extern void add_common_nv_counter_tests(struct test_suite_t *p_ts, uint32_t ts_size);
+
 #ifdef __cplusplus
 }
 #endif
