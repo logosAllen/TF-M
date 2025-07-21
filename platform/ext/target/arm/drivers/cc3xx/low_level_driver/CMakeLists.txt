@@ -63,4 +63,6 @@ target_include_directories(${CC3XX_TARGET_NAME}
 target_link_libraries(${CC3XX_TARGET_NAME}
     PRIVATE
         ${CC3XX_PLATFORM_INTERFACE}
+    INTERFACE
+        $<$<AND:$<NOT:$<BOOL:${CC3XX_LOG_USE_STDIO}>>,$<NOT:$<BOOL:${CC3XX_LOG_USE_NONE}>>>:tfm_log_headers>
 )
