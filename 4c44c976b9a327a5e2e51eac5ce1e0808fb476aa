@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f605dd46_f243dfcb",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/integrity_checker_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-07-21T13:14:31Z",
+      "side": 1,
+      "message": "I prefer drivers to have minimal dependencies so they\u0027re easier to reuse in other projects - you\u0027re right I\u0027ve pulled in `tfm_hal_device_header`, I\u0027ll replace it so we only pull in CMSIS if it\u0027s needed for the cache ops",
+      "parentUuid": "9c7376cb_d1d7f5c8",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 6
+      },
+      "revId": "4c44c976b9a327a5e2e51eac5ce1e0808fb476aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2eee4e2f_51061bd1",
         "filename": "platform/ext/target/arm/rse/common/native_drivers/integrity_checker_drv.c",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-16T17:45:18Z",
       "side": 1,
       "message": "How about wrapping it in a macro and using #ifdef/#endif in one central place?",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 6
+      },
+      "revId": "4c44c976b9a327a5e2e51eac5ce1e0808fb476aa",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68c07dd5_a882e8b6",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/integrity_checker_drv.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-07-21T13:14:31Z",
+      "side": 1,
+      "message": "I\u0027m increasingly disliking macro functions - they tend to obscure what code is doing, which IMO is more of an issue than the (subjective) neatness gain you get. There are some places they\u0027re worth it, but I don\u0027t think this is one of them",
+      "parentUuid": "2eee4e2f_51061bd1",
       "range": {
         "startLine": 204,
         "startChar": 0,
