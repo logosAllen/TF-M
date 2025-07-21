@@ -358,7 +358,7 @@ psa_status_t cc3xx_cipher_update(
 
     CC3XX_ASSERT(operation != NULL);
     CC3XX_ASSERT(input != NULL);
-    CC3XX_ASSERT(output != NULL);
+    CC3XX_ASSERT(!output_size ^ output != NULL);
     CC3XX_ASSERT(output_length != NULL);
 
     /* Initialize */
@@ -546,6 +546,13 @@ out_chacha20:
 #endif /* PSA_WANT_KEY_TYPE_CHACHA20 */
 #if defined(PSA_WANT_KEY_TYPE_AES)
     case PSA_KEY_TYPE_AES:
+
+#if defined(PSA_WANT_ALG_CBC_NO_PADDING)
+        if (operation->alg == PSA_ALG_CBC_NO_PADDING &&
+            operation->aes.crypted_length % AES_BLOCK_SIZE) {
+            return PSA_ERROR_INVALID_ARGUMENT;
+        }
+#endif /*PSA_WANT_ALG_CBC_NO_PADDING */
 
         cc3xx_lowlevel_aes_set_state(&(operation->aes));
 
