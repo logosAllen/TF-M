@@ -29,8 +29,18 @@ target_link_libraries(tfm_test_suite_extra_bl1_1
 )
 
 add_subdirectory(
+    ${CMAKE_CURRENT_SOURCE_DIR}/../native_drivers/
+    ${CMAKE_CURRENT_BINARY_DIR}/native_drivers/tests
+)
+
+add_subdirectory(
     ${CMAKE_CURRENT_SOURCE_DIR}/../common/
     ${CMAKE_CURRENT_BINARY_DIR}/common/tests
+)
+
+target_link_libraries(tfm_test_suite_extra_bl1_1
+    PRIVATE
+    bl1_native_driver_tests
 )
 
 target_link_libraries(tfm_test_suite_extra_bl1_1

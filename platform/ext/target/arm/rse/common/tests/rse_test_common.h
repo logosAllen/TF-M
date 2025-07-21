@@ -64,6 +64,9 @@ void add_conditional_tests_to_testsuite(struct conditional_test_t *tests, uint32
 /* common rse tests */
 extern void add_common_nv_counter_tests(struct test_suite_t *p_ts, uint32_t ts_size);
 
+/* native driver tests */
+extern void add_natdrv_integrity_checker_tests(struct test_suite_t *p_ts, uint32_t ts_size);
+
 #ifdef __cplusplus
 }
 #endif
