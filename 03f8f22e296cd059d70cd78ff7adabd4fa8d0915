@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5205ff3f_254329b8",
+        "filename": "platform/ext/target/rpi/rp2350/dtpm_spi_wrapper/tpm2_fifo.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-07-21T10:40:54Z",
+      "side": 1,
+      "message": "I think this is a generic file. It should not go under the rp2350 subtree.",
+      "revId": "03f8f22e296cd059d70cd78ff7adabd4fa8d0915",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96193028_c0d6d54b",
+        "filename": "platform/ext/target/rpi/rp2350/dtpm_spi_wrapper/tpm2_fifo_spi.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-07-21T10:40:54Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "03f8f22e296cd059d70cd78ff7adabd4fa8d0915",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
