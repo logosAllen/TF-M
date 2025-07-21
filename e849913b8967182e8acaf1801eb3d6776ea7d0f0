@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43654cb6_50604303",
+        "filename": "platform/ext/driver/tpm_client/tpm2.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-07-21T10:32:55Z",
+      "side": 0,
+      "message": "Can we add this header to TF-M? Then the implementations of `bswap16` and `bswap32` can be placed there.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "e849913b8967182e8acaf1801eb3d6776ea7d0f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
