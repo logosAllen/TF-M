@@ -51,6 +51,24 @@
       "parentUuid": "64c46991_eb689744",
       "revId": "19359756e88b6c7e370500af52b0cf1b60411057",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22dbf69f_fef8160a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-21T16:50:40Z",
+      "side": 1,
+      "message": "Is that in BL1_1 or BL1_2? As Raef said for Bl1_2, we can put the code in BL1_1 and then share it with BL1_2. If BL1_1, then I would be in favour of just increasing the size outright instead of making it platform specific. Worth considering what the additional data is for - I would expect a significant increase from what we have now",
+      "parentUuid": "157fdf63_d4fcf67a",
+      "revId": "19359756e88b6c7e370500af52b0cf1b60411057",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
