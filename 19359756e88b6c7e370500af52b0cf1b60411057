@@ -33,6 +33,24 @@
       "message": "I don\u0027t think we should do this, it adds complexity and there is no need for different platforms to define this to a different value. If we have run out of BL1_1 or BL1_2 space, then their sizes can be increase by a bit safely",
       "revId": "19359756e88b6c7e370500af52b0cf1b60411057",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "157fdf63_d4fcf67a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2025-07-21T16:16:24Z",
+      "side": 1,
+      "message": "On our platform, the FWU implementation requires additional code in BL1, which makes the default configuration values insufficient. As far as I’m aware, there isn’t a common RSE FWU solution at the moment, so our setup is platform-specific, and this configuration reflects that.\nHowever if there’s already an alternative layout planned, this change might not be necessary.",
+      "parentUuid": "64c46991_eb689744",
+      "revId": "19359756e88b6c7e370500af52b0cf1b60411057",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
