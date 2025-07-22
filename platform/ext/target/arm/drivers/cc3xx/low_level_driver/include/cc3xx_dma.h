@@ -37,6 +37,8 @@ struct cc3xx_dma_state_t {
     uint32_t remap_cpusel;
     size_t current_bytes_output;
     enum cc3xx_dma_input_src input_src;
+    uintptr_t next_buf_output_addr;
+    size_t next_buf_output_size;
 };
 
 extern struct cc3xx_dma_state_t dma_state;

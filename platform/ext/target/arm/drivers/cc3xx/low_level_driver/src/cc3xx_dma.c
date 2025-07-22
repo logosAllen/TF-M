@@ -161,6 +161,15 @@ static void process_data(const void *buf, size_t length)
 
     if (dma_state.block_buf_needs_output) {
         uintptr_t output_addr = dma_state.output_addr;
+
+        if (dma_state.next_buf_output_size != 0) {
+            dma_state.output_addr = dma_state.next_buf_output_addr;
+            dma_state.next_buf_output_addr = 0;
+
+            dma_state.output_size = dma_state.next_buf_output_size;
+            dma_state.next_buf_output_size = 0;
+        }
+
 #ifdef CC3XX_CONFIG_DMA_BURST_RESTRICTED_ENABLE
         /* Force single transactions for restricted addresses */
         if (is_addr_burst_restricted(output_addr)) {
@@ -271,6 +280,12 @@ cc3xx_err_t cc3xx_lowlevel_dma_buffered_input_data(const void* buf, size_t lengt
     size_t dma_input_length = 0;
 
     if (write_output) {
+        if (dma_state.next_buf_output_size > 0) {
+            /* If we have a partial block to output to an previous address,
+             * flush it now */
+            cc3xx_lowlevel_dma_flush_buffer(false);
+        }
+
         if (length > dma_state.output_size) {
             FATAL_ERR(CC3XX_ERR_DMA_OUTPUT_BUFFER_TOO_SMALL);
             return CC3XX_ERR_DMA_OUTPUT_BUFFER_TOO_SMALL;
@@ -354,8 +369,13 @@ void cc3xx_lowlevel_dma_set_buffer_size(size_t size) {
 void cc3xx_lowlevel_dma_set_output(void* buf, size_t length)
 {
     /* remap the address, particularly for TCMs */
-    dma_state.output_addr = remap_addr((uintptr_t)buf);
-    dma_state.output_size = length;
+    if (dma_state.block_buf_size_in_use != 0 && dma_state.block_buf_needs_output) {
+        dma_state.next_buf_output_addr = remap_addr((uintptr_t)buf);
+        dma_state.next_buf_output_size = length;
+    } else {
+        dma_state.output_addr = remap_addr((uintptr_t)buf);
+        dma_state.output_size = length;
+    }
 }
 
 void cc3xx_lowlevel_dma_uninit(void)

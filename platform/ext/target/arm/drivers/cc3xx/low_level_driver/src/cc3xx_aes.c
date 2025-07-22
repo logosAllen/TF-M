@@ -673,6 +673,9 @@ cc3xx_err_t cc3xx_lowlevel_aes_set_state(const struct cc3xx_aes_state_t *state)
 
 void cc3xx_lowlevel_aes_set_output_buffer(uint8_t *out, size_t out_len)
 {
+    assert(aes_state.mode != CC3XX_AES_MODE_ECB || dma_state.block_buf_size_in_use % 16 == 0);
+    assert(aes_state.mode != CC3XX_AES_MODE_CBC || dma_state.block_buf_size_in_use % 16 == 0);
+
     cc3xx_lowlevel_dma_set_output(out, out_len);
 }
 
