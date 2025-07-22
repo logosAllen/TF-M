@@ -16,6 +16,24 @@
       "message": "This is a bit obscure, I suggest we have one flag with 3 options:\nCC3XX_LOG \u003d {NONE, STDIO, TFM_LOG}\nFrom cc3xx I suggest for it to be None, and in TF-M / RSE we override it to TFM_LOG. Other platforms may use STDIO if they wish",
       "revId": "3b76c0c79a73e0894e3bd5248175e13066fd8bbc",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55ff8ad6_0005b78c",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-07-22T12:03:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a48bcd79_d6cb9887",
+      "revId": "3b76c0c79a73e0894e3bd5248175e13066fd8bbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
