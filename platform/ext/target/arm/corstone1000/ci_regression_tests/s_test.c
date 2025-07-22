@@ -20,7 +20,7 @@
 
 #define DISABLED_TEST 0
 
-#define ENABLE_EXTRA_SECURE_TEST 0
+#define ENABLE_EXTRA_SECURE_TEST 1
 
 int test_io_storage_multiple_flash_simultaneous(void);
 
