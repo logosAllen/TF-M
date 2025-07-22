@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021-2024 Arm Limited. All rights reserved.
+ * Copyright (c) 2021-2025 Arm Limited. All rights reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -364,6 +364,18 @@ enum atu_error_t atu_initialize_region(struct atu_dev_t *dev, uint8_t region,
  */
 enum atu_error_t atu_uninitialize_region(struct atu_dev_t *dev, uint8_t region);
 
+/**
+ * \brief  Translate a logical address to a physical address by scanning ATU regions
+ * \param[in]   dev         Pointer to ATU device handle
+ * \param[in]   log_addr    logical address to translate
+ * \param[out]  phys_addr   pointer to receive 64-bit physical address
+ *
+ * \return ATU_ERR_NONE on success, or ATU_ERR_INVALID_LOGICAL_ADDRESS if no region covers it,
+ *         or ATU_ERR_INIT_REGION_INVALID_ARG if dev or phys_addr is NULL.
+ */
+enum atu_error_t atu_logical_to_physical(struct atu_dev_t *dev,
+                                         uint32_t log_addr,
+                                         uint64_t *phys_addr);
 #ifdef __cplusplus
 }
 #endif

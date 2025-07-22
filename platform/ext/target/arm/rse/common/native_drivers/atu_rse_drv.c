@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021-2023 Arm Limited. All rights reserved.
+ * Copyright (c) 2021-2025 Arm Limited. All rights reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -29,6 +29,10 @@
     /*!< ATU Build Configuration Register Region Count bit field offset */
 #define ATU_ATUBC_RC_MASK               (0x7u << ATU_ATUBC_RC_OFF)
     /*!< ATU Build Configuration Register Region Count bit field mask */
+#define ATU_ATUBC_PAW_OFF               8u
+    /*!< ATU Build Configuration Register Physical Address Width bit field offset */
+#define ATU_ATUBC_PAW_MASK              (0xFu << ATU_ATUBC_PAW_OFF)
+    /*!< ATU Build Configuration Register Physical Address Width bit field mask */
 #define ATU_ATUIS_ME_OFF                0u
     /*!< ATU Interrupt Status Register Mismatch Error bit field offset */
 #define ATU_ATUIS_ME_MASK               (0x1u << ATU_ATUIS_ME_OFF)
@@ -423,4 +427,61 @@ enum atu_error_t atu_uninitialize_region(struct atu_dev_t *dev, uint8_t region)
     }
 
     return ATU_ERR_NONE;
+}
+
+enum atu_error_t atu_logical_to_physical(struct atu_dev_t *dev,
+                                         uint32_t log_addr,
+                                         uint64_t *phys_addr)
+{
+    struct _atu_reg_map_t *p_atu;
+    uint8_t  ps;
+    uint8_t  region_cnt;
+    uint32_t atuc;
+    uint32_t page;
+    uint8_t  i;
+
+    if (dev == NULL || phys_addr == NULL) {
+        return ATU_ERR_INIT_REGION_INVALID_ARG;
+    }
+
+    p_atu = (struct _atu_reg_map_t *)dev->cfg->base;
+    ps = ATU_GET_ATUPS(p_atu);
+    region_cnt = get_supported_region_count(dev);
+    atuc = p_atu->atuc;
+
+    /* break out the page number and low-bits */
+    page = log_addr >> ps;
+
+    for (i = 0; i < region_cnt; i++) {
+        if ((atuc & (1u << i)) == 0) {
+            /* region i is not enabled */
+            continue;
+        }
+
+        uint32_t start_page = p_atu->atursla[i];
+        uint32_t end_page = p_atu->aturela[i];
+
+        if (page < start_page || page > end_page) {
+            continue;
+        }
+
+        /* reconstruct the 64-bit add_value */
+        uint64_t add_value = ((uint64_t)p_atu->aturav_m[i] << 32)
+                           | (uint64_t)p_atu->aturav_l[i];
+
+        *phys_addr = (add_value << ps) + log_addr;
+
+        /* PAW mask: width = 32 + 4*PAW */
+        uint32_t paw = (p_atu->atubc & ATU_ATUBC_PAW_MASK) >> ATU_ATUBC_PAW_OFF;
+        uint32_t phys_bits = 32u + (4u * paw);
+
+        if (phys_bits < 64) {
+            *phys_addr &= (1ULL << phys_bits) - 1ULL;
+        }
+
+        return ATU_ERR_NONE;
+    }
+
+    /* no matching region found */
+    return ATU_ERR_INVALID_LOGICAL_ADDRESS;
 }
