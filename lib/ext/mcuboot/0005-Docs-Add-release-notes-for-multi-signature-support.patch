@@ -1,0 +1,23 @@
+From 10b2b13dd80fe0fb6bac18ad1eb09efcb22c47fe Mon Sep 17 00:00:00 2001
+From: Maulik Patel <maulik.patel@arm.com>
+Date: Fri, 27 Jun 2025 16:58:30 +0100
+Subject: [PATCH 5/6] Docs: Add release notes for multi-signature support
+
+Signed-off-by: Maulik Patel <maulik.patel@arm.com>
+Change-Id: I12c087cb399d5be0079e2b9d02b57338f492d37c
+---
+ docs/release-notes.d/multi-signature-support.md | 2 ++
+ 1 file changed, 2 insertions(+)
+ create mode 100644 docs/release-notes.d/multi-signature-support.md
+
+diff --git a/docs/release-notes.d/multi-signature-support.md b/docs/release-notes.d/multi-signature-support.md
+new file mode 100644
+index 00000000..8cfc19f1
+--- /dev/null
++++ b/docs/release-notes.d/multi-signature-support.md
+@@ -0,0 +1,2 @@
++- imgtool: added support for multi-signature image generation, enabling firmware images to be signed with multiple keys (e.g. for multi-party signing).
++- bootutil: added support for verifying multi-signature TLV entries, allowing the bootloader to validate all signatures on an image during startup.
+-- 
+2.34.1
+
