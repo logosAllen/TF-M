@@ -1173,6 +1173,11 @@ static cc3xx_err_t ccm_finish(uint32_t *tag)
 }
 #endif /* CC3XX_CONFIG_AES_CCM_ENABLE */
 
+bool cc3xx_lowlevel_aes_in_progress(void)
+{
+    return (cc3xx_lowlevel_dma_get_buffer_usage() != 0);
+}
+
 cc3xx_err_t cc3xx_lowlevel_aes_finish(uint32_t *tag, size_t *size)
 {
     cc3xx_err_t err = CC3XX_ERR_SUCCESS;

@@ -274,6 +274,8 @@ cc3xx_err_t cc3xx_lowlevel_aes_finish(uint32_t *tag, size_t *size);
  */
 void cc3xx_lowlevel_aes_uninit(void);
 
+bool cc3xx_lowlevel_aes_in_progress(void);
+
 #if !defined(CC3XX_CONFIG_AES_TUNNELLING_ENABLE) && defined(CC3XX_CONFIG_AES_CCM_ENABLE)
 /**
  * @brief                         Initialize an AES-CCM counter block from the nonce.

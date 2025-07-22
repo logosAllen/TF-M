@@ -358,6 +358,11 @@ void cc3xx_lowlevel_dma_set_output(void* buf, size_t length)
     dma_state.output_size = length;
 }
 
+size_t cc3xx_lowlevel_dma_get_buffer_usage(void)
+{
+    return dma_state.block_buf_size_in_use;
+}
+
 void cc3xx_lowlevel_dma_uninit(void)
 {
     memset(&dma_state, 0, sizeof(dma_state));

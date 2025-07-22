@@ -192,6 +192,8 @@ void cc3xx_lowlevel_dma_set_buffer_size(size_t size);
  */
 void cc3xx_lowlevel_dma_set_output(void* buf, size_t length);
 
+size_t cc3xx_lowlevel_dma_get_buffer_usage(void);
+
 /**
  * @brief                       Uninitialize the DMA.
  *
