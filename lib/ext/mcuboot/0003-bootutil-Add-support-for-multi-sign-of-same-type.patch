@@ -1,7 +1,7 @@
-From 452b3feccd693ac46d6c3a6d20a3c5afff0bbebb Mon Sep 17 00:00:00 2001
+From df7225f660eaf2b57cac7c7a6ae818e575a70b57 Mon Sep 17 00:00:00 2001
 From: Maulik Patel <maulik.patel@arm.com>
 Date: Mon, 12 May 2025 15:23:49 +0100
-Subject: [PATCH 3/4] bootutil: Add support for multi-sign of same type
+Subject: [PATCH 3/6] bootutil: Add support for multi-sign of same type
 
 This commit adds functionality to the bootutil library to support
 multiple sign verfication of same type when 'MCUBOOT_BUILTIN_KEY' or
@@ -23,24 +23,26 @@ Furthermore, key id type is updated to uint32_t as per PSA crypto spec.
 Signed-off-by: Maulik Patel <maulik.patel@arm.com>
 Change-Id: I05c97ac385c5816c812c51feb010028df8412fe5
 ---
- boot/bootutil/CMakeLists.txt                  |  18 +-
- boot/bootutil/include/bootutil/image.h        |  23 ++
- boot/bootutil/include/bootutil/sign_key.h     |   3 +
- boot/bootutil/src/bootutil_find_key.c         | 135 +++++++
- boot/bootutil/src/bootutil_image_hash.c       | 193 ++++++++++
+ boot/bootutil/CMakeLists.txt                  |   6 +-
+ boot/bootutil/include/bootutil/image.h        |  17 +
+ boot/bootutil/include/bootutil/sign_key.h     |  27 ++
+ boot/bootutil/src/bootutil_find_key.c         | 137 +++++++
+ boot/bootutil/src/bootutil_img_hash.c         | 198 ++++++++++
  boot/bootutil/src/bootutil_img_security_cnt.c | 100 +++++
  boot/bootutil/src/bootutil_priv.h             |   2 +-
  boot/bootutil/src/image_ecdsa.c               |   4 +-
+ boot/bootutil/src/image_ed25519.c             |   2 +-
  boot/bootutil/src/image_rsa.c                 |   2 +-
- boot/bootutil/src/image_validate.c            | 353 ++----------------
+ boot/bootutil/src/image_validate.c            | 361 ++----------------
+ .../mcuboot_config/mcuboot_config.template.h  |  14 +
  sim/mcuboot-sys/build.rs                      |   2 +
- 11 files changed, 511 insertions(+), 324 deletions(-)
+ 13 files changed, 537 insertions(+), 335 deletions(-)
  create mode 100644 boot/bootutil/src/bootutil_find_key.c
- create mode 100644 boot/bootutil/src/bootutil_image_hash.c
+ create mode 100644 boot/bootutil/src/bootutil_img_hash.c
  create mode 100644 boot/bootutil/src/bootutil_img_security_cnt.c
 
 diff --git a/boot/bootutil/CMakeLists.txt b/boot/bootutil/CMakeLists.txt
-index 3d1b3271..f2944c54 100644
+index 3d1b3271..11aa7b7e 100644
 --- a/boot/bootutil/CMakeLists.txt
 +++ b/boot/bootutil/CMakeLists.txt
 @@ -1,5 +1,5 @@
@@ -50,44 +52,29 @@ index 3d1b3271..f2944c54 100644
  #
  # SPDX-License-Identifier: Apache-2.0
  #
-@@ -17,6 +17,8 @@ target_include_directories(bootutil
+@@ -17,6 +17,9 @@ target_include_directories(bootutil
  target_sources(bootutil
      PRIVATE
          src/boot_record.c
 +        src/bootutil_find_key.c
-+        src/bootutil_image_hash.c
++        src/bootutil_img_hash.c
++        src/bootutil_img_security_cnt.c
          src/bootutil_misc.c
          src/bootutil_public.c
          src/caps.c
-@@ -33,9 +35,23 @@ target_sources(bootutil
+@@ -33,6 +36,7 @@ target_sources(bootutil
          src/swap_scratch.c
          src/tlv.c
  )
 +
-+if(MCUBOOT_HW_ROLLBACK_PROT)
-+    target_sources(bootutil
-+        PRIVATE
-+            src/bootutil_img_security_cnt.c
-+    )
-+endif()
-+
  if(CONFIG_BOOT_RAM_LOAD)
      target_sources(bootutil
          PRIVATE
-             src/ram_load.c
-     )
- endif()
-+
-+target_compile_definitions(bootutil
-+    PRIVATE
-+        $<$<BOOL:${MCUBOOT_IMAGE_MULTI_SIG_SUPPORT}>:MCUBOOT_IMAGE_MULTI_SIG_SUPPORT>
-+        $<$<BOOL:${MCUBOOT_IMAGE_MULTI_SIG_SUPPORT}>:MCUBOOT_ROTPK_MAX_KEYS_PER_IMAGE=${MCUBOOT_ROTPK_MAX_KEYS_PER_IMAGE}>
-+)
 diff --git a/boot/bootutil/include/bootutil/image.h b/boot/bootutil/include/bootutil/image.h
-index cd3a8bf5..b8865523 100644
+index d1014b09..bde4df1f 100644
 --- a/boot/bootutil/include/bootutil/image.h
 +++ b/boot/bootutil/include/bootutil/image.h
-@@ -237,6 +237,29 @@ int32_t bootutil_get_img_security_cnt(struct boot_loader_state *state, int slot,
+@@ -236,6 +236,23 @@ int32_t bootutil_get_img_security_cnt(struct boot_loader_state *state, int slot,
                                        const struct flash_area *fap,
                                        uint32_t *img_security_cnt);
  
@@ -108,20 +95,24 @@ index cd3a8bf5..b8865523 100644
 +#endif
 +);
 +
-+#ifdef MCUBOOT_IMAGE_MULTI_SIG_SUPPORT
-+int boot_plat_check_key_policy(bool valid_sig, uint32_t key,
-+                               bool *key_might_sign, bool *key_must_sign,
-+                               uint8_t *key_must_sign_count);
-+#endif /* MCUBOOT_IMAGE_MULTI_SIG_SUPPORT */
-+
  #ifdef __cplusplus
  }
  #endif
 diff --git a/boot/bootutil/include/bootutil/sign_key.h b/boot/bootutil/include/bootutil/sign_key.h
-index 58bfaf5b..6e20ba0c 100644
+index 58bfaf5b..22352112 100644
 --- a/boot/bootutil/include/bootutil/sign_key.h
 +++ b/boot/bootutil/include/bootutil/sign_key.h
-@@ -62,6 +62,7 @@ extern struct bootutil_key bootutil_keys[];
+@@ -27,6 +27,9 @@
+ 
+ /* mcuboot_config.h is needed for MCUBOOT_HW_KEY to work */
+ #include "mcuboot_config/mcuboot_config.h"
++#ifdef MCUBOOT_IMAGE_MULTI_SIG_SUPPORT
++#include <stdbool.h>
++#endif /* MCUBOOT_IMAGE_MULTI_SIG_SUPPORT */
+ 
+ #ifdef __cplusplus
+ extern "C" {
+@@ -62,6 +65,7 @@ extern struct bootutil_key bootutil_keys[];
   * Retrieve the hash of the corresponding public key for image authentication.
   *
   * @param[in]      image_index      Index of the image to be authenticated.
@@ -129,7 +120,7 @@ index 58bfaf5b..6e20ba0c 100644
   * @param[out]     public_key_hash  Buffer to store the key-hash in.
   * @param[in,out]  key_hash_size    As input the size of the buffer. As output
   *                                  the actual key-hash length.
-@@ -69,8 +70,10 @@ extern struct bootutil_key bootutil_keys[];
+@@ -69,10 +73,33 @@ extern struct bootutil_key bootutil_keys[];
   * @return                          0 on success; nonzero on failure.
   */
  int boot_retrieve_public_key_hash(uint8_t image_index,
@@ -139,13 +130,36 @@ index 58bfaf5b..6e20ba0c 100644
 +
  #endif /* !MCUBOOT_HW_KEY */
  
++#ifdef MCUBOOT_IMAGE_MULTI_SIG_SUPPORT
++/**
++ * @brief Checks the key policy for signature verification.
++ *
++ * Determines whether a given key might or must be used to sign an image,
++ * based on the validity of the signature and the key index. Updates the
++ * provided output parameters to reflect the policy.
++ *
++ * @param valid_sig            Indicates if the signature is valid.
++ * @param key                  The key index to check.
++ * @param[out] key_might_sign  Set to true if the key might be used to sign.
++ * @param[out] key_must_sign   Set to true if the key must be used to sign.
++ * @param[out] key_must_sign_count  Set to the number of keys that must sign.
++ *
++ * @return 0 on success, or a negative error code on failure.
++ */
++int boot_plat_check_key_policy(bool valid_sig, uint32_t key,
++                               bool *key_might_sign, bool *key_must_sign,
++                               uint8_t *key_must_sign_count);
++#endif /* MCUBOOT_IMAGE_MULTI_SIG_SUPPORT */
++
  extern const int bootutil_key_cnt;
+ 
+ #ifdef __cplusplus
 diff --git a/boot/bootutil/src/bootutil_find_key.c b/boot/bootutil/src/bootutil_find_key.c
 new file mode 100644
-index 00000000..58234bc4
+index 00000000..9d17b3c5
 --- /dev/null
 +++ b/boot/bootutil/src/bootutil_find_key.c
-@@ -0,0 +1,135 @@
+@@ -0,0 +1,137 @@
 +/*
 + * SPDX-License-Identifier: Apache-2.0
 + *
@@ -175,7 +189,6 @@ index 00000000..58234bc4
 + */
 +
 +#include <stdint.h>
-+#include <flash_map_backend/flash_map_backend.h>
 +
 +#include "bootutil/bootutil_log.h"
 +#include "bootutil/crypto/sha.h"
@@ -197,12 +210,11 @@ index 00000000..58234bc4
 +    uint32_t key_id;
 +    FIH_DECLARE(fih_rc, FIH_FAILURE);
 +
++    BOOT_LOG_DBG("bootutil_find_key: image_index %d", image_index);
++
 +    /* Key id is passed */
 +    assert(key_id_buf_len == sizeof(uint32_t));
-+    key_id = (((uint32_t)key_id_buf[0] << 24) |
-+                      ((uint32_t)key_id_buf[1] << 16)  |
-+                      ((uint32_t)key_id_buf[2] << 8)   |
-+                      ((uint32_t)key_id_buf[3]));
++    memcpy(&key_id, key_id_buf, sizeof(key_id));
 +
 +    /* Check if key id is associated with the image */
 +    FIH_CALL(boot_verify_key_id_for_image, fih_rc, image_index, key_id);
@@ -224,6 +236,8 @@ index 00000000..58234bc4
 +    int rc;
 +    uint8_t key_index;
 +    FIH_DECLARE(fih_rc, FIH_FAILURE);
++
++    BOOT_LOG_DBG("bootutil_find_key: image_index %d", image_index);
 +
 +    bootutil_sha_init(&sha_ctx);
 +    bootutil_sha_update(&sha_ctx, key, key_len);
@@ -264,6 +278,8 @@ index 00000000..58234bc4
 +    const struct bootutil_key *key;
 +    (void)image_index;
 +
++    BOOT_LOG_DBG("bootutil_find_key");
++
 +    if (keyhash_len > IMAGE_HASH_SIZE) {
 +        return -1;
 +    }
@@ -281,12 +297,12 @@ index 00000000..58234bc4
 +    return -1;
 +}
 +#endif
-diff --git a/boot/bootutil/src/bootutil_image_hash.c b/boot/bootutil/src/bootutil_image_hash.c
+diff --git a/boot/bootutil/src/bootutil_img_hash.c b/boot/bootutil/src/bootutil_img_hash.c
 new file mode 100644
-index 00000000..14aa830f
+index 00000000..cb8eca48
 --- /dev/null
-+++ b/boot/bootutil/src/bootutil_image_hash.c
-@@ -0,0 +1,193 @@
++++ b/boot/bootutil/src/bootutil_img_hash.c
+@@ -0,0 +1,198 @@
 +/*
 + * SPDX-License-Identifier: Apache-2.0
 + *
@@ -322,7 +338,6 @@ index 00000000..14aa830f
 +#include "bootutil/crypto/sha.h"
 +#include "bootutil/fault_injection_hardening.h"
 +#include "bootutil/image.h"
-+#include "bootutil/sign_key.h"
 +#include "bootutil_priv.h"
 +#include "mcuboot_config/mcuboot_config.h"
 +
@@ -337,9 +352,6 @@ index 00000000..14aa830f
 +                  struct image_header *hdr, const struct flash_area *fap,
 +                  uint8_t *tmp_buf, uint32_t tmp_buf_sz, uint8_t *hash_result,
 +                  uint8_t *seed, int seed_len
-+#if defined(MCUBOOT_SWAP_USING_OFFSET) && defined(MCUBOOT_SERIAL_RECOVERY)
-+                  , uint32_t start_offset
-+#endif
 +                 )
 +{
 +    bootutil_sha_context sha_ctx;
@@ -351,6 +363,10 @@ index 00000000..14aa830f
 +    int rc;
 +    uint32_t off;
 +    uint32_t blk_sz;
++#endif
++#ifdef MCUBOOT_HASH_STORAGE_DIRECTLY
++    uintptr_t base = 0;
++    int fa_ret;
 +#endif
 +#if defined(MCUBOOT_ENC_IMAGES)
 +    struct enc_key_data *enc_state;
@@ -375,6 +391,7 @@ index 00000000..14aa830f
 +    (void)tmp_buf_sz;
 +#endif
 +#endif
++    BOOT_LOG_DBG("bootutil_img_hash");
 +
 +#ifdef MCUBOOT_ENC_IMAGES
 +    if (state == NULL) {
@@ -388,6 +405,7 @@ index 00000000..14aa830f
 +    /* Encrypted images only exist in the secondary slot */
 +    if (MUST_DECRYPT(fap, image_index, hdr) &&
 +            !boot_enc_valid(enc_state, 1)) {
++        BOOT_LOG_DBG("bootutil_img_hash: error encrypted image found in primary slot");
 +        return -1;
 +    }
 +#endif
@@ -396,11 +414,7 @@ index 00000000..14aa830f
 +    /* For swap using offset mode, the image starts in the second sector of the upgrade slot, so
 +     * apply the offset when this is needed
 +     */
-+#if defined(MCUBOOT_SERIAL_RECOVERY)
-+    sector_off = boot_get_state_secondary_offset(state, fap) + start_offset;
-+#else
 +    sector_off = boot_get_state_secondary_offset(state, fap);
-+#endif
 +#endif
 +
 +    bootutil_sha_init(&sha_ctx);
@@ -423,7 +437,12 @@ index 00000000..14aa830f
 +    /* No chunk loading, storage is mapped to address space and can
 +     * be directly given to hashing function.
 +     */
-+    bootutil_sha_update(&sha_ctx, (void *)flash_area_get_off(fap), size);
++    fa_ret = flash_device_base(flash_area_get_device_id(fap), &base);
++    if (fa_ret != 0) {
++        base = 0;
++    }
++
++    bootutil_sha_update(&sha_ctx, (void *)(base + flash_area_get_off(fap)), size);
 +#else /* MCUBOOT_HASH_STORAGE_DIRECTLY */
 +#ifdef MCUBOOT_RAM_LOAD
 +    bootutil_sha_update(&sha_ctx,
@@ -455,6 +474,8 @@ index 00000000..14aa830f
 +#endif
 +        if (rc) {
 +            bootutil_sha_drop(&sha_ctx);
++            BOOT_LOG_DBG("bootutil_img_validate Error %d reading data chunk %p %u %u",
++                         rc, fap, off, blk_sz);
 +            return rc;
 +        }
 +#ifdef MCUBOOT_ENC_IMAGES
@@ -587,10 +608,10 @@ index 00000000..c141c56d
 +    return 0;
 +}
 diff --git a/boot/bootutil/src/bootutil_priv.h b/boot/bootutil/src/bootutil_priv.h
-index 72e94aee..c08c4abb 100644
+index b62af146..830cbe0c 100644
 --- a/boot/bootutil/src/bootutil_priv.h
 +++ b/boot/bootutil/src/bootutil_priv.h
-@@ -287,7 +287,7 @@ struct boot_loader_state {
+@@ -305,7 +305,7 @@ struct boot_sector_buffer {
   * provided signature.
   */
  fih_ret bootutil_verify_sig(uint8_t *hash, uint32_t hlen, uint8_t *sig,
@@ -600,10 +621,10 @@ index 72e94aee..c08c4abb 100644
  /* The function is intended for direct verification of image
   * against provided signature.
 diff --git a/boot/bootutil/src/image_ecdsa.c b/boot/bootutil/src/image_ecdsa.c
-index 4604913b..bbf738af 100644
+index 30c7d0d0..a7020697 100644
 --- a/boot/bootutil/src/image_ecdsa.c
 +++ b/boot/bootutil/src/image_ecdsa.c
-@@ -38,7 +38,7 @@
+@@ -41,7 +41,7 @@ BOOT_LOG_MODULE_DECLARE(mcuboot);
  #if !defined(MCUBOOT_BUILTIN_KEY)
  fih_ret
  bootutil_verify_sig(uint8_t *hash, uint32_t hlen, uint8_t *sig, size_t slen,
@@ -612,7 +633,7 @@ index 4604913b..bbf738af 100644
  {
      int rc;
      bootutil_ecdsa_context ctx;
-@@ -69,7 +69,7 @@ out:
+@@ -74,7 +74,7 @@ out:
  #else /* !MCUBOOT_BUILTIN_KEY */
  fih_ret
  bootutil_verify_sig(uint8_t *hash, uint32_t hlen, uint8_t *sig, size_t slen,
@@ -621,11 +642,24 @@ index 4604913b..bbf738af 100644
  {
      int rc;
      bootutil_ecdsa_context ctx;
+diff --git a/boot/bootutil/src/image_ed25519.c b/boot/bootutil/src/image_ed25519.c
+index 4d83bb3d..b469b226 100644
+--- a/boot/bootutil/src/image_ed25519.c
++++ b/boot/bootutil/src/image_ed25519.c
+@@ -149,7 +149,7 @@ out:
+ fih_ret
+ bootutil_verify_sig(uint8_t *hash, uint32_t hlen,
+                     uint8_t *sig, size_t slen,
+-                    uint8_t key_id)
++                    uint32_t key_id)
+ {
+     FIH_DECLARE(fih_rc, FIH_FAILURE);
+ 
 diff --git a/boot/bootutil/src/image_rsa.c b/boot/bootutil/src/image_rsa.c
-index 778a92b4..35c523cd 100644
+index 5479b75e..f047838e 100644
 --- a/boot/bootutil/src/image_rsa.c
 +++ b/boot/bootutil/src/image_rsa.c
-@@ -259,7 +259,7 @@ bootutil_cmp_rsasig(bootutil_rsa_context *ctx, uint8_t *hash, uint32_t hlen,
+@@ -262,7 +262,7 @@ bootutil_cmp_rsasig(bootutil_rsa_context *ctx, uint8_t *hash, uint32_t hlen,
  
  fih_ret
  bootutil_verify_sig(uint8_t *hash, uint32_t hlen, uint8_t *sig, size_t slen,
@@ -635,10 +669,10 @@ index 778a92b4..35c523cd 100644
      bootutil_rsa_context ctx;
      int rc;
 diff --git a/boot/bootutil/src/image_validate.c b/boot/bootutil/src/image_validate.c
-index 33dc945a..8677da3a 100644
+index c202c0a8..27709ad1 100644
 --- a/boot/bootutil/src/image_validate.c
 +++ b/boot/bootutil/src/image_validate.c
-@@ -58,161 +58,6 @@
+@@ -61,167 +61,6 @@ BOOT_LOG_MODULE_DECLARE(mcuboot);
  
  #include "bootutil_priv.h"
  
@@ -653,9 +687,6 @@ index 33dc945a..8677da3a 100644
 -                  struct image_header *hdr, const struct flash_area *fap,
 -                  uint8_t *tmp_buf, uint32_t tmp_buf_sz, uint8_t *hash_result,
 -                  uint8_t *seed, int seed_len
--#if defined(MCUBOOT_SWAP_USING_OFFSET) && defined(MCUBOOT_SERIAL_RECOVERY)
--                  , uint32_t start_offset
--#endif
 -                 )
 -{
 -    bootutil_sha_context sha_ctx;
@@ -667,6 +698,10 @@ index 33dc945a..8677da3a 100644
 -    int rc;
 -    uint32_t off;
 -    uint32_t blk_sz;
+-#endif
+-#ifdef MCUBOOT_HASH_STORAGE_DIRECTLY
+-    uintptr_t base = 0;
+-    int fa_ret;
 -#endif
 -#if defined(MCUBOOT_ENC_IMAGES)
 -    struct enc_key_data *enc_state;
@@ -691,6 +726,7 @@ index 33dc945a..8677da3a 100644
 -    (void)tmp_buf_sz;
 -#endif
 -#endif
+-    BOOT_LOG_DBG("bootutil_img_hash");
 -
 -#ifdef MCUBOOT_ENC_IMAGES
 -    if (state == NULL) {
@@ -704,6 +740,7 @@ index 33dc945a..8677da3a 100644
 -    /* Encrypted images only exist in the secondary slot */
 -    if (MUST_DECRYPT(fap, image_index, hdr) &&
 -            !boot_enc_valid(enc_state, 1)) {
+-        BOOT_LOG_DBG("bootutil_img_hash: error encrypted image found in primary slot");
 -        return -1;
 -    }
 -#endif
@@ -712,11 +749,7 @@ index 33dc945a..8677da3a 100644
 -    /* For swap using offset mode, the image starts in the second sector of the upgrade slot, so
 -     * apply the offset when this is needed
 -     */
--#if defined(MCUBOOT_SERIAL_RECOVERY)
--    sector_off = boot_get_state_secondary_offset(state, fap) + start_offset;
--#else
 -    sector_off = boot_get_state_secondary_offset(state, fap);
--#endif
 -#endif
 -
 -    bootutil_sha_init(&sha_ctx);
@@ -739,7 +772,12 @@ index 33dc945a..8677da3a 100644
 -    /* No chunk loading, storage is mapped to address space and can
 -     * be directly given to hashing function.
 -     */
--    bootutil_sha_update(&sha_ctx, (void *)flash_area_get_off(fap), size);
+-    fa_ret = flash_device_base(flash_area_get_device_id(fap), &base);
+-    if (fa_ret != 0) {
+-        base = 0;
+-    }
+-
+-    bootutil_sha_update(&sha_ctx, (void *)(base + flash_area_get_off(fap)), size);
 -#else /* MCUBOOT_HASH_STORAGE_DIRECTLY */
 -#ifdef MCUBOOT_RAM_LOAD
 -    bootutil_sha_update(&sha_ctx,
@@ -771,6 +809,8 @@ index 33dc945a..8677da3a 100644
 -#endif
 -        if (rc) {
 -            bootutil_sha_drop(&sha_ctx);
+-            BOOT_LOG_DBG("bootutil_img_validate Error %d reading data chunk %p %u %u",
+-                         rc, fap, off, blk_sz);
 -            return rc;
 -        }
 -#ifdef MCUBOOT_ENC_IMAGES
@@ -800,7 +840,7 @@ index 33dc945a..8677da3a 100644
  /*
   * Currently, we only support being able to verify one type of
   * signature, because there is a single verification function that we
-@@ -256,178 +101,24 @@ bootutil_img_hash(struct boot_loader_state *state,
+@@ -265,182 +104,24 @@ bootutil_img_hash(struct boot_loader_state *state,
  #endif
  
  #ifdef EXPECTED_SIG_TLV
@@ -832,6 +872,8 @@ index 33dc945a..8677da3a 100644
 -    const struct bootutil_key *key;
 -    (void)image_index;
 -
+-    BOOT_LOG_DBG("bootutil_find_key");
+-
 -    if (keyhash_len > IMAGE_HASH_SIZE) {
 -        return -1;
 -    }
@@ -859,6 +901,8 @@ index 33dc945a..8677da3a 100644
 -    size_t key_hash_size = sizeof(key_hash);
 -    int rc;
 -    FIH_DECLARE(fih_rc, FIH_FAILURE);
+-
+-    BOOT_LOG_DBG("bootutil_find_key: image_index %d", image_index);
 -
 -    bootutil_sha_init(&sha_ctx);
 -    bootutil_sha_update(&sha_ctx, key, key_len);
@@ -989,7 +1033,7 @@ index 33dc945a..8677da3a 100644
  
  #if defined(MCUBOOT_SIGN_PURE)
  /* Returns:
-@@ -537,6 +228,13 @@ bootutil_img_validate(struct boot_loader_state *state,
+@@ -551,6 +232,12 @@ bootutil_img_validate(struct boot_loader_state *state,
      uint32_t img_security_cnt = 0;
      FIH_DECLARE(security_counter_valid, FIH_FAILURE);
  #endif
@@ -999,11 +1043,10 @@ index 33dc945a..8677da3a 100644
 +    bool key_might_sign = false;
 +    uint8_t key_must_sign_count = 0;
 +#endif /* MCUBOOT_IMAGE_MULTI_SIG_SUPPORT */
-+
  
- #if defined(EXPECTED_HASH_TLV) && !defined(MCUBOOT_SIGN_PURE)
- #if defined(MCUBOOT_SWAP_USING_OFFSET) && defined(MCUBOOT_SERIAL_RECOVERY)
-@@ -691,6 +389,15 @@ bootutil_img_validate(struct boot_loader_state *state,
+     BOOT_LOG_DBG("bootutil_img_validate: flash area %p", fap);
+ 
+@@ -706,6 +393,15 @@ bootutil_img_validate(struct boot_loader_state *state,
  #ifndef MCUBOOT_SIGN_PURE
              FIH_CALL(bootutil_verify_sig, valid_signature, hash, sizeof(hash),
                                                             buf, len, key_id);
@@ -1019,15 +1062,14 @@ index 33dc945a..8677da3a 100644
  #else
              /* Directly check signature on the image, by using the mapping of
               * a device to memory. The pointer is beginning of image in flash,
-@@ -757,7 +464,15 @@ bootutil_img_validate(struct boot_loader_state *state,
+@@ -772,7 +468,14 @@ bootutil_img_validate(struct boot_loader_state *state,
      rc = FIH_NOT_EQ(valid_signature, FIH_SUCCESS);
  #endif
  #ifdef EXPECTED_SIG_TLV
 +#ifdef MCUBOOT_IMAGE_MULTI_SIG_SUPPORT
 +    if (FIH_NOT_EQ(key_must_sign, true) || FIH_NOT_EQ(key_might_sign, true)) {
-+        FIH_RET(FIH_FAILURE);
-+    } else {
-+        FIH_RET(FIH_SUCCESS);
++        rc = -1;
++        goto out;
 +    }
 +#else
      FIH_SET(fih_rc, valid_signature);
@@ -1035,8 +1077,33 @@ index 33dc945a..8677da3a 100644
  #endif
  #ifdef MCUBOOT_HW_ROLLBACK_PROT
      if (FIH_NOT_EQ(security_counter_valid, FIH_SUCCESS)) {
+diff --git a/samples/mcuboot_config/mcuboot_config.template.h b/samples/mcuboot_config/mcuboot_config.template.h
+index ce613bd8..4bab3239 100644
+--- a/samples/mcuboot_config/mcuboot_config.template.h
++++ b/samples/mcuboot_config/mcuboot_config.template.h
+@@ -33,6 +33,20 @@
+ /* Uncomment for ECDSA signatures using curve P-256. */
+ /* #define MCUBOOT_SIGN_EC256 */
+ 
++/*
++ * Multi-signature support
++ *
++ * Currently, only ECDSA signatures using curve P-256 and P-384
++ * are supported for multi-signature images.
++ */
++
++/* Uncomment to enable verification of images with multiple signatures */
++/* #define MCUBOOT_IMAGE_MULTI_SIG_SUPPORT */
++#ifdef MCUBOOT_IMAGE_MULTI_SIG_SUPPORT
++/*— How many RoTPK keys per image —*/
++#define MCUBOOT_ROTPK_MAX_KEYS_PER_IMAGE 2
++#endif
++
+ /*
+  * Public key handling
+  *
 diff --git a/sim/mcuboot-sys/build.rs b/sim/mcuboot-sys/build.rs
-index e74a086d..20f36216 100644
+index e74a086d..e180d55e 100644
 --- a/sim/mcuboot-sys/build.rs
 +++ b/sim/mcuboot-sys/build.rs
 @@ -448,6 +448,8 @@ fn main() {
@@ -1044,7 +1111,7 @@ index e74a086d..20f36216 100644
      }
  
 +    conf.file("../../boot/bootutil/src/bootutil_find_key.c");
-+    conf.file("../../boot/bootutil/src/bootutil_image_hash.c");
++    conf.file("../../boot/bootutil/src/bootutil_img_hash.c");
      conf.file("../../boot/bootutil/src/image_validate.c");
      if sig_rsa || sig_rsa3072 {
          conf.file("../../boot/bootutil/src/image_rsa.c");

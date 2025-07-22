@@ -1,7 +1,7 @@
-From d8964f5f0e1484bee5282c270480aa0f6d7e7957 Mon Sep 17 00:00:00 2001
+From 083b3efd11f91bb67074eccdf0e1c1fe5239f365 Mon Sep 17 00:00:00 2001
 From: Maulik Patel <maulik.patel@arm.com>
 Date: Tue, 15 Apr 2025 16:29:38 +0100
-Subject: [PATCH 2/4] imgtool: Add support for multiple signatures
+Subject: [PATCH 2/6] imgtool: Add support for multiple signatures
 
 This patch adds support for multiple signatures to single image.
 This is useful for scenarios where multiple keys are used to sign
@@ -20,10 +20,10 @@ Signed-off-by: Maulik Patel <maulik.patel@arm.com>
  2 files changed, 151 insertions(+), 94 deletions(-)
 
 diff --git a/scripts/imgtool/image.py b/scripts/imgtool/image.py
-index 747e19cf..b2f7cff6 100644
+index a16c4f80..a1b0d8e6 100644
 --- a/scripts/imgtool/image.py
 +++ b/scripts/imgtool/image.py
-@@ -297,6 +297,7 @@ class Image:
+@@ -299,6 +299,7 @@ class Image:
          self.enctlv_len = 0
          self.max_align = max(DEFAULT_MAX_ALIGN, align) if max_align is None else int(max_align)
          self.non_bootable = non_bootable
@@ -31,7 +31,7 @@ index 747e19cf..b2f7cff6 100644
  
          if self.max_align == DEFAULT_MAX_ALIGN:
              self.boot_magic = bytes([
-@@ -464,32 +465,40 @@ class Image:
+@@ -472,7 +473,7 @@ class Image:
                  format=PublicFormat.Raw)
          return cipherkey, ciphermac, pubk
  
@@ -40,7 +40,8 @@ index 747e19cf..b2f7cff6 100644
                 sw_type=None, custom_tlvs=None, compression_tlvs=None,
                 compression_type=None, encrypt_keylen=128, clear=False,
                 fixed_sig=None, pub_key=None, vector_to_sign=None,
-                user_sha='auto', is_pure=False, keep_comp_size=False, dont_encrypt=False):
+@@ -480,25 +481,33 @@ class Image:
+                dont_encrypt=False):
          self.enckey = enckey
  
 -        # key decides on sha, then pub_key; of both are none default is used
@@ -88,7 +89,7 @@ index 747e19cf..b2f7cff6 100644
  
          protected_tlv_size = 0
  
-@@ -517,10 +526,14 @@ class Image:
+@@ -526,10 +535,14 @@ class Image:
              # value later.
              digest = bytes(hash_algorithm().digest_size)
  
@@ -104,7 +105,7 @@ index 747e19cf..b2f7cff6 100644
  
              protected_tlv_size += TLV_SIZE + len(boot_record)
  
-@@ -639,20 +652,30 @@ class Image:
+@@ -648,20 +661,30 @@ class Image:
              print(os.path.basename(__file__) + ': export digest')
              return
  
@@ -127,8 +128,8 @@ index 747e19cf..b2f7cff6 100644
 +            for i, key in enumerate(keys):
 +                # If key IDs are provided, and we have enough for this key, add it first.
 +                if self.key_ids is not None and len(self.key_ids) > i:
-+                    # Convert key id (an integer) to 4-byte big-endian bytes.
-+                    kid_bytes = self.key_ids[i].to_bytes(4, 'big')
++                    # Convert key id (an integer) to 4-byte defined endian bytes.
++                    kid_bytes = self.key_ids[i].to_bytes(4, self.endian)
 +                    tlv.add('KEYID', kid_bytes)  # Using the TLV tag that corresponds to key IDs.
 +
 +                if public_key_format == 'hash':
@@ -144,7 +145,7 @@ index 747e19cf..b2f7cff6 100644
                  if hasattr(key, 'sign'):
                      print(os.path.basename(__file__) + ": sign the payload")
                      sig = key.sign(bytes(self.payload))
-@@ -660,12 +683,8 @@ class Image:
+@@ -669,12 +692,8 @@ class Image:
                      print(os.path.basename(__file__) + ": sign the digest")
                      sig = key.sign_digest(message)
                  tlv.add(key.sig_tlv(), sig)
@@ -159,7 +160,7 @@ index 747e19cf..b2f7cff6 100644
  
          # At this point the image was hashed + signed, we can remove the
          # protected TLVs from the payload (will be re-added later)
-@@ -714,7 +733,7 @@ class Image:
+@@ -738,7 +757,7 @@ class Image:
          return STRUCT_ENDIAN_DICT[self.endian]
  
      def get_signature(self):
@@ -168,7 +169,7 @@ index 747e19cf..b2f7cff6 100644
  
      def get_infile_data(self):
          return self.infile_data
-@@ -824,75 +843,99 @@ class Image:
+@@ -848,75 +867,99 @@ class Image:
          if magic != IMAGE_MAGIC:
              return VerifyResult.INVALID_MAGIC, None, None, None
  
@@ -311,10 +312,10 @@ index 747e19cf..b2f7cff6 100644
      def set_key_ids(self, key_ids):
          """Set list of key IDs (integers) to be inserted before each signature."""
 diff --git a/scripts/imgtool/main.py b/scripts/imgtool/main.py
-index 1cdb792a..3362c9c3 100755
+index 5ff1f8f9..3fbb4384 100755
 --- a/scripts/imgtool/main.py
 +++ b/scripts/imgtool/main.py
-@@ -91,12 +91,14 @@ def load_signature(sigfile):
+@@ -92,12 +92,14 @@ def load_signature(sigfile):
          signature = base64.b64decode(f.read())
          return signature
  
@@ -334,7 +335,7 @@ index 1cdb792a..3362c9c3 100755
  
  def load_key(keyfile):
      # TODO: better handling of invalid pass-phrase
-@@ -222,11 +224,14 @@ def getpriv(key, minimal, format):
+@@ -223,11 +225,14 @@ def getpriv(key, minimal, format):
  
  
  @click.argument('imgfile')
@@ -352,7 +353,7 @@ index 1cdb792a..3362c9c3 100755
      if ret == image.VerifyResult.OK:
          print("Image was correctly validated")
          print("Image version: {}.{}.{}+{}".format(*version))
-@@ -421,7 +426,7 @@ class BasedIntParamType(click.ParamType):
+@@ -422,7 +427,7 @@ class BasedIntParamType(click.ParamType):
  @click.option('--public-key-format', type=click.Choice(['hash', 'full']),
                default='hash', help='In what format to add the public key to '
                'the image manifest: full key or hash of the key.')
@@ -361,7 +362,7 @@ index 1cdb792a..3362c9c3 100755
  @click.option('--fix-sig', metavar='filename',
                help='fixed signature for the image. It will be used instead of '
                'the signature calculated using the public key')
-@@ -441,6 +446,8 @@ class BasedIntParamType(click.ParamType):
+@@ -444,6 +449,8 @@ class BasedIntParamType(click.ParamType):
                help='send to OUTFILE the payload or payload''s digest instead '
                'of complied image. These data can be used for external image '
                'signing')
@@ -370,16 +371,16 @@ index 1cdb792a..3362c9c3 100755
  @click.command(help='''Create a signed or unsigned image\n
                 INFILE and OUTFILE are parsed as Intel HEX if the params have
                 .hex extension, otherwise binary format is used''')
-@@ -450,7 +457,7 @@ def sign(key, public_key_format, align, version, pad_sig, header_size,
+@@ -453,7 +460,7 @@ def sign(key, public_key_format, align, version, pad_sig, header_size,
           dependencies, load_addr, hex_addr, erased_val, save_enctlv,
           security_counter, boot_record, custom_tlv, rom_fixed, max_align,
-          clear, fix_sig, fix_sig_pubkey, sig_out, user_sha, is_pure,
+          clear, fix_sig, fix_sig_pubkey, sig_out, user_sha, hmac_sha, is_pure,
 -         vector_to_sign, non_bootable):
 +         vector_to_sign, non_bootable, key_ids):
  
      if confirm:
          # Confirmed but non-padded images don't make much sense, because
-@@ -466,21 +473,28 @@ def sign(key, public_key_format, align, version, pad_sig, header_size,
+@@ -469,21 +476,28 @@ def sign(key, public_key_format, align, version, pad_sig, header_size,
                        non_bootable=non_bootable)
      compression_tlvs = {}
      img.load(infile)
@@ -414,7 +415,7 @@ index 1cdb792a..3362c9c3 100755
  
      # Get list of custom protected TLVs from the command-line
      custom_tlvs = {}
-@@ -523,7 +537,7 @@ def sign(key, public_key_format, align, version, pad_sig, header_size,
+@@ -526,7 +540,7 @@ def sign(key, public_key_format, align, version, pad_sig, header_size,
              'and forbids sha selection by user.')
  
      if compression in ["lzma2", "lzma2armthumb"]:
@@ -422,8 +423,8 @@ index 1cdb792a..3362c9c3 100755
 +        img.create(loaded_keys, public_key_format, enckey, dependencies, boot_record,
                 custom_tlvs, compression_tlvs, None, int(encrypt_keylen), clear,
                 baked_signature, pub_key, vector_to_sign, user_sha=user_sha,
-                is_pure=is_pure, keep_comp_size=False, dont_encrypt=True)
-@@ -572,14 +586,14 @@ def sign(key, public_key_format, align, version, pad_sig, header_size,
+                hmac_sha=hmac_sha, is_pure=is_pure, keep_comp_size=False, dont_encrypt=True)
+@@ -577,14 +591,14 @@ def sign(key, public_key_format, align, version, pad_sig, header_size,
                 is_pure=is_pure, keep_comp_size=keep_comp_size)
              img = compressed_img
      else:
@@ -431,7 +432,7 @@ index 1cdb792a..3362c9c3 100755
 +        img.create(loaded_keys, public_key_format, enckey, dependencies, boot_record,
                 custom_tlvs, compression_tlvs, None, int(encrypt_keylen), clear,
                 baked_signature, pub_key, vector_to_sign, user_sha=user_sha,
-                is_pure=is_pure)
+                hmac_sha=hmac_sha, is_pure=is_pure)
      img.save(outfile, hex_addr)
      if sig_out is not None:
          new_signature = img.get_signature()
