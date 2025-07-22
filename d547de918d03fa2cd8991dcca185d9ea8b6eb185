@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90f31ccd_f00ee220",
+        "filename": "platform/ext/target/arm/rse/common/bl1/scripts/dma_ics_readme.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001417
+      },
+      "writtenOn": "2025-07-22T12:05:25Z",
+      "side": 1,
+      "message": "Done. Added a paragraph to common RSE docs",
+      "parentUuid": "175def25_25ec5f52",
+      "revId": "d547de918d03fa2cd8991dcca185d9ea8b6eb185",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c48a26b_254b188d",
@@ -35,6 +53,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d354621b_3bb30b3f",
+        "filename": "platform/ext/target/arm/rse/common/bl1/scripts/dma_ics_readme.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001417
+      },
+      "writtenOn": "2025-07-22T12:05:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c48a26b_254b188d",
+      "revId": "d547de918d03fa2cd8991dcca185d9ea8b6eb185",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c522db56_85c04f1c",
@@ -48,6 +84,30 @@
       "writtenOn": "2025-07-22T08:06:01Z",
       "side": 1,
       "message": "These need to be aligned to the text they\u0027re bounded to, i.e.\n\n```\n#######\nDMA ICS\n#######\n```",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 19
+      },
+      "revId": "d547de918d03fa2cd8991dcca185d9ea8b6eb185",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7faa7477_9176852d",
+        "filename": "platform/ext/target/arm/rse/common/bl1/scripts/dma_ics_readme.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1001417
+      },
+      "writtenOn": "2025-07-22T12:05:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c522db56_85c04f1c",
       "range": {
         "startLine": 4,
         "startChar": 0,
@@ -81,6 +141,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6b7b508_a1b36ebe",
+        "filename": "platform/ext/target/arm/rse/common/bl1/scripts/dma_ics_readme.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001417
+      },
+      "writtenOn": "2025-07-22T12:05:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1be6ed5a_7cdfa86e",
+      "range": {
+        "startLine": 28,
+        "startChar": 3,
+        "endLine": 28,
+        "endChar": 7
+      },
+      "revId": "d547de918d03fa2cd8991dcca185d9ea8b6eb185",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d687592f_80e22b1f",
@@ -94,6 +178,30 @@
       "writtenOn": "2025-07-22T08:06:01Z",
       "side": 1,
       "message": "`dma_config.yaml`",
+      "range": {
+        "startLine": 41,
+        "startChar": 38,
+        "endLine": 41,
+        "endChar": 54
+      },
+      "revId": "d547de918d03fa2cd8991dcca185d9ea8b6eb185",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2e54f2a_da1cf84a",
+        "filename": "platform/ext/target/arm/rse/common/bl1/scripts/dma_ics_readme.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001417
+      },
+      "writtenOn": "2025-07-22T12:05:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d687592f_80e22b1f",
       "range": {
         "startLine": 41,
         "startChar": 38,
@@ -127,6 +235,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "926d125e_5f0cf30d",
+        "filename": "platform/ext/target/arm/rse/common/bl1/scripts/dma_ics_readme.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001417
+      },
+      "writtenOn": "2025-07-22T12:05:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0267bc92_baae532b",
+      "range": {
+        "startLine": 43,
+        "startChar": 18,
+        "endLine": 43,
+        "endChar": 33
+      },
+      "revId": "d547de918d03fa2cd8991dcca185d9ea8b6eb185",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ba6eaaa_a72b103e",
@@ -140,6 +272,30 @@
       "writtenOn": "2025-07-22T08:06:01Z",
       "side": 1,
       "message": "Newlines needed at the end of the file",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 97
+      },
+      "revId": "d547de918d03fa2cd8991dcca185d9ea8b6eb185",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02006689_d0d4419d",
+        "filename": "platform/ext/target/arm/rse/common/bl1/scripts/dma_ics_readme.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1001417
+      },
+      "writtenOn": "2025-07-22T12:05:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ba6eaaa_a72b103e",
       "range": {
         "startLine": 89,
         "startChar": 0,
