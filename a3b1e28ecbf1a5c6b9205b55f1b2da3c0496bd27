@@ -22,6 +22,30 @@
       },
       "revId": "a3b1e28ecbf1a5c6b9205b55f1b2da3c0496bd27",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7f7f08e_5967c594",
+        "filename": "tools/requirements.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-07-22T10:53:08Z",
+      "side": 1,
+      "message": "Yes, this needs the docker image to be updated:\n```\n11:20:55  Traceback (most recent call last):\n11:20:55    File \"/home/buildslave/agent/workspace/tf-m-build-config/trusted-firmware-m/platform/ext/target/arm/rse/common/bl1/scripts/create_bl1_1_dma_bin.py\", line 11, in \u003cmodule\u003e\n11:20:55      import pandas as pd\n11:20:55  ModuleNotFoundError: No module named \u0027pandas\u0027\n```",
+      "parentUuid": "878ea423_18e4f424",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 6
+      },
+      "revId": "a3b1e28ecbf1a5c6b9205b55f1b2da3c0496bd27",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
