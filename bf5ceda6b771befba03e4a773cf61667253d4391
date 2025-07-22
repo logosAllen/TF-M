@@ -58,6 +58,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "513884ae_e605993d",
+        "filename": "interface/src/tfm_crypto_api.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1001648
+      },
+      "writtenOn": "2025-07-22T13:28:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfc6acc6_f48f3c28",
+      "range": {
+        "startLine": 83,
+        "startChar": 3,
+        "endLine": 88,
+        "endChar": 23
+      },
+      "revId": "bf5ceda6b771befba03e4a773cf61667253d4391",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84e47381_4f3b6d0f",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-07-22T11:22:30Z",
       "side": 1,
       "message": "nit: TF-M",
+      "range": {
+        "startLine": 27,
+        "startChar": 56,
+        "endLine": 27,
+        "endChar": 59
+      },
+      "revId": "bf5ceda6b771befba03e4a773cf61667253d4391",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a598b1d_1bd46f92",
+        "filename": "secure_fw/partitions/crypto/crypto_hash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001648
+      },
+      "writtenOn": "2025-07-22T13:28:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84e47381_4f3b6d0f",
       "range": {
         "startLine": 27,
         "startChar": 56,
@@ -104,6 +152,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4ebc997_e52872cb",
+        "filename": "secure_fw/partitions/crypto/crypto_hash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001648
+      },
+      "writtenOn": "2025-07-22T13:28:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9845a0f_45bbd65a",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 33
+      },
+      "revId": "bf5ceda6b771befba03e4a773cf61667253d4391",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30387013_6e3da14e",
@@ -117,6 +189,30 @@
       "writtenOn": "2025-07-22T11:22:30Z",
       "side": 1,
       "message": "Please align \u0027case\u0027s to \u0027switch\u0027 statement.\nref: https://trustedfirmware-m.readthedocs.io/en/latest/contributing/coding_guide.html#list-of-rules",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 12
+      },
+      "revId": "bf5ceda6b771befba03e4a773cf61667253d4391",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b860423_31c06b1e",
+        "filename": "secure_fw/partitions/crypto/crypto_hash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001648
+      },
+      "writtenOn": "2025-07-22T13:28:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30387013_6e3da14e",
       "range": {
         "startLine": 42,
         "startChar": 8,
