@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c097d3d7_c1db3e0c",
+        "filename": "platform/ext/driver/tpm_client/tpm2.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-07-22T08:58:34Z",
+      "side": 1,
+      "message": "The hard copy of the dTPM library is meant to be interim. It will be replaced with a shared library. The TF-A team is already working on creating a shared library from this code.\n\nCan we leave tabs in this case? The code will eventually be removed, and changes to it should be upstreamed. However, sticking with tabs could also simplify the upstreaming process.",
+      "parentUuid": "b318d078_94b7de86",
+      "range": {
+        "startLine": 53,
+        "startChar": 25,
+        "endLine": 53,
+        "endChar": 26
+      },
+      "revId": "6dea415ce8c3a5ab032653b2fcc9c8e7f1d50c37",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "180d4a3b_2fa5058c",
         "filename": "platform/ext/driver/tpm_client/tpm2.h",
         "patchSetId": 2
