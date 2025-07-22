@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "849f217b_69b26149",
+        "filename": "platform/ext/target/arm/rse/common/rse_comms/rse_comms_link_defs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000505
+      },
+      "writtenOn": "2025-07-22T15:42:04Z",
+      "side": 1,
+      "message": "I wonder if this is too generic. would it be possible/better to name it rse_comms_node_it_t or comms_node_it_t?\nsame below",
+      "range": {
+        "startLine": 24,
+        "startChar": 16,
+        "endLine": 24,
+        "endChar": 25
+      },
+      "revId": "18c5814ce9baef5049206a122c46695217971e63",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
