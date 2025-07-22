@@ -22,6 +22,30 @@
       },
       "revId": "3fe231242a4d22c5565aa0ba91960b4160403ea0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e75a3e8a_687169e3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-22T15:40:27Z",
+      "side": 1,
+      "message": "Oh, I ended up fixing this issue separately in the end - https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/39599\nWill remove this from the commit message",
+      "parentUuid": "089d9207_b7aeba82",
+      "range": {
+        "startLine": 26,
+        "startChar": 16,
+        "endLine": 27,
+        "endChar": 26
+      },
+      "revId": "3fe231242a4d22c5565aa0ba91960b4160403ea0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
