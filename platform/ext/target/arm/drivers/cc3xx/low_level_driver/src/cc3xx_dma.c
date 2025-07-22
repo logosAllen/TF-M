@@ -170,7 +170,7 @@ static void process_data(const void *buf, size_t length)
         }
 #endif /* CC3XX_CONFIG_DMA_BURST_RESTRICTED_ENABLE */
 
-        assert(!((output_addr == NULL) && (length != 0)));
+        assert(!((output_addr == (uintptr_t)NULL) && (length != 0)));
 
         /* Set the data target */
         P_CC3XX->dout.dst_lli_word0 = output_addr;
@@ -356,6 +356,12 @@ void cc3xx_lowlevel_dma_set_output(void* buf, size_t length)
     /* remap the address, particularly for TCMs */
     dma_state.output_addr = remap_addr((uintptr_t)buf);
     dma_state.output_size = length;
+}
+
+void cc3xx_lowlevel_dma_invalidate_output(void)
+{
+    dma_state.output_addr = NULL;
+    dma_state.output_size = 0;
 }
 
 void cc3xx_lowlevel_dma_uninit(void)

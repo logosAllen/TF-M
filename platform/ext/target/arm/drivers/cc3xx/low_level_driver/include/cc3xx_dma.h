@@ -193,6 +193,12 @@ void cc3xx_lowlevel_dma_set_buffer_size(size_t size);
 void cc3xx_lowlevel_dma_set_output(void* buf, size_t length);
 
 /**
+ * @brief Invalidates the output address for the DMA control. It should be
+ *        called when a previously set buffer on the DMA goes out of scope
+ */
+void cc3xx_lowlevel_dma_invalidate_output(void);
+
+/**
  * @brief                       Uninitialize the DMA.
  *
  * @note                        The DMA is not implicitly uninitialized
