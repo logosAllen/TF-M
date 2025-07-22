@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "84e47381_4f3b6d0f",
+        "filename": "secure_fw/partitions/crypto/crypto_hash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2025-07-22T11:22:30Z",
+      "side": 1,
+      "message": "nit: TF-M",
+      "range": {
+        "startLine": 27,
+        "startChar": 56,
+        "endLine": 27,
+        "endChar": 59
+      },
+      "revId": "bf5ceda6b771befba03e4a773cf61667253d4391",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c9845a0f_45bbd65a",
         "filename": "secure_fw/partitions/crypto/crypto_hash.c",
         "patchSetId": 1
@@ -42,6 +65,29 @@
         "startChar": 4,
         "endLine": 37,
         "endChar": 33
+      },
+      "revId": "bf5ceda6b771befba03e4a773cf61667253d4391",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30387013_6e3da14e",
+        "filename": "secure_fw/partitions/crypto/crypto_hash.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2025-07-22T11:22:30Z",
+      "side": 1,
+      "message": "Please align \u0027case\u0027s to \u0027switch\u0027 statement.\nref: https://trustedfirmware-m.readthedocs.io/en/latest/contributing/coding_guide.html#list-of-rules",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 12
       },
       "revId": "bf5ceda6b771befba03e4a773cf61667253d4391",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
