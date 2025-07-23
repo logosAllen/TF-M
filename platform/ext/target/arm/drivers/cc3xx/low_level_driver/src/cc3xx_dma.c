@@ -268,7 +268,7 @@ cc3xx_err_t cc3xx_lowlevel_dma_buffered_input_data(const void* buf, size_t lengt
     size_t data_to_process_length = 0;
     size_t dma_input_length = 0;
 
-    if (write_output) {
+    if (dma_state.output_addr && write_output) {
         if (length > dma_state.output_size) {
             FATAL_ERR(CC3XX_ERR_DMA_OUTPUT_BUFFER_TOO_SMALL);
             return CC3XX_ERR_DMA_OUTPUT_BUFFER_TOO_SMALL;
