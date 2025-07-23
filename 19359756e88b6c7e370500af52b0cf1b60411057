@@ -105,6 +105,24 @@
       "parentUuid": "b1c37e26_a069c247",
       "revId": "19359756e88b6c7e370500af52b0cf1b60411057",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d2bec48_656284e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2025-07-23T15:21:36Z",
+      "side": 1,
+      "message": "I double-checked the memory usage and the map files. The biggest contributor is the stack, which could be difficult to decrease.",
+      "parentUuid": "27055b4b_f3a29646",
+      "revId": "19359756e88b6c7e370500af52b0cf1b60411057",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
