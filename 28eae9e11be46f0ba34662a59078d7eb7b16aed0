@@ -22,6 +22,30 @@
       },
       "revId": "28eae9e11be46f0ba34662a59078d7eb7b16aed0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "562b4e1f_6ee80cb2",
+        "filename": "platform/ext/target/rpi/rp2350/dtpm_spi_wrapper/tpm2_fifo_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-07-23T11:03:44Z",
+      "side": 0,
+      "message": "Shouldn\u0027t have been removed, added back. This file is not being tracked in different patch https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/40774",
+      "parentUuid": "26d6aafd_3c36d48c",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 0
+      },
+      "revId": "28eae9e11be46f0ba34662a59078d7eb7b16aed0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

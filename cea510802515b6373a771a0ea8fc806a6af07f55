@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0cc14c7_75c85247",
+        "filename": "platform/ext/target/rpi/rp2350/dtpm_spi_wrapper/tpm2_fifo.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-07-23T11:03:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "493dd59f_e5817752",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 16
+      },
+      "revId": "cea510802515b6373a771a0ea8fc806a6af07f55",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4d8952e_e45deb89",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-21T11:22:32Z",
       "side": 1,
       "message": "missing space: `for(` -\u003e `for (`",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 5
+      },
+      "revId": "cea510802515b6373a771a0ea8fc806a6af07f55",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67d7757f_88e780e5",
+        "filename": "platform/ext/target/rpi/rp2350/dtpm_spi_wrapper/tpm2_fifo.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-07-23T11:03:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4d8952e_e45deb89",
       "range": {
         "startLine": 43,
         "startChar": 1,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a6e4ed8_3a2ff7da",
+        "filename": "platform/ext/target/rpi/rp2350/dtpm_spi_wrapper/tpm2_fifo.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-07-23T11:03:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20e1ea3b_a3a2e84b",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 2
+      },
+      "revId": "cea510802515b6373a771a0ea8fc806a6af07f55",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de59a031_f90fccac",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-07-21T11:22:32Z",
       "side": 1,
       "message": "This seems to be a debug log for development. Better to remove them from the final code",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 67
+      },
+      "revId": "cea510802515b6373a771a0ea8fc806a6af07f55",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "549ec790_ed2b5fef",
+        "filename": "platform/ext/target/rpi/rp2350/dtpm_spi_wrapper/tpm2_fifo.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-07-23T11:03:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de59a031_f90fccac",
       "range": {
         "startLine": 46,
         "startChar": 2,
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6979a32e_d9244d55",
+        "filename": "platform/ext/target/rpi/rp2350/dtpm_spi_wrapper/tpm2_fifo.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-07-23T11:03:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0104a7c_e000c7e2",
+      "range": {
+        "startLine": 48,
+        "startChar": 3,
+        "endLine": 48,
+        "endChar": 56
+      },
+      "revId": "cea510802515b6373a771a0ea8fc806a6af07f55",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "419cba7f_4aa21588",
@@ -139,6 +259,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b0b0f42_2c35299f",
+        "filename": "platform/ext/target/rpi/rp2350/dtpm_spi_wrapper/tpm2_fifo.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-07-23T11:03:44Z",
+      "side": 1,
+      "message": "Added for loop around this. It should have been there to begin with.",
+      "parentUuid": "419cba7f_4aa21588",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 21
+      },
+      "revId": "cea510802515b6373a771a0ea8fc806a6af07f55",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18a451fe_ec32f059",
@@ -152,6 +296,24 @@
       "writtenOn": "2025-07-21T11:22:32Z",
       "side": 1,
       "message": "This was meant to be a generic file in TF-A.\n\nYou should introduce a new SPI wrapper in the RP2350 subtree which implements these SPI HAL functions based on the RP2350 SPI driver:\n\nhttps://review.trustedfirmware.org/c/TF-A/trusted-firmware-a/+/33402/23/include/drivers/gpio_spi.h",
+      "revId": "cea510802515b6373a771a0ea8fc806a6af07f55",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "607fd89c_a035b05a",
+        "filename": "platform/ext/target/rpi/rp2350/dtpm_spi_wrapper/tpm2_fifo_spi.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-07-23T11:03:44Z",
+      "side": 1,
+      "message": "Updated the patch-set. These files are not part of rpi subdir anymore https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/40774",
+      "parentUuid": "18a451fe_ec32f059",
       "revId": "cea510802515b6373a771a0ea8fc806a6af07f55",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
