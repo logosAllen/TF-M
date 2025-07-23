@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ce2e9e0_8a1b981b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-07-23T08:49:10Z",
+      "side": 1,
+      "message": "I don\u0027t like this as an API - it\u0027s too unclear what it means, and in any case I think if you imaging the low-level driver standalone then this API doesn\u0027t make any sense.\n\nI\u0027d prefer we just directly read `dma_state.block_buf_size_in_use` in the PSA driver layer. We already have tight coupling between the low-level AES function and the DMA state implementation, so we don\u0027t really lose anything.\n\nAs an alternative, we could add this as an API in the dma header, cc3xx_lowlevel_dma_get_block_buf_size_in_use",
+      "revId": "b973918c2dd4b9b8e27c23aa9711dd26f9d551b5",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
