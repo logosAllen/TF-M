@@ -22,6 +22,30 @@
       },
       "revId": "e849913b8967182e8acaf1801eb3d6776ea7d0f0",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc7c1925_88998bdb",
+        "filename": "platform/ext/driver/tpm_client/tpm2.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-07-23T10:31:18Z",
+      "side": 0,
+      "message": "Added as part of a separate commit https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/41030",
+      "parentUuid": "43654cb6_50604303",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "e849913b8967182e8acaf1801eb3d6776ea7d0f0",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }

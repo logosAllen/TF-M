@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66bf06d0_523d9ef1",
+        "filename": "platform/ext/driver/tpm_client/tpm2.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-07-23T10:31:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf1409cd_784481c1",
+      "range": {
+        "startLine": 64,
+        "startChar": 36,
+        "endLine": 64,
+        "endChar": 42
+      },
+      "revId": "d53f7e374d5dcf354875c5d5cc4447b4620a001f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20908a90_9dcbb378",
@@ -47,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "255ec6b0_89c8b34e",
+        "filename": "platform/ext/driver/tpm_client/tpm2.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-07-23T10:31:18Z",
+      "side": 1,
+      "message": "We don\u0027t have `U()` definition in TF-M, so now using `U` suffix instead",
+      "parentUuid": "20908a90_9dcbb378",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 32
+      },
+      "revId": "d53f7e374d5dcf354875c5d5cc4447b4620a001f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b7e2baf_d29f4fcd",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-07-21T10:32:55Z",
       "side": 1,
       "message": "might better to introduce an `endian.h` and move these function to there",
+      "range": {
+        "startLine": 21,
+        "startChar": 23,
+        "endLine": 21,
+        "endChar": 31
+      },
+      "revId": "d53f7e374d5dcf354875c5d5cc4447b4620a001f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc9a7d4b_9ef863ab",
+        "filename": "platform/ext/driver/tpm_client/tpm2_chip.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-07-23T10:31:18Z",
+      "side": 1,
+      "message": "Added generic `endian.h` to TF-M as part of a separate commit",
+      "parentUuid": "5b7e2baf_d29f4fcd",
       "range": {
         "startLine": 21,
         "startChar": 23,
@@ -107,6 +179,30 @@
       "side": 1,
       "message": "We can\u0027t really do that, as the `ERROR` macro is defined to something else in TF-M - namely the privileged logging. If this is going to be a PSA-ROT partition, then we should be able to use the privileged logging anyway (and leave this as `ERROR`)",
       "parentUuid": "7920f11a_12802e17",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 18
+      },
+      "revId": "d53f7e374d5dcf354875c5d5cc4447b4620a001f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e63c09d_dfa3328c",
+        "filename": "platform/ext/driver/tpm_client/tpm2_cmds.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-07-23T10:31:18Z",
+      "side": 1,
+      "message": "Now using privileged logging.",
+      "parentUuid": "88124b9f_fb12cbd3",
       "range": {
         "startLine": 74,
         "startChar": 2,
