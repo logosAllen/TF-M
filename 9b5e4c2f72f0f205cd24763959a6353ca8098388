@@ -279,6 +279,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "86cb2027_5b0f29e8",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_drv.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-07-23T12:16:58Z",
+      "side": 1,
+      "message": "One issue with this approach is that if the new caller doesn\u0027t know they are sharing a region, they might perform a `free` on that region and then close another user\u0027s shared region. In the comms ATU mapping, we had a simple reference counting system for this, I think we\u0027ll need to implement that. I suggest using ATURGPV\u003cn\u003e to store the reference counts",
+      "range": {
+        "startLine": 788,
+        "startChar": 0,
+        "endLine": 788,
+        "endChar": 2
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7dc15095_08e9239e",
         "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_drv.c",
         "patchSetId": 14
