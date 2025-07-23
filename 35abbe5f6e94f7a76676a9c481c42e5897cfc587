@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c05fa227_1481568c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-07-23T12:26:01Z",
+      "side": 1,
+      "message": "Better would be to remove the shims in the pq crypto layer, they can call into the PSA core now",
+      "revId": "35abbe5f6e94f7a76676a9c481c42e5897cfc587",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
