@@ -17,15 +17,24 @@ extern "C" {
 /* Conveniently, the compiler is smart enough to make this a single-instruction
  * endianness reversal where the architecture has such an instruction
  */
+static inline uint16_t bswap_16(uint16_t in) {
+    uint64_t out = 0;
+
+    out |= (in & 0xFF00) >> 8;
+    out |= (in & 0x00FF) << 8;
+
+    return out;
+}
+
 static inline uint32_t bswap_32(uint32_t in) {
-	uint32_t out = 0;
+    uint32_t out = 0;
 
-	out |= (in & 0xFF000000) >> 24;
-	out |= (in & 0x00FF0000) >> 8;
-	out |= (in & 0x0000FF00) << 8;
-	out |= (in & 0x000000FF) << 24;
+    out |= (in & 0xFF000000) >> 24;
+    out |= (in & 0x00FF0000) >> 8;
+    out |= (in & 0x0000FF00) << 8;
+    out |= (in & 0x000000FF) << 24;
 
-	return out;
+    return out;
 }
 
 static inline uint64_t bswap_64(uint64_t in) {
@@ -43,22 +52,13 @@ static inline uint64_t bswap_64(uint64_t in) {
     return out;
 }
 
-static inline uint16_t bswap_16(uint16_t in) {
-	uint64_t out = 0;
-
-	out |= (in & 0xFF00) >> 8;
-	out |= (in & 0x00FF) << 8;
-
-	return out;
-}
-
 /* LE to BE */
-#define	htobe16(x)	bswap_16((x))
-#define	htobe32(x)	bswap_32((x))
+#define htobe16(x)  bswap_16((x))
+#define htobe32(x)  bswap_32((x))
 
 /* BE to LE */
-#define	be16toh(x)	bswap_16((x))
-#define	be32toh(x)	bswap_32((x))
+#define be16toh(x)  bswap_16((x))
+#define be32toh(x)  bswap_32((x))
 
 #ifdef __cplusplus
 }
