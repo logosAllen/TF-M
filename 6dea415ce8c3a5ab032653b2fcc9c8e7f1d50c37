@@ -96,6 +96,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90dbc20d_a2300a3a",
+        "filename": "platform/ext/driver/tpm_client/tpm2.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-07-23T12:29:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a733c54_e573ae49",
+      "range": {
+        "startLine": 53,
+        "startChar": 25,
+        "endLine": 53,
+        "endChar": 26
+      },
+      "revId": "6dea415ce8c3a5ab032653b2fcc9c8e7f1d50c37",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "180d4a3b_2fa5058c",
@@ -119,6 +143,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47ddc58d_7cb457b5",
+        "filename": "platform/ext/driver/tpm_client/tpm2.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-07-23T12:29:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "180d4a3b_2fa5058c",
+      "range": {
+        "startLine": 81,
+        "startChar": 29,
+        "endLine": 81,
+        "endChar": 38
+      },
+      "revId": "6dea415ce8c3a5ab032653b2fcc9c8e7f1d50c37",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42a9c49d_4a02bc20",
@@ -132,6 +180,30 @@
       "writtenOn": "2025-07-21T14:43:19Z",
       "side": 1,
       "message": "Don\u0027t use pragmas and instead include the CMSIS compiler header and use `__PACKED`",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 15
+      },
+      "revId": "6dea415ce8c3a5ab032653b2fcc9c8e7f1d50c37",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65aa601d_970e2296",
+        "filename": "platform/ext/driver/tpm_client/tpm2.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-07-23T12:29:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42a9c49d_4a02bc20",
       "range": {
         "startLine": 86,
         "startChar": 0,
@@ -188,6 +260,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2172f2f5_23688a0f",
+        "filename": "platform/ext/driver/tpm_client/tpm2.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-07-23T12:29:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae06782e_25842710",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 14
+      },
+      "revId": "6dea415ce8c3a5ab032653b2fcc9c8e7f1d50c37",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9296297_e7f7054a",
@@ -211,6 +307,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aac98e7_969e27cf",
+        "filename": "platform/ext/driver/tpm_client/tpm2_cmds.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-07-23T12:29:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9296297_e7f7054a",
+      "range": {
+        "startLine": 233,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 3
+      },
+      "revId": "6dea415ce8c3a5ab032653b2fcc9c8e7f1d50c37",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35d5a744_0c6b40f5",
@@ -224,6 +344,30 @@
       "writtenOn": "2025-07-21T10:37:40Z",
       "side": 1,
       "message": "nit: /* */",
+      "range": {
+        "startLine": 247,
+        "startChar": 62,
+        "endLine": 247,
+        "endChar": 64
+      },
+      "revId": "6dea415ce8c3a5ab032653b2fcc9c8e7f1d50c37",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c74e8860_092410fc",
+        "filename": "platform/ext/driver/tpm_client/tpm2_cmds.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-07-23T12:29:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35d5a744_0c6b40f5",
       "range": {
         "startLine": 247,
         "startChar": 62,
