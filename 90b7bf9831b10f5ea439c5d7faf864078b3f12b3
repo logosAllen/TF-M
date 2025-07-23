@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3881c5ed_982015a8",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/rse_provisioning_blob_handler.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-07-23T12:52:04Z",
+      "side": 1,
+      "message": "As we found out from Antonio, these need to be called in a loop until we\u0027ve received enough output",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 2
+      },
+      "revId": "90b7bf9831b10f5ea439c5d7faf864078b3f12b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d442506_0e881e3c",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/rse_provisioning_blob_handler.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-07-23T12:52:04Z",
+      "side": 1,
+      "message": "We should switch all of these calls to use PSA IDs I think",
+      "range": {
+        "startLine": 275,
+        "startChar": 35,
+        "endLine": 275,
+        "endChar": 53
+      },
+      "revId": "90b7bf9831b10f5ea439c5d7faf864078b3f12b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
