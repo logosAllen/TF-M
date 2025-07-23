@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cde43e85_582eafbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-07-23T14:38:47Z",
+      "side": 1,
+      "message": "DPE tests are failing:\n\nhttps://ci.trustedfirmware.org/job/tf-m-build-and-test/688/artifact/cfgs/30HMtS1NHngh0aXDVTap6UL4uil_RSE_TC4_GCC_3_RegS_RegNS_Release_BL2_ATTESTATION_SCHEME_DPE_97195_fvp/target_log.txt\n\nmight be due to the issue it was identified on the buffer size?",
+      "revId": "9e9384bc7c0a0b877716120ac4efa42db85baccb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
