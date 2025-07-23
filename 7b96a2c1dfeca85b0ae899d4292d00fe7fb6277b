@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "491adfc1_cd127076",
+        "filename": "platform/ext/target/arm/rse/common/device/source/startup_rse_bl1_1.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-23T08:15:55Z",
+      "side": 1,
+      "message": "Need to remove the int to prevent defining another (stack) variable",
+      "range": {
+        "startLine": 275,
+        "startChar": 9,
+        "endLine": 275,
+        "endChar": 12
+      },
+      "revId": "7b96a2c1dfeca85b0ae899d4292d00fe7fb6277b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
