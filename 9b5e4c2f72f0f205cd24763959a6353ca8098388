@@ -411,6 +411,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ea8b4161_c18441bc",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_resource.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-07-23T11:23:18Z",
+      "side": 1,
+      "message": "Allocating so many small banks doesn\u0027t make sense IMO. We have max 32 ATU regions, and 256MiB of mappable memory, so we could just divide it into 8MiB regions and be done with it.\n\nIt would be better to be able to map larger regions though, so I think the allocation would be better as:\n\nalloc_size \u003d 2^(ceil(log2((region_am + region_am/16))\n\n\u003calloc_size/16\u003e regions of size \u003cmappable_size // (alloc_size / 4))\u003e\n\u003calloc_size/8\u003e regions of size \u003cmappable_size // (alloc_size / 2))\u003e\n\u003calloc_size/4\u003e regions of size \u003cmappable_size // (alloc_size / 1))\u003e\n\u003calloc_size/2\u003e regions of size \u003cmappable_size // (alloc_size * 2))\u003e\n\n\nThis lets us map a small amount of very large regions, and doesn\u0027t allocate anything unhelpfully small. It has slightly weird scaling, but I think this works out okay since we usually have a least a few statically allocated registers. For example, at region_am\u003d30 we get alloc_size\u003d32, but at region_am\u003d31 we get alloc_size\u003d64.\n\nFor the RSE, assuming we have 8 registers statically allocated, this would break down as:\nalloc_size \u003d 32\n2 regions of  32MiB\n4 regions of  16MiB\n8 regions of  8MiB\n16 regions of 4MiB\n\nNote that each ATU region shouldn\u0027t actually map the whole region, since we only want to map the actual buffer",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 2
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ec15a1b9_476b40e7",
         "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_resource.h",
         "patchSetId": 14
