@@ -3,6 +3,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09f729e1_b4de4682",
+        "filename": "platform/ext/target/arm/rse/common/device/include/atu_config.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-07-23T10:01:59Z",
+      "side": 1,
+      "message": "I think it\u0027d be better to wrap these inside the atu_dev_cfg_t struct. I suspect we can likely move the whole header into there actually",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 2
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a21a3ea_d916903d",
+        "filename": "platform/ext/target/arm/rse/common/device/include/atu_config.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-07-23T10:01:59Z",
+      "side": 1,
+      "message": "This isn\u0027t going to be enough if we\u0027re using the RSE image verification service to load AP image.",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 27,
+        "endChar": 79
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c728b22_b31cbfe6",
+        "filename": "platform/ext/target/arm/rse/common/device/include/atu_config.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-07-23T10:01:59Z",
+      "side": 1,
+      "message": "IMO better to:\nAllocate N static slots at the start\nAllocate all of the rest as dynamic",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 2
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb609483_d21d3603",
         "filename": "platform/ext/target/arm/rse/common/device/source/atu_config.c",
         "patchSetId": 14
@@ -19,6 +88,345 @@
         "startChar": 3,
         "endLine": 6,
         "endChar": 42
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d08191c2_5c7d67df",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_drv.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-07-23T10:01:59Z",
+      "side": 1,
+      "message": "static functions don\u0027t need to be _ prefixed, since they aren\u0027t callable outside the function",
+      "range": {
+        "startLine": 120,
+        "startChar": 24,
+        "endLine": 120,
+        "endChar": 46
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77ac0da3_ad4215e3",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_drv.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-07-23T10:01:59Z",
+      "side": 1,
+      "message": "why err here and not ret_sts?",
+      "range": {
+        "startLine": 123,
+        "startChar": 21,
+        "endLine": 123,
+        "endChar": 24
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7d80a49_527025ce",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_drv.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-07-23T10:01:59Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be a fixed part of the driver code, since it varies based on usage and policy. It should be part of the driver config struct IMO",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 2
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f157d9d_ea078322",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_drv.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-07-23T10:01:59Z",
+      "side": 1,
+      "message": "these should use return, or if you need to perform cleanup then they should use `goto`",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 2
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e4dda9b_783e165d",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_drv.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-07-23T10:01:59Z",
+      "side": 1,
+      "message": "Please wrap all returns of an error code (but not returns of a return value from another function) in FATAL_ERR or NONFATAL_ERR macros",
+      "range": {
+        "startLine": 287,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 2
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09f002e6_672e39c6",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_drv.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-07-23T10:01:59Z",
+      "side": 1,
+      "message": "general comment, we usually try to wrap lines which get longer than ~90-100 chars",
+      "range": {
+        "startLine": 301,
+        "startChar": 0,
+        "endLine": 301,
+        "endChar": 2
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4855ad9d_bef6b56f",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_drv.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-07-23T10:01:59Z",
+      "side": 1,
+      "message": "nit: in other drivers we usually use either \"uninit\" or \"finish\"",
+      "range": {
+        "startLine": 327,
+        "startChar": 24,
+        "endLine": 327,
+        "endChar": 45
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e13388da_aa596754",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_drv.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-07-23T10:01:59Z",
+      "side": 1,
+      "message": "This isn\u0027t true if the new mapping is larger than the previous one, in that case we need to either reallocate a larger region (if we can), or allocate a new region",
+      "range": {
+        "startLine": 786,
+        "startChar": 0,
+        "endLine": 786,
+        "endChar": 2
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dc15095_08e9239e",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_drv.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-07-23T10:01:59Z",
+      "side": 1,
+      "message": "Why are these wrapped in do while(0) loops?",
+      "range": {
+        "startLine": 839,
+        "startChar": 0,
+        "endLine": 839,
+        "endChar": 2
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6bb93a2_9111d6e3",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_drv.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-07-23T10:01:59Z",
+      "side": 1,
+      "message": "We generally prefer to avoid multiline declarations",
+      "range": {
+        "startLine": 869,
+        "startChar": 0,
+        "endLine": 869,
+        "endChar": 2
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d30926b1_6265b009",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_drv.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-07-23T10:01:59Z",
+      "side": 1,
+      "message": "These can be part of the main error codes - it\u0027s okay to have them allocated even if we don\u0027t have the dynamic mapping enabled",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 2
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68f924ef_e34adc4b",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_drv.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-07-23T10:01:59Z",
+      "side": 1,
+      "message": "I don\u0027t think we need this to be wrapped in a struct - the function is easier to use if we split out these params",
+      "range": {
+        "startLine": 564,
+        "startChar": 53,
+        "endLine": 564,
+        "endChar": 86
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ee469be_a56eebe0",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_resource.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-07-23T10:01:59Z",
+      "side": 1,
+      "message": "Nit: I\u0027m not sure about the split of these files. IMO we should have:\n\natu_drv.[ch]: The low-level driver for the ATU which deals with setting the hardware, doesn\u0027t deal with static or dynamic allocations, but has a function atu_init_region() which sets the registers required\n\natu_lib.[ch]: The static/dynamic management, the pool allocation, etc. Calls into atu_drv.[ch]",
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7e54017_a70de67c",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_resource.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-07-23T10:01:59Z",
+      "side": 1,
+      "message": "Can we infer which dynamic registers are in use (and their metadata) from the ATU registers? This seems to be duplicating that information",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 2
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec15a1b9_476b40e7",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_resource.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-07-23T10:01:59Z",
+      "side": 1,
+      "message": "I think this should check a buffer/size pair, since usually we want to check if a new buffer can be used with a previous region",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 2
       },
       "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
