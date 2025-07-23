@@ -33,6 +33,23 @@
       "message": "retriggering CI so that \"t_cose: Refining signature buffer size\" is available in the stack to check if it fixes DPE tests.",
       "revId": "9e9384bc7c0a0b877716120ac4efa42db85baccb",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaab0d15_286d6c5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-07-23T15:58:28Z",
+      "side": 1,
+      "message": "```\n16:08:01  LAVA Test Config:\n16:08:01  Config Name: RSE_TC4_GCC_3_RegS_RegNS_Release_BL2_ATTESTATION_SCHEME_DPE\n16:08:01  Test Result: FAILURE\n16:08:01  Device Type: fvp\n16:08:01  Build link: https://ci.trustedfirmware.org/job/tf-m-build-config/97273/\n16:08:01  LAVA link: https://tuxapi.tuxsuite.com/v1/groups/tfc/projects/ci/tests/30HRmKbcaACLaKhfUzdjGCZ4OHU\n16:08:01  TFM LOG: https://ci.trustedfirmware.org/job/tf-m-build-and-test/690/artifact/cfgs/30HRmKbcaACLaKhfUzdjGCZ4OHU_RSE_TC4_GCC_3_RegS_RegNS_Release_BL2_ATTESTATION_SCHEME_DPE_97273_fvp/target_log.txt\n```\n\nDPE tests are consistently failing after this refactoring, please have a look",
+      "revId": "9e9384bc7c0a0b877716120ac4efa42db85baccb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
