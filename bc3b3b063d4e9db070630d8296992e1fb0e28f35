@@ -16,6 +16,24 @@
       "message": "This file is meant to be a generic SPI wrapper. It probably should go to some platform header location. \n\nThe `gpio_` prefix can be removed from everywhere. You can tailor to the TF-M generic needs in a separate commit.",
       "revId": "bc3b3b063d4e9db070630d8296992e1fb0e28f35",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aaeb8f4_9b26be01",
+        "filename": "platform/ext/driver/tpm_client/gpio_spi.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-07-23T14:16:38Z",
+      "side": 1,
+      "message": "I would prefer to keep this file bundled with the rest of the copied sources for now, since TF-M does not yet have a standardized API defined for SPI device comms and for any platform to use this driver that need to implement APIs from this header. Define such API for TF-M warrants further discussion beyond the scope of this MR and I believe it’s best handled separately.\n\nI\u0027ve renamed this file to `dtpm_gpio.h`",
+      "parentUuid": "beb0f17f_bda991e7",
+      "revId": "bc3b3b063d4e9db070630d8296992e1fb0e28f35",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
