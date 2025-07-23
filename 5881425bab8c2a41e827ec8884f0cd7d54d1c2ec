@@ -16,6 +16,24 @@
       "message": "If we are in this state, it means the previous aead_update() received a small buffer but still accepted the data. I don\u0027t think this check should be here as it feels it hides a logic error in the update API. Thoughts ?",
       "revId": "5881425bab8c2a41e827ec8884f0cd7d54d1c2ec",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c871fcd_ad5615db",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/psa_driver_api/src/cc3xx_psa_aead.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-07-23T10:02:17Z",
+      "side": 1,
+      "message": "Discussed offline, amended to poke the DMA state. Will need further improvement.",
+      "parentUuid": "b949f32a_fd6c608f",
+      "revId": "5881425bab8c2a41e827ec8884f0cd7d54d1c2ec",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
