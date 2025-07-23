@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cba4ec29_052e549d",
+        "filename": "secure_fw/partitions/lib/runtime/include/endian.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-23T16:01:52Z",
+      "side": 1,
+      "message": "Any particular reason why you have these macros? Are they present to be compatible with something?",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 33
+      },
+      "revId": "c53a9b0acba0e0e9a356db2cf3d5040430e20905",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
