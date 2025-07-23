@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1a82433_7c6ad601",
+        "filename": "platform/ext/target/rpi/rp2350/config.cmake",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-07-23T12:02:30Z",
+      "side": 1,
+      "message": "Where are these used?",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 56
+      },
+      "revId": "151b2618ab56718107b999997c39aec2082e08fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e8c922f_a9807d00",
+        "filename": "platform/ext/target/rpi/rp2350/dtpm_spi_wrapper/dtpm_spi.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-07-23T12:02:30Z",
+      "side": 1,
+      "message": "mixed tabs and spaces\n\nIMHO, it does not need to be put it in a dedicated folder, it can go just under:\n```\nplatform/ext/target/rpi/rp2350/\n```\n\nAFAIK, this code relies on a real SPI device and not just emulated over GPIO pins.\n\nYou can remove everything which refers to GPIO (eg: `gpio_` prefix).",
+      "revId": "151b2618ab56718107b999997c39aec2082e08fc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
