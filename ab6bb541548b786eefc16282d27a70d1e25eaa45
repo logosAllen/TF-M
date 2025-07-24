@@ -39,6 +39,24 @@
       "message": "Why this custom yaml file is needed for initial attestation?  Does the build fail if the measured boot enabled?",
       "revId": "ab6bb541548b786eefc16282d27a70d1e25eaa45",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7a475d1_27a01613",
+        "filename": "platform/ext/target/rpi/rp2350/manifest/tfm_initial_attestation.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-07-24T13:33:25Z",
+      "side": 1,
+      "message": "Yes, the default/generic initial attestation manifest does not have measured boot as as dependency (used by platforms that does have have support for measured boot partition) and hence it fails to build.",
+      "parentUuid": "8d6ef3b5_34416189",
+      "revId": "ab6bb541548b786eefc16282d27a70d1e25eaa45",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
