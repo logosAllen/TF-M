@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "412f3fd8_d2ed6584",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/common/cc3xx_log.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-07-24T08:41:26Z",
+      "side": 1,
+      "message": "Latest patch set adds the capability for the platform to provide their own logging header. If not provided, it default to the implementation of the macros availablein cc3xx_log.h. I prefer to keep some sort of central implementation to avoid the platforms having to provide their own logging header all the time.",
+      "parentUuid": "59e3249a_2d9e7337",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 27
+      },
+      "revId": "3b76c0c79a73e0894e3bd5248175e13066fd8bbc",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a48bcd79_d6cb9887",
         "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/CMakeLists.txt",
         "patchSetId": 1
