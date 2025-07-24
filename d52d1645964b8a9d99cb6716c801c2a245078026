@@ -16,6 +16,24 @@
       "message": "New lines are missing from this file. Content is very dense. \nhttps://git.trustedfirmware.org/plugins/gitiles/TF-A/trusted-firmware-a/+/refs/heads/master/include/drivers/gpio_spi\n\nFurthermore, it defines a generic SPI interface, not strictly related to the TPM. It could go to a different location that fits better. Pls discuss within the team.",
       "revId": "d52d1645964b8a9d99cb6716c801c2a245078026",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75f3202d_15fca0e5",
+        "filename": "platform/ext/driver/tpm_client/dtpm_spi.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-07-24T15:17:58Z",
+      "side": 1,
+      "message": "Discussed this with Antonio- Moved this file under `driver/spi` folder as part of a separate commit.",
+      "parentUuid": "e231946c_72f0c380",
+      "revId": "d52d1645964b8a9d99cb6716c801c2a245078026",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
