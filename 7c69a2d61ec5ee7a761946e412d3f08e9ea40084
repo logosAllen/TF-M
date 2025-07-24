@@ -22,6 +22,30 @@
       },
       "revId": "7c69a2d61ec5ee7a761946e412d3f08e9ea40084",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14bace58_9737fd67",
+        "filename": "platform/ext/driver/tpm_client/dtpm_spi.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-07-24T15:19:53Z",
+      "side": 1,
+      "message": "Done https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/41120",
+      "parentUuid": "b47759ff_2e88b71d",
+      "range": {
+        "startLine": 25,
+        "startChar": 10,
+        "endLine": 25,
+        "endChar": 21
+      },
+      "revId": "7c69a2d61ec5ee7a761946e412d3f08e9ea40084",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
