@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "264820bd_ab102f06",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-07-24T15:19:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a3f5757_272d73bd",
+      "range": {
+        "startLine": 10,
+        "startChar": 13,
+        "endLine": 10,
+        "endChar": 20
+      },
+      "revId": "ab6bb541548b786eefc16282d27a70d1e25eaa45",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d6ef3b5_34416189",
@@ -55,6 +79,24 @@
       "side": 1,
       "message": "Yes, the default/generic initial attestation manifest does not have measured boot as as dependency (used by platforms that does have have support for measured boot partition) and hence it fails to build.",
       "parentUuid": "8d6ef3b5_34416189",
+      "revId": "ab6bb541548b786eefc16282d27a70d1e25eaa45",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c99703f0_da4bb1e8",
+        "filename": "platform/ext/target/rpi/rp2350/manifest/tfm_initial_attestation.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-07-24T15:19:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7a475d1_27a01613",
       "revId": "ab6bb541548b786eefc16282d27a70d1e25eaa45",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
