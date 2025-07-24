@@ -150,13 +150,19 @@ extern fih_int FIH_FAILURE;
  * FI attacks. Error handling in SPM and SP should be enhanced respectively.
  */
 __attribute__((used, noinline, noreturn)) void fih_panic_loop(void);
-#define FIH_PANIC fih_panic_loop()
-#else /* FIH_ENABLE_GLOBAL_FAIL */
-#define FIH_PANIC  \
-        do { \
-            FIH_LABEL("FAILURE_LOOP"); \
-            while (1) {} \
-        } while (0)
+#if defined(__ICCARM__)
+#define FIH_PANIC                  \
+    do {                           \
+        fih_panic_loop();          \
+        while (1) {}               \
+    } while (0)
+#else
+#define FIH_PANIC                  \
+    do {                           \
+        fih_panic_loop();          \
+        __builtin_unreachable();   \
+    } while (0)
+#endif /* __ICCARM__ */
 #endif  /* FIH_ENABLE_GLOBAL_FAIL */
 
 /*
@@ -499,9 +505,9 @@ typedef int32_t fih_int;
     } while (0)
 
 #define FIH_RET_TYPE(type)    type
-
-#define FIH_PANIC do { \
-        while(1) {}; \
+#define FIH_PANIC                  \
+    do {                           \
+        while (1) {}               \
     } while (0)
 
 #define FIH_CFI_STEP_INIT(x)
