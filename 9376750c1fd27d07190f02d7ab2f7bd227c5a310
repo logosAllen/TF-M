@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "090c8701_0775a4d3",
+        "filename": "platform/ext/driver/tpm_client/tpm2_cmds.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-07-24T11:14:18Z",
+      "side": 1,
+      "message": "nit: some left over space",
+      "range": {
+        "startLine": 228,
+        "startChar": 1,
+        "endLine": 228,
+        "endChar": 11
+      },
+      "revId": "9376750c1fd27d07190f02d7ab2f7bd227c5a310",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f966cdf7_bb852edc",
+        "filename": "platform/ext/driver/tpm_client/tpm2_cmds.c",
+        "patchSetId": 10
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1000024
+      },
+      "writtenOn": "2025-07-24T11:14:18Z",
+      "side": 1,
+      "message": "Can be the endian function used instead?",
+      "range": {
+        "startLine": 269,
+        "startChar": 0,
+        "endLine": 271,
+        "endChar": 63
+      },
+      "revId": "9376750c1fd27d07190f02d7ab2f7bd227c5a310",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
