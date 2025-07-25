@@ -18,6 +18,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa79cf43_6c599da9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2025-07-25T09:27:16Z",
+      "side": 1,
+      "message": "I agree, metadata is moved to its own folder.",
+      "parentUuid": "24cb2ea4_5c5548d6",
+      "revId": "d8b7186219ade2a73a4eed66e48ca0acea6d5ec1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a225a19_a6609994",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-07-23T09:08:39Z",
       "side": 1,
       "message": "can be updated with new copyright format:\n\u0027# SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors\u0027",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 60
+      },
+      "revId": "d8b7186219ade2a73a4eed66e48ca0acea6d5ec1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5c79094_67c8bd63",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2025-07-25T09:27:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a225a19_a6609994",
       "range": {
         "startLine": 2,
         "startChar": 0,
@@ -58,6 +100,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cfb93bc_f67706ac",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/fwu_metadata.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2025-07-25T09:27:16Z",
+      "side": 1,
+      "message": "With the header layer removed from the data structure, this function is also removed.",
+      "parentUuid": "704b17b8_90701fbe",
+      "revId": "d8b7186219ade2a73a4eed66e48ca0acea6d5ec1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c419ff3_9a737783",
@@ -71,6 +131,30 @@
       "writtenOn": "2025-07-23T09:08:39Z",
       "side": 1,
       "message": "Can we optimise to avoid use of rc here? So just return read_from_host_flash(...)",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 13
+      },
+      "revId": "d8b7186219ade2a73a4eed66e48ca0acea6d5ec1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3782159_07187c96",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/fwu_metadata.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2025-07-25T09:27:16Z",
+      "side": 1,
+      "message": "With the header layer removed from the data structure, this function is also removed.",
+      "parentUuid": "8c419ff3_9a737783",
       "range": {
         "startLine": 75,
         "startChar": 0,
@@ -104,6 +188,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8995c6f6_1b7fd988",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/fwu_metadata.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2025-07-25T09:27:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07440b54_b04f7ee6",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 13
+      },
+      "revId": "d8b7186219ade2a73a4eed66e48ca0acea6d5ec1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f21f42a3_d41e70f7",
@@ -117,6 +225,30 @@
       "writtenOn": "2025-07-23T09:08:39Z",
       "side": 1,
       "message": "typo in metadata, same in read function",
+      "range": {
+        "startLine": 104,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 24
+      },
+      "revId": "d8b7186219ade2a73a4eed66e48ca0acea6d5ec1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba147ebb_943853a8",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/fwu_metadata.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2025-07-25T09:27:16Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "f21f42a3_d41e70f7",
       "range": {
         "startLine": 104,
         "startChar": 4,
@@ -144,6 +276,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e26e4c9e_85736b79",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/fwu_metadata.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2025-07-25T09:27:16Z",
+      "side": 1,
+      "message": "No, It was copied over together with the rest of the macros. Removed.",
+      "parentUuid": "13ca61d7_ba137953",
+      "revId": "d8b7186219ade2a73a4eed66e48ca0acea6d5ec1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e294c84_4eb1d3e0",
@@ -157,6 +307,24 @@
       "writtenOn": "2025-07-22T18:54:53Z",
       "side": 1,
       "message": "What is the usage of this `METADATA_SIZE`?\n\nIn theory, `FLASH_LBA_SIZE` could vary in different use cases.",
+      "revId": "d8b7186219ade2a73a4eed66e48ca0acea6d5ec1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d58c2df_43c0f05f",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/fwu_metadata.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2025-07-25T09:27:16Z",
+      "side": 1,
+      "message": "It is not used, removed it entirely.",
+      "parentUuid": "0e294c84_4eb1d3e0",
       "revId": "d8b7186219ade2a73a4eed66e48ca0acea6d5ec1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -178,6 +346,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bb2cd5e_b7eb679a",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/fwu_metadata.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2025-07-25T09:27:16Z",
+      "side": 1,
+      "message": "Unused macro, it is removed.",
+      "parentUuid": "845fb5e9_45407e59",
+      "revId": "d8b7186219ade2a73a4eed66e48ca0acea6d5ec1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad9894fe_9ec1d941",
@@ -191,6 +377,24 @@
       "writtenOn": "2025-07-22T18:54:53Z",
       "side": 1,
       "message": "Can I suggest to split private metadata from the standard PSA FWU metadata header file?\n\nPrivate metadata shall be defined in a platform-specific manner.",
+      "revId": "d8b7186219ade2a73a4eed66e48ca0acea6d5ec1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5977ce5_72d40183",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/fwu_metadata.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2025-07-25T09:27:16Z",
+      "side": 1,
+      "message": "Removed private metadata references from this file.",
+      "parentUuid": "ad9894fe_9ec1d941",
       "revId": "d8b7186219ade2a73a4eed66e48ca0acea6d5ec1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -212,6 +416,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c22f22a8_250f7221",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/fwu_metadata.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2025-07-25T09:27:16Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "f28363e6_b432d5f8",
+      "revId": "d8b7186219ade2a73a4eed66e48ca0acea6d5ec1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44aaa145_7b0c850b",
@@ -229,6 +451,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "942b9e29_c237db4d",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/fwu_metadata.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2025-07-25T09:27:16Z",
+      "side": 1,
+      "message": "Removed the header layer.",
+      "parentUuid": "44aaa145_7b0c850b",
+      "revId": "d8b7186219ade2a73a4eed66e48ca0acea6d5ec1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21d392af_9ca2bc39",
@@ -242,6 +482,24 @@
       "writtenOn": "2025-07-23T09:08:39Z",
       "side": 1,
       "message": "Missing declaration of function get_active_image_uuid_by_type_uuid",
+      "revId": "d8b7186219ade2a73a4eed66e48ca0acea6d5ec1",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "636f2445_2473874a",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/fwu_metadata.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2025-07-25T09:27:16Z",
+      "side": 1,
+      "message": "It is now added.",
+      "parentUuid": "21d392af_9ca2bc39",
       "revId": "d8b7186219ade2a73a4eed66e48ca0acea6d5ec1",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
