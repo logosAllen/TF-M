@@ -9,6 +9,7 @@
 #define __RSE_COMMS_RUNTIME_HAL_H__
 
 #include "rse_comms_client_request.h"
+#include "rse_comms_link_defs.h"
 #include "tfm_plat_defs.h"
 
 #ifdef __cplusplus
@@ -36,9 +37,7 @@ enum tfm_plat_err_t tfm_multi_core_hal_init(void);
  * \retval TFM_PLAT_ERR_SUCCESS  Operation succeeded.
  * \retval Other return code     Operation failed with an error code.
  */
-enum tfm_plat_err_t tfm_multi_core_hal_receive(void *mhu_receiver_dev,
-                                               void *mhu_sender_dev,
-                                               uint32_t source);
+enum tfm_plat_err_t tfm_multi_core_hal_receive(link_id_t link_id, uint32_t source);
 
 /**
  * \brief Notify NSPE that a PSA client call return result is replied.

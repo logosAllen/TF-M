@@ -25,7 +25,6 @@ extern "C" {
  * - sum out_vec size
  */
 struct client_request_t {
-    void *mhu_sender_dev; /* Pointer to MHU sender device to reply on */
     uint8_t protocol_ver;
     uint8_t seq_num;
     bool uses_client_id;
