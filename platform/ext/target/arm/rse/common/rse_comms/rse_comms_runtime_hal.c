@@ -9,6 +9,7 @@
 
 #include "rse_comms_client_request.h"
 #include "rse_comms.h"
+#include "rse_comms_link_hal.h"
 #include "rse_comms_queue.h"
 #include "mhu.h"
 #include "tfm_hal_device_header.h"
@@ -51,18 +52,15 @@ static enum tfm_plat_err_t handle_receive_error(struct client_request_t *req, ui
     return TFM_PLAT_ERR_SUCCESS;
 }
 
-enum tfm_plat_err_t tfm_multi_core_hal_receive(void *mhu_receiver_dev,
-                                               void *mhu_sender_dev,
-                                               uint32_t source)
+enum tfm_plat_err_t tfm_multi_core_hal_receive(link_id_t link_id, uint32_t source)
 {
-    enum mhu_error_t mhu_err;
     enum tfm_plat_err_t err;
-    size_t msg_len = sizeof(rse_comms_buf);
+    size_t msg_len;
 
     memset(&rse_comms_buf, 0, sizeof(rse_comms_buf));
 
     /* Receive complete message */
-    mhu_err = mhu_receive_data(mhu_receiver_dev, (uint8_t *)rse_comms_buf, &msg_len);
+    err = rse_comms_hal_receive_message(link_id, rse_comms_buf, sizeof(rse_comms_buf), &msg_len);
 
     /* Clear the pending interrupt for this MHU. This prevents the mailbox
      * interrupt handler from being called without the next request arriving
@@ -70,7 +68,7 @@ enum tfm_plat_err_t tfm_multi_core_hal_receive(void *mhu_receiver_dev,
      */
     NVIC_ClearPendingIRQ(source);
 
-    if (mhu_err != MHU_ERR_NONE) {
+    if (err != TFM_PLAT_ERR_SUCCESS) {
         /* Can't respond, since we don't know anything about the message */
         return TFM_PLAT_ERR_SYSTEM_ERR;
     }
@@ -82,9 +80,6 @@ enum tfm_plat_err_t tfm_multi_core_hal_receive(void *mhu_receiver_dev,
         goto out_return_err;
     }
     memset(req, 0, sizeof(struct client_request_t));
-
-    /* Record the MHU sender device to be used for the reply */
-    req->mhu_sender_dev = mhu_sender_dev;
 
     err = rse_protocol_deserialize_msg(req, (struct rse_msg_t *)rse_comms_buf, msg_len);
     if (err != TFM_PLAT_ERR_SUCCESS) {
