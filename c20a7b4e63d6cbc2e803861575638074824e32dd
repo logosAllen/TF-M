@@ -94,6 +94,30 @@
       },
       "revId": "c20a7b4e63d6cbc2e803861575638074824e32dd",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f64bdc4_68c38003",
+        "filename": "secure_fw/partitions/lib/runtime/include/endian.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-07-25T11:19:53Z",
+      "side": 1,
+      "message": "We have other local implementation of bswap_32 and bswap_64 in TF-M codebase  https://review.trustedfirmware.org/plugins/gitiles/TF-M/trusted-firmware-m/+/refs/heads/main/platform/ext/target/arm/drivers/cc3xx/common/cc3xx_endian_helpers.h, which I believe can be replaced with this. I don\u0027t think there is much harm adding these as TF-M already uses various libc-style signatures.",
+      "parentUuid": "86acaec7_fd20ea08",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 25,
+        "endChar": 16
+      },
+      "revId": "c20a7b4e63d6cbc2e803861575638074824e32dd",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
