@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5508a63c_92daca40",
+        "filename": "lib/endian/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-25T16:12:52Z",
+      "side": 1,
+      "message": "I don\u0027t think we really need this, should be checked in the core cmakelists file",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 36
+      },
+      "revId": "78a912f4e4264d1c7131f3189c9a953c7c59d202",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1c41793_eaf016c5",
+        "filename": "lib/endian/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-25T16:12:52Z",
+      "side": 1,
+      "message": "Why don\u0027t we make this a place for any generic headers we want to share in TF-M.\n`tfm_helpers_lib` might be better",
+      "revId": "78a912f4e4264d1c7131f3189c9a953c7c59d202",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc19c81a_c4b5a1ea",
+        "filename": "lib/endian/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-25T16:12:52Z",
+      "side": 1,
+      "message": "This should match the library name above",
+      "range": {
+        "startLine": 12,
+        "startChar": 27,
+        "endLine": 12,
+        "endChar": 46
+      },
+      "revId": "78a912f4e4264d1c7131f3189c9a953c7c59d202",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
