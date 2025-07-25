@@ -32,6 +32,8 @@ target_include_directories(${CC3XX_TEST_TARGET_NAME}
         ./include
         ./src
         ./src/low_level_driver
+        ../low_level_driver/include
+        ../common
 )
 
 target_compile_definitions(${CC3XX_TEST_TARGET_NAME}
@@ -46,9 +48,4 @@ target_compile_definitions(${CC3XX_TEST_TARGET_NAME}
         $<$<BOOL:${TEST_CC3XX_DRBG}>:TEST_CC3XX_DRBG>
         $<$<BOOL:${TEST_CC3XX_DPA}>:TEST_CC3XX_DPA>
         $<$<BOOL:${TEST_CC3XX_RNG}>:TEST_CC3XX_RNG>
-)
-
-target_link_libraries(${CC3XX_TEST_TARGET_NAME}
-    INTERFACE
-        ${CC3XX_TARGET_NAME}
 )
