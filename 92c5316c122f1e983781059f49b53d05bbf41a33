@@ -16,6 +16,24 @@
       "message": "Hi @Gautham, the pandas step is giving this error in CI:\n\n```\n20:27:28  Traceback (most recent call last):\n20:27:28    File \"/home/buildslave/agent/workspace/tf-m-build-config/trusted-firmware-m/platform/ext/target/arm/rse/common/bl1/scripts/create_bl1_1_dma_bin.py\", line 11, in \u003cmodule\u003e\n20:27:28      import pandas as pd\n20:27:28    File \"/usr/local/lib/python3.10/dist-packages/pandas/__init__.py\", line 22, in \u003cmodule\u003e\n20:27:28      from pandas.compat import is_numpy_dev as _is_numpy_dev  # pyright: ignore # noqa:F401\n20:27:28    File \"/usr/local/lib/python3.10/dist-packages/pandas/compat/__init__.py\", line 18, in \u003cmodule\u003e\n20:27:28      from pandas.compat.numpy import (\n20:27:28    File \"/usr/local/lib/python3.10/dist-packages/pandas/compat/numpy/__init__.py\", line 4, in \u003cmodule\u003e\n20:27:28      from pandas.util.version import Version\n20:27:28    File \"/usr/local/lib/python3.10/dist-packages/pandas/util/__init__.py\", line 2, in \u003cmodule\u003e\n20:27:28      from pandas.util._decorators import (  # noqa:F401\n20:27:28    File \"/usr/local/lib/python3.10/dist-packages/pandas/util/_decorators.py\", line 14, in \u003cmodule\u003e\n20:27:28      from pandas._libs.properties import cache_readonly\n20:27:28    File \"/usr/local/lib/python3.10/dist-packages/pandas/_libs/__init__.py\", line 13, in \u003cmodule\u003e\n20:27:28      from pandas._libs.interval import Interval\n20:27:28    File \"pandas/_libs/interval.pyx\", line 1, in init pandas._libs.interval\n20:27:28  ValueError: numpy.dtype size changed, may indicate binary incompatibility. Expected 96 from C header, got 88 from PyObject\n```\n\ncould you please have a look?",
       "revId": "92c5316c122f1e983781059f49b53d05bbf41a33",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f139a200_7beaccc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001417
+      },
+      "writtenOn": "2025-07-25T09:03:56Z",
+      "side": 1,
+      "message": "Thanks @Antonio, I pushed a new patch in CI/dockerfiles that I think should resolve this - \nhttps://review.trustedfirmware.org/c/ci/dockerfiles/+/41115 but seems it is failing the CI build there.",
+      "parentUuid": "8323e60c_d8fe4317",
+      "revId": "92c5316c122f1e983781059f49b53d05bbf41a33",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
