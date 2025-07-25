@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4ba935b_7886f5a5",
+        "filename": "platform/ext/target/arm/rse/common/tests/common/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-25T14:08:11Z",
+      "side": 1,
+      "message": "Remove comments",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 3
+      },
+      "revId": "fab86f9d52b1dfcd5336a98f2077d93de42f1f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9da8702c_1b5f346c",
+        "filename": "platform/ext/target/arm/rse/common/tests/common/test_nv_counters.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-25T14:08:11Z",
+      "side": 1,
+      "message": "Remove trailing whitespaces",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 4
+      },
+      "revId": "fab86f9d52b1dfcd5336a98f2077d93de42f1f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dead3383_28329e0a",
+        "filename": "platform/ext/target/arm/rse/common/tests/common/test_nv_counters.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-25T14:08:11Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s that they can\u0027t be tested, but more that they aren\u0027t compatible with your tests - worth just writing `TODO` here to say add tests for more types of counters",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 65
+      },
+      "revId": "fab86f9d52b1dfcd5336a98f2077d93de42f1f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beb5ee35_8d6919df",
+        "filename": "platform/ext/target/arm/rse/common/tests/common/test_nv_counters.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-25T14:08:11Z",
+      "side": 1,
+      "message": "Make this static const, and add a line between it and the array. Or alternatively, just use `ARRAY_SIZE(cntrs)` directly",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 8
+      },
+      "revId": "fab86f9d52b1dfcd5336a98f2077d93de42f1f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a43f4b6_c5c9034d",
+        "filename": "platform/ext/target/arm/rse/common/tests/common/test_nv_counters.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-25T14:08:11Z",
+      "side": 1,
+      "message": "Prefer just using sizeof(value) directly for clarity, otherwise define it to a type `size_t` and ideally make it `const` as well",
+      "range": {
+        "startLine": 56,
+        "startChar": 20,
+        "endLine": 56,
+        "endChar": 41
+      },
+      "revId": "fab86f9d52b1dfcd5336a98f2077d93de42f1f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42d1021e_9cd2d3cb",
+        "filename": "platform/ext/target/arm/rse/common/tests/common/test_nv_counters.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-25T14:08:11Z",
+      "side": 1,
+      "message": "Same here",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 41
+      },
+      "revId": "fab86f9d52b1dfcd5336a98f2077d93de42f1f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dd4195d_fb2a9773",
+        "filename": "platform/ext/target/arm/rse/common/tests/common/test_nv_counters.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-25T14:08:11Z",
+      "side": 1,
+      "message": "Follow standard coding guidelines for brace placement, see other files for reference",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 5
+      },
+      "revId": "fab86f9d52b1dfcd5336a98f2077d93de42f1f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70d2adb3_f00f5588",
+        "filename": "platform/ext/target/arm/rse/common/tests/common/test_nv_counters.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-25T14:08:11Z",
+      "side": 1,
+      "message": "Think you just need `ret-\u003evalue \u003d TEST_PASSED;`",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 15
+      },
+      "revId": "fab86f9d52b1dfcd5336a98f2077d93de42f1f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78c70400_c5d0e4d3",
+        "filename": "platform/ext/target/arm/rse/common/tests/common/test_nv_counters.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-25T14:08:11Z",
+      "side": 1,
+      "message": "Why reading counter, isn\u0027t this increment?",
+      "range": {
+        "startLine": 94,
+        "startChar": 38,
+        "endLine": 94,
+        "endChar": 45
+      },
+      "revId": "fab86f9d52b1dfcd5336a98f2077d93de42f1f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09d2f5a1_e5abe2c9",
+        "filename": "platform/ext/target/arm/rse/common/tests/common/test_nv_counters.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-25T14:08:11Z",
+      "side": 1,
+      "message": "Same here, I think this should be `setting Counter`",
+      "range": {
+        "startLine": 114,
+        "startChar": 38,
+        "endLine": 114,
+        "endChar": 45
+      },
+      "revId": "fab86f9d52b1dfcd5336a98f2077d93de42f1f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "484d3072_e84def53",
+        "filename": "platform/ext/target/arm/rse/common/tests/rse_test_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-07-25T14:08:11Z",
+      "side": 1,
+      "message": "Can we add a new header in the same directory as the `test_nv_counters.c` with this declaration in it. You also don\u0027t really need the `extern`",
+      "range": {
+        "startLine": 65,
+        "startChar": 12,
+        "endLine": 65,
+        "endChar": 39
+      },
+      "revId": "fab86f9d52b1dfcd5336a98f2077d93de42f1f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
