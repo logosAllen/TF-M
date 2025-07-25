@@ -21,6 +21,8 @@
 #include "tfm_psa_call_pack.h"
 #include "tfm_log_unpriv.h"
 #include "rse_comms_permissions_hal.h"
+#include "rse_comms_platform.h"
+#include "rse_comms_link_hal.h"
 
 static psa_status_t message_dispatch(struct client_request_t *req)
 {
@@ -73,9 +75,9 @@ static psa_status_t message_dispatch(struct client_request_t *req)
         return PSA_ERROR_NOT_PERMITTED;
     }
 
-    plat_err = tfm_multi_core_hal_client_id_translate(req->mhu_sender_dev,
-                                                      -1 * (int32_t)(req->client_id),
-                                                      &params.ns_client_id_stateless);
+    plat_err = tfm_multi_core_hal_client_id_translate(
+        (void *)rse_comms_platform_get_send_device(rse_comms_hal_get_route(req->sender_id)).device,
+        -1 * (int32_t)(req->client_id), &params.ns_client_id_stateless);
     if (plat_err != SPM_SUCCESS) {
         ERROR_UNPRIV_RAW("[RSE-COMMS] Invalid client_id: 0x%x\n",
                     (uint32_t)(req->client_id));
