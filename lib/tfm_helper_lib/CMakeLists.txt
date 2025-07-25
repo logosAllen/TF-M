@@ -5,11 +5,9 @@
 #
 #-------------------------------------------------------------------------------
 
-cmake_minimum_required(VERSION 3.21)
+add_library(tfm_helper_lib INTERFACE)
 
-add_library(endian INTERFACE)
-
-target_include_directories(tfm_vprintf_headers
+target_include_directories(tfm_helper_lib
     INTERFACE
         .
 )
