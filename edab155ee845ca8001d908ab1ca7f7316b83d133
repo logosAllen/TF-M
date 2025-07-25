@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "370dd9d7_11dcd351",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-07-25T13:32:37Z",
+      "side": 1,
+      "message": "```\n13:52:03  Warning, treated as error:\n13:52:03  /home/buildslave/agent/workspace/tf-m-build-docs/trusted-firmware-m/docs/platform/arm/rse/readme.rst:18:unknown document: \u0027platform/ext/target/arm/rse/common/bl1/scripts/dma_ics_readme.md\u0027\n13:52:03  gmake[3]: *** [CMakeFiles/tfm_docs_userguide_html.dir/build.make:247: CMakeFiles/tfm_docs_userguide_html] Error 2\n13:52:03  gmake[2]: *** [CMakeFiles/Makefile2:144: CMakeFiles/tfm_docs_userguide_html.dir/all] Error 2\n13:52:03  gmake[1]: *** [CMakeFiles/Makefile2:151: CMakeFiles/tfm_docs_userguide_html.dir/rule] Error 2\n13:52:03  gmake: *** [Makefile:150: tfm_docs_userguide_html] Error 2\n```\n\nis this actually meant to be an md file? we should aim only at reStructured text. Anyway the patch stack looks good now, only the docs are failing building",
+      "revId": "edab155ee845ca8001d908ab1ca7f7316b83d133",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
