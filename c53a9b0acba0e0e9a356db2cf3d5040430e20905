@@ -81,6 +81,30 @@
       },
       "revId": "c53a9b0acba0e0e9a356db2cf3d5040430e20905",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9535e449_73899366",
+        "filename": "secure_fw/partitions/lib/runtime/include/endian.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-07-25T10:42:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a793df23_faaf0169",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 33
+      },
+      "revId": "c53a9b0acba0e0e9a356db2cf3d5040430e20905",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
