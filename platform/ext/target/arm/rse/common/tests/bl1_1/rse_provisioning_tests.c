@@ -374,7 +374,7 @@ static enum tfm_plat_err_t ecdsa_sign_test_image(struct rse_provisioning_message
     point_size = cc3xx_lowlevel_ec_get_modulus_size_from_curve(RSE_PROVISIONING_CURVE);
     blob->signature_size = point_size * 2;
 
-    cc_err = cc3xx_lowlevel_ecdsa_sign(RSE_PROVISIONING_CURVE, private_key, private_key_size, hash,
+    cc_err = cc3xx_lowlevel_ecdsa_sign(false, RSE_PROVISIONING_CURVE, private_key, private_key_size, hash,
                                        hash_size, (uint32_t *)blob->signature, point_size, &r_size,
                                        (uint32_t *)(blob->signature + point_size), point_size,
                                        &s_size);
