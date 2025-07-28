@@ -82,8 +82,8 @@ static psa_status_t ecdsa_sign(bool is_deterministic, cc3xx_ec_curve_id_t curve_
     }
 
     cc3xx_dpa_hardened_word_copy(key_buf, (uint32_t *)key, key_length / sizeof(uint32_t));
-    (void)is_deterministic;
-    err = cc3xx_lowlevel_ecdsa_sign(curve_id,
+
+    err = cc3xx_lowlevel_ecdsa_sign(is_deterministic, curve_id,
             key_buf, key_length,
             hash, hash_size,
             scratch_r, sizeof(scratch_r), &sig_r_sz,
