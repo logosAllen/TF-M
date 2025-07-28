@@ -3482,7 +3482,7 @@ int cc3xx_test_sign_verify(cc3xx_ecdsa_validate_test_data_t *data)
     cc3xx_test_assert(err == CC3XX_ERR_SUCCESS);
 
     uint32_t cyccnt_start = get_cycle_count();
-    err = cc3xx_lowlevel_ecdsa_sign(data->curve_id, private_key, private_key_size, hash, hash_len,
+    err = cc3xx_lowlevel_ecdsa_sign(false, data->curve_id, private_key, private_key_size, hash, hash_len,
                            sig_r, sizeof(sig_r), &sig_r_size,
                            sig_s, sizeof(sig_s), &sig_s_size);
     uint32_t cyccnt_end = get_cycle_count();
@@ -3576,7 +3576,7 @@ int cc3xx_test_sign_timing(cc3xx_ecdsa_validate_test_data_t *data)
         cc3xx_test_assert(err == CC3XX_ERR_SUCCESS);
 
         uint32_t cyccnt_start = get_cycle_count();
-        err = cc3xx_lowlevel_ecdsa_sign(data->curve_id, private_key, private_key_size, hash, hash_len,
+        err = cc3xx_lowlevel_ecdsa_sign(false, data->curve_id, private_key, private_key_size, hash, hash_len,
                                sig_r, sizeof(sig_r), &sig_r_size,
                                sig_s, sizeof(sig_s), &sig_s_size);
         uint32_t cyccnt_end = get_cycle_count();
