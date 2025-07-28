@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7be78945_59cdfe41",
+        "filename": "platform/ext/target/arm/rse/common/device/include/atu_config.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-07-28T14:38:06Z",
+      "side": 1,
+      "message": "BL1 static configurations are simple, but BL2 has a lot more static regions. With your suggested solution there would either be:\n- two devices (BL1 and BL2) for each platform\n- single device with separate configurations for the two bootloaders\nI would prefer to keep the current, header-based solution, but if you insist I can rewrite based on one of my suggestions.",
+      "parentUuid": "09f729e1_b4de4682",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 2
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a21a3ea_d916903d",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-23T10:01:59Z",
       "side": 1,
       "message": "This isn\u0027t going to be enough if we\u0027re using the RSE image verification service to load AP image.",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 27,
+        "endChar": 79
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c166cf3_c381fe4c",
+        "filename": "platform/ext/target/arm/rse/common/device/include/atu_config.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-07-28T14:38:06Z",
+      "side": 1,
+      "message": "To be honest I don\u0027t see where this 1MB is coming from or what it refers to so I just removed this part of the comment.\nDo you know where this 80BM comes from? SEC and NonSEC are a re both 128MB. (ATU_STATIC_SEC_LOG_ADDR_SIZE + ATU_DYN_SEC_LOG_ADDR_SIZE \u003d 128MB)",
+      "parentUuid": "3a21a3ea_d916903d",
       "range": {
         "startLine": 27,
         "startChar": 3,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d7ef1cf_f55b9104",
+        "filename": "platform/ext/target/arm/rse/common/device/include/atu_config.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-07-28T14:38:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c728b22_b31cbfe6",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 2
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb609483_d21d3603",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-07-16T17:41:21Z",
       "side": 1,
       "message": "Can we license new and relicense modified files to BSD-3-Clause?",
+      "range": {
+        "startLine": 4,
+        "startChar": 3,
+        "endLine": 6,
+        "endChar": 42
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2285a91_bbc3f260",
+        "filename": "platform/ext/target/arm/rse/common/device/source/atu_config.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-07-28T14:38:06Z",
+      "side": 1,
+      "message": "I changed all the affected files to BSD-3-Clause license.",
+      "parentUuid": "fb609483_d21d3603",
       "range": {
         "startLine": 4,
         "startChar": 3,
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "438db222_aca12037",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_drv.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-07-28T14:38:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d08191c2_5c7d67df",
+      "range": {
+        "startLine": 120,
+        "startChar": 24,
+        "endLine": 120,
+        "endChar": 46
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77ac0da3_ad4215e3",
@@ -129,6 +249,30 @@
       "writtenOn": "2025-07-23T10:01:59Z",
       "side": 1,
       "message": "why err here and not ret_sts?",
+      "range": {
+        "startLine": 123,
+        "startChar": 21,
+        "endLine": 123,
+        "endChar": 24
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc294387_e67f8708",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_drv.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-07-28T14:38:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77ac0da3_ad4215e3",
       "range": {
         "startLine": 123,
         "startChar": 21,
@@ -162,6 +306,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "267b559d_d4a72d36",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_drv.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-07-28T14:38:06Z",
+      "side": 1,
+      "message": "I think the comments are misleading (or wrong). As I understand PROT1 fields will decide whether the request is secure or non-secure and it is selectable by the caller via the attributes.\nThe comment between 148-154 are wrong so I removed them, but comments starting at 156 decribes the proper behavior.",
+      "parentUuid": "a7d80a49_527025ce",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 2
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f157d9d_ea078322",
@@ -175,6 +343,30 @@
       "writtenOn": "2025-07-23T10:01:59Z",
       "side": 1,
       "message": "these should use return, or if you need to perform cleanup then they should use `goto`",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 2
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10446fb8_357b2aab",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_drv.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-07-28T14:38:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f157d9d_ea078322",
       "range": {
         "startLine": 193,
         "startChar": 0,
@@ -208,6 +400,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b40c452_192a1b94",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_drv.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-07-28T14:38:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e4dda9b_783e165d",
+      "range": {
+        "startLine": 287,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 2
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09f002e6_672e39c6",
@@ -221,6 +437,30 @@
       "writtenOn": "2025-07-23T10:01:59Z",
       "side": 1,
       "message": "general comment, we usually try to wrap lines which get longer than ~90-100 chars",
+      "range": {
+        "startLine": 301,
+        "startChar": 0,
+        "endLine": 301,
+        "endChar": 2
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f28e3c1_a04af999",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_drv.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-07-28T14:38:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09f002e6_672e39c6",
       "range": {
         "startLine": 301,
         "startChar": 0,
@@ -254,6 +494,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2a714bf_852a5e5f",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_drv.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-07-28T14:38:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4855ad9d_bef6b56f",
+      "range": {
+        "startLine": 327,
+        "startChar": 24,
+        "endLine": 327,
+        "endChar": 45
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e13388da_aa596754",
@@ -267,6 +531,30 @@
       "writtenOn": "2025-07-23T10:01:59Z",
       "side": 1,
       "message": "This isn\u0027t true if the new mapping is larger than the previous one, in that case we need to either reallocate a larger region (if we can), or allocate a new region",
+      "range": {
+        "startLine": 786,
+        "startChar": 0,
+        "endLine": 786,
+        "endChar": 2
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47a94f5f_454b8218",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_drv.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-07-28T14:38:06Z",
+      "side": 1,
+      "message": "You are right. I changed the code to detect this issue and return the information to the caller. It also updates addr_req to let the caller know what region to request. After this, he can either retry with reallocation or free+allocate new region. I would not implement the decision and \"retry\" in the driver as it seems to be a too complex logic for a driver.",
+      "parentUuid": "e13388da_aa596754",
       "range": {
         "startLine": 786,
         "startChar": 0,
@@ -300,6 +588,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc09d6a1_53acad6c",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_drv.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-07-28T14:38:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86cb2027_5b0f29e8",
+      "range": {
+        "startLine": 788,
+        "startChar": 0,
+        "endLine": 788,
+        "endChar": 2
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7dc15095_08e9239e",
@@ -313,6 +625,30 @@
       "writtenOn": "2025-07-23T10:01:59Z",
       "side": 1,
       "message": "Why are these wrapped in do while(0) loops?",
+      "range": {
+        "startLine": 839,
+        "startChar": 0,
+        "endLine": 839,
+        "endChar": 2
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a9c1752_32a71470",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_drv.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-07-28T14:38:06Z",
+      "side": 1,
+      "message": "The implementers created it like this to be able to break the loop in case of errors and have a single exit points in each function. I also did not like this solution, but wanted to keep the code as intact as possible. After your finding I will just fix them to return in multiple points instead of while(0).",
+      "parentUuid": "7dc15095_08e9239e",
       "range": {
         "startLine": 839,
         "startChar": 0,
@@ -346,6 +682,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28be66b6_03362e62",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_drv.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-07-28T14:38:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6bb93a2_9111d6e3",
+      "range": {
+        "startLine": 869,
+        "startChar": 0,
+        "endLine": 869,
+        "endChar": 2
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d30926b1_6265b009",
@@ -359,6 +719,30 @@
       "writtenOn": "2025-07-23T10:01:59Z",
       "side": 1,
       "message": "These can be part of the main error codes - it\u0027s okay to have them allocated even if we don\u0027t have the dynamic mapping enabled",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 2
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6257d2e_18b7f12f",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_drv.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-07-28T14:38:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d30926b1_6265b009",
       "range": {
         "startLine": 80,
         "startChar": 0,
@@ -392,6 +776,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fe567da_38b0d6f5",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_drv.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-07-28T14:38:06Z",
+      "side": 1,
+      "message": "I am not sure about this. There are multiple elements in the structure that are in/out parameters e.g size or log_addr whose direction depends on another parameter (dynamically_allocate_logical_address). I think keeping these in a single object is way more understandable than using local variable for each of the outputs in the user code.",
+      "parentUuid": "68f924ef_e34adc4b",
+      "range": {
+        "startLine": 564,
+        "startChar": 53,
+        "endLine": 564,
+        "endChar": 86
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ee469be_a56eebe0",
@@ -409,6 +817,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "191f1d00_ccd54962",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_resource.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-07-28T14:38:06Z",
+      "side": 1,
+      "message": "Reorganized the code based on your suggestion and named the files according the comment.",
+      "parentUuid": "1ee469be_a56eebe0",
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7e54017_a70de67c",
@@ -422,6 +848,30 @@
       "writtenOn": "2025-07-23T10:01:59Z",
       "side": 1,
       "message": "Can we infer which dynamic registers are in use (and their metadata) from the ATU registers? This seems to be duplicating that information",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 2
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfc46e42_475aee1b",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_resource.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-07-28T14:38:06Z",
+      "side": 1,
+      "message": "You are right, this info could be extracted from the registers, but it is way faster to use variable bits. As the dynamic slots are allocated/freed at runtime, I would keep the faster solution, but if you still think it is better to just iterate through the registers I would rework this. So should I eliminate it?",
+      "parentUuid": "c7e54017_a70de67c",
       "range": {
         "startLine": 40,
         "startChar": 0,
@@ -455,6 +905,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e35e876_42454cdf",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_resource.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-07-28T14:38:06Z",
+      "side": 1,
+      "message": "Change this logic goes against the design of the change:\nhttps://confluence.arm.com/display/CESW/RSE%3A+Platform+agnostic+ATU+driver+-+Design+document\n\nI think if we would like to change this it needs to be discussed on a team level. Shall I create a jira ticket for this?",
+      "parentUuid": "ea8b4161_c18441bc",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 2
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec15a1b9_476b40e7",
@@ -468,6 +942,30 @@
       "writtenOn": "2025-07-23T10:01:59Z",
       "side": 1,
       "message": "I think this should check a buffer/size pair, since usually we want to check if a new buffer can be used with a previous region",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 2
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0126dfa9_9f80e973",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_resource.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-07-28T14:38:06Z",
+      "side": 1,
+      "message": "Can you elaborate this? I don\u0027t understand your finding.",
+      "parentUuid": "ec15a1b9_476b40e7",
       "range": {
         "startLine": 124,
         "startChar": 0,
