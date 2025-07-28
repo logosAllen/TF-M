@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5beea1c_038c273b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2025-07-28T16:05:40Z",
+      "side": 1,
+      "message": "CI job triggered manually (per-patch test):\nhttps://ci.trustedfirmware.org/view/TF-M/job/tf-m-static/662/\n\nThe static check failures can be safely ignored (false positive).\nThere are failing Musca-B1 build jobs which are the results of a syntax error in the ci-scripts. Corresponding fix: https://review.trustedfirmware.org/c/ci/tf-m-ci-scripts/+/41239",
+      "revId": "df29d9b8dcbc35f9d8ee3a491c9632f823061e2f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
