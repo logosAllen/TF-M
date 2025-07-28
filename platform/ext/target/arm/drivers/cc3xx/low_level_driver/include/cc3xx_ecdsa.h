@@ -102,6 +102,8 @@ cc3xx_err_t cc3xx_lowlevel_ecdsa_getpub(cc3xx_ec_curve_id_t curve_id,
 /**
  * @brief                        Generate an ECDSA signature
  *
+ * @param[in]  is_deterministic  Must be true to comply with RFC 6979 \a k generation,
+ *                               otherwise \a k is generated randomly
  * @param[in]  curve_id          The ID of the curve that the private key
  *                               belongs to.
  * @param[in]  private_key       The buffer to load the private key from.
@@ -120,7 +122,7 @@ cc3xx_err_t cc3xx_lowlevel_ecdsa_getpub(cc3xx_ec_curve_id_t curve_id,
  * @return                       CC3XX_ERR_SUCCESS on success, another
  *                               cc3xx_err_t on error.
  */
-cc3xx_err_t cc3xx_lowlevel_ecdsa_sign(cc3xx_ec_curve_id_t curve_id,
+cc3xx_err_t cc3xx_lowlevel_ecdsa_sign(bool is_deterministic, cc3xx_ec_curve_id_t curve_id,
                                       const uint32_t *private_key, size_t private_key_len,
                                       const uint32_t *hash, size_t hash_len,
                                       uint32_t *sig_r, size_t sig_r_len, size_t *sig_r_size,
