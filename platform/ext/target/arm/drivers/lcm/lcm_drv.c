@@ -25,9 +25,10 @@
 #define DCU_PARITY_ENABLED_MASK 0x55555555
 #define DCU_PARITY_DISABLED_MASK 0xAAAAAAAA
 
-#ifndef LCM_DCU_PARITY_WORDS
-#define LCM_DCU_PARITY_WORDS 4
-#endif
+#ifndef LCM_DCU_PAIR_COUNT
+/* 4 DCU words, 16 pair each */
+#define LCM_DCU_PAIR_COUNT (16*4)
+#endif /* LCM_DCU_PAIR_COUNT */
 #endif
 
 #ifdef INTEGRITY_CHECKER_S
@@ -101,7 +102,31 @@ static uint32_t get_enabled_mask(uint32_t dcu_word_idx)
     (void)dcu_word_idx;
     return 0xFFFFFFFF;
 #else
-    return dcu_word_idx < LCM_DCU_PARITY_WORDS ? DCU_PARITY_ENABLED_MASK : 0xFFFFFFFF;
+    const size_t pairs_per_words = (sizeof(uint32_t) * 8) / 2;
+    size_t dcu_pairs_per_idx;
+    uint32_t enabled_non_paired_bit_mask;
+
+    /* The driver supports only 4 DCU words */
+    assert(dcu_word_idx < 4);
+    assert(LCM_DCU_PAIR_COUNT <= pairs_per_words*4);
+
+    if (LCM_DCU_PAIR_COUNT > (pairs_per_words*dcu_word_idx)) {
+        dcu_pairs_per_idx = LCM_DCU_PAIR_COUNT - (pairs_per_words*dcu_pairs_per_idx);
+        dcu_pairs_per_idx = (dcu_pairs_per_idx > pairs_per_words) ? pairs_per_words :
+                                                                    dcu_pairs_per_idx;
+    } else {
+        dcu_pairs_per_idx = 0;
+    }
+
+    if (dcu_pairs_per_idx == 0) {
+        return ~0U;
+    }
+
+    assert(dcu_pairs_per_idx <= pairs_per_words);
+
+    enabled_non_paired_bit_mask = (~0U) << (dcu_pairs_per_idx*2);
+    return enabled_non_paired_bit_mask |
+                (~enabled_non_paired_bit_mask & DCU_PARITY_ENABLED_MASK);
 #endif
 }
 
@@ -111,7 +136,30 @@ static uint32_t get_disabled_mask(uint32_t dcu_word_idx)
     (void)dcu_word_idx;
     return 0x00000000;
 #else
-    return dcu_word_idx < LCM_DCU_PARITY_WORDS ? DCU_PARITY_DISABLED_MASK : 0x00000000;
+    const size_t pairs_per_words = (sizeof(uint32_t) * 8) / 2;
+    size_t dcu_pairs_per_idx;
+    uint32_t disabled_non_paired_bit_mask;
+
+    /* The driver supports only 4 DCU words */
+    assert(dcu_word_idx < 4);
+    assert(LCM_DCU_PAIR_COUNT <= pairs_per_words*4);
+
+    if (LCM_DCU_PAIR_COUNT > (pairs_per_words*dcu_word_idx)) {
+        dcu_pairs_per_idx = LCM_DCU_PAIR_COUNT - (pairs_per_words*dcu_pairs_per_idx);
+        dcu_pairs_per_idx = (dcu_pairs_per_idx > pairs_per_words) ? pairs_per_words :
+                                                                    dcu_pairs_per_idx;
+    } else {
+        dcu_pairs_per_idx = 0;
+    }
+
+    if (dcu_pairs_per_idx == 0) {
+        return 0U;
+    }
+
+    assert(dcu_pairs_per_idx <= pairs_per_words);
+
+    disabled_non_paired_bit_mask = (~0U) << (dcu_pairs_per_idx*2);
+    return ~disabled_non_paired_bit_mask & DCU_PARITY_DISABLED_MASK;
 #endif
 }
 
