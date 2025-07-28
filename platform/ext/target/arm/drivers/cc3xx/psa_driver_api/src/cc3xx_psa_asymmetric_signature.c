@@ -82,7 +82,7 @@ static psa_status_t ecdsa_sign(cc3xx_ec_curve_id_t curve_id,
 
     cc3xx_dpa_hardened_word_copy(key_buf, (uint32_t *)key, key_length / sizeof(uint32_t));
 
-    err = cc3xx_lowlevel_ecdsa_sign(curve_id,
+    err = cc3xx_lowlevel_ecdsa_sign(false, curve_id,
             key_buf, key_length,
             hash, hash_size,
             scratch_r, sizeof(scratch_r), &sig_r_sz,
