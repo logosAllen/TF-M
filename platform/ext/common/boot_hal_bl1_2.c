@@ -334,3 +334,16 @@ __WEAK int boot_initiate_recovery_mode(uint32_t image_id)
     /* We haven't done anything, therefore recovery has failed */
     return 1;
 }
+
+#if defined(RUNTIME_FLASH_ENCRYPTION) && defined(PLATFORM_DEFAULT_RUNTIME_FLASH_ENCRYPTION_HOOKS)
+fih_int boot_platform_is_flash_encryption_needed(void)
+{
+    ERROR("RUNTIME_FLASH_ENCRYPTION is set, but encryption is skipped \r\n");
+
+    /*
+     * If the flash has been already encrypted then this should return 0.
+     * It is up to the platform code to implement how it is decided.
+     */
+    FIH_RET(fih_int_encode(0));
+}
+#endif /* RUNTIME_FLASH_ENCRYPTION && PLATFORM_DEFAULT_RUNTIME_FLASH_ENCRYPTION_HOOKS */

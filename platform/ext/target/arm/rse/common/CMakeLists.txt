@@ -375,6 +375,7 @@ target_sources(platform_bl2
         ./rse_persistent_data.c
         ./platform_shared_measurement_data.c
         $<$<BOOL:${RSE_OTP_HAS_RSE_ID}>:${CMAKE_CURRENT_SOURCE_DIR}/rse_get_rse_id_from_otp.c>
+        $<$<BOOL:${RUNTIME_FLASH_ENCRYPTION}>:${CMAKE_CURRENT_SOURCE_DIR}/cc3xx/cc3xx_aes_external_key_loader.c>
 )
 
 target_include_directories(platform_bl2

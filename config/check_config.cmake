@@ -26,6 +26,11 @@ tfm_invalid_config(TFM_BL1_2_IN_OTP AND TFM_BL1_2_IN_FLASH)
 tfm_invalid_config(TFM_DUMMY_PROVISIONING AND TFM_GENERATE_BL1_2_CM_SIGNING_KEY)
 tfm_invalid_config(TFM_DUMMY_PROVISIONING AND TFM_GENERATE_BL1_2_DM_SIGNING_KEY)
 
+# The runtime flash encryption doesn't work if the flash is accessed in a memory-mapped
+# way, without using the CMSIS Flash Driver layer since the encryption/decryption is
+# handled in the CMSIS Flash Driver wrapper.
+tfm_invalid_config(RUNTIME_FLASH_ENCRYPTION AND TFM_BL1_MEMORY_MAPPED_FLASH)
+
 ########################## BL2 #################################################
 
 get_property(MCUBOOT_STRATEGY_LIST CACHE MCUBOOT_UPGRADE_STRATEGY PROPERTY STRINGS)
@@ -50,6 +55,11 @@ tfm_invalid_config(TFM_DUMMY_PROVISIONING AND MCUBOOT_GENERATE_SIGNING_KEYPAIR)
 
 tfm_invalid_config(MCUBOOT_HW_KEY AND MCUBOOT_BUILTIN_KEY)
 
+# The runtime flash encryption doesn't work if the DMA does the copying because that
+# by-passes the CMSIS Flash Driver. To enable both of these, the encryption/decryption
+# need to be handled before/after each DMA transactions that access the flash.
+tfm_invalid_config(RUNTIME_FLASH_ENCRYPTION AND PLATFORM_HAS_BOOT_DMA)
+
 ####################### Code sharing ###########################################
 
 set(TFM_CODE_SHARING_PLATFORM_LISTS arm/mps2/an521 arm/musca_b1) # Without crypto hw acceleration
@@ -63,6 +73,9 @@ tfm_invalid_config(OTP_NV_COUNTERS_RAM_EMULATION AND NOT (PLATFORM_DEFAULT_OTP O
 tfm_invalid_config(PLATFORM_DEFAULT_NV_COUNTERS AND  NOT PLATFORM_DEFAULT_OTP_WRITEABLE)
 tfm_invalid_config(TFM_DUMMY_PROVISIONING AND (PLATFORM_DEFAULT_OTP AND NOT PLATFORM_DEFAULT_OTP_WRITEABLE))
 tfm_invalid_config(TFM_NS_NV_COUNTER_AMOUNT GREATER 3)
+
+# The runtime flash encryption implementation currently assumes that cc3xx accelerator is used.
+tfm_invalid_config(NOT CRYPTO_HW_ACCELERATOR_TYPE STREQUAL "cc312" AND RUNTIME_FLASH_ENCRYPTION)
 
 ####################### Firmware Update Partition ###############################
 

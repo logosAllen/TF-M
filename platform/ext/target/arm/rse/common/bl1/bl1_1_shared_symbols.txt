@@ -1,10 +1,13 @@
 ATU_DEV_S
 Driver_FLASH0
+Driver_FLASH1
 KMU_DEV_S
 INTEGRITY_CHECKER_DEV_S
 LCM_DEV_S
 SAM_DEV_S
 atu_initialize_region
+atu_uninitialize_region
+atu_logical_to_physical
 bl1_aes_256_ctr_decrypt
 bl1_derive_key
 bl1_otp_read_key
@@ -74,6 +77,7 @@ MHU_RSE_TO_RSE_SENDER_DEVS
 MHU_RSE_TO_RSE_RECEIVER_DEVS
 cc3xx_lowlevel_rng_get_random
 cc3xx_lowlevel_aes_init
+cc3xx_lowlevel_aes_uninit
 cc3xx_lowlevel_aes_update_authed_data
 cc3xx_lowlevel_aes_set_tag_len
 cc3xx_lowlevel_aes_set_data_len

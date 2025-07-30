@@ -22,6 +22,10 @@
 #include "tfm_plat_nv_counters.h"
 #include "tfm_plat_otp.h"
 
+#ifdef RUNTIME_FLASH_ENCRYPTION
+#include "runtime_flash_encryption.h"
+#endif /* RUNTIME_FLASH_ENCRYPTION */
+
 #ifdef TFM_MEASURED_BOOT_API
 #include "boot_measurement.h"
 #else
@@ -469,6 +473,19 @@ int main(void)
 #if defined(TEST_BL1_2) && defined(PLATFORM_DEFAULT_BL1_TEST_EXECUTION)
     run_bl1_2_testsuite();
 #endif /* defined(TEST_BL1_2) && defined(PLATFORM_DEFAULT_BL1_TEST_EXECUTION) */
+
+#ifdef RUNTIME_FLASH_ENCRYPTION
+    /* If the flash is accessed via ATU then that should already be configured */
+    FIH_CALL(boot_platform_is_flash_encryption_needed, fih_rc);
+    if (fih_eq(fih_rc, 1)) {
+        FIH_CALL(encrypt_flash, fih_rc);
+        if (fih_not_eq(fih_rc, FIH_SUCCESS)) {
+            ERROR("Runtime flash encryption failed\n");
+            FIH_PANIC;
+        }
+    }
+#endif /* RUNTIME_FLASH_ENCRYPTION */
+
 
     fih_rc = fih_int_encode_zero_equality(boot_platform_post_init());
     if (fih_not_eq(fih_rc, FIH_SUCCESS)) {

@@ -141,6 +141,9 @@ set(TFM_DUMMY_PROVISIONING              ON          CACHE BOOL      "Provision w
 set(BL2_HEADER_SIZE                     0x000       CACHE STRING    "BL2 Header size")
 set(BL2_TRAILER_SIZE                    0x000       CACHE STRING    "BL2 Trailer size")
 
+set(RUNTIME_FLASH_ENCRYPTION                          OFF         CACHE BOOL      "Encrypt the flash on first boot and encrypt/decrypt every flash access after")
+set(PLATFORM_DEFAULT_RUNTIME_FLASH_ENCRYPTION_HOOKS   OFF         CACHE BOOL      "Use the default hooks for the runtime flash encryption")
+
 ############################ Partitions ########################################
 set(TFM_PARTITION_PROTECTED_STORAGE     OFF         CACHE BOOL      "Enable Protected Storage partition")
 set(PS_ENCRYPTION                       ON          CACHE BOOL      "Enable encryption for Protected Storage partition")
