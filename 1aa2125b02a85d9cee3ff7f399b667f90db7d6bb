@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a655c2d_e997838d",
+        "filename": "lib/ext/cmsis/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-07-30T09:35:43Z",
+      "side": 1,
+      "message": "What if we just update this to the commit just added upstream? In the past we have had complaints about non-shallow cloning of CMSIS as it was creating a lot of traffic on the CI for example",
+      "range": {
+        "startLine": 12,
+        "startChar": 20,
+        "endLine": 12,
+        "endChar": 28
+      },
+      "revId": "1aa2125b02a85d9cee3ff7f399b667f90db7d6bb",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
