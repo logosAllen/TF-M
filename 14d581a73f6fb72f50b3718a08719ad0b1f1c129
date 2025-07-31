@@ -53,6 +53,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d34640d7_3ea7ae74",
+        "filename": "platform/ext/target/nordic_nrf/common/core/startup_nrf54l.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1001669
+      },
+      "writtenOn": "2025-07-31T08:07:16Z",
+      "side": 1,
+      "message": "Fiksed",
+      "parentUuid": "86ee2c7a_9a8d5a24",
+      "revId": "14d581a73f6fb72f50b3718a08719ad0b1f1c129",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6bb5f2b_65c77746",
@@ -70,6 +88,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "990d7299_227229a5",
+        "filename": "platform/ext/target/nordic_nrf/nrf54l15dk_nrf54l15_cpuapp/tfm_peripherals_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001669
+      },
+      "writtenOn": "2025-07-31T08:07:16Z",
+      "side": 1,
+      "message": "Ah, this is a leftover from some testing. Removed",
+      "parentUuid": "e6bb5f2b_65c77746",
+      "revId": "14d581a73f6fb72f50b3718a08719ad0b1f1c129",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eabf6f52_8cadad8b",
@@ -83,6 +119,24 @@
       "writtenOn": "2025-07-30T13:27:25Z",
       "side": 1,
       "message": "You can remove this alltogether since we don\u0027t support BL2 I think.",
+      "revId": "14d581a73f6fb72f50b3718a08719ad0b1f1c129",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3495e08b_8b2a3c76",
+        "filename": "platform/ext/target/nordic_nrf/nrf54lv10dk_nrf54lv10a_cpuapp/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001669
+      },
+      "writtenOn": "2025-07-31T08:07:16Z",
+      "side": 1,
+      "message": "We don\u0027t, but l10/l15 both had it for some reason. removed",
+      "parentUuid": "eabf6f52_8cadad8b",
       "revId": "14d581a73f6fb72f50b3718a08719ad0b1f1c129",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
