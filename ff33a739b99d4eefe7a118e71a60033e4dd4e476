@@ -22,6 +22,29 @@
       },
       "revId": "ff33a739b99d4eefe7a118e71a60033e4dd4e476",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f12d4ce8_565ae71e",
+        "filename": "bl1/bl1_2/lib/runtime_flash_encryption.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000283
+      },
+      "writtenOn": "2025-07-31T13:00:51Z",
+      "side": 1,
+      "message": "CTR mode is unfortunately not acceptable for this usage, because rewriting a block with different data but the same ciphertext leaks P1 ^ P2 due to the same keystream being used.\n\nWe\u0027ll need to implement XTS or XEX in the cryptocell driver for this.\n\nN.B. we do use CTR mode in the AES encryption, but in that case we can be sure that the OTP can\u0027t be rewriteen, so it\u0027s safe.",
+      "range": {
+        "startLine": 128,
+        "startChar": 69,
+        "endLine": 128,
+        "endChar": 80
+      },
+      "revId": "ff33a739b99d4eefe7a118e71a60033e4dd4e476",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
