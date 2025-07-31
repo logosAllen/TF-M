@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1a0a95e_bc1d956e",
+        "filename": "platform/ext/target/arm/rse/common/tests/native_drivers/test_integrity_checker_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001752
+      },
+      "writtenOn": "2025-07-31T10:29:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0ea5c9b_6e873334",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 4
+      },
+      "revId": "fbbbe0941f4d0e80a72f9a4541ac798ab36f86ff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ec74c52_9ad66964",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-25T14:12:42Z",
       "side": 1,
       "message": "Prefer `ret-\u003evalue \u003d TEST_SKIPPED; return;`",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 20
+      },
+      "revId": "fbbbe0941f4d0e80a72f9a4541ac798ab36f86ff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5aaffcf_779bfc22",
+        "filename": "platform/ext/target/arm/rse/common/tests/native_drivers/test_integrity_checker_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001752
+      },
+      "writtenOn": "2025-07-31T10:29:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ec74c52_9ad66964",
       "range": {
         "startLine": 30,
         "startChar": 8,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03cbaa0e_3c409744",
+        "filename": "platform/ext/target/arm/rse/common/tests/native_drivers/test_integrity_checker_drv.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1001752
+      },
+      "writtenOn": "2025-07-31T10:29:12Z",
+      "side": 1,
+      "message": "Mistake, I have not fixed the tests. They are now present and working in the latest patch version.",
+      "parentUuid": "59d0c180_c04f3c31",
+      "range": {
+        "startLine": 154,
+        "startChar": 4,
+        "endLine": 154,
+        "endChar": 6
+      },
+      "revId": "fbbbe0941f4d0e80a72f9a4541ac798ab36f86ff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "344dc2d6_76c934c8",
@@ -83,6 +155,24 @@
       "writtenOn": "2025-07-25T14:12:42Z",
       "side": 1,
       "message": "Again add this to a header with the NV counter tests",
+      "revId": "fbbbe0941f4d0e80a72f9a4541ac798ab36f86ff",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "001eb429_6b0a5bf0",
+        "filename": "platform/ext/target/arm/rse/common/tests/rse_test_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001752
+      },
+      "writtenOn": "2025-07-31T10:29:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "344dc2d6_76c934c8",
       "revId": "fbbbe0941f4d0e80a72f9a4541ac798ab36f86ff",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
