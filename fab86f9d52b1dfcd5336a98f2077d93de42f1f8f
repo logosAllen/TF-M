@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4ec465d_e321fddb",
+        "filename": "platform/ext/target/arm/rse/common/tests/common/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001752
+      },
+      "writtenOn": "2025-07-31T10:16:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4ba935b_7886f5a5",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 3
+      },
+      "revId": "fab86f9d52b1dfcd5336a98f2077d93de42f1f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9da8702c_1b5f346c",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-25T14:08:11Z",
       "side": 1,
       "message": "Remove trailing whitespaces",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 4
+      },
+      "revId": "fab86f9d52b1dfcd5336a98f2077d93de42f1f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08507274_cacc9ea1",
+        "filename": "platform/ext/target/arm/rse/common/tests/common/test_nv_counters.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001752
+      },
+      "writtenOn": "2025-07-31T10:16:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9da8702c_1b5f346c",
       "range": {
         "startLine": 19,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc030c4c_61b9e8f5",
+        "filename": "platform/ext/target/arm/rse/common/tests/common/test_nv_counters.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001752
+      },
+      "writtenOn": "2025-07-31T10:16:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dead3383_28329e0a",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 65
+      },
+      "revId": "fab86f9d52b1dfcd5336a98f2077d93de42f1f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "beb5ee35_8d6919df",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-07-25T14:08:11Z",
       "side": 1,
       "message": "Make this static const, and add a line between it and the array. Or alternatively, just use `ARRAY_SIZE(cntrs)` directly",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 8
+      },
+      "revId": "fab86f9d52b1dfcd5336a98f2077d93de42f1f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "759b0ad4_ccc96614",
+        "filename": "platform/ext/target/arm/rse/common/tests/common/test_nv_counters.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1001752
+      },
+      "writtenOn": "2025-07-31T10:16:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "beb5ee35_8d6919df",
       "range": {
         "startLine": 40,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e85682d5_cbddf7c1",
+        "filename": "platform/ext/target/arm/rse/common/tests/common/test_nv_counters.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001752
+      },
+      "writtenOn": "2025-07-31T10:16:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a43f4b6_c5c9034d",
+      "range": {
+        "startLine": 56,
+        "startChar": 20,
+        "endLine": 56,
+        "endChar": 41
+      },
+      "revId": "fab86f9d52b1dfcd5336a98f2077d93de42f1f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42d1021e_9cd2d3cb",
@@ -129,6 +249,30 @@
       "writtenOn": "2025-07-25T14:08:11Z",
       "side": 1,
       "message": "Same here",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 41
+      },
+      "revId": "fab86f9d52b1dfcd5336a98f2077d93de42f1f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77163033_8750a616",
+        "filename": "platform/ext/target/arm/rse/common/tests/common/test_nv_counters.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001752
+      },
+      "writtenOn": "2025-07-31T10:16:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42d1021e_9cd2d3cb",
       "range": {
         "startLine": 67,
         "startChar": 4,
@@ -162,6 +306,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36d640ad_d3f28ba5",
+        "filename": "platform/ext/target/arm/rse/common/tests/common/test_nv_counters.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1001752
+      },
+      "writtenOn": "2025-07-31T10:16:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dd4195d_fb2a9773",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 5
+      },
+      "revId": "fab86f9d52b1dfcd5336a98f2077d93de42f1f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70d2adb3_f00f5588",
@@ -175,6 +343,30 @@
       "writtenOn": "2025-07-25T14:08:11Z",
       "side": 1,
       "message": "Think you just need `ret-\u003evalue \u003d TEST_PASSED;`",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 15
+      },
+      "revId": "fab86f9d52b1dfcd5336a98f2077d93de42f1f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65e49ce6_b1300243",
+        "filename": "platform/ext/target/arm/rse/common/tests/common/test_nv_counters.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001752
+      },
+      "writtenOn": "2025-07-31T10:16:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70d2adb3_f00f5588",
       "range": {
         "startLine": 81,
         "startChar": 4,
@@ -208,6 +400,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72b8cbda_05a2f012",
+        "filename": "platform/ext/target/arm/rse/common/tests/common/test_nv_counters.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1001752
+      },
+      "writtenOn": "2025-07-31T10:16:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "78c70400_c5d0e4d3",
+      "range": {
+        "startLine": 94,
+        "startChar": 38,
+        "endLine": 94,
+        "endChar": 45
+      },
+      "revId": "fab86f9d52b1dfcd5336a98f2077d93de42f1f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09d2f5a1_e5abe2c9",
@@ -231,6 +447,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18e397f9_f342d67f",
+        "filename": "platform/ext/target/arm/rse/common/tests/common/test_nv_counters.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1001752
+      },
+      "writtenOn": "2025-07-31T10:16:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "09d2f5a1_e5abe2c9",
+      "range": {
+        "startLine": 114,
+        "startChar": 38,
+        "endLine": 114,
+        "endChar": 45
+      },
+      "revId": "fab86f9d52b1dfcd5336a98f2077d93de42f1f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "484d3072_e84def53",
@@ -244,6 +484,30 @@
       "writtenOn": "2025-07-25T14:08:11Z",
       "side": 1,
       "message": "Can we add a new header in the same directory as the `test_nv_counters.c` with this declaration in it. You also don\u0027t really need the `extern`",
+      "range": {
+        "startLine": 65,
+        "startChar": 12,
+        "endLine": 65,
+        "endChar": 39
+      },
+      "revId": "fab86f9d52b1dfcd5336a98f2077d93de42f1f8f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e86ef8d7_139a795a",
+        "filename": "platform/ext/target/arm/rse/common/tests/rse_test_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001752
+      },
+      "writtenOn": "2025-07-31T10:16:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "484d3072_e84def53",
       "range": {
         "startLine": 65,
         "startChar": 12,
