@@ -25,4 +25,36 @@ enum boot_measurement_slot_t {
 #include "platform_boot_measurement.h"
 #endif /* PLATFORM_DEFAULT_MEASUREMENT_SLOTS */
 
+/**
+ * \brief                               Initializes the PCR index mapping for
+ *                                      boot measurement slots.
+ *
+ * \note                                This function sets all internal PCR index
+ *                                      mappings to -1, then assigns specific PCR
+ *                                      indices to predefined boot measurement
+ *                                      slots using the SET_MBOOT_SLOT_PCR macro.
+ *
+ * \retval 0                            The PCR index mapping was initialized
+ *                                      successfully.
+ * \retval 1                            A slot or PCR index was out of range
+ *                                      during initialization.
+ */
+int init_pcr_index_for_boot_measurement(void);
+
+/**
+ * \brief                               Retrieves the PCR index associated with
+ *                                      a given boot measurement slot.
+ *
+ * \param[in]  slot                     Boot measurement slot identifier. Must be
+ *                                      less than BOOT_MEASUREMENT_SLOT_MAX.
+ *
+ * \return                              The PCR index assigned to the specified
+ *                                      slot, or -1 if uninitialized.
+ */
+int8_t get_pcr_index_for_boot_measurement(uint8_t slot);
+
+#ifdef __cplusplus
+}
+#endif /* __cplusplus */
+
 #endif /* __TFM_BOOT_MEASUREMENT_H__ */
