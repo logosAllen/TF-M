@@ -35,6 +35,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8370ea1_671f41ba",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/psa_driver_api/cc3xx.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-08-01T12:13:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe26c162_743c67ee",
+      "revId": "ec0698049c814f565d73bf9842abbc6c703ab015",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "594538b9_20aa5a2b",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-08-01T10:38:38Z",
       "side": 1,
       "message": "Can we have a macro for the size to understand why 64 specifically ?",
+      "revId": "ec0698049c814f565d73bf9842abbc6c703ab015",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b728d64c_220da427",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/psa_driver_api/include/cc3xx_crypto_primitives_private.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-08-01T12:13:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "594538b9_20aa5a2b",
       "revId": "ec0698049c814f565d73bf9842abbc6c703ab015",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -69,6 +105,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad2c9df0_290f2311",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/psa_driver_api/include/cc3xx_crypto_primitives_private.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-08-01T12:13:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd1c7d7d_a6fbaf5f",
+      "revId": "ec0698049c814f565d73bf9842abbc6c703ab015",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c90d299_0d3f3f49",
@@ -82,6 +136,24 @@
       "writtenOn": "2025-08-01T10:38:38Z",
       "side": 1,
       "message": "Nit: modulus can be expensive, what about:\nacc-\u003ebuffer[acc-\u003ehead++] \u003d byte;\nacc-\u003ehead \u003d (acc-\u003ehead \u003d\u003d MAX_SIZE) ? 0 : acc-\u003ehead;",
+      "revId": "ec0698049c814f565d73bf9842abbc6c703ab015",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d4ca392_8c363835",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-08-01T12:13:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c90d299_0d3f3f49",
       "revId": "ec0698049c814f565d73bf9842abbc6c703ab015",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -103,6 +175,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5329c382_094f2358",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-08-01T12:13:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49e1069f_a726e1e3",
+      "revId": "ec0698049c814f565d73bf9842abbc6c703ab015",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3a9b98a_9fbca3a8",
@@ -116,6 +206,24 @@
       "writtenOn": "2025-08-01T10:38:38Z",
       "side": 1,
       "message": "It seems max_blocks is fixed in the code when streaming_accumulate() is called below, if that\u0027s the case I suggest we have a CONFIG parameter somewhere to set the maximum size, simplifying the logic of the function.",
+      "revId": "ec0698049c814f565d73bf9842abbc6c703ab015",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6187c277_c6d2fb69",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-08-01T12:13:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3a9b98a_9fbca3a8",
       "revId": "ec0698049c814f565d73bf9842abbc6c703ab015",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
@@ -154,6 +262,42 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8549fb84_16997c59",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-08-01T12:13:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00fe4f11_52469b9b",
+      "revId": "ec0698049c814f565d73bf9842abbc6c703ab015",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "125aface_96090f2b",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-08-01T12:13:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f304854b_0f818419",
+      "revId": "ec0698049c814f565d73bf9842abbc6c703ab015",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84073605_3097fd75",
@@ -167,6 +311,24 @@
       "writtenOn": "2025-08-01T10:38:38Z",
       "side": 1,
       "message": "I suggest not changing the input parameter directly, a copy would be best in case the original values are needed after this block.",
+      "revId": "ec0698049c814f565d73bf9842abbc6c703ab015",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f10ecd3d_3e494d68",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-08-01T12:13:50Z",
+      "side": 1,
+      "message": "I\u0027d prefer changing the input values in this case, as this block is self contained anyway and won\u0027t affect what is outside after it",
+      "parentUuid": "84073605_3097fd75",
       "revId": "ec0698049c814f565d73bf9842abbc6c703ab015",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
