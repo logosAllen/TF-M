@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3915bcea_239509d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-08-01T10:38:38Z",
+      "side": 1,
+      "message": "The logic LGTM, I left some comments.",
+      "revId": "ec0698049c814f565d73bf9842abbc6c703ab015",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe26c162_743c67ee",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/psa_driver_api/cc3xx.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-08-01T10:38:38Z",
+      "side": 1,
+      "message": "Could you please provide a link to PSA ACK test 236 for reference ?",
+      "revId": "ec0698049c814f565d73bf9842abbc6c703ab015",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "594538b9_20aa5a2b",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/psa_driver_api/include/cc3xx_crypto_primitives_private.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-08-01T10:38:38Z",
+      "side": 1,
+      "message": "Can we have a macro for the size to understand why 64 specifically ?",
+      "revId": "ec0698049c814f565d73bf9842abbc6c703ab015",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd1c7d7d_a6fbaf5f",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/psa_driver_api/include/cc3xx_crypto_primitives_private.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-08-01T10:38:38Z",
+      "side": 1,
+      "message": "head / tail naming suggests it\u0027s a linked list, I suggest: read_offset / write_offset.",
+      "revId": "ec0698049c814f565d73bf9842abbc6c703ab015",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c90d299_0d3f3f49",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-08-01T10:38:38Z",
+      "side": 1,
+      "message": "Nit: modulus can be expensive, what about:\nacc-\u003ebuffer[acc-\u003ehead++] \u003d byte;\nacc-\u003ehead \u003d (acc-\u003ehead \u003d\u003d MAX_SIZE) ? 0 : acc-\u003ehead;",
+      "revId": "ec0698049c814f565d73bf9842abbc6c703ab015",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49e1069f_a726e1e3",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-08-01T10:38:38Z",
+      "side": 1,
+      "message": "Typo:\n  - Streaming.\n  - the input and output.",
+      "revId": "ec0698049c814f565d73bf9842abbc6c703ab015",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3a9b98a_9fbca3a8",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-08-01T10:38:38Z",
+      "side": 1,
+      "message": "It seems max_blocks is fixed in the code when streaming_accumulate() is called below, if that\u0027s the case I suggest we have a CONFIG parameter somewhere to set the maximum size, simplifying the logic of the function.",
+      "revId": "ec0698049c814f565d73bf9842abbc6c703ab015",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00fe4f11_52469b9b",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-08-01T10:38:38Z",
+      "side": 1,
+      "message": "Nit: (2*AES_BLOCK_SIZE) / sizeof(uint32_t)",
+      "revId": "ec0698049c814f565d73bf9842abbc6c703ab015",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f304854b_0f818419",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-08-01T10:38:38Z",
+      "side": 1,
+      "message": "I think a macro explaining why 2*Block_size would be helpful.",
+      "revId": "ec0698049c814f565d73bf9842abbc6c703ab015",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84073605_3097fd75",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-08-01T10:38:38Z",
+      "side": 1,
+      "message": "I suggest not changing the input parameter directly, a copy would be best in case the original values are needed after this block.",
+      "revId": "ec0698049c814f565d73bf9842abbc6c703ab015",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
