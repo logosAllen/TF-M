@@ -331,6 +331,24 @@
       "parentUuid": "84073605_3097fd75",
       "revId": "ec0698049c814f565d73bf9842abbc6c703ab015",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85272a16_c14f9dce",
+        "filename": "platform/ext/target/arm/drivers/cc3xx/psa_driver_api/src/cc3xx_psa_cipher.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-08-01T12:17:04Z",
+      "side": 1,
+      "message": "That works too, thanks for fixing the other stuff.",
+      "parentUuid": "f10ecd3d_3e494d68",
+      "revId": "ec0698049c814f565d73bf9842abbc6c703ab015",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
