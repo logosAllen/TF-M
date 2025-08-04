@@ -13,9 +13,6 @@
 #include "boot_hal.h"
 #include "Driver_Flash.h"
 #include "flash_layout.h"
-#ifdef CRYPTO_HW_ACCELERATOR
-#include "crypto_hw.h"
-#endif /* CRYPTO_HW_ACCELERATOR */
 #include "fih.h"
 #ifdef TFM_MEASURED_BOOT_API
 #include "region_defs.h"
@@ -162,13 +159,6 @@ __WEAK int32_t boot_platform_init(void)
 __WEAK int32_t boot_platform_post_init(void)
 {
 #ifdef CRYPTO_HW_ACCELERATOR
-    int32_t result;
-
-    result = crypto_hw_accelerator_init();
-    if (result) {
-        return 1;
-    }
-
     fih_delay_init();
 #endif /* CRYPTO_HW_ACCELERATOR */
 
