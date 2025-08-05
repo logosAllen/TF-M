@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a56cc48_351a1a82",
+        "filename": "platform/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-08-05T12:50:31Z",
+      "side": 1,
+      "message": "Don\u0027t we need this in platform_s and platform_ns as well ?",
+      "revId": "695f5794e77f7b0707825fbe46179eef51e88323",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dcb1ddd3_8297ced2",
         "filename": "platform/ext/target/arm/drivers/cc3xx/low_level_driver/src/cc3xx_aes.c",
         "patchSetId": 1
