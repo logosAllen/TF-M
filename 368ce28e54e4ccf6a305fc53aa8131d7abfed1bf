@@ -71,6 +71,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9ebdb64_99649c01",
+        "filename": "platform/ext/target/arm/rse/common/device/source/startup_rse_bl1_1.c",
+        "patchSetId": 16
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1000698
+      },
+      "writtenOn": "2025-08-05T09:32:56Z",
+      "side": 1,
+      "message": "#define PROVISIONING_MESSAGE_START (VM1_BASE_S + VM1_SIZE - RETAINED_RAM_SIZE)",
+      "parentUuid": "36fe4d49_d3d490be",
+      "range": {
+        "startLine": 307,
+        "startChar": 4,
+        "endLine": 311,
+        "endChar": 5
+      },
+      "revId": "368ce28e54e4ccf6a305fc53aa8131d7abfed1bf",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3833b377_92dabf77",
