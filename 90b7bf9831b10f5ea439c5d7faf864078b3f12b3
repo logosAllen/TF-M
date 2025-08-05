@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d2c2491_b23858a1",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/rse_provisioning_blob_handler.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-08-05T17:24:56Z",
+      "side": 1,
+      "message": "As discussed internally, we should rather check that output_length has the expected value. Done.",
+      "parentUuid": "3881c5ed_982015a8",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 2
+      },
+      "revId": "90b7bf9831b10f5ea439c5d7faf864078b3f12b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d442506_0e881e3c",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-23T12:52:04Z",
       "side": 1,
       "message": "We should switch all of these calls to use PSA IDs I think",
+      "range": {
+        "startLine": 275,
+        "startChar": 35,
+        "endLine": 275,
+        "endChar": 53
+      },
+      "revId": "90b7bf9831b10f5ea439c5d7faf864078b3f12b3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5685cb1_80f5364a",
+        "filename": "platform/ext/target/arm/rse/common/provisioning/rse_provisioning_blob_handler.c",
+        "patchSetId": 8
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-08-05T17:24:56Z",
+      "side": 1,
+      "message": "I switched the use of cc3xx_aes_mode_t to psa_algorithm_t.\nIf you are rather referring to replacing all the cc3xx_lowlevel_ in this file to their psa API equivalent ; that\u0027s the plan but not mandatory to do it all in one-go. This patchset lays the ground to eventually fully replace lowlevel calls to PSA crypto calls, which is gradual effort, mainly to give us room to change things along the way if we wish.",
+      "parentUuid": "4d442506_0e881e3c",
       "range": {
         "startLine": 275,
         "startChar": 35,
