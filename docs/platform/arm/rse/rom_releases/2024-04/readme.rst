@@ -84,7 +84,6 @@ Tested Environment
     click                     8.1.7
     cryptography              42.0.5
     ecdsa                     0.18.0
-    imgtool                   2.0.0
     intelhex                  2.3.0
     Jinja2                    3.1.3
     jsonschema                4.21.1
