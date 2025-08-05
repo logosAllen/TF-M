@@ -33,6 +33,24 @@
       "message": "This check is in boot_add_data_to_shared_area() which is used by both boot_save_shared_data() and boot_save_boot_status().\n\nDid it fail to do the initialization on rp2350 or is it that we don\u0027t use these functionalities on this platform?",
       "revId": "83520eacaa218781f3720a57fcbb2642381cf524",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b7c4311_8d96f7a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-08-05T12:04:28Z",
+      "side": 1,
+      "message": "Initialization in `boot_add_data_to_shared_area` depend on the following check:\n```\n    if ((boot_data-\u003eheader.tlv_magic !\u003d SHARED_DATA_TLV_INFO_MAGIC) ||\n        (boot_data-\u003eheader.tlv_tot_len \u003e data_size)) {\n```\n\nDuring a system reset or soft reset (not POR), this memory (mapped to SRAM0_BASE) is not guaranteed to be cleared. This causes the above check to fail which in turn causes to measured boot partition init to fail.",
+      "parentUuid": "98f3ee87_bf7bb650",
+      "revId": "83520eacaa218781f3720a57fcbb2642381cf524",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
