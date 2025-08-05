@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "837ab486_86e16be9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000040
+      },
+      "writtenOn": "2025-08-05T09:33:35Z",
+      "side": 1,
+      "message": "In theory BL2 (MCUboot) should initialize the shared area before adding anyting to it: https://github.com/mcu-tools/mcuboot/blob/main/boot/bootutil/src/boot_record.c#L72",
+      "revId": "83520eacaa218781f3720a57fcbb2642381cf524",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
