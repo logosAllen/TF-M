@@ -13,6 +13,8 @@
 #include "test_state_transitions.h"
 #include "test_nv_counters.h"
 #include "test_integrity_checker_drv.h"
+#include "test_atu_rse_drv.h"
+#include "test_atu_rse_lib.h"
 
 #ifdef TEST_DCSU_DRV
 #include "test_dcsu_drv.h"
@@ -282,7 +284,8 @@ void register_testsuite_extra_bl1_1(struct test_suite_t *p_test_suite)
 
     add_common_nv_counter_tests(p_test_suite, ARRAY_SIZE(bl1_1_extra_tests));
     add_natdrv_integrity_checker_tests(p_test_suite, ARRAY_SIZE(bl1_1_extra_tests));
-
+    add_natdrv_atu_rse_drv_tests(p_test_suite, ARRAY_SIZE(bl1_1_extra_tests));
+    add_natdrv_atu_rse_lib_tests(p_test_suite, ARRAY_SIZE(bl1_1_extra_tests));
 #ifdef TEST_DCSU_DRV
     add_dcsu_drv_tests_to_testsuite(p_test_suite, ARRAY_SIZE(bl1_1_extra_tests));
 #endif /* TEST_DCSU_DRV */
