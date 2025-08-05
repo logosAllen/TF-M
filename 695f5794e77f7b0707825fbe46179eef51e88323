@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd7bd5ad_d13b8bac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001538
+      },
+      "writtenOn": "2025-08-05T12:49:37Z",
+      "side": 1,
+      "message": "Note for future improvement, now that tfm_helper_lib is linked to cc3xx, we can at some point define custom memcpy / memset / memcpy to be used by cc3xx drivers and the rest of TF-M ; this is to avoid compiler-dependent behaviors and enforce consistent reproducible builds.",
+      "revId": "695f5794e77f7b0707825fbe46179eef51e88323",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcb1ddd3_8297ced2",
