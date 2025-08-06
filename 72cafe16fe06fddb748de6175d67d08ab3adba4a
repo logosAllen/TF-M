@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4994c36_e1ebf69f",
+        "filename": "platform/ext/target/arm/rse/common/tests/bl1_1/CMakeLists.txt",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-08-06T10:36:03Z",
+      "side": 1,
+      "message": "Can combine this `target_link_libraries` with the one below. Probably worth fixing the indentation as well to make it consistent with the rest of the file",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 0
+      },
+      "revId": "72cafe16fe06fddb748de6175d67d08ab3adba4a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
