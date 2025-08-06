@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dca5dcd4_bb18c98a",
+        "filename": "platform/ext/target/arm/rse/common/bl1/scripts/dma_config.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-08-06T12:45:18Z",
+      "side": 1,
+      "message": "Presumably 0x108 is the size including the zero count (which isn\u0027t part of the yaml), so we should make this 0x104?",
+      "range": {
+        "startLine": 22,
+        "startChar": 14,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "8985ab98b29d97503a9c59bcefa178ad7296222d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
