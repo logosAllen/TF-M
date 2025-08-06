@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20535fa8_5c91715f",
+        "filename": "platform/ext/target/rpi/rp2350/boot_measurement.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-08-06T12:22:39Z",
+      "side": 1,
+      "message": "`boot_measurement.h` interface isn\u0027t rpi specific. This file is used to get slot number for measured boot partition.",
+      "parentUuid": "c997f5e2_b2203915",
+      "revId": "5c107a0b3eefe13eff5599c0d27142cd926758b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6cbc75ce_c5b27314",
         "filename": "platform/ext/target/rpi/rp2350/boot_measurement.h",
         "patchSetId": 1
@@ -89,6 +107,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "723bfc70_cc6d342f",
+        "filename": "platform/ext/target/rpi/rp2350/boot_measurement.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-08-06T12:22:39Z",
+      "side": 1,
+      "message": "These APIs are not going to be rpi specific. These will need to be implemented by all platforms implementing dTPM partition.",
+      "parentUuid": "8d60fe68_e293f9ac",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 11
+      },
+      "revId": "5c107a0b3eefe13eff5599c0d27142cd926758b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3b15572_2645669f",
         "filename": "platform/ext/target/rpi/rp2350/mboot_to_pcr.c",
         "patchSetId": 1
@@ -100,6 +142,24 @@
       "writtenOn": "2025-08-06T10:27:15Z",
       "side": 1,
       "message": "Suggest prepending rpi-plat specific source files with a prefix like `rpi_mboot_to_pcr.c`",
+      "revId": "5c107a0b3eefe13eff5599c0d27142cd926758b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1754a59_9d02e655",
+        "filename": "platform/ext/target/rpi/rp2350/mboot_to_pcr.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-08-06T12:22:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b3b15572_2645669f",
       "revId": "5c107a0b3eefe13eff5599c0d27142cd926758b6",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
