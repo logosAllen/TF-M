@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "595f55f8_862c97b3",
+        "filename": "platform/ext/common/boot_hal_bl2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-08-06T09:00:26Z",
+      "side": 0,
+      "message": "I think the CRYPTO_HW_ACCELERATOR is not defined at all in BL2 anymore, so fih_delay_init() should be not protected by this? Maybe @Umair can comment on this as he had a closer look to FIH recently",
+      "range": {
+        "startLine": 172,
+        "startChar": 3,
+        "endLine": 172,
+        "endChar": 21
+      },
+      "revId": "4d5d7dcdb2a677914b49f703fb776d6edfd077ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
