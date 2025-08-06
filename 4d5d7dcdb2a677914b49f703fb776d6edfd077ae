@@ -118,6 +118,30 @@
       },
       "revId": "4d5d7dcdb2a677914b49f703fb776d6edfd077ae",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4122f3fa_9809ed07",
+        "filename": "platform/ext/common/boot_hal_bl2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-08-06T10:48:39Z",
+      "side": 0,
+      "message": "Understood thanks for the clarification, I\u0027ve removed the preprocessor condition in a new MR MR https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/41585",
+      "parentUuid": "353180c3_c3205d1e",
+      "range": {
+        "startLine": 172,
+        "startChar": 3,
+        "endLine": 172,
+        "endChar": 21
+      },
+      "revId": "4d5d7dcdb2a677914b49f703fb776d6edfd077ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
