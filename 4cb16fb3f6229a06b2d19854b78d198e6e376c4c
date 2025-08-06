@@ -22,6 +22,30 @@
       },
       "revId": "4cb16fb3f6229a06b2d19854b78d198e6e376c4c",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5129c5c_103e7074",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000293
+      },
+      "writtenOn": "2025-08-06T08:15:54Z",
+      "side": 1,
+      "message": "The original code used the system-wide imgtool, which might be outdated. This change enforces the use of the version from MCUBoot.",
+      "parentUuid": "e30f6247_7661921f",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 49
+      },
+      "revId": "4cb16fb3f6229a06b2d19854b78d198e6e376c4c",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
