@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdfa5a82_e0f57e96",
+        "filename": "platform/ext/target/arm/rse/common/device/source/startup_rse_bl1_1.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-08-06T08:20:22Z",
+      "side": 1,
+      "message": "The `register` keyword is just a suggestion to the compiler and does not guarantee that the variable is stored in a register. If it is absolutely required that this be stored in a register, then I think we need a different solution",
+      "range": {
+        "startLine": 205,
+        "startChar": 4,
+        "endLine": 205,
+        "endChar": 12
+      },
+      "revId": "27e1ad5d57e0d45347922e334a04ffa25fad2ad6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
