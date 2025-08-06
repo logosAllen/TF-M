@@ -39,6 +39,30 @@
       },
       "revId": "5f4b4b5ccff24e17e5754e491777367ef6469023",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecc903ee_e07e0cde",
+        "filename": "secure_fw/partitions/crypto/crypto_cipher.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1001648
+      },
+      "writtenOn": "2025-08-06T11:55:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "152d1c88_f55d0f0f",
+      "range": {
+        "startLine": 144,
+        "startChar": 8,
+        "endLine": 144,
+        "endChar": 52
+      },
+      "revId": "5f4b4b5ccff24e17e5754e491777367ef6469023",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
