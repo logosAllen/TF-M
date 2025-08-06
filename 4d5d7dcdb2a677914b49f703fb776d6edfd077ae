@@ -70,6 +70,30 @@
       },
       "revId": "4d5d7dcdb2a677914b49f703fb776d6edfd077ae",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94be4eb1_a756782a",
+        "filename": "platform/ext/common/boot_hal_bl2.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-08-06T10:15:21Z",
+      "side": 0,
+      "message": "@Mudit yes I think all instances of CRYPTO_HW_ACCELERATOR that involve BL2 should be removed as they will not be exercised anymore. But this in particular shouldn\u0027t protect fih_delay_init() as we\u0027re not requiring the crypto HW accelerator for FIH delay (maybe we did in the past, but we should be able to decouple now).\n\nThis would affect all platforms probably, not just RPI2350. But let\u0027s focus on RPI2350 for the time being",
+      "parentUuid": "a3472e21_cbd83d7c",
+      "range": {
+        "startLine": 172,
+        "startChar": 3,
+        "endLine": 172,
+        "endChar": 21
+      },
+      "revId": "4d5d7dcdb2a677914b49f703fb776d6edfd077ae",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
