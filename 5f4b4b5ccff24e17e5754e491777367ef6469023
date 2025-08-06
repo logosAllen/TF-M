@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d82aba2a_7d1503b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-08-06T11:25:47Z",
+      "side": 1,
+      "message": "Checkpatch actually failing:\nhttps://ci.trustedfirmware.org/view/TF-M/job/tf-m-checkpatch/718/console\n\n```\n11:25:47  run-checkpatch.sh(137): Checking commits: 5f4b4b5cc \n11:25:48  secure_fw/partitions/crypto/crypto_cipher.c:145: WARNING:LINE_SPACING: Missing a blank line after declarations\n11:25:48  total: 0 errors, 1 warnings, 174 lines checked\n```",
+      "revId": "5f4b4b5ccff24e17e5754e491777367ef6469023",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
