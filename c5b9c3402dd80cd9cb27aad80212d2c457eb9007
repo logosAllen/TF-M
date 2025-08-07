@@ -134,6 +134,30 @@
       },
       "revId": "c5b9c3402dd80cd9cb27aad80212d2c457eb9007",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0984e565_c63a9a39",
+        "filename": "platform/include/tfm_boot_measurement.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-08-07T12:43:36Z",
+      "side": 1,
+      "message": "Done, renamed to `tfm_plat_boot_measurement.h`",
+      "parentUuid": "020f9cd9_7eb6d62f",
+      "range": {
+        "startLine": 25,
+        "startChar": 9,
+        "endLine": 25,
+        "endChar": 29
+      },
+      "revId": "c5b9c3402dd80cd9cb27aad80212d2c457eb9007",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
