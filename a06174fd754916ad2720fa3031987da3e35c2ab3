@@ -33,6 +33,41 @@
       "message": "Corresponding tf-m-ci-scripts patch - https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/41592\nBuild with both patches - https://ci.trustedfirmware.org/job/tf-m-build-and-test/867",
       "revId": "a06174fd754916ad2720fa3031987da3e35c2ab3",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bae0d31_d863d354",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-08-07T12:24:15Z",
+      "side": 1,
+      "message": "I am fine with it but would like to make sure CI is not broken",
+      "revId": "a06174fd754916ad2720fa3031987da3e35c2ab3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e142667e_f1315b11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-08-07T12:24:15Z",
+      "side": 1,
+      "message": "build failed, is it related?",
+      "parentUuid": "5a782ac5_648b6b28",
+      "revId": "a06174fd754916ad2720fa3031987da3e35c2ab3",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
