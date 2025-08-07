@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "767c5d58_7fa3f3de",
+        "filename": "platform/include/tfm_boot_measurement.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-08-07T12:55:39Z",
+      "side": 1,
+      "message": "Would be good to add a __BOOT_MEASUREMENT_MAX_VAL \u003d UINT32_MAX so that it can be made sure that is forced as a 32-bit type regardless of compiler choices or compiler options",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 28
+      },
+      "revId": "5820ae0154bb05ff081b58b8ed101c9bdf004452",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
