@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c9129b2_3ba0c1ac",
+        "filename": "platform/ext/target/arm/rse/common/tests/common/test_nv_counters.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-08-07T12:40:51Z",
+      "side": 1,
+      "message": "Suggest make this name a bit more descriptive, or it\u0027ll be easy to mix up with stack variables",
+      "range": {
+        "startLine": 23,
+        "startChar": 35,
+        "endLine": 23,
+        "endChar": 39
+      },
+      "revId": "0648629288664d726611c1fd4f81e59ede6c1349",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7214c1c0_df53edb1",
+        "filename": "platform/ext/target/arm/rse/common/tests/common/test_nv_counters.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-08-07T12:40:51Z",
+      "side": 1,
+      "message": "Do we need these strings to have lots of spaces? Takes up memory and doesn\u0027t seem to be required - if you want the printing to pad out, you can use the format specifiers",
+      "range": {
+        "startLine": 24,
+        "startChar": 12,
+        "endLine": 24,
+        "endChar": 30
+      },
+      "revId": "0648629288664d726611c1fd4f81e59ede6c1349",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed7b123c_3709bb30",
+        "filename": "platform/ext/target/arm/rse/common/tests/common/test_nv_counters.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-08-07T12:40:51Z",
+      "side": 1,
+      "message": "Again suggest more descriptive name",
+      "range": {
+        "startLine": 34,
+        "startChar": 35,
+        "endLine": 34,
+        "endChar": 40
+      },
+      "revId": "0648629288664d726611c1fd4f81e59ede6c1349",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47226769_1b53b862",
+        "filename": "platform/ext/target/arm/rse/common/tests/common/test_nv_counters.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-08-07T12:40:51Z",
+      "side": 1,
+      "message": "Why is this one RMA?",
+      "range": {
+        "startLine": 214,
+        "startChar": 24,
+        "endLine": 214,
+        "endChar": 35
+      },
+      "revId": "0648629288664d726611c1fd4f81e59ede6c1349",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
