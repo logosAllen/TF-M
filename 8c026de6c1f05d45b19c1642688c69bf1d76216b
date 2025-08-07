@@ -187,6 +187,30 @@
       },
       "revId": "8c026de6c1f05d45b19c1642688c69bf1d76216b",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de106744_13a4b9cc",
+        "filename": "platform/ext/target/arm/rse/common/tests/common/test_nv_counters.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-08-07T12:36:53Z",
+      "side": 1,
+      "message": "Good point, dropping",
+      "parentUuid": "41307368_e50b2d30",
+      "range": {
+        "startLine": 128,
+        "startChar": 3,
+        "endLine": 137,
+        "endChar": 6
+      },
+      "revId": "8c026de6c1f05d45b19c1642688c69bf1d76216b",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
