@@ -22,6 +22,30 @@
       },
       "revId": "e55bea530048c9621d359d1851b15a2fcf4768e9",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a82320c8_e6a112d7",
+        "filename": "platform/ext/target/rpi/rp2350/mboot_to_pcr.c",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-08-07T14:42:58Z",
+      "side": 1,
+      "message": "The array had to be initialized to -1. Populating 32 values manually would be a worse solution IMO",
+      "parentUuid": "10a585b9_db339156",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 53
+      },
+      "revId": "e55bea530048c9621d359d1851b15a2fcf4768e9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ],
   "submitRequirementResults": []
