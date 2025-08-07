@@ -36,6 +36,24 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a21506d4_7ce5d09a",
+        "filename": "platform/ext/target/rpi/rp2350/boot_measurement.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-08-07T12:48:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20535fa8_5c91715f",
+      "revId": "5c107a0b3eefe13eff5599c0d27142cd926758b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cbc75ce_c5b27314",
@@ -59,6 +77,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4e5408e_014c238a",
+        "filename": "platform/ext/target/rpi/rp2350/boot_measurement.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-08-07T12:48:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cbc75ce_c5b27314",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "5c107a0b3eefe13eff5599c0d27142cd926758b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b1d56f7_370e6e45",
@@ -72,6 +114,30 @@
       "writtenOn": "2025-08-06T10:27:15Z",
       "side": 1,
       "message": "Suggest to add Doxygen style documentation for public function prototypes. We do that in some other places, for example have a look at the cc3xx driver public headers",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 46
+      },
+      "revId": "5c107a0b3eefe13eff5599c0d27142cd926758b6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a07185d8_ef435b12",
+        "filename": "platform/ext/target/rpi/rp2350/boot_measurement.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-08-07T12:48:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b1d56f7_370e6e45",
       "range": {
         "startLine": 25,
         "startChar": 0,
