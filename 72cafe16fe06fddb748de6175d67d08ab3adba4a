@@ -22,6 +22,75 @@
       },
       "revId": "72cafe16fe06fddb748de6175d67d08ab3adba4a",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93711bd7_9bb27e6d",
+        "filename": "platform/ext/target/arm/rse/common/tests/native_drivers/test_integrity_checker_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-08-07T08:59:01Z",
+      "side": 1,
+      "message": "Follow the coding style, no spaces either side of the parameters",
+      "range": {
+        "startLine": 47,
+        "startChar": 44,
+        "endLine": 47,
+        "endChar": 71
+      },
+      "revId": "72cafe16fe06fddb748de6175d67d08ab3adba4a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86c86326_352899b3",
+        "filename": "platform/ext/target/arm/rse/common/tests/native_drivers/test_integrity_checker_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-08-07T08:59:01Z",
+      "side": 1,
+      "message": "Is this intentional - array with two elements and only initializing one value?",
+      "range": {
+        "startLine": 136,
+        "startChar": 3,
+        "endLine": 136,
+        "endChar": 37
+      },
+      "revId": "72cafe16fe06fddb748de6175d67d08ab3adba4a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e04c376a_118db8c6",
+        "filename": "platform/ext/target/arm/rse/common/tests/native_drivers/test_integrity_checker_drv.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-08-07T08:59:01Z",
+      "side": 1,
+      "message": "Same as before, these can just be `test_t`s",
+      "range": {
+        "startLine": 155,
+        "startChar": 4,
+        "endLine": 160,
+        "endChar": 41
+      },
+      "revId": "72cafe16fe06fddb748de6175d67d08ab3adba4a",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
