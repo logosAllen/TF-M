@@ -16,6 +16,24 @@
       "message": "Can we leave the bank selection to bootloader?\n\nAccording to DEN0118, bootloader shall operate on the image state and rollback banks if the image state is FAILED/TRIAL... In other words, bootloaders, such BL1_2 would need more detailed state information to select the active bank.\n\nCan this function only return the active index value?",
       "revId": "a0232890ab0190053689e5fe712b99ae74504473",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87d0e73c_e955ba13",
+        "filename": "platform/ext/target/arm/rse/common/fwu_metadata/fwu_metadata.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000344
+      },
+      "writtenOn": "2025-08-08T08:31:37Z",
+      "side": 1,
+      "message": "I removed the private_metadata parsing from this function, because that requires knowledge of the private_metadata structure. However without it the current form is not very usefull I admit.\n\nThis function could be re-purposed to only return active index, or it can be removed entirely, and let the bootloader code handle this.",
+      "parentUuid": "c730a5fd_565b3c2d",
+      "revId": "a0232890ab0190053689e5fe712b99ae74504473",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
