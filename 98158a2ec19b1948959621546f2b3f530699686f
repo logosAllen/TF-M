@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f195c294_ac58ad66",
+        "filename": "platform/ext/target/arm/rse/common/cc3xx/opaque-keys/CMakeLists.txt",
+        "patchSetId": 15
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-08-08T13:36:50Z",
+      "side": 1,
+      "message": "Think this needs to be `thin-psa-crypto-core`",
+      "range": {
+        "startLine": 30,
+        "startChar": 36,
+        "endLine": 30,
+        "endChar": 44
+      },
+      "revId": "98158a2ec19b1948959621546f2b3f530699686f",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
