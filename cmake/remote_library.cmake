@@ -84,6 +84,9 @@ endfunction()
 # alphabetical order.
 #
 # Arguments:
+# [in]     SOURCE_ONLY - Optional flag passed to download sources only. Use this option
+#          when you only want to pull sources from upstream and define your own configuration
+#          and build scripts/rules.
 # [in]     LIB_NAME <name> - library name
 # [in/out] LIB_SOURCE_PATH_VAR <var> - name of variable which holds path to library source
 #           or "DOWNLOAD" if sources should be fetched from the remote repository. This
@@ -106,7 +109,7 @@ endfunction()
 # See https://cmake.org/cmake/help/latest/policy/CMP0097.html for more info.
 function(fetch_remote_library)
     # Parse arguments
-    set(options "")
+    set(options SOURCE_ONLY)
     set(oneValueArgs LIB_NAME LIB_SOURCE_PATH_VAR LIB_BINARY_PATH_VAR LIB_BASE_DIR LIB_PATCH_DIR LIB_FORCE_PATCH)
     set(multiValueArgs FETCH_CONTENT_ARGS)
     cmake_parse_arguments(PARSE_ARGV 0 ARG "${options}" "${oneValueArgs}" "${multiValueArgs}")
@@ -149,6 +152,21 @@ function(fetch_remote_library)
         ${GIT_SUBMODULES}     ${GIT_SUBMODULES_VALUE}
         ${PATCH_COMMAND}
     )
-    FetchContent_MakeAvailable(${ARG_LIB_NAME})
-    set(${ARG_LIB_SOURCE_PATH_VAR} ${${ARG_LIB_NAME}_SOURCE_DIR} CACHE PATH "Library has been downloaded from ${REPO_URL_VAR}, tag ${TAG_VAR}" FORCE)
+
+    if(${ARG_SOURCE_ONLY})
+        FetchContent_GetProperties(${ARG_LIB_NAME})
+        if(NOT ${ARG_LIB_NAME}_POPULATED)
+            FetchContent_Populate(${ARG_LIB_NAME})
+        endif()
+
+        string(TOLOWER "${ARG_LIB_NAME}" ARG_LIB_NAME_LOWER)
+        set(${ARG_LIB_SOURCE_PATH_VAR}
+            "${FETCHCONTENT_BASE_DIR}/${ARG_LIB_NAME_LOWER}-src"
+            CACHE PATH "Path to downloaded source for ${ARG_LIB_NAME}"
+            FORCE)
+    else()
+        FetchContent_MakeAvailable(${ARG_LIB_NAME})
+        set(${ARG_LIB_SOURCE_PATH_VAR} ${${ARG_LIB_NAME}_SOURCE_DIR}
+            CACHE PATH "Library has been downloaded from ${REPO_URL_VAR}, tag ${TAG_VAR}" FORCE)
+    endif()
 endfunction()
