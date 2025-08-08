@@ -1,17 +1,8 @@
 /*
- * Copyright (c) 2022-2024, Arm Limited. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright The TrustedFirmware-M Contributors
  *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
+ * SPDX-License-Identifier: BSD-3-Clause
  *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
  */
 
 /**
@@ -94,6 +85,11 @@ enum kmu_error_t kmu_init(struct kmu_dev_t *dev, uint8_t *prbg_seed)
     struct _kmu_reg_map_t* p_kmu = (struct _kmu_reg_map_t*)dev->cfg->base;
     uint32_t idx;
 
+    if (prbg_seed == NULL) {
+        FATAL_ERR(KMU_ERROR_NULL_POINTER);
+        return KMU_ERROR_NULL_POINTER;
+    }
+
     if ((uintptr_t)p_prgb_seed_word & (sizeof(uint32_t) - 1)) {
         FATAL_ERR(KMU_ERROR_INIT_INVALID_ALIGNMENT);
         return KMU_ERROR_INIT_INVALID_ALIGNMENT;
@@ -117,6 +113,11 @@ enum kmu_error_t kmu_get_key_export_config(struct kmu_dev_t *dev, uint32_t slot,
 {
     struct _kmu_reg_map_t* p_kmu = (struct _kmu_reg_map_t*)dev->cfg->base;
     enum kmu_error_t err;
+
+    if (config == NULL) {
+        FATAL_ERR(KMU_ERROR_NULL_POINTER);
+        return KMU_ERROR_NULL_POINTER;
+    }
 
     err = kmu_check_supported_slot(dev, slot);
     if (err != KMU_ERROR_NONE) {
@@ -151,6 +152,11 @@ enum kmu_error_t kmu_set_key_export_config(struct kmu_dev_t *dev, uint32_t slot,
 {
     struct _kmu_reg_map_t* p_kmu = (struct _kmu_reg_map_t*)dev->cfg->base;
     enum kmu_error_t err;
+
+    if (config == NULL) {
+        FATAL_ERR(KMU_ERROR_NULL_POINTER);
+        return KMU_ERROR_NULL_POINTER;
+    }
 
     err = kmu_check_supported_slot(dev, slot);
     if (err != KMU_ERROR_NONE) {
@@ -315,6 +321,11 @@ enum kmu_error_t kmu_set_key(struct kmu_dev_t *dev, uint32_t slot, uint8_t *key,
     uint32_t* p_key_word = (uint32_t*)key;
     size_t idx;
 
+    if (key == NULL) {
+        FATAL_ERR(KMU_ERROR_NULL_POINTER);
+        return KMU_ERROR_NULL_POINTER;
+    }
+
     if ((uintptr_t)key & (sizeof(uint32_t) - 1)) {
         FATAL_ERR(KMU_ERROR_SET_KEY_INVALID_ALIGNMENT);
         return KMU_ERROR_SET_KEY_INVALID_ALIGNMENT;
@@ -361,6 +372,11 @@ enum kmu_error_t kmu_get_key(struct kmu_dev_t *dev, uint32_t slot, uint8_t *buf,
     struct _kmu_reg_map_t* p_kmu = (struct _kmu_reg_map_t*)dev->cfg->base;
     uint32_t* p_buf_word = (uint32_t*)buf;
     size_t idx;
+
+    if (buf == NULL) {
+        FATAL_ERR(KMU_ERROR_NULL_POINTER);
+        return KMU_ERROR_NULL_POINTER;
+    }
 
     if ((uintptr_t)buf & (sizeof(uint32_t) - 1)) {
         FATAL_ERR(KMU_ERROR_GET_KEY_INVALID_ALIGNMENT);
