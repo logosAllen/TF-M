@@ -34,6 +34,24 @@
       "parentUuid": "c730a5fd_565b3c2d",
       "revId": "a0232890ab0190053689e5fe712b99ae74504473",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc982605_d0aaa88d",
+        "filename": "platform/ext/target/arm/rse/common/fwu_metadata/fwu_metadata.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1000021
+      },
+      "writtenOn": "2025-08-10T18:03:20Z",
+      "side": 1,
+      "message": "Yeah. In our design, the private metadata seems to be more reliable in active bank selection for BL1_2, to comply with PSA FWU API spec.\n\nWe can discuss it offline if you don\u0027t mind.",
+      "parentUuid": "87d0e73c_e955ba13",
+      "revId": "a0232890ab0190053689e5fe712b99ae74504473",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
