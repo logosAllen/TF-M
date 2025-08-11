@@ -16,6 +16,24 @@
       "message": "can we reformat this source to drop the tabs?",
       "revId": "7e3252d44a5bc8d8e0ade85ad5ea1d8dfb51d3e2",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5a975f5_a5e03ee1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-08-11T15:22:35Z",
+      "side": 1,
+      "message": "This source is copied from TF-A and will soon be pulled from upstream libTPM and dropped from TF-M.",
+      "parentUuid": "ce938027_2a3119c5",
+      "revId": "7e3252d44a5bc8d8e0ade85ad5ea1d8dfb51d3e2",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
