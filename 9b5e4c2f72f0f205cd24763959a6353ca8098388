@@ -882,6 +882,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f016b686_28cfc31b",
+        "filename": "platform/ext/target/arm/rse/common/native_drivers/atu_rse_resource.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-08-12T12:37:15Z",
+      "side": 1,
+      "message": "You are right, the data should be read from the registers. After rethinking the topic I eliminated the cacheing of this information, so this issue is fixed. Please disregard my earlier answer.",
+      "parentUuid": "bfc46e42_475aee1b",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 2
+      },
+      "revId": "9b5e4c2f72f0f205cd24763959a6353ca8098388",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea8b4161_c18441bc",
