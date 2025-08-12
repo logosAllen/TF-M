@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de1087fb_accaba83",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001752
+      },
+      "writtenOn": "2025-08-12T09:35:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b9babab_6c9040bb",
+      "range": {
+        "startLine": 16,
+        "startChar": 37,
+        "endLine": 16,
+        "endChar": 48
+      },
+      "revId": "234dae7adc6ba3dd965a5280a8690cde76272af6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfed65fd_b38e2e8b",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-12T09:32:54Z",
       "side": 1,
       "message": "different type of licence. is it intentional?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 2
+      },
+      "revId": "234dae7adc6ba3dd965a5280a8690cde76272af6",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a88b406_f154b1ad",
+        "filename": "platform/ext/target/arm/drivers/kmu/kmu_drv.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001752
+      },
+      "writtenOn": "2025-08-12T09:35:35Z",
+      "side": 1,
+      "message": "I was told by Jackson to update them to this one whenever I made changes to any files with the old copyright header",
+      "parentUuid": "bfed65fd_b38e2e8b",
       "range": {
         "startLine": 1,
         "startChar": 0,
