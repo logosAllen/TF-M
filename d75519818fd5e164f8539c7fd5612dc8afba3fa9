@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bc31bc1_1b9f02b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 33
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-08-12T12:37:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81863447_0d15cba7",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 11
+      },
+      "revId": "d75519818fd5e164f8539c7fd5612dc8afba3fa9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "550c7582_6b18c7d6",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-12T09:42:27Z",
       "side": 1,
       "message": "better to use one of the enum atu_error_t",
+      "range": {
+        "startLine": 156,
+        "startChar": 15,
+        "endLine": 156,
+        "endChar": 16
+      },
+      "revId": "d75519818fd5e164f8539c7fd5612dc8afba3fa9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d90b1e6_a4b5c4c8",
+        "filename": "platform/ext/target/arm/rse/common/bl1/boot_hal_bl1_1.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-08-12T12:37:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "550c7582_6b18c7d6",
       "range": {
         "startLine": 156,
         "startChar": 15,
@@ -70,6 +118,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ff49db8_ae2c1c1e",
+        "filename": "platform/ext/target/arm/rse/common/device/source/atu_config_bl2.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-08-12T12:37:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b97200b_c961eda7",
+      "range": {
+        "startLine": 9,
+        "startChar": 9,
+        "endLine": 9,
+        "endChar": 19
+      },
+      "revId": "d75519818fd5e164f8539c7fd5612dc8afba3fa9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02f8d60d_a9ca2ca2",
@@ -93,6 +165,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a229e7c_937e00bc",
+        "filename": "platform/ext/target/arm/rse/common/device/source/atu_config_bl2.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-08-12T12:37:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02f8d60d_a9ca2ca2",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 6
+      },
+      "revId": "d75519818fd5e164f8539c7fd5612dc8afba3fa9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4e6996b_e4315e69",
@@ -106,6 +202,30 @@
       "writtenOn": "2025-08-12T09:42:27Z",
       "side": 1,
       "message": "keep type\napplies elsewhere",
+      "range": {
+        "startLine": 123,
+        "startChar": 19,
+        "endLine": 123,
+        "endChar": 20
+      },
+      "revId": "d75519818fd5e164f8539c7fd5612dc8afba3fa9",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3429817_c6f86913",
+        "filename": "platform/ext/target/arm/rse/common/fip_parser/fwu_metadata.c",
+        "patchSetId": 33
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000813
+      },
+      "writtenOn": "2025-08-12T12:37:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4e6996b_e4315e69",
       "range": {
         "startLine": 123,
         "startChar": 19,
