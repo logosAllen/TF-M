@@ -91,6 +91,23 @@
       },
       "revId": "9d6df883a0f067c6e50b6ad9aec969f38de3be6d",
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cda343d_e5b3f8d7",
+        "filename": "platform/include/tfm_hal_platform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1000085
+      },
+      "writtenOn": "2025-08-13T15:49:59Z",
+      "side": 1,
+      "message": "Please add a description of the new parameter (particularly the meaning of 0)",
+      "revId": "9d6df883a0f067c6e50b6ad9aec969f38de3be6d",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     }
   ]
 }
