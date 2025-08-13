@@ -24,6 +24,30 @@
       "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2ad5b85_60eeeef2",
+        "filename": "lib/ext/eventlog/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-08-13T10:47:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be4681d9_e3ba3c66",
+      "range": {
+        "startLine": 12,
+        "startChar": 36,
+        "endLine": 12,
+        "endChar": 42
+      },
+      "revId": "423543c9b39d49140a76c6de55b75bf4810cf350",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d5f7210_7bcc079d",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-13T09:08:43Z",
       "side": 1,
       "message": "Does it have to be PUBLIC? For the principle of less privilege, if this works with PRIVATE it should be PRIVATE.",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 10
+      },
+      "revId": "423543c9b39d49140a76c6de55b75bf4810cf350",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83ceabbf_b0537083",
+        "filename": "lib/ext/eventlog/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001576
+      },
+      "writtenOn": "2025-08-13T10:47:59Z",
+      "side": 1,
+      "message": "Yes, these will need to be PUBLIC. \n\nEVENT_LOG_LIB is used to conditionally included library headers like seen here: https://review.trustedfirmware.org/c/TF-M/trusted-firmware-m/+/41782/1/platform/include/tfm_boot_measurement.h#17. \n\nEVENT_LOG_BUFFER_SIZE needs to be propagated to linked targets to define a local buffer like so: https://review.trustedfirmware.org/c/TF-M/tf-m-extras/+/41798/2/partitions/dtpm_client/dtpm_client.c#122",
+      "parentUuid": "6d5f7210_7bcc079d",
       "range": {
         "startLine": 56,
         "startChar": 4,
