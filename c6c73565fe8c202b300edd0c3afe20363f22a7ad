@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "330a0091_3c14649f",
+        "filename": "lib/tfm_log/inc/tfm_log.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-08-13T09:25:23Z",
+      "side": 1,
+      "message": "VERBOSE is already designed to be used for DEBUG logging so I don\u0027t think we need another log level. If you feel like DEBUG is a more suitable name, then I would be happy changing the name of VERBOSE to DEBUG, but am against adding a new level",
+      "range": {
+        "startLine": 72,
+        "startChar": 17,
+        "endLine": 72,
+        "endChar": 32
+      },
+      "revId": "c6c73565fe8c202b300edd0c3afe20363f22a7ad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "118fa7b4_5440ea6d",
+        "filename": "lib/tfm_log/inc/tfm_log.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001243
+      },
+      "writtenOn": "2025-08-13T09:25:23Z",
+      "side": 1,
+      "message": "This is a logging library so I am against having any forms of assertions in here. If you would like a `DEBUG_ASSERT` macro, then I would suggest this could be folded into existing fatal error libraries or if necessary defined in a new header",
+      "range": {
+        "startLine": 79,
+        "startChar": 12,
+        "endLine": 79,
+        "endChar": 17
+      },
+      "revId": "c6c73565fe8c202b300edd0c3afe20363f22a7ad",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
