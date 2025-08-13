@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be4681d9_e3ba3c66",
+        "filename": "lib/ext/eventlog/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-08-13T09:08:43Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be git.trustedfirmware.org? I think by chance both review and git redirect to the same, but as far as I understand git is the correct one. Maybe check with Matt first.",
+      "range": {
+        "startLine": 12,
+        "startChar": 36,
+        "endLine": 12,
+        "endChar": 42
+      },
+      "revId": "423543c9b39d49140a76c6de55b75bf4810cf350",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d5f7210_7bcc079d",
+        "filename": "lib/ext/eventlog/CMakeLists.txt",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-08-13T09:08:43Z",
+      "side": 1,
+      "message": "Does it have to be PUBLIC? For the principle of less privilege, if this works with PRIVATE it should be PRIVATE.",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 10
+      },
+      "revId": "423543c9b39d49140a76c6de55b75bf4810cf350",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
