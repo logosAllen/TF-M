@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68db454e_f3f73411",
+        "filename": "platform/ext/target/arm/rse/common/bl1/boot_hal_bl1_2.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1000003
+      },
+      "writtenOn": "2025-08-13T12:12:19Z",
+      "side": 1,
+      "message": "What is the fix here? I think the previous approach which just sets the configuration of the region is clearer than just writing the addresses here, i.e. I would prefer we fix the wrong configuration we might have rather than blindly setting the MPU registers",
+      "range": {
+        "startLine": 379,
+        "startChar": 12,
+        "endLine": 379,
+        "endChar": 33
+      },
+      "revId": "94547ba24c663c534ef03a4392749f3ce9722570",
+      "serverId": "8f6f209b-db1a-4cbf-aa44-c8bc30e9bfda"
+    }
+  ]
+}
