@@ -40,11 +40,7 @@ int mbedtls_mng_otpWordRead(uint32_t otpAddress, uint32_t *pOtpWord)
     }
 
     /* read OTP word */
-#ifdef DX_PLAT_MUSCA_S1
     CC_READ_MRAM_WORD(otpAddress*sizeof(uint32_t), regVal);
-#else
-    CC_READ_OTP_WORD(otpAddress*sizeof(uint32_t), regVal);
-#endif
     *pOtpWord = regVal;
 
     return CC_OK;
@@ -52,7 +48,6 @@ int mbedtls_mng_otpWordRead(uint32_t otpAddress, uint32_t *pOtpWord)
 
 int mbedtls_mng_lcsGet(uint32_t *pLcs)
 {
-#ifdef DX_PLAT_MUSCA_S1
     uint32_t manufacturer_flag;
     uint32_t oem_flag;
 
@@ -73,26 +68,6 @@ int mbedtls_mng_lcsGet(uint32_t *pLcs)
         *pLcs = CC_MNG_LCS_SEC_ENABLED;
 
     return CC_OK;
-#else
-    uint32_t regVal = 0;
-
-    /* check input variables */
-    if (pLcs == NULL) {
-        return CC_MNG_ILLEGAL_INPUT_PARAM_ERR;
-    }
-
-    /* poll NVM register to assure that the NVM boot is finished (and LCS and the keys are valid) */
-    CC_WAIT_ON_NVM_IDLE_BIT();
-
-    /* read LCS register */
-    regVal = CC_HAL_READ_REGISTER(CC_REG_OFFSET(HOST_RGF, LCS_REG));
-
-    regVal = CC_REG_FLD_GET(0, LCS_REG, LCS_REG, regVal);
-
-    /* return the LCS value */
-    *pLcs = regVal;
-    return CC_OK;
-#endif /* DX_PLAT_MUSCA_S1 */
 }
 
 int mbedtls_mng_swVersionGet(mbedtls_mng_pubKeyType_t keyIndex, uint32_t *swVersion)

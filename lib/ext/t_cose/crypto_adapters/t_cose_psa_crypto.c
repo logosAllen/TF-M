@@ -37,6 +37,9 @@
 
 #include "t_cose_crypto.h"  /* The interface this implements */
 #include "psa/crypto.h"     /* PSA Crypto Interface to mbed crypto or such */
+#include "mbedtls/pk.h"
+#include "mbedtls/ecdsa.h"
+#include "mbedtls/error.h"
 
 
 /* Here's the auto-detect and manual override logic for managing PSA
@@ -85,6 +88,20 @@ static psa_algorithm_t cose_alg_id_to_psa_alg_id(int32_t cose_alg_id)
      * but zero seems OK for that use in the ECDSA context. */
 }
 
+static mbedtls_md_type_t cose_alg_id_to_mbedtls_alg_id(int32_t cose_alg_id)
+{
+    switch(cose_alg_id) {
+    case COSE_ALGORITHM_ES256:
+        return MBEDTLS_MD_SHA256;
+    case COSE_ALGORITHM_ES384:
+        return MBEDTLS_MD_SHA384;
+    case COSE_ALGORITHM_ES512:
+        return MBEDTLS_MD_SHA512;
+    default:
+        return MBEDTLS_MD_NONE;
+    }
+}
+
 
 /**
  * \brief Map a PSA error into a t_cose error for signing.
@@ -116,13 +133,18 @@ t_cose_crypto_pub_key_verify(int32_t               cose_algorithm_id,
                              struct q_useful_buf_c signature)
 {
     psa_algorithm_t   psa_alg_id;
-    psa_status_t      psa_result;
     enum t_cose_err_t return_value;
     psa_key_handle_t  verification_key_psa;
+    mbedtls_pk_context pk;
+    uint8_t key_buf[256];
+    size_t key_len;
+    psa_status_t status;
 
     /* This implementation does no look up keys by kid in the key
      * store */
     ARG_UNUSED(kid);
+
+    mbedtls_pk_init(&pk);
 
     /* Convert to PSA algorithm ID scheme */
     psa_alg_id = cose_alg_id_to_psa_alg_id(cose_algorithm_id);
@@ -144,16 +166,26 @@ t_cose_crypto_pub_key_verify(int32_t               cose_algorithm_id,
 
     verification_key_psa = (psa_key_handle_t)verification_key.k.key_handle;
 
-    psa_result = psa_verify_hash(verification_key_psa,
-                                 psa_alg_id,
-                                 hash_to_verify.ptr,
-                                 hash_to_verify.len,
-                                 signature.ptr,
-                                 signature.len);
+    status = psa_export_public_key(verification_key_psa, key_buf, sizeof(key_buf), &key_len);
+    if (status != PSA_SUCCESS) {
+        return_value = psa_status_to_t_cose_error_signing(status);
+        goto Done;
+    }
 
-    return_value = psa_status_to_t_cose_error_signing(psa_result);
+    if (mbedtls_pk_parse_public_key(&pk, key_buf, key_len) != 0) {
+        return_value = T_COSE_ERR_SIG_FAIL;
+        goto Done;
+    }
+
+    if (mbedtls_pk_verify(&pk, cose_alg_id_to_mbedtls_alg_id(cose_algorithm_id), hash_to_verify.ptr, hash_to_verify.len, signature.ptr, signature.len) != 0) {
+        return_value = T_COSE_ERR_SIG_VERIFY;
+        goto Done;
+    }
+
+    return_value = T_COSE_SUCCESS;
 
   Done:
+    mbedtls_pk_free(&pk);
     return return_value;
 }
 
